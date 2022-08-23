@@ -94,6 +94,30 @@
       },
       "revId": "12304758305b34edb08959fa5a28dea39348d997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "484c13d4_7a2e3d39",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-23T19:28:07Z",
+      "side": 1,
+      "message": "\u003e I had this as string because we\u0027ll need to change this to a string everywhere;\nCan you elaborate a bit, Robbie? I\u0027m not sure which downstream impls will use it as string. I remember all the id are int64. Maybe I miss something?",
+      "parentUuid": "33d7c5db_2671f571",
+      "range": {
+        "startLine": 654,
+        "startChar": 2,
+        "endLine": 654,
+        "endChar": 17
+      },
+      "revId": "12304758305b34edb08959fa5a28dea39348d997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

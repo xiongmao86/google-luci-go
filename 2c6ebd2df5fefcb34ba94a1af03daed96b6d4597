@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ca8c84_9a1676e5",
+        "filename": "buildbucket/proto/task.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-23T19:28:07Z",
+      "side": 1,
+      "message": "FYI, besides the time, the `bot_dimensions` should be put here. Later, Buildbucket needs the info to update build.infra.swarming.bot_dimension field[1]. This field can only updated during the swarming-notification and swarming-build-sync flows[2]. I suppose the UpdateBuildTask will substitute part of these flows. \n\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/build.proto;l\u003d688;drc\u003d79d1875fa181c245afeb67f0643fbcfeef2302b5\n\n[2] https://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-buildbucket/swarming.py;l\u003d848-856;drc\u003dc820b12c06d9cfa64bcb8869c3d2b61adb89fa5a",
+      "range": {
+        "startLine": 48,
+        "startChar": 25,
+        "endLine": 48,
+        "endChar": 32
+      },
+      "revId": "2c6ebd2df5fefcb34ba94a1af03daed96b6d4597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
