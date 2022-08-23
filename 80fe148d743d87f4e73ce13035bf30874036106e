@@ -241,6 +241,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da1c14f6_cefbbfc1",
+        "filename": "auth_service/services/frontend/templates/pages/groups.html",
+        "patchSetId": 21
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T01:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a70e60b6_9b41b488",
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef113c6e_8fd9f14d",
@@ -254,6 +272,24 @@
       "writtenOn": "2022-08-23T00:10:56Z",
       "side": 1,
       "message": "remove required?",
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c97ce2e7_0527ef2c",
+        "filename": "auth_service/services/frontend/templates/pages/groups.html",
+        "patchSetId": 21
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T01:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef113c6e_8fd9f14d",
       "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -275,6 +311,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70efebdb_7157b5d5",
+        "filename": "auth_service/services/frontend/templates/pages/groups.html",
+        "patchSetId": 21
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T01:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd994936_412e6415",
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5743e8f1_1a9f85ff",
@@ -288,6 +342,24 @@
       "writtenOn": "2022-08-23T00:10:56Z",
       "side": 1,
       "message": "remove required?",
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e729203_18eb044e",
+        "filename": "auth_service/services/frontend/templates/pages/groups.html",
+        "patchSetId": 21
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T01:15:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5743e8f1_1a9f85ff",
       "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
