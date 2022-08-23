@@ -46,6 +46,30 @@
       },
       "revId": "12304758305b34edb08959fa5a28dea39348d997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90ca0ff0_c2d82342",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-23T16:17:40Z",
+      "side": 1,
+      "message": "I had this as string because we\u0027ll need to change this to a string everywhere; I thought it would be easier to do this part now, since we\u0027re always providing this value to the downstream impls, and they just repeat it back.\n\nThe alternative would to make it an int64 here, then change it later with the other bits (including) chasing down all the downstream implementations of this API.",
+      "parentUuid": "77716d6c_76a22493",
+      "range": {
+        "startLine": 654,
+        "startChar": 2,
+        "endLine": 654,
+        "endChar": 17
+      },
+      "revId": "12304758305b34edb08959fa5a28dea39348d997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
