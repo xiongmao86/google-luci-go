@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6bd451_ea1bcf4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-23T19:21:25Z",
+      "side": 1,
+      "message": "I worry about reading state.build at all after assigning it newBuild and releasing the lock.\n\nWe could maybe ammortize the cost of a clone though:\n  * have a slot for an internal copy of the build\n  * on getLatest, lock, and, if the internal slot is nil, populate it with a clone of Build\n  * when parsing a new Build, make the slot nil. Also if the \"previous build state\" is needed, use the internal clone (if set) or the raw previous build otherwise (i.e. we never handed it out, so it\u0027s safe to use)",
+      "revId": "8a3c44c825e073edfc4cb2e1885deacebd36f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d061cea_be890252",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-23T19:21:25Z",
+      "side": 1,
+      "message": "need to check closed again?",
+      "revId": "8a3c44c825e073edfc4cb2e1885deacebd36f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1342c0ac_9fbf53e2",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-23T19:21:25Z",
+      "side": 1,
+      "message": "when could this be nil if state.build wasn\u0027t populated before?",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 13
+      },
+      "revId": "8a3c44c825e073edfc4cb2e1885deacebd36f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d30e287_0aba77fd",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-23T19:21:25Z",
+      "side": 1,
+      "message": "this doesn\u0027t seem safe; some other goroutine could have a copy of state.build I think?",
+      "range": {
+        "startLine": 104,
+        "startChar": 39,
+        "endLine": 104,
+        "endChar": 50
+      },
+      "revId": "8a3c44c825e073edfc4cb2e1885deacebd36f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51020081_fbccfe8f",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-23T19:21:25Z",
+      "side": 1,
+      "message": "nit, can use NewReader here now (new since this code was written)",
+      "revId": "8a3c44c825e073edfc4cb2e1885deacebd36f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a8428f_ed317853",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-23T19:21:25Z",
+      "side": 1,
+      "message": "let\u0027s update UpdateTime here",
+      "revId": "8a3c44c825e073edfc4cb2e1885deacebd36f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
