@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f91d6e_fed6496b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-23T21:00:46Z",
+      "side": 1,
+      "message": "I think this CL description needs a bit clean-up?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 43
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "86718e9d_4816ffa7",
@@ -14,6 +37,40 @@
       "writtenOn": "2022-08-23T18:45:30Z",
       "side": 1,
       "message": "Here is a CL for some initial validation steps.",
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6899b02_460bb74d",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-23T21:00:46Z",
+      "side": 1,
+      "message": "I think you should update https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/token.proto;l\u003d27;drc\u003d48699e9baba99b47707e7a83d62e04d152289093 to add a new purpose for the build backend token.",
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "149df4bd_920f3ea3",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-23T21:00:46Z",
+      "side": 1,
+      "message": "For the new backend token, it should not be in the old format.",
       "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -36,6 +93,99 @@
         "startChar": 1,
         "endLine": 36,
         "endChar": 26
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32fad72_2582c996",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-23T21:00:46Z",
+      "side": 1,
+      "message": "I\u0027m fine with either.",
+      "parentUuid": "08c5d916_3660e932",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 26
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc743e6f_1dd16565",
+        "filename": "buildbucket/appengine/rpc/update_build_task_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-23T21:00:46Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this?",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e4bc64_3ccf5e43",
+        "filename": "buildbucket/appengine/rpc/update_build_task_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-23T21:00:46Z",
+      "side": 1,
+      "message": "nit: UpdateBuildTask",
+      "range": {
+        "startLine": 66,
+        "startChar": 29,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01d5128_a85174e9",
+        "filename": "buildbucket/proto.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-23T21:00:46Z",
+      "side": 1,
+      "message": "nit: remove trailing space",
+      "range": {
+        "startLine": 41,
+        "startChar": 76,
+        "endLine": 41,
+        "endChar": 77
       },
       "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
