@@ -60,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06c6ecf4_59efd86b",
+        "filename": "buildbucket/appengine/rpc/search_builds.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-08-23T17:38:30Z",
+      "side": 1,
+      "message": "This will make two relatively expensive datastore.GetAll queries in a row.\n\nIt would be better to just use perm.HasInBucket lazily in the loop below, caching the result of the check in a local map.\n\nIf for some reason we still need to prefilter all buckets, then BucketsByPerm needs to be refactored somehow to allow making only one datastore.GetAll query, not two. Or to put caching in front of it.",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 2
+      },
+      "revId": "12b14b19ac3e28b5d80ccd7c3db42e0ae126e424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6392c8b1_0334830f",
         "filename": "buildbucket/appengine/rpc/search_builds.go",
         "patchSetId": 2
