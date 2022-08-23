@@ -1,0 +1,43 @@
+// Copyright 2022 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+import "validate/validate.proto";
+
+import "go.chromium.org/luci/server/quota/quotapb/policy.proto";
+
+option go_package = "go.chromium.org/luci/server/quota/quotapb";
+
+package go.chromium.org.luci.server.quota;
+
+enum PolicyConfigHashVersion {
+  V1 = 0;
+}
+
+message PolicyConfigVersion {
+  oneof version_type {
+    option (validate.required) = true;
+
+    // An application specific version identifier for this config.
+    //
+    // An ASI, but must not begin with "$".
+    string version = 1 [
+      (validate.rules).string.pattern = "[^$|~][^|~]*(|[^|~]+)*"
+    ];
+
+    // Use one of the quota library's built-in versioning schemes.
+    PolicyConfigHashVersion hash_version = 2 [
+      (validate.rules).enum.defined_only = true
+    ];
+  }
+}
+
+// A PolicyConfig encapsulates a set of quota policies.
+message PolicyConfig {
+  // A mapping of Policy name -> Policy within this namespace.
+  map<string,Policy> policies = 2 [
+    (validate.rules).map.keys.string.pattern = "[^|~]+(|[^|~]+)*"
+  ];
+}

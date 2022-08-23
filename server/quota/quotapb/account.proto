@@ -1,0 +1,112 @@
+// Copyright 2022 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+import "google/protobuf/timestamp.proto";
+import "validate/validate.proto";
+
+import "go.chromium.org/luci/server/quota/quotapb/policy.proto";
+
+option go_package = "go.chromium.org/luci/server/quota/quotapb";
+
+package go.chromium.org.luci.server.quota;
+
+
+// Looking up a single account requires an AccountID, which is composed of 3 parts.
+message AccountID {
+  // The short application id (ASI)
+  //
+  // This is used to separate different applications in the same service
+  // deployment.
+  //
+  // This should be a short indicator of what logical service this Policy
+  // applies to (like `cv` or `rdb`, not `luci-cv.appspot.com`).
+  string app_id = 1 [
+    (validate.rules).string.pattern = "[^|~]+"
+  ];
+
+  // The LUCI realm that the Account belongs to.
+  //
+  // Realm is used for access control in the Quota Admin API and UI.
+  //
+  //   chromium:realmName
+  //   @internal:<LUCI service-name>
+  string realm = 2 [
+    (validate.rules).string.pattern = "("
+      "(@internal:([a-z0-9\\-_]+|@root|@legacy))"
+      "|"
+      "(([a-z0-9\\-]{1,30}):([a-z0-9_\\.\\-/]{1,400}|@root|@legacy))"
+    ")"
+  ];
+
+  // The ASI for the type of resource managed by this account (e.g. runs, qps,
+  // data_size, etc.)
+  string resource_type = 3 [
+    (validate.rules).string.pattern = "[^|~]+(\\|[^|~]+)*"
+  ];
+
+  // The namespace of the Account (ASI).
+  //
+  // Used by the application to logically separate multiple account groups
+  // within the same realm.
+  //
+  // e.g.
+  //
+  //   cqGroupName
+  //   RPCService.RPCName
+  string namespace = 4 [
+    (validate.rules).string.pattern = "[^|~]+(\\|[^|~]+)*"
+  ];
+
+  // The name of the Account (ASI)
+  //
+  // e.g.
+  //
+  //   account|user:identity
+  //   sharedQuota|sharedAccountName
+  string name = 5 [
+    (validate.rules).string.pattern = "[^|~]+(\\|[^|~]+)*"
+  ];
+}
+
+
+// An Account represents the current state of an account.
+message Account {
+  // The current numeric amount balance.
+  //
+  // NOTE: The odd-looking limits are because the current implementation uses
+  // Lua5.1 (embedded in Redis) for quota accounting, which stores numbers as
+  // doubles (making the maximum safe integer range only 53 bits). It would be
+  // possible to address this limit with some work. If you have a need of an
+  // account balance under/over these thresholds, please let us know.
+  int64 value = 1 [(validate.rules).int64 = {
+    gte: -9007199254740991
+    lte:  9007199254740991
+  }];
+
+  // The timestamp when this entry was last updated.
+  //
+  // This currently only has per-second granularity.
+  google.protobuf.Timestamp last_updated = 2;
+
+  // The timestamp when this entry was last refilled.
+  //
+  // This currently only has per-second granularity.
+  //
+  // This will be <= last_updated, up to a maximium of Policy.refill.every_secs,
+  // and will indicate the effective time of the last refill.
+  //
+  // Unset if last_policy had no refill configuration.
+  google.protobuf.Timestamp last_refill = 3;
+
+  // The last Policy which was used to update this Account (may be unset).
+  PolicyID last_policy = 4;
+}
+
+// NamedAccount represents an AccountID/Account pair.
+message NamedAccount {
+  AccountID id = 1;
+  Account   account = 2;
+}
