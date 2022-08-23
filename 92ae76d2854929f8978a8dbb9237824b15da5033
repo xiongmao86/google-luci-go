@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8f98db1a_d6463d10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 19
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T00:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c253701_f3f401b7",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "730bef95_1c5aff3a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 19
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa6232a_95b1cdcb",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T00:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcfa6737_aa0fe23b",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a67a8ce9_89c7395a",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-08-22T04:10:16Z",
       "side": 1,
       "message": "can be const",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c34275_16d2e6ea",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T00:02:22Z",
+      "side": 1,
+      "message": "Refactored to other impl. therefore just return the filtered split list.",
+      "parentUuid": "a67a8ce9_89c7395a",
       "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5614eab5_851c93ce",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T00:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f1a25da_e1ac6152",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3085f042_bf1cc584",
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d6b648e_88a2ee39",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T00:02:22Z",
+      "side": 1,
+      "message": "Removed for now, will be used in next CL. Forgot to remove as I added it in the first pass attempting to submit the form.",
+      "parentUuid": "3085f042_bf1cc584",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "210faab7_a9d79ad0",
@@ -116,6 +206,24 @@
       "writtenOn": "2022-08-22T04:10:16Z",
       "side": 1,
       "message": "nit: update comment",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3e2cfb5_f29d330a",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T00:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "210faab7_a9d79ad0",
       "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +251,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4375f835_12dc4291",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T00:02:22Z",
+      "side": 1,
+      "message": "Done, will add glob checking in follow up CL when I bring back \"isGlob()\"",
+      "parentUuid": "144394a0_1787407a",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 21
+      },
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e138f001_3f67c2a8",
@@ -156,6 +288,30 @@
       "writtenOn": "2022-08-22T04:10:16Z",
       "side": 1,
       "message": "same here, this can be:\n\n```\n(value) \u003d\u003e splitItemList(value).every((item) \u003d\u003e groupsRe.test(item));\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 6
+      },
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5670011_1013fae4",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T00:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e138f001_3f67c2a8",
       "range": {
         "startLine": 93,
         "startChar": 0,
@@ -236,6 +392,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f69126ce_9633c259",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T00:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f907ba3_f83b01a8",
+      "range": {
+        "startLine": 267,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 38
+      },
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a4ff888_fb1a4e35",
@@ -249,6 +429,24 @@
       "writtenOn": "2022-08-22T04:10:16Z",
       "side": 1,
       "message": "do you need to select this again? isn\u0027t your input param already the element?",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a46c6c1_4191ba28",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T00:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a4ff888_fb1a4e35",
       "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -270,6 +468,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10bcc78b_f2e33ed9",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T00:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84b02eb5_ce6b7811",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ee5a200_b3ad4dbb",
@@ -283,6 +499,24 @@
       "writtenOn": "2022-08-22T04:10:16Z",
       "side": 1,
       "message": "suggest validatorNames instead of validatorCallbacks, otherwise it looks like this is a list of callbacks",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5594ac73_e48a2aac",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T00:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ee5a200_b3ad4dbb",
       "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -304,6 +538,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0352f34_58a71161",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T00:02:22Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "7cc97737_a992cf62",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6236214_7db985db",
@@ -317,6 +569,24 @@
       "writtenOn": "2022-08-22T04:10:16Z",
       "side": 1,
       "message": "this can just be a `.forEach` if you change to a list as suggested above",
+      "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f6cd0a_22cccd30",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 19
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T00:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6236214_7db985db",
       "revId": "92ae76d2854929f8978a8dbb9237824b15da5033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

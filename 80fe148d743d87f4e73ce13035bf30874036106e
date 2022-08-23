@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2c996cc_0448e5c3",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-23T00:02:22Z",
+      "side": 1,
+      "message": "Changed this a bit to be able to pass to the validate function and interop with submit listener, submit already has the object in the fields list whereas at this point this.fields[current] does not exist yet.",
+      "range": {
+        "startLine": 253,
+        "startChar": 6,
+        "endLine": 254,
+        "endChar": 26
+      },
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
