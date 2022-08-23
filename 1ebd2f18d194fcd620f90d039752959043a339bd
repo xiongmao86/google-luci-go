@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d9998612_f3e40b77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-23T21:29:21Z",
+      "side": 1,
+      "message": "Yeah so I watched the effective gerrit video and followed the \"1 cl \u003d 1 branch\" method and figured that multiple commits would resolve to one commit in the CL. Not sure what will happen if I submit this code with multiple commits on the branch, will it merge squash the branch onto main? or just regular merge and bring over all the commits on my branch? \n\nRegardless I will clean this up!",
+      "parentUuid": "15f91d6e_fed6496b",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 43
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "86718e9d_4816ffa7",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -60,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab092724_af3a3cdc",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-23T21:29:21Z",
+      "side": 1,
+      "message": "do you mean modifying the following to be:\n\n```\n// Possible purposes of the token.\nenum Purpose {\n  // The default value. This value is used if purpose is omitted.\n  PURPOSE_UNSPECIFIED \u003d 0;\n  // The token is a build token.\n  BUILD \u003d 1;\n  // The token is a backend task token.\n  TASK \u003d 2;\n  }\n```",
+      "parentUuid": "e6899b02_460bb74d",
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "149df4bd_920f3ea3",
         "filename": "buildbucket/appengine/rpc/common.go",
         "patchSetId": 2
@@ -71,6 +113,24 @@
       "writtenOn": "2022-08-23T21:00:46Z",
       "side": 1,
       "message": "For the new backend token, it should not be in the old format.",
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b344e1_cfb5ecb3",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-23T21:29:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "149df4bd_920f3ea3",
       "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -122,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf5a5b5_182a3cb8",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-23T21:29:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f32fad72_2582c996",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 26
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc743e6f_1dd16565",
@@ -135,6 +219,30 @@
       "writtenOn": "2022-08-23T21:00:46Z",
       "side": 1,
       "message": "I don\u0027t think we need this?",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b394ede_356c722f",
+        "filename": "buildbucket/appengine/rpc/update_build_task_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-23T21:29:21Z",
+      "side": 1,
+      "message": "we\u0027re using this in the next line to define the context\u0027s fake state `ctx :\u003d auth.WithState(memory.Use(context.Background()), s)`. Should I just do something like `s :\u003d \u0026authtest.FakeState{}` for now and keep it empty?",
+      "parentUuid": "dc743e6f_1dd16565",
       "range": {
         "startLine": 50,
         "startChar": 7,
@@ -168,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a00ac35_4f86ed00",
+        "filename": "buildbucket/appengine/rpc/update_build_task_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-23T21:29:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f1e4bc64_3ccf5e43",
+      "range": {
+        "startLine": 66,
+        "startChar": 29,
+        "endLine": 66,
+        "endChar": 40
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c01d5128_a85174e9",
@@ -181,6 +313,30 @@
       "writtenOn": "2022-08-23T21:00:46Z",
       "side": 1,
       "message": "nit: remove trailing space",
+      "range": {
+        "startLine": 41,
+        "startChar": 76,
+        "endLine": 41,
+        "endChar": 77
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc70076b_2d181c35",
+        "filename": "buildbucket/proto.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-23T21:29:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c01d5128_a85174e9",
       "range": {
         "startLine": 41,
         "startChar": 76,
