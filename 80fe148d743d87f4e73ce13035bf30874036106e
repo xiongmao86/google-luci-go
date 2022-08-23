@@ -225,6 +225,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a70e60b6_9b41b488",
+        "filename": "auth_service/services/frontend/templates/pages/groups.html",
+        "patchSetId": 21
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-23T01:09:39Z",
+      "side": 1,
+      "message": "Both, right? Since it\u0027s valid to have an empty members list.",
+      "parentUuid": "6ea2b8a2_d17d8b1f",
+      "revId": "80fe148d743d87f4e73ce13035bf30874036106e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ef113c6e_8fd9f14d",
         "filename": "auth_service/services/frontend/templates/pages/groups.html",
         "patchSetId": 21
