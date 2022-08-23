@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f315d06d_9d5b5810",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-23T14:08:11Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be an int64? in the validateBuildToken function  (https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/common.go;l\u003d291?q\u003dfunc%20validateBuildToken\u0026sq\u003d) the input is of type int64. Also in the builds.proto, id is defined as int64 https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/build.proto;l\u003d131\n\nThe doc (https://docs.google.com/document/d/15Xr-tWunCFOylQFzHXByR2c2ppkTlHR3mATeGLGDvhI/edit#) said to use string but I think we should change it.",
+      "range": {
+        "startLine": 654,
+        "startChar": 2,
+        "endLine": 654,
+        "endChar": 17
+      },
+      "revId": "12304758305b34edb08959fa5a28dea39348d997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
