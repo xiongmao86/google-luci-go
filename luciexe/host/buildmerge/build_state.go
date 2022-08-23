@@ -229,9 +229,9 @@ func newBuildStateTracker(ctx context.Context, merger *Agent, namespace types.St
 
 // finalized is called exactly once when either:
 //
-//  * newBuildStateTracker is called with err != nil
-//  * buildStateTracker.work is fully shut down (this is installed as
-//    dispatcher.Options.DrainedFn)
+//   - newBuildStateTracker is called with err != nil
+//   - buildStateTracker.work is fully shut down (this is installed as
+//     dispatcher.Options.DrainedFn)
 func (t *buildStateTracker) finalize() {
 	t.latestStateMu.Lock()
 	defer t.latestStateMu.Unlock()
@@ -295,6 +295,7 @@ func (t *buildStateTracker) getLatest() *buildState {
 	t.latestStateMu.Lock()
 	defer t.latestStateMu.Unlock()
 	state := *t.latestState
+	state.build = reflectutil.ShallowCopy(state.build).(*bbpb.Build)
 	return &state
 }
 
