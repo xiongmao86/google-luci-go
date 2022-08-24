@@ -117,6 +117,13 @@ type Tryjob struct {
 
 	// UntriggeredReason is the reason why LUCI CV doesn't trigger the Tryjob.
 	UntriggeredReason string `gae:",noindex"`
+
+	// A list of IDs for ancestor Tryjobs where the first ID is the root
+	// Tryjob. Similar to ancestor_ids in BuildBucket Build proto.
+	AncestorIDs []common.TryjobID `gae:",noindex"`
+
+	// A list of IDs for the direct children Tryjobs.
+	ChildrenIDs []common.TryjobID `gae:",noindex"`
 }
 
 // tryjobMap is intended to quickly determine if a given ExternalID is
