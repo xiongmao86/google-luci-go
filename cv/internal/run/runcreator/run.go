@@ -31,6 +31,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/trace"
+	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/cv/internal/changelist"
@@ -228,6 +229,9 @@ func (rb *Creator) createTransactionally(ctx context.Context, clMutator *changel
 	if err := rb.save(ctx, clMutator, pm, rm); err != nil {
 		return nil, err
 	}
+	txndefer.Defer(ctx, func(ctx context.Context) {
+		metricRunCreated.Add(ctx, 1, rb.LUCIProject, rb.ConfigGroupID.Name(), string(rb.Mode))
+	})
 	return rb.run, nil
 }
 
