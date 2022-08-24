@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "554a1095_379bc585",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-24T22:01:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b54ad6e8_07cf9ce0",
+      "range": {
+        "startLine": 222,
+        "startChar": 23,
+        "endLine": 222,
+        "endChar": 29
+      },
+      "revId": "980c7d3023461fe3ad13e3decaf8e0b369108cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e134e66_f3f729d7",
@@ -77,6 +101,54 @@
       "writtenOn": "2022-08-24T21:00:46Z",
       "side": 1,
       "message": "Tryjobs",
+      "range": {
+        "startLine": 233,
+        "startChar": 60,
+        "endLine": 233,
+        "endChar": 68
+      },
+      "revId": "980c7d3023461fe3ad13e3decaf8e0b369108cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc6ed23c_8996e892",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-24T22:01:50Z",
+      "side": 1,
+      "message": "Done - using \"Tryjobs\" because it\u0027s possible for child Tryjobs to trigger multiple Tryjobs.",
+      "parentUuid": "9e134e66_f3f729d7",
+      "range": {
+        "startLine": 233,
+        "startChar": 21,
+        "endLine": 233,
+        "endChar": 29
+      },
+      "revId": "980c7d3023461fe3ad13e3decaf8e0b369108cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebadc778_d0f252c7",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-24T22:01:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a062082_1525a9f9",
       "range": {
         "startLine": 233,
         "startChar": 60,
