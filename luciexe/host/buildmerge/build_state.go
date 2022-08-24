@@ -295,14 +295,6 @@ func (t *buildStateTracker) parseAndSend(data *buffer.Batch) error {
 	return nil
 }
 
-// getLatest returns the current state of the Build. See `buildState`.
-func (t *buildStateTracker) getLatest() *buildState {
-	t.latestStateMu.Lock()
-	defer t.latestStateMu.Unlock()
-	state := *t.latestState
-	return &state
-}
-
 // getLatestBuild returns the Build in the current state.
 //
 // It returns the internal read-only copy of the build to avoid the read/write race.
@@ -328,7 +320,10 @@ func (t *buildStateTracker) GetFinal() *buildState {
 	if t.work.DrainC != nil {
 		<-t.work.DrainC
 	}
-	return t.getLatest()
+	t.latestStateMu.Lock()
+	defer t.latestStateMu.Unlock()
+	state := *t.latestState
+	return &state
 }
 
 // This implements the bundler.StreamChunkCallback callback function.

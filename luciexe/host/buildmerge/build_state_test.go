@@ -94,7 +94,7 @@ func TestBuildState(t *testing.T) {
 			bs := newBuildStateTracker(ctx, merger, "ns/", false, errors.New("nope"))
 			wait() // for final build
 			So(bs.workClosed, ShouldBeTrue)
-			assertStateEqual(bs.getLatest(), &buildState{
+			assertStateEqual(bs.GetFinal(), &buildState{
 				build: &bbpb.Build{
 					SummaryMarkdown: "\n\nError in build protocol: nope",
 					Status:          bbpb.Status_INFRA_FAILURE,
@@ -211,28 +211,26 @@ func TestBuildState(t *testing.T) {
 				}))
 				wait()
 
-				assertStateEqual(bs.getLatest(), &buildState{
-					build: &bbpb.Build{
-						SummaryMarkdown: "some stuff",
-						Steps: []*bbpb.Step{
-							{Name: "Parent"},
-							{Name: "Parent|Child"},
-							{
-								Name: "Parent|Merge",
-								Logs: []*bbpb.Log{},
-								MergeBuild: &bbpb.Step_MergeBuild{
-									FromLogdogStream: "url://ns/Parent/Merge/build.proto",
-								},
+				So(bs.getLatestBuild(), ShouldResembleProto, &bbpb.Build{
+					SummaryMarkdown: "some stuff",
+					Steps: []*bbpb.Step{
+						{Name: "Parent"},
+						{Name: "Parent|Child"},
+						{
+							Name: "Parent|Merge",
+							Logs: []*bbpb.Log{},
+							MergeBuild: &bbpb.Step_MergeBuild{
+								FromLogdogStream: "url://ns/Parent/Merge/build.proto",
 							},
 						},
-						UpdateTime: now,
-						Output: &bbpb.Build_Output{
-							Logs: []*bbpb.Log{{
-								Name:    "stderr",
-								Url:     "url://ns/stderr",
-								ViewUrl: "view://ns/stderr",
-							}},
-						},
+					},
+					UpdateTime: now,
+					Output: &bbpb.Build_Output{
+						Logs: []*bbpb.Log{{
+							Name:    "stderr",
+							Url:     "url://ns/stderr",
+							ViewUrl: "view://ns/stderr",
+						}},
 					},
 				})
 
@@ -387,39 +385,37 @@ func TestBuildState(t *testing.T) {
 				}))
 				wait()
 
-				assertStateEqual(bs.getLatest(), &buildState{
-					build: &bbpb.Build{
-						Steps: []*bbpb.Step{
-							{
-								Name: "hi",
-								Logs: []*bbpb.Log{{
-									Name:    "foo",
-									Url:     "url://ns/log/foo",
-									ViewUrl: "view://ns/log/foo",
-								}},
-							},
-							{
-								Name: "heyo",
-								Logs: []*bbpb.Log{{
-									Name:    "bar",
-									Url:     "url://another_ns/log/bar",
-									ViewUrl: "view://another_ns/log/bar",
-								}},
-							},
+				So(bs.getLatestBuild(), ShouldResembleProto, &bbpb.Build{
+					Steps: []*bbpb.Step{
+						{
+							Name: "hi",
+							Logs: []*bbpb.Log{{
+								Name:    "foo",
+								Url:     "url://ns/log/foo",
+								ViewUrl: "view://ns/log/foo",
+							}},
 						},
-						UpdateTime: now,
-						Output: &bbpb.Build_Output{
-							Logs: []*bbpb.Log{
-								{
-									Name:    "stderr",
-									Url:     "url://ns/stderr",
-									ViewUrl: "view://ns/stderr",
-								},
-								{
-									Name:    "another stderr",
-									Url:     "url://another_ns/stderr",
-									ViewUrl: "view://another_ns/stderr",
-								},
+						{
+							Name: "heyo",
+							Logs: []*bbpb.Log{{
+								Name:    "bar",
+								Url:     "url://another_ns/log/bar",
+								ViewUrl: "view://another_ns/log/bar",
+							}},
+						},
+					},
+					UpdateTime: now,
+					Output: &bbpb.Build_Output{
+						Logs: []*bbpb.Log{
+							{
+								Name:    "stderr",
+								Url:     "url://ns/stderr",
+								ViewUrl: "view://ns/stderr",
+							},
+							{
+								Name:    "another stderr",
+								Url:     "url://another_ns/stderr",
+								ViewUrl: "view://another_ns/stderr",
 							},
 						},
 					},
