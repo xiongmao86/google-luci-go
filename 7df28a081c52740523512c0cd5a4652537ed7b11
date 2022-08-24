@@ -33,6 +33,24 @@
       "message": "can this be removed? or is it still used?",
       "revId": "7df28a081c52740523512c0cd5a4652537ed7b11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ebbaf2a_635e340a",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-24T18:13:28Z",
+      "side": 1,
+      "message": "The only remaining usage is in GetFinal, so I inlined it.",
+      "parentUuid": "287d1571_b9452d2c",
+      "revId": "7df28a081c52740523512c0cd5a4652537ed7b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

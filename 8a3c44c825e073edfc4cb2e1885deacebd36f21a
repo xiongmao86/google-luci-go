@@ -224,6 +224,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5cbd230_7312be38",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-24T18:13:28Z",
+      "side": 1,
+      "message": "Ah got it, haha. Done.",
+      "parentUuid": "41364f9e_c93ec52e",
+      "revId": "8a3c44c825e073edfc4cb2e1885deacebd36f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9a8428f_ed317853",
