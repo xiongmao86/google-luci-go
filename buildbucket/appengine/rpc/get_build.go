@@ -118,5 +118,7 @@ func (*Builds) GetBuild(ctx context.Context, req *pb.GetBuildRequest) (*pb.Build
 		return nil, err
 	}
 
-	return bld.ToProto(ctx, m)
+	return bld.ToProto(ctx, m, func(b *pb.Build) error {
+		return perm.RedactBuild(ctx, nil, b)
+	})
 }

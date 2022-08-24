@@ -150,7 +150,7 @@ func HasInBucket(ctx context.Context, perm realms.Permission, project, bucket st
 		return nil
 	}
 
-	// For compatibility with legacy ALCs, administrators have implicit access to
+	// For compatibility with legacy ACLs, administrators have implicit access to
 	// everything. Log when this rule is invoked, since it's surprising and it
 	// something we might want to get rid of after everything is migrated to
 	// Realms.
@@ -237,4 +237,82 @@ func BucketsByPerm(ctx context.Context, p realms.Permission, project string) (bu
 // CanUpdateBuild returns whether the caller has a permission to update builds.
 func CanUpdateBuild(ctx context.Context) (bool, error) {
 	return auth.IsMember(ctx, UpdateBuildAllowedUsers)
+}
+
+// hasInBuilderBoolean is a wrapper around HasInBuilder that handles denied/not-found errors
+// and returns false instead of an error in those cases.
+func hasInBuilderBoolean(ctx context.Context, p realms.Permission, builderID *pb.BuilderID) (bool, error) {
+	err := HasInBuilder(ctx, p, builderID)
+	if err == nil {
+		return true, nil
+	}
+	status, ok := appstatus.Get(err)
+	if ok && (status.Code() == codes.PermissionDenied || status.Code() == codes.NotFound) {
+		return false, nil
+	}
+	return false, err
+}
+
+// getCachedPerm is a simple caching wrapper to check whether the user has a permission in
+// a given bucket cache (map of bucket names to broadest Build read permission).
+//
+// Note that this method assumes the user has at least bbperms.BuildsList: this should be checked
+// upfront by the RPC handler.
+func getCachedPerm(ctx context.Context, bucketPermCache map[string]realms.Permission, builderID *pb.BuilderID) (realms.Permission, error) {
+	qualifiedBucket := protoutil.FormatBucketID(builderID.GetProject(), builderID.GetBucket())
+	_, cached := bucketPermCache[qualifiedBucket]
+	if !cached {
+		hasGetAccess, err := hasInBuilderBoolean(ctx, bbperms.BuildsGet, builderID)
+		if err != nil {
+			return realms.Permission{}, err
+		}
+		if hasGetAccess {
+			bucketPermCache[qualifiedBucket] = bbperms.BuildsGet
+		} else {
+			hasGetLimitedAccess, err := hasInBuilderBoolean(ctx, bbperms.BuildsGetLimited, builderID)
+			if err != nil {
+				return realms.Permission{}, err
+			}
+			if hasGetLimitedAccess {
+				bucketPermCache[qualifiedBucket] = bbperms.BuildsGetLimited
+			} else {
+				bucketPermCache[qualifiedBucket] = bbperms.BuildsList
+			}
+		}
+	}
+	return bucketPermCache[qualifiedBucket], nil
+}
+
+// RedactBuild redacts fields from the given build based on whether the user has
+// appropriate permissions to see those fields.
+// The relevant permissions are:
+//   bbperms.BuildsGet: can see all fields
+//   bbperms.BuildsGetLimited: can see a limited set of fields excluding detailed builder output
+//   bbperms.BuildsList: can see only basic fields required to list builds
+//
+// Note that this method assumes the user has at least bbperms.BuildsList: this should be checked
+// upfront by the RPC handler.
+// For efficiency, the caller may optionally supply a bucket cache (map of bucket names to broadest Build read permission).
+func RedactBuild(ctx context.Context, bucketPermCache map[string]realms.Permission, build *pb.Build) error {
+	if bucketPermCache == nil {
+		bucketPermCache = make(map[string]realms.Permission)
+	}
+	builderID := build.GetBuilder()
+	broadestPerm, err := getCachedPerm(ctx, bucketPermCache, builderID)
+	if err != nil {
+		return err
+	}
+	var redactionMask *model.BuildMask
+	switch broadestPerm {
+	case bbperms.BuildsGet:
+		return nil
+	case bbperms.BuildsGetLimited:
+		redactionMask = model.GetLimitedBuildMask
+	case bbperms.BuildsList:
+		redactionMask = model.ListOnlyBuildMask
+	}
+	if err := redactionMask.Trim(build); err != nil {
+		return err
+	}
+	return nil
 }
