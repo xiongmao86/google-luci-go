@@ -366,6 +366,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8472cf04_cde902fc",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-24T19:09:26Z",
+      "side": 1,
+      "message": "SGTM thanks!",
+      "parentUuid": "6dae197b_b2135cf6",
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e335167d_54b68e4f",
