@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "149cf5bf_a7555f03",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-24T01:09:42Z",
+      "side": 1,
+      "message": "oh... yeah",
+      "parentUuid": "ced453ef_09befa8d",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 13
+      },
+      "revId": "8a3c44c825e073edfc4cb2e1885deacebd36f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d30e287_0aba77fd",
@@ -178,6 +202,24 @@
       "side": 1,
       "message": "Could you elaborate?",
       "parentUuid": "51020081_fbccfe8f",
+      "revId": "8a3c44c825e073edfc4cb2e1885deacebd36f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41364f9e_c93ec52e",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-24T01:09:42Z",
+      "side": 1,
+      "message": "bytes.NewReader, instead of bytes.NewBuffer... I just now saw zlib.NewReader which is obviously confusing 😄",
+      "parentUuid": "9e73536b_cf74e46d",
       "revId": "8a3c44c825e073edfc4cb2e1885deacebd36f21a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

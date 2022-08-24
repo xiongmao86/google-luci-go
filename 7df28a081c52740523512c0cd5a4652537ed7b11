@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36d2581_8c721d1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-24T01:09:42Z",
+      "side": 1,
+      "message": "lgtm, assuming that getlatest is deleted or made safe",
+      "revId": "7df28a081c52740523512c0cd5a4652537ed7b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287d1571_b9452d2c",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-24T01:09:42Z",
+      "side": 1,
+      "message": "can this be removed? or is it still used?",
+      "revId": "7df28a081c52740523512c0cd5a4652537ed7b11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
