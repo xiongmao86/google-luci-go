@@ -33,6 +33,24 @@
       "message": "I think you don\u0027t actually need the lock though, since DrainC is finished, which means nothing else can write to this?\n\nDo we actually need to return state, or could we just return the final Build?",
       "revId": "a55d7c88b2f6a95012e5d005f6fd5a57842a1b3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a59afc6_6a5e605a",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-24T19:16:30Z",
+      "side": 1,
+      "message": "The only real usage right now is https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/luciexe/host/buildmerge/agent.go;l\u003d265;drc\u003dbca9347a514704bb61de08192f560d47738d52f7 and it doesn\u0027t check the returned state.\n\nWe have some usages in tests that check the returned state\u0027s builds and closed/final though.\n\nI\u0027ll directly return t.latestState here",
+      "parentUuid": "4c5b108a_84379b3e",
+      "revId": "a55d7c88b2f6a95012e5d005f6fd5a57842a1b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
