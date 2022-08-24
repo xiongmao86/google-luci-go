@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "a55d7c88b2f6a95012e5d005f6fd5a57842a1b3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c5b108a_84379b3e",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-24T19:08:03Z",
+      "side": 1,
+      "message": "I think you don\u0027t actually need the lock though, since DrainC is finished, which means nothing else can write to this?\n\nDo we actually need to return state, or could we just return the final Build?",
+      "revId": "a55d7c88b2f6a95012e5d005f6fd5a57842a1b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
