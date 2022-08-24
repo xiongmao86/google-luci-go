@@ -16,6 +16,75 @@
       "message": "Per the implementation notes doc, it seems like we may also want to add a children field to Requirement, though that could be done in a separate CL?",
       "revId": "980c7d3023461fe3ad13e3decaf8e0b369108cca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54ad6e8_07cf9ce0",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-24T21:00:46Z",
+      "side": 1,
+      "message": "in the",
+      "range": {
+        "startLine": 222,
+        "startChar": 23,
+        "endLine": 222,
+        "endChar": 29
+      },
+      "revId": "980c7d3023461fe3ad13e3decaf8e0b369108cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e134e66_f3f729d7",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-24T21:00:46Z",
+      "side": 1,
+      "message": "Tryjob",
+      "range": {
+        "startLine": 233,
+        "startChar": 21,
+        "endLine": 233,
+        "endChar": 29
+      },
+      "revId": "980c7d3023461fe3ad13e3decaf8e0b369108cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a062082_1525a9f9",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-24T21:00:46Z",
+      "side": 1,
+      "message": "Tryjobs",
+      "range": {
+        "startLine": 233,
+        "startChar": 60,
+        "endLine": 233,
+        "endChar": 68
+      },
+      "revId": "980c7d3023461fe3ad13e3decaf8e0b369108cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
