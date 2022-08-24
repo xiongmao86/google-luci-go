@@ -24,6 +24,14 @@ import (
 )
 
 var (
+	metricStarted = metric.NewCounter(
+		"cv/runs/started",
+		"Count of the started Runs",
+		nil,
+		field.String("project"),
+		field.String("config_group"),
+		field.String("mode"),
+	)
 	metricPickupLatencyS = metric.NewCumulativeDistribution(
 		"cv/pickup/latency",
 		"Time between triggering CV and when CV processing actually starts",
