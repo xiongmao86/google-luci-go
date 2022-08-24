@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba952d9c_a9892e81",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-24T04:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4197497a_8d592ce4",
+      "revId": "12b14b19ac3e28b5d80ccd7c3db42e0ae126e424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23d21bdf_153935bd",
@@ -58,6 +76,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1d29c9_9538a5ff",
+        "filename": "buildbucket/appengine/rpc/search_builds.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-24T04:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b2ec010_40e345d2",
+      "revId": "12b14b19ac3e28b5d80ccd7c3db42e0ae126e424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85abd7f6_8a3fb42d",
+        "filename": "buildbucket/appengine/rpc/search_builds.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-24T04:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23d21bdf_153935bd",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 18
+      },
+      "revId": "12b14b19ac3e28b5d80ccd7c3db42e0ae126e424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06c6ecf4_59efd86b",
@@ -71,6 +131,30 @@
       "writtenOn": "2022-08-23T17:38:30Z",
       "side": 1,
       "message": "This will make two relatively expensive datastore.GetAll queries in a row.\n\nIt would be better to just use perm.HasInBucket lazily in the loop below, caching the result of the check in a local map.\n\nIf for some reason we still need to prefilter all buckets, then BucketsByPerm needs to be refactored somehow to allow making only one datastore.GetAll query, not two. Or to put caching in front of it.",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 2
+      },
+      "revId": "12b14b19ac3e28b5d80ccd7c3db42e0ae126e424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "292d94e7_ae0e2550",
+        "filename": "buildbucket/appengine/rpc/search_builds.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-24T04:08:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06c6ecf4_59efd86b",
       "range": {
         "startLine": 166,
         "startChar": 0,
@@ -118,6 +202,30 @@
       "side": 1,
       "message": "actually on second thought; since we\u0027re scanning buckets anyway, can we just restrict searches to only the fields listed in the masks?",
       "parentUuid": "6392c8b1_0334830f",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 43
+      },
+      "revId": "12b14b19ac3e28b5d80ccd7c3db42e0ae126e424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ac6e7e_45d96737",
+        "filename": "buildbucket/appengine/rpc/search_builds.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-24T04:08:27Z",
+      "side": 1,
+      "message": "if a user sends a search request on fields they can\u0027t see, do you think it\u0027s better to return an error or just to ignore the predicate for that field? Ignoring predicates seems like it might make result sets larger and less useful (and it\u0027s more complex to implement), so I\u0027m leaning towards an error. Thoughts?",
+      "parentUuid": "43b07787_86ceca04",
       "range": {
         "startLine": 179,
         "startChar": 1,
