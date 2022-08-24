@@ -350,6 +350,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6dae197b_b2135cf6",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-24T19:07:37Z",
+      "side": 1,
+      "message": "Yeah that should be fine, since we should not have any build token in old format by now.",
+      "parentUuid": "6a464dfc_a5e96711",
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e335167d_54b68e4f",
         "filename": "buildbucket/appengine/rpc/update_build_task.go",
         "patchSetId": 2
