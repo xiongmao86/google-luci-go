@@ -345,6 +345,9 @@ func TestRunBuilder(t *testing.T) {
 			So(entries, ShouldHaveLength, 1)
 			So(entries[0].GetCreated().GetConfigGroupId(), ShouldResemble, string(expectedRun.ConfigGroupID))
 
+			// Created metric is sent.
+			So(ct.TSMonSentValue(ctx, metricRunCreated, lProject, "cq-group", string(run.DryRun)), ShouldEqual, 1)
+
 			// Both PM and RM must be notified about new Run.
 			pmtest.AssertInEventbox(ctx, lProject, &prjpb.Event{Event: &prjpb.Event_RunCreated{RunCreated: &prjpb.RunCreated{
 				RunId: string(r.ID),
