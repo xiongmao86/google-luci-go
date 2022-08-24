@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5dba32c_72736170",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-24T18:41:50Z",
+      "side": 1,
+      "message": "Per the implementation notes doc, it seems like we may also want to add a children field to Requirement, though that could be done in a separate CL?",
+      "revId": "980c7d3023461fe3ad13e3decaf8e0b369108cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
