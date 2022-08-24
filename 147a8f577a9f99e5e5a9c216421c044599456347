@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d97983_c656f795",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-08-24T18:11:12Z",
+      "side": 1,
+      "message": "Is the permissions change to main.go necessary?",
+      "revId": "147a8f577a9f99e5e5a9c216421c044599456347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77bb0292_d2e5d4df",
+        "filename": "lucicfg/cli/cmds/fmt/LucicfgFmtConfig.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-08-24T18:11:12Z",
+      "side": 1,
+      "message": "The file should have a copyright header at the top.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "147a8f577a9f99e5e5a9c216421c044599456347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f829ff_a710901a",
+        "filename": "lucicfg/cli/cmds/fmt/LucicfgFmtConfig.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-08-24T18:11:12Z",
+      "side": 1,
+      "message": "random doesn\u0027t seem like an appropriate package here.",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 15
+      },
+      "revId": "147a8f577a9f99e5e5a9c216421c044599456347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f77761f8_6b26dbef",
+        "filename": "lucicfg/cli/cmds/fmt/LucicfgFmtConfig.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-08-24T18:11:12Z",
+      "side": 1,
+      "message": "This seems odd, I don\u0027t see anything in the protobuf guide for go that indicates this is supported: https://developers.google.com/protocol-buffers/docs/reference/go-generated#package\n\nI would expect this to be \"go.chromium.org/luci/lucicfg/cli/cmds/fmt\"",
+      "range": {
+        "startLine": 4,
+        "startChar": 20,
+        "endLine": 4,
+        "endChar": 24
+      },
+      "revId": "147a8f577a9f99e5e5a9c216421c044599456347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
