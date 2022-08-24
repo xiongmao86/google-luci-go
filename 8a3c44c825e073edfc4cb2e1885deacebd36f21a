@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3977bb8_fb278573",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-24T00:35:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d061cea_be890252",
+      "revId": "8a3c44c825e073edfc4cb2e1885deacebd36f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1342c0ac_9fbf53e2",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-08-23T19:21:25Z",
       "side": 1,
       "message": "when could this be nil if state.build wasn\u0027t populated before?",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 100,
+        "endChar": 13
+      },
+      "revId": "8a3c44c825e073edfc4cb2e1885deacebd36f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ced453ef_09befa8d",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-24T00:35:52Z",
+      "side": 1,
+      "message": "I think when it fails to parse the first build update?",
+      "parentUuid": "1342c0ac_9fbf53e2",
       "range": {
         "startLine": 100,
         "startChar": 5,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6befd9c0_0e485d69",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-24T00:35:52Z",
+      "side": 1,
+      "message": "N/A",
+      "parentUuid": "8d30e287_0aba77fd",
+      "range": {
+        "startLine": 104,
+        "startChar": 39,
+        "endLine": 104,
+        "endChar": 50
+      },
+      "revId": "8a3c44c825e073edfc4cb2e1885deacebd36f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51020081_fbccfe8f",
@@ -100,6 +166,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e73536b_cf74e46d",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-24T00:35:52Z",
+      "side": 1,
+      "message": "Could you elaborate?",
+      "parentUuid": "51020081_fbccfe8f",
+      "revId": "8a3c44c825e073edfc4cb2e1885deacebd36f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9a8428f_ed317853",
         "filename": "luciexe/host/buildmerge/build_state.go",
         "patchSetId": 3
@@ -111,6 +195,24 @@
       "writtenOn": "2022-08-23T19:21:25Z",
       "side": 1,
       "message": "let\u0027s update UpdateTime here",
+      "revId": "8a3c44c825e073edfc4cb2e1885deacebd36f21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e42ed3d4_aa95ef00",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-24T00:35:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9a8428f_ed317853",
       "revId": "8a3c44c825e073edfc4cb2e1885deacebd36f21a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
