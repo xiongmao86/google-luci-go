@@ -20,6 +20,7 @@ import (
 	"strings"
 	"time"
 
+	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/errors"
@@ -88,10 +89,134 @@ type runStage struct {
 }
 
 func (rs *runStage) stageNewRunsFrom(ctx context.Context, clid int64, info *clInfo) ([]*runcreator.Creator, time.Time, error) {
-	// Only start with ready CLs. Non-ready ones can't form new Runs anyway.
-	if !info.cqReady {
+	if !info.cqReady && !info.nprReady {
 		return nil, time.Time{}, nil
 	}
+	var runs []*runcreator.Creator
+	var retTime time.Time
+	if info.cqReady {
+		switch cqRuns, t, err := rs.stageNewCQVoteRunsFrom(ctx, clid, info); {
+		case err != nil:
+			return cqRuns, t, err
+		case len(cqRuns) > 0:
+			runs = append(runs, cqRuns...)
+			fallthrough
+		default:
+			retTime = t
+		}
+	}
+	if info.nprReady {
+		switch nprRuns, t, err := rs.stageNewPatchsetRunsFrom(ctx, clid, info); {
+		case err != nil:
+			return nprRuns, t, err
+		case len(nprRuns) > 0:
+			runs = append(runs, nprRuns...)
+			fallthrough
+		default:
+			switch {
+			case retTime.IsZero():
+				retTime = t
+			case !t.IsZero() && retTime.After(t):
+				retTime = t
+			}
+		}
+	}
+	return runs, retTime, nil
+}
+func (rs *runStage) stageNewPatchsetRunsFrom(ctx context.Context, clid int64, info *clInfo) ([]*runcreator.Creator, time.Time, error) {
+	var incompleteRuns common.RunIDs
+	for _, ri := range info.runIndexes {
+		pr := rs.c.Pruns[ri]
+		if pr.GetMode() == string(run.NewPatchsetRun) {
+			// There is a newPatchsetRun associated with this CL already.
+			// Either it is working on the current patchset, in which case we
+			// don't have to create a new run; or it is working on an old
+			// patchset and should be getting purged soon, in which case we
+			// need to wait.
+			return nil, time.Time{}, nil
+		} else {
+			incompleteRuns = append(incompleteRuns, common.RunID(pr.Id))
+		}
+	}
+	cgIndex := info.pcl.GetConfigGroupIndexes()[0]
+	cg := rs.pm.ConfigGroup(cgIndex)
+	cl := &changelist.CL{ID: common.CLID(clid)}
+	if err := datastore.Get(ctx, cl); err != nil {
+		return nil, time.Time{}, errors.Annotate(err, "failed to load CL").Tag(transient.Tag).Err()
+	}
+
+	exp, act := info.pcl.GetEversion(), cl.EVersion
+	if exp != act {
+		return nil, time.Time{}, errors.Annotate(itriager.ErrOutdatedPMState, "CL %d EVersion changed %d => %d", cl.ID, exp, act).Err()
+	}
+
+	trigger := info.pcl.GetTriggers().GetNewPatchsetRunTrigger()
+	// TODO: Consider using the CL owner and not the patch uploader as the owner
+	// of the Run.
+	// The risk is that if A is allowed to trigger builds on secret_builder when
+	// B is not, and B is allowed to upload patchsets to A's CLs. Then B could
+	// circumvent their builder-triggering restriction by uploading a patch to
+	// A's CL.
+	owner := trigger.GetEmail()
+	if owner == "" {
+		panic(fmt.Errorf("new patchset upload trigger %q is missing a user email", trigger))
+	}
+	ownerID, err := identity.MakeIdentity(fmt.Sprintf("user:%s", owner))
+	if err != nil {
+		return nil, time.Time{}, err
+	}
+	rc := &runcreator.Creator{
+		ConfigGroupID:            cg.ID,
+		LUCIProject:              cg.ProjectString(),
+		Mode:                     run.Mode(trigger.GetMode()),
+		CreateTime:               trigger.GetTime().AsTime(),
+		Owner:                    ownerID,
+		Options:                  run.ExtractOptions(cl.Snapshot),
+		ExpectedIncompleteRunIDs: incompleteRuns,
+		OperationID:              fmt.Sprintf("PM-%d", mathrand.Int63(ctx)),
+		InputCLs: []runcreator.CL{{
+			ID:               common.CLID(info.pcl.GetClid()),
+			ExpectedEVersion: info.pcl.GetEversion(),
+			TriggerInfo:      trigger,
+			Snapshot:         cl.Snapshot,
+		}},
+	}
+
+	// Check if Run about to be created already exists in order to detect avoid
+	// infinite retries if CL triggers are somehow re-used.
+	existing := run.Run{ID: rc.ExpectedRunID()}
+	switch err := datastore.Get(ctx, &existing); {
+	case err == datastore.ErrNoSuchEntity:
+		// This is the expected case.
+		// NOTE: actual creation may still fail due to a race, and that's fine.
+		return []*runcreator.Creator{rc}, time.Time{}, nil
+	case err != nil:
+		return nil, time.Time{}, errors.Annotate(err, "failed to check for existing Run %q", existing.ID).Tag(transient.Tag).Err()
+	case !run.IsEnded(existing.Status):
+		// The Run already exists. Most likely another triager called from another
+		// TQ was first. Check again in a few seconds, at which point PM should
+		// incorporate existing Run into its state.
+		logging.Warningf(ctx, "Run %q already exists. If this warning persists, there is a bug in PM which appears to not see this Run", existing.ID)
+		return nil, clock.Now(ctx).Add(5 * time.Second), nil
+	default:
+		since := clock.Since(ctx, existing.EndTime)
+		if since < time.Minute {
+			logging.Warningf(ctx, "Recently finalized Run %q already exists, will check later", existing.ID)
+			return nil, existing.EndTime.Add(time.Minute), nil
+		}
+		logging.Warningf(ctx, "Run %q already exists, finalized %s ago; will purge CLs with reused triggers", existing.ID, since)
+		info.addPurgeReason(info.pcl.Triggers.GetCqVoteTrigger(), &changelist.CLError{
+			Kind: &changelist.CLError_ReusedTrigger_{
+				ReusedTrigger: &changelist.CLError_ReusedTrigger{
+					Run: string(existing.ID),
+				}},
+		})
+	}
+	return nil, time.Time{}, nil
+}
+
+func (rs *runStage) stageNewCQVoteRunsFrom(ctx context.Context, clid int64, info *clInfo) ([]*runcreator.Creator, time.Time, error) {
+	// Only start with ready CLs. Non-ready ones can't form new Runs anyway.
 
 	if !rs.markVisited(clid) {
 		return nil, time.Time{}, nil

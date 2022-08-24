@@ -197,6 +197,21 @@ func TestTriage(t *testing.T) {
 				So(res.CLsToPurge, ShouldHaveLength, 1)
 				So(res.RunsToCreate, ShouldBeEmpty)
 			})
+			Convey("singular group, does not affect NPR", func() {
+				_, pcl := putPCL(33, nprIdx, run.DryRun, ct.Clock.Now())
+				pm.pb.Pcls[0] = pcl
+				pcl.PurgeReasons = []*prjpb.PurgeReason{{
+					ClError: &changelist.CLError{
+						Kind: &changelist.CLError_SelfCqDepend{},
+					},
+					ApplyTo: &prjpb.PurgeReason_Triggers{Triggers: dryRun(ct.Clock.Now())},
+				}}
+				res := mustTriage(oldC)
+				So(res.NewValue, ShouldResembleProto, markTriaged(oldC))
+				So(res.CLsToPurge, ShouldHaveLength, 1)
+				So(res.RunsToCreate, ShouldHaveLength, 1)
+				So(res.RunsToCreate[0].Mode, ShouldEqual, run.NewPatchsetRun)
+			})
 			Convey("singular group, purge NPR trigger and let dry run continue", func() {
 				_, pcl := putPCL(33, nprIdx, run.DryRun, ct.Clock.Now())
 				pm.pb.Pcls[0] = pcl
@@ -292,6 +307,66 @@ func TestTriage(t *testing.T) {
 		})
 
 		Convey("Creates Runs", func() {
+			Convey("CQVote and NPR triggers", func() {
+				_, pcl := putPCL(33, nprIdx, run.DryRun, ct.Clock.Now())
+				pm.pb.Pcls = []*prjpb.PCL{pcl}
+				oldC := &prjpb.Component{Clids: []int64{33}, TriageRequired: true}
+				res := mustTriage(oldC)
+				So(res.NewValue, ShouldResembleProto, markTriaged(oldC))
+				So(res.CLsToPurge, ShouldBeEmpty)
+				So(res.RunsToCreate, ShouldHaveLength, 2)
+				rc := res.RunsToCreate[0]
+				So(rc.ConfigGroupID.Name(), ShouldResemble, "newPatchsetRun")
+				So(rc.Mode, ShouldResemble, run.DryRun)
+				So(rc.InputCLs, ShouldHaveLength, 1)
+				rc = res.RunsToCreate[1]
+				So(rc.InputCLs[0].ID, ShouldEqual, 33)
+				So(rc.ConfigGroupID.Name(), ShouldResemble, "newPatchsetRun")
+				So(rc.Mode, ShouldResemble, run.NewPatchsetRun)
+				So(rc.InputCLs, ShouldHaveLength, 1)
+				So(rc.InputCLs[0].ID, ShouldEqual, 33)
+			})
+			Convey("NPR Only", func() {
+				Convey("OK", func() {
+					var pcl *prjpb.PCL
+					_, pcl = putPCL(33, nprIdx, run.NewPatchsetRun, ct.Clock.Now())
+
+					pm.pb.Pcls = []*prjpb.PCL{pcl}
+					oldC := &prjpb.Component{Clids: []int64{33}, TriageRequired: true}
+					res := mustTriage(oldC)
+					So(res.NewValue, ShouldResembleProto, markTriaged(oldC))
+					So(res.CLsToPurge, ShouldBeEmpty)
+					So(res.RunsToCreate, ShouldHaveLength, 1)
+					rc := res.RunsToCreate[0]
+					So(rc.ConfigGroupID.Name(), ShouldResemble, "newPatchsetRun")
+					So(rc.Mode, ShouldResemble, run.NewPatchsetRun)
+					So(rc.InputCLs, ShouldHaveLength, 1)
+					So(rc.InputCLs[0].ID, ShouldEqual, 33)
+				})
+
+				Convey("Noop when Run already exists", func() {
+					var pcl *prjpb.PCL
+					_, pcl = putPCL(33, nprIdx, run.NewPatchsetRun, ct.Clock.Now())
+
+					pm.pb.Pcls = []*prjpb.PCL{pcl}
+					oldC := &prjpb.Component{Clids: []int64{33}, TriageRequired: true, Pruns: makePrunsWithMode(run.NewPatchsetRun, "run-id", 33)}
+					res := mustTriage(oldC)
+					So(res.NewValue, ShouldResembleProto, markTriaged(oldC))
+					So(res.CLsToPurge, ShouldBeEmpty)
+					So(res.RunsToCreate, ShouldBeEmpty)
+				})
+
+				Convey("EVersion mismatch is an ErrOutdatedPMState", func() {
+					cl, pcl := putPCL(33, nprIdx, run.NewPatchsetRun, ct.Clock.Now())
+					cl.EVersion = 2
+					So(datastore.Put(ctx, cl), ShouldBeNil)
+					pm.pb.Pcls = []*prjpb.PCL{pcl}
+					err := failTriage(&prjpb.Component{Clids: []int64{33}, TriageRequired: true})
+					So(itriager.IsErrOutdatedPMState(err), ShouldBeTrue)
+					So(err, ShouldErrLike, "EVersion changed 1 => 2")
+				})
+
+			})
 			Convey("Singular", func() {
 				Convey("OK", func() {
 					_, pcl := putPCL(33, singIdx, run.DryRun, ct.Clock.Now())
