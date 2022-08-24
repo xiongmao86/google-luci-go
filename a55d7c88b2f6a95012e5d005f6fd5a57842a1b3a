@@ -51,6 +51,24 @@
       "parentUuid": "4c5b108a_84379b3e",
       "revId": "a55d7c88b2f6a95012e5d005f6fd5a57842a1b3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecf85ff6_afa3298d",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-24T20:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a59afc6_6a5e605a",
+      "revId": "a55d7c88b2f6a95012e5d005f6fd5a57842a1b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
