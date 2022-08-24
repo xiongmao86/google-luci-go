@@ -65,6 +65,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a6d550d_94a9d51f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-24T16:36:01Z",
+      "side": 1,
+      "message": "thanks for the comments!",
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6899b02_460bb74d",
@@ -212,6 +229,72 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f30d691_7b3be819",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-24T16:36:01Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b154837e_2c6f54c6",
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f24974_46d4e55c",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-24T16:36:01Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "4fa7c9a8_e28430eb",
+      "range": {
+        "startLine": 292,
+        "startChar": 40,
+        "endLine": 292,
+        "endChar": 49
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c76d59f_b21d1453",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-24T16:36:01Z",
+      "side": 1,
+      "message": "Will do!",
+      "parentUuid": "175f700f_ec4b0ad9",
+      "range": {
+        "startLine": 292,
+        "startChar": 70,
+        "endLine": 292,
+        "endChar": 79
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "149df4bd_920f3ea3",
@@ -260,6 +343,30 @@
       "writtenOn": "2022-08-23T23:53:30Z",
       "side": 1,
       "message": "No need to validate this. The build is the returned value from validateBuildTaskToken. And that\u0027s from our datastore. We can always trust it that the value.",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9327f548_abc4e3d5",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-24T16:36:01Z",
+      "side": 1,
+      "message": "See my other comment for this whole block of code, but yes will remove it.",
+      "parentUuid": "e335167d_54b68e4f",
       "range": {
         "startLine": 32,
         "startChar": 1,
@@ -412,6 +519,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f95920a4_819c5d7f",
+        "filename": "buildbucket/appengine/rpc/update_build_task_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-24T16:36:01Z",
+      "side": 1,
+      "message": "will do!",
+      "parentUuid": "1237f772_e77ea634",
+      "range": {
+        "startLine": 50,
+        "startChar": 7,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1e4bc64_3ccf5e43",
@@ -472,6 +603,30 @@
       "writtenOn": "2022-08-23T23:53:30Z",
       "side": 1,
       "message": "Nit: Since we are adding more token headers, we should group these similar constants together, like what we did at L55 for Well-known experiment strings. e.g:\n\n```\nconst(\nBuildTokenHeader \u003d \"x-build-token\"\nBuildbucketTokenHeader \u003d \"x-buildbucket-token\"\nBuildbucketBackendTokenHeader \u003d \"x-buildbucket-backend-token\"\n)\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2926deda_14be876b",
+        "filename": "buildbucket/proto.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-24T16:36:01Z",
+      "side": 1,
+      "message": "will do!",
+      "parentUuid": "74441c7f_7c8c5625",
       "range": {
         "startLine": 33,
         "startChar": 0,
