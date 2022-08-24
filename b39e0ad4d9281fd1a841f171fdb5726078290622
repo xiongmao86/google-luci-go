@@ -16,6 +16,98 @@
       "message": "One thought: If it turns out that we don\u0027t need one of these fields, it will be safe to delete an unused field in a Datastore model, right? (I think it is, but not 100% sure.)",
       "revId": "b39e0ad4d9281fd1a841f171fdb5726078290622",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8236076_d11ee09a",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-24T20:06:26Z",
+      "side": 1,
+      "message": "AncestorIDs are a list of IDs ....\n\n\nThe doc for exported property should always start with the property name in Golang.",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 121,
+        "endChar": 4
+      },
+      "revId": "b39e0ad4d9281fd1a841f171fdb5726078290622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "841c2934_a2331d1b",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-24T20:06:26Z",
+      "side": 1,
+      "message": "Use `common.TryjobIDs`",
+      "range": {
+        "startLine": 123,
+        "startChar": 13,
+        "endLine": 123,
+        "endChar": 30
+      },
+      "revId": "b39e0ad4d9281fd1a841f171fdb5726078290622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eeb1fbe_0cd507fa",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-24T20:06:26Z",
+      "side": 1,
+      "message": "ChildrenIDs are a list...",
+      "range": {
+        "startLine": 125,
+        "startChar": 3,
+        "endLine": 125,
+        "endChar": 4
+      },
+      "revId": "b39e0ad4d9281fd1a841f171fdb5726078290622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ab9aee_20ede6e5",
+        "filename": "cv/internal/tryjob/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-24T20:06:26Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 126,
+        "startChar": 13,
+        "endLine": 126,
+        "endChar": 31
+      },
+      "revId": "b39e0ad4d9281fd1a841f171fdb5726078290622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
