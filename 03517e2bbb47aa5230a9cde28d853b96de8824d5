@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a27fa1b3_e7a2e124",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-25T22:48:04Z",
+      "side": 1,
+      "message": "Thanks, LGTM.\n\nNit: You could explicitly note that this is temporary, expected to be reverted soon. Not sure if we want to file a crbug for this, but if we do then we could note that.",
+      "revId": "03517e2bbb47aa5230a9cde28d853b96de8824d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
