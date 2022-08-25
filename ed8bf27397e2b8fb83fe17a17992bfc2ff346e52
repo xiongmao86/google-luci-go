@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc74a2f_adcf79a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-08-25T04:35:46Z",
+      "side": 1,
+      "message": "I do not have a lot of MobX experience to fully review this but as a general refactor it LGTM.",
+      "revId": "ed8bf27397e2b8fb83fe17a17992bfc2ff346e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
