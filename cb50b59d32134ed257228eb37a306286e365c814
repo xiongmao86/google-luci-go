@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbbb5707_b41a1e0d",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-25T05:07:57Z",
+      "side": 1,
+      "message": "so I added this to all the \"write\" endpoints and wrote the tests for CancelBuild, then realised there\u0027s probably no point doing redaction for any of them. Thoughts?\n\nI was just doing it for completeness, but it seems quite unlikely that anyone would have cancel/update/schedule permissions but not Get...\n\nThe one I\u0027m not sure about is Update because it seems like that\u0027s granted via a group rather than a permission?",
+      "revId": "cb50b59d32134ed257228eb37a306286e365c814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
