@@ -138,7 +138,7 @@ func TestCLsTriage(t *testing.T) {
 				Convey("ready may also be in 1+ Runs", func() {
 					cls := do(&prjpb.Component{
 						Clids: []int64{1},
-						Pruns: []*prjpb.PRun{{Id: "r1", Clids: []int64{1}}},
+						Pruns: []*prjpb.PRun{{Id: "r1", Clids: []int64{1}, Mode: string(run.DryRun)}},
 					})
 					So(cls, ShouldHaveLength, 1)
 					expected.runIndexes = []int32{0}
@@ -198,7 +198,7 @@ func TestCLsTriage(t *testing.T) {
 				Convey("not even if inside 1+ Runs", func() {
 					cls := do(&prjpb.Component{
 						Clids: []int64{1},
-						Pruns: []*prjpb.PRun{{Id: "r1", Clids: []int64{1}}},
+						Pruns: []*prjpb.PRun{{Id: "r1", Clids: []int64{1}, Mode: string(run.DryRun)}},
 					})
 					So(cls, ShouldHaveLength, 1)
 					expected.runIndexes = []int32{0}
@@ -224,7 +224,7 @@ func TestCLsTriage(t *testing.T) {
 									},
 								},
 							},
-							ApplyTo: &prjpb.PurgeReason_AllActiveTriggers{AllActiveTriggers: true},
+							ApplyTo: &prjpb.PurgeReason_Triggers{Triggers: &run.Triggers{CqVoteTrigger: dryRun(epoch)}},
 						}},
 						cqReady: false,
 						deps:    nil, // not checked.
@@ -235,7 +235,7 @@ func TestCLsTriage(t *testing.T) {
 				Convey("not even if inside 1+ Runs, but Run protects from purging", func() {
 					cls := do(&prjpb.Component{
 						Clids: []int64{1},
-						Pruns: []*prjpb.PRun{{Id: "r1", Clids: []int64{1}}},
+						Pruns: []*prjpb.PRun{{Id: "r1", Clids: []int64{1}, Mode: string(run.DryRun)}},
 					})
 					So(cls, ShouldHaveLength, 1)
 					expected.runIndexes = []int32{0}
@@ -335,7 +335,7 @@ func TestCLsTriage(t *testing.T) {
 				sup.PCL(3).Triggers = &run.Triggers{CqVoteTrigger: fullRun(epoch)}
 				cls := do(&prjpb.Component{
 					Clids: []int64{1, 2, 3},
-					Pruns: []*prjpb.PRun{{Id: "r1", Clids: []int64{1}}},
+					Pruns: []*prjpb.PRun{{Id: "r1", Clids: []int64{1}, Mode: string(run.FullRun)}},
 				})
 				So(cls[2].cqReady, ShouldBeTrue)
 				So(cls[2].deps, cvtesting.SafeShouldResemble, &triagedDeps{
