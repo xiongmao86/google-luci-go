@@ -32,8 +32,6 @@ const (
 	buildTokenMaxLength = 200
 )
 
-var BuildTokenInOldFormat = errors.BoolTag{Key: errors.NewTagKey("build token in the old format")}
-
 // GenerateToken generates base64 encoded byte string token for a build.
 // In the future, it will be replaced by a self-verifiable token.
 func GenerateToken(buildID int64) (string, error) {
@@ -71,7 +69,7 @@ func ParseToTokenBody(bldTok string) (*pb.TokenBody, error) {
 
 	msg := &pb.TokenEnvelope{}
 	if err := proto.Unmarshal(tokBytes, msg); err != nil {
-		return nil, errors.Reason("error unmarshalling token").Tag(BuildTokenInOldFormat).Err()
+		return nil, errors.Reason("error unmarshalling token").Err()
 	}
 
 	if msg.Version != pb.TokenEnvelope_UNENCRYPTED_PASSWORD_LIKE {
