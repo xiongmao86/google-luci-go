@@ -16,7 +16,6 @@ package rpc
 
 import (
 	"context"
-	"encoding/base64"
 	"strconv"
 	"strings"
 	"testing"
@@ -43,6 +42,7 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/tq"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/model"
@@ -522,7 +522,9 @@ func TestCheckBuildForUpdate(t *testing.T) {
 func TestUpdateBuild(t *testing.T) {
 	t.Parallel()
 
-	tk := base64.RawURLEncoding.EncodeToString([]byte("a token"))
+	// Generating a token with a BuildID of 1
+	tk, _ := buildtoken.GenerateToken(1)
+
 	getBuildWithDetails := func(ctx context.Context, bid int64) *model.Build {
 		b, err := getBuild(ctx, bid)
 		So(err, ShouldBeNil)
@@ -856,6 +858,9 @@ func TestUpdateBuild(t *testing.T) {
 				// create a sample task with SCHEDULED.
 				build.Proto.Id++
 				build.ID++
+				newToken, _ := buildtoken.GenerateToken(build.ID)
+				build.UpdateToken = newToken
+				ctx := metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, newToken))
 				build.Proto.Status, build.Status = pb.Status_SCHEDULED, pb.Status_SCHEDULED
 				So(datastore.Put(ctx, build), ShouldBeNil)
 
@@ -984,6 +989,9 @@ func TestUpdateBuild(t *testing.T) {
 					CreateTime:  t0,
 					UpdateToken: tk,
 				}
+				newToken, _ := buildtoken.GenerateToken(11)
+				ctx := metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, newToken))
+				child.UpdateToken = newToken
 				So(datastore.Put(ctx, child), ShouldBeNil)
 
 				Convey("request is to terminate the child", func() {
@@ -1042,6 +1050,7 @@ func TestUpdateBuild(t *testing.T) {
 							AncestorIds:      []int64{11},
 							CanOutliveParent: false,
 						},
+						UpdateToken: newToken,
 					}), ShouldBeNil)
 					req.Build.Id = 11
 					req.Build.Status = pb.Status_STARTED
@@ -1066,6 +1075,8 @@ func TestUpdateBuild(t *testing.T) {
 				})
 
 				Convey("start the cancel process if parent is missing", func() {
+					newToken, _ := buildtoken.GenerateToken(15)
+					ctx := metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, newToken))
 					So(datastore.Put(ctx, &model.Build{
 						ID: 15,
 						Proto: &pb.Build{
@@ -1078,7 +1089,7 @@ func TestUpdateBuild(t *testing.T) {
 							AncestorIds:      []int64{3000000},
 							CanOutliveParent: false,
 						},
-						UpdateToken: tk,
+						UpdateToken: newToken,
 					}), ShouldBeNil)
 					req.Build.Id = 15
 					req.Build.Status = pb.Status_STARTED
@@ -1124,6 +1135,8 @@ func TestUpdateBuild(t *testing.T) {
 
 					req.Build.Id = 31
 					req.Build.Status = pb.Status_STARTED
+					newToken, _ := buildtoken.GenerateToken(31)
+					ctx := metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, newToken))
 					req.UpdateMask.Paths[0] = "build.status"
 					_, err := srv.UpdateBuild(ctx, req)
 					So(err, ShouldErrLike, "get error")
@@ -1131,6 +1144,8 @@ func TestUpdateBuild(t *testing.T) {
 				})
 
 				Convey("build is being canceled", func() {
+					newToken, _ := buildtoken.GenerateToken(13)
+					ctx := metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, newToken))
 					So(datastore.Put(ctx, &model.Build{
 						ID: 13,
 						Proto: &pb.Build{
@@ -1143,7 +1158,7 @@ func TestUpdateBuild(t *testing.T) {
 							CancelTime:      timestamppb.New(t0.Add(-time.Minute)),
 							SummaryMarkdown: "original summary",
 						},
-						UpdateToken: tk,
+						UpdateToken: newToken,
 					}), ShouldBeNil)
 					// Child of the requested build.
 					So(datastore.Put(ctx, &model.Build{
@@ -1158,6 +1173,7 @@ func TestUpdateBuild(t *testing.T) {
 							AncestorIds:      []int64{13},
 							CanOutliveParent: false,
 						},
+						UpdateToken: newToken,
 					}), ShouldBeNil)
 					req.Build.Id = 13
 					req.Build.SummaryMarkdown = "new summary"
@@ -1178,6 +1194,8 @@ func TestUpdateBuild(t *testing.T) {
 				})
 
 				Convey("build is ended, should cancel children", func() {
+					newToken, _ := buildtoken.GenerateToken(20)
+					ctx := metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, newToken))
 					So(datastore.Put(ctx, &model.Build{
 						ID: 20,
 						Proto: &pb.Build{
@@ -1188,7 +1206,7 @@ func TestUpdateBuild(t *testing.T) {
 								Builder: "builder",
 							},
 						},
-						UpdateToken: tk,
+						UpdateToken: newToken,
 					}), ShouldBeNil)
 					// Child of the requested build.
 					So(datastore.Put(ctx, &model.Build{
@@ -1203,6 +1221,7 @@ func TestUpdateBuild(t *testing.T) {
 							AncestorIds:      []int64{20},
 							CanOutliveParent: false,
 						},
+						UpdateToken: newToken,
 					}), ShouldBeNil)
 					req.Build.Id = 20
 					req.Build.Status = pb.Status_INFRA_FAILURE
