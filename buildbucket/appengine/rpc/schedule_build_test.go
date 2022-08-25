@@ -4740,6 +4740,7 @@ func TestScheduleBuild(t *testing.T) {
 					Identity: userID,
 					FakeDB: authtest.NewFakeDB(
 						authtest.MockPermission(userID, "project:bucket", bbperms.BuildsAdd),
+						authtest.MockPermission(userID, "project:bucket", bbperms.BuildsGet),
 					),
 				})
 
@@ -4781,6 +4782,7 @@ func TestScheduleBuild(t *testing.T) {
 					Identity: userID,
 					FakeDB: authtest.NewFakeDB(
 						authtest.MockPermission(userID, "project:bucket", bbperms.BuildsAdd),
+						authtest.MockPermission(userID, "project:bucket", bbperms.BuildsGet),
 					),
 				})
 
@@ -4872,7 +4874,7 @@ func TestScheduleBuild(t *testing.T) {
 						Config: &pb.BuilderConfig{
 							BuildNumbers: pb.Toggle_YES,
 							Name:         "builder",
-							Experiments: map[string]int32{bb.ExperimentBackendGo: 100},
+							Experiments:  map[string]int32{bb.ExperimentBackendGo: 100},
 						},
 					}), ShouldBeNil)
 

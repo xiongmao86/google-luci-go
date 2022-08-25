@@ -29,6 +29,7 @@ import (
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/buildbucket"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/data/strpair"
@@ -47,6 +48,7 @@ import (
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	taskdefs "go.chromium.org/luci/buildbucket/appengine/tasks/defs"
+	"go.chromium.org/luci/buildbucket/bbperms"
 	pb "go.chromium.org/luci/buildbucket/proto"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -522,6 +524,8 @@ func TestCheckBuildForUpdate(t *testing.T) {
 func TestUpdateBuild(t *testing.T) {
 	t.Parallel()
 
+	const userID = identity.Identity("user:user@example.com")
+
 	tk := base64.RawURLEncoding.EncodeToString([]byte("a token"))
 	getBuildWithDetails := func(ctx context.Context, bid int64) *model.Build {
 		b, err := getBuild(ctx, bid)
@@ -533,16 +537,17 @@ func TestUpdateBuild(t *testing.T) {
 			So(b.Proto.Output.Properties, ShouldBeNil)
 		}
 		m := model.HardcodedBuildMask("output.properties", "steps", "tags", "infra")
-		So(model.LoadBuildDetails(ctx, m, b.Proto), ShouldBeNil)
+		So(model.LoadBuildDetails(ctx, m, nil, b.Proto), ShouldBeNil)
 		return b
 	}
 
 	Convey("UpdateBuild", t, func() {
 		srv := &Builds{}
 		s := &authtest.FakeState{
-			Identity: "user:user",
+			Identity: userID,
 			FakeDB: authtest.NewFakeDB(
-				authtest.MockMembership("user:user", perm.UpdateBuildAllowedUsers),
+				authtest.MockMembership(userID, perm.UpdateBuildAllowedUsers),
+				authtest.MockPermission(userID, "project:bucket", bbperms.BuildsGet),
 			),
 		}
 		ctx := auth.WithState(memory.Use(context.Background()), s)
@@ -557,6 +562,13 @@ func TestUpdateBuild(t *testing.T) {
 
 		t0 := testclock.TestRecentTimeUTC
 		ctx, tclock := testclock.UseTime(ctx, t0)
+
+		// create a bucket to ensure bucket ACL checks work
+		So(datastore.Put(ctx, &model.Bucket{
+			ID:     "bucket",
+			Parent: model.ProjectKey(ctx, "project"),
+			Proto:  &pb.Bucket{},
+		}), ShouldBeNil)
 
 		// helper function to call UpdateBuild.
 		updateBuild := func(ctx context.Context, req *pb.UpdateBuildRequest) error {
