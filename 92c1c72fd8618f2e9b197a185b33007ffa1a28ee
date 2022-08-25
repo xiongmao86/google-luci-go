@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ab58f13_6d72e6fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-25T00:55:42Z",
+      "side": 1,
+      "message": "Yeah we could add the other per-RPC field options later",
+      "parentUuid": "4bb132bd_30bbec48",
+      "revId": "92c1c72fd8618f2e9b197a185b33007ffa1a28ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfe11990_112e7a0e",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bdde8aa_1ec2cf92",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-25T00:55:42Z",
+      "side": 1,
+      "message": "No... Changed them back",
+      "parentUuid": "cfe11990_112e7a0e",
+      "revId": "92c1c72fd8618f2e9b197a185b33007ffa1a28ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d25827fa_db019328",
@@ -65,6 +101,30 @@
       "writtenOn": "2022-08-22T17:07:10Z",
       "side": 1,
       "message": "imo I would adjust this to be like\n\n```\n[ (buildbucket.opt.Builds).CreateBuild.required \u003d true ]\n```\n\nI don\u0027t think there\u0027s an advantage to re-using field_behavior.",
+      "range": {
+        "startLine": 220,
+        "startChar": 39,
+        "endLine": 220,
+        "endChar": 64
+      },
+      "revId": "92c1c72fd8618f2e9b197a185b33007ffa1a28ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce94aa2_78270ad4",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-25T00:55:42Z",
+      "side": 1,
+      "message": "Re-using field_behavior automatically supports required/output_only and others.  \n\nI don\u0027t have a strong opinion about this though",
+      "parentUuid": "d25827fa_db019328",
       "range": {
         "startLine": 220,
         "startChar": 39,
