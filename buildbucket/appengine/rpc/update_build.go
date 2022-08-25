@@ -580,5 +580,7 @@ func (*Builds) UpdateBuild(ctx context.Context, req *pb.UpdateBuildRequest) (*pb
 		}
 	}
 
-	return build.ToProto(ctx, readMask)
+	return build.ToProto(ctx, readMask, func(b *pb.Build) error {
+		return perm.RedactBuild(ctx, nil, b)
+	})
 }

@@ -114,9 +114,18 @@ func (*Builds) GetBuild(ctx context.Context, req *pb.GetBuildRequest) (*pb.Build
 	if err != nil {
 		return nil, err
 	}
-	if err := perm.HasInBuilder(ctx, bbperms.BuildsGet, bld.Proto.Builder); err != nil {
+
+	// User needs at least BuildsList permission in order to see any build information.
+	// If the user doesn't have BuildsGet, the fields they see will be redacted below.
+	readPerm, err := perm.GetBroadestBuildReadPerm(ctx, bld.Proto.Builder)
+	if err != nil {
 		return nil, err
 	}
 
-	return bld.ToProto(ctx, m)
+	return bld.ToProto(ctx, m, func(b *pb.Build) error {
+		if readPerm == bbperms.BuildsGet {
+			return nil
+		}
+		return perm.RedactBuild(ctx, nil, b)
+	})
 }
