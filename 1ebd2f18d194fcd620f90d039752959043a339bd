@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c1b69ab0_7dfe008b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-25T23:28:55Z",
+      "side": 1,
+      "message": "I think as long as the commits are on the same branch, it should be  fine?",
+      "parentUuid": "d9998612_f3e40b77",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 43
+      },
+      "revId": "1ebd2f18d194fcd620f90d039752959043a339bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "86718e9d_4816ffa7",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2

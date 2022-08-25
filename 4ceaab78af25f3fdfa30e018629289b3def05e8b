@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c639f49e_c2a6026b",
+        "filename": "buildbucket/appengine/internal/buildtoken/buildtoken.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-25T23:28:55Z",
+      "side": 1,
+      "message": "Could you add a new purpose argument so that GenerateToken can generate both build_token and build_task_token?",
+      "range": {
+        "startLine": 40,
+        "startChar": 14,
+        "endLine": 40,
+        "endChar": 29
+      },
+      "revId": "4ceaab78af25f3fdfa30e018629289b3def05e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2c10b4_75f0b773",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-25T23:28:55Z",
+      "side": 1,
+      "message": "nit: I think tokenHeader will be a slightly better name?",
+      "range": {
+        "startLine": 295,
+        "startChar": 70,
+        "endLine": 295,
+        "endChar": 79
+      },
+      "revId": "4ceaab78af25f3fdfa30e018629289b3def05e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ebb9cb_9718ab0f",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-25T23:28:55Z",
+      "side": 1,
+      "message": "We need to add a check on if the token\u0027s purpose matches the header.",
+      "revId": "4ceaab78af25f3fdfa30e018629289b3def05e8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
