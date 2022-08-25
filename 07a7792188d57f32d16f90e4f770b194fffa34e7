@@ -33,6 +33,24 @@
       "message": "Separating `triageNewPatchsetUploaded` and `triageCQVoteNew` sounds problematic to me. Because those two share a lot of invariants and by triaging them separately, you may accidentally modify the triaged result that runs first. For example, L301 could just override any purge reason added when triaging new CQ vote. Also, you may add duplicated `WatchedByManyConfigGroups` error if both cq vote trigger and new patchset trigger are available.\n\nMy suggestion would be let\u0027s do triageInRuns and triagesINPurges separatly for different type of triggers and then have a holistic look of all remaining triggers. The pseudo code would look like\n\n\n```\nfunc (info *clInfo) triage(c *prjpb.Component, pm pmState) {\n  var triageCQVoteTrigger, triageNewPatchsetTrigger bool\n  nCQVoteRuns, nNewPatchsetRuns :\u003d info.PRunCountByType(c)\n  switch {\n  case nCQVoteRuns \u003e 0:\n    info.triageInCQVoteRun(pm)\n  case isCQVotePurging(info.purgingCL):\n    info.triageInCQVotePurge(pm)\n  case info.pcl.GetTriggers().GetCqVoteTrigger() !\u003d nil:\n    triageCQVoteTrigger \u003d true\n  }\n  switch {\n  case nNewPatchsetRuns \u003e 0:\n    info.triageInNewPatchetRun(pm)\n  case isNPRVotePurging(info.purgingCL):\n    info.triageInNewPatchsetPurge(pm)\n  case info.pcl.GetTriggers().GetNewPatchsetRunTrigger() !\u003d nil:\n    triageNewPatchsetTrigger \u003d true\n  }\n  \n  if triageCQVoteTrigger || triageNewPatchsetTrigger {\n    triageNewTriggers(pm, info.pcl.GetTriggers(), triageCQVoteTrigger, triageNewPatchsetTrigger)\n}\n\nfunc (info *clInfo) triageNewTriggers(pm pmState, triggers *run.Triggers, cqVote,npr bool) {\n  // all the invariants including checking pcl.PurgeReason and checking multiple config group error\n  if cqVote {\n    // do something\n  }\n  if npr {\n    // do something\n  } \n}",
       "revId": "07a7792188d57f32d16f90e4f770b194fffa34e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5142234e_32de6907",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-25T02:15:11Z",
+      "side": 1,
+      "message": "Done (something similar) PTAL",
+      "parentUuid": "65cc16f0_b2d5e993",
+      "revId": "07a7792188d57f32d16f90e4f770b194fffa34e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

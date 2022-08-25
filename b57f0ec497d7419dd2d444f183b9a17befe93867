@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c699168c_30ce7145",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-25T02:15:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70e2a8a4_d1edb6ac",
+      "range": {
+        "startLine": 111,
+        "startChar": 20,
+        "endLine": 111,
+        "endChar": 22
+      },
+      "revId": "b57f0ec497d7419dd2d444f183b9a17befe93867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34195819_b61013fb",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-23T23:07:42Z",
       "side": 1,
       "message": "nit: could inline it to `mode:\u003d run.Mode(c.Pruns[i].GetMode()); mode`",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 25
+      },
+      "revId": "b57f0ec497d7419dd2d444f183b9a17befe93867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6944a75a_527828c3",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-25T02:15:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34195819_b61013fb",
       "range": {
         "startLine": 114,
         "startChar": 2,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e2e8af_2c958465",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-25T02:15:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf007605_a6e4b11a",
+      "range": {
+        "startLine": 118,
+        "startChar": 47,
+        "endLine": 118,
+        "endChar": 48
+      },
+      "revId": "b57f0ec497d7419dd2d444f183b9a17befe93867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13906ab7_17bb07f0",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c012037_c1532d59",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-25T02:15:11Z",
+      "side": 1,
+      "message": "Changed it to only check status. Now named pclStatusReadyForTriage()",
+      "parentUuid": "13906ab7_17bb07f0",
+      "range": {
+        "startLine": 182,
+        "startChar": 20,
+        "endLine": 182,
+        "endChar": 40
+      },
+      "revId": "b57f0ec497d7419dd2d444f183b9a17befe93867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bf17e3e_529ba4f4",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-08-23T23:07:42Z",
       "side": 1,
       "message": "`pclStatusTriageReady` already checks for length for the config group. maybe that should be taken out to check separately?",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 31
+      },
+      "revId": "b57f0ec497d7419dd2d444f183b9a17befe93867",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e29216_c7a1cf13",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-25T02:15:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bf17e3e_529ba4f4",
       "range": {
         "startLine": 210,
         "startChar": 4,
