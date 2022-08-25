@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f22fdf47_f1ca8a63",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-25T19:07:16Z",
+      "side": 1,
+      "message": "Del",
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fd421ea_26ab5e8e",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-25T19:07:16Z",
+      "side": 1,
+      "message": "I think this should also be included in triageInNewPatchsetRun.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 3
+      },
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1299fd33_c9f2720e",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-25T19:07:16Z",
+      "side": 1,
+      "message": "Del? I feel like this is left over from copy pasting. Note that this is purging the trigger so Run is not created for this CL. Though I still don\u0027t quite understand what\u0027s the point of computing deps when there is purging ongoing.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 9
+      },
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd36e34e_39735752",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-25T19:07:16Z",
+      "side": 1,
+      "message": "what you do think iterate through purge reason and set triageCQTrigger or triageNPRTrigger to false if we are puring any of those triggers? At the end if we don\u0027t need to triage any trigger, we can early return. I think the code would be little clearer that way and we can add a comment saying that if a trigger is being purged, don\u0027t mark them ready.",
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9006c154_b62cedd8",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-25T19:07:16Z",
+      "side": 1,
+      "message": "nit: Del, I think this is guaranteed by the caller of this function.",
+      "range": {
+        "startLine": 316,
+        "startChar": 4,
+        "endLine": 316,
+        "endChar": 36
+      },
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3ee0f5_1c324ae8",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-25T19:07:16Z",
+      "side": 1,
+      "message": "I think this check would be too broad. A more appropriate check would be, if both triggers are triaged, purge both of them. Otherwise, purge the one that is being triaging.",
+      "range": {
+        "startLine": 331,
+        "startChar": 1,
+        "endLine": 331,
+        "endChar": 15
+      },
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df601d03_bfea4c94",
+        "filename": "cv/internal/prjmanager/triager/cls_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-25T19:07:16Z",
+      "side": 1,
+      "message": "Can you add more test coverage for triaging CL with new patchset run trigger/purge op?",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 18
+      },
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e09b4e9f_1d6264a6",
+        "filename": "cv/internal/prjmanager/triager/triage_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-25T19:07:16Z",
+      "side": 1,
+      "message": "should this test be part of the next CL as it is testing higer level Triage functionalities?",
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb90c717_c76c6203",
+        "filename": "cv/internal/prjmanager/triager/triage_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-25T19:07:16Z",
+      "side": 1,
+      "message": "I think we should clear that for NewPatchsetTrigger as well.",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 4
+      },
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
