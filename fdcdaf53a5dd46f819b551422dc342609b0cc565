@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "601804b5_8919cd56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-25T00:45:14Z",
+      "side": 1,
+      "message": "The fields I touched should be OutputOnly at all situations. \n\nI do have a separated processor for CreateBuild only. I could change all OutputOnly in this CL to use that processor instead.",
+      "parentUuid": "cad266ae_5d280a21",
+      "revId": "fdcdaf53a5dd46f819b551422dc342609b0cc565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0850f8e4_2fb029f5",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-08-22T16:57:51Z",
       "side": 1,
       "message": "this too?",
+      "range": {
+        "startLine": 668,
+        "startChar": 22,
+        "endLine": 668,
+        "endChar": 23
+      },
+      "revId": "fdcdaf53a5dd46f819b551422dc342609b0cc565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9d4857_0374a479",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-25T00:45:14Z",
+      "side": 1,
+      "message": "It\u0027s actually required in CreateBuild, so cannot be globally output_only",
+      "parentUuid": "0850f8e4_2fb029f5",
       "range": {
         "startLine": 668,
         "startChar": 22,
