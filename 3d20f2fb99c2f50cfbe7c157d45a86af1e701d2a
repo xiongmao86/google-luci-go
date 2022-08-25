@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86c87183_cccc42f3",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-25T22:38:31Z",
+      "side": 1,
+      "message": "typo: as -\u003e a",
+      "revId": "3d20f2fb99c2f50cfbe7c157d45a86af1e701d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f33d0723_8f49e22c",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-25T22:38:31Z",
+      "side": 1,
+      "message": "suggest calling this formValues since it doesn\u0027t contain elements, it\u0027s just a map of id -\u003e value",
+      "revId": "3d20f2fb99c2f50cfbe7c157d45a86af1e701d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b522cfec_aad653da",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-25T22:38:31Z",
+      "side": 1,
+      "message": "this could just be inside getAuthGroupObject since it\u0027s only used there, and then you don\u0027t need any parameters for that method",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 277,
+        "endChar": 15
+      },
+      "revId": "3d20f2fb99c2f50cfbe7c157d45a86af1e701d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c290d18e_235e47e8",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-25T22:38:31Z",
+      "side": 1,
+      "message": "should we show this error to the user too?",
+      "revId": "3d20f2fb99c2f50cfbe7c157d45a86af1e701d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc406fc6_219d0199",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-25T22:38:31Z",
+      "side": 1,
+      "message": "suggest a name that describes that this creates a group json from the form values (\"get\" sounds like it just returns the value of a field).\n\ne.g. createAuthGroupFromForm",
+      "revId": "3d20f2fb99c2f50cfbe7c157d45a86af1e701d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1feeab_79dec04c",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-25T22:38:31Z",
+      "side": 1,
+      "message": "fyi you need to save the etag here and add it to the group json object before calling groupUpdate",
+      "revId": "3d20f2fb99c2f50cfbe7c157d45a86af1e701d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
