@@ -153,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3b88c9_5e893a9f",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-25T23:30:07Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s fine for now.",
+      "parentUuid": "97581406_572407c0",
+      "revId": "3d20f2fb99c2f50cfbe7c157d45a86af1e701d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc406fc6_219d0199",
@@ -219,6 +237,24 @@
       "side": 1,
       "message": "I\u0027m confused by this. Save the etag as part of the EditGroupForm object?",
       "parentUuid": "ff1feeab_79dec04c",
+      "revId": "3d20f2fb99c2f50cfbe7c157d45a86af1e701d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "347d60a4_edb8d3f6",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-25T23:30:07Z",
+      "side": 1,
+      "message": "Yeah I think you\u0027ll need to save it on a field, so that you can send it back to the server on submit.",
+      "parentUuid": "cbc2e22b_d264b60d",
       "revId": "3d20f2fb99c2f50cfbe7c157d45a86af1e701d2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
