@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a09c837_884b7f21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-08-26T18:52:56Z",
+      "side": 1,
+      "message": "Gerrit rpc rate and task fail ratios are now recovered. Ready to revert?",
+      "revId": "3e118a663ea5e70b2a237f51d2373ee16f22c23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
