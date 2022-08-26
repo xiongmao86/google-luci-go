@@ -16,6 +16,24 @@
       "message": "I\u0027ve done a big refactor to address (most of) your comments, make the code nicer, and make it apply to all RPC responses. PTAL and let me know if this structure looks good before I go ahead and add unit tests for the other endpoints.",
       "revId": "c9f1b032594fca96115c6ea4e7ad0c3a16c01259",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5b3c2c_1ed47106",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-26T03:12:04Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "292fbef1_b30b7111",
+      "revId": "c9f1b032594fca96115c6ea4e7ad0c3a16c01259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

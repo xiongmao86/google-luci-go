@@ -258,6 +258,30 @@
       },
       "revId": "12b14b19ac3e28b5d80ccd7c3db42e0ae126e424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da12fec4_3c13b8c5",
+        "filename": "buildbucket/appengine/rpc/search_builds.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-26T03:12:04Z",
+      "side": 1,
+      "message": "So I\u0027m looking into how to implement this, and I think it\u0027s a bit tricky because the search could span many buckets and even projects in the case of searching by Gerrit change. So it seems too expensive to check so many ACLs upfront on every query.\n\nAlso, looking at the fields that are actually in the predicate, I don\u0027t see anything particularly sensitive to be worth locking this down.\n\nI\u0027ve added a comment to bbperms.go about it.",
+      "parentUuid": "6d82517e_fe0e1ec1",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 182,
+        "endChar": 43
+      },
+      "revId": "12b14b19ac3e28b5d80ccd7c3db42e0ae126e424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

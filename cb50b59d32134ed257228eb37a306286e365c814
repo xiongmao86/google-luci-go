@@ -34,6 +34,24 @@
       "parentUuid": "fbbb5707_b41a1e0d",
       "revId": "cb50b59d32134ed257228eb37a306286e365c814",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7731b469_28864a59",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1525,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-26T03:12:04Z",
+      "side": 1,
+      "message": "I\u0027m inclined to not redact, at least for the Schedule endpoints. Reasons:\n1) The only case this applies is if a user has somehow been granted `builds.add` permission but not `builds.get` (which isn\u0027t possible using Buildbucket\u0027s predefined roles, though I suppose someone could make a custom role). This just seems like a configuration error though. I can\u0027t think of a class of users who should be able to schedule builds but not see them. So if such a configuration error does happen, that means we\u0027ve given schedule access to users who shouldn\u0027t have it, and the solution is just to revoke that.\n2) Redaction isn\u0027t free performance-wise, since it has to check multiple permissions on every returned build.\n3) It\u0027s a bit more work to implement this properly for batch scheduling, because the cache needs to be shared between these workpool threads.\n\nWill leave it for Cancel for now since 2) and 3) don\u0027t apply and I\u0027ve already done the work.",
+      "parentUuid": "d914715a_3450c28e",
+      "revId": "cb50b59d32134ed257228eb37a306286e365c814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
