@@ -57,6 +57,30 @@
       },
       "revId": "9ba192090bc869de58926493ce0c14a6298d28dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5cad98e_cb84e466",
+        "filename": "milo/frontend/resultui/src/libs/time_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1128941
+      },
+      "writtenOn": "2022-08-26T23:27:34Z",
+      "side": 1,
+      "message": "Thanks! The 2 element array return value approach crossed my mind but wasn\u0027t sure if that was a common pattern in typescript / javascript.\n\nSince toFixed() returns a string I decided to keep the units on it and just added the standalone units as the second value, so it\u0027s [string, string]. This way we don\u0027t have to concatenate every time at the call site.",
+      "parentUuid": "5167c3f7_07dae1db",
+      "range": {
+        "startLine": 66,
+        "startChar": 16,
+        "endLine": 66,
+        "endChar": 43
+      },
+      "revId": "9ba192090bc869de58926493ce0c14a6298d28dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
