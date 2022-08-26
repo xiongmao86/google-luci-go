@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c8a4cc_4fe02b05",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-26T18:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f22fdf47_f1ca8a63",
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fd421ea_26ab5e8e",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-08-25T19:07:16Z",
       "side": 1,
       "message": "I think this should also be included in triageInNewPatchsetRun.",
+      "range": {
+        "startLine": 162,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 3
+      },
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "516f18d2_00d48738",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-26T18:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fd421ea_26ab5e8e",
       "range": {
         "startLine": 162,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1089c7a_acab26eb",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-26T18:36:16Z",
+      "side": 1,
+      "message": "Deleted.\n\nRe: computing deps, I guess the idea is that if the deps become valid while we are purging the trigger, we can update the PCL so that when the user re-triggers cq the deps are already known to be valid (?) (just guessing, I haven\u0027t looked further in the code.)\n\nFor now I\u0027ve been trying to keep the behavior of cq runs as intact as possible.",
+      "parentUuid": "1299fd33_c9f2720e",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 9
+      },
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd36e34e_39735752",
@@ -81,6 +147,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b363f450_774c6259",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-26T18:36:16Z",
+      "side": 1,
+      "message": "I like it. Done.",
+      "parentUuid": "bd36e34e_39735752",
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2b2b77d_8c5f9b32",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-26T18:36:16Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to purgingCQVote\n\nPlease fix.",
+      "parentUuid": "6f0f559b_e0286993",
+      "range": {
+        "startLine": 292,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 0
+      },
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9006c154_b62cedd8",
@@ -94,6 +202,30 @@
       "writtenOn": "2022-08-25T19:07:16Z",
       "side": 1,
       "message": "nit: Del, I think this is guaranteed by the caller of this function.",
+      "range": {
+        "startLine": 316,
+        "startChar": 4,
+        "endLine": 316,
+        "endChar": 36
+      },
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7632065a_c661ff90",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-26T18:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9006c154_b62cedd8",
       "range": {
         "startLine": 316,
         "startChar": 4,
@@ -127,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26645c8f_29b88954",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-26T18:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d3ee0f5_1c324ae8",
+      "range": {
+        "startLine": 331,
+        "startChar": 1,
+        "endLine": 331,
+        "endChar": 15
+      },
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df601d03_bfea4c94",
@@ -140,6 +296,30 @@
       "writtenOn": "2022-08-25T19:07:16Z",
       "side": 1,
       "message": "Can you add more test coverage for triaging CL with new patchset run trigger/purge op?",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 18
+      },
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e44637a_46cf7704",
+        "filename": "cv/internal/prjmanager/triager/cls_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-26T18:36:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df601d03_bfea4c94",
       "range": {
         "startLine": 78,
         "startChar": 5,
@@ -167,6 +347,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9adaa911_ec09df0f",
+        "filename": "cv/internal/prjmanager/triager/triage_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-26T18:36:16Z",
+      "side": 1,
+      "message": "yep.",
+      "parentUuid": "e09b4e9f_1d6264a6",
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb90c717_c76c6203",
@@ -180,6 +378,30 @@
       "writtenOn": "2022-08-25T19:07:16Z",
       "side": 1,
       "message": "I think we should clear that for NewPatchsetTrigger as well.",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 4
+      },
+      "revId": "4e33a18e5031ea9adfe16e9787648ff9eede0a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "533c6ab6_f08aa825",
+        "filename": "cv/internal/prjmanager/triager/triage_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-26T18:36:16Z",
+      "side": 1,
+      "message": "We should, but right now we can\u0027t as we are still using the patchset uploader as the owner of the run (instead of the owner of the CL).\n\nAdded a TODO.",
+      "parentUuid": "cb90c717_c76c6203",
       "range": {
         "startLine": 150,
         "startChar": 0,
