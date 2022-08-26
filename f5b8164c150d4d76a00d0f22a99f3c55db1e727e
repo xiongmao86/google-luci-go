@@ -16,6 +16,23 @@
       "message": "Gentle ping",
       "revId": "f5b8164c150d4d76a00d0f22a99f3c55db1e727e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7d6415_90b72ecc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-26T01:24:02Z",
+      "side": 1,
+      "message": "+1 to unblock, but maybe I just did a stupid thing with the purposes field proposal.",
+      "revId": "f5b8164c150d4d76a00d0f22a99f3c55db1e727e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

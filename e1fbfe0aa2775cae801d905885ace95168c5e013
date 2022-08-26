@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b1545f8f_30a45735",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-08-26T01:24:02Z",
+      "side": 1,
+      "message": "I think ideally only bbagent needs to know about \"kitchen-checkout\"? Though if we move `cipd_*` out of the Executable message, then I think we\u0027re back to needing a path here?\n\nMaybe the purpose enum is cursed and we should just have symbolic paths in the input like \"$exe\" and \"$agentUtils\"? Then we can ditch the purpose field and still have bbagent correctly place all the files on disk?",
+      "parentUuid": "c7c8979e_aa65c59b",
+      "range": {
+        "startLine": 1050,
+        "startChar": 3,
+        "endLine": 1050,
+        "endChar": 19
+      },
+      "revId": "e1fbfe0aa2775cae801d905885ace95168c5e013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79699a3c_878be416",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 2
