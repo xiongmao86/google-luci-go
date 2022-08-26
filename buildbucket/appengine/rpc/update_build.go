@@ -580,5 +580,7 @@ func (*Builds) UpdateBuild(ctx context.Context, req *pb.UpdateBuildRequest) (*pb
 		}
 	}
 
-	return build.ToProto(ctx, readMask)
+	// We don't need to redact the build details here, because this should only be called
+	// by privileged robot accounts with valid build update tokens.
+	return build.ToProto(ctx, readMask, nil)
 }
