@@ -16,6 +16,24 @@
       "message": "Gerrit rpc rate and task fail ratios are now recovered. Ready to revert?",
       "revId": "3e118a663ea5e70b2a237f51d2373ee16f22c23b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c423f8c6_3e46e76f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-26T18:59:22Z",
+      "side": 1,
+      "message": "Let\u0027s keep it as is for now until I write up a cleaner solution in case things go bad over the weekend. ETA next week",
+      "parentUuid": "8a09c837_884b7f21",
+      "revId": "3e118a663ea5e70b2a237f51d2373ee16f22c23b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
