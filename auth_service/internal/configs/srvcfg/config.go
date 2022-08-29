@@ -25,6 +25,7 @@ import (
 
 var cachedAllowlistCfg = cfgcache.Register(&cfgcache.Entry{
 	Path: "ip_allowlist.cfg",
+	ConfigSet: "services/chrome-infra-auth-dev",
 	Type: (*configspb.IPAllowlistConfig)(nil),
 })
 
