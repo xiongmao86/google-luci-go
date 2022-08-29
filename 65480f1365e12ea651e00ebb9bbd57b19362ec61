@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e20f70d_688170b3",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-29T22:24:18Z",
+      "side": 1,
+      "message": "nit: private",
+      "revId": "65480f1365e12ea651e00ebb9bbd57b19362ec61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1618cdb0_ec891853",
+        "filename": "auth_service/internal/configs/validation/service_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-29T22:24:18Z",
+      "side": 1,
+      "message": "mega-nit: slightly better style to just state the input directly here",
+      "revId": "65480f1365e12ea651e00ebb9bbd57b19362ec61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
