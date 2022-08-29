@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf6508b4_7c8ddb72",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-29T19:11:16Z",
+      "side": 1,
+      "message": "I thought about using a switch, but since we are always comparing `header` and `purpose`, it\u0027s a little hard to make it look super clean. Here is an example of what using a switch might look like. I think the if statements are slightly cleaner, but if you think of a cleaner way to use the switch please lmk!\n\n```\nfunc valdiateTokenPurposeMatchesHeader(purpose pb.TokenBody_Purpose, header string) (bool, error) {\n\tif header \u003d\u003d \"\" {\n\t\treturn false, errors.Reason(\"token header is not specified\").Err()\n\t}\n\tswitch purpose {\n\tcase pb.TokenBody_PURPOSE_UNSPECIFIED:\n\t\treturn false, errors.Reason(\"token purpose is not specified\").Err()\n\tcase pb.TokenBody_BUILD:\n\t\tif header \u003d\u003d buildbucket.BuildbucketTokenHeader {\n\t\t\treturn true, nil\n\t\t}\n\tcase pb.TokenBody_TASK:\n\t\tif header \u003d\u003d buildbucket.BuildbucketBackendTokenHeader {\n\t\t\treturn true, nil\n\t\t}\n\t}\n\treturn false, nil\n}\n```",
+      "parentUuid": "4cdbb5de_2bc031b9",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 2
+      },
+      "revId": "ce9423966fb2c1ef4e1e3ab9d7f55ce9ee300b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76e8f71c_6cb6749a",
         "filename": "buildbucket/appengine/rpc/common.go",
         "patchSetId": 7
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-29T17:52:13Z",
       "side": 1,
       "message": "Use \"errors.Annotate(err, \"failed to compare token\u0027s purpose with token header\").Err()\" instead?",
+      "range": {
+        "startLine": 344,
+        "startChar": 20,
+        "endLine": 344,
+        "endChar": 94
+      },
+      "revId": "ce9423966fb2c1ef4e1e3ab9d7f55ce9ee300b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "460c664d_779e62b3",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-29T19:11:16Z",
+      "side": 1,
+      "message": "will do!",
+      "parentUuid": "76e8f71c_6cb6749a",
       "range": {
         "startLine": 344,
         "startChar": 20,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b987a8_3551d1a9",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-29T19:11:16Z",
+      "side": 1,
+      "message": "will change",
+      "parentUuid": "dadd2725_abc3fd11",
+      "range": {
+        "startLine": 378,
+        "startChar": 61,
+        "endLine": 378,
+        "endChar": 78
+      },
+      "revId": "ce9423966fb2c1ef4e1e3ab9d7f55ce9ee300b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8c00429_e062e963",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-08-29T17:52:13Z",
       "side": 1,
       "message": "Nit: could you make this a helper function?",
+      "range": {
+        "startLine": 992,
+        "startChar": 0,
+        "endLine": 993,
+        "endChar": 105
+      },
+      "revId": "ce9423966fb2c1ef4e1e3ab9d7f55ce9ee300b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81953501_38029549",
+        "filename": "buildbucket/appengine/rpc/update_build_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-29T19:11:16Z",
+      "side": 1,
+      "message": "will do!",
+      "parentUuid": "e8c00429_e062e963",
       "range": {
         "startLine": 992,
         "startChar": 0,
