@@ -40,7 +40,7 @@ func NewAdminClient(cc grpc.ClientConnInterface) AdminClient {
 
 func (c *adminClient) ExportTestVariants(ctx context.Context, in *ExportTestVariantsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	out := new(emptypb.Empty)
-	err := c.cc.Invoke(ctx, "/weetbix.internal.admin.Admin/ExportTestVariants", in, out, opts...)
+	err := c.cc.Invoke(ctx, "/luci.analysis.internal.admin.Admin/ExportTestVariants", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -93,7 +93,7 @@ func _Admin_ExportTestVariants_Handler(srv interface{}, ctx context.Context, dec
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: "/weetbix.internal.admin.Admin/ExportTestVariants",
+		FullMethod: "/luci.analysis.internal.admin.Admin/ExportTestVariants",
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AdminServer).ExportTestVariants(ctx, req.(*ExportTestVariantsRequest))
@@ -105,7 +105,7 @@ func _Admin_ExportTestVariants_Handler(srv interface{}, ctx context.Context, dec
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
 var Admin_ServiceDesc = grpc.ServiceDesc{
-	ServiceName: "weetbix.internal.admin.Admin",
+	ServiceName: "luci.analysis.internal.admin.Admin",
 	HandlerType: (*AdminServer)(nil),
 	Methods: []grpc.MethodDesc{
 		{
