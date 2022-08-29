@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a575fad7_4380841e",
+        "filename": "auth_service/api/configspb/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-29T19:37:37Z",
+      "side": 1,
+      "message": "I thought that if other configs (oauth, etc.) were added they could be included under here.",
+      "parentUuid": "72eb977e_a49085b6",
+      "revId": "e58e70237059b46685a8bfe90e6a6cf487159e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ac6c238_82bdd823",
         "filename": "auth_service/api/configspb/config.proto",
         "patchSetId": 1
