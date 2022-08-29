@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db23ffa0_d8bb4498",
+        "filename": "auth_service/internal/configs/srvcfg/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-29T22:16:19Z",
+      "side": 1,
+      "message": "As discussed, probably better to leave this out",
+      "revId": "121e8912443c42eb390787a2ccccf0199d764fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
