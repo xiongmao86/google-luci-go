@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d58b39bc_e2e179e1",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-29T20:50:33Z",
+      "side": 1,
+      "message": "What I was thinking:\n\nfunc valdiateTokenPurposeMatchesHeader(purpose pb.TokenBody_Purpose, header string) (bool, error) {\n  switch {\n  case purpose \u003d\u003d pb.TokenBody_PURPOSE_UNSPECIFIED:\n    return false, errors.Reason(\"token purpose is not specified\").Err()\n  case header \u003d\u003d \"\":\n    return false, errors.Reason(\"token header is not specified\").Err()\n  case purpose \u003d\u003d pb.TokenBody_BUILD \u0026\u0026 header \u003d\u003d buildbucket.BuildbucketTokenHeader:\n    return true, nil\n  case purpose \u003d\u003d pb.TokenBody_TASK \u0026\u0026 header \u003d\u003d buildbucket.BuildbucketBackendTokenHeader:\n    return true, nil\n  default: \n    return false, nil\n  }\n}",
+      "parentUuid": "bf6508b4_7c8ddb72",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 2
+      },
+      "revId": "ce9423966fb2c1ef4e1e3ab9d7f55ce9ee300b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76e8f71c_6cb6749a",
         "filename": "buildbucket/appengine/rpc/common.go",
         "patchSetId": 7
