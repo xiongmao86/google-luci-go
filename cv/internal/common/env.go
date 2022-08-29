@@ -39,4 +39,14 @@ type Env struct {
 	// Deprecated. Do not use in new code. It should only be used during migration
 	// from CQDaemon which doesn't have equivalent -dev environment.
 	IsGAEDev bool
+
+	// GAEInfo is populated if LUCI CV runs on GAE.
+	GAEInfo struct {
+		// CloudProject is the name of the Google Cloud Project LUCI CV runs in.
+		CloudProject string
+		// Service name is the service/module name of the GAE app.
+		ServiceName string
+		// Host name is the unique GAE host name.
+		Hostname string
+	}
 }
