@@ -15,7 +15,9 @@
 package validation
 
 import (
+	"net"
 	"regexp"
+	"strings"
 
 	"google.golang.org/protobuf/encoding/prototext"
 
@@ -52,6 +54,18 @@ func validateAllowlist(ctx *validation.Context, configSet, path string, content 
 			allowlists.Add(name)
 		}
 		// TODO(cjacomet): Validate subnets.
+		for _, subnet := range a.Subnets {
+			if strings.Contains(subnet, "/") {
+				if _, _, err := net.ParseCIDR(subnet); err != nil {
+					ctx.Errorf("subnet is invalid %s", err)
+				}
+			} else {
+				if ip := net.ParseIP(subnet); ip == nil {
+					ctx.Errorf("subnet is invalid %s", subnet)
+				}
+			}
+			
+		}
 	}
 	return nil
 }
