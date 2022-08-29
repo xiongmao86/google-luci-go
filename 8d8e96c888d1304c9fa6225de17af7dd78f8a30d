@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d57ce715_0c01667f",
+        "filename": "auth_service/internal/configs/srvcfg/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-29T17:56:13Z",
+      "side": 1,
+      "message": "Will this work? It looks like Set and Get takes `*configspb.Config` instead of `*configspb.IPAllowlistConfig`",
+      "revId": "8d8e96c888d1304c9fa6225de17af7dd78f8a30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c15fc52c_5b5b6b58",
         "filename": "auth_service/internal/configs/srvcfg/config_test.go",
         "patchSetId": 2
