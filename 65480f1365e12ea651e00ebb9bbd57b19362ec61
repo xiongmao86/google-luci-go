@@ -33,6 +33,23 @@
       "message": "mega-nit: slightly better style to just state the input directly here",
       "revId": "65480f1365e12ea651e00ebb9bbd57b19362ec61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94ef03d5_31218d39",
+        "filename": "auth_service/internal/configs/validation/service_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-29T22:28:34Z",
+      "side": 1,
+      "message": "Maybe add another test with multiple errors, to make sure that works",
+      "revId": "65480f1365e12ea651e00ebb9bbd57b19362ec61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
