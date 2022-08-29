@@ -257,6 +257,24 @@
       "parentUuid": "cbc2e22b_d264b60d",
       "revId": "3d20f2fb99c2f50cfbe7c157d45a86af1e701d2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "524eab98_b97d0864",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-29T19:36:28Z",
+      "side": 1,
+      "message": "Done. PTAL and lmk if that\u0027s what you had in mind or some other way, I just add it to the group before submitting.",
+      "parentUuid": "347d60a4_edb8d3f6",
+      "revId": "3d20f2fb99c2f50cfbe7c157d45a86af1e701d2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eeb372f3_d91369c1",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-29T19:36:28Z",
+      "side": 1,
+      "message": "This wasn\u0027t working correctly but I realized I can just get the group name from this.groupName since it\u0027s set by the populateForm in EditGroupForm 😀.",
+      "range": {
+        "startLine": 292,
+        "startChar": 84,
+        "endLine": 292,
+        "endChar": 98
+      },
+      "revId": "0542eec34c71f5f2316d4e2641fecddd20158f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
