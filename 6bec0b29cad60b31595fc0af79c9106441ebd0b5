@@ -63,6 +63,30 @@
       },
       "revId": "6bec0b29cad60b31595fc0af79c9106441ebd0b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c2b348c_0d4c997a",
+        "filename": "buildbucket/appengine/rpc/synthesize_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-29T18:06:27Z",
+      "side": 1,
+      "message": "Revisited this question, I think you were right. For `led get-builds`, we should get more info from the original build. I\u0027ve updated in the new patchset. PTAL.",
+      "parentUuid": "c66c16e4_4a510da4",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 20
+      },
+      "revId": "6bec0b29cad60b31595fc0af79c9106441ebd0b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
