@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72eb977e_a49085b6",
+        "filename": "auth_service/api/configspb/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-29T17:53:33Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "21b8a066_29aece5c",
+      "revId": "e58e70237059b46685a8bfe90e6a6cf487159e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ac6c238_82bdd823",
         "filename": "auth_service/api/configspb/config.proto",
         "patchSetId": 1
@@ -31,6 +49,23 @@
       "writtenOn": "2022-08-29T02:58:58Z",
       "side": 1,
       "message": "should this be `allowlist_cfg` (with an underscore)? Or is this shadowing an existing definition somewhere?",
+      "revId": "e58e70237059b46685a8bfe90e6a6cf487159e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b118ddf2_f9895938",
+        "filename": "auth_service/api/configspb/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-29T17:53:33Z",
+      "side": 1,
+      "message": "I don\u0027t know how long the python version of luci-auth is gonna live. If it will still be running for months, I think it\u0027s worth pointing out this is the exact copy of https://chromium.googlesource.com/infra/luci/luci-py/+/36516367cd70f195935ffd933d939e770e3b2c65/appengine/auth_service/proto/config.proto#130 and please keep them in sync.",
       "revId": "e58e70237059b46685a8bfe90e6a6cf487159e5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
