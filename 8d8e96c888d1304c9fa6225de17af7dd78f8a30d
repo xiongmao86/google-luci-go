@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15fc52c_5b5b6b58",
+        "filename": "auth_service/internal/configs/srvcfg/config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-29T02:47:32Z",
+      "side": 1,
+      "message": "\u003e Error return value is not checked\n\nPlease fix, can just do `So(SetConfig(ctx, cfg), ShouldBeNil)`",
+      "parentUuid": "b4e4b41d_d47f8107",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "8d8e96c888d1304c9fa6225de17af7dd78f8a30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
