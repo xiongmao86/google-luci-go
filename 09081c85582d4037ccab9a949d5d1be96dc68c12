@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b766daae_b258a9a1",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-29T20:27:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "372681a6_c43cd079",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "revId": "09081c85582d4037ccab9a949d5d1be96dc68c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e539651_1be48085",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-08-24T17:36:17Z",
       "side": 1,
       "message": "I think this can be simplified to just\n```\ndefault:\n  runs \u003d append(runs, cqRuns...)\n  retTime \u003d earlierTime(t, retTime)\n  \n\n// earlierTime returns the earlier time of 2 given non-zero time.\n//\n// Returns zero time if both time provided are zero time.\n// Returns the nonzero time if one time provided is zero time.\nfunc earlierTime(t1, t2 time.Time) {\n}\n\n```",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 14
+      },
+      "revId": "09081c85582d4037ccab9a949d5d1be96dc68c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb6fd91d_c85cab7b",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-29T20:27:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e539651_1be48085",
       "range": {
         "startLine": 101,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30fa2ff6_6e403dd2",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-29T20:27:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41df01be_cd018f16",
+      "range": {
+        "startLine": 134,
+        "startChar": 26,
+        "endLine": 134,
+        "endChar": 43
+      },
+      "revId": "09081c85582d4037ccab9a949d5d1be96dc68c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18a84f51_31b73362",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-08-24T17:36:17Z",
       "side": 1,
       "message": "Good thinking! But I\u0027d argue that this also holds true for existing CQ run as someone can hijack other person\u0027s CL and then vote CQ +1/+2. Therefore, I think it\u0027s better to keep the behavior consistent with the existing CQ vote Run. Another way to solve this security risk other than changing the owner semantic is to make CV look at the triggerer when deciding whether to launch a builder or not.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 11
+      },
+      "revId": "09081c85582d4037ccab9a949d5d1be96dc68c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade2c42e_cb696780",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-29T20:27:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "18a84f51_31b73362",
       "range": {
         "startLine": 154,
         "startChar": 0,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2379e3ac_d6c53751",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-29T20:27:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e23fd8fc_befaad0c",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 0
+      },
+      "revId": "09081c85582d4037ccab9a949d5d1be96dc68c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e2bb036_c8dac91e",
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57374e0b_42e917d4",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-29T20:27:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e2bb036_c8dac91e",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 29
+      },
+      "revId": "09081c85582d4037ccab9a949d5d1be96dc68c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c16b8964_a32b556e",
@@ -169,6 +313,24 @@
       "writtenOn": "2022-08-24T17:36:17Z",
       "side": 1,
       "message": "I believe this also need to be updated since a CQ run can be created while the new patchset run is ongoing and vice versa.",
+      "revId": "09081c85582d4037ccab9a949d5d1be96dc68c12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39bd675_79e5f3fb",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-08-29T20:27:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c16b8964_a32b556e",
       "revId": "09081c85582d4037ccab9a949d5d1be96dc68c12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
