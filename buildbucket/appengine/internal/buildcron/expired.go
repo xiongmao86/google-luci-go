@@ -16,6 +16,7 @@ package buildcron
 
 import (
 	"context"
+	"strings"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
@@ -67,7 +68,7 @@ func expireBuilds(ctx context.Context, bs []*model.Build, mr parallel.MultiRunne
 				b := b
 				workC <- func() error { return tasks.NotifyPubSub(ctx, b) }
 				workC <- func() error {
-					return tasks.ExportBigQuery(ctx, &taskdefs.ExportBigQuery{BuildId: b.ID})
+					return tasks.ExportBigQuery(ctx, b.ID, strings.Contains(b.Proto.Builder.Builder, "hello"))
 				}
 				workC <- func() error {
 					return tasks.FinalizeResultDB(ctx, &taskdefs.FinalizeResultDB{BuildId: b.ID})

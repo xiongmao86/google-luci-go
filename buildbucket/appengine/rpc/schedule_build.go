@@ -1341,6 +1341,7 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 							return errors.Annotate(err, "failed to enqueue CreateSwarmingBuildTask: %d", b.ID).Err()
 						}
 					} else {
+						logging.Warningf(ctx, "enqueue a CreateSwarmingTask to Python: %d", b.ID)
 						if err := tasks.CreateSwarmingTask(ctx, &taskdefs.CreateSwarmingTask{
 							BuildId: b.ID,
 						}); err != nil {
