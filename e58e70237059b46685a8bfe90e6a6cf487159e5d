@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de08251e_91a623d9",
+        "filename": "auth_service/api/configspb/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-29T19:40:03Z",
+      "side": 1,
+      "message": "Removed this.",
+      "parentUuid": "a575fad7_4380841e",
+      "revId": "e58e70237059b46685a8bfe90e6a6cf487159e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1ac6c238_82bdd823",
         "filename": "auth_service/api/configspb/config.proto",
         "patchSetId": 1
@@ -67,6 +85,24 @@
       "writtenOn": "2022-08-29T02:58:58Z",
       "side": 1,
       "message": "should this be `allowlist_cfg` (with an underscore)? Or is this shadowing an existing definition somewhere?",
+      "revId": "e58e70237059b46685a8bfe90e6a6cf487159e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b75950_e4f7e7bb",
+        "filename": "auth_service/api/configspb/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-29T19:40:03Z",
+      "side": 1,
+      "message": "Removed this as wrapper Config is unnecessary.",
+      "parentUuid": "1ac6c238_82bdd823",
       "revId": "e58e70237059b46685a8bfe90e6a6cf487159e5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -125,6 +161,30 @@
       "side": 1,
       "message": "Not sure either, looks like it dates back to the original implementation (https://codereview.chromium.org/1218293022), and I can\u0027t find any historical usages of it. Maybe check with Vadim, because we might be able to just remove it instead of porting over.",
       "parentUuid": "e520cff2_dbeed277",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "e58e70237059b46685a8bfe90e6a6cf487159e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "161a1782_d4375a0f",
+        "filename": "auth_service/api/configspb/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-29T19:40:03Z",
+      "side": 1,
+      "message": "\"It may still be occasionally useful, better to keep it. Removing it would be almost the same amount of work as keeping it (since this field is referenced in luci-go and luci-py auth libraries, e.g. in here https://source.chromium.org/search?q\u003dGetWhitelistForIdentity\u0026sq\u003d\u0026ss\u003dchromium).\"",
+      "parentUuid": "41d3a144_2b052638",
       "range": {
         "startLine": 47,
         "startChar": 2,
