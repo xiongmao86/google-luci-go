@@ -3,6 +3,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21b8a066_29aece5c",
+        "filename": "auth_service/api/configspb/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-29T02:58:58Z",
+      "side": 1,
+      "message": "what\u0027s the purpose of this wrapper proto? might be worth adding a comment",
+      "revId": "e58e70237059b46685a8bfe90e6a6cf487159e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ac6c238_82bdd823",
+        "filename": "auth_service/api/configspb/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-29T02:58:58Z",
+      "side": 1,
+      "message": "should this be `allowlist_cfg` (with an underscore)? Or is this shadowing an existing definition somewhere?",
+      "revId": "e58e70237059b46685a8bfe90e6a6cf487159e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e520cff2_dbeed277",
         "filename": "auth_service/api/configspb/config.proto",
         "patchSetId": 1
@@ -14,6 +48,30 @@
       "writtenOn": "2022-08-26T18:15:04Z",
       "side": 1,
       "message": "Unsure about this as there is no instances of it in ip_allowlist.cfg. But it is included in legacy CrIA v1 code so I brought it in. https://chrome-internal.googlesource.com/infradata/config/+/d23fbb668710f61328f83dc2eae1e15da1b9d587/configs/chrome-infra-auth/ip_allowlist.cfg",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "e58e70237059b46685a8bfe90e6a6cf487159e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41d3a144_2b052638",
+        "filename": "auth_service/api/configspb/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-29T02:58:58Z",
+      "side": 1,
+      "message": "Not sure either, looks like it dates back to the original implementation (https://codereview.chromium.org/1218293022), and I can\u0027t find any historical usages of it. Maybe check with Vadim, because we might be able to just remove it instead of porting over.",
+      "parentUuid": "e520cff2_dbeed277",
       "range": {
         "startLine": 47,
         "startChar": 2,
