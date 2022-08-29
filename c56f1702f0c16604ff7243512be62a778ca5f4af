@@ -16,6 +16,24 @@
       "message": "is bug filing disabled in prod?",
       "revId": "c56f1702f0c16604ff7243512be62a778ca5f4af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77d3582d_1c20a051",
+        "filename": "analysis/internal/bugs/monorail/manager.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-08-29T07:19:30Z",
+      "side": 0,
+      "message": "Yes, it is disabled for luci-analysis(-dev).",
+      "parentUuid": "7aaffe9f_96be7b1b",
+      "revId": "c56f1702f0c16604ff7243512be62a778ca5f4af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
