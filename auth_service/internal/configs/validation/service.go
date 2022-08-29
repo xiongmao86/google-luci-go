@@ -15,12 +15,15 @@
 package validation
 
 import (
+	"net"
 	"regexp"
+	"strings"
 
 	"google.golang.org/protobuf/encoding/prototext"
 
 	"go.chromium.org/luci/auth_service/api/configspb"
 	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config/validation"
 )
 
@@ -52,6 +55,21 @@ func validateAllowlist(ctx *validation.Context, configSet, path string, content 
 			allowlists.Add(name)
 		}
 		// TODO(cjacomet): Validate subnets.
+		for _, subnet := range a.Subnets {
+			if strings.Contains(subnet, "/") {
+				ip, net, err := net.ParseCIDR(subnet)
+				if err != nil {
+					ctx.Errorf("subnet is invalid %s", err)
+				}
+				logging.Infof(ctx.Context, "ip %s\net%s", ip.String(), net.String())
+			} else {
+				ip := net.ParseIP(subnet)
+				if ip == nil {
+					ctx.Errorf("subnet is invalid %s", subnet)
+				}
+			}
+			
+		}
 	}
 	return nil
 }
