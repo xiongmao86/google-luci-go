@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c75e03_a24b251c",
+        "filename": "buildbucket/appengine/internal/clients/bq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-29T23:46:06Z",
+      "side": 1,
+      "message": "thx for catching it. It\u0027s a typo in L41. My intention is to use dataset and table variables to decide which table the row should insert into. \n\nWell, in current code, only raw.completed_builds table will be used. But I think the `Insert()` func should be more generic.",
+      "parentUuid": "2c38ac0e_10151bd2",
+      "range": {
+        "startLine": 32,
+        "startChar": 29,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "8fd5dde5aba18c2d99ef2d9a348d807c6593a926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "915c9ee8_58a14b86",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-08-29T21:36:16Z",
       "side": 1,
       "message": "Nit: add newline.\n\nSame for other new files",
+      "revId": "8fd5dde5aba18c2d99ef2d9a348d807c6593a926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a1e2a5b_bb908b68",
+        "filename": "buildbucket/appengine/internal/clients/bq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-29T23:46:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "915c9ee8_58a14b86",
       "revId": "8fd5dde5aba18c2d99ef2d9a348d807c6593a926",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
