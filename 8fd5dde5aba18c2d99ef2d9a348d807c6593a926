@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb719074_6cd22d8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-29T21:36:16Z",
+      "side": 1,
+      "message": "lgtm w/ comments",
+      "revId": "8fd5dde5aba18c2d99ef2d9a348d807c6593a926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c38ac0e_10151bd2",
+        "filename": "buildbucket/appengine/internal/clients/bq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-29T21:36:16Z",
+      "side": 1,
+      "message": "In current buildbucket bq implementation, dataset and table are fixed (actually that already applies to L41), so we don\u0027t need dataset and table as arguments?",
+      "range": {
+        "startLine": 32,
+        "startChar": 29,
+        "endLine": 32,
+        "endChar": 36
+      },
+      "revId": "8fd5dde5aba18c2d99ef2d9a348d807c6593a926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "915c9ee8_58a14b86",
+        "filename": "buildbucket/appengine/internal/clients/bq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-29T21:36:16Z",
+      "side": 1,
+      "message": "Nit: add newline.\n\nSame for other new files",
+      "revId": "8fd5dde5aba18c2d99ef2d9a348d807c6593a926",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
