@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c209f6da_71bca46d",
+        "filename": "analysis/internal/config/project_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-08-29T07:09:23Z",
+      "side": 1,
+      "message": "\u003e `_extra` is unused\n\n_extra and _kind are unused, I presume that is what the _ is for.",
+      "parentUuid": "5ce1b989_f821baf0",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 0
+      },
+      "revId": "7cceb6d4d0e8010d7d01f2029db8218ac8136d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
