@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "675cf719_a5989cb0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-29T17:52:13Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "ce9423966fb2c1ef4e1e3ab9d7f55ce9ee300b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cdbb5de_2bc031b9",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-29T17:52:13Z",
+      "side": 1,
+      "message": "Nit: I think switch here would make the code cleaner.",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 2
+      },
+      "revId": "ce9423966fb2c1ef4e1e3ab9d7f55ce9ee300b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e8f71c_6cb6749a",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-29T17:52:13Z",
+      "side": 1,
+      "message": "Use \"errors.Annotate(err, \"failed to compare token\u0027s purpose with token header\").Err()\" instead?",
+      "range": {
+        "startLine": 344,
+        "startChar": 20,
+        "endLine": 344,
+        "endChar": 94
+      },
+      "revId": "ce9423966fb2c1ef4e1e3ab9d7f55ce9ee300b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dadd2725_abc3fd11",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-29T17:52:13Z",
+      "side": 1,
+      "message": "I think for validateBuildTaskToken, we\u0027ll always require the token, so we don\u0027t need this argument.",
+      "range": {
+        "startLine": 378,
+        "startChar": 61,
+        "endLine": 378,
+        "endChar": 78
+      },
+      "revId": "ce9423966fb2c1ef4e1e3ab9d7f55ce9ee300b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c00429_e062e963",
+        "filename": "buildbucket/appengine/rpc/update_build_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 993,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-29T17:52:13Z",
+      "side": 1,
+      "message": "Nit: could you make this a helper function?",
+      "range": {
+        "startLine": 992,
+        "startChar": 0,
+        "endLine": 993,
+        "endChar": 105
+      },
+      "revId": "ce9423966fb2c1ef4e1e3ab9d7f55ce9ee300b5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
