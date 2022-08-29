@@ -88,10 +88,78 @@ type runStage struct {
 }
 
 func (rs *runStage) stageNewRunsFrom(ctx context.Context, clid int64, info *clInfo) ([]*runcreator.Creator, time.Time, error) {
-	// Only start with ready CLs. Non-ready ones can't form new Runs anyway.
-	if !info.cqReady {
+	if !info.cqReady && !info.nprReady {
 		return nil, time.Time{}, nil
 	}
+	var runs []*runcreator.Creator
+	var retTime time.Time
+	if info.cqReady {
+		switch cqRuns, t, err := rs.stageNewCQVoteRunsFrom(ctx, clid, info); {
+		case err != nil:
+			return nil, time.Time{}, err
+		case len(cqRuns) > 0:
+			fallthrough
+		default:
+			runs = append(runs, cqRuns...)
+			retTime = earliest(t, retTime)
+		}
+	}
+	if info.nprReady {
+		switch nprRuns, t, err := rs.stageNewPatchsetRunsFrom(ctx, clid, info); {
+		case err != nil:
+			return nprRuns, t, err
+		case len(nprRuns) > 0:
+			runs = append(runs, nprRuns...)
+			fallthrough
+		default:
+			switch {
+			case retTime.IsZero():
+				retTime = t
+			case !t.IsZero() && retTime.After(t):
+				retTime = t
+			}
+		}
+	}
+	return runs, retTime, nil
+}
+func (rs *runStage) stageNewPatchsetRunsFrom(ctx context.Context, clid int64, info *clInfo) ([]*runcreator.Creator, time.Time, error) {
+	cgIndex := info.pcl.GetConfigGroupIndexes()[0]
+	cg := rs.pm.ConfigGroup(cgIndex)
+	cl := &changelist.CL{ID: common.CLID(clid)}
+	if err := datastore.Get(ctx, cl); err != nil {
+		return nil, time.Time{}, errors.Annotate(err, "failed to load CL").Tag(transient.Tag).Err()
+	}
+
+	exp, act := info.pcl.GetEversion(), cl.EVersion
+	if exp != act {
+		return nil, time.Time{}, errors.Annotate(itriager.ErrOutdatedPMState, "CL %d EVersion changed %d => %d", cl.ID, exp, act).Err()
+	}
+
+	// See if a run exists that overlaps with the current one.
+	for _, pr := range rs.c.Pruns {
+		for _, c := range pr.Clids {
+			if c == clid && pr.Mode == string(run.NewPatchsetRun) {
+				// A run exists with the same mode and CL, wait for it to end.
+				return nil, time.Time{}, nil
+			}
+		}
+	}
+
+	trigger := info.pcl.GetTriggers().GetNewPatchsetRunTrigger()
+	combo := rs.makeNPRCombo(ctx, cl, info, trigger, cg)
+	rc, err := rs.makeCreator(ctx, &combo, cg, useNewPatchsetTrigger)
+	switch {
+	case err != nil:
+		return nil, time.Time{}, err
+	case rc == nil:
+		return nil, time.Time{}, nil
+	}
+
+	return checkExisting(ctx, rc, combo, useNewPatchsetTrigger)
+}
+
+func (rs *runStage) stageNewCQVoteRunsFrom(ctx context.Context, clid int64, info *clInfo) ([]*runcreator.Creator, time.Time, error) {
+	// Only start with ready CLs. Non-ready ones can't form new Runs anyway.
 
 	if !rs.markVisited(clid) {
 		return nil, time.Time{}, nil
@@ -190,11 +258,15 @@ func (rs *runStage) stageNewRunsFrom(ctx context.Context, clid int64, info *clIn
 		panic("unreachable")
 	}
 
-	rc, err := rs.makeCreator(ctx, &combo, cg)
+	rc, err := rs.makeCreator(ctx, &combo, cg, useCQVoteTrigger)
 	if err != nil {
 		return nil, time.Time{}, err
 	}
 
+	return checkExisting(ctx, rc, combo, useCQVoteTrigger)
+}
+
+func checkExisting(ctx context.Context, rc *runcreator.Creator, combo combo, useTrigger func(*run.Triggers) *run.Trigger) ([]*runcreator.Creator, time.Time, error) {
 	// Check if Run about to be created already exists in order to detect avoid
 	// infinite retries if CL triggers are somehow re-used.
 	existing := run.Run{ID: rc.ExpectedRunID()}
@@ -219,7 +291,7 @@ func (rs *runStage) stageNewRunsFrom(ctx context.Context, clid int64, info *clIn
 		}
 		logging.Warningf(ctx, "Run %q already exists, finalized %s ago; will purge CLs with reused triggers", existing.ID, since)
 		for _, info := range combo.all {
-			info.addPurgeReason(info.pcl.Triggers.GetCqVoteTrigger(), &changelist.CLError{
+			info.addPurgeReason(useTrigger(info.pcl.Triggers), &changelist.CLError{
 				Kind: &changelist.CLError_ReusedTrigger_{
 					ReusedTrigger: &changelist.CLError_ReusedTrigger{
 						Run: string(existing.ID),
@@ -299,13 +371,21 @@ func (rs *runStage) postponeExpandingExistingRunScope(ctx context.Context, combo
 	logging.Warningf(ctx, "%s is waiting for smaller scoped run %q to finish", combo, r.GetId())
 	return nil, time.Time{}, nil
 }
+func (rs *runStage) makeNPRCombo(ctx context.Context, cl *changelist.CL, info *clInfo, trigger *run.Trigger, cg *prjcfg.ConfigGroup) combo {
+	return combo{
+		all:              []*clInfo{info},
+		clids:            map[int64]struct{}{info.pcl.GetClid(): {}},
+		maxTriggeredTime: trigger.GetTime().AsTime(),
+		latestTriggered:  info,
+	}
+}
 
-func (rs *runStage) makeCreator(ctx context.Context, combo *combo, cg *prjcfg.ConfigGroup) (*runcreator.Creator, error) {
+func (rs *runStage) makeCreator(ctx context.Context, combo *combo, cg *prjcfg.ConfigGroup, chooseTrigger func(ts *run.Triggers) *run.Trigger) (*runcreator.Creator, error) {
 	latestIndex := -1
 	cls := make([]*changelist.CL, len(combo.all))
 	for i, info := range combo.all {
 		cls[i] = &changelist.CL{ID: common.CLID(info.pcl.GetClid())}
-		if info == combo.latestTriggeredByCQVote {
+		if info == combo.latestTriggered {
 			latestIndex = i
 		}
 	}
@@ -325,7 +405,13 @@ func (rs *runStage) makeCreator(ctx context.Context, combo *combo, cg *prjcfg.Co
 
 	bcls := make([]runcreator.CL, len(cls))
 	var opts *run.Options
+	var incompleteRuns common.RunIDs
 	for i, cl := range cls {
+		for _, ri := range combo.all[i].runIndexes {
+			// CLARIFY:
+			// Should we check if this "other" run has the same mode as the one we are trying to create?
+			incompleteRuns = append(incompleteRuns, common.RunID(rs.c.Pruns[ri].Id))
+		}
 		pcl := combo.all[i].pcl
 		exp, act := pcl.GetEversion(), cl.EVersion
 		if exp != act {
@@ -334,13 +420,13 @@ func (rs *runStage) makeCreator(ctx context.Context, combo *combo, cg *prjcfg.Co
 		opts = run.MergeOptions(opts, run.ExtractOptions(cl.Snapshot))
 
 		// Restore email, which Project Manager doesn't track inside PCLs.
-		tr := trigger.Find(&trigger.FindInput{
+		tr := chooseTrigger(trigger.Find(&trigger.FindInput{
 			ChangeInfo:  cl.Snapshot.GetGerrit().GetInfo(),
 			ConfigGroup: cg.Content,
-		}).GetCqVoteTrigger()
-		pclT := pcl.GetTriggers().GetCqVoteTrigger()
+		}))
+		pclT := chooseTrigger(pcl.GetTriggers())
 		if tr.GetMode() != pclT.GetMode() {
-			panic(fmt.Errorf("inconsistent Trigger in PM (%s) vs freshly extracted (%s)", pcl.GetTriggers().GetCqVoteTrigger(), tr))
+			panic(fmt.Errorf("inconsistent Trigger in PM (%s) vs freshly extracted (%s)", chooseTrigger(pcl.GetTriggers()), tr))
 		}
 
 		bcls[i] = runcreator.CL{
@@ -350,15 +436,15 @@ func (rs *runStage) makeCreator(ctx context.Context, combo *combo, cg *prjcfg.Co
 			Snapshot:         cl.Snapshot,
 		}
 	}
-	cqTrigger := combo.latestTriggeredByCQVote.pcl.GetTriggers().GetCqVoteTrigger()
+	t := chooseTrigger(combo.latestTriggered.pcl.GetTriggers())
 	return &runcreator.Creator{
 		ConfigGroupID:            cg.ID,
 		LUCIProject:              cg.ProjectString(),
-		Mode:                     run.Mode(cqTrigger.GetMode()),
-		CreateTime:               cqTrigger.GetTime().AsTime(),
+		Mode:                     run.Mode(t.GetMode()),
+		CreateTime:               t.GetTime().AsTime(),
 		Owner:                    owner,
 		Options:                  opts,
-		ExpectedIncompleteRunIDs: nil, // no Run is expected
+		ExpectedIncompleteRunIDs: incompleteRuns,
 		OperationID:              fmt.Sprintf("PM-%d", mathrand.Int63(ctx)),
 		InputCLs:                 bcls,
 	}, nil
@@ -377,12 +463,12 @@ func (rs *runStage) markVisited(clid int64) bool {
 //
 // The CLs in a combo are a subset of those from the component.
 type combo struct {
-	all                     []*clInfo
-	clids                   map[int64]struct{}
-	notReady                []*clInfo
-	withNotYetLoadedDeps    *clInfo // nil if none; any one otherwise.
-	latestTriggeredByCQVote *clInfo
-	maxTriggeredTime        time.Time
+	all                  []*clInfo
+	clids                map[int64]struct{}
+	notReady             []*clInfo
+	withNotYetLoadedDeps *clInfo // nil if none; any one otherwise.
+	latestTriggered      *clInfo
+	maxTriggeredTime     time.Time
 }
 
 func (c combo) String() string {
@@ -406,9 +492,9 @@ func (c combo) String() string {
 		}
 		sb.WriteRune(']')
 	}
-	if c.latestTriggeredByCQVote != nil {
-		t := c.latestTriggeredByCQVote.pcl.GetTriggers().GetCqVoteTrigger()
-		fmt.Fprintf(&sb, " latestTriggered=%d at %s", c.latestTriggeredByCQVote.pcl.GetClid(), t.GetTime().AsTime())
+	if c.latestTriggered != nil {
+		t := c.latestTriggered.pcl.GetTriggers().GetCqVoteTrigger()
+		fmt.Fprintf(&sb, " latestTriggered=%d at %s", c.latestTriggered.pcl.GetClid(), t.GetTime().AsTime())
 	}
 	sb.WriteRune(')')
 	return sb.String()
@@ -434,7 +520,7 @@ func (c *combo) add(info *clInfo) {
 		t := pb.AsTime()
 		if c.maxTriggeredTime.IsZero() || t.After(c.maxTriggeredTime) {
 			c.maxTriggeredTime = t
-			c.latestTriggeredByCQVote = info
+			c.latestTriggered = info
 		}
 	}
 }
@@ -478,4 +564,11 @@ func (c *combo) overlappingRuns() map[int32]int {
 		}
 	}
 	return res
+}
+
+func useNewPatchsetTrigger(ts *run.Triggers) *run.Trigger {
+	return ts.GetNewPatchsetRunTrigger()
+}
+func useCQVoteTrigger(ts *run.Triggers) *run.Trigger {
+	return ts.GetCqVoteTrigger()
 }
