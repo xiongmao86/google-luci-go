@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "02b11a51_a27c59d5",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-30T23:40:09Z",
+      "side": 1,
+      "message": "There is no \"$target\" flag. FYI, the stuff like`\"gae:xxx\"` annotation is an wrapper lib implemented by our team. See the lib - https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/gae",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "aa4261e6281cacfdf38c3faa34343e9ac54ddd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c58dcb28_36a80fe0",
@@ -51,6 +74,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1d3e0e9_757b4bb8",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-30T23:40:09Z",
+      "side": 1,
+      "message": "This should be \"$id\". The key of each entity consists of kind + a unique identifier. This entity is missing an identifier. Read [1].\n\nUsing the TaskID.ID struct as an identifier won\u0027t work. Instead, the whole TaskID struct should be used as an unique identifier. Because different backends(TaskID.target) may have the same ID. Thus we use Taget+ID as together. \n\nIn summary, this field should be an embedded id like this:\n```\nID    TaskID `gae:\"$id\"`\n```\nFor the type TaskID, implement the datastore.PropertyConverter interface, which means implement `ToProperty()` and `FromProperty()`. Here is an example: - https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/cr-rev/models/repository.go;l\u003d26-63;drc\u003dcbdcc0713bc6cd3d5b5bb40a0b096df299e51a73\n\n\n[1]: https://cloud.google.com/datastore/docs/concepts/entities",
+      "range": {
+        "startLine": 32,
+        "startChar": 21,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "aa4261e6281cacfdf38c3faa34343e9ac54ddd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa9e162c_f5a151cf",
         "filename": "buildbucket/appengine/model/task.go",
         "patchSetId": 1
@@ -90,6 +136,76 @@
         "startChar": 22,
         "endLine": 36,
         "endChar": 27
+      },
+      "revId": "aa4261e6281cacfdf38c3faa34343e9ac54ddd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d788118d_d4fd778b",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-30T23:40:09Z",
+      "side": 1,
+      "message": "Agree, \"\"noncompress\" would be better.\n\nBesides, `Proto *pb.Task` field here won\u0027t be indexed. So in future, if we want to search task by status, there is no way to do it. I\u0027d suggest add `Status              pb.Status `gae:\"status\"` into the first layer. \n\nAlso, we should add the CreateTime, UpdateTime and EndTime. Unlike BuildSteps, BuildInputproperties, the Task entity is not coupled to Build entity that much. And we should record the time trace. I\u0027m just not sure which layer these should be put into? First layer, or both layers? WDYT, @chanli?",
+      "parentUuid": "fa9e162c_f5a151cf",
+      "range": {
+        "startLine": 36,
+        "startChar": 28,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "aa4261e6281cacfdf38c3faa34343e9ac54ddd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b46ce8_0d502fff",
+        "filename": "buildbucket/appengine/model/task_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-30T23:40:09Z",
+      "side": 1,
+      "message": "tests for reading from datastore are missing.",
+      "range": {
+        "startLine": 37,
+        "startChar": 10,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "aa4261e6281cacfdf38c3faa34343e9ac54ddd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05127742_c38fe13d",
+        "filename": "buildbucket/appengine/model/task_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-30T23:40:09Z",
+      "side": 1,
+      "message": "\"b\" isn\u0027t put into datastore. \u003d\u003e So(datastore.Put(ctx, b, task), ShouldBeNil)",
+      "range": {
+        "startLine": 57,
+        "startChar": 25,
+        "endLine": 57,
+        "endChar": 29
       },
       "revId": "aa4261e6281cacfdf38c3faa34343e9ac54ddd57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
