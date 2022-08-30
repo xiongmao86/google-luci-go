@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cfd1d1f_dc5344a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-08-30T20:54:49Z",
+      "side": 1,
+      "message": "Oh, one more thing I forgot, the initTables function and tablesOnce variable can be removed from https://crsrc.org/i/go/src/go.chromium.org/luci/lucicfg/buildifier/buildifier.go;l\u003d227?q\u003dtables%20f:lucicfg since the rewriter removes any dependencies on the tables.",
+      "revId": "b19598d07e1faff601381e48a983ceec184d79d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
