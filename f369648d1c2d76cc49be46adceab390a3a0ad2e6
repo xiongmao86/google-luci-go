@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15561aae_98fce20c",
+        "filename": "milo/frontend/resultui/src/store/auth_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-30T01:05:52Z",
+      "side": 1,
+      "message": "How many AuthStateStore can we have? Would Math.random() be random enough (would there be a chance of conflicting ID?)",
+      "range": {
+        "startLine": 21,
+        "startChar": 63,
+        "endLine": 21,
+        "endChar": 78
+      },
+      "revId": "f369648d1c2d76cc49be46adceab390a3a0ad2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
