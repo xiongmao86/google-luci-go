@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d3c55fd_68ef118a",
+        "filename": "cv/appengine/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-30T00:24:13Z",
+      "side": 1,
+      "message": "This field should be named as JobName. In the latest GAE terms, this is called \"micro service\", which used to be called \"module\", \"job\", or something that I don\u0027t remember. (GAE changed the name after prod launch)\n\nFor historical reasons, we use the micro service name as FIELDS[\"job_name\"], whereas \"cloud-project-name\" as FIELDS[\"service_name\"].",
+      "range": {
+        "startLine": 97,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 42
+      },
+      "revId": "fd40e0695831cbfcc7266918a1090f2eb25fce4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9207ef3_1c1face6",
         "filename": "cv/appengine/main.go",
         "patchSetId": 1
