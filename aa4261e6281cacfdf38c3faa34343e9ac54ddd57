@@ -1,0 +1,98 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58dcb28_36a80fe0",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-30T20:30:14Z",
+      "side": 1,
+      "message": "I think this may be fine",
+      "parentUuid": "da04e025_4a04008f",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 0
+      },
+      "revId": "aa4261e6281cacfdf38c3faa34343e9ac54ddd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e318c81e_4a03a0a6",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-30T20:30:14Z",
+      "side": 1,
+      "message": "\u003e ST1003: struct field TaskId should be TaskID\n\nPlease fix.",
+      "parentUuid": "e766aba9_3517c444",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "aa4261e6281cacfdf38c3faa34343e9ac54ddd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9e162c_f5a151cf",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-30T20:30:14Z",
+      "side": 1,
+      "message": "Since we\u0027re adding a new data model, we don\u0027t need to use the legacy format.\n\nI think right now it\u0027s fine not specify the option (which means to use default noncompress one).\n\nSee https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/service/datastore/protos.go;l\u003d41;drc\u003d84af2fe28758fda8ca7b00e482632ed0ae16ea9a\n\nAnd https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/service/datastore/pls.go;l\u003d68;drc\u003d906e4be9c570e74d69805865e7cd72a4b9bf4a53",
+      "range": {
+        "startLine": 36,
+        "startChar": 28,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "aa4261e6281cacfdf38c3faa34343e9ac54ddd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a224a704_881c299f",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-30T20:30:14Z",
+      "side": 1,
+      "message": "Should be \"task\"?",
+      "range": {
+        "startLine": 36,
+        "startChar": 22,
+        "endLine": 36,
+        "endChar": 27
+      },
+      "revId": "aa4261e6281cacfdf38c3faa34343e9ac54ddd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
