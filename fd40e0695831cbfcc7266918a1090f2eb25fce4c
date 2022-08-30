@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d4b709b_3708da6d",
+        "filename": "cv/appengine/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-30T17:47:11Z",
+      "side": 1,
+      "message": "Ah, now I see your point. Yeah, that makes sense if we want to make this to use the latest GAE term. Then, hostname should be renamed to InstanceID?\n\nEither ServiceName or MicroService is fine. Alternatively, you could use the same field name as the input, if we expect that this is ever going to be used to setup tsmon fields only.\n\ne.g.,\n```\ncommon.Env{\n    TsMonInfo: struct {\n        ServiceName: ...,\n        JobName: ...,\n        Hostname: ...\n    },\n}\n```\n\nWe haven\u0027t needed CloudProject in commpon.Env{}. It implies that we may need it. 😊 then, it\u0027d be also an ok option to add TsMonInfo{} with the cloud-project name.",
+      "parentUuid": "4f5e1921_7a72f9b5",
+      "range": {
+        "startLine": 97,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 42
+      },
+      "revId": "fd40e0695831cbfcc7266918a1090f2eb25fce4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9207ef3_1c1face6",
         "filename": "cv/appengine/main.go",
         "patchSetId": 1
