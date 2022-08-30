@@ -41,12 +41,15 @@ var pageSizeLimiter = pagination.PageSizeLimiter{
 
 // testHistoryServer implements pb.TestHistoryServer.
 type testHistoryServer struct {
+	backend *testHistoryBackend
 }
 
 // NewTestHistoryServer returns a new pb.TestHistoryServer.
-func NewTestHistoryServer() pb.TestHistoryServer {
+func NewTestHistoryServer(oldDatabaseCtx func(context.Context) context.Context) pb.TestHistoryServer {
 	return &pb.DecoratedTestHistory{
-		Service:  &testHistoryServer{},
+		Service: &testHistoryServer{
+			backend: &testHistoryBackend{oldDatabaseCtx: oldDatabaseCtx},
+		},
 		Postlude: gRPCifyAndLogPostlude,
 	}
 }

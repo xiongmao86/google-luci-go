@@ -1,0 +1,200 @@
+// Copyright 2022 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package rpc
+
+import (
+	"context"
+	"time"
+
+	"go.chromium.org/luci/analysis/internal/pagination"
+	"go.chromium.org/luci/analysis/internal/testresults"
+	pb "go.chromium.org/luci/analysis/proto/v1"
+	"go.chromium.org/luci/server/span"
+	"google.golang.org/protobuf/types/known/timestamppb"
+)
+
+// The partition time from which the new database (luci-analysis(-dev))
+// should be used as the source of truth.
+var splitTime = time.Date(2022, time.September, 1, 0, 0, 0, 0, time.UTC)
+
+// testHistoryBackend supports migration from chops-weetbix(-dev)
+// to luci-analysis(-dev) by routing test history reads to one of
+// two databases, depending on the time range read.
+type testHistoryBackend struct {
+	// oldDatabase creates a context to use to access to the
+	// old database.
+	oldDatabaseCtx func(context.Context) context.Context
+}
+
+// ReadTestHistory reads verdicts from the spanner database.
+func (b *testHistoryBackend) ReadTestHistory(ctx context.Context, opts testresults.ReadTestHistoryOptions) ([]*pb.TestVerdict, string, error) {
+	// Start is inclusive, end is exclusive.
+	oldRangeStart := earliestOf(opts.TimeRange.Earliest.AsTime(), splitTime)
+	oldRangeEnd := earliestOf(opts.TimeRange.Latest.AsTime(), splitTime)
+	newRangeStart := latestOf(opts.TimeRange.Earliest.AsTime(), splitTime)
+	newRangeEnd := latestOf(opts.TimeRange.Latest.AsTime(), splitTime)
+
+	// Whether we have paged past the date range handled by the old database.
+	pagedPastSplit := false
+
+	if opts.PageToken != "" {
+		token, err := pagination.ParseToken(opts.PageToken)
+		if err != nil {
+			return nil, "", err
+		}
+		// The first part of the page token is the paginationTime.
+		paginationTime, err := time.Parse(time.RFC3339Nano, token[0])
+		if err != nil {
+			return nil, "", err
+		}
+		// A time equal to or after the splitTime means we have paged
+		// past the split point.
+		pagedPastSplit = !paginationTime.Before(splitTime)
+	}
+
+	var results []*pb.TestVerdict
+	var nextPageToken string
+	var err error
+
+	// Query from the first split first, assuming the range to be queried is non-empty.
+	if !pagedPastSplit && oldRangeEnd.After(oldRangeStart) {
+		beforeSplitOptions := opts
+		beforeSplitOptions.TimeRange = &pb.TimeRange{
+			Earliest: timestamppb.New(oldRangeStart),
+			Latest:   timestamppb.New(oldRangeEnd),
+		}
+		// Route the query to the old Spanner database.
+		beforeCtx := b.oldDatabaseCtx(ctx)
+
+		results, nextPageToken, err = testresults.ReadTestHistory(span.Single(beforeCtx), beforeSplitOptions)
+		if err != nil {
+			return nil, "", err
+		}
+	}
+	// Then query from the second split, assuming the range to be queried is non-empty
+	// and we have not already got the desired number of results.
+	if len(results) < opts.PageSize && newRangeEnd.After(newRangeStart) {
+		afterSplitOptions := opts
+		afterSplitOptions.TimeRange = &pb.TimeRange{
+			Earliest: timestamppb.New(newRangeStart),
+			Latest:   timestamppb.New(newRangeEnd),
+		}
+		if !pagedPastSplit {
+			// First time querying past the split. Do not pass the
+			// page token from one part of the split to the other.
+			afterSplitOptions.PageToken = ""
+		}
+		// Only query as many results as needed to meet the desired page size.
+		afterSplitOptions.PageSize = opts.PageSize - len(results)
+
+		var additionalResults []*pb.TestVerdict
+		additionalResults, nextPageToken, err = testresults.ReadTestHistory(span.Single(ctx), afterSplitOptions)
+		if err != nil {
+			return nil, "", err
+		}
+		results = append(results, additionalResults...)
+	}
+	return results, nextPageToken, nil
+}
+
+// ReadTestHistoryStats reads stats of verdicts grouped by UTC dates from the
+// spanner database.
+func (b *testHistoryBackend) ReadTestHistoryStats(ctx context.Context, opts testresults.ReadTestHistoryOptions) ([]*pb.QueryTestHistoryStatsResponse_Group, string, error) {
+	// Start is inclusive, end is exclusive.
+	oldRangeStart := earliestOf(opts.TimeRange.Earliest.AsTime(), splitTime)
+	oldRangeEnd := earliestOf(opts.TimeRange.Latest.AsTime(), splitTime)
+	newRangeStart := latestOf(opts.TimeRange.Earliest.AsTime(), splitTime)
+	newRangeEnd := latestOf(opts.TimeRange.Latest.AsTime(), splitTime)
+
+	// Whether we have paged past the date range handle by the old database.
+	pagedPastSplit := false
+
+	if opts.PageToken != "" {
+		token, err := pagination.ParseToken(opts.PageToken)
+		if err != nil {
+			return nil, "", err
+		}
+		// The first part of the page token is the paginationTime.
+		paginationTime, err := time.Parse(time.RFC3339Nano, token[0])
+		if err != nil {
+			return nil, "", err
+		}
+		// A time equal to or after the splitTime means we have paged
+		// past the split point.
+		pagedPastSplit = !paginationTime.Before(splitTime)
+	}
+
+	var results []*pb.QueryTestHistoryStatsResponse_Group
+	var nextPageToken string
+	var err error
+
+	// Query from the first split first, assuming the range to be queried is non-empty.
+	if !pagedPastSplit && oldRangeEnd.After(oldRangeStart) {
+		beforeSplitOptions := opts
+		beforeSplitOptions.TimeRange = &pb.TimeRange{
+			Earliest: timestamppb.New(oldRangeStart),
+			Latest:   timestamppb.New(oldRangeEnd),
+		}
+		// Route the query to the old Spanner database.
+		beforeCtx := b.oldDatabaseCtx(ctx)
+
+		results, nextPageToken, err = testresults.ReadTestHistoryStats(span.Single(beforeCtx), beforeSplitOptions)
+		if err != nil {
+			return nil, "", err
+		}
+	}
+	// Then query from the second split, assuming the range to be queried is non-empty
+	// and we have not already got the desired number of results.
+	if len(results) < opts.PageSize && newRangeEnd.After(newRangeStart) {
+		afterSplitOptions := opts
+		afterSplitOptions.TimeRange = &pb.TimeRange{
+			Earliest: timestamppb.New(newRangeStart),
+			Latest:   timestamppb.New(newRangeEnd),
+		}
+		if !pagedPastSplit {
+			// First time querying past the split. Do not pass the
+			// page token from one part of the split to the other.
+			afterSplitOptions.PageToken = ""
+		}
+		// Only query as many results as needed to meet the desired page size.
+		afterSplitOptions.PageSize = opts.PageSize - len(results)
+
+		var additionalResults []*pb.QueryTestHistoryStatsResponse_Group
+		additionalResults, nextPageToken, err = testresults.ReadTestHistoryStats(span.Single(ctx), afterSplitOptions)
+		if err != nil {
+			return nil, "", err
+		}
+		results = append(results, additionalResults...)
+	}
+	return results, nextPageToken, nil
+}
+
+// earliestOf returns the earlier of two times. If they are equal,
+// it returns either one.
+func earliestOf(a time.Time, b time.Time) time.Time {
+	if a.Before(b) {
+		return a
+	}
+	return b
+}
+
+// earliestOf returns the latest of two times. If they are equal,
+// it returns either one.
+func latestOf(a time.Time, b time.Time) time.Time {
+	if a.After(b) {
+		return a
+	}
+	return b
+}
