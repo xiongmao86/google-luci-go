@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "32bf30c82f8c562225c47f65b3c84767dcf4ab95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d61516d4_cf7ac0a1",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-30T17:38:43Z",
+      "side": 1,
+      "message": "Is this the maximum run completion time? I expect the maximum tryjob completion time to be 2d. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/model/build.go;l\u003d45-47",
+      "range": {
+        "startLine": 76,
+        "startChar": 24,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "32bf30c82f8c562225c47f65b3c84767dcf4ab95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42507bce_0d799d26",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-30T17:38:43Z",
+      "side": 1,
+      "message": "There are two LUCI project(s) available in this context.\n\n1) the LUCI project of the CV project config.\n2) the LUCI project of a given tryjob builder.\n\nI think (1) should be a metric field, whereas (2) should be the target field. The target \"luci.Builder\" is describing the BB builder. Let\u0027s say that\n\nCV config \"project:foo\" launches a tryjob in \"chromium.try.android\". If the target describes {\"project\": \"foo\", \"bucket\": \"try\", \"builder\": \"android\"} then it doesn\u0027t make sense, as it\u0027s not a valid tryjob builder.\n\nI\u0027m not sure if this metric field, FIELDS[\"metric:luci_project\"] is for (1) or (2). However, I\u0027d rename it to FIELDS[\"metric:cv_project\"] or something to clarify the intention clearer.",
+      "range": {
+        "startLine": 164,
+        "startChar": 16,
+        "endLine": 164,
+        "endChar": 28
+      },
+      "revId": "32bf30c82f8c562225c47f65b3c84767dcf4ab95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
