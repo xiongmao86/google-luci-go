@@ -86,6 +86,30 @@
       },
       "revId": "32bf30c82f8c562225c47f65b3c84767dcf4ab95",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea21d6c3_9307af13",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-30T17:51:55Z",
+      "side": 1,
+      "message": "s/Of/Or/  too many writing mistakes today 😞",
+      "parentUuid": "4a2be5c5_9ad757d8",
+      "range": {
+        "startLine": 164,
+        "startChar": 16,
+        "endLine": 164,
+        "endChar": 28
+      },
+      "revId": "32bf30c82f8c562225c47f65b3c84767dcf4ab95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
