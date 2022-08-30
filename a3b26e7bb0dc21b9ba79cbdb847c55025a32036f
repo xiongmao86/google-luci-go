@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "410c2b86_112a6ae5",
+        "filename": "milo/frontend/resultui/src/libs/mobx_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-08-30T04:56:25Z",
+      "side": 1,
+      "message": "Can\u0027t think of a better name.\nI think keeping it as is is ok.\nThey do the same thing. The user shouldn\u0027t care where the function come from. And the import statements usually are added by the IDE automatically anyway.",
+      "parentUuid": "65bd5955_f901ffb5",
+      "revId": "a3b26e7bb0dc21b9ba79cbdb847c55025a32036f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c7ed9bd_47fcf57a",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-30T01:43:50Z",
       "side": 1,
       "message": "nit: move the event handler to a separate function to improve readability.",
+      "revId": "a3b26e7bb0dc21b9ba79cbdb847c55025a32036f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da17b8f_c4180590",
+        "filename": "milo/frontend/resultui/src/pages/build_page/blamelist_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-08-30T04:56:25Z",
+      "side": 1,
+      "message": "Unfortunately, I think making it a separate function make it less readable.\nThis is mainly because lit-element doesn\u0027t provide type information for the callback.\nWe need to cast `e.target` to `HTMLTOptionElement`.\nSo we have to make some assumption about the caller.\nInline it here means there\u0027s no chance of misuse and it\u0027s clear that the downcast is safe.",
+      "parentUuid": "0c7ed9bd_47fcf57a",
       "revId": "a3b26e7bb0dc21b9ba79cbdb847c55025a32036f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
