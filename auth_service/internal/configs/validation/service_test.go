@@ -130,5 +130,45 @@ func TestAllowlistConfigValidation(t *testing.T) {
 			errs := vctx.Finalize().(*validation.Error).Errors
 			So(len(errs), ShouldEqual, 2)
 		})
+	
+		Convey("Bad Identity format", func() {
+			badCfg := `
+			assignments {
+				identity: "cjacomet@google.com"
+				ip_allowlist_name: "bots"
+			}
+		`
+		So(validateAllowlist(vctx, configSet, path, []byte(badCfg)), ShouldBeNil)
+		So(vctx.Finalize().Error(), ShouldContainSubstring, "bad identity")
+		})
+
+		Convey("Unknown allowlist in assignment", func() {
+			badCfg := `
+			assignments {
+				identity: "user:cjacomet@google.com"
+				ip_allowlist_name: "bots"
+			}
+		`
+		So(validateAllowlist(vctx, configSet, path, []byte(badCfg)), ShouldBeNil)
+		So(vctx.Finalize().Error(), ShouldContainSubstring, "unknown allowlist")
+		})
+
+		Convey("Identity defined twice", func() {
+			badCfg := `
+				ip_allowlists {
+					name: "bots"
+				}
+				assignments {
+					identity: "user:cjacomet@google.com"
+					ip_allowlist_name: "bots"
+				}
+				assignments {
+					identity: "user:cjacomet@google.com"
+					ip_allowlist_name: "bots"
+				}
+			`
+			So(validateAllowlist(vctx, configSet, path, []byte(badCfg)), ShouldBeNil)
+			So(vctx.Finalize().Error(), ShouldContainSubstring, "defined twice")
+		})
 	})
 }
