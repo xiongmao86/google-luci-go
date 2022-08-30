@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee895392_4dfe5055",
+        "filename": "milo/frontend/resultui/src/components/page_layout.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-08-30T02:32:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f37f0efc_0d7e4cf2",
+      "revId": "f369648d1c2d76cc49be46adceab390a3a0ad2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a07c7fa3_e5fb81df",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d86e5a3_9d173370",
+        "filename": "milo/frontend/resultui/src/components/page_layout.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-08-30T02:32:57Z",
+      "side": 1,
+      "message": "I prefer keeping them as is.\nuse `const {identity, email, picture} \u003d this.store.authState.value;` means the variable declaration will need to be placed around L178, which is further apart.\n\nWe could extract `this.store.authState.value` to a getter field, but then it\u0027s not clear that `this.store.authState.setValue()` and `this.authState[field_name]` is referring to the same authState.\n\nWe could extract `this.store.authState` to a getter field, but that\u0027s not saving us a lot of characters.",
+      "parentUuid": "a07c7fa3_e5fb81df",
+      "revId": "f369648d1c2d76cc49be46adceab390a3a0ad2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24c58039_ea7126a4",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-08-30T01:57:00Z",
       "side": 1,
       "message": "nit: extract `resultdb` as a variable.",
+      "revId": "f369648d1c2d76cc49be46adceab390a3a0ad2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9549067_3d44adb3",
+        "filename": "milo/frontend/resultui/src/components/result_entry/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-08-30T02:32:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24c58039_ea7126a4",
       "revId": "f369648d1c2d76cc49be46adceab390a3a0ad2e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -89,6 +143,30 @@
       "side": 1,
       "message": "Only one. This is only for a single browser tab.\nThe parent node may decide to have multiple auth states at the same time.\nBut I don\u0027t think we will ever use it like that.\n\nNote that this ID is only used for mobx to resolve references. It only has to be unique for a single instance of the app.",
       "parentUuid": "15561aae_98fce20c",
+      "range": {
+        "startLine": 21,
+        "startChar": 63,
+        "endLine": 21,
+        "endChar": 78
+      },
+      "revId": "f369648d1c2d76cc49be46adceab390a3a0ad2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08aca03_b088e023",
+        "filename": "milo/frontend/resultui/src/store/auth_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-08-30T02:32:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad45e931_453f963a",
       "range": {
         "startLine": 21,
         "startChar": 63,
