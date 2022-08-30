@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6498d66a_5fdc8961",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-08-30T17:04:35Z",
+      "side": 1,
+      "message": "The expectation for services with code the LUCI repository is that they work for all LUCI projects, not just Chromium. Will Bisection be usable by any LUCI project? FindIt had a lot of Chromium-specific code.",
+      "revId": "d2a719cb1a34f12f571687e18654deca3fee2b1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
