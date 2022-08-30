@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c38f7497_38e8746c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-08-30T19:05:40Z",
+      "side": 1,
+      "message": "Definitely not necessary",
+      "parentUuid": "f2d97983_c656f795",
+      "revId": "147a8f577a9f99e5e5a9c216421c044599456347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77bb0292_d2e5d4df",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-08-24T18:11:12Z",
       "side": 1,
       "message": "The file should have a copyright header at the top.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "147a8f577a9f99e5e5a9c216421c044599456347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "550b3be3_6c90a1dc",
+        "filename": "lucicfg/cli/cmds/fmt/LucicfgFmtConfig.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-08-30T19:05:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77bb0292_d2e5d4df",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7180ca1_4f25491e",
+        "filename": "lucicfg/cli/cmds/fmt/LucicfgFmtConfig.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-08-30T19:05:40Z",
+      "side": 1,
+      "message": "Changed to something more approriate",
+      "parentUuid": "49f829ff_a710901a",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 15
+      },
+      "revId": "147a8f577a9f99e5e5a9c216421c044599456347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f77761f8_6b26dbef",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-08-24T18:11:12Z",
       "side": 1,
       "message": "This seems odd, I don\u0027t see anything in the protobuf guide for go that indicates this is supported: https://developers.google.com/protocol-buffers/docs/reference/go-generated#package\n\nI would expect this to be \"go.chromium.org/luci/lucicfg/cli/cmds/fmt\"",
+      "range": {
+        "startLine": 4,
+        "startChar": 20,
+        "endLine": 4,
+        "endChar": 24
+      },
+      "revId": "147a8f577a9f99e5e5a9c216421c044599456347",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f723b51_4116473f",
+        "filename": "lucicfg/cli/cmds/fmt/LucicfgFmtConfig.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-08-30T19:05:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f77761f8_6b26dbef",
       "range": {
         "startLine": 4,
         "startChar": 20,

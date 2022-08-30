@@ -22,6 +22,30 @@
       },
       "revId": "0e26afaa64dbdc6c39787e0e449a1bd0bf399589",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "360de43f_4e0f5866",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-08-30T19:05:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b1a68cf_924dd621",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 17
+      },
+      "revId": "0e26afaa64dbdc6c39787e0e449a1bd0bf399589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
