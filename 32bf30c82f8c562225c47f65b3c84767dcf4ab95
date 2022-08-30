@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10c50383_5eac715e",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-30T20:43:02Z",
+      "side": 1,
+      "message": "What would be your recommendation to set the upper bound of the range? On one end, I feel like only very few runs would exceed 16hours of run time. But if we increase the upper bound to 2days, that would mean the range of each bucket will be larger. Does that seem to be a problem?",
+      "parentUuid": "d61516d4_cf7ac0a1",
+      "range": {
+        "startLine": 76,
+        "startChar": 24,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "32bf30c82f8c562225c47f65b3c84767dcf4ab95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42507bce_0d799d26",
         "filename": "cv/internal/metrics/public.go",
         "patchSetId": 2
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "s/Of/Or/  too many writing mistakes today 😞",
       "parentUuid": "4a2be5c5_9ad757d8",
+      "range": {
+        "startLine": 164,
+        "startChar": 16,
+        "endLine": 164,
+        "endChar": 28
+      },
+      "revId": "32bf30c82f8c562225c47f65b3c84767dcf4ab95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef0683a_fece0f95",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-30T20:43:02Z",
+      "side": 1,
+      "message": "good point! I name it to `luci_project` in order to disambiguate but I think that\u0027s still ambiguous. I\u0027ll change it to cv_project and same for other tryjob metrics.",
+      "parentUuid": "ea21d6c3_9307af13",
       "range": {
         "startLine": 164,
         "startChar": 16,
