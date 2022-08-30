@@ -18,11 +18,13 @@ import (
 	"context"
 	"flag"
 
-	"go.chromium.org/luci/server/cron"
+	"github.com/gomodule/redigo/redis"
+
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/redisconn"
 
-	pb "go.chromium.org/luci/server/quota/proto"
+	"go.chromium.org/luci/server/quota/quotapb"
 )
 
 // ModuleName is the globally-unique name for this module.
@@ -41,43 +43,41 @@ type quotaModule struct {
 // Implements module.Module.
 func (*quotaModule) Dependencies() []module.Dependency {
 	return []module.Dependency{
-		module.OptionalDependency(cron.ModuleName),
 		module.RequiredDependency(redisconn.ModuleName),
 	}
 }
 
-// Initialize initializes this module by ensuring a quotaconfig.Interface
-// implementation is available in the serving context, and installing cron
-// routes if configured (see ModuleOptions).
+var modOptionsKey = "holds a *ModuleOptions"
+
+func getRedisConn(ctx context.Context) (conn redis.Conn, err error) {
+	if conn, err = redisconn.Get(ctx); err != nil {
+		err = errors.Annotate(err, "quota: unable to get redis connection").Err()
+		return
+	}
+	mo, _ := ctx.Value(&modOptionsKey).(*ModuleOptions)
+	if mo == nil {
+		err = errors.New("quota: unable to get ModuleOptions: quota Module not initialized?")
+		return
+	}
+	if mo.RedisDBNumber != 0 {
+		if _, err = conn.Do("SELECT", mo.RedisDBNumber); err != nil {
+			err = errors.Annotate(err, "quota: unable to switch redis DB").Err()
+			return
+		}
+	}
+	return conn, nil
+}
+
+// Initialize initializes this module by setting ModuleOptions in the context
+// and optionally registering the admin service.
+//
 // Implements module.Module.
 func (m *quotaModule) Initialize(ctx context.Context, host module.Host, opts module.HostOptions) (context.Context, error) {
-	// server.Main calls Initialize before calling the user-provided callback where
-	// users of the quota library are likely to provide a quotaconfig.Interface.
-	// Use a warmup callback, which is called after the user-provided callback has
-	// been executed, to run initialization logic requiring quotaconfig.Interface.
-	host.RegisterWarmup(func(ctx context.Context) {
-		// getInterface panics if a quotaconfig.Interface isn't available (see Use).
-		// Intentionally force a panic if one isn't available.
-		cfg := getInterface(ctx)
+	quotapb.RegisterQuotaAdminServer(host.ServiceRegistrar(), &quotaAdmin{})
 
-		// Register the cron handler if specified.
-		if m.opts.ConfigRefreshCronHandlerID != "" {
-			cron.RegisterHandler(m.opts.ConfigRefreshCronHandlerID, func(ctx context.Context) error {
-				// Fetch the quotaconfig.Interface from the context each time
-				// in case the implementation being used changes later on.
-				return getInterface(ctx).Refresh(ctx)
-			})
-		}
-
-		// Attempt to call Refresh so policy configs are available before serving.
-		// This is best-effort, users should ensure they're calling Refresh regularly
-		// (either manually, or by setting m.opts.ConfigRefreshCronHandlerID).
-		_ = cfg.Refresh(ctx)
-	})
-
-	if m.opts.AdminServiceReaders != "" && m.opts.AdminServiceWriters != "" {
-		pb.RegisterQuotaAdminServer(host.ServiceRegistrar(), NewQuotaAdminServer(m.opts.AdminServiceReaders, m.opts.AdminServiceWriters))
-	}
+	// make a copy of the ModuleOptions
+	mOpts := *m.opts
+	ctx = context.WithValue(ctx, &modOptionsKey, &mOpts)
 	return ctx, nil
 }
 
@@ -89,31 +89,22 @@ func (*quotaModule) Name() module.Name {
 
 // ModuleOptions is a set of configuration options for the quota module.
 type ModuleOptions struct {
-	// AdminServerReaders is a Chrome Infra Auth group authorized to use read-only
-	// methods of the quota admin pRPC service. If unspecified, the service will
-	// not be exposed.
-	AdminServiceReaders string
-
-	// AdminServerWriters is a Chrome Infra Auth group authorized to use all
-	// methods of the quota admin pRPC service. If unspecified, the service will
-	// not be exposed.
-	AdminServiceWriters string
-
-	// ConfigRefreshCronHandlerID is the ID for this module's config refresh
-	// handler. If specified, the module ensures Refresh is called on the
-	// quotaconfig.Interface in the server context. The handler will be installed
-	// at <serving-prefix>/<ID>. The serving prefix is controlled by server/cron.
-	// If unspecified, module users should refresh policy configs periodically by
-	// manually calling Refresh.
-	ConfigRefreshCronHandlerID string
+	// RedisDBNumber allows selecting a specific redis DB to use for quota
+	// information.
+	//
+	// This is useful if you want to store flushable data in DB #0 (e.g. database
+	// caches), because you can use the following redis command sequence to flush
+	// ONLY a single DB:
+	//
+	//    SELECT <db>
+	//    FLUSHDB
+	RedisDBNumber int
 }
 
 // Register adds command line flags for these module options to the given
 // *flag.FlagSet. Mutates module options by initializing defaults.
 func (o *ModuleOptions) Register(f *flag.FlagSet) {
-	f.StringVar(&o.AdminServiceReaders, "quota-admin-service-readers", "", "Chrome Infra Auth group authorized to use read-only admin methods.")
-	f.StringVar(&o.AdminServiceWriters, "quota-admin-service-writers", "", "Chrome Infra Auth group authorized to use all admin methods.")
-	f.StringVar(&o.ConfigRefreshCronHandlerID, "quota-cron-handler-id", "", "Config refresh handler ID.")
+	f.IntVar(&o.RedisDBNumber, "quota-redis-db", 0, "Redis DB# to use for quota state.")
 }
 
 // NewModule returns a module.Module for the quota library initialized from the

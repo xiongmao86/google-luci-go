@@ -1,0 +1,89 @@
+// Copyright 2022 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+import "validate/validate.proto";
+
+import "go.chromium.org/luci/server/quota/quotapb/account.proto";
+import "go.chromium.org/luci/server/quota/quotapb/policy.proto";
+
+option go_package = "go.chromium.org/luci/server/quota/quotapb";
+
+package go.chromium.org.luci.server.quota;
+
+// UpdateOp makes a differential change to an Account balance.
+message UpdateOp {
+  // The Account to adjust the value for.
+  AccountID account = 1 [(validate.rules).message.required = true];
+
+  // The policy under which to adjust the account balance.
+  PolicyID policy = 2 [(validate.rules).message.required = true];
+
+	// Delta is the number of units to add (or subtract) from the given Account.
+	//
+	// If adding this to the current Account balance would bring the balance
+	// outside of [0, Policy.limit], this operation will FAIL (unless
+  // ignorePolicyBounds is set).
+	int64 delta = 3 [(validate.rules).int64 = {
+    gte: -9007199254740
+    lte:  9007199254740
+  }];
+
+	// If set, this UpdateOp can bring the account balance out of bounds;
+	// A positive Delta will be allowed to bring the account balance above the
+	// Policy.limit, and a negative Delta will be allowed to bring the account
+	// balance below zero.
+	//
+	// NOTE: Regardless of this setting, Policy.refill will never cause an
+	// Account to go out of [0, Policy.limit], or cause an Account already in such
+	// a state to go MORE out of bounds. These modes only affect the behavior of
+	// UpdateOp.Delta.
+	bool ignore_policy_bounds = 4;
+}
+
+// ResetOp resets an Account to one of the values specified in the Policy.
+message ResetOp {
+  // The Account to adjust the value for.
+  AccountID account = 1 [(validate.rules).message.required = true];
+
+  // The policy under which to adjust the account balance.
+  PolicyID policy = 2 [(validate.rules).message.required = true];
+
+  enum Mode {
+    // RESET_DEFAULT specifies that the ResetOp should reset the Account balance
+    // to Policy.default.
+    DEFAULT = 0;
+
+    // RESET_LIMIT specifies that the ResetOp should reset the Account balance
+    // to Policy.limit.
+    LIMIT = 1;
+  }
+  Mode mode = 3;
+}
+
+// SetOp sets the balance on an account to a specific value, ignoring Policy.
+message SetOp {
+  // The Account to adjust the value for.
+  //
+  // Required.
+  AccountID account = 1 [(validate.rules).message.required = true];
+
+  // The policy under which to adjust the account balance.
+  //
+  // Optional if ignore_policy_bounds is set.
+  // If ignore_policy_bounds is not set and this is omitted, errors out with
+  // "need_policy".
+  PolicyID policy = 2;
+
+  // The absolute value to set this Account balance to.
+	int64 value = 3 [(validate.rules).int64 = {
+    gte: -9007199254740
+    lte:  9007199254740
+  }];
+
+	// This will not constrain `value` to [0, Policy.limit].
+  // Allows application of this operation without a policy set.
+  bool ignore_policy_bounds = 4;
+}
