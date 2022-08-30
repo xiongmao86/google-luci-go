@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b307bc0c_08365304",
+        "filename": "cv/appengine/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-30T20:12:21Z",
+      "side": 1,
+      "message": "I\u0027ll go ahead and rename following GAE terms. If we ever gonna need TSMon specific info, I would create a `TsMonInfo` struct as you proposed and use the passed in input.",
+      "parentUuid": "6dd38ce7_5cfe9826",
+      "range": {
+        "startLine": 97,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 42
+      },
+      "revId": "fd40e0695831cbfcc7266918a1090f2eb25fce4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9207ef3_1c1face6",
