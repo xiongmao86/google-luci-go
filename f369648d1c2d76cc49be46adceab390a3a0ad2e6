@@ -3,6 +3,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f37f0efc_0d7e4cf2",
+        "filename": "milo/frontend/resultui/src/components/page_layout.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-08-30T01:57:00Z",
+      "side": 1,
+      "message": "nit: move to a field?",
+      "revId": "f369648d1c2d76cc49be46adceab390a3a0ad2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a07c7fa3_e5fb81df",
+        "filename": "milo/frontend/resultui/src/components/page_layout.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-08-30T01:57:00Z",
+      "side": 1,
+      "message": "nit: use `const {identity, email, picture} \u003d this.store.authState.value;`",
+      "revId": "f369648d1c2d76cc49be46adceab390a3a0ad2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c58039_ea7126a4",
+        "filename": "milo/frontend/resultui/src/components/result_entry/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-08-30T01:57:00Z",
+      "side": 1,
+      "message": "nit: extract `resultdb` as a variable.",
+      "revId": "f369648d1c2d76cc49be46adceab390a3a0ad2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "15561aae_98fce20c",
         "filename": "milo/frontend/resultui/src/store/auth_state.ts",
         "patchSetId": 2
