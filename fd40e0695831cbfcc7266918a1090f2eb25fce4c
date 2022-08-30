@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f5e1921_7a72f9b5",
+        "filename": "cv/appengine/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-30T17:17:44Z",
+      "side": 1,
+      "message": "But this particular field is describing the GAE environment LUCI CV runs in, i.e. Cloud Project -\u003e Micro Service Name -\u003e Host. I believe it should be named after GAE terms and then translated to historical metric terms i.e. service_name, job_name, instance_id. I could rename it to \"MicroServiceName\" to disambiguate. WDYT?",
+      "parentUuid": "3d3c55fd_68ef118a",
+      "range": {
+        "startLine": 97,
+        "startChar": 3,
+        "endLine": 98,
+        "endChar": 42
+      },
+      "revId": "fd40e0695831cbfcc7266918a1090f2eb25fce4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9207ef3_1c1face6",
         "filename": "cv/appengine/main.go",
         "patchSetId": 1
