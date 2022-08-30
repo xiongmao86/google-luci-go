@@ -22,6 +22,30 @@
       },
       "revId": "f369648d1c2d76cc49be46adceab390a3a0ad2e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad45e931_453f963a",
+        "filename": "milo/frontend/resultui/src/store/auth_state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-08-30T01:34:25Z",
+      "side": 1,
+      "message": "Only one. This is only for a single browser tab.\nThe parent node may decide to have multiple auth states at the same time.\nBut I don\u0027t think we will ever use it like that.\n\nNote that this ID is only used for mobx to resolve references. It only has to be unique for a single instance of the app.",
+      "parentUuid": "15561aae_98fce20c",
+      "range": {
+        "startLine": 21,
+        "startChar": 63,
+        "endLine": 21,
+        "endChar": 78
+      },
+      "revId": "f369648d1c2d76cc49be46adceab390a3a0ad2e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
