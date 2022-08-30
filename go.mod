@@ -20,7 +20,7 @@ require (
 	contrib.go.opencensus.io/exporter/stackdriver v0.13.12
 	github.com/Microsoft/go-winio v0.5.2
 	github.com/alicebob/miniredis/v2 v2.21.0
-	github.com/bazelbuild/buildtools v0.0.0-20220510163207-df8cabe96863
+	github.com/bazelbuild/buildtools v0.0.0-20220830143905-2a9bddb5c3a7
 	github.com/bazelbuild/remote-apis v0.0.0-20220510175640-3b4b64021035
 	github.com/bazelbuild/remote-apis-sdks v0.0.0-20220518145948-4b34b65cbf91
 	github.com/danjacques/gofslock v0.0.0-20220131014315-6e321f4509c8
