@@ -39,6 +39,30 @@
       },
       "revId": "fd40e0695831cbfcc7266918a1090f2eb25fce4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2276ba4_6a7223c9",
+        "filename": "cv/appengine/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-30T00:16:18Z",
+      "side": 1,
+      "message": "ah, nvm. My brain was not working. 😞",
+      "parentUuid": "a9207ef3_1c1face6",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 5
+      },
+      "revId": "fd40e0695831cbfcc7266918a1090f2eb25fce4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
