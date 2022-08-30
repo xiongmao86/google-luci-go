@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40fdcd22_9531c3e7",
+        "filename": "cv/internal/metrics/builder.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-30T16:46:10Z",
+      "side": 1,
+      "message": "nit; it\u0027d be easier to read, if it was \"only Buildbucket backend is supported\".",
+      "range": {
+        "startLine": 33,
+        "startChar": 23,
+        "endLine": 33,
+        "endChar": 64
+      },
+      "revId": "8963969a476b5529824e23a2746d72d927ed7e62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
