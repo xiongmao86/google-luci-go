@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "fd40e0695831cbfcc7266918a1090f2eb25fce4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9207ef3_1c1face6",
+        "filename": "cv/appengine/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-30T00:15:05Z",
+      "side": 1,
+      "message": "They are available on the server.Options.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/server.go;l\u003d553-556\n\ne.g., srv.Options.CloudProject",
+      "range": {
+        "startLine": 91,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 5
+      },
+      "revId": "fd40e0695831cbfcc7266918a1090f2eb25fce4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
