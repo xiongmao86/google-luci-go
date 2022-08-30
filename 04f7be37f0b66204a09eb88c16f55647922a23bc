@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a698c563_d7f4d595",
+        "filename": "analysis/pbutil/resultdb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-08-30T07:25:55Z",
+      "side": 1,
+      "message": "\u003e ST1020: comment on exported function TestResultStatusFromResultDB should be of the form \"TestResultStatusFromResultDB ...\"\n\nPlease fix.",
+      "parentUuid": "7aa2346d_4a707ba5",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "04f7be37f0b66204a09eb88c16f55647922a23bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
