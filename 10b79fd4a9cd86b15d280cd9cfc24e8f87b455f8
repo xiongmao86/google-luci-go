@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ea3a9b4_5c1bd282",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-30T21:50:16Z",
+      "side": 1,
+      "message": "add in the name that wasn\u0027t found",
+      "revId": "10b79fd4a9cd86b15d280cd9cfc24e8f87b455f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5144c19_3e8bc64b",
+        "filename": "auth_service/internal/configs/validation/service_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-30T21:50:16Z",
+      "side": 1,
+      "message": "add an assignment here too",
+      "revId": "10b79fd4a9cd86b15d280cd9cfc24e8f87b455f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10dc3011_62ad859b",
+        "filename": "auth_service/internal/configs/validation/service_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-08-30T21:50:16Z",
+      "side": 1,
+      "message": "nit: indent here and below",
+      "revId": "10b79fd4a9cd86b15d280cd9cfc24e8f87b455f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
