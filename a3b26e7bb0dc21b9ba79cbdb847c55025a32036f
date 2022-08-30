@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65bd5955_f901ffb5",
+        "filename": "milo/frontend/resultui/src/libs/mobx_utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-08-30T01:43:50Z",
+      "side": 1,
+      "message": "to avoid confusion can we rename this file to something other than `mobx-utils`?",
+      "revId": "a3b26e7bb0dc21b9ba79cbdb847c55025a32036f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c7ed9bd_47fcf57a",
+        "filename": "milo/frontend/resultui/src/pages/build_page/blamelist_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-08-30T01:43:50Z",
+      "side": 1,
+      "message": "nit: move the event handler to a separate function to improve readability.",
+      "revId": "a3b26e7bb0dc21b9ba79cbdb847c55025a32036f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
