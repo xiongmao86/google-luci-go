@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a6e1cbf_4aeff361",
+        "filename": "cv/internal/prjmanager/triager/cls.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-30T23:35:45Z",
+      "side": 1,
+      "message": "nit: should we uncomment even though it is no op?",
+      "range": {
+        "startLine": 321,
+        "startChar": 3,
+        "endLine": 321,
+        "endChar": 24
+      },
+      "revId": "ae3223c63b38227c2014e9019ff359c951645fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "689c32f9_e3f3f1c2",
+        "filename": "cv/internal/prjmanager/triager/cls_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-30T23:35:45Z",
+      "side": 1,
+      "message": "Del, I remember we clear those information in PCL right?",
+      "range": {
+        "startLine": 92,
+        "startChar": 82,
+        "endLine": 92,
+        "endChar": 132
+      },
+      "revId": "ae3223c63b38227c2014e9019ff359c951645fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "164193b2_10b7971d",
+        "filename": "cv/internal/prjmanager/triager/cls_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-30T23:35:45Z",
+      "side": 1,
+      "message": "This feels contradict as runIndexes is nil. I would remove this and L340 and have a separate test case for triage when there\u0027s an ongoing new patchset run",
+      "range": {
+        "startLine": 304,
+        "startChar": 12,
+        "endLine": 304,
+        "endChar": 82
+      },
+      "revId": "ae3223c63b38227c2014e9019ff359c951645fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59283d32_340ca2b4",
+        "filename": "cv/internal/prjmanager/triager/cls_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-30T23:35:45Z",
+      "side": 1,
+      "message": "NPR being purged?",
+      "range": {
+        "startLine": 311,
+        "startChar": 47,
+        "endLine": 311,
+        "endChar": 50
+      },
+      "revId": "ae3223c63b38227c2014e9019ff359c951645fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
