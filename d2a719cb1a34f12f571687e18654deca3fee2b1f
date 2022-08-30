@@ -16,6 +16,24 @@
       "message": "The expectation for services with code the LUCI repository is that they work for all LUCI projects, not just Chromium. Will Bisection be usable by any LUCI project? FindIt had a lot of Chromium-specific code.",
       "revId": "d2a719cb1a34f12f571687e18654deca3fee2b1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c679dc_57013492",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-30T23:56:17Z",
+      "side": 1,
+      "message": "At the beginning, LUCI Bisection only supports Chromium, we will extend the support for more LUCI projects (like Fuchsia) down the road, but perhaps some projects like ChromeOS will not benefit from Bisection, since they already have their own bisector. Most from the AppEngine side can be reused for other projects, the main part that is project-dependent is the recipe side.",
+      "parentUuid": "6498d66a_5fdc8961",
+      "revId": "d2a719cb1a34f12f571687e18654deca3fee2b1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
