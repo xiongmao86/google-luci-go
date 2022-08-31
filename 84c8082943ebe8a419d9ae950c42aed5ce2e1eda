@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff483d6_fac969c6",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-31T23:48:05Z",
+      "side": 1,
+      "message": "nit: better comments for prosperity, we can change it to :\nValid builds so far to be saved in datastore. The len(blds) \u003c\u003d len(reqIDs)",
+      "range": {
+        "startLine": 408,
+        "startChar": 29,
+        "endLine": 408,
+        "endChar": 60
+      },
+      "revId": "84c8082943ebe8a419d9ae950c42aed5ce2e1eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc3a0c1f_10b92a01",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-31T23:48:05Z",
+      "side": 1,
+      "message": "nit: like scheduleBuilds, also add a comment to explain the error:\n```\n// A single returned error means a top-level error.\n// Otherwise, it would be a MultiError where len(MultiError) equals to len(reqIDs).\n```",
+      "range": {
+        "startLine": 421,
+        "startChar": 2,
+        "endLine": 421,
+        "endChar": 30
+      },
+      "revId": "84c8082943ebe8a419d9ae950c42aed5ce2e1eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
