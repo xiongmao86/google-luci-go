@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c835346_01e5ead0",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-31T01:05:49Z",
+      "side": 1,
+      "message": "can reuse : perm.HasInBucket(ctx, bbperms.BuildsCreate,  req.Build.Builder.Project, req.Build.Builder.Bucket)",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 40
+      },
+      "revId": "6463643f79bf49ecd13bfa0a8cf808f95c40ffb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "272f8891_32182011",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-31T01:05:49Z",
+      "side": 1,
+      "message": "remove this line, the `default` statement will catch it.",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 12
+      },
+      "revId": "6463643f79bf49ecd13bfa0a8cf808f95c40ffb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
