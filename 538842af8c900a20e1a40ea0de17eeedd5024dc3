@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1082df54_8aba731d",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-31T00:45:32Z",
+      "side": 1,
+      "message": "Del. not necessary.",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 14
+      },
+      "revId": "538842af8c900a20e1a40ea0de17eeedd5024dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf143f60_a689ea9a",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-31T00:45:32Z",
+      "side": 1,
+      "message": "can be simplify to \n\n```\ndefault:\n  runs \u003d append(runs, nprRuns...)\n  retTime \u003d earliest(t, retTime)\n```",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 4
+      },
+      "revId": "538842af8c900a20e1a40ea0de17eeedd5024dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6251011_482fa366",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-31T00:45:32Z",
+      "side": 1,
+      "message": "I believe this could also use overlapping runs and check the run mode.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 2
+      },
+      "revId": "538842af8c900a20e1a40ea0de17eeedd5024dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f55e1021_efbf3f53",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-31T00:45:32Z",
+      "side": 1,
+      "message": "This for loop should skip for any non-CQvote triggered runs.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 77
+      },
+      "revId": "538842af8c900a20e1a40ea0de17eeedd5024dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afb0d85d_37002832",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-31T00:45:32Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 339,
+        "startChar": 109,
+        "endLine": 339,
+        "endChar": 131
+      },
+      "revId": "538842af8c900a20e1a40ea0de17eeedd5024dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4daaa7a_19d72da1",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-31T00:45:32Z",
+      "side": 1,
+      "message": "This seems simple enough to inline it.",
+      "revId": "538842af8c900a20e1a40ea0de17eeedd5024dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ccff09b_66f85284",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-31T00:45:32Z",
+      "side": 1,
+      "message": "why should we do this check? If a CL has incomplete new patchset run, it should also be okay to create a dry run, right?",
+      "revId": "538842af8c900a20e1a40ea0de17eeedd5024dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ba5c73_4c42a033",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-31T00:45:32Z",
+      "side": 1,
+      "message": "This would be wrong for new patchset run, maybe combo should also record the latestTrigger in addition to latestTriggered.",
+      "range": {
+        "startLine": 460,
+        "startChar": 1,
+        "endLine": 463,
+        "endChar": 2
+      },
+      "revId": "538842af8c900a20e1a40ea0de17eeedd5024dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1455e840_63abe6cc",
+        "filename": "cv/internal/prjmanager/triager/triage_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-31T00:45:32Z",
+      "side": 1,
+      "message": "I think we can implement this TODO now?",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 55
+      },
+      "revId": "538842af8c900a20e1a40ea0de17eeedd5024dc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
