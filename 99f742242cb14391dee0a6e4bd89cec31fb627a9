@@ -16,6 +16,24 @@
       "message": "Optional alternative:\n\n```\nSo(vctx.Finalize(), ShouldContainErr, \"invalid CIDR address\")\nSo(vctx.Finalize(), ShouldContainErr, \"unable to parse ip for subnet\")\n```",
       "revId": "99f742242cb14391dee0a6e4bd89cec31fb627a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61fa4aa0_c5f406bf",
+        "filename": "auth_service/internal/configs/validation/service_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-31T00:55:36Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "b8c00ba2_98ee0573",
+      "revId": "99f742242cb14391dee0a6e4bd89cec31fb627a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
