@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f3ac1d4_0dfcd310",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-31T23:27:56Z",
+      "side": 1,
+      "message": "👍 great catch!",
+      "range": {
+        "startLine": 9,
+        "startChar": 50,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "44c074d4a793c353850323cfa77ce408bda8cb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5d7ac80_eb81c206",
@@ -85,6 +108,30 @@
       "side": 1,
       "message": "So the reason I use txndefer.Defer() is that\n  1. I can\u0027t report the metric right away because the side effect will be executed in the transaction and the transaction might fail to commit after metric is reported and the subsequent retry may report the metric again.\n  2. A successful transaction would mean Run has transitioned to STARTED state, therefore, reporting after the successful transaction should be the right thing to do.\n  3. Even if the report fails occasionally, it is still acceptable and probably better than over-reporting.\n  4. I believe PostProcessFn and txndefer.Defer should achieve the same effect. But I intend the remove the PostProcessFn support because the only use case is CL submission and it will be changed to a long op later: https://crbug.com/1285507",
       "parentUuid": "d1ffedc7_32d2ec4c",
+      "range": {
+        "startLine": 168,
+        "startChar": 3,
+        "endLine": 170,
+        "endChar": 5
+      },
+      "revId": "44c074d4a793c353850323cfa77ce408bda8cb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf228c78_99f57629",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-31T23:27:56Z",
+      "side": 1,
+      "message": "I see. Now, it makes sense to me. thanks for explanation.",
+      "parentUuid": "6154171d_bc147e1a",
       "range": {
         "startLine": 168,
         "startChar": 3,
