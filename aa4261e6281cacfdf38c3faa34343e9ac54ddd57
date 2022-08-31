@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2161c35_72a409d5",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-31T00:44:40Z",
+      "side": 1,
+      "message": "Ah yeah good catch!",
+      "parentUuid": "02b11a51_a27c59d5",
+      "range": {
+        "startLine": 24,
+        "startChar": 21,
+        "endLine": 24,
+        "endChar": 28
+      },
+      "revId": "aa4261e6281cacfdf38c3faa34343e9ac54ddd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c58dcb28_36a80fe0",
