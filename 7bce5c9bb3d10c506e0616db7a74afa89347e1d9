@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "7bce5c9bb3d10c506e0616db7a74afa89347e1d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83db01ed_0d0e5e1c",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-08-31T20:07:37Z",
+      "side": 1,
+      "message": "This implies we value agent.input more than build.Exe. But build.Exe should outweigh the agent.input in terms of payload_path.",
+      "range": {
+        "startLine": 199,
+        "startChar": 3,
+        "endLine": 199,
+        "endChar": 47
+      },
+      "revId": "7bce5c9bb3d10c506e0616db7a74afa89347e1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
