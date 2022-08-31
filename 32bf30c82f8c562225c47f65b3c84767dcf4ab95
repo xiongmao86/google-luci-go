@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "790f60be_2bb70d6d",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-31T18:25:09Z",
+      "side": 1,
+      "message": "First of all, I don\u0027t think there would be a meaningful difference in accuracy even if we double the range from 16h to 32h. Secondly, the range should be large enough to cover unusual values that could happen during outages. Even if a few runs would exceed 16 hours run time during normal operations, it\u0027s still worth covering the values in the bucket range.",
+      "parentUuid": "10c50383_5eac715e",
+      "range": {
+        "startLine": 76,
+        "startChar": 24,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "32bf30c82f8c562225c47f65b3c84767dcf4ab95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42507bce_0d799d26",
         "filename": "cv/internal/metrics/public.go",
         "patchSetId": 2
