@@ -23,6 +23,8 @@ import (
 	"go.chromium.org/luci/common/tsmon/types"
 )
 
+const numBuckets = 100
+
 var (
 	metricPickupLatencyS = metric.NewCumulativeDistribution(
 		"cv/pickup/latency",
