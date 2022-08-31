@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60f9e0e_20021a00",
+        "filename": "auth_service/api/configspb/gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-31T00:48:32Z",
+      "side": 1,
+      "message": "Del. You don\u0027t have an rpc service defined so this flag is not useful at all.",
+      "range": {
+        "startLine": 15,
+        "startChar": 21,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "cf6010e494099472d0135eff3fc15f2ade643696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
