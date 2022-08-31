@@ -178,6 +178,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32964e4e_10e053d4",
+        "filename": "auth_service/api/configspb/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-31T18:20:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf485c7f_66870cf2",
+      "revId": "e58e70237059b46685a8bfe90e6a6cf487159e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e520cff2_dbeed277",
@@ -239,6 +257,30 @@
       "side": 1,
       "message": "\"It may still be occasionally useful, better to keep it. Removing it would be almost the same amount of work as keeping it (since this field is referenced in luci-go and luci-py auth libraries, e.g. in here https://source.chromium.org/search?q\u003dGetWhitelistForIdentity\u0026sq\u003d\u0026ss\u003dchromium).\"",
       "parentUuid": "41d3a144_2b052638",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "e58e70237059b46685a8bfe90e6a6cf487159e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e769f2dc_7d1f7f3a",
+        "filename": "auth_service/api/configspb/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-31T18:20:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "161a1782_d4375a0f",
       "range": {
         "startLine": 47,
         "startChar": 2,
