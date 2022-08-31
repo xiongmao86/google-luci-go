@@ -137,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e56339d2_19a3dd7f",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-08-31T22:52:35Z",
+      "side": 1,
+      "message": "True, but I guess the problem with a generic metrics like gRPC and HTTP is that it\u0027s hard to estimate a good bucketer for various services :)",
+      "parentUuid": "de4126f6_3b1ad758",
+      "range": {
+        "startLine": 76,
+        "startChar": 24,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "32bf30c82f8c562225c47f65b3c84767dcf4ab95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42507bce_0d799d26",
