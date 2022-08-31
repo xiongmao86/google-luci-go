@@ -183,15 +183,6 @@ func installCipdPackages(ctx context.Context, build *bbpb.Build, workDir string)
 		fmt.Fprintf(&ensureFileBuilder, "%s %s\n", ver.PackageName, ver.InstanceID)
 	}
 
-	for dir, pkgs := range inputData {
-		if pkgs.GetCipd() == nil {
-			continue
-		}
-		fmt.Fprintf(&ensureFileBuilder, "@Subdir %s\n", dir)
-		for _, spec := range pkgs.GetCipd().Specs {
-			fmt.Fprintf(&ensureFileBuilder, "%s %s\n", spec.Package, spec.Version)
-		}
-	}
 	if build.Exe != nil {
 		fmt.Fprintf(&ensureFileBuilder, "@Subdir %s\n", kitchenCheckout)
 		fmt.Fprintf(&ensureFileBuilder, "%s %s\n", build.Exe.CipdPackage, build.Exe.CipdVersion)
@@ -199,6 +190,19 @@ func installCipdPackages(ctx context.Context, build *bbpb.Build, workDir string)
 			build.Infra.Buildbucket.Agent.Purposes = make(map[string]bbpb.BuildInfra_Buildbucket_Agent_Purpose, 1)
 		}
 		build.Infra.Buildbucket.Agent.Purposes[kitchenCheckout] = bbpb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD
+	}
+
+	for dir, pkgs := range inputData {
+		if pkgs.GetCipd() == nil {
+			continue
+		}
+		if dir == kitchenCheckout && build.Exe != nil {
+			continue
+		}
+		fmt.Fprintf(&ensureFileBuilder, "@Subdir %s\n", dir)
+		for _, spec := range pkgs.GetCipd().Specs {
+			fmt.Fprintf(&ensureFileBuilder, "%s %s\n", spec.Package, spec.Version)
+		}
 	}
 
 	// TODO(crbug.com/1297809): Remove this redundant log once this feature development is done.
