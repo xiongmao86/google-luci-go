@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d67deb8e_1cb411d8",
+        "filename": "milo/frontend/resultui/src/components/result_entry/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-08-31T00:39:26Z",
+      "side": 1,
+      "message": "you can namespace it, as in `milo_mobx_utils` but I am not too fussed about it.",
+      "parentUuid": "97527b8b_fdf683c7",
+      "revId": "cb914e97cab5d6e214573c7873a62096f4a5d1b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a254709_bae12859",
         "filename": "milo/frontend/resultui/src/libs/mobx_utils.ts",
         "patchSetId": 5
