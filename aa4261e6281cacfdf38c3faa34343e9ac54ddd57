@@ -215,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "014df27c_3be7a46d",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-31T17:20:14Z",
+      "side": 1,
+      "message": "I wonder if we ever need to search the tasks without their parents? If not, since there will only be a few (one for most of cases) task for each build, we don\u0027t really get much from indexing Status?\n\nI\u0027m also not so sure about the timestamps, what will we use them for (instead of get the task from the backend)? \n\nAlso if we keep the timestamps, what values should they hold? Do we need to keep them consistent with the backend?",
+      "parentUuid": "df7dbcae_4ef21963",
+      "range": {
+        "startLine": 36,
+        "startChar": 28,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "aa4261e6281cacfdf38c3faa34343e9ac54ddd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81b46ce8_0d502fff",
         "filename": "buildbucket/appengine/model/task_test.go",
         "patchSetId": 1
