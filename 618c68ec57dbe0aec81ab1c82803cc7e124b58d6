@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "618c68ec57dbe0aec81ab1c82803cc7e124b58d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71bdf029_b25c221d",
+        "filename": "cv/internal/run/runcreator/run.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-31T18:30:48Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 233,
+        "startChar": 10,
+        "endLine": 233,
+        "endChar": 15
+      },
+      "revId": "618c68ec57dbe0aec81ab1c82803cc7e124b58d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
