@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1b8a3a_97fb8abd",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-31T17:32:47Z",
+      "side": 1,
+      "message": "\u003e I think ideally only bbagent needs to know about \"kitchen-checkout\"? Though if we move `cipd_*` out of the Executable message, then I think we\u0027re back to needing a path here?\n\n+1. \n\n\u003e Maybe the purpose enum is cursed and we should just have symbolic paths in the input like \"$exe\" and \"$agentUtils\"? Then we can ditch the purpose field and still have bbagent correctly place all the files on disk?\nYeah I like the idea. I\u0027ll add a TODO in the code.",
+      "parentUuid": "b1545f8f_30a45735",
+      "range": {
+        "startLine": 1050,
+        "startChar": 3,
+        "endLine": 1050,
+        "endChar": 19
+      },
+      "revId": "e1fbfe0aa2775cae801d905885ace95168c5e013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79699a3c_878be416",
@@ -136,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e05419_30bab9a2",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-31T17:32:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eec94066_16f2c95f",
+      "range": {
+        "startLine": 131,
+        "startChar": 26,
+        "endLine": 131,
+        "endChar": 52
+      },
+      "revId": "e1fbfe0aa2775cae801d905885ace95168c5e013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac600a98_81c0b61f",
@@ -173,6 +221,30 @@
       "side": 1,
       "message": "Same as above. I need PayloadPath in led.",
       "parentUuid": "ac600a98_81c0b61f",
+      "range": {
+        "startLine": 133,
+        "startChar": 2,
+        "endLine": 133,
+        "endChar": 13
+      },
+      "revId": "e1fbfe0aa2775cae801d905885ace95168c5e013",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f878d653_a036b48c",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-31T17:32:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e105ecdf_d6455da6",
       "range": {
         "startLine": 133,
         "startChar": 2,
