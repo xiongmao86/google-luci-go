@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de4126f6_3b1ad758",
+        "filename": "cv/internal/metrics/public.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-31T21:28:12Z",
+      "side": 1,
+      "message": "2d sounds good to me. JFYI, we can change the bucket sizes/numbers later. If we find that we need to tune it. It\u0027s one of the safe changes that can be made in monarch.\n\nActually, many of our metrics are using the default bucketer, including gRPC, HTTP, and many others. Maybe, we should have written a program that calculates the params, like go/bucketer, 😊\n\nhttps://source.chromium.org/search?q\u003dDefaultBucketer\u0026sq\u003d\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Fgo.chromium.org%2Fluci%2F\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/tsmon/distribution/bucketer.go;l\u003d63",
+      "parentUuid": "df6733a1_546afb59",
+      "range": {
+        "startLine": 76,
+        "startChar": 24,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "32bf30c82f8c562225c47f65b3c84767dcf4ab95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42507bce_0d799d26",
