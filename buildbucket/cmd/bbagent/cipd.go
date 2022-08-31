@@ -183,16 +183,20 @@ func installCipdPackages(ctx context.Context, build *bbpb.Build, workDir string)
 		fmt.Fprintf(&ensureFileBuilder, "%s %s\n", ver.PackageName, ver.InstanceID)
 	}
 
+	kitchenCheckoutInInput := false
 	for dir, pkgs := range inputData {
 		if pkgs.GetCipd() == nil {
 			continue
+		}
+		if dir == kitchenCheckout {
+			kitchenCheckoutInInput = true
 		}
 		fmt.Fprintf(&ensureFileBuilder, "@Subdir %s\n", dir)
 		for _, spec := range pkgs.GetCipd().Specs {
 			fmt.Fprintf(&ensureFileBuilder, "%s %s\n", spec.Package, spec.Version)
 		}
 	}
-	if build.Exe != nil {
+	if !kitchenCheckoutInInput && build.Exe != nil {
 		fmt.Fprintf(&ensureFileBuilder, "@Subdir %s\n", kitchenCheckout)
 		fmt.Fprintf(&ensureFileBuilder, "%s %s\n", build.Exe.CipdPackage, build.Exe.CipdVersion)
 		if build.Infra.Buildbucket.Agent.Purposes == nil {
