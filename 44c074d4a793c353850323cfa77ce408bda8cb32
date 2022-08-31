@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d7ac80_eb81c206",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-31T21:52:45Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be better toupdate the metric via PostProcessFn()? Transient failures or any failures in other SideEffectFn() can cause this metric to be called multiple times.",
+      "range": {
+        "startLine": 167,
+        "startChar": 2,
+        "endLine": 167,
+        "endChar": 14
+      },
+      "revId": "44c074d4a793c353850323cfa77ce408bda8cb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ffedc7_32d2ec4c",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-31T21:52:45Z",
+      "side": 1,
+      "message": "I\u0027m not sure if it makes sense to call txndefer.Defer() inside SideEffectFn(). txndefer is for a best-effort non-transactional follow up to a successful transaction. I think PostProcessFn() is a better pick, because we already implemented the same feature in eventbox?",
+      "range": {
+        "startLine": 168,
+        "startChar": 3,
+        "endLine": 170,
+        "endChar": 5
+      },
+      "revId": "44c074d4a793c353850323cfa77ce408bda8cb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1e12304_2898dcb6",
+        "filename": "cv/internal/run/impl/handler/start.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-08-31T21:52:45Z",
+      "side": 1,
+      "message": "what do you think of moving all internal metrics to internal/metrics:Internal?\n(I\u0027m not asking to do it in this CL, but just curious about your opinion)",
+      "range": {
+        "startLine": 248,
+        "startChar": 1,
+        "endLine": 248,
+        "endChar": 21
+      },
+      "revId": "44c074d4a793c353850323cfa77ce408bda8cb32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
