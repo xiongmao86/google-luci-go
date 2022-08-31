@@ -39,6 +39,30 @@
       },
       "revId": "7bce5c9bb3d10c506e0616db7a74afa89347e1d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e9e4ec9_cf5a5b72",
+        "filename": "buildbucket/cmd/bbagent/cipd.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-08-31T20:23:33Z",
+      "side": 1,
+      "message": "Discussed offline. Done change in the newest patch",
+      "parentUuid": "83db01ed_0d0e5e1c",
+      "range": {
+        "startLine": 199,
+        "startChar": 3,
+        "endLine": 199,
+        "endChar": 47
+      },
+      "revId": "7bce5c9bb3d10c506e0616db7a74afa89347e1d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
