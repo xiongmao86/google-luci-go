@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df7dbcae_4ef21963",
+        "filename": "buildbucket/appengine/model/task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-08-31T15:03:27Z",
+      "side": 1,
+      "message": "great idea! Adding\n\n```\nStatus pb.Status `gae:\"status\"`\nCreateTime time.Time `gae:\"create_time\"`\nUpdateTime time.Time `gae:\"update_time\"` \nEndTime time.Time `gae:\"end_time\"` \n```\n\nwould be beneficial for search-ability in the future.\n\nWould this be \"first layer\". not sure what you mean by which layer to put it into.",
+      "parentUuid": "d788118d_d4fd778b",
+      "range": {
+        "startLine": 36,
+        "startChar": 28,
+        "endLine": 36,
+        "endChar": 34
+      },
+      "revId": "aa4261e6281cacfdf38c3faa34343e9ac54ddd57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81b46ce8_0d502fff",
         "filename": "buildbucket/appengine/model/task_test.go",
         "patchSetId": 1
