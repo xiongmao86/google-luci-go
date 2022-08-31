@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "295ee179_4860a593",
+        "filename": "client/cmd/cas/casimpl/download.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-08-31T17:57:15Z",
+      "side": 1,
+      "message": "nit:\n\n```\nerrorCode :\u003d RPCError\ndigest :\u003d \"\"\n```",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 16
+      },
+      "revId": "7c2eeb3de2495c51c0a1c200999538f2966105ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db840f12_dffd92b5",
         "filename": "client/cmd/cas/casimpl/download.go",
         "patchSetId": 1
@@ -14,6 +37,53 @@
       "writtenOn": "2022-08-31T13:33:55Z",
       "side": 1,
       "message": "Wondering if there is a better way of doing this?\n\nSeems like the digest is not part of a structured field https://source.corp.google.com/piper///depot/google3/devtools/foundry/src/lib/cas/errors.go;l\u003d118;bpv\u003d1;bpt\u003d1;rcl\u003d470869670",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 35
+      },
+      "revId": "7c2eeb3de2495c51c0a1c200999538f2966105ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ffad987_ea2dd5a8",
+        "filename": "client/cmd/cas/casimpl/download.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-08-31T17:57:15Z",
+      "side": 1,
+      "message": "nit: this is always 1\n\nthe code can be simplified to:\n\n```\nif parts :\u003d re.FindStringSubmatch(...); parts !\u003d nil {\n  digest \u003d parts[1]\n}\n```\n\nAnd ?P\u003cdigest\u003e part removed from the regexp.",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 35
+      },
+      "revId": "7c2eeb3de2495c51c0a1c200999538f2966105ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9722dae2_2a4a950d",
+        "filename": "client/cmd/cas/casimpl/download.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-08-31T17:57:15Z",
+      "side": 1,
+      "message": "Technically gRPC errors have a way to attach structured details, but as you found out, RBE API doesn\u0027t do that (they attach details only to an internal field that is removed before responses reach the client).\n\nI don\u0027t see a better way to extract the digest.",
+      "parentUuid": "db840f12_dffd92b5",
       "range": {
         "startLine": 117,
         "startChar": 0,
