@@ -57,6 +57,30 @@
       },
       "revId": "cb914e97cab5d6e214573c7873a62096f4a5d1b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94ac2fb0_9bbbc5fe",
+        "filename": "milo/frontend/resultui/src/libs/mobx_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-08-31T00:29:12Z",
+      "side": 1,
+      "message": "Since this is just a simple wrapper for the underlying promise, there\u0027s no contextual information we can add here. The caller can add contextual information to the promise rejection if needed.",
+      "parentUuid": "0a254709_bae12859",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "cb914e97cab5d6e214573c7873a62096f4a5d1b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
