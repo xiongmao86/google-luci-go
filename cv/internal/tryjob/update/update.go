@@ -40,7 +40,7 @@ type updaterBackend interface {
 	Kind() string
 	// Update should fetch the Tryjob given the current entity in Datastore.
 	//
-	// MUST not modify the given Tryjob object.
+	// MUST NOT modify the given Tryjob object.
 	Update(ctx context.Context, saved *tryjob.Tryjob) (tryjob.Status, *tryjob.Result, error)
 }
 

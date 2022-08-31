@@ -581,9 +581,9 @@ func shouldInclude(ctx context.Context, in Input, dm *definitionMaker, useEquiva
 	}
 }
 
-// getIncludablesAndTriggeredBy computes the set of builders that it is valid to
-// include as trybots in a CL, and those that cannot be included due to their
-// being triggered by another builder.
+// getIncludablesAndTriggeredBy computes the set of builders that are valid
+// to include as tryjobs in a CL, and those that cannot be included due to
+// their being triggered by another builder.
 func getIncludablesAndTriggeredBy(builders []*cfgpb.Verifiers_Tryjob_Builder) (includable, triggeredByOther stringset.Set) {
 	includable = stringset.New(len(builders))
 	triggeredByOther = stringset.New(len(builders))
@@ -602,7 +602,7 @@ func getIncludablesAndTriggeredBy(builders []*cfgpb.Verifiers_Tryjob_Builder) (i
 	return includable, triggeredByOther
 }
 
-// Compute computes the tryjob requirement to verify the run.
+// Compute computes the Tryjob requirement to verify the run.
 func Compute(ctx context.Context, in Input) (*ComputationResult, error) {
 	ret := &ComputationResult{Requirement: &tryjob.Requirement{
 		RetryConfig: in.ConfigGroup.GetVerifiers().GetTryjob().GetRetryConfig(),
@@ -631,7 +631,7 @@ func Compute(ctx context.Context, in Input) (*ComputationResult, error) {
 	}
 	allOwnerEmails := ownersSet.ToSortedSlice()
 	// Make 2 independent generators so that e.g. the addition of experimental
-	// tryjobs during a Run's lifetime does not cause it to change its use of
+	// Tryjobs during a Run's lifetime does not cause it to change its use of
 	// equivalent builders upon recomputation.
 	rands := makeRands(in, 2)
 	experimentRand, equivalentBuilderRand := rands[0], rands[1]
