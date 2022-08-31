@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/config/validation"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 
@@ -170,5 +171,19 @@ func TestAllowlistConfigValidation(t *testing.T) {
 			So(validateAllowlist(vctx, configSet, path, []byte(badCfg)), ShouldBeNil)
 			So(vctx.Finalize().Error(), ShouldContainSubstring, "defined twice")
 		})
+
+		Convey("Validate allowlist unknown includes", func() {
+			badCfg := `
+				ip_allowlists {
+					name: "bots"
+					subnets: []
+					includes: ["unknown"]
+				}
+			`
+			So(validateAllowlist(vctx, configSet, path, []byte(badCfg)), ShouldBeNil)
+			So(vctx.Finalize(), ShouldErrLike, "contains unknown allowlist")
+		})
+
+		Convey("Validate allowlist", func() {})
 	})
 }
