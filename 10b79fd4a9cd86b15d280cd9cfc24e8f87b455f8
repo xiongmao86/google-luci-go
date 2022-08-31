@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6e07592_fa642360",
+        "filename": "auth_service/internal/configs/validation/service_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-31T18:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5144c19_3e8bc64b",
+      "revId": "10b79fd4a9cd86b15d280cd9cfc24e8f87b455f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10dc3011_62ad859b",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-08-30T21:50:16Z",
       "side": 1,
       "message": "nit: indent here and below",
+      "revId": "10b79fd4a9cd86b15d280cd9cfc24e8f87b455f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3b5a185_fc4e8a80",
+        "filename": "auth_service/internal/configs/validation/service_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-31T18:19:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10dc3011_62ad859b",
       "revId": "10b79fd4a9cd86b15d280cd9cfc24e8f87b455f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
