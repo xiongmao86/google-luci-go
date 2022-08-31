@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "277bd9c8_5d7125ba",
+        "filename": "bisection/proto/gofindit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-31T23:36:09Z",
+      "side": 1,
+      "message": "Is the comment correct? Is this about the page_size, not \"limit\"?",
+      "range": {
+        "startLine": 79,
+        "startChar": 15,
+        "endLine": 79,
+        "endChar": 55
+      },
+      "revId": "b12a36d8302540d5851a08b17f5037610f834f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de46b70_707ce095",
+        "filename": "bisection/proto/gofindit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-31T23:36:09Z",
+      "side": 1,
+      "message": "Are you planning to add more fields here, like filter, ...?\n\nAre we planning to use this endpoint for both Compile and Test analyses? If yes, perhaps we should have another field here for the type.",
+      "revId": "b12a36d8302540d5851a08b17f5037610f834f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c03f9fd_ea241368",
+        "filename": "bisection/server/gofindit_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-08-31T23:36:09Z",
+      "side": 1,
+      "message": "Have you try the performance of this (e.g. is it worth running this in parallel)?",
+      "revId": "b12a36d8302540d5851a08b17f5037610f834f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
