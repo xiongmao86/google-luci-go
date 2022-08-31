@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c53f8ee_4306113d",
+        "filename": "auth_service/internal/configs/srvcfg/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-31T17:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db23ffa0_d8bb4498",
+      "revId": "121e8912443c42eb390787a2ccccf0199d764fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be7f4a8e_c5b0e305",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-08-31T00:50:39Z",
       "side": 1,
       "message": "nit: add a blank line below.",
+      "revId": "121e8912443c42eb390787a2ccccf0199d764fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff1b620_e3091601",
+        "filename": "auth_service/internal/configs/srvcfg/config_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-31T17:40:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be7f4a8e_c5b0e305",
       "revId": "121e8912443c42eb390787a2ccccf0199d764fe7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
