@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db840f12_dffd92b5",
+        "filename": "client/cmd/cas/casimpl/download.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-08-31T13:33:55Z",
+      "side": 1,
+      "message": "Wondering if there is a better way of doing this?\n\nSeems like the digest is not part of a structured field https://source.corp.google.com/piper///depot/google3/devtools/foundry/src/lib/cas/errors.go;l\u003d118;bpv\u003d1;bpt\u003d1;rcl\u003d470869670",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 35
+      },
+      "revId": "7c2eeb3de2495c51c0a1c200999538f2966105ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
