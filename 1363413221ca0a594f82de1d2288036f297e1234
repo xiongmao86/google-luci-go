@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e170413a_fdedef51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-08-31T22:26:10Z",
+      "side": 1,
+      "message": "I left a TODO to refactor this code a bit when done with the cron such that when updating the config stored in datastore we do not need the validation context but we do want the map of allowlistName -\u003e subnets. If you think it\u0027d be better to do that now lmk.",
+      "revId": "1363413221ca0a594f82de1d2288036f297e1234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
