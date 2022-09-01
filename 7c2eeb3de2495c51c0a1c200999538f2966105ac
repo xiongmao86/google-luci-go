@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14961924_31bfa733",
+        "filename": "client/cmd/cas/casimpl/download.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-09-01T04:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "295ee179_4860a593",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 16
+      },
+      "revId": "7c2eeb3de2495c51c0a1c200999538f2966105ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db840f12_dffd92b5",
@@ -87,6 +111,30 @@
       "range": {
         "startLine": 117,
         "startChar": 0,
+        "endLine": 119,
+        "endChar": 35
+      },
+      "revId": "7c2eeb3de2495c51c0a1c200999538f2966105ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4247df64_9e15929f",
+        "filename": "client/cmd/cas/casimpl/download.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1530772
+      },
+      "writtenOn": "2022-09-01T04:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ffad987_ea2dd5a8",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
         "endLine": 119,
         "endChar": 35
       },
