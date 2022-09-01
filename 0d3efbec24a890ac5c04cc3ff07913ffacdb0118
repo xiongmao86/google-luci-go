@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a007ee_3b7283ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-01T00:35:14Z",
+      "side": 1,
+      "message": "Demo: https://11893-6ab064f-weiwei-elide-successful-child-s-dot-luci-milo-dev.appspot.com/ui/p/chromium/builders/ci/win-rel-swarming/24831/overview",
+      "revId": "0d3efbec24a890ac5c04cc3ff07913ffacdb0118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
