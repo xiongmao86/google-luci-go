@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f4bf376_5aa0c709",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-01T01:29:45Z",
+      "side": 1,
+      "message": "Please resolve tuan\u0027s comments before submitting the CL.\nLGTM otherwise.",
+      "revId": "b12a36d8302540d5851a08b17f5037610f834f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "277bd9c8_5d7125ba",
