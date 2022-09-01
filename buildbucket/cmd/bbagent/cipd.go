@@ -187,6 +187,7 @@ func installCipdPackages(ctx context.Context, build *bbpb.Build, workDir string)
 	for dir, purpose := range build.Infra.Buildbucket.Agent.GetPurposes() {
 		if purpose == bbpb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD {
 			payloadPath = dir
+			break
 		}
 	}
 	payloadPathInAgentInput := false
