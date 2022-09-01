@@ -47,6 +47,8 @@ import (
 	"go.chromium.org/luci/server/templates"
 
 	// Store auth sessions in the datastore.
+
+	_ "go.chromium.org/luci/auth_service/internal/configs/validation"
 	_ "go.chromium.org/luci/server/encryptedcookies/session/datastore"
 )
 
