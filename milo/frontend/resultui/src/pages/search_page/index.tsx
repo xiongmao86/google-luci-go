@@ -19,7 +19,7 @@ import { Search } from '@mui/icons-material';
 import { FormControl, InputAdornment, MenuItem, Select, TextField } from '@mui/material';
 import { customElement } from 'lit-element';
 import { debounce } from 'lodash-es';
-import { observable } from 'mobx';
+import { makeObservable, observable } from 'mobx';
 import { observer } from 'mobx-react-lite';
 import { useCallback, useEffect, useState } from 'react';
 import { createRoot, Root } from 'react-dom/client';
@@ -159,6 +159,7 @@ export class SearchPageElement extends MobxLitElement {
 
   constructor() {
     super();
+    makeObservable(this);
     this.parent = document.createElement('div');
     const child = document.createElement('div');
     this.root = createRoot(child);
