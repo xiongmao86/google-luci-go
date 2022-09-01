@@ -100,6 +100,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7e4a6288_5b9d4c34",
+        "filename": "buildbucket/appengine/rpc/cancel_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-01T18:28:47Z",
+      "side": 1,
+      "message": "Is there a case that we allow a user to cancel a build but don\u0027t allow them  to see the build?",
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca3e0e78_f9e597e7",
+        "filename": "buildbucket/appengine/rpc/get_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-01T18:28:47Z",
+      "side": 1,
+      "message": "For GetBuild RPC, I think we should limit the permission to BuildsGet and BuildsGetLimited only.",
+      "range": {
+        "startLine": 118,
+        "startChar": 24,
+        "endLine": 118,
+        "endChar": 34
+      },
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa4c0a43_61448b70",
+        "filename": "buildbucket/appengine/rpc/get_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-01T18:28:47Z",
+      "side": 1,
+      "message": "OTOH, if we allow users with any of the 3 permissions to do get build, perm.RedactBuild(ctx, nil, b) should cover these code block.",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 3
+      },
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f050a1cf_9c3294b3",
         "filename": "buildbucket/appengine/rpc/schedule_build.go",
         "patchSetId": 7
