@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b57cc215_1be367bb",
+        "filename": "milo/frontend/resultui/src/pages/build_page/steps_tab/step_cluster.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-01T00:57:20Z",
+      "side": 1,
+      "message": "attempted to implement this in React. but discovered that there\u0027s no easy way to pass in properties that are not marked with (@property()). This is important for passing in non-trivial objects. In lit element we could just use `\u003ccustom-component .prop\u003d${prop}\u003e`.\nNotice the leading dot in `.prop`.\n\nDo you know if there\u0027s a solution that doesn\u0027t involve manually creating the element via `document.createElement`? @mdraz",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "af4cedf449d53d23677da49fd1bfda85ff755c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
