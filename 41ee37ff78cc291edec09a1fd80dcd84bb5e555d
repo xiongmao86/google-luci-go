@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ccb38a4_e541dda0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-01T03:31:22Z",
+      "side": 1,
+      "message": "Friendly ping. I\u0027m also happy to run through this review over VC with someone if it\u0027s easier.",
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
