@@ -65,8 +65,9 @@ func (state *coordinatorState) dbg(msg string, args ...interface{}) {
 // may have bellow issues:
 // * it prevents the QPSLimit from replenishing tokens during sendBatches;
 // * it may causes sendBatches to send an additional nil batch after sending
-//   batches, while sendBatches should only try to send a nil batch if it doesn't
-//   have any batch to send.
+//
+//	batches, while sendBatches should only try to send a nil batch if it doesn't
+//	have any batch to send.
 func (state *coordinatorState) sendBatches(ctx context.Context, now, prevLastSend time.Time, send SendFn) (lastSend time.Time, delay time.Duration) {
 	lastSend = prevLastSend
 	if state.canceled {
@@ -120,10 +121,10 @@ func (state *coordinatorState) sendBatches(ctx context.Context, now, prevLastSen
 						err:   send(nil),
 					}
 				}()
-			} else {
-				// Cancel the reservation, since we can't use it.
-				res.CancelAt(now)
 			}
+
+			// Cancel the reservation, since we can't use it.
+			res.CancelAt(now)
 			break
 		}
 	}
@@ -133,8 +134,8 @@ func (state *coordinatorState) sendBatches(ctx context.Context, now, prevLastSen
 
 // getNextTimingEvent returns a clock.Timer channel which will activate when the
 // later of the following happen:
-//   * buffer.NextSendTime or MinQPS, whichever is earlier
-//   * nextQPSToken
+//   - buffer.NextSendTime or MinQPS, whichever is earlier
+//   - nextQPSToken
 //
 // So resetDuration = max(min(MinQPS, nextSendTime), nextQPSToken)
 func (state *coordinatorState) getNextTimingEvent(now time.Time, nextQPSToken time.Duration) <-chan clock.TimerResult {
