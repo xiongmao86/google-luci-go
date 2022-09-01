@@ -90,7 +90,53 @@ func validateAllowlist(ctx *validation.Context, configSet, path string, content 
 		}
 		idents.Add(ident)
 	}
-
-	// TODO(cjacomet): Resolve allowlist includes.
+	resolveAllowlistIncludes(ctx, cfg.GetIpAllowlists())
 	return nil
+}
+
+// TODO(cjacomet): Abstract vctx out to be able to use this when updating the allowlist cfg in datastore.
+// resolveAllowlistIncludes validates the includes of all allowlists and generates a map {allowlistName: []subnets}.
+func resolveAllowlistIncludes(vctx *validation.Context, allowlists []*configspb.IPAllowlistConfig_IPAllowlist) {
+	// Make map of allowlists by name
+	alMap := make(map[string]*configspb.IPAllowlistConfig_IPAllowlist, len(allowlists))
+	for _, al := range allowlists {
+		alMap[al.GetName()] = al
+	}
+
+	subnetMap := make(map[string][]string, len(allowlists))
+	for _, al := range allowlists {
+		visiting := stringset.New(len(allowlists))
+		subnetMap[al.GetName()] = resolveAllowlist(vctx, al, visiting, alMap, subnetMap).ToSortedSlice()
+	}
+}
+
+
+func resolveAllowlist(vctx *validation.Context, al *configspb.IPAllowlistConfig_IPAllowlist, visiting stringset.Set, alMap map[string]*configspb.IPAllowlistConfig_IPAllowlist, subnetMap map[string][]string) stringset.Set {
+	alName := al.GetName()
+	
+	// If we've already seen this allowlist before.
+	if _, ok := subnetMap[alName]; ok {
+		return stringset.NewFromSlice(subnetMap[alName]...)
+	}
+
+	// Cycle check.
+	if visiting.Has(alName) {
+		vctx.Errorf("IP allowlist is part of an included cycle %s %s", alName, visiting)
+		return stringset.Set{}
+	}
+
+	visiting.Add(alName)
+	subnets := stringset.NewFromSlice(al.GetSubnets()...)
+	for _, inc := range al.GetIncludes() {
+		val, ok := alMap[inc]
+		if !ok {
+			vctx.Errorf("IP Allowlist contains unknown allowlist %s", inc)
+			continue;
+		}
+
+		resolved := resolveAllowlist(vctx, val, visiting, alMap, subnetMap).ToSlice()
+		subnets.AddAll(resolved)
+	}
+	visiting.Del(alName)
+	return subnets
 }
