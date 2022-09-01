@@ -22,6 +22,30 @@
       },
       "revId": "af4cedf449d53d23677da49fd1bfda85ff755c5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3243fd57_62101bd7",
+        "filename": "milo/frontend/resultui/src/pages/build_page/steps_tab/step_cluster.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-01T23:27:41Z",
+      "side": 1,
+      "message": "Discussed with @mdraz offline and explored some options to implement this in React. This should be possible without degrading the readability too much.\nHowever, upon further investigation, implementing this in (idiomatic) React requires some non-trivial changes to the \"expand/collapse all\" actions implementation.\nSince we are going to rework those in the next CL anyway, I\u0027ll defer the react implementation to the next CL.",
+      "parentUuid": "b57cc215_1be367bb",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "af4cedf449d53d23677da49fd1bfda85ff755c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
