@@ -1,3 +1,17 @@
+# Copyright 2022 The LUCI Authors.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
 runtime: go116
 instance_class: F4
 service: default
@@ -17,6 +31,8 @@ automatic_scaling:
 # configuration used for development and production instances is
 # contained in the infradata/gae repo. Refer to LUCI GAE Automatic
 # Deployment for more (go/luci/how_to_deploy.md) (Googlers only).
+#
+# IMPORTANT: Keep in sync between app.yaml and service-result-ingestion.yaml.
 luci_gae_vars:
   luci-analysis-dev:
     AUTH_SERVICE_HOST: chrome-infra-auth-dev.appspot.com
@@ -30,6 +46,7 @@ luci_gae_vars:
     SPANNER_DB: projects/luci-analysis-dev/instances/dev/databases/luci-analysis-dev
     LEGACY_SPANNER_DB: projects/chops-weetbix-dev/instances/dev/databases/chops-weetbix-dev
 
+# IMPORTANT: Except for /static, keep in sync between app.yaml and service-result-ingestion.yaml.
 handlers:
 - url: /static
   static_dir: ui/dist
@@ -44,6 +61,7 @@ handlers:
   script: auto
   secure: always
 
+# IMPORTANT: Keep in sync between app.yaml and service-result-ingestion.yaml.
 entrypoint: >
   main
   -auth-service-host ${AUTH_SERVICE_HOST}
