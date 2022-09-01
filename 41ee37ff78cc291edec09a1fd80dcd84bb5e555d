@@ -16,6 +16,132 @@
       "message": "Friendly ping. I\u0027m also happy to run through this review over VC with someone if it\u0027s easier.",
       "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf59c49b_d919fff5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-01T07:04:41Z",
+      "side": 1,
+      "message": "lgtm with some comments.",
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f62c8bc_7eddac13",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-01T07:04:41Z",
+      "side": 1,
+      "message": "todo: I would really love it if these were implemented as proto field annotations so that it was clear which fields were visible in which scenarios... definitely out of scope for this CL though.",
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a7512c_60816a01",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-01T07:04:41Z",
+      "side": 1,
+      "message": "let\u0027s omit this (input.experiments is the modern equivalent)",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 9
+      },
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fed23c7f_dfb3fa4f",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-01T07:04:41Z",
+      "side": 1,
+      "message": "let\u0027s omit this (input.experiments is the modern equivalent)",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f050a1cf_9c3294b3",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1460,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-01T07:04:41Z",
+      "side": 1,
+      "message": "honestly, it\u0027s less about that and more that the build we supply back is just sending the caller\u0027s inputs back to them.",
+      "range": {
+        "startLine": 1460,
+        "startChar": 42,
+        "endLine": 1460,
+        "endChar": 51
+      },
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0855b64a_3b697790",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-01T07:04:41Z",
+      "side": 1,
+      "message": "s/should/can\n\nThis API uses a token scheme where a single machine can call it (regardless of account) for a given build.",
+      "range": {
+        "startLine": 583,
+        "startChar": 65,
+        "endLine": 583,
+        "endChar": 71
+      },
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

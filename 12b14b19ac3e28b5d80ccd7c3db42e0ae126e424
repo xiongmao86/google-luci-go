@@ -118,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd21b1e_24bea698",
+        "filename": "buildbucket/appengine/rpc/search_builds.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-01T07:04:41Z",
+      "side": 1,
+      "message": "Actually! We can make this _really_ fast now that https://pkg.go.dev/go.chromium.org/luci/server/auth#QueryRealms exists; instead of doing a datastore query for buckets, we can simply directly scan realms for the permissions we care about, and then use the list of realms as the names of the buckets to search. No datastore hit needed.",
+      "parentUuid": "1b2ec010_40e345d2",
+      "revId": "12b14b19ac3e28b5d80ccd7c3db42e0ae126e424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06c6ecf4_59efd86b",
