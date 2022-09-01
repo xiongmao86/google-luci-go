@@ -17,6 +17,8 @@ automatic_scaling:
 # configuration used for development and production instances is
 # contained in the infradata/gae repo. Refer to LUCI GAE Automatic
 # Deployment for more (go/luci/how_to_deploy.md) (Googlers only).
+#
+# IMPORTANT: Keep in sync between app.yaml and service-result-ingestion.yaml.
 luci_gae_vars:
   luci-analysis-dev:
     AUTH_SERVICE_HOST: chrome-infra-auth-dev.appspot.com
@@ -30,6 +32,7 @@ luci_gae_vars:
     SPANNER_DB: projects/luci-analysis-dev/instances/dev/databases/luci-analysis-dev
     LEGACY_SPANNER_DB: projects/chops-weetbix-dev/instances/dev/databases/chops-weetbix-dev
 
+# IMPORTANT: Except for /static, keep in sync between app.yaml and service-result-ingestion.yaml.
 handlers:
 - url: /static
   static_dir: ui/dist
@@ -44,6 +47,7 @@ handlers:
   script: auto
   secure: always
 
+# IMPORTANT: Keep in sync between app.yaml and service-result-ingestion.yaml.
 entrypoint: >
   main
   -auth-service-host ${AUTH_SERVICE_HOST}
