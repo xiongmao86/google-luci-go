@@ -130,6 +130,7 @@ func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequ
 		bb.BbagentArgs.Build.Number = 0
 		bb.BbagentArgs.Build.Status = 0
 		bb.BbagentArgs.Build.UpdateTime = nil
+		bb.BbagentArgs.Build.Tags = nil
 
 		// drop the executable path; it's canonically represented by
 		// out.BBAgentArgs.PayloadPath and out.BBAgentArgs.Build.Exe.
