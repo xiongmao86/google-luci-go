@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "e557250a4cdb5bde694d4c4912c85de013d89bd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db6a3386_fe8695ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-01T05:29:57Z",
+      "side": 1,
+      "message": "Hmm... I\u0027m not sure about this. In the context of bbagent, QPSLimit is only 1Hz, so even if this was the case, it would only allow us to block for three seconds? That would also be in the absolute worst case where we JUST sent a nil batch... however more likely than not, we\u0027ll be somewhere else in that 30s cycle (27/30 times we wouldn\u0027t be blocked by QPSLimit at all, 1/30 times we\u0027d block for 1 sec, 1/30 for 2, 1/30 for 3)",
+      "revId": "e557250a4cdb5bde694d4c4912c85de013d89bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
