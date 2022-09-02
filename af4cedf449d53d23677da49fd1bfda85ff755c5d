@@ -46,6 +46,30 @@
       },
       "revId": "af4cedf449d53d23677da49fd1bfda85ff755c5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb864b5_4c06d428",
+        "filename": "milo/frontend/resultui/src/pages/build_page/steps_tab/step_cluster.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-02T04:58:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3243fd57_62101bd7",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 38
+      },
+      "revId": "af4cedf449d53d23677da49fd1bfda85ff755c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
