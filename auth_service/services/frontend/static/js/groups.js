@@ -95,6 +95,8 @@ class GroupChooser {
 
     // Button for triggering create group workflow.
     this.createGroupBtn = document.querySelector("#create-group-btn");
+
+    this.groupsList = new Array();
   }
 
   // Loads list of groups from a server.
@@ -136,6 +138,8 @@ class GroupChooser {
     groups.map((group) => {
       addElement(group);
     });
+
+    this.groupsList = Array.from(document.getElementsByClassName('list-group-item'));
   }
 
   // Adds the active class to the selected element,
@@ -162,10 +166,22 @@ class GroupChooser {
 
   // Selects first group available.
   selectDefault() {
-    let elements = document.getElementsByClassName('list-group-item');
-    if (elements.length) {
-      this.setSelection(elements[0].dataset.groupName);
+    // let elements = document.getElementsByClassName('list-group-item');
+    const available = this.groupsList.filter(element => element.style.display === "");
+
+    if (available.length) {
+      this.setSelection(available[0].dataset.groupName);
     }
+  }
+
+  filterSearch(filter) {    
+    this.groupsList.forEach((currentGroup) => {
+      if (currentGroup.dataset.groupName.indexOf(filter) > -1) {
+        currentGroup.style.display = "";
+      } else {
+        currentGroup.style.display = "none";
+      }
+    })
   }
 }
 
@@ -377,10 +393,20 @@ class NewGroupForm extends GroupForm {
   }
 }
 
+////////////////////////////////////////////////////////////////////////////////
+// Search box.
+class SearchBox {
+  constructor(element) {
+    this.element = document.querySelector(element);
+  }
+
+}
+
 window.onload = () => {
   // Setup global UI elements.
   const groupChooser = new GroupChooser('#group-chooser');
   const contentFrame = new ContentFrame('#group-content');
+  const searchBox = new SearchBox('#search-box')
 
   const startNewGroupFlow = () => {
     let form = new NewGroupForm();
@@ -391,6 +417,11 @@ window.onload = () => {
     let form = new EditGroupForm(groupName);
     contentFrame.loadContent(form);
   };
+
+  searchBox.element.addEventListener('input', (event) => {
+    groupChooser.filterSearch(searchBox.element.value.toLowerCase());
+    groupChooser.selectDefault();
+  })
 
   groupChooser.element.addEventListener('selectionChanged', (event) => {
     if (event.detail.group === null) {
