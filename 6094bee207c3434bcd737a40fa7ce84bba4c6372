@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17001207_065a3e32",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-02T20:51:39Z",
+      "side": 1,
+      "message": "Done. Thank you for the tip, I wasn\u0027t sure what to name it 😅.",
+      "parentUuid": "8f3ff5f6_b64a1e6b",
+      "revId": "6094bee207c3434bcd737a40fa7ce84bba4c6372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1213af6f_46b8f7fe",
@@ -54,6 +72,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21e80549_fcd2284d",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-02T20:51:39Z",
+      "side": 1,
+      "message": "Done, now I changed it to only use string slices when dealing with subnets and i only use stringset to do visiting checks. LMK what you think.",
+      "parentUuid": "958b749c_cfed9883",
+      "revId": "6094bee207c3434bcd737a40fa7ce84bba4c6372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a4e7e4f_940c4e60",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-02T20:51:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1213af6f_46b8f7fe",
+      "revId": "6094bee207c3434bcd737a40fa7ce84bba4c6372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "019f2e97_42ec34ca",
         "filename": "auth_service/internal/configs/validation/service.go",
         "patchSetId": 7
@@ -65,6 +119,24 @@
       "writtenOn": "2022-09-02T02:46:54Z",
       "side": 1,
       "message": "nit: do `val, ok` here and use the result of `val` below instead of calling `subnetMap[alName]` again",
+      "revId": "6094bee207c3434bcd737a40fa7ce84bba4c6372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7abd0bde_2f83090b",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-02T20:51:39Z",
+      "side": 1,
+      "message": "Done. Thanks for catching that.",
+      "parentUuid": "019f2e97_42ec34ca",
       "revId": "6094bee207c3434bcd737a40fa7ce84bba4c6372",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +154,24 @@
       "writtenOn": "2022-09-02T02:46:54Z",
       "side": 1,
       "message": "what does this error actually look like? is it readable? just wondering since you\u0027re passing a stringset.Set into a %s format.\n\nin general, think about what message would be useful to a user who made a mistake in their config file and their CL pre-upload check has just failed because of that.",
+      "revId": "6094bee207c3434bcd737a40fa7ce84bba4c6372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "293044be_911b0b6f",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-02T20:51:39Z",
+      "side": 1,
+      "message": "It currently looks like this:\n\"IP allowlist is part of an included cycle abc map[abc:{} def:{}]\"\n\nIf I change it to a slice then it looks like:\n\"IP allowlist is part of an included cycle abc [abc def]\"",
+      "parentUuid": "d884c542_406b480b",
       "revId": "6094bee207c3434bcd737a40fa7ce84bba4c6372",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
