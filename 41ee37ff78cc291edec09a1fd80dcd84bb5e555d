@@ -314,6 +314,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2387db7_9e691cdb",
+        "filename": "buildbucket/appengine/rpc/get_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-02T04:56:59Z",
+      "side": 1,
+      "message": "It\u0027s currently true that you need BuildsList to use the SearchBuilds endpoint (i.e. it doesn\u0027t work if you only have BuildsGet). So maybe it also makes sense to apply the same principle here, i.e. you need the specific permission to perform the given action, but the \"broadest\" permission defines what data gets returned to you after that point. Based on that I\u0027ll go ahead and make the change.",
+      "parentUuid": "7a1cba0e_9cb45d84",
+      "range": {
+        "startLine": 118,
+        "startChar": 24,
+        "endLine": 118,
+        "endChar": 34
+      },
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa4c0a43_61448b70",
         "filename": "buildbucket/appengine/rpc/get_build.go",
         "patchSetId": 7
