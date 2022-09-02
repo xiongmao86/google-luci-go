@@ -290,6 +290,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a1cba0e_9cb45d84",
+        "filename": "buildbucket/appengine/rpc/get_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-02T04:48:13Z",
+      "side": 1,
+      "message": "True. Robbie, any opinions on whether GetBuild should fail if you only have BuildsList permission?",
+      "parentUuid": "00c3c346_40eba60e",
+      "range": {
+        "startLine": 118,
+        "startChar": 24,
+        "endLine": 118,
+        "endChar": 34
+      },
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa4c0a43_61448b70",
         "filename": "buildbucket/appengine/rpc/get_build.go",
         "patchSetId": 7
