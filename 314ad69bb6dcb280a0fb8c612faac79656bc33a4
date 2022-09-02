@@ -16,6 +16,24 @@
       "message": "Did you modify the `store` file? if so it seems that it is not included in this commit?",
       "revId": "314ad69bb6dcb280a0fb8c612faac79656bc33a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42fea58b_7be5b2d1",
+        "filename": "milo/frontend/resultui/src/pages/build_page/retry_build_dialog.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-02T06:29:26Z",
+      "side": 1,
+      "message": "it\u0027s in `src/store/index.ts`",
+      "parentUuid": "cfeb226b_64db8382",
+      "revId": "314ad69bb6dcb280a0fb8c612faac79656bc33a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
