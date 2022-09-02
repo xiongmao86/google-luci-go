@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "1c12e212b1583e51e02970000b50fe6a3f6f4f11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d61a1f8_5885efb1",
+        "filename": "cv/internal/metrics/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-02T01:02:52Z",
+      "side": 1,
+      "message": "😂",
+      "range": {
+        "startLine": 32,
+        "startChar": 26,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "1c12e212b1583e51e02970000b50fe6a3f6f4f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d4a629_dfbf96f3",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-02T01:02:52Z",
+      "side": 1,
+      "message": "I didn\u0027t trace all the parent call paths, but I feel that this can be buggy. If this Executor{} object is ever reused, or executePlan() is called more than once for retries, then it will cause this stagedMetricReportFns to keep grow with duplicated closures.\n\nAs L360 says, executePlan() is to execute the plan and mutate the state. It shouldn\u0027t mutate the Executor itself.",
+      "range": {
+        "startLine": 392,
+        "startChar": 4,
+        "endLine": 392,
+        "endChar": 27
+      },
+      "revId": "1c12e212b1583e51e02970000b50fe6a3f6f4f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
