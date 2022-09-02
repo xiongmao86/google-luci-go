@@ -36,11 +36,11 @@ type updaterBackend interface {
 	// Kind identifies the backend.
 	//
 	// It's also the first part of the Tryjob's ExternalID, e.g. "buildbucket".
-	// Must not contain a slash.
+	// Must NOT contain a slash.
 	Kind() string
 	// Update should fetch the Tryjob given the current entity in Datastore.
 	//
-	// MUST not modify the given Tryjob object.
+	// MUST NOT modify the given Tryjob object.
 	Update(ctx context.Context, saved *tryjob.Tryjob) (tryjob.Status, *tryjob.Result, error)
 }
 
