@@ -16,6 +16,24 @@
       "message": "nit: You can export the `StoreContext.Provider` directly as `StoreContextProvider`, saves you the trouble of having to type `.Provider` every time.",
       "revId": "7547fa88901c57aa88ecb7631e4fc1bf3d03e2e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a078643e_104e5d91",
+        "filename": "milo/frontend/resultui/src/pages/build_page/retry_build_dialog.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-02T06:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b331672_90541cdd",
+      "revId": "7547fa88901c57aa88ecb7631e4fc1bf3d03e2e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
