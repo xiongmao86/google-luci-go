@@ -171,7 +171,7 @@ type longOpCancellationChecker struct {
 	testChan chan struct{}
 
 	// Internal state.
-
+	//
 	// state is atomically updated int which stores state of the cancelation
 	// checker:
 	//  * cancelationCheckerInitial
