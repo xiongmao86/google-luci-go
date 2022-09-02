@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c190c2d_6b86c14b",
+        "filename": "milo/frontend/resultui/src/pages/build_page/change_config_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-02T07:07:57Z",
+      "side": 1,
+      "message": "To make sure I understand this, this component won\u0027t re-render without a useEffect is this field is updated?\nI mean this doesn\u0027t act like how a selector would work right?",
+      "revId": "15ee53b4c8b3b956a409a3e333100ac479c34c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6df19440_b5cb8723",
+        "filename": "milo/frontend/resultui/src/pages/build_page/change_config_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-02T07:07:57Z",
+      "side": 1,
+      "message": "tiny nit: inline without a return",
+      "revId": "15ee53b4c8b3b956a409a3e333100ac479c34c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e74df6eb_2f4d4f5a",
+        "filename": "milo/frontend/resultui/src/pages/build_page/change_config_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-02T07:07:57Z",
+      "side": 1,
+      "message": "is this to reset the value? I am not sure why we need this effect because we already set it in the state.\nIf your aim is to reset then do this at the event time in the event handler.",
+      "revId": "15ee53b4c8b3b956a409a3e333100ac479c34c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f318570_31bd6165",
+        "filename": "milo/frontend/resultui/src/pages/build_page/change_config_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-02T07:07:57Z",
+      "side": 1,
+      "message": "can you replace this and use a `Grid` component? it is generally better to use Grids/CSS than tables to justify content.",
+      "revId": "15ee53b4c8b3b956a409a3e333100ac479c34c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
