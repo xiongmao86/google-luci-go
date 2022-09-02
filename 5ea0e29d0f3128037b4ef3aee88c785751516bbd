@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aacda04c_d29a3057",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1501,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-02T19:04:22Z",
+      "side": 1,
+      "message": "I think we should also include `repeated QueryOption options` to get richer data just like GetChange.",
+      "revId": "5ea0e29d0f3128037b4ef3aee88c785751516bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
