@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d86c4816_8ca0566e",
+        "filename": "milo/frontend/resultui/src/pages/build_page/change_config_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-02T08:09:14Z",
+      "side": 1,
+      "message": "It WILL NOT re-render when `userStore().userConfig.build.foo` is updated, because \n`foo` is not accessed in the function.\nIt WILL re-render when anything along the chain of `userStore().userConfig.build` is updated, because `useStore()`, `userConfig` and `build` are accessed in the function.\n\nSo it is similar to a selector in redux world. But this is not a concern, because it\u0027s very unlikely that `userStore().userConfig.build` will be accidentally updated.\n\nIn Redux, stores are immutable. That means changing a single field requires updating all of the ancestors. Redux rely on this behaviour for change detection (at least that was the case, not sure how things have changed in recent years).\nIn mobx, stores are mutable, changing a single field does not require updating the ancestors (you can if you want to). It uses automatic dependency tracking for change detection and propagation.",
+      "parentUuid": "0c190c2d_6b86c14b",
+      "revId": "15ee53b4c8b3b956a409a3e333100ac479c34c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6df19440_b5cb8723",
         "filename": "milo/frontend/resultui/src/pages/build_page/change_config_dialog.tsx",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-02T07:07:57Z",
       "side": 1,
       "message": "tiny nit: inline without a return",
+      "revId": "15ee53b4c8b3b956a409a3e333100ac479c34c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a46bf2_295ee299",
+        "filename": "milo/frontend/resultui/src/pages/build_page/change_config_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-02T08:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6df19440_b5cb8723",
       "revId": "15ee53b4c8b3b956a409a3e333100ac479c34c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d95ac729_574dc087",
+        "filename": "milo/frontend/resultui/src/pages/build_page/change_config_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-02T08:09:14Z",
+      "side": 1,
+      "message": "\u003e is this to reset the value?\nYes.\n\n\u003e I am not sure why we need this effect because we already set it in the state.\nThe dialog is always mounted (unless the user switch to a different page). So the local states will be preserved after closing the dialog. This is not what we want. If the user chose to dismiss the dialog, we want to reset the state the next time they open the dialog.\n\n\u003e If your aim is to reset then do this at the event time in the event handler.\nmui \u003cDialog /\u003e doesn\u0027t seem to have an `onOpen` event though.\nWe could reset the fields `onClose`, but that alone is not every useful because the global state could be updated via other means after the dialog is closed.",
+      "parentUuid": "e74df6eb_2f4d4f5a",
+      "revId": "15ee53b4c8b3b956a409a3e333100ac479c34c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f318570_31bd6165",
         "filename": "milo/frontend/resultui/src/pages/build_page/change_config_dialog.tsx",
         "patchSetId": 2
@@ -65,6 +119,24 @@
       "writtenOn": "2022-09-02T07:07:57Z",
       "side": 1,
       "message": "can you replace this and use a `Grid` component? it is generally better to use Grids/CSS than tables to justify content.",
+      "revId": "15ee53b4c8b3b956a409a3e333100ac479c34c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "296e459b_9432709f",
+        "filename": "milo/frontend/resultui/src/pages/build_page/change_config_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-02T08:09:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f318570_31bd6165",
       "revId": "15ee53b4c8b3b956a409a3e333100ac479c34c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
