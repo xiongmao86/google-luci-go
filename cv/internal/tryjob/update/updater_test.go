@@ -30,11 +30,11 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
-type mockRN struct {
+type mockRM struct {
 	notifiedRuns common.RunIDs
 }
 
-func (r *mockRN) NotifyTryjobsUpdated(ctx context.Context, run common.RunID, _ *tryjob.TryjobUpdatedEvents) error {
+func (r *mockRM) NotifyTryjobsUpdated(ctx context.Context, run common.RunID, _ *tryjob.TryjobUpdatedEvents) error {
 	r.notifiedRuns = append(r.notifiedRuns, run)
 	return nil
 }
@@ -203,24 +203,24 @@ func TestHandleTask(t *testing.T) {
 			tj, err := makeTryjob(ctx)
 			So(err, ShouldBeNil)
 
-			Convey("update a tryjob with an id that doesn't exist", func() {
+			Convey("update a tryjob with an ID that doesn't exist", func() {
 				So(datastore.Delete(ctx, tj), ShouldBeNil)
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{
 					Id: int64(tj.ID),
-				}), ShouldErrLike, "unknown Tryjob with id")
+				}), ShouldErrLike, "unknown Tryjob with ID")
 				So(rn.notifiedRuns, ShouldHaveLength, 0)
 			})
-			Convey("update a tryjob with an external id that doesn't exist", func() {
+			Convey("update a tryjob with an external ID that doesn't exist", func() {
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{
 					ExternalId: string(tryjob.MustBuildbucketID("does-not-exist.example.com", 1)),
 				}), ShouldErrLike, "unknown Tryjob with ExternalID")
 				So(rn.notifiedRuns, ShouldHaveLength, 0)
 			})
-			Convey("update a tryjob with neither internal nor external id", func() {
+			Convey("update a tryjob with neither internal nor external ID", func() {
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{}), ShouldErrLike, "expected at least one of {Id, ExternalId}")
 				So(rn.notifiedRuns, ShouldHaveLength, 0)
 			})
-			Convey("update a tryjob with mismatching internal and external ids", func() {
+			Convey("update a tryjob with mismatching internal and external IDs", func() {
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{
 					Id:         int64(tj.ID),
 					ExternalId: string(tryjob.MustBuildbucketID("cr-buildbucket.example.com", 1)),
