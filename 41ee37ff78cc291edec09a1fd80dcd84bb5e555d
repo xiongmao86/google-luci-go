@@ -166,6 +166,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4211e252_8a6a0d03",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-02T17:08:40Z",
+      "side": 1,
+      "message": "I think the unstated corollary was that if these were important, input.experiments should also be included in this mask 😊",
+      "parentUuid": "191ca6d6_0d6370ff",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e4a6288_5b9d4c34",
         "filename": "buildbucket/appengine/rpc/cancel_build.go",
         "patchSetId": 7
@@ -350,6 +374,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "e2387db7_9e691cdb",
+      "range": {
+        "startLine": 118,
+        "startChar": 24,
+        "endLine": 118,
+        "endChar": 34
+      },
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04090a80_c7875b11",
+        "filename": "buildbucket/appengine/rpc/get_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-02T17:08:40Z",
+      "side": 1,
+      "message": "Both approaches made sense to me, but this is the more conservative of the two, so I would lean towards requiring one of the get-family permissions.",
+      "parentUuid": "e46a9f77_ea6708d9",
       "range": {
         "startLine": 118,
         "startChar": 24,
