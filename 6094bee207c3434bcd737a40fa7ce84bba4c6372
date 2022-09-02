@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f3ff5f6_b64a1e6b",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-02T02:46:54Z",
+      "side": 1,
+      "message": "naming nit: alMap -\u003e allowlistsByName (or alByName if you prefer brevity) and then you don\u0027t need the comment.\n\nGeneral tip, sometimes when you end up writing a short comment to explain what a variable is, it can be worth thinking about whether that explanation could be encoded in the variable name instead.",
+      "revId": "6094bee207c3434bcd737a40fa7ce84bba4c6372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1213af6f_46b8f7fe",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-02T02:46:54Z",
+      "side": 1,
+      "message": "naming nit: if you call this something like \"getIncludedSubnets\" or \"getSubnetsRecursive\" it\u0027ll be clearer to the reader what this does. (Same for the resolveAllowlistIncludes parent function).\n\nIt might also be worth adding a comment with a quick description of the algorithm: i.e. it does a depth-first traversal to find all transitively included subnets for the given allowlist.",
+      "revId": "6094bee207c3434bcd737a40fa7ce84bba4c6372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "958b749c_cfed9883",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-02T02:46:54Z",
+      "side": 1,
+      "message": "I think you can simplify this a little by having resolveAllowlist return a slice. You convert it to a slice immediately at both callsites anyway, and it means you don\u0027t have to do things like `NewFromSlice` on line 119.",
+      "revId": "6094bee207c3434bcd737a40fa7ce84bba4c6372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "019f2e97_42ec34ca",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-02T02:46:54Z",
+      "side": 1,
+      "message": "nit: do `val, ok` here and use the result of `val` below instead of calling `subnetMap[alName]` again",
+      "revId": "6094bee207c3434bcd737a40fa7ce84bba4c6372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d884c542_406b480b",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-02T02:46:54Z",
+      "side": 1,
+      "message": "what does this error actually look like? is it readable? just wondering since you\u0027re passing a stringset.Set into a %s format.\n\nin general, think about what message would be useful to a user who made a mistake in their config file and their CL pre-upload check has just failed because of that.",
+      "revId": "6094bee207c3434bcd737a40fa7ce84bba4c6372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
