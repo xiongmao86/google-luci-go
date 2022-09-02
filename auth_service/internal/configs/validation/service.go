@@ -17,6 +17,7 @@ package validation
 import (
 	"net"
 	"regexp"
+	"sort"
 	"strings"
 
 	"google.golang.org/protobuf/encoding/prototext"
@@ -90,7 +91,55 @@ func validateAllowlist(ctx *validation.Context, configSet, path string, content 
 		}
 		idents.Add(ident)
 	}
-
-	// TODO(cjacomet): Resolve allowlist includes.
+	resolveAllowlistIncludes(ctx, cfg.GetIpAllowlists())
 	return nil
+}
+
+// TODO(cjacomet): Abstract vctx out to be able to use this when updating the allowlist cfg in datastore.
+// resolveAllowlistIncludes validates the includes of all allowlists and generates a map {allowlistName: []subnets}.
+func resolveAllowlistIncludes(vctx *validation.Context, allowlists []*configspb.IPAllowlistConfig_IPAllowlist) {
+	allowlistsByName := make(map[string]*configspb.IPAllowlistConfig_IPAllowlist, len(allowlists))
+	for _, al := range allowlists {
+		allowlistsByName[al.GetName()] = al
+	}
+
+	subnetMap := make(map[string][]string, len(allowlists))
+	for _, al := range allowlists {
+		visiting := stringset.New(len(allowlists))
+		subnets := getSubnetsRecursive(vctx, al, visiting, allowlistsByName, subnetMap)
+		sort.Strings(subnets)
+		subnetMap[al.GetName()] = subnets
+	}
+}
+
+
+// getSubnetsRecursive does a depth first search traversal to find all transitively included subnets for a given allowlist.
+func getSubnetsRecursive(vctx *validation.Context, al *configspb.IPAllowlistConfig_IPAllowlist, visiting stringset.Set, allowlistsByName map[string]*configspb.IPAllowlistConfig_IPAllowlist, subnetMap map[string][]string) []string {
+	alName := al.GetName()
+
+	// If we've already seen this allowlist before.
+	if val, ok := subnetMap[alName]; ok {
+		return val
+	}
+
+	// Cycle check.
+	if visiting.Has(alName) {
+		vctx.Errorf("IP allowlist is part of an included cycle %s %s", alName, visiting.ToSlice())
+		return []string{}
+	}
+
+	visiting.Add(alName)
+	subnets := al.GetSubnets()
+	for _, inc := range al.GetIncludes() {
+		val, ok := allowlistsByName[inc]
+		if !ok {
+			vctx.Errorf("IP Allowlist contains unknown allowlist %s", inc)
+			continue;
+		}
+
+		resolved := getSubnetsRecursive(vctx, val, visiting, allowlistsByName, subnetMap)
+		subnets = append(subnets, resolved...)
+	}
+	visiting.Del(alName)
+	return subnets
 }
