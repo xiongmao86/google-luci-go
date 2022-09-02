@@ -199,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61cd4df2_fb1637b8",
+        "filename": "buildbucket/appengine/rpc/cancel_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-02T04:40:07Z",
+      "side": 1,
+      "message": "I\u0027m also fine with leaving it here.",
+      "parentUuid": "f206882a_3b73b62b",
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca3e0e78_f9e597e7",
@@ -236,6 +254,30 @@
       "side": 1,
       "message": "It\u0027s a bit simpler to implement this way (as noted in your comment below), because it means we can share the logic between endpoints rather than having to write another version here. And given that the user can get the information from the SearchBuilds endpoint anyway, it seems odd to disallow here.\n\nLet me know if you insist on this though, it\u0027s up to you what you prefer.",
       "parentUuid": "ca3e0e78_f9e597e7",
+      "range": {
+        "startLine": 118,
+        "startChar": 24,
+        "endLine": 118,
+        "endChar": 34
+      },
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00c3c346_40eba60e",
+        "filename": "buildbucket/appengine/rpc/get_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-02T04:40:07Z",
+      "side": 1,
+      "message": "I think it\u0027s more logical to limit the permissions to BuildsGet and BuildsGetLimited only, but I don\u0027t feel strongly. I\u0027d like to know what do others think.\n\nAnd for implementation, I think it\u0027s still possible to reuse the current implementation, with a new argument for a list of permissions to check (and the order of the permissions matters)",
+      "parentUuid": "72b9360f_e7a834ac",
       "range": {
         "startLine": 118,
         "startChar": 24,
