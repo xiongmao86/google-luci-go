@@ -1,0 +1,344 @@
+// Copyright 2022 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// Package quota provides an implementation for server quotas which are backed
+// by Redis.
+//
+// # Rationale
+//
+// Quotas are a way to restrict shared resource consumption in order to provide
+// fairness and prevent abuse. The quota library implements a way to configure
+// and track resource limits for users for application-specific resources.
+//
+// We intend that this library be a 'good enough' implementation that it can
+// serve the needs of many (if not all) LUCI services and provide additional
+// common benefits (logging, metrics, administration ACLs/API/UI) so that each
+// individual service doesn't need to re-invent these mechanisms.
+//
+// The current implementation is based on Redis and is fully synchronous.
+// There's a possibility in the future that we could extend the implementation
+// to other datastores or to allow the application to make a tradeoff between
+// accuracy and latency.
+//
+// # Data Model
+//
+// There are 2 different types of entities managed by the quota libary: Policies
+// and Accounts. The library provides a variety of Operations which all work in
+// terms of these entities.
+//
+// # Data Model - Policy
+//
+// A Policy stores a numeric Default, Limit, Refill, and a Lifetime.
+//   - Default is the value to set a previously non-existant Account to when
+//     first accessing it.
+//   - Limit is the maximum value an Account can have.
+//   - Lifetime - The number of seconds to wait before garbage collecting an
+//     Account.
+//
+// Refill is a numeric triple:
+//   - Units - The number of units to add.
+//   - Interval - The number of seconds in between fill events. Intervals are
+//     synchronized to UTC midnight + Offset.
+//   - Offset - The number of seconds to offset UTC midnight to the 0th daily
+//     interval.
+//
+// Policies are grouped together and versioned atomically under a
+// 'Policy namespace'. The quota library allows many versions of a given Policy
+// namespace to exist simultaneously, to allow easier config updates/rollouts.
+//
+// # Data Model - Account
+//
+// Accounts hold the balance of a specific owning identity for a specific
+// resource. They contain:
+//   - Balance - Current number of units held.
+//   - LastUpdate - Time when this Account was last updated.
+//   - LastRefill - Time when this Account was last refilled (always <=
+//     LastUpdate).
+//   - LastPolicyChange - Time when the currently applied Policy was first
+//     set.
+//   - Options - Bit field indicating various options. Currently the only option
+//     is `MANUAL_WRITE_OK=1` which enables `quota.accounts.write` for this
+//     account.
+//   - PolicyRef - Reference (key+name) to the Policy used for this Account.
+//   - PolicyRaw - Raw encoded Policy used on this Account last.
+//
+// # Operations
+//
+// Operations combine a Policy with an Account in one of a few pre-defined ways:
+//   - Delta - make a positive or negative adjustment to an Account balance
+//     constrained by a Policy.
+//   - Reset - set the Account balance to one of the constants in the Policy
+//     (i.e. Default, Zero or Limit).
+//   - Set - set the Account balance to an arbitrary value (optional Policy
+//     will cap the value)
+//
+// All operations allow supplying or omitting a Policy. If omitted, will use the
+// raw encoded policy stored on the Account. If supplied, this Policy becomes
+// the stored Policy for the account.
+//
+// When an Operation occurs, the system first does a Refill, followed by the
+// application of the Operation.
+//
+// It its permitted to apply multiple Operations (possibly to differing accounts
+// under different polocies) in the same RPC.
+//
+// # Application-specific identifiers (ASIs)
+//
+// The quota library has several application-specific identifiers (ASIs). These
+// ASIs end up ~verbatim in Redis as row keys. This means that your storage
+// costs and lookup performance will be proportional to their length.
+//
+// The quota libary reserves the character "~" for partitioning ASIs when
+// synthesizing a full redis key.
+//
+// Additionally, two characters will be treated specially as a convention:
+//   - "|" is available to separate sections within an ASI.
+//   - "{", if the first character in an ASI section, indicates that the
+//     remainder of that section is encoded with ascii85 (an encoding which
+//     conveniently excludes "~", "|", and "{"). Functions in this library
+//     which attempt to do this interpretation will return the raw string
+//     instead of failing (e.g. if you had `{z` in a section, it would be
+//     returned as `{z` rather than as an error).
+//
+// The quota library provides functions to encode/decode a series of arbitrary
+// section strings to/from a single ASI string.
+//
+// The quota library may use "|" as a way to group related keys together when
+// displaying a large collection of quota Account or Policy data.
+//
+// # Refill behavior
+//
+// Refills in the quota library are intended to mimic the behavior of a cron job
+// which runs every, second, scanning all Accounts, seeing if their Interval is
+// past and refilling them.
+//
+// However, such an implementation would be terribly slow. Instead, the quota
+// library remembers the policy details for each account and then when
+// interacting with the Account as part of an Operation, this will refill based
+// on the real elapsed time under the previous Policy.
+//
+// Refills are synchronized to UTC plus an offset. This means if you specify 17
+// units with an interval of "21600" (i.e. 6 hours), and an offset of 0, then
+// each 6 hours after UTC midnight, 17 units would be added to the account. If
+// the account was created at, say, 0740 UTC, then the next refill event would
+// occur at 1200 UTC.
+//
+// Offset allows you to 'rotate' this cycle so that a given policy's "midnight"
+// occurs at a different time of day. (NOTE: Theoretically this offset could be
+// per-Account rather than per-Policy. If this becomes a necessary usecase, it
+// wouldn't be hard to add, but for now we're keeping it simple).
+//
+// # Entity Identities
+//
+// Accounts and Policies have identities which are composed of parts:
+//
+//  - app_id - The app_id allows multiple logical applications to share the same
+//    Redis instance. This should reflect the service that the account or policy
+//    belongs to. For example this would allow a single deployment to have quota
+//    accounts/policies for an application "cv" and "rdb" in the same binary.
+//  - realm - For administration purposes, accounts and policies belong to
+//    a realm (though likely not the same one). Typically, Policies will belong to
+//    a project's @project realm. Accounts will belong to realms which make
+//    sense in the context of the application.
+//
+// # Entity Identities - Policy
+//
+// In addition to app_id and realm, Policies have two additional fields in their
+// identity:
+//  - version - This is the "version" of a group of individual policies within
+//    a realm. It can either be application-supplied, if the application has
+//    a stable verioning system, or it can be content-addressed as a hash over
+//    a PolicyConfig (i.e. group of named Policies).
+//  - name - Finally, every individual Policy has a name which makes sense in
+//    the context of the application, and will frequently be supplied by the
+//    project configuration (e.g. "users", "super-users", etc.)
+//
+// # Entity Identities - Account
+//
+// In addition to app_id and realm, Accounts have three additional fields in their
+// identity:
+//  - resource_type - Applications pre-define all the resource types they have
+//    quotas for.
+//  - namespace - Namespace allows the Application to segment a given realm into
+//    multiple sub-domains. For example, Buildbucket could use the namespace to
+//    indicate that a given Account is being used for a single builder within
+//    a bucket.
+//  - name - Name is the name of an account, frequently the user-id of an
+//    individual interacting with the application.
+//
+// # Behavior when switching Policies
+//
+// Over time, it is likely that a single Account will go through multiple
+// different Policies which apply to it, or where those Policies change
+// parameters over time.
+//
+// Account names should always be stable, comprising a who/what/where of
+// a resource. When polocies shift for an Account, the quota library will
+// maintain the previous balance of the Account, except that no Refill will take
+// place if the Account is over its limit. Additionally, no matter how far out
+// of spec an Account is, it will always be permitted to make an over-limit
+// account smaller, or an under-zero account larger.
+//
+// So, say an account had a policy which had a limit of 20, with a balance of
+// 18, and switched to a policy with a balance of 15. It would maintain its
+// balance of 18 until debited, but any positide refill policy would have no
+// effect.
+//
+// # Access control and Administration
+//
+// The quota library implements an administration service. Access via this
+// service is granted via realm permissions:
+//   - quota.accounts.read - Allows reading single accounts within a realm.
+//     Binding context: {app_id, resource_type, namespace}
+//   - quota.accounts.list - Allows listing accounts
+//     Binding context: {app_id, resource_type, namespace}
+//   - quota.accounts.write - Allows modifying accounts. Note that this only
+//     applies to accounts which have the option MANUAL_WRITE_OK. For example,
+//     some Applications use Accounts to represent a number of active
+//     resources; Manually changing this value doesn't actually make sense.
+//     Binding context: {app_id, resource_type, namespace}
+//   - quota.policies.read - Allows reading policy contents.
+//     Binding context: {app_id}
+//   - quota.policies.load_cas - Allows loading new content-addressed policy
+//     configs. Binding context: {app_id}
+//   - quota.policies.load_manual - Allows loading new manually-versioned policy
+//     configs. Binding context: {app_id}. Note that manually-versioned policy
+//     configs are not verifiable by the quota library and could allow users
+//     with this permission to 'poison' a quota policy version.
+//   - quota.policies.purge - Allows perging a loaded policy configs.
+//     Binding context: {app_id}.
+//
+// If these permissions are granted in @internal:<service deployment>, those
+// permissions will apply to ALL realms handled by this service.
+//
+// # Implementation notes - Refill Interval
+//
+// Initially the Quota library implemented a "units/second" refill system. This
+// made the implementation nice due to its simplicity, but had two noticeable
+// drawbacks:
+//
+//   1. Low quantity quotas (e.g. builds per day) were difficult to express
+//      naturally (for example, the application would have to have accounts in
+//      fractional builds, like 100,000 == one build).
+//   2. Even if the application expressed account values in this way, this lead
+//      to an effectively "analog" replenismhent system which would lead to
+//      mistakes when setting quotas.
+//
+// Consider the case where you want to restrict users to "10 builds per day".
+// You first make the accounts hold thousandths of a build, and then set
+// a policy with (limit=1000000, refill_each_sec=11). Ignoring the fact that the
+// refill should actually be something like 11.574, we've basically achieved
+// what we want, right? A user can only run 10 builds (a bit less) per day.
+//
+// Not quite. Consider that the user can wait until their quota is full (10
+// builds) and then they:
+//   * Run 10 builds in hour 0
+//   * Run one build every ~2 hours for the next 24 hours.
+//
+// Oops... our 10/day quota actually allows the user to burst up to 19/day.
+// Mondays are gonna be spicy.
+//
+// # Implementation notes - Refill Synchronization
+//
+// Quota refills are tricky; originally we started the clock at account creation
+// time, but realized this would lead to two issues:
+//
+//   1. Every quota account would refresh at seemingly-random times
+//   2. This would lead to very difficult to reason-about behaviors when
+//      policies change for a given account.
+//
+// In the case of policy changes, the only sensible thing to do while
+// maintaining the interval based refill events would be to reset the refill
+// timer when changing policies on an account. However, for Refill policies with
+// long intervals, this could lead to artifacts where users are inexplicably
+// starved for quota. Consider a situation where a user is allowed 10 builds per
+// day. They exhaust their quota at hour 23 of the day and complain to a trooper
+// who then moves them to a higher-tier policy group with 20 builds per day.
+//
+// However, when hour 24 rolls around, the user's account not only doesn't get
+// 20 builds added to it, nor even 10. Instead the user has to wait an
+// ADDITIONAL 24h before their quota replenishes.
+//
+// Synchronizing refill events significantly improves the predictability of the
+// system here.
+//
+// # Implementation notes - Redis encoding
+//
+// This library makes use of `msgpack` to encode both Accounts and Policies in
+// Redis. Unfortunately, because we need to implement quota manipulation in
+// `lua`, protobuf wasn't an option for these.
+//
+// Data in Redis is stored using a version-prefixed "array" encoding of the
+// structure. For example, an Account like:
+//
+//   {
+//     "balance": 1938,
+//     "last_update": 1662142122,
+//     "last_refill": 1662076800,
+//     "last_policy_change": 1660439785,
+//     "options": 1,
+//     "policy_ref": ["cv~chromium:@project~$mo+]^aHaN<Jl6//WO=sVWaccSe^oYp[q.sdL,JjE", "policyname"],
+//     "policy_raw": encode({
+//       "default": 4000,
+//       "limit": 10000,
+//       "refill": {"units": 100, "interval": 600, "offset": 0},
+//       "lifetime": 0,
+//     }),
+//   }
+//
+// Will currently be encoded like (the prepended 0s are version identifiers for
+// the remaining encoded object. If we need to change the schema we can use this
+// to switch between decoders):
+//
+//   msgpack(0) +
+//   msgpack([
+//     1938,
+//     1662142122,
+//     1662076800,
+//     1660439785,
+//     1,
+//     ["cv~chromium:@project~$mo+]^aHaN<Jl6//WO=sVWaccSe^oYp[q.sdL,JjE", "policyname"],
+//     msgpack(0)+msgpack([
+//       4000,
+//       10000,
+//       [100, 600, 0],
+//       0,
+//     ]),
+//   ])
+//
+// Which is 117 bytes that looks like:
+//
+//   00 97 cd 07 92 ce 63 12 46 aa ce 63 11 47 80 ce 62 f8 4c e9 92 d9 3e 63 76 7e
+//   63 68 01 72 6f 6d 69 75 6d 3a 40 70 72 6f 6a 65 63 74 7e 24 6d 6f 2b 5d 5e 61
+//   48 61 4e 3c 4a 6c 36 2f 2f 57 4f 3d 73 56 57 61 63 63 53 65 5e 6f 59 70 5b 71
+//   2e 73 64 4c 2c 4a 6a 45 aa 70 6f 6c 69 63 79 6e 61 6d 65 b3 00 82 a7 63 6f 6d
+//   70 61 63 74 c3 a6 73 63 68 65 6d 61 00
+//
+// (Note that a JSON object encoding (the other encoder available in redis) of
+// the same would be roughly 247 bytes or more. Doing a JSON array encoding is
+// closer, but still less efficient.)
+//
+// Assuming account names of ~64 bytes, this means that a single account can be
+// estimated to take 256 bytes or less, which would allow a single 3GB redis
+// instance to pessimistically manage a bit over 10 million active quota
+// accounts before starting evictions (leaving > 128MB for additional overhead).
+//
+// It would be possible to further shrink the Account by creating a shortened
+// form of the policy_ref, which takes 76 of the 117 bytes, roughly doubling the
+// number of manageable accounts. This could be done by ingesting new policy
+// config versions and assigning them a numeric ID, as well as assigning
+// a numeric ID foR the policy name. Then representing the policy_ref would take
+// no more than 10 bytes (assuming 32bit representations were required for both,
+// which is a stretch).
+package quota
