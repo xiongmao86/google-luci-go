@@ -30,11 +30,11 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
-type mockRN struct {
+type mockRM struct {
 	notifiedRuns common.RunIDs
 }
 
-func (r *mockRN) NotifyTryjobsUpdated(ctx context.Context, run common.RunID, _ *tryjob.TryjobUpdatedEvents) error {
+func (r *mockRM) NotifyTryjobsUpdated(ctx context.Context, run common.RunID, _ *tryjob.TryjobUpdatedEvents) error {
 	r.notifiedRuns = append(r.notifiedRuns, run)
 	return nil
 }
@@ -98,9 +98,9 @@ func TestHandleTask(t *testing.T) {
 		ctx, clean := ct.SetUp()
 		defer clean()
 
-		rn := &mockRN{}
+		rm := &mockRM{}
 		mb := &mockBackend{}
-		updater := NewUpdater(tryjob.NewNotifier(ct.TQDispatcher), rn)
+		updater := NewUpdater(tryjob.NewNotifier(ct.TQDispatcher), rm)
 		updater.RegisterBackend(mb)
 
 		Convey("noop", func() {
@@ -111,7 +111,7 @@ func TestHandleTask(t *testing.T) {
 			mb.returns = []*returnValues{{tryjob.Status_TRIGGERED, nil, nil}}
 
 			So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{ExternalId: string(eid)}), ShouldBeNil)
-			So(rn.notifiedRuns, ShouldHaveLength, 0)
+			So(rm.notifiedRuns, ShouldHaveLength, 0)
 
 			// Reload to ensure no changes took place.
 			tj = eid.MustCreateIfNotExists(ctx)
@@ -123,18 +123,18 @@ func TestHandleTask(t *testing.T) {
 				So(err, ShouldBeNil)
 				originalEVersion := tj.EVersion
 				mb.returns = []*returnValues{{tryjob.Status_ENDED, &tryjob.Result{Status: tryjob.Result_SUCCEEDED}, nil}}
-				Convey("by internal id", func() {
+				Convey("by internal ID", func() {
 					So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{
 						Id: int64(tj.ID),
 					}), ShouldBeNil)
 				})
-				Convey("by external id", func() {
+				Convey("by external ID", func() {
 					So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{
 						ExternalId: string(tj.ExternalID),
 					}), ShouldBeNil)
 				})
-				So(rn.notifiedRuns, ShouldHaveLength, 1)
-				So(rn.notifiedRuns[0], ShouldEqual, tj.LaunchedBy)
+				So(rm.notifiedRuns, ShouldHaveLength, 1)
+				So(rm.notifiedRuns[0], ShouldEqual, tj.LaunchedBy)
 
 				// Ensure status updated.
 				tj = tj.ExternalID.MustCreateIfNotExists(ctx)
@@ -150,8 +150,8 @@ func TestHandleTask(t *testing.T) {
 				originalEVersion := tj.EVersion
 				mb.returns = []*returnValues{{tryjob.Status_TRIGGERED, &tryjob.Result{Status: tryjob.Result_SUCCEEDED}, nil}}
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{Id: int64(tj.ID)}), ShouldBeNil)
-				So(rn.notifiedRuns, ShouldHaveLength, 1)
-				So(rn.notifiedRuns[0], ShouldEqual, tj.LaunchedBy)
+				So(rm.notifiedRuns, ShouldHaveLength, 1)
+				So(rm.notifiedRuns[0], ShouldEqual, tj.LaunchedBy)
 
 				tj = tj.ExternalID.MustCreateIfNotExists(ctx)
 				So(tj.EVersion, ShouldEqual, originalEVersion+1)
@@ -166,8 +166,8 @@ func TestHandleTask(t *testing.T) {
 				originalEVersion := tj.EVersion
 				mb.returns = []*returnValues{{tryjob.Status_TRIGGERED, nil, nil}}
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{Id: int64(tj.ID)}), ShouldBeNil)
-				So(rn.notifiedRuns, ShouldHaveLength, 1)
-				So(rn.notifiedRuns[0], ShouldEqual, tj.LaunchedBy)
+				So(rm.notifiedRuns, ShouldHaveLength, 1)
+				So(rm.notifiedRuns[0], ShouldEqual, tj.LaunchedBy)
 
 				tj = tj.ExternalID.MustCreateIfNotExists(ctx)
 				So(tj.EVersion, ShouldEqual, originalEVersion+1)
@@ -184,8 +184,8 @@ func TestHandleTask(t *testing.T) {
 				mb.returns = []*returnValues{{tryjob.Status_ENDED, &tryjob.Result{Status: tryjob.Result_SUCCEEDED}, nil}}
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{Id: int64(tj.ID)}), ShouldBeNil)
 				// Should have called notifier thrice.
-				So(rn.notifiedRuns, ShouldHaveLength, 3)
-				So(rn.notifiedRuns.Equal(common.RunIDs{triggerer, reusers[0], reusers[1]}), ShouldBeTrue)
+				So(rm.notifiedRuns, ShouldHaveLength, 3)
+				So(rm.notifiedRuns.Equal(common.RunIDs{triggerer, reusers[0], reusers[1]}), ShouldBeTrue)
 			})
 			Convey("and notifying reuser Run with no triggerer Run", func() {
 				buildID := int64(rand.Int31())
@@ -195,37 +195,37 @@ func TestHandleTask(t *testing.T) {
 
 				mb.returns = []*returnValues{{tryjob.Status_ENDED, &tryjob.Result{Status: tryjob.Result_SUCCEEDED}, nil}}
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{Id: int64(tj.ID)}), ShouldBeNil)
-				So(rn.notifiedRuns, ShouldHaveLength, 1)
-				So(rn.notifiedRuns[0], ShouldEqual, reusers[0])
+				So(rm.notifiedRuns, ShouldHaveLength, 1)
+				So(rm.notifiedRuns[0], ShouldEqual, reusers[0])
 			})
 		})
 		Convey("fails to", func() {
 			tj, err := makeTryjob(ctx)
 			So(err, ShouldBeNil)
 
-			Convey("update a tryjob with an id that doesn't exist", func() {
+			Convey("update a tryjob with an ID that doesn't exist", func() {
 				So(datastore.Delete(ctx, tj), ShouldBeNil)
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{
 					Id: int64(tj.ID),
-				}), ShouldErrLike, "unknown Tryjob with id")
-				So(rn.notifiedRuns, ShouldHaveLength, 0)
+				}), ShouldErrLike, "unknown Tryjob with ID")
+				So(rm.notifiedRuns, ShouldHaveLength, 0)
 			})
-			Convey("update a tryjob with an external id that doesn't exist", func() {
+			Convey("update a tryjob with an external ID that doesn't exist", func() {
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{
 					ExternalId: string(tryjob.MustBuildbucketID("does-not-exist.example.com", 1)),
 				}), ShouldErrLike, "unknown Tryjob with ExternalID")
-				So(rn.notifiedRuns, ShouldHaveLength, 0)
+				So(rm.notifiedRuns, ShouldHaveLength, 0)
 			})
-			Convey("update a tryjob with neither internal nor external id", func() {
+			Convey("update a tryjob with neither internal nor external ID", func() {
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{}), ShouldErrLike, "expected at least one of {Id, ExternalId}")
-				So(rn.notifiedRuns, ShouldHaveLength, 0)
+				So(rm.notifiedRuns, ShouldHaveLength, 0)
 			})
-			Convey("update a tryjob with mismatching internal and external ids", func() {
+			Convey("update a tryjob with mismatching internal and external IDs", func() {
 				So(updater.handleTask(ctx, &tryjob.UpdateTryjobTask{
 					Id:         int64(tj.ID),
 					ExternalId: string(tryjob.MustBuildbucketID("cr-buildbucket.example.com", 1)),
-				}), ShouldErrLike, "the given internal and external ids for the tryjob do not match")
-				So(rn.notifiedRuns, ShouldHaveLength, 0)
+				}), ShouldErrLike, "the given internal and external IDs for the Tryjob do not match")
+				So(rm.notifiedRuns, ShouldHaveLength, 0)
 			})
 		})
 	})
