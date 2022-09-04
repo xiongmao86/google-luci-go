@@ -188,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35a76716_bd87af12",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-04T21:08:12Z",
+      "side": 1,
+      "message": "Yeah. I don\u0027t think I had a good reason to actually have these in here, so I just decided to omit for now. Can easily add it in later if necessary.\n\nThe Gerrit plugin is the main use case for this, and it doesn\u0027t request the experiments field.",
+      "parentUuid": "4211e252_8a6a0d03",
+      "range": {
+        "startLine": 77,
+        "startChar": 9,
+        "endLine": 77,
+        "endChar": 21
+      },
+      "revId": "41ee37ff78cc291edec09a1fd80dcd84bb5e555d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e4a6288_5b9d4c34",
