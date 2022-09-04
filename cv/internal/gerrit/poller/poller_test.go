@@ -204,6 +204,8 @@ func TestDiscoversCLs(t *testing.T) {
 			gf.CI(33, gf.CQ(+2), gf.Project(gRepo), gf.Updated(ct.Clock.Now().Add(-2*incrementalPollOverlap))),
 			gf.CI(34, gf.CQ(+1), gf.Project(gRepo), gf.Updated(ct.Clock.Now().Add(-1*incrementalPollOverlap))),
 			gf.CI(35, gf.CQ(+1), gf.Project(gRepo), gf.Updated(ct.Clock.Now().Add(-1*time.Millisecond))),
+			// No CQ vote.
+			gf.CI(36, gf.Project(gRepo), gf.Updated(ct.Clock.Now().Add(-time.Minute))),
 
 			// These must not be matched.
 			gf.CI(40, gf.CQ(+2), gf.Project(gRepo), gf.Updated(ct.Clock.Now().Add(-common.MaxTriggerAge-time.Second))),
@@ -221,12 +223,12 @@ func TestDiscoversCLs(t *testing.T) {
 				qs := mustLoadState().QueryStates.GetStates()[0]
 				So(qs.GetLastFullTime().AsTime(), ShouldResemble, ct.Clock.Now().UTC())
 				So(qs.GetLastIncrTime(), ShouldBeNil)
-				So(qs.GetChanges(), ShouldResemble, []int64{31, 32, 33, 34, 35})
+				So(qs.GetChanges(), ShouldResemble, []int64{31, 32, 33, 34, 35, 36})
 			}
 
 			Convey("On project start, just creates CLUpdater tasks with forceNotify", func() {
 				So(p.poll(ctx, lProject, ct.Clock.Now()), ShouldBeNil)
-				So(clUpdater.peekScheduledChanges(), ShouldResemble, []int{31, 32, 33, 34, 35})
+				So(clUpdater.peekScheduledChanges(), ShouldResemble, []int{31, 32, 33, 34, 35, 36})
 				postFullQueryVerify()
 			})
 
@@ -247,7 +249,7 @@ func TestDiscoversCLs(t *testing.T) {
 				// PM must be notified in "bulk".
 				So(pm.popNotifiedCLs(lProject), ShouldResemble, sortedCLIDs(knownCLIDs...))
 				// All CLs must have clUpdater tasks.
-				So(clUpdater.peekScheduledChanges(), ShouldResemble, []int{31, 32, 33, 34, 35})
+				So(clUpdater.peekScheduledChanges(), ShouldResemble, []int{31, 32, 33, 34, 35, 36})
 				postFullQueryVerify()
 			})
 
@@ -255,8 +257,6 @@ func TestDiscoversCLs(t *testing.T) {
 				// Test common occurrence of CL no longer appearing in query
 				// results due to user or even CV action.
 				ct.GFake.AddFrom(gf.WithCIs(gHost, gf.ACLPublic(),
-					// No CQ vote.
-					gf.CI(25, gf.Project(gRepo), gf.Updated(ct.Clock.Now().Add(-time.Minute))),
 					// Abandoned.
 					gf.CI(26, gf.Status(gerritpb.ChangeStatus_ABANDONED), gf.CQ(+2), gf.Project(gRepo), gf.Updated(ct.Clock.Now().Add(-time.Minute))),
 					// Submitted.
@@ -274,7 +274,7 @@ func TestDiscoversCLs(t *testing.T) {
 				// PM must be notified in "bulk" for all previously known CLs.
 				So(pm.popNotifiedCLs(lProject), ShouldResemble, sortedCLIDs(knownCLIDs...))
 				// All current and prior CLs must have clUpdater tasks.
-				So(clUpdater.peekScheduledChanges(), ShouldResemble, []int{25, 26, 27, 31, 32, 33, 34, 35})
+				So(clUpdater.peekScheduledChanges(), ShouldResemble, []int{25, 26, 27, 31, 32, 33, 34, 35, 36})
 				postFullQueryVerify()
 			})
 
@@ -303,7 +303,7 @@ func TestDiscoversCLs(t *testing.T) {
 				// NOTE: the code isn't optimized for this use case, so there will be
 				// multiple tasks for changes 31..34. While this is unfortunte, it's
 				// rare enough that it doesn't really matter.
-				So(clUpdater.peekScheduledChanges(), ShouldResemble, []int{30, 31, 31, 32, 32, 33, 33, 34, 34, 35})
+				So(clUpdater.peekScheduledChanges(), ShouldResemble, []int{30, 31, 31, 32, 32, 33, 33, 34, 34, 35, 36})
 				postFullQueryVerify()
 
 				qs := mustLoadState().QueryStates.GetStates()[0]
@@ -321,21 +321,21 @@ func TestDiscoversCLs(t *testing.T) {
 				So(datastore.Put(ctx, s), ShouldBeNil)
 				So(p.poll(ctx, lProject, ct.Clock.Now()), ShouldBeNil)
 
-				So(clUpdater.peekScheduledChanges(), ShouldResemble, []int{34, 35})
+				So(clUpdater.peekScheduledChanges(), ShouldResemble, []int{34, 35, 36})
 
 				qs := mustLoadState().QueryStates.GetStates()[0]
 				So(qs.GetLastIncrTime().AsTime(), ShouldResemble, ct.Clock.Now().UTC())
-				So(qs.GetChanges(), ShouldResemble, []int64{31, 32, 33, 34, 35})
+				So(qs.GetChanges(), ShouldResemble, []int64{31, 32, 33, 34, 35, 36})
 			})
 
 			Convey("Even if CL is already known, schedules update tasks", func() {
-				s.QueryStates.GetStates()[0].Changes = []int64{31, 32, 33, 34, 35}
+				s.QueryStates.GetStates()[0].Changes = []int64{31, 32, 33, 34, 35, 36}
 				So(datastore.Put(ctx, s), ShouldBeNil)
 				So(p.poll(ctx, lProject, ct.Clock.Now()), ShouldBeNil)
 
 				qs := mustLoadState().QueryStates.GetStates()[0]
 				So(qs.GetLastIncrTime().AsTime(), ShouldResemble, ct.Clock.Now().UTC())
-				So(qs.GetChanges(), ShouldResemble, []int64{31, 32, 33, 34, 35})
+				So(qs.GetChanges(), ShouldResemble, []int64{31, 32, 33, 34, 35, 36})
 			})
 		})
 	})
