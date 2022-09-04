@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9740a2b2_01796647",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-04T21:13:25Z",
+      "side": 1,
+      "message": "The other purpose for the stringset was de-duplication, I think you need to keep it for that. So for the loop in getSubnetsRecursive you should be adding the results to a set, and then calling `return subnets.ToSortedSlice()` at the end. Then you don\u0027t need the extra sort on line 110 either.",
+      "parentUuid": "21e80549_fcd2284d",
+      "revId": "6094bee207c3434bcd737a40fa7ce84bba4c6372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "019f2e97_42ec34ca",
         "filename": "auth_service/internal/configs/validation/service.go",
         "patchSetId": 7
