@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d87a92f_f631c781",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-04T01:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e4d0b0_25115ffb",
+      "range": {
+        "startLine": 108,
+        "startChar": 10,
+        "endLine": 108,
+        "endChar": 20
+      },
+      "revId": "c2a17562f4cc08ba86ef86caf5e983b9e25f8fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1042a651_da42508a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-01T00:32:28Z",
       "side": 1,
       "message": "I thought I had commented on the previous patchset but apparently I\u0027ve missed it. Is this already covered in `makeCreator`?",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 128,
+        "endChar": 2
+      },
+      "revId": "c2a17562f4cc08ba86ef86caf5e983b9e25f8fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d49aed22_4c0bbaea",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-04T01:09:03Z",
+      "side": 1,
+      "message": "Yep, I forgot to remove this part. Done.",
+      "parentUuid": "1042a651_da42508a",
       "range": {
         "startLine": 121,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33394f87_ea1c9b6c",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-04T01:09:03Z",
+      "side": 1,
+      "message": "duh. Thank you, I completely missed it.",
+      "parentUuid": "9501a164_3ec03798",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 2
+      },
+      "revId": "c2a17562f4cc08ba86ef86caf5e983b9e25f8fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e9ab131_03101374",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-01T00:32:28Z",
       "side": 1,
       "message": "will this ever happen? If so, we should do the same for CQVote trigger. If not, please remove.",
+      "range": {
+        "startLine": 150,
+        "startChar": 1,
+        "endLine": 151,
+        "endChar": 30
+      },
+      "revId": "c2a17562f4cc08ba86ef86caf5e983b9e25f8fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "619a9c8f_c2590f5d",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-04T01:09:03Z",
+      "side": 1,
+      "message": "impossible. removed.",
+      "parentUuid": "5e9ab131_03101374",
       "range": {
         "startLine": 150,
         "startChar": 1,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72d1f70c_87d33ed2",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-04T01:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "167f6591_12648a90",
+      "range": {
+        "startLine": 215,
+        "startChar": 6,
+        "endLine": 215,
+        "endChar": 45
+      },
+      "revId": "c2a17562f4cc08ba86ef86caf5e983b9e25f8fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "222441ae_558cfe6d",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-09-01T00:32:28Z",
       "side": 1,
       "message": "nit: why not pclT?",
+      "range": {
+        "startLine": 395,
+        "startChar": 81,
+        "endLine": 395,
+        "endChar": 113
+      },
+      "revId": "c2a17562f4cc08ba86ef86caf5e983b9e25f8fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bedb1596_bd0cf48e",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-04T01:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "222441ae_558cfe6d",
       "range": {
         "startLine": 395,
         "startChar": 81,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89a287ea_9d5fcae6",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-04T01:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1d876c5_77c12dea",
+      "range": {
+        "startLine": 413,
+        "startChar": 28,
+        "endLine": 413,
+        "endChar": 42
+      },
+      "revId": "c2a17562f4cc08ba86ef86caf5e983b9e25f8fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3548c34e_58b43e1e",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-09-01T00:32:28Z",
       "side": 1,
       "message": "hmm.. I don\u0027t think we want to pick the earliest trigger of the cq vote trigger and new patchset trigger. In fact, we should pass the trigger picking function in.",
+      "range": {
+        "startLine": 485,
+        "startChar": 1,
+        "endLine": 485,
+        "endChar": 130
+      },
+      "revId": "c2a17562f4cc08ba86ef86caf5e983b9e25f8fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95e66e46_b31dd73f",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-04T01:09:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3548c34e_58b43e1e",
       "range": {
         "startLine": 485,
         "startChar": 1,
