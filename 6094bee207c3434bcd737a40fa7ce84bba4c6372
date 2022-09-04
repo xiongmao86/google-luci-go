@@ -192,6 +192,24 @@
       "parentUuid": "d884c542_406b480b",
       "revId": "6094bee207c3434bcd737a40fa7ce84bba4c6372",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "956415cb_7b867794",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-04T21:32:42Z",
+      "side": 1,
+      "message": "OK, so thinking about how to make this more readable: at the very least you want to make it clear to the user what the cycle is. A message that looks like this seems ideal to me:\n```\nIP allowlist is part of an included cycle: abc -\u003e def -\u003e abc\n```\n\nTo achieve that I suggest:\n* change `visiting` to a slice (so it\u0027s ordered correctly). O(N) lookup time for `visiting.Has()` is fine because the tree depth is like max N\u003d5 or something. Only annoying thing is having to write your own string-slice-contains function, but no big deal.\n* Use strings.Join(visiting, \" -\u003e \") like this: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/auth_service/impl/model/model.go;l\u003d848-849;drc\u003dd78b9f6842c8f95e7021faa7b91692a9bd564486\n* Note that you\u0027ll need to make sure `alName` is printed again at the end of the chain. You could either do this by making a new slice for the error message or just hardcoding it into the format string.",
+      "parentUuid": "293044be_911b0b6f",
+      "revId": "6094bee207c3434bcd737a40fa7ce84bba4c6372",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
