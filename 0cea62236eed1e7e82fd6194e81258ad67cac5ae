@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e02722c4_c78053f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-05T02:19:43Z",
+      "side": 1,
+      "message": "Only comment is that since this is intended for exoneration I\u0027m not sure if we needed to go to this level of ACL checking.\n\nHowever it is nice to have if it isn\u0027t affecting the performance too much.",
+      "revId": "0cea62236eed1e7e82fd6194e81258ad67cac5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
