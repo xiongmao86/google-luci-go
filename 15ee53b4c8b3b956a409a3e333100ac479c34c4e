@@ -144,6 +144,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58c39ca4_eaf9a684",
+        "filename": "milo/frontend/resultui/src/pages/build_page/change_config_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-05T03:59:55Z",
+      "side": 1,
+      "message": "But we want to update what\u0027s displayed in the text box without updating `useStore().userConfig.build.defaultTabName` (until user clicks the `confirm` button). So the rendering template must use a local state instead of depending on `useStore().userConfig.build.defaultTabName`.\n\nBecause we must have a local state, and the local state is only initialized from `useStore().userConfig.build.defaultTabName` once when the component is first created, so we must use an additional mechanism to sync the two.\n\nWe could unmount the dialog and replaced it with a new one everytime it\u0027s opened. But that would be less elegant and the parent will need to know the internal of this component.",
+      "parentUuid": "698b25c9_e7738407",
+      "revId": "15ee53b4c8b3b956a409a3e333100ac479c34c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f318570_31bd6165",
         "filename": "milo/frontend/resultui/src/pages/build_page/change_config_dialog.tsx",
         "patchSetId": 2
