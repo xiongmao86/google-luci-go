@@ -16,6 +16,24 @@
       "message": "Only comment is that since this is intended for exoneration I\u0027m not sure if we needed to go to this level of ACL checking.\n\nHowever it is nice to have if it isn\u0027t affecting the performance too much.",
       "revId": "0cea62236eed1e7e82fd6194e81258ad67cac5ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04b40e5e_d9993f4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-05T02:59:41Z",
+      "side": 1,
+      "message": "Agree. I do want to stick this behind some sort of permission though, and adding another one seemed like more work than just applying the existing permissions.\n\nThe realm-level ACLing I don\u0027t think really degrades the performance.",
+      "parentUuid": "e02722c4_c78053f8",
+      "revId": "0cea62236eed1e7e82fd6194e81258ad67cac5ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
