@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d9c15d2_55da733a",
+        "filename": "milo/frontend/resultui/src/pages/build_page/steps_tab/step_display_config.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-05T23:59:27Z",
+      "side": 1,
+      "message": "Is it because of space limit? I would prefer showing the whole word if possible",
+      "range": {
+        "startLine": 42,
+        "startChar": 41,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "d79a054cbbc534cfb2449bb4ab43b82ea740c7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
