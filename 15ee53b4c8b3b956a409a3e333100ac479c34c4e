@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65e67bdd_eecfeff0",
+        "filename": "milo/frontend/resultui/src/pages/build_page/change_config_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-05T01:25:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d86c4816_8ca0566e",
+      "revId": "15ee53b4c8b3b956a409a3e333100ac479c34c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6df19440_b5cb8723",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "\u003e is this to reset the value?\nYes.\n\n\u003e I am not sure why we need this effect because we already set it in the state.\nThe dialog is always mounted (unless the user switch to a different page). So the local states will be preserved after closing the dialog. This is not what we want. If the user chose to dismiss the dialog, we want to reset the state the next time they open the dialog.\n\n\u003e If your aim is to reset then do this at the event time in the event handler.\nmui \u003cDialog /\u003e doesn\u0027t seem to have an `onOpen` event though.\nWe could reset the fields `onClose`, but that alone is not every useful because the global state could be updated via other means after the dialog is closed.",
       "parentUuid": "e74df6eb_2f4d4f5a",
+      "revId": "15ee53b4c8b3b956a409a3e333100ac479c34c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698b25c9_e7738407",
+        "filename": "milo/frontend/resultui/src/pages/build_page/change_config_dialog.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-05T01:25:29Z",
+      "side": 1,
+      "message": "Yeah but wouldn\u0027t it rerender anyway? if the prop it is receiving changes it will rerender. In this case you can perhaps use `const buildConfig \u003d useStore().userConfig.build.defaultTabName;` and then that would satisfy the need for the change detection.",
+      "parentUuid": "d95ac729_574dc087",
       "revId": "15ee53b4c8b3b956a409a3e333100ac479c34c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
