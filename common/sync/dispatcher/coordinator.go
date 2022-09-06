@@ -20,7 +20,6 @@ import (
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/dispatcher/buffer"
 )
 
@@ -142,14 +141,17 @@ func (state *coordinatorState) sendBatches(ctx context.Context, now, prevLastSen
 func (state *coordinatorState) getNextTimingEvent(now time.Time, nextQPSToken time.Duration) <-chan clock.TimerResult {
 	var resetDuration time.Duration
 	var msg string
+	nextSendReached := false
 
 	if nextSend := state.buf.NextSendTime(); !nextSend.IsZero() && nextSend.After(now) {
 		resetDuration = nextSend.Sub(now)
 		msg = "waiting on batch.NextSendTime"
+	} else if !nextSend.IsZero() && !nextSend.After(now) {
+		nextSendReached = true
 	}
 
 	minInterval := durationFromLimit(state.opts.MinQPS)
-	if minInterval > 0 && (resetDuration == 0 || minInterval < resetDuration) {
+	if !nextSendReached && minInterval > 0 && (resetDuration == 0 || minInterval < resetDuration) {
 		resetDuration = minInterval
 		msg = "waiting on MinQPS"
 	}
@@ -225,22 +227,18 @@ func (state *coordinatorState) handleResult(ctx context.Context, result workerRe
 // loop.
 func (state *coordinatorState) run(ctx context.Context, send SendFn) {
 	defer func() {
-		logging.Debugf(ctx, "closing drainCh")
 		close(state.drainCh)
 	}()
 	if state.opts.DrainedFn != nil {
 		defer state.opts.DrainedFn()
 	}
 	defer func() {
-		logging.Debugf(ctx, "final drop")
 		state.opts.DropFn(nil, true)
 	}()
 	defer func() {
-		logging.Debugf(ctx, "closing resultCh")
 		defer close(state.resultCh)
 	}()
 	defer func() {
-		logging.Debugf(ctx, "stopping timer")
 		state.timer.Stop()
 	}()
 
@@ -248,8 +246,6 @@ func (state *coordinatorState) run(ctx context.Context, send SendFn) {
 loop:
 	for {
 		state.dbg("LOOP (closed: %t, canceled: %t): buf.Stats[%+v]",
-			state.closed, state.canceled, state.buf.Stats())
-		logging.Debugf(ctx, "LOOP (closed: %t, canceled: %t): buf.Stats[%+v]",
 			state.closed, state.canceled, state.buf.Stats())
 
 		now := clock.Now(ctx)
@@ -277,7 +273,6 @@ loop:
 		select {
 		case <-doneCh:
 			state.dbg("  GOT CANCEL (via context)")
-			logging.Debugf(ctx, "GOT CANCEL (via context)")
 			state.canceled = true
 			state.buf.Flush(now)
 
@@ -287,7 +282,6 @@ loop:
 		case itm, ok := <-state.getWorkChannel():
 			if !ok {
 				state.dbg("  GOT DRAIN")
-				logging.Debugf(ctx, "GOT DRAIN")
 				state.closed = true
 				state.buf.Flush(now)
 				continue
@@ -345,5 +339,4 @@ loop:
 	}
 
 	state.dbg("DONE")
-	logging.Debugf(ctx, "DONE")
 }
