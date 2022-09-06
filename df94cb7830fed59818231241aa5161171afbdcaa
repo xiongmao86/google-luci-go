@@ -16,6 +16,70 @@
       "message": "Is this unmodified copy from test_history_page_state.ts ? If so, LGTM.",
       "revId": "df94cb7830fed59818231241aa5161171afbdcaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ab1a35_a2d3fa72",
+        "filename": "milo/frontend/resultui/src/store/test_history_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-06T00:53:13Z",
+      "side": 1,
+      "message": "It\u0027s mostly just syntax changes.\nI commented on the only notable changes below.",
+      "parentUuid": "8d90dc26_9ef70713",
+      "revId": "df94cb7830fed59818231241aa5161171afbdcaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06cb2953_293c6341",
+        "filename": "milo/frontend/resultui/src/store/test_history_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-06T00:53:13Z",
+      "side": 1,
+      "message": "Added a new setDuration action to handle the update of min/max duration.\nPreviously, this logic is implemented by the caller.",
+      "range": {
+        "startLine": 274,
+        "startChar": 4,
+        "endLine": 282,
+        "endChar": 6
+      },
+      "revId": "df94cb7830fed59818231241aa5161171afbdcaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee509a84_44960175",
+        "filename": "milo/frontend/resultui/src/store/test_history_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-06T00:53:13Z",
+      "side": 1,
+      "message": "remove automatic loading of the first page of various loaders.\nThe responsibility of loading the first page is now shifted to the caller.",
+      "range": {
+        "startLine": 301,
+        "startChar": 4,
+        "endLine": 301,
+        "endChar": 15
+      },
+      "revId": "df94cb7830fed59818231241aa5161171afbdcaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
