@@ -111,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53397694_bce5b9d2",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-06T23:25:33Z",
+      "side": 1,
+      "message": "Resolving; had an offline chat with Yiwei, and agreed to keep FIELDS[\"metric:is_try\"] without an additional metric.",
+      "parentUuid": "b8556984_f72db933",
+      "range": {
+        "startLine": 391,
+        "startChar": 4,
+        "endLine": 391,
+        "endChar": 37
+      },
+      "revId": "1c12e212b1583e51e02970000b50fe6a3f6f4f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36d4a629_dfbf96f3",
