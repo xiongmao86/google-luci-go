@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac02c1c4_62d07df8",
+        "filename": "bisection/server/gofindit_server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-06T05:46:43Z",
+      "side": 1,
+      "message": "Have you had a look at https://pkg.go.dev/go.chromium.org/luci/common/sync/parallel (particularly the WorkPool or FanOutIn function)? I think they can handle the MultiError here.",
+      "revId": "f6e2f696b05d8009999444954ab5530381604283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e1e58b8_7613a482",
+        "filename": "bisection/server/gofindit_server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-06T05:46:43Z",
+      "side": 1,
+      "message": "Nits: You can return this directly (without assigning to a variable)",
+      "revId": "f6e2f696b05d8009999444954ab5530381604283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

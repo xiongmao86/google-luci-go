@@ -100,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3095b6cb_825db3bd",
+        "filename": "bisection/proto/gofindit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-06T05:46:43Z",
+      "side": 1,
+      "message": "Just FYI in Chops there is a recommendation for following the AIP: https://g3doc.corp.google.com/company/teams/chrome/ops/business/chips/201.md?cl\u003dhead\n\nSpecifically, for the filter string, it said\n\n```\nA predicate may be accepted as a string filter field. Also a predicate may be accepted as a message. This mostly applies to AIP-132, AIP-160 and AIP-165\n```\n\nSo it\u0027s up to you if you want to leave it as string or define a message for the predicate (I personally think making it as a message make it easier to read - for a string we need to care about the format as well)",
+      "parentUuid": "7a13e516_c4de74f3",
+      "revId": "b12a36d8302540d5851a08b17f5037610f834f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c03f9fd_ea241368",
