@@ -50,6 +50,13 @@ func (c *ColumnBuilder) KeyValue() *ColumnBuilder {
 	return c
 }
 
+// NullBool specifies this column is a boolean value.  TRUE/FALSE in filter strings are
+// mapped to TRUE/NULL in generated SQL.
+func (c *ColumnBuilder) NullBool() *ColumnBuilder {
+	c.column.nullBool = true
+	return c
+}
+
 // Sortable specifies this column can be sorted on.
 func (c *ColumnBuilder) Sortable() *ColumnBuilder {
 	c.column.sortable = true

@@ -29,6 +29,7 @@ func TestWhereClause(t *testing.T) {
 			NewColumn().WithName("bar").WithDatabaseName("db_bar").FilterableImplicitly().Build(),
 			NewColumn().WithName("baz").WithDatabaseName("db_baz").Filterable().Build(),
 			NewColumn().WithName("kv").WithDatabaseName("db_kv").KeyValue().Filterable().Build(),
+			NewColumn().WithName("nullbool").WithDatabaseName("db_nullbool").NullBool().Filterable().Build(),
 			NewColumn().WithName("unfilterable").WithDatabaseName("unfilterable").Build(),
 		).Build()
 
@@ -67,6 +68,15 @@ func TestWhereClause(t *testing.T) {
 				})
 				So(result, ShouldEqual, "(db_foo = @p_0)")
 			})
+			Convey("equals operator on nullbool column", func() {
+				filter, err := ParseFilter("nullbool = true AND nullbool = false")
+				So(err, ShouldEqual, nil)
+
+				result, pars, err := table.WhereClause(filter, "p_")
+				So(err, ShouldBeNil)
+				So(pars, ShouldBeNil)
+				So(result, ShouldEqual, "((db_nullbool = TRUE) AND (db_nullbool IS NULL))")
+			})
 			Convey("not equals operator", func() {
 				filter, err := ParseFilter("foo != somevalue")
 				So(err, ShouldEqual, nil)
@@ -80,6 +90,15 @@ func TestWhereClause(t *testing.T) {
 					},
 				})
 				So(result, ShouldEqual, "(db_foo <> @p_0)")
+			})
+			Convey("not equals operator on nullbool column", func() {
+				filter, err := ParseFilter("nullbool != true AND nullbool != false")
+				So(err, ShouldEqual, nil)
+
+				result, pars, err := table.WhereClause(filter, "p_")
+				So(err, ShouldBeNil)
+				So(pars, ShouldBeNil)
+				So(result, ShouldEqual, "((db_nullbool <> TRUE) AND (db_nullbool IS NOT NULL))")
 			})
 			Convey("implicit match operator", func() {
 				filter, err := ParseFilter("somevalue")

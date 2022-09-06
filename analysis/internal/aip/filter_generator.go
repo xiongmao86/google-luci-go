@@ -156,13 +156,13 @@ func (w *whereClause) restrictionQuery(restriction *Restriction) (string, error)
 		}
 		key := w.bind(restriction.Comparable.Member.Fields[0])
 		if restriction.Comparator == ":" {
-			value, err := w.likeArgValue(restriction.Arg)
+			value, err := w.likeArgValue(restriction.Arg, column)
 			if err != nil {
 				return "", err
 			}
 			return fmt.Sprintf("(EXISTS (SELECT key, value FROM UNNEST(%s) WHERE key = %s AND value LIKE %s))", column.databaseName, key, value), nil
 		}
-		value, err := w.argValue(restriction.Arg)
+		value, err := w.argValue(restriction.Arg, column)
 		if err != nil {
 			return "", err
 		}
@@ -188,31 +188,37 @@ func (w *whereClause) restrictionQuery(restriction *Restriction) (string, error)
 		}
 		return "(" + strings.Join(clauses, " OR ") + ")", nil
 	} else if restriction.Comparator == "=" {
-		arg, err := w.argValue(restriction.Arg)
-		if err != nil {
-			return "", err
-		}
 		column, err := w.table.FilterableColumnByName(restriction.Comparable.Member.Value)
 		if err != nil {
 			return "", err
+		}
+		arg, err := w.argValue(restriction.Arg, column)
+		if err != nil {
+			return "", err
+		}
+		if arg == "NULL" {
+			return fmt.Sprintf("(%s IS NULL)", column.databaseName), nil
 		}
 		return fmt.Sprintf("(%s = %s)", column.databaseName, arg), nil
 	} else if restriction.Comparator == "!=" {
-		arg, err := w.argValue(restriction.Arg)
-		if err != nil {
-			return "", err
-		}
 		column, err := w.table.FilterableColumnByName(restriction.Comparable.Member.Value)
 		if err != nil {
 			return "", err
+		}
+		arg, err := w.argValue(restriction.Arg, column)
+		if err != nil {
+			return "", err
+		}
+		if arg == "NULL" {
+			return fmt.Sprintf("(%s IS NOT NULL)", column.databaseName), nil
 		}
 		return fmt.Sprintf("(%s <> %s)", column.databaseName, arg), nil
 	} else if restriction.Comparator == ":" {
-		arg, err := w.likeArgValue(restriction.Arg)
+		column, err := w.table.FilterableColumnByName(restriction.Comparable.Member.Value)
 		if err != nil {
 			return "", err
 		}
-		column, err := w.table.FilterableColumnByName(restriction.Comparable.Member.Value)
+		arg, err := w.likeArgValue(restriction.Arg, column)
 		if err != nil {
 			return "", err
 		}
@@ -225,25 +231,33 @@ func (w *whereClause) restrictionQuery(restriction *Restriction) (string, error)
 // argValue returns a SQL expression representing the value of the specified
 // arg.
 // The returned string is an injection-safe SQL expression.
-func (w *whereClause) argValue(arg *Arg) (string, error) {
+func (w *whereClause) argValue(arg *Arg, column *Column) (string, error) {
 	if arg.Composite != nil {
 		return "", fmt.Errorf("composite expressions in arguments not implemented yet")
 	}
 	if arg.Comparable == nil {
 		return "", fmt.Errorf("missing comparable in argument")
 	}
-	return w.comparableValue(arg.Comparable)
+	return w.comparableValue(arg.Comparable, column)
 }
 
 // argValue returns a SQL expression representing the value of the specified
 // comparable.
 // The returned string is an injection-safe SQL expression.
-func (w *whereClause) comparableValue(comparable *Comparable) (string, error) {
+func (w *whereClause) comparableValue(comparable *Comparable, column *Column) (string, error) {
 	if comparable.Member == nil {
 		return "", fmt.Errorf("invalid comparable")
 	}
 	if len(comparable.Member.Fields) > 0 {
 		return "", fmt.Errorf("fields not implemented yet")
+	}
+	if column.nullBool {
+		if strings.EqualFold(comparable.Member.Value, "true") {
+			return "TRUE", nil
+		} else if strings.EqualFold(comparable.Member.Value, "false") {
+			return "NULL", nil
+		}
+		return "", fmt.Errorf("only TRUE or FALSE can be specified as the value for %q", column.name)
 	}
 	// Bind unsanitised user input to a parameter to protect against SQL injection.
 	return w.bind(comparable.Member.Value), nil
@@ -254,12 +268,15 @@ func (w *whereClause) comparableValue(comparable *Comparable) (string, error) {
 // right hand side of a LIKE operator, performs substring matching against
 // the value of the argument.
 // The returned string is an injection-safe SQL expression.
-func (w *whereClause) likeArgValue(arg *Arg) (string, error) {
+func (w *whereClause) likeArgValue(arg *Arg, column *Column) (string, error) {
 	if arg.Composite != nil {
 		return "", fmt.Errorf("composite expressions are not allowed as RHS to has (:) operator")
 	}
 	if arg.Comparable == nil {
 		return "", fmt.Errorf("missing comparable in argument")
+	}
+	if column.nullBool {
+		return "", fmt.Errorf("cannot create a LIKE expression for boolean field %q", column.name)
 	}
 	return w.likeComparableValue(arg.Comparable)
 }

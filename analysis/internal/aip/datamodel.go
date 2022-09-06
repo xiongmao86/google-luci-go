@@ -48,6 +48,10 @@ type Column struct {
 
 	// Whether this column is an array of structs with two string members: key and value.
 	keyValue bool
+
+	// Whether this column is a boolean value using null.  TRUE/FALSE in filter strings are
+	// mapped to TRUE/NULL in generated SQL.
+	nullBool bool
 }
 
 // Table represents the schema of a Database table, view or query.
