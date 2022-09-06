@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d90dc26_9ef70713",
+        "filename": "milo/frontend/resultui/src/store/test_history_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-06T00:04:12Z",
+      "side": 1,
+      "message": "Is this unmodified copy from test_history_page_state.ts ? If so, LGTM.",
+      "revId": "df94cb7830fed59818231241aa5161171afbdcaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
