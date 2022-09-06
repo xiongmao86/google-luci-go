@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e953fc9_0080216e",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-06T18:52:02Z",
+      "side": 1,
+      "message": "nit-nit: \"this message\" or \"these messages\"",
+      "range": {
+        "startLine": 507,
+        "startChar": 5,
+        "endLine": 507,
+        "endChar": 13
+      },
+      "revId": "7e83777b3a4fb51567875581e1fe115a2c40b5cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
