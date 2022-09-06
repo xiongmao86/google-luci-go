@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d7b410_6a6acf34",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-09-06T06:33:40Z",
+      "side": 1,
+      "message": "I\u0027d be a bit tempted to go with something crude like proto.Size(tv) * 2 here, because:\n\n* a very rough estimate is good enough\n* it will automatically account for additional fields if/when they are added.\n* it\u0027s a lot less code for us 😊\n\nWhat do you think?",
+      "range": {
+        "startLine": 739,
+        "startChar": 0,
+        "endLine": 739,
+        "endChar": 54
+      },
+      "revId": "d559706888ce5aa765c3f2519f172444c6dc052d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
