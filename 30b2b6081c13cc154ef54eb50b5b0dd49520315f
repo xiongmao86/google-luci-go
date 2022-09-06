@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "738e5b56_0f1a5b64",
+        "filename": "cv/internal/gerrit/poller/query.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-06T20:12:35Z",
+      "side": 1,
+      "message": "You are right. I think I did this to get the end to end test (in the next CL to) pass. Restored.",
+      "parentUuid": "bdfe96fa_07ca3832",
+      "revId": "30b2b6081c13cc154ef54eb50b5b0dd49520315f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93309190_fcc35ea0",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24652d4c_ac8c0e25",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-06T20:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93309190_fcc35ea0",
+      "revId": "30b2b6081c13cc154ef54eb50b5b0dd49520315f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9b0eb0b_a0a32c3a",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-09-06T17:50:05Z",
       "side": 1,
       "message": "nit: consider simplifying it to\n\n```\ncombo \u003d \u0026combo{}\ncombo.add(info, useNewPatchsetTrigger)\n```",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 2
+      },
+      "revId": "30b2b6081c13cc154ef54eb50b5b0dd49520315f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f44170b3_789b9d2f",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-06T20:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9b0eb0b_a0a32c3a",
       "range": {
         "startLine": 123,
         "startChar": 0,
