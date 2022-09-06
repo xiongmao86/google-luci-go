@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "529be76e_e0ba1f11",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-09-06T01:23:09Z",
+      "side": 1,
+      "message": "IIUC this pagination logic means that if the last page happens to have exactly PageSize results, we\u0027ll still return a page token, but that page token will yield 0 results?\n\nThat\u0027s not a big deal, but it would be nice to avoid if cheap to do so (e.g. by over-fetching by 1 to check that there really are more results), as clients might naively assume that a page token implicitly promises that more results exist.",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 27
+      },
+      "revId": "060da4cbf5243d51b043c40214e6cc585021e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9562887f_eae1fe60",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-09-06T01:23:09Z",
+      "side": 1,
+      "message": "Just double-checking: this is a pre-existing bug, not new to this CL?\n\nIf so, thanks for adding the TODO!",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 75
+      },
+      "revId": "060da4cbf5243d51b043c40214e6cc585021e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
