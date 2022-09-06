@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a0b4ba_6ca87eff",
+        "filename": "bisection/proto/gofindit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-06T04:39:18Z",
+      "side": 1,
+      "message": "I have updated the comment to `The maximum number of analyses to be returned in the response`.",
+      "parentUuid": "277bd9c8_5d7125ba",
+      "range": {
+        "startLine": 79,
+        "startChar": 15,
+        "endLine": 79,
+        "endChar": 55
+      },
+      "revId": "b12a36d8302540d5851a08b17f5037610f834f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1de46b70_707ce095",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a13e516_c4de74f3",
+        "filename": "bisection/proto/gofindit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-06T04:39:18Z",
+      "side": 1,
+      "message": "I have added a filter string as recommended in https://google.aip.dev/160 (but not implemented).\n\nThis endpoint would be used to list all existing analyses, so that should include both Compile and Test analyses; adding a type in the request doesn\u0027t really make sense to me. The implementation of ListAnalyses will need to be updated to handle getting both Compile and Test analyses.",
+      "parentUuid": "1de46b70_707ce095",
+      "revId": "b12a36d8302540d5851a08b17f5037610f834f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c03f9fd_ea241368",
@@ -71,6 +113,24 @@
       "writtenOn": "2022-08-31T23:36:09Z",
       "side": 1,
       "message": "Have you try the performance of this (e.g. is it worth running this in parallel)?",
+      "revId": "b12a36d8302540d5851a08b17f5037610f834f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9bf85f_39e328f1",
+        "filename": "bisection/server/gofindit_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-06T04:39:18Z",
+      "side": 1,
+      "message": "Modified the code to get the compile failure analyses from datastore (up to the page size limit), then get the analysis results in parallel. Much faster (\u003c2s vs 31s).",
+      "parentUuid": "8c03f9fd_ea241368",
       "revId": "b12a36d8302540d5851a08b17f5037610f834f92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
