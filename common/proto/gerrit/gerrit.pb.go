@@ -20,7 +20,13 @@
 
 package gerritpb
 
+import prpc "go.chromium.org/luci/grpc/prpc"
+
 import (
+	context "context"
+	grpc "google.golang.org/grpc"
+	codes "google.golang.org/grpc/codes"
+	status "google.golang.org/grpc/status"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
@@ -5061,6 +5067,176 @@ func (x *SubmitRequirementExpressionInfo) GetErrorMessage() string {
 	return ""
 }
 
+// Information to retrieve the diff between two historical states of a change.
+//
+// If `old is omitted, the parent of the `meta` SHA-1 is used.
+// If `meta` is omitted, the current state of the change is used.
+// If both are omitted, the difference between the current state of the change
+// and its previous state is returned.
+type GetMetaDiffRequest struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// The Gerrit project.
+	// Specifying this field is optional, but encouraged because it requires less
+	// work on the Gerrit side.
+	Project string `protobuf:"bytes,1,opt,name=project,proto3" json:"project,omitempty"`
+	// Change number.
+	Number int64 `protobuf:"varint,2,opt,name=number,proto3" json:"number,omitempty"`
+	// The SHA-1 of the old state to retrieve the diff to the state specified by
+	// `meta`.
+	Old string `protobuf:"bytes,3,opt,name=old,proto3" json:"old,omitempty"`
+	// The SHA-1 of the new state to retrieve the diff to the state specified by
+	// `old`.
+	Meta string `protobuf:"bytes,4,opt,name=meta,proto3" json:"meta,omitempty"`
+	// What to include in `old_change_info` and `new_change_info` of the response.
+	Options []QueryOption `protobuf:"varint,5,rep,packed,name=options,proto3,enum=gerrit.QueryOption" json:"options,omitempty"`
+}
+
+func (x *GetMetaDiffRequest) Reset() {
+	*x = GetMetaDiffRequest{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[51]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GetMetaDiffRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMetaDiffRequest) ProtoMessage() {}
+
+func (x *GetMetaDiffRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[51]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMetaDiffRequest.ProtoReflect.Descriptor instead.
+func (*GetMetaDiffRequest) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_rawDescGZIP(), []int{51}
+}
+
+func (x *GetMetaDiffRequest) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *GetMetaDiffRequest) GetNumber() int64 {
+	if x != nil {
+		return x.Number
+	}
+	return 0
+}
+
+func (x *GetMetaDiffRequest) GetOld() string {
+	if x != nil {
+		return x.Old
+	}
+	return ""
+}
+
+func (x *GetMetaDiffRequest) GetMeta() string {
+	if x != nil {
+		return x.Meta
+	}
+	return ""
+}
+
+func (x *GetMetaDiffRequest) GetOptions() []QueryOption {
+	if x != nil {
+		return x.Options
+	}
+	return nil
+}
+
+// Difference between two historical states of a change.
+type MetaDiff struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Change props added between the two states.
+	Added *ChangeInfo `protobuf:"bytes,1,opt,name=added,proto3" json:"added,omitempty"`
+	// Change props removed between the two states.
+	Removed *ChangeInfo `protobuf:"bytes,2,opt,name=removed,proto3" json:"removed,omitempty"`
+	// ChangeInfo of the old state.
+	OldChangeInfo *ChangeInfo `protobuf:"bytes,3,opt,name=old_change_info,json=oldChangeInfo,proto3" json:"old_change_info,omitempty"`
+	// ChangeInfo of the new state.
+	NewChangeInfo *ChangeInfo `protobuf:"bytes,4,opt,name=new_change_info,json=newChangeInfo,proto3" json:"new_change_info,omitempty"`
+}
+
+func (x *MetaDiff) Reset() {
+	*x = MetaDiff{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[52]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *MetaDiff) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MetaDiff) ProtoMessage() {}
+
+func (x *MetaDiff) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[52]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MetaDiff.ProtoReflect.Descriptor instead.
+func (*MetaDiff) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_rawDescGZIP(), []int{52}
+}
+
+func (x *MetaDiff) GetAdded() *ChangeInfo {
+	if x != nil {
+		return x.Added
+	}
+	return nil
+}
+
+func (x *MetaDiff) GetRemoved() *ChangeInfo {
+	if x != nil {
+		return x.Removed
+	}
+	return nil
+}
+
+func (x *MetaDiff) GetOldChangeInfo() *ChangeInfo {
+	if x != nil {
+		return x.OldChangeInfo
+	}
+	return nil
+}
+
+func (x *MetaDiff) GetNewChangeInfo() *ChangeInfo {
+	if x != nil {
+		return x.NewChangeInfo
+	}
+	return nil
+}
+
 // Source of truth:
 // https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#notify-info
 type NotifyDetails_Info struct {
@@ -5075,7 +5251,7 @@ type NotifyDetails_Info struct {
 func (x *NotifyDetails_Info) Reset() {
 	*x = NotifyDetails_Info{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[51]
+		mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[53]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -5088,7 +5264,7 @@ func (x *NotifyDetails_Info) String() string {
 func (*NotifyDetails_Info) ProtoMessage() {}
 
 func (x *NotifyDetails_Info) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[51]
+	mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[53]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5123,7 +5299,7 @@ type NotifyDetails_Recipient struct {
 func (x *NotifyDetails_Recipient) Reset() {
 	*x = NotifyDetails_Recipient{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[52]
+		mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[54]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -5136,7 +5312,7 @@ func (x *NotifyDetails_Recipient) String() string {
 func (*NotifyDetails_Recipient) ProtoMessage() {}
 
 func (x *NotifyDetails_Recipient) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[52]
+	mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[54]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5177,7 +5353,7 @@ type CommitInfo_Parent struct {
 func (x *CommitInfo_Parent) Reset() {
 	*x = CommitInfo_Parent{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[56]
+		mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[58]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -5190,7 +5366,7 @@ func (x *CommitInfo_Parent) String() string {
 func (*CommitInfo_Parent) ProtoMessage() {}
 
 func (x *CommitInfo_Parent) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[56]
+	mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[58]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5237,7 +5413,7 @@ type GetRelatedChangesResponse_ChangeAndCommit struct {
 func (x *GetRelatedChangesResponse_ChangeAndCommit) Reset() {
 	*x = GetRelatedChangesResponse_ChangeAndCommit{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[62]
+		mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[64]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -5250,7 +5426,7 @@ func (x *GetRelatedChangesResponse_ChangeAndCommit) String() string {
 func (*GetRelatedChangesResponse_ChangeAndCommit) ProtoMessage() {}
 
 func (x *GetRelatedChangesResponse_ChangeAndCommit) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[62]
+	mi := &file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[64]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5984,154 +6160,181 @@ var file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_rawDesc = []byte{
 	0x52, 0x0c, 0x66, 0x61, 0x69, 0x6c, 0x69, 0x6e, 0x67, 0x41, 0x74, 0x6f, 0x6d, 0x73, 0x12, 0x23,
 	0x0a, 0x0d, 0x65, 0x72, 0x72, 0x6f, 0x72, 0x5f, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x18,
 	0x05, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0c, 0x65, 0x72, 0x72, 0x6f, 0x72, 0x4d, 0x65, 0x73, 0x73,
-	0x61, 0x67, 0x65, 0x2a, 0x89, 0x04, 0x0a, 0x0b, 0x51, 0x75, 0x65, 0x72, 0x79, 0x4f, 0x70, 0x74,
-	0x69, 0x6f, 0x6e, 0x12, 0x16, 0x0a, 0x12, 0x4f, 0x50, 0x54, 0x49, 0x4f, 0x4e, 0x5f, 0x55, 0x4e,
-	0x53, 0x50, 0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x0a, 0x0a, 0x06, 0x4c,
-	0x41, 0x42, 0x45, 0x4c, 0x53, 0x10, 0x01, 0x12, 0x13, 0x0a, 0x0f, 0x44, 0x45, 0x54, 0x41, 0x49,
-	0x4c, 0x45, 0x44, 0x5f, 0x4c, 0x41, 0x42, 0x45, 0x4c, 0x53, 0x10, 0x02, 0x12, 0x14, 0x0a, 0x10,
-	0x43, 0x55, 0x52, 0x52, 0x45, 0x4e, 0x54, 0x5f, 0x52, 0x45, 0x56, 0x49, 0x53, 0x49, 0x4f, 0x4e,
-	0x10, 0x04, 0x12, 0x11, 0x0a, 0x0d, 0x41, 0x4c, 0x4c, 0x5f, 0x52, 0x45, 0x56, 0x49, 0x53, 0x49,
-	0x4f, 0x4e, 0x53, 0x10, 0x08, 0x12, 0x12, 0x0a, 0x0e, 0x43, 0x55, 0x52, 0x52, 0x45, 0x4e, 0x54,
-	0x5f, 0x43, 0x4f, 0x4d, 0x4d, 0x49, 0x54, 0x10, 0x10, 0x12, 0x0f, 0x0a, 0x0b, 0x41, 0x4c, 0x4c,
-	0x5f, 0x43, 0x4f, 0x4d, 0x4d, 0x49, 0x54, 0x53, 0x10, 0x20, 0x12, 0x11, 0x0a, 0x0d, 0x43, 0x55,
-	0x52, 0x52, 0x45, 0x4e, 0x54, 0x5f, 0x46, 0x49, 0x4c, 0x45, 0x53, 0x10, 0x40, 0x12, 0x0e, 0x0a,
-	0x09, 0x41, 0x4c, 0x4c, 0x5f, 0x46, 0x49, 0x4c, 0x45, 0x53, 0x10, 0x80, 0x01, 0x12, 0x16, 0x0a,
-	0x11, 0x44, 0x45, 0x54, 0x41, 0x49, 0x4c, 0x45, 0x44, 0x5f, 0x41, 0x43, 0x43, 0x4f, 0x55, 0x4e,
-	0x54, 0x53, 0x10, 0x80, 0x02, 0x12, 0x15, 0x0a, 0x10, 0x52, 0x45, 0x56, 0x49, 0x45, 0x57, 0x45,
-	0x52, 0x5f, 0x55, 0x50, 0x44, 0x41, 0x54, 0x45, 0x53, 0x10, 0x80, 0x04, 0x12, 0x0d, 0x0a, 0x08,
-	0x4d, 0x45, 0x53, 0x53, 0x41, 0x47, 0x45, 0x53, 0x10, 0x80, 0x08, 0x12, 0x14, 0x0a, 0x0f, 0x43,
-	0x55, 0x52, 0x52, 0x45, 0x4e, 0x54, 0x5f, 0x41, 0x43, 0x54, 0x49, 0x4f, 0x4e, 0x53, 0x10, 0x80,
-	0x10, 0x12, 0x13, 0x0a, 0x0e, 0x43, 0x48, 0x41, 0x4e, 0x47, 0x45, 0x5f, 0x41, 0x43, 0x54, 0x49,
-	0x4f, 0x4e, 0x53, 0x10, 0x80, 0x20, 0x12, 0x0d, 0x0a, 0x08, 0x52, 0x45, 0x56, 0x49, 0x45, 0x57,
-	0x45, 0x44, 0x10, 0x80, 0x40, 0x12, 0x14, 0x0a, 0x0e, 0x53, 0x4b, 0x49, 0x50, 0x5f, 0x4d, 0x45,
-	0x52, 0x47, 0x45, 0x41, 0x42, 0x4c, 0x45, 0x10, 0x80, 0x80, 0x01, 0x12, 0x11, 0x0a, 0x0b, 0x53,
-	0x55, 0x42, 0x4d, 0x49, 0x54, 0x54, 0x41, 0x42, 0x4c, 0x45, 0x10, 0x80, 0x80, 0x02, 0x12, 0x0f,
-	0x0a, 0x09, 0x57, 0x45, 0x42, 0x5f, 0x4c, 0x49, 0x4e, 0x4b, 0x53, 0x10, 0x80, 0x80, 0x04, 0x12,
-	0x0b, 0x0a, 0x05, 0x43, 0x48, 0x45, 0x43, 0x4b, 0x10, 0x80, 0x80, 0x08, 0x12, 0x14, 0x0a, 0x0e,
-	0x43, 0x4f, 0x4d, 0x4d, 0x49, 0x54, 0x5f, 0x46, 0x4f, 0x4f, 0x54, 0x45, 0x52, 0x53, 0x10, 0x80,
-	0x80, 0x10, 0x12, 0x17, 0x0a, 0x11, 0x50, 0x55, 0x53, 0x48, 0x5f, 0x43, 0x45, 0x52, 0x54, 0x49,
-	0x46, 0x49, 0x43, 0x41, 0x54, 0x45, 0x53, 0x10, 0x80, 0x80, 0x20, 0x12, 0x12, 0x0a, 0x0c, 0x54,
-	0x52, 0x41, 0x43, 0x4b, 0x49, 0x4e, 0x47, 0x5f, 0x49, 0x44, 0x53, 0x10, 0x80, 0x80, 0x40, 0x12,
-	0x18, 0x0a, 0x11, 0x44, 0x4f, 0x57, 0x4e, 0x4c, 0x4f, 0x41, 0x44, 0x5f, 0x43, 0x4f, 0x4d, 0x4d,
-	0x41, 0x4e, 0x44, 0x53, 0x10, 0x80, 0x80, 0x80, 0x01, 0x12, 0x1a, 0x0a, 0x13, 0x53, 0x55, 0x42,
-	0x4d, 0x49, 0x54, 0x5f, 0x52, 0x45, 0x51, 0x55, 0x49, 0x52, 0x45, 0x4d, 0x45, 0x4e, 0x54, 0x53,
-	0x10, 0x80, 0x80, 0x80, 0x02, 0x12, 0x18, 0x0a, 0x10, 0x4d, 0x41, 0x58, 0x5f, 0x51, 0x55, 0x45,
-	0x52, 0x59, 0x5f, 0x4f, 0x50, 0x54, 0x49, 0x4f, 0x4e, 0x10, 0x80, 0x80, 0x80, 0x80, 0x04, 0x2a,
-	0x6f, 0x0a, 0x06, 0x4e, 0x6f, 0x74, 0x69, 0x66, 0x79, 0x12, 0x16, 0x0a, 0x12, 0x4e, 0x4f, 0x54,
-	0x49, 0x46, 0x59, 0x5f, 0x55, 0x4e, 0x53, 0x50, 0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10,
-	0x00, 0x12, 0x0f, 0x0a, 0x0b, 0x4e, 0x4f, 0x54, 0x49, 0x46, 0x59, 0x5f, 0x4e, 0x4f, 0x4e, 0x45,
-	0x10, 0x01, 0x12, 0x10, 0x0a, 0x0c, 0x4e, 0x4f, 0x54, 0x49, 0x46, 0x59, 0x5f, 0x4f, 0x57, 0x4e,
-	0x45, 0x52, 0x10, 0x02, 0x12, 0x1a, 0x0a, 0x16, 0x4e, 0x4f, 0x54, 0x49, 0x46, 0x59, 0x5f, 0x4f,
-	0x57, 0x4e, 0x45, 0x52, 0x5f, 0x52, 0x45, 0x56, 0x49, 0x45, 0x57, 0x45, 0x52, 0x53, 0x10, 0x03,
-	0x12, 0x0e, 0x0a, 0x0a, 0x4e, 0x4f, 0x54, 0x49, 0x46, 0x59, 0x5f, 0x41, 0x4c, 0x4c, 0x10, 0x04,
-	0x2a, 0x4d, 0x0a, 0x0c, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73,
-	0x12, 0x19, 0x0a, 0x15, 0x43, 0x48, 0x41, 0x4e, 0x47, 0x45, 0x5f, 0x53, 0x54, 0x41, 0x54, 0x55,
-	0x53, 0x5f, 0x49, 0x4e, 0x56, 0x41, 0x4c, 0x49, 0x44, 0x10, 0x00, 0x12, 0x07, 0x0a, 0x03, 0x4e,
-	0x45, 0x57, 0x10, 0x01, 0x12, 0x0a, 0x0a, 0x06, 0x4d, 0x45, 0x52, 0x47, 0x45, 0x44, 0x10, 0x02,
-	0x12, 0x0d, 0x0a, 0x09, 0x41, 0x42, 0x41, 0x4e, 0x44, 0x4f, 0x4e, 0x45, 0x44, 0x10, 0x03, 0x2a,
-	0x85, 0x01, 0x0a, 0x11, 0x4d, 0x65, 0x72, 0x67, 0x65, 0x61, 0x62, 0x6c, 0x65, 0x53, 0x74, 0x72,
-	0x61, 0x74, 0x65, 0x67, 0x79, 0x12, 0x22, 0x0a, 0x1e, 0x4d, 0x45, 0x52, 0x47, 0x45, 0x41, 0x42,
-	0x4c, 0x45, 0x5f, 0x53, 0x54, 0x52, 0x41, 0x54, 0x45, 0x47, 0x59, 0x5f, 0x55, 0x4e, 0x53, 0x50,
-	0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x0d, 0x0a, 0x09, 0x52, 0x45, 0x43,
-	0x55, 0x52, 0x53, 0x49, 0x56, 0x45, 0x10, 0x01, 0x12, 0x0b, 0x0a, 0x07, 0x52, 0x45, 0x53, 0x4f,
-	0x4c, 0x56, 0x45, 0x10, 0x02, 0x12, 0x1a, 0x0a, 0x16, 0x53, 0x49, 0x4d, 0x50, 0x4c, 0x45, 0x5f,
-	0x54, 0x57, 0x4f, 0x5f, 0x57, 0x41, 0x59, 0x5f, 0x49, 0x4e, 0x5f, 0x43, 0x4f, 0x52, 0x45, 0x10,
-	0x03, 0x12, 0x08, 0x0a, 0x04, 0x4f, 0x55, 0x52, 0x53, 0x10, 0x04, 0x12, 0x0a, 0x0a, 0x06, 0x54,
-	0x48, 0x45, 0x49, 0x52, 0x53, 0x10, 0x05, 0x32, 0x9b, 0x0b, 0x0a, 0x06, 0x47, 0x65, 0x72, 0x72,
-	0x69, 0x74, 0x12, 0x49, 0x0a, 0x0c, 0x4c, 0x69, 0x73, 0x74, 0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63,
-	0x74, 0x73, 0x12, 0x1b, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x4c, 0x69, 0x73, 0x74,
-	0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
-	0x1c, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x50, 0x72, 0x6f,
-	0x6a, 0x65, 0x63, 0x74, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x35, 0x0a,
-	0x0a, 0x47, 0x65, 0x74, 0x52, 0x65, 0x66, 0x49, 0x6e, 0x66, 0x6f, 0x12, 0x16, 0x2e, 0x67, 0x65,
-	0x72, 0x72, 0x69, 0x74, 0x2e, 0x52, 0x65, 0x66, 0x49, 0x6e, 0x66, 0x6f, 0x52, 0x65, 0x71, 0x75,
-	0x65, 0x73, 0x74, 0x1a, 0x0f, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x52, 0x65, 0x66,
-	0x49, 0x6e, 0x66, 0x6f, 0x12, 0x4b, 0x0a, 0x0e, 0x4c, 0x69, 0x73, 0x74, 0x46, 0x69, 0x6c, 0x65,
-	0x4f, 0x77, 0x6e, 0x65, 0x72, 0x73, 0x12, 0x1d, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e,
-	0x4c, 0x69, 0x73, 0x74, 0x46, 0x69, 0x6c, 0x65, 0x4f, 0x77, 0x6e, 0x65, 0x72, 0x73, 0x52, 0x65,
-	0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1a, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x4c,
-	0x69, 0x73, 0x74, 0x4f, 0x77, 0x6e, 0x65, 0x72, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73,
-	0x65, 0x12, 0x46, 0x0a, 0x0b, 0x4c, 0x69, 0x73, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73,
-	0x12, 0x1a, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x43, 0x68,
-	0x61, 0x6e, 0x67, 0x65, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1b, 0x2e, 0x67,
-	0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65,
-	0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x39, 0x0a, 0x09, 0x47, 0x65, 0x74,
-	0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x12, 0x18, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e,
-	0x47, 0x65, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
+	0x61, 0x67, 0x65, 0x22, 0x9b, 0x01, 0x0a, 0x12, 0x47, 0x65, 0x74, 0x4d, 0x65, 0x74, 0x61, 0x44,
+	0x69, 0x66, 0x66, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x12, 0x18, 0x0a, 0x07, 0x70, 0x72,
+	0x6f, 0x6a, 0x65, 0x63, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x70, 0x72, 0x6f,
+	0x6a, 0x65, 0x63, 0x74, 0x12, 0x16, 0x0a, 0x06, 0x6e, 0x75, 0x6d, 0x62, 0x65, 0x72, 0x18, 0x02,
+	0x20, 0x01, 0x28, 0x03, 0x52, 0x06, 0x6e, 0x75, 0x6d, 0x62, 0x65, 0x72, 0x12, 0x10, 0x0a, 0x03,
+	0x6f, 0x6c, 0x64, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x03, 0x6f, 0x6c, 0x64, 0x12, 0x12,
+	0x0a, 0x04, 0x6d, 0x65, 0x74, 0x61, 0x18, 0x04, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x6d, 0x65,
+	0x74, 0x61, 0x12, 0x2d, 0x0a, 0x07, 0x6f, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x18, 0x05, 0x20,
+	0x03, 0x28, 0x0e, 0x32, 0x13, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x51, 0x75, 0x65,
+	0x72, 0x79, 0x4f, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x07, 0x6f, 0x70, 0x74, 0x69, 0x6f, 0x6e,
+	0x73, 0x22, 0xda, 0x01, 0x0a, 0x08, 0x4d, 0x65, 0x74, 0x61, 0x44, 0x69, 0x66, 0x66, 0x12, 0x28,
+	0x0a, 0x05, 0x61, 0x64, 0x64, 0x65, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x12, 0x2e,
+	0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x49, 0x6e, 0x66,
+	0x6f, 0x52, 0x05, 0x61, 0x64, 0x64, 0x65, 0x64, 0x12, 0x2c, 0x0a, 0x07, 0x72, 0x65, 0x6d, 0x6f,
+	0x76, 0x65, 0x64, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x12, 0x2e, 0x67, 0x65, 0x72, 0x72,
+	0x69, 0x74, 0x2e, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x49, 0x6e, 0x66, 0x6f, 0x52, 0x07, 0x72,
+	0x65, 0x6d, 0x6f, 0x76, 0x65, 0x64, 0x12, 0x3a, 0x0a, 0x0f, 0x6f, 0x6c, 0x64, 0x5f, 0x63, 0x68,
+	0x61, 0x6e, 0x67, 0x65, 0x5f, 0x69, 0x6e, 0x66, 0x6f, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0b, 0x32,
+	0x12, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x49,
+	0x6e, 0x66, 0x6f, 0x52, 0x0d, 0x6f, 0x6c, 0x64, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x49, 0x6e,
+	0x66, 0x6f, 0x12, 0x3a, 0x0a, 0x0f, 0x6e, 0x65, 0x77, 0x5f, 0x63, 0x68, 0x61, 0x6e, 0x67, 0x65,
+	0x5f, 0x69, 0x6e, 0x66, 0x6f, 0x18, 0x04, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x12, 0x2e, 0x67, 0x65,
+	0x72, 0x72, 0x69, 0x74, 0x2e, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x49, 0x6e, 0x66, 0x6f, 0x52,
+	0x0d, 0x6e, 0x65, 0x77, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x49, 0x6e, 0x66, 0x6f, 0x2a, 0x89,
+	0x04, 0x0a, 0x0b, 0x51, 0x75, 0x65, 0x72, 0x79, 0x4f, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x16,
+	0x0a, 0x12, 0x4f, 0x50, 0x54, 0x49, 0x4f, 0x4e, 0x5f, 0x55, 0x4e, 0x53, 0x50, 0x45, 0x43, 0x49,
+	0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x0a, 0x0a, 0x06, 0x4c, 0x41, 0x42, 0x45, 0x4c, 0x53,
+	0x10, 0x01, 0x12, 0x13, 0x0a, 0x0f, 0x44, 0x45, 0x54, 0x41, 0x49, 0x4c, 0x45, 0x44, 0x5f, 0x4c,
+	0x41, 0x42, 0x45, 0x4c, 0x53, 0x10, 0x02, 0x12, 0x14, 0x0a, 0x10, 0x43, 0x55, 0x52, 0x52, 0x45,
+	0x4e, 0x54, 0x5f, 0x52, 0x45, 0x56, 0x49, 0x53, 0x49, 0x4f, 0x4e, 0x10, 0x04, 0x12, 0x11, 0x0a,
+	0x0d, 0x41, 0x4c, 0x4c, 0x5f, 0x52, 0x45, 0x56, 0x49, 0x53, 0x49, 0x4f, 0x4e, 0x53, 0x10, 0x08,
+	0x12, 0x12, 0x0a, 0x0e, 0x43, 0x55, 0x52, 0x52, 0x45, 0x4e, 0x54, 0x5f, 0x43, 0x4f, 0x4d, 0x4d,
+	0x49, 0x54, 0x10, 0x10, 0x12, 0x0f, 0x0a, 0x0b, 0x41, 0x4c, 0x4c, 0x5f, 0x43, 0x4f, 0x4d, 0x4d,
+	0x49, 0x54, 0x53, 0x10, 0x20, 0x12, 0x11, 0x0a, 0x0d, 0x43, 0x55, 0x52, 0x52, 0x45, 0x4e, 0x54,
+	0x5f, 0x46, 0x49, 0x4c, 0x45, 0x53, 0x10, 0x40, 0x12, 0x0e, 0x0a, 0x09, 0x41, 0x4c, 0x4c, 0x5f,
+	0x46, 0x49, 0x4c, 0x45, 0x53, 0x10, 0x80, 0x01, 0x12, 0x16, 0x0a, 0x11, 0x44, 0x45, 0x54, 0x41,
+	0x49, 0x4c, 0x45, 0x44, 0x5f, 0x41, 0x43, 0x43, 0x4f, 0x55, 0x4e, 0x54, 0x53, 0x10, 0x80, 0x02,
+	0x12, 0x15, 0x0a, 0x10, 0x52, 0x45, 0x56, 0x49, 0x45, 0x57, 0x45, 0x52, 0x5f, 0x55, 0x50, 0x44,
+	0x41, 0x54, 0x45, 0x53, 0x10, 0x80, 0x04, 0x12, 0x0d, 0x0a, 0x08, 0x4d, 0x45, 0x53, 0x53, 0x41,
+	0x47, 0x45, 0x53, 0x10, 0x80, 0x08, 0x12, 0x14, 0x0a, 0x0f, 0x43, 0x55, 0x52, 0x52, 0x45, 0x4e,
+	0x54, 0x5f, 0x41, 0x43, 0x54, 0x49, 0x4f, 0x4e, 0x53, 0x10, 0x80, 0x10, 0x12, 0x13, 0x0a, 0x0e,
+	0x43, 0x48, 0x41, 0x4e, 0x47, 0x45, 0x5f, 0x41, 0x43, 0x54, 0x49, 0x4f, 0x4e, 0x53, 0x10, 0x80,
+	0x20, 0x12, 0x0d, 0x0a, 0x08, 0x52, 0x45, 0x56, 0x49, 0x45, 0x57, 0x45, 0x44, 0x10, 0x80, 0x40,
+	0x12, 0x14, 0x0a, 0x0e, 0x53, 0x4b, 0x49, 0x50, 0x5f, 0x4d, 0x45, 0x52, 0x47, 0x45, 0x41, 0x42,
+	0x4c, 0x45, 0x10, 0x80, 0x80, 0x01, 0x12, 0x11, 0x0a, 0x0b, 0x53, 0x55, 0x42, 0x4d, 0x49, 0x54,
+	0x54, 0x41, 0x42, 0x4c, 0x45, 0x10, 0x80, 0x80, 0x02, 0x12, 0x0f, 0x0a, 0x09, 0x57, 0x45, 0x42,
+	0x5f, 0x4c, 0x49, 0x4e, 0x4b, 0x53, 0x10, 0x80, 0x80, 0x04, 0x12, 0x0b, 0x0a, 0x05, 0x43, 0x48,
+	0x45, 0x43, 0x4b, 0x10, 0x80, 0x80, 0x08, 0x12, 0x14, 0x0a, 0x0e, 0x43, 0x4f, 0x4d, 0x4d, 0x49,
+	0x54, 0x5f, 0x46, 0x4f, 0x4f, 0x54, 0x45, 0x52, 0x53, 0x10, 0x80, 0x80, 0x10, 0x12, 0x17, 0x0a,
+	0x11, 0x50, 0x55, 0x53, 0x48, 0x5f, 0x43, 0x45, 0x52, 0x54, 0x49, 0x46, 0x49, 0x43, 0x41, 0x54,
+	0x45, 0x53, 0x10, 0x80, 0x80, 0x20, 0x12, 0x12, 0x0a, 0x0c, 0x54, 0x52, 0x41, 0x43, 0x4b, 0x49,
+	0x4e, 0x47, 0x5f, 0x49, 0x44, 0x53, 0x10, 0x80, 0x80, 0x40, 0x12, 0x18, 0x0a, 0x11, 0x44, 0x4f,
+	0x57, 0x4e, 0x4c, 0x4f, 0x41, 0x44, 0x5f, 0x43, 0x4f, 0x4d, 0x4d, 0x41, 0x4e, 0x44, 0x53, 0x10,
+	0x80, 0x80, 0x80, 0x01, 0x12, 0x1a, 0x0a, 0x13, 0x53, 0x55, 0x42, 0x4d, 0x49, 0x54, 0x5f, 0x52,
+	0x45, 0x51, 0x55, 0x49, 0x52, 0x45, 0x4d, 0x45, 0x4e, 0x54, 0x53, 0x10, 0x80, 0x80, 0x80, 0x02,
+	0x12, 0x18, 0x0a, 0x10, 0x4d, 0x41, 0x58, 0x5f, 0x51, 0x55, 0x45, 0x52, 0x59, 0x5f, 0x4f, 0x50,
+	0x54, 0x49, 0x4f, 0x4e, 0x10, 0x80, 0x80, 0x80, 0x80, 0x04, 0x2a, 0x6f, 0x0a, 0x06, 0x4e, 0x6f,
+	0x74, 0x69, 0x66, 0x79, 0x12, 0x16, 0x0a, 0x12, 0x4e, 0x4f, 0x54, 0x49, 0x46, 0x59, 0x5f, 0x55,
+	0x4e, 0x53, 0x50, 0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x0f, 0x0a, 0x0b,
+	0x4e, 0x4f, 0x54, 0x49, 0x46, 0x59, 0x5f, 0x4e, 0x4f, 0x4e, 0x45, 0x10, 0x01, 0x12, 0x10, 0x0a,
+	0x0c, 0x4e, 0x4f, 0x54, 0x49, 0x46, 0x59, 0x5f, 0x4f, 0x57, 0x4e, 0x45, 0x52, 0x10, 0x02, 0x12,
+	0x1a, 0x0a, 0x16, 0x4e, 0x4f, 0x54, 0x49, 0x46, 0x59, 0x5f, 0x4f, 0x57, 0x4e, 0x45, 0x52, 0x5f,
+	0x52, 0x45, 0x56, 0x49, 0x45, 0x57, 0x45, 0x52, 0x53, 0x10, 0x03, 0x12, 0x0e, 0x0a, 0x0a, 0x4e,
+	0x4f, 0x54, 0x49, 0x46, 0x59, 0x5f, 0x41, 0x4c, 0x4c, 0x10, 0x04, 0x2a, 0x4d, 0x0a, 0x0c, 0x43,
+	0x68, 0x61, 0x6e, 0x67, 0x65, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x12, 0x19, 0x0a, 0x15, 0x43,
+	0x48, 0x41, 0x4e, 0x47, 0x45, 0x5f, 0x53, 0x54, 0x41, 0x54, 0x55, 0x53, 0x5f, 0x49, 0x4e, 0x56,
+	0x41, 0x4c, 0x49, 0x44, 0x10, 0x00, 0x12, 0x07, 0x0a, 0x03, 0x4e, 0x45, 0x57, 0x10, 0x01, 0x12,
+	0x0a, 0x0a, 0x06, 0x4d, 0x45, 0x52, 0x47, 0x45, 0x44, 0x10, 0x02, 0x12, 0x0d, 0x0a, 0x09, 0x41,
+	0x42, 0x41, 0x4e, 0x44, 0x4f, 0x4e, 0x45, 0x44, 0x10, 0x03, 0x2a, 0x85, 0x01, 0x0a, 0x11, 0x4d,
+	0x65, 0x72, 0x67, 0x65, 0x61, 0x62, 0x6c, 0x65, 0x53, 0x74, 0x72, 0x61, 0x74, 0x65, 0x67, 0x79,
+	0x12, 0x22, 0x0a, 0x1e, 0x4d, 0x45, 0x52, 0x47, 0x45, 0x41, 0x42, 0x4c, 0x45, 0x5f, 0x53, 0x54,
+	0x52, 0x41, 0x54, 0x45, 0x47, 0x59, 0x5f, 0x55, 0x4e, 0x53, 0x50, 0x45, 0x43, 0x49, 0x46, 0x49,
+	0x45, 0x44, 0x10, 0x00, 0x12, 0x0d, 0x0a, 0x09, 0x52, 0x45, 0x43, 0x55, 0x52, 0x53, 0x49, 0x56,
+	0x45, 0x10, 0x01, 0x12, 0x0b, 0x0a, 0x07, 0x52, 0x45, 0x53, 0x4f, 0x4c, 0x56, 0x45, 0x10, 0x02,
+	0x12, 0x1a, 0x0a, 0x16, 0x53, 0x49, 0x4d, 0x50, 0x4c, 0x45, 0x5f, 0x54, 0x57, 0x4f, 0x5f, 0x57,
+	0x41, 0x59, 0x5f, 0x49, 0x4e, 0x5f, 0x43, 0x4f, 0x52, 0x45, 0x10, 0x03, 0x12, 0x08, 0x0a, 0x04,
+	0x4f, 0x55, 0x52, 0x53, 0x10, 0x04, 0x12, 0x0a, 0x0a, 0x06, 0x54, 0x48, 0x45, 0x49, 0x52, 0x53,
+	0x10, 0x05, 0x32, 0xd8, 0x0b, 0x0a, 0x06, 0x47, 0x65, 0x72, 0x72, 0x69, 0x74, 0x12, 0x49, 0x0a,
+	0x0c, 0x4c, 0x69, 0x73, 0x74, 0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x73, 0x12, 0x1b, 0x2e,
+	0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x50, 0x72, 0x6f, 0x6a, 0x65,
+	0x63, 0x74, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1c, 0x2e, 0x67, 0x65, 0x72,
+	0x72, 0x69, 0x74, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x50, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x73,
+	0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x35, 0x0a, 0x0a, 0x47, 0x65, 0x74, 0x52,
+	0x65, 0x66, 0x49, 0x6e, 0x66, 0x6f, 0x12, 0x16, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e,
+	0x52, 0x65, 0x66, 0x49, 0x6e, 0x66, 0x6f, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x0f,
+	0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x52, 0x65, 0x66, 0x49, 0x6e, 0x66, 0x6f, 0x12,
+	0x4b, 0x0a, 0x0e, 0x4c, 0x69, 0x73, 0x74, 0x46, 0x69, 0x6c, 0x65, 0x4f, 0x77, 0x6e, 0x65, 0x72,
+	0x73, 0x12, 0x1d, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x46,
+	0x69, 0x6c, 0x65, 0x4f, 0x77, 0x6e, 0x65, 0x72, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
+	0x1a, 0x1a, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x4f, 0x77,
+	0x6e, 0x65, 0x72, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x46, 0x0a, 0x0b,
+	0x4c, 0x69, 0x73, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73, 0x12, 0x1a, 0x2e, 0x67, 0x65,
+	0x72, 0x72, 0x69, 0x74, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x1b, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74,
+	0x2e, 0x4c, 0x69, 0x73, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73, 0x52, 0x65, 0x73, 0x70,
+	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x39, 0x0a, 0x09, 0x47, 0x65, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x67,
+	0x65, 0x12, 0x18, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x47, 0x65, 0x74, 0x43, 0x68,
+	0x61, 0x6e, 0x67, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x12, 0x2e, 0x67, 0x65,
+	0x72, 0x72, 0x69, 0x74, 0x2e, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x49, 0x6e, 0x66, 0x6f, 0x12,
+	0x42, 0x0a, 0x0c, 0x47, 0x65, 0x74, 0x4d, 0x65, 0x72, 0x67, 0x65, 0x61, 0x62, 0x6c, 0x65, 0x12,
+	0x1b, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x47, 0x65, 0x74, 0x4d, 0x65, 0x72, 0x67,
+	0x65, 0x61, 0x62, 0x6c, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x15, 0x2e, 0x67,
+	0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x4d, 0x65, 0x72, 0x67, 0x65, 0x61, 0x62, 0x6c, 0x65, 0x49,
+	0x6e, 0x66, 0x6f, 0x12, 0x40, 0x0a, 0x09, 0x4c, 0x69, 0x73, 0x74, 0x46, 0x69, 0x6c, 0x65, 0x73,
+	0x12, 0x18, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x46, 0x69,
+	0x6c, 0x65, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x19, 0x2e, 0x67, 0x65, 0x72,
+	0x72, 0x69, 0x74, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x46, 0x69, 0x6c, 0x65, 0x73, 0x52, 0x65, 0x73,
+	0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x58, 0x0a, 0x11, 0x47, 0x65, 0x74, 0x52, 0x65, 0x6c, 0x61,
+	0x74, 0x65, 0x64, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73, 0x12, 0x20, 0x2e, 0x67, 0x65, 0x72,
+	0x72, 0x69, 0x74, 0x2e, 0x47, 0x65, 0x74, 0x52, 0x65, 0x6c, 0x61, 0x74, 0x65, 0x64, 0x43, 0x68,
+	0x61, 0x6e, 0x67, 0x65, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x21, 0x2e, 0x67,
+	0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x47, 0x65, 0x74, 0x52, 0x65, 0x6c, 0x61, 0x74, 0x65, 0x64,
+	0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12,
+	0x45, 0x0a, 0x0d, 0x47, 0x65, 0x74, 0x50, 0x75, 0x72, 0x65, 0x52, 0x65, 0x76, 0x65, 0x72, 0x74,
+	0x12, 0x1c, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x47, 0x65, 0x74, 0x50, 0x75, 0x72,
+	0x65, 0x52, 0x65, 0x76, 0x65, 0x72, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x16,
+	0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x50, 0x75, 0x72, 0x65, 0x52, 0x65, 0x76, 0x65,
+	0x72, 0x74, 0x49, 0x6e, 0x66, 0x6f, 0x12, 0x3b, 0x0a, 0x0b, 0x47, 0x65, 0x74, 0x4d, 0x65, 0x74,
+	0x61, 0x44, 0x69, 0x66, 0x66, 0x12, 0x1a, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x47,
+	0x65, 0x74, 0x4d, 0x65, 0x74, 0x61, 0x44, 0x69, 0x66, 0x66, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x1a, 0x10, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x4d, 0x65, 0x74, 0x61, 0x44,
+	0x69, 0x66, 0x66, 0x12, 0x3f, 0x0a, 0x0c, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x43, 0x68, 0x61,
+	0x6e, 0x67, 0x65, 0x12, 0x1b, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x43, 0x72, 0x65,
+	0x61, 0x74, 0x65, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
 	0x1a, 0x12, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65,
-	0x49, 0x6e, 0x66, 0x6f, 0x12, 0x42, 0x0a, 0x0c, 0x47, 0x65, 0x74, 0x4d, 0x65, 0x72, 0x67, 0x65,
-	0x61, 0x62, 0x6c, 0x65, 0x12, 0x1b, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x47, 0x65,
-	0x74, 0x4d, 0x65, 0x72, 0x67, 0x65, 0x61, 0x62, 0x6c, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x15, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x4d, 0x65, 0x72, 0x67, 0x65,
-	0x61, 0x62, 0x6c, 0x65, 0x49, 0x6e, 0x66, 0x6f, 0x12, 0x40, 0x0a, 0x09, 0x4c, 0x69, 0x73, 0x74,
-	0x46, 0x69, 0x6c, 0x65, 0x73, 0x12, 0x18, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x4c,
-	0x69, 0x73, 0x74, 0x46, 0x69, 0x6c, 0x65, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
-	0x19, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x4c, 0x69, 0x73, 0x74, 0x46, 0x69, 0x6c,
-	0x65, 0x73, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x12, 0x58, 0x0a, 0x11, 0x47, 0x65,
-	0x74, 0x52, 0x65, 0x6c, 0x61, 0x74, 0x65, 0x64, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73, 0x12,
-	0x20, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x47, 0x65, 0x74, 0x52, 0x65, 0x6c, 0x61,
-	0x74, 0x65, 0x64, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x21, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x47, 0x65, 0x74, 0x52, 0x65,
-	0x6c, 0x61, 0x74, 0x65, 0x64, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x73, 0x52, 0x65, 0x73, 0x70,
-	0x6f, 0x6e, 0x73, 0x65, 0x12, 0x45, 0x0a, 0x0d, 0x47, 0x65, 0x74, 0x50, 0x75, 0x72, 0x65, 0x52,
-	0x65, 0x76, 0x65, 0x72, 0x74, 0x12, 0x1c, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x47,
-	0x65, 0x74, 0x50, 0x75, 0x72, 0x65, 0x52, 0x65, 0x76, 0x65, 0x72, 0x74, 0x52, 0x65, 0x71, 0x75,
-	0x65, 0x73, 0x74, 0x1a, 0x16, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x50, 0x75, 0x72,
-	0x65, 0x52, 0x65, 0x76, 0x65, 0x72, 0x74, 0x49, 0x6e, 0x66, 0x6f, 0x12, 0x3f, 0x0a, 0x0c, 0x43,
-	0x72, 0x65, 0x61, 0x74, 0x65, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x12, 0x1b, 0x2e, 0x67, 0x65,
-	0x72, 0x72, 0x69, 0x74, 0x2e, 0x43, 0x72, 0x65, 0x61, 0x74, 0x65, 0x43, 0x68, 0x61, 0x6e, 0x67,
-	0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x12, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69,
-	0x74, 0x2e, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x49, 0x6e, 0x66, 0x6f, 0x12, 0x55, 0x0a, 0x15,
-	0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x45, 0x64, 0x69, 0x74, 0x46, 0x69, 0x6c, 0x65, 0x43, 0x6f,
-	0x6e, 0x74, 0x65, 0x6e, 0x74, 0x12, 0x24, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x43,
-	0x68, 0x61, 0x6e, 0x67, 0x65, 0x45, 0x64, 0x69, 0x74, 0x46, 0x69, 0x6c, 0x65, 0x43, 0x6f, 0x6e,
-	0x74, 0x65, 0x6e, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x16, 0x2e, 0x67, 0x6f,
-	0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x45, 0x6d,
-	0x70, 0x74, 0x79, 0x12, 0x55, 0x0a, 0x15, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x45, 0x64, 0x69,
-	0x74, 0x46, 0x69, 0x6c, 0x65, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x12, 0x24, 0x2e, 0x67,
-	0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x45, 0x64, 0x69, 0x74,
-	0x46, 0x69, 0x6c, 0x65, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65,
-	0x73, 0x74, 0x1a, 0x16, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74,
-	0x6f, 0x62, 0x75, 0x66, 0x2e, 0x45, 0x6d, 0x70, 0x74, 0x79, 0x12, 0x4d, 0x0a, 0x11, 0x43, 0x68,
-	0x61, 0x6e, 0x67, 0x65, 0x45, 0x64, 0x69, 0x74, 0x50, 0x75, 0x62, 0x6c, 0x69, 0x73, 0x68, 0x12,
-	0x20, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x45,
-	0x64, 0x69, 0x74, 0x50, 0x75, 0x62, 0x6c, 0x69, 0x73, 0x68, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x16, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f,
-	0x62, 0x75, 0x66, 0x2e, 0x45, 0x6d, 0x70, 0x74, 0x79, 0x12, 0x44, 0x0a, 0x0b, 0x41, 0x64, 0x64,
-	0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x65, 0x72, 0x12, 0x1a, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69,
-	0x74, 0x2e, 0x41, 0x64, 0x64, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x65, 0x72, 0x52, 0x65, 0x71,
-	0x75, 0x65, 0x73, 0x74, 0x1a, 0x19, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x41, 0x64,
-	0x64, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x65, 0x72, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x12,
-	0x47, 0x0a, 0x0e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x65,
-	0x72, 0x12, 0x1d, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74,
-	0x65, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x65, 0x72, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74,
-	0x1a, 0x16, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62,
-	0x75, 0x66, 0x2e, 0x45, 0x6d, 0x70, 0x74, 0x79, 0x12, 0x3b, 0x0a, 0x09, 0x53, 0x65, 0x74, 0x52,
-	0x65, 0x76, 0x69, 0x65, 0x77, 0x12, 0x18, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x53,
-	0x65, 0x74, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
-	0x14, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x52,
-	0x65, 0x73, 0x75, 0x6c, 0x74, 0x12, 0x45, 0x0a, 0x11, 0x41, 0x64, 0x64, 0x54, 0x6f, 0x41, 0x74,
-	0x74, 0x65, 0x6e, 0x74, 0x69, 0x6f, 0x6e, 0x53, 0x65, 0x74, 0x12, 0x1b, 0x2e, 0x67, 0x65, 0x72,
-	0x72, 0x69, 0x74, 0x2e, 0x41, 0x74, 0x74, 0x65, 0x6e, 0x74, 0x69, 0x6f, 0x6e, 0x53, 0x65, 0x74,
-	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x13, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74,
-	0x2e, 0x41, 0x63, 0x63, 0x6f, 0x75, 0x6e, 0x74, 0x49, 0x6e, 0x66, 0x6f, 0x12, 0x3f, 0x0a, 0x0c,
-	0x53, 0x75, 0x62, 0x6d, 0x69, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x12, 0x1b, 0x2e, 0x67,
-	0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x53, 0x75, 0x62, 0x6d, 0x69, 0x74, 0x43, 0x68, 0x61, 0x6e,
-	0x67, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x12, 0x2e, 0x67, 0x65, 0x72, 0x72,
-	0x69, 0x74, 0x2e, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x49, 0x6e, 0x66, 0x6f, 0x12, 0x41, 0x0a,
-	0x0d, 0x41, 0x62, 0x61, 0x6e, 0x64, 0x6f, 0x6e, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x12, 0x1c,
-	0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x41, 0x62, 0x61, 0x6e, 0x64, 0x6f, 0x6e, 0x43,
-	0x68, 0x61, 0x6e, 0x67, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x12, 0x2e, 0x67,
-	0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x49, 0x6e, 0x66, 0x6f,
-	0x12, 0x43, 0x0a, 0x0e, 0x53, 0x75, 0x62, 0x6d, 0x69, 0x74, 0x52, 0x65, 0x76, 0x69, 0x73, 0x69,
-	0x6f, 0x6e, 0x12, 0x1d, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x53, 0x75, 0x62, 0x6d,
-	0x69, 0x74, 0x52, 0x65, 0x76, 0x69, 0x73, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
-	0x74, 0x1a, 0x12, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x53, 0x75, 0x62, 0x6d, 0x69,
-	0x74, 0x49, 0x6e, 0x66, 0x6f, 0x42, 0x33, 0x5a, 0x31, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f,
-	0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x63, 0x6f,
-	0x6d, 0x6d, 0x6f, 0x6e, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f, 0x67, 0x65, 0x72, 0x72, 0x69,
-	0x74, 0x3b, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74,
-	0x6f, 0x33,
+	0x49, 0x6e, 0x66, 0x6f, 0x12, 0x55, 0x0a, 0x15, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x45, 0x64,
+	0x69, 0x74, 0x46, 0x69, 0x6c, 0x65, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x12, 0x24, 0x2e,
+	0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x45, 0x64, 0x69,
+	0x74, 0x46, 0x69, 0x6c, 0x65, 0x43, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x52, 0x65, 0x71, 0x75,
+	0x65, 0x73, 0x74, 0x1a, 0x16, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f,
+	0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x45, 0x6d, 0x70, 0x74, 0x79, 0x12, 0x55, 0x0a, 0x15, 0x44,
+	0x65, 0x6c, 0x65, 0x74, 0x65, 0x45, 0x64, 0x69, 0x74, 0x46, 0x69, 0x6c, 0x65, 0x43, 0x6f, 0x6e,
+	0x74, 0x65, 0x6e, 0x74, 0x12, 0x24, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x44, 0x65,
+	0x6c, 0x65, 0x74, 0x65, 0x45, 0x64, 0x69, 0x74, 0x46, 0x69, 0x6c, 0x65, 0x43, 0x6f, 0x6e, 0x74,
+	0x65, 0x6e, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x16, 0x2e, 0x67, 0x6f, 0x6f,
+	0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x45, 0x6d, 0x70,
+	0x74, 0x79, 0x12, 0x4d, 0x0a, 0x11, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x45, 0x64, 0x69, 0x74,
+	0x50, 0x75, 0x62, 0x6c, 0x69, 0x73, 0x68, 0x12, 0x20, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74,
+	0x2e, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x45, 0x64, 0x69, 0x74, 0x50, 0x75, 0x62, 0x6c, 0x69,
+	0x73, 0x68, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x16, 0x2e, 0x67, 0x6f, 0x6f, 0x67,
+	0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x45, 0x6d, 0x70, 0x74,
+	0x79, 0x12, 0x44, 0x0a, 0x0b, 0x41, 0x64, 0x64, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x65, 0x72,
+	0x12, 0x1a, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x41, 0x64, 0x64, 0x52, 0x65, 0x76,
+	0x69, 0x65, 0x77, 0x65, 0x72, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x19, 0x2e, 0x67,
+	0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x41, 0x64, 0x64, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x65,
+	0x72, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x12, 0x47, 0x0a, 0x0e, 0x44, 0x65, 0x6c, 0x65, 0x74,
+	0x65, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x65, 0x72, 0x12, 0x1d, 0x2e, 0x67, 0x65, 0x72, 0x72,
+	0x69, 0x74, 0x2e, 0x44, 0x65, 0x6c, 0x65, 0x74, 0x65, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x65,
+	0x72, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x16, 0x2e, 0x67, 0x6f, 0x6f, 0x67, 0x6c,
+	0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x45, 0x6d, 0x70, 0x74, 0x79,
+	0x12, 0x3b, 0x0a, 0x09, 0x53, 0x65, 0x74, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x12, 0x18, 0x2e,
+	0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x53, 0x65, 0x74, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77,
+	0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x14, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74,
+	0x2e, 0x52, 0x65, 0x76, 0x69, 0x65, 0x77, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x12, 0x45, 0x0a,
+	0x11, 0x41, 0x64, 0x64, 0x54, 0x6f, 0x41, 0x74, 0x74, 0x65, 0x6e, 0x74, 0x69, 0x6f, 0x6e, 0x53,
+	0x65, 0x74, 0x12, 0x1b, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x41, 0x74, 0x74, 0x65,
+	0x6e, 0x74, 0x69, 0x6f, 0x6e, 0x53, 0x65, 0x74, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a,
+	0x13, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x41, 0x63, 0x63, 0x6f, 0x75, 0x6e, 0x74,
+	0x49, 0x6e, 0x66, 0x6f, 0x12, 0x3f, 0x0a, 0x0c, 0x53, 0x75, 0x62, 0x6d, 0x69, 0x74, 0x43, 0x68,
+	0x61, 0x6e, 0x67, 0x65, 0x12, 0x1b, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x53, 0x75,
+	0x62, 0x6d, 0x69, 0x74, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x74, 0x1a, 0x12, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x43, 0x68, 0x61, 0x6e, 0x67,
+	0x65, 0x49, 0x6e, 0x66, 0x6f, 0x12, 0x41, 0x0a, 0x0d, 0x41, 0x62, 0x61, 0x6e, 0x64, 0x6f, 0x6e,
+	0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x12, 0x1c, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e,
+	0x41, 0x62, 0x61, 0x6e, 0x64, 0x6f, 0x6e, 0x43, 0x68, 0x61, 0x6e, 0x67, 0x65, 0x52, 0x65, 0x71,
+	0x75, 0x65, 0x73, 0x74, 0x1a, 0x12, 0x2e, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x2e, 0x43, 0x68,
+	0x61, 0x6e, 0x67, 0x65, 0x49, 0x6e, 0x66, 0x6f, 0x12, 0x43, 0x0a, 0x0e, 0x53, 0x75, 0x62, 0x6d,
+	0x69, 0x74, 0x52, 0x65, 0x76, 0x69, 0x73, 0x69, 0x6f, 0x6e, 0x12, 0x1d, 0x2e, 0x67, 0x65, 0x72,
+	0x72, 0x69, 0x74, 0x2e, 0x53, 0x75, 0x62, 0x6d, 0x69, 0x74, 0x52, 0x65, 0x76, 0x69, 0x73, 0x69,
+	0x6f, 0x6e, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73, 0x74, 0x1a, 0x12, 0x2e, 0x67, 0x65, 0x72, 0x72,
+	0x69, 0x74, 0x2e, 0x53, 0x75, 0x62, 0x6d, 0x69, 0x74, 0x49, 0x6e, 0x66, 0x6f, 0x42, 0x33, 0x5a,
+	0x31, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67,
+	0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x63, 0x6f, 0x6d, 0x6d, 0x6f, 0x6e, 0x2f, 0x70, 0x72, 0x6f,
+	0x74, 0x6f, 0x2f, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74, 0x3b, 0x67, 0x65, 0x72, 0x72, 0x69, 0x74,
+	0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -6147,7 +6350,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_rawDescGZIP() []
 }
 
 var file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_enumTypes = make([]protoimpl.EnumInfo, 12)
-var file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes = make([]protoimpl.MessageInfo, 65)
+var file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes = make([]protoimpl.MessageInfo, 67)
 var file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_goTypes = []interface{}{
 	(QueryOption)(0),                        // 0: gerrit.QueryOption
 	(Notify)(0),                             // 1: gerrit.Notify
@@ -6212,147 +6415,156 @@ var file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_goTypes = []inter
 	(*PureRevertInfo)(nil),                  // 60: gerrit.PureRevertInfo
 	(*SubmitRequirementResultInfo)(nil),     // 61: gerrit.SubmitRequirementResultInfo
 	(*SubmitRequirementExpressionInfo)(nil), // 62: gerrit.SubmitRequirementExpressionInfo
-	(*NotifyDetails_Info)(nil),              // 63: gerrit.NotifyDetails.Info
-	(*NotifyDetails_Recipient)(nil),         // 64: gerrit.NotifyDetails.Recipient
-	nil,                                     // 65: gerrit.ChangeInfo.RevisionsEntry
-	nil,                                     // 66: gerrit.ChangeInfo.LabelsEntry
-	nil,                                     // 67: gerrit.RevisionInfo.FilesEntry
-	(*CommitInfo_Parent)(nil),               // 68: gerrit.CommitInfo.Parent
-	nil,                                     // 69: gerrit.LabelInfo.ValuesEntry
-	nil,                                     // 70: gerrit.ReviewerInfo.ApprovalsEntry
-	nil,                                     // 71: gerrit.SetReviewRequest.LabelsEntry
-	nil,                                     // 72: gerrit.ReviewResult.LabelsEntry
-	nil,                                     // 73: gerrit.ListFilesResponse.FilesEntry
-	(*GetRelatedChangesResponse_ChangeAndCommit)(nil), // 74: gerrit.GetRelatedChangesResponse.ChangeAndCommit
-	nil,                           // 75: gerrit.ProjectInfo.RefsEntry
-	nil,                           // 76: gerrit.ListProjectsResponse.ProjectsEntry
-	(*timestamppb.Timestamp)(nil), // 77: google.protobuf.Timestamp
-	(*emptypb.Empty)(nil),         // 78: google.protobuf.Empty
+	(*GetMetaDiffRequest)(nil),              // 63: gerrit.GetMetaDiffRequest
+	(*MetaDiff)(nil),                        // 64: gerrit.MetaDiff
+	(*NotifyDetails_Info)(nil),              // 65: gerrit.NotifyDetails.Info
+	(*NotifyDetails_Recipient)(nil),         // 66: gerrit.NotifyDetails.Recipient
+	nil,                                     // 67: gerrit.ChangeInfo.RevisionsEntry
+	nil,                                     // 68: gerrit.ChangeInfo.LabelsEntry
+	nil,                                     // 69: gerrit.RevisionInfo.FilesEntry
+	(*CommitInfo_Parent)(nil),               // 70: gerrit.CommitInfo.Parent
+	nil,                                     // 71: gerrit.LabelInfo.ValuesEntry
+	nil,                                     // 72: gerrit.ReviewerInfo.ApprovalsEntry
+	nil,                                     // 73: gerrit.SetReviewRequest.LabelsEntry
+	nil,                                     // 74: gerrit.ReviewResult.LabelsEntry
+	nil,                                     // 75: gerrit.ListFilesResponse.FilesEntry
+	(*GetRelatedChangesResponse_ChangeAndCommit)(nil), // 76: gerrit.GetRelatedChangesResponse.ChangeAndCommit
+	nil,                           // 77: gerrit.ProjectInfo.RefsEntry
+	nil,                           // 78: gerrit.ListProjectsResponse.ProjectsEntry
+	(*timestamppb.Timestamp)(nil), // 79: google.protobuf.Timestamp
+	(*emptypb.Empty)(nil),         // 80: google.protobuf.Empty
 }
 var file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_depIdxs = []int32{
-	64, // 0: gerrit.NotifyDetails.recipients:type_name -> gerrit.NotifyDetails.Recipient
-	0,  // 1: gerrit.ListChangesRequest.options:type_name -> gerrit.QueryOption
-	17, // 2: gerrit.ListChangesResponse.changes:type_name -> gerrit.ChangeInfo
-	0,  // 3: gerrit.GetChangeRequest.options:type_name -> gerrit.QueryOption
-	16, // 4: gerrit.ChangeInfo.owner:type_name -> gerrit.AccountInfo
-	2,  // 5: gerrit.ChangeInfo.status:type_name -> gerrit.ChangeStatus
-	65, // 6: gerrit.ChangeInfo.revisions:type_name -> gerrit.ChangeInfo.RevisionsEntry
-	66, // 7: gerrit.ChangeInfo.labels:type_name -> gerrit.ChangeInfo.LabelsEntry
-	24, // 8: gerrit.ChangeInfo.messages:type_name -> gerrit.ChangeMessageInfo
-	25, // 9: gerrit.ChangeInfo.requirements:type_name -> gerrit.Requirement
-	77, // 10: gerrit.ChangeInfo.created:type_name -> google.protobuf.Timestamp
-	77, // 11: gerrit.ChangeInfo.updated:type_name -> google.protobuf.Timestamp
-	18, // 12: gerrit.ChangeInfo.reviewers:type_name -> gerrit.ReviewerStatusMap
-	61, // 13: gerrit.ChangeInfo.submit_requirements:type_name -> gerrit.SubmitRequirementResultInfo
-	16, // 14: gerrit.ReviewerStatusMap.reviewers:type_name -> gerrit.AccountInfo
-	16, // 15: gerrit.ReviewerStatusMap.ccs:type_name -> gerrit.AccountInfo
-	16, // 16: gerrit.ReviewerStatusMap.removed:type_name -> gerrit.AccountInfo
-	5,  // 17: gerrit.RevisionInfo.kind:type_name -> gerrit.RevisionInfo.Kind
-	16, // 18: gerrit.RevisionInfo.uploader:type_name -> gerrit.AccountInfo
-	77, // 19: gerrit.RevisionInfo.created:type_name -> google.protobuf.Timestamp
-	20, // 20: gerrit.RevisionInfo.commit:type_name -> gerrit.CommitInfo
-	67, // 21: gerrit.RevisionInfo.files:type_name -> gerrit.RevisionInfo.FilesEntry
-	68, // 22: gerrit.CommitInfo.parents:type_name -> gerrit.CommitInfo.Parent
-	16, // 23: gerrit.LabelInfo.approved:type_name -> gerrit.AccountInfo
-	16, // 24: gerrit.LabelInfo.rejected:type_name -> gerrit.AccountInfo
-	16, // 25: gerrit.LabelInfo.recommended:type_name -> gerrit.AccountInfo
-	16, // 26: gerrit.LabelInfo.disliked:type_name -> gerrit.AccountInfo
-	22, // 27: gerrit.LabelInfo.all:type_name -> gerrit.ApprovalInfo
-	69, // 28: gerrit.LabelInfo.values:type_name -> gerrit.LabelInfo.ValuesEntry
-	16, // 29: gerrit.ApprovalInfo.user:type_name -> gerrit.AccountInfo
-	23, // 30: gerrit.ApprovalInfo.permitted_voting_range:type_name -> gerrit.VotingRangeInfo
-	77, // 31: gerrit.ApprovalInfo.date:type_name -> google.protobuf.Timestamp
-	16, // 32: gerrit.ChangeMessageInfo.author:type_name -> gerrit.AccountInfo
-	16, // 33: gerrit.ChangeMessageInfo.real_author:type_name -> gerrit.AccountInfo
-	77, // 34: gerrit.ChangeMessageInfo.date:type_name -> google.protobuf.Timestamp
-	6,  // 35: gerrit.Requirement.status:type_name -> gerrit.Requirement.Status
-	7,  // 36: gerrit.FileInfo.status:type_name -> gerrit.FileInfo.Status
-	1,  // 37: gerrit.CreateChangeRequest.notify:type_name -> gerrit.Notify
-	2,  // 38: gerrit.SubmitInfo.status:type_name -> gerrit.ChangeStatus
-	8,  // 39: gerrit.AddReviewerRequest.state:type_name -> gerrit.AddReviewerRequest.State
-	1,  // 40: gerrit.AddReviewerRequest.notify:type_name -> gerrit.Notify
-	16, // 41: gerrit.ReviewerInfo.account:type_name -> gerrit.AccountInfo
-	70, // 42: gerrit.ReviewerInfo.approvals:type_name -> gerrit.ReviewerInfo.ApprovalsEntry
-	36, // 43: gerrit.AddReviewerResult.reviewers:type_name -> gerrit.ReviewerInfo
-	36, // 44: gerrit.AddReviewerResult.ccs:type_name -> gerrit.ReviewerInfo
-	71, // 45: gerrit.SetReviewRequest.labels:type_name -> gerrit.SetReviewRequest.LabelsEntry
-	1,  // 46: gerrit.SetReviewRequest.notify:type_name -> gerrit.Notify
-	12, // 47: gerrit.SetReviewRequest.notify_details:type_name -> gerrit.NotifyDetails
-	42, // 48: gerrit.SetReviewRequest.add_to_attention_set:type_name -> gerrit.AttentionSetInput
-	42, // 49: gerrit.SetReviewRequest.remove_from_attention_set:type_name -> gerrit.AttentionSetInput
-	72, // 50: gerrit.ReviewResult.labels:type_name -> gerrit.ReviewResult.LabelsEntry
-	42, // 51: gerrit.AttentionSetRequest.input:type_name -> gerrit.AttentionSetInput
-	1,  // 52: gerrit.AttentionSetInput.notify:type_name -> gerrit.Notify
-	12, // 53: gerrit.AttentionSetInput.notify_details:type_name -> gerrit.NotifyDetails
-	3,  // 54: gerrit.GetMergeableRequest.strategy:type_name -> gerrit.MergeableStrategy
-	9,  // 55: gerrit.MergeableInfo.submit_type:type_name -> gerrit.MergeableInfo.SubmitType
-	3,  // 56: gerrit.MergeableInfo.strategy:type_name -> gerrit.MergeableStrategy
-	73, // 57: gerrit.ListFilesResponse.files:type_name -> gerrit.ListFilesResponse.FilesEntry
-	74, // 58: gerrit.GetRelatedChangesResponse.changes:type_name -> gerrit.GetRelatedChangesResponse.ChangeAndCommit
-	10, // 59: gerrit.ProjectInfo.state:type_name -> gerrit.ProjectInfo.State
-	75, // 60: gerrit.ProjectInfo.refs:type_name -> gerrit.ProjectInfo.RefsEntry
-	50, // 61: gerrit.ProjectInfo.web_links:type_name -> gerrit.WebLinkInfo
-	76, // 62: gerrit.ListProjectsResponse.Projects:type_name -> gerrit.ListProjectsResponse.ProjectsEntry
-	55, // 63: gerrit.ListFileOwnersRequest.options:type_name -> gerrit.AccountOptions
-	16, // 64: gerrit.OwnerInfo.account:type_name -> gerrit.AccountInfo
-	57, // 65: gerrit.ListOwnersResponse.owners:type_name -> gerrit.OwnerInfo
-	11, // 66: gerrit.SubmitRequirementResultInfo.status:type_name -> gerrit.SubmitRequirementResultInfo.Status
-	62, // 67: gerrit.SubmitRequirementResultInfo.applicability_expression_result:type_name -> gerrit.SubmitRequirementExpressionInfo
-	62, // 68: gerrit.SubmitRequirementResultInfo.submittability_expression_result:type_name -> gerrit.SubmitRequirementExpressionInfo
-	62, // 69: gerrit.SubmitRequirementResultInfo.override_expression_result:type_name -> gerrit.SubmitRequirementExpressionInfo
-	4,  // 70: gerrit.NotifyDetails.Recipient.recipient_type:type_name -> gerrit.NotifyDetails.RecipientType
-	63, // 71: gerrit.NotifyDetails.Recipient.info:type_name -> gerrit.NotifyDetails.Info
-	19, // 72: gerrit.ChangeInfo.RevisionsEntry.value:type_name -> gerrit.RevisionInfo
-	21, // 73: gerrit.ChangeInfo.LabelsEntry.value:type_name -> gerrit.LabelInfo
-	26, // 74: gerrit.RevisionInfo.FilesEntry.value:type_name -> gerrit.FileInfo
-	26, // 75: gerrit.ListFilesResponse.FilesEntry.value:type_name -> gerrit.FileInfo
-	20, // 76: gerrit.GetRelatedChangesResponse.ChangeAndCommit.commit:type_name -> gerrit.CommitInfo
-	51, // 77: gerrit.ListProjectsResponse.ProjectsEntry.value:type_name -> gerrit.ProjectInfo
-	49, // 78: gerrit.Gerrit.ListProjects:input_type -> gerrit.ListProjectsRequest
-	53, // 79: gerrit.Gerrit.GetRefInfo:input_type -> gerrit.RefInfoRequest
-	56, // 80: gerrit.Gerrit.ListFileOwners:input_type -> gerrit.ListFileOwnersRequest
-	13, // 81: gerrit.Gerrit.ListChanges:input_type -> gerrit.ListChangesRequest
-	15, // 82: gerrit.Gerrit.GetChange:input_type -> gerrit.GetChangeRequest
-	43, // 83: gerrit.Gerrit.GetMergeable:input_type -> gerrit.GetMergeableRequest
-	45, // 84: gerrit.Gerrit.ListFiles:input_type -> gerrit.ListFilesRequest
-	47, // 85: gerrit.Gerrit.GetRelatedChanges:input_type -> gerrit.GetRelatedChangesRequest
-	59, // 86: gerrit.Gerrit.GetPureRevert:input_type -> gerrit.GetPureRevertRequest
-	27, // 87: gerrit.Gerrit.CreateChange:input_type -> gerrit.CreateChangeRequest
-	31, // 88: gerrit.Gerrit.ChangeEditFileContent:input_type -> gerrit.ChangeEditFileContentRequest
-	32, // 89: gerrit.Gerrit.DeleteEditFileContent:input_type -> gerrit.DeleteEditFileContentRequest
-	33, // 90: gerrit.Gerrit.ChangeEditPublish:input_type -> gerrit.ChangeEditPublishRequest
-	35, // 91: gerrit.Gerrit.AddReviewer:input_type -> gerrit.AddReviewerRequest
-	38, // 92: gerrit.Gerrit.DeleteReviewer:input_type -> gerrit.DeleteReviewerRequest
-	39, // 93: gerrit.Gerrit.SetReview:input_type -> gerrit.SetReviewRequest
-	41, // 94: gerrit.Gerrit.AddToAttentionSet:input_type -> gerrit.AttentionSetRequest
-	28, // 95: gerrit.Gerrit.SubmitChange:input_type -> gerrit.SubmitChangeRequest
-	34, // 96: gerrit.Gerrit.AbandonChange:input_type -> gerrit.AbandonChangeRequest
-	29, // 97: gerrit.Gerrit.SubmitRevision:input_type -> gerrit.SubmitRevisionRequest
-	52, // 98: gerrit.Gerrit.ListProjects:output_type -> gerrit.ListProjectsResponse
-	54, // 99: gerrit.Gerrit.GetRefInfo:output_type -> gerrit.RefInfo
-	58, // 100: gerrit.Gerrit.ListFileOwners:output_type -> gerrit.ListOwnersResponse
-	14, // 101: gerrit.Gerrit.ListChanges:output_type -> gerrit.ListChangesResponse
-	17, // 102: gerrit.Gerrit.GetChange:output_type -> gerrit.ChangeInfo
-	44, // 103: gerrit.Gerrit.GetMergeable:output_type -> gerrit.MergeableInfo
-	46, // 104: gerrit.Gerrit.ListFiles:output_type -> gerrit.ListFilesResponse
-	48, // 105: gerrit.Gerrit.GetRelatedChanges:output_type -> gerrit.GetRelatedChangesResponse
-	60, // 106: gerrit.Gerrit.GetPureRevert:output_type -> gerrit.PureRevertInfo
-	17, // 107: gerrit.Gerrit.CreateChange:output_type -> gerrit.ChangeInfo
-	78, // 108: gerrit.Gerrit.ChangeEditFileContent:output_type -> google.protobuf.Empty
-	78, // 109: gerrit.Gerrit.DeleteEditFileContent:output_type -> google.protobuf.Empty
-	78, // 110: gerrit.Gerrit.ChangeEditPublish:output_type -> google.protobuf.Empty
-	37, // 111: gerrit.Gerrit.AddReviewer:output_type -> gerrit.AddReviewerResult
-	78, // 112: gerrit.Gerrit.DeleteReviewer:output_type -> google.protobuf.Empty
-	40, // 113: gerrit.Gerrit.SetReview:output_type -> gerrit.ReviewResult
-	16, // 114: gerrit.Gerrit.AddToAttentionSet:output_type -> gerrit.AccountInfo
-	17, // 115: gerrit.Gerrit.SubmitChange:output_type -> gerrit.ChangeInfo
-	17, // 116: gerrit.Gerrit.AbandonChange:output_type -> gerrit.ChangeInfo
-	30, // 117: gerrit.Gerrit.SubmitRevision:output_type -> gerrit.SubmitInfo
-	98, // [98:118] is the sub-list for method output_type
-	78, // [78:98] is the sub-list for method input_type
-	78, // [78:78] is the sub-list for extension type_name
-	78, // [78:78] is the sub-list for extension extendee
-	0,  // [0:78] is the sub-list for field type_name
+	66,  // 0: gerrit.NotifyDetails.recipients:type_name -> gerrit.NotifyDetails.Recipient
+	0,   // 1: gerrit.ListChangesRequest.options:type_name -> gerrit.QueryOption
+	17,  // 2: gerrit.ListChangesResponse.changes:type_name -> gerrit.ChangeInfo
+	0,   // 3: gerrit.GetChangeRequest.options:type_name -> gerrit.QueryOption
+	16,  // 4: gerrit.ChangeInfo.owner:type_name -> gerrit.AccountInfo
+	2,   // 5: gerrit.ChangeInfo.status:type_name -> gerrit.ChangeStatus
+	67,  // 6: gerrit.ChangeInfo.revisions:type_name -> gerrit.ChangeInfo.RevisionsEntry
+	68,  // 7: gerrit.ChangeInfo.labels:type_name -> gerrit.ChangeInfo.LabelsEntry
+	24,  // 8: gerrit.ChangeInfo.messages:type_name -> gerrit.ChangeMessageInfo
+	25,  // 9: gerrit.ChangeInfo.requirements:type_name -> gerrit.Requirement
+	79,  // 10: gerrit.ChangeInfo.created:type_name -> google.protobuf.Timestamp
+	79,  // 11: gerrit.ChangeInfo.updated:type_name -> google.protobuf.Timestamp
+	18,  // 12: gerrit.ChangeInfo.reviewers:type_name -> gerrit.ReviewerStatusMap
+	61,  // 13: gerrit.ChangeInfo.submit_requirements:type_name -> gerrit.SubmitRequirementResultInfo
+	16,  // 14: gerrit.ReviewerStatusMap.reviewers:type_name -> gerrit.AccountInfo
+	16,  // 15: gerrit.ReviewerStatusMap.ccs:type_name -> gerrit.AccountInfo
+	16,  // 16: gerrit.ReviewerStatusMap.removed:type_name -> gerrit.AccountInfo
+	5,   // 17: gerrit.RevisionInfo.kind:type_name -> gerrit.RevisionInfo.Kind
+	16,  // 18: gerrit.RevisionInfo.uploader:type_name -> gerrit.AccountInfo
+	79,  // 19: gerrit.RevisionInfo.created:type_name -> google.protobuf.Timestamp
+	20,  // 20: gerrit.RevisionInfo.commit:type_name -> gerrit.CommitInfo
+	69,  // 21: gerrit.RevisionInfo.files:type_name -> gerrit.RevisionInfo.FilesEntry
+	70,  // 22: gerrit.CommitInfo.parents:type_name -> gerrit.CommitInfo.Parent
+	16,  // 23: gerrit.LabelInfo.approved:type_name -> gerrit.AccountInfo
+	16,  // 24: gerrit.LabelInfo.rejected:type_name -> gerrit.AccountInfo
+	16,  // 25: gerrit.LabelInfo.recommended:type_name -> gerrit.AccountInfo
+	16,  // 26: gerrit.LabelInfo.disliked:type_name -> gerrit.AccountInfo
+	22,  // 27: gerrit.LabelInfo.all:type_name -> gerrit.ApprovalInfo
+	71,  // 28: gerrit.LabelInfo.values:type_name -> gerrit.LabelInfo.ValuesEntry
+	16,  // 29: gerrit.ApprovalInfo.user:type_name -> gerrit.AccountInfo
+	23,  // 30: gerrit.ApprovalInfo.permitted_voting_range:type_name -> gerrit.VotingRangeInfo
+	79,  // 31: gerrit.ApprovalInfo.date:type_name -> google.protobuf.Timestamp
+	16,  // 32: gerrit.ChangeMessageInfo.author:type_name -> gerrit.AccountInfo
+	16,  // 33: gerrit.ChangeMessageInfo.real_author:type_name -> gerrit.AccountInfo
+	79,  // 34: gerrit.ChangeMessageInfo.date:type_name -> google.protobuf.Timestamp
+	6,   // 35: gerrit.Requirement.status:type_name -> gerrit.Requirement.Status
+	7,   // 36: gerrit.FileInfo.status:type_name -> gerrit.FileInfo.Status
+	1,   // 37: gerrit.CreateChangeRequest.notify:type_name -> gerrit.Notify
+	2,   // 38: gerrit.SubmitInfo.status:type_name -> gerrit.ChangeStatus
+	8,   // 39: gerrit.AddReviewerRequest.state:type_name -> gerrit.AddReviewerRequest.State
+	1,   // 40: gerrit.AddReviewerRequest.notify:type_name -> gerrit.Notify
+	16,  // 41: gerrit.ReviewerInfo.account:type_name -> gerrit.AccountInfo
+	72,  // 42: gerrit.ReviewerInfo.approvals:type_name -> gerrit.ReviewerInfo.ApprovalsEntry
+	36,  // 43: gerrit.AddReviewerResult.reviewers:type_name -> gerrit.ReviewerInfo
+	36,  // 44: gerrit.AddReviewerResult.ccs:type_name -> gerrit.ReviewerInfo
+	73,  // 45: gerrit.SetReviewRequest.labels:type_name -> gerrit.SetReviewRequest.LabelsEntry
+	1,   // 46: gerrit.SetReviewRequest.notify:type_name -> gerrit.Notify
+	12,  // 47: gerrit.SetReviewRequest.notify_details:type_name -> gerrit.NotifyDetails
+	42,  // 48: gerrit.SetReviewRequest.add_to_attention_set:type_name -> gerrit.AttentionSetInput
+	42,  // 49: gerrit.SetReviewRequest.remove_from_attention_set:type_name -> gerrit.AttentionSetInput
+	74,  // 50: gerrit.ReviewResult.labels:type_name -> gerrit.ReviewResult.LabelsEntry
+	42,  // 51: gerrit.AttentionSetRequest.input:type_name -> gerrit.AttentionSetInput
+	1,   // 52: gerrit.AttentionSetInput.notify:type_name -> gerrit.Notify
+	12,  // 53: gerrit.AttentionSetInput.notify_details:type_name -> gerrit.NotifyDetails
+	3,   // 54: gerrit.GetMergeableRequest.strategy:type_name -> gerrit.MergeableStrategy
+	9,   // 55: gerrit.MergeableInfo.submit_type:type_name -> gerrit.MergeableInfo.SubmitType
+	3,   // 56: gerrit.MergeableInfo.strategy:type_name -> gerrit.MergeableStrategy
+	75,  // 57: gerrit.ListFilesResponse.files:type_name -> gerrit.ListFilesResponse.FilesEntry
+	76,  // 58: gerrit.GetRelatedChangesResponse.changes:type_name -> gerrit.GetRelatedChangesResponse.ChangeAndCommit
+	10,  // 59: gerrit.ProjectInfo.state:type_name -> gerrit.ProjectInfo.State
+	77,  // 60: gerrit.ProjectInfo.refs:type_name -> gerrit.ProjectInfo.RefsEntry
+	50,  // 61: gerrit.ProjectInfo.web_links:type_name -> gerrit.WebLinkInfo
+	78,  // 62: gerrit.ListProjectsResponse.Projects:type_name -> gerrit.ListProjectsResponse.ProjectsEntry
+	55,  // 63: gerrit.ListFileOwnersRequest.options:type_name -> gerrit.AccountOptions
+	16,  // 64: gerrit.OwnerInfo.account:type_name -> gerrit.AccountInfo
+	57,  // 65: gerrit.ListOwnersResponse.owners:type_name -> gerrit.OwnerInfo
+	11,  // 66: gerrit.SubmitRequirementResultInfo.status:type_name -> gerrit.SubmitRequirementResultInfo.Status
+	62,  // 67: gerrit.SubmitRequirementResultInfo.applicability_expression_result:type_name -> gerrit.SubmitRequirementExpressionInfo
+	62,  // 68: gerrit.SubmitRequirementResultInfo.submittability_expression_result:type_name -> gerrit.SubmitRequirementExpressionInfo
+	62,  // 69: gerrit.SubmitRequirementResultInfo.override_expression_result:type_name -> gerrit.SubmitRequirementExpressionInfo
+	0,   // 70: gerrit.GetMetaDiffRequest.options:type_name -> gerrit.QueryOption
+	17,  // 71: gerrit.MetaDiff.added:type_name -> gerrit.ChangeInfo
+	17,  // 72: gerrit.MetaDiff.removed:type_name -> gerrit.ChangeInfo
+	17,  // 73: gerrit.MetaDiff.old_change_info:type_name -> gerrit.ChangeInfo
+	17,  // 74: gerrit.MetaDiff.new_change_info:type_name -> gerrit.ChangeInfo
+	4,   // 75: gerrit.NotifyDetails.Recipient.recipient_type:type_name -> gerrit.NotifyDetails.RecipientType
+	65,  // 76: gerrit.NotifyDetails.Recipient.info:type_name -> gerrit.NotifyDetails.Info
+	19,  // 77: gerrit.ChangeInfo.RevisionsEntry.value:type_name -> gerrit.RevisionInfo
+	21,  // 78: gerrit.ChangeInfo.LabelsEntry.value:type_name -> gerrit.LabelInfo
+	26,  // 79: gerrit.RevisionInfo.FilesEntry.value:type_name -> gerrit.FileInfo
+	26,  // 80: gerrit.ListFilesResponse.FilesEntry.value:type_name -> gerrit.FileInfo
+	20,  // 81: gerrit.GetRelatedChangesResponse.ChangeAndCommit.commit:type_name -> gerrit.CommitInfo
+	51,  // 82: gerrit.ListProjectsResponse.ProjectsEntry.value:type_name -> gerrit.ProjectInfo
+	49,  // 83: gerrit.Gerrit.ListProjects:input_type -> gerrit.ListProjectsRequest
+	53,  // 84: gerrit.Gerrit.GetRefInfo:input_type -> gerrit.RefInfoRequest
+	56,  // 85: gerrit.Gerrit.ListFileOwners:input_type -> gerrit.ListFileOwnersRequest
+	13,  // 86: gerrit.Gerrit.ListChanges:input_type -> gerrit.ListChangesRequest
+	15,  // 87: gerrit.Gerrit.GetChange:input_type -> gerrit.GetChangeRequest
+	43,  // 88: gerrit.Gerrit.GetMergeable:input_type -> gerrit.GetMergeableRequest
+	45,  // 89: gerrit.Gerrit.ListFiles:input_type -> gerrit.ListFilesRequest
+	47,  // 90: gerrit.Gerrit.GetRelatedChanges:input_type -> gerrit.GetRelatedChangesRequest
+	59,  // 91: gerrit.Gerrit.GetPureRevert:input_type -> gerrit.GetPureRevertRequest
+	63,  // 92: gerrit.Gerrit.GetMetaDiff:input_type -> gerrit.GetMetaDiffRequest
+	27,  // 93: gerrit.Gerrit.CreateChange:input_type -> gerrit.CreateChangeRequest
+	31,  // 94: gerrit.Gerrit.ChangeEditFileContent:input_type -> gerrit.ChangeEditFileContentRequest
+	32,  // 95: gerrit.Gerrit.DeleteEditFileContent:input_type -> gerrit.DeleteEditFileContentRequest
+	33,  // 96: gerrit.Gerrit.ChangeEditPublish:input_type -> gerrit.ChangeEditPublishRequest
+	35,  // 97: gerrit.Gerrit.AddReviewer:input_type -> gerrit.AddReviewerRequest
+	38,  // 98: gerrit.Gerrit.DeleteReviewer:input_type -> gerrit.DeleteReviewerRequest
+	39,  // 99: gerrit.Gerrit.SetReview:input_type -> gerrit.SetReviewRequest
+	41,  // 100: gerrit.Gerrit.AddToAttentionSet:input_type -> gerrit.AttentionSetRequest
+	28,  // 101: gerrit.Gerrit.SubmitChange:input_type -> gerrit.SubmitChangeRequest
+	34,  // 102: gerrit.Gerrit.AbandonChange:input_type -> gerrit.AbandonChangeRequest
+	29,  // 103: gerrit.Gerrit.SubmitRevision:input_type -> gerrit.SubmitRevisionRequest
+	52,  // 104: gerrit.Gerrit.ListProjects:output_type -> gerrit.ListProjectsResponse
+	54,  // 105: gerrit.Gerrit.GetRefInfo:output_type -> gerrit.RefInfo
+	58,  // 106: gerrit.Gerrit.ListFileOwners:output_type -> gerrit.ListOwnersResponse
+	14,  // 107: gerrit.Gerrit.ListChanges:output_type -> gerrit.ListChangesResponse
+	17,  // 108: gerrit.Gerrit.GetChange:output_type -> gerrit.ChangeInfo
+	44,  // 109: gerrit.Gerrit.GetMergeable:output_type -> gerrit.MergeableInfo
+	46,  // 110: gerrit.Gerrit.ListFiles:output_type -> gerrit.ListFilesResponse
+	48,  // 111: gerrit.Gerrit.GetRelatedChanges:output_type -> gerrit.GetRelatedChangesResponse
+	60,  // 112: gerrit.Gerrit.GetPureRevert:output_type -> gerrit.PureRevertInfo
+	64,  // 113: gerrit.Gerrit.GetMetaDiff:output_type -> gerrit.MetaDiff
+	17,  // 114: gerrit.Gerrit.CreateChange:output_type -> gerrit.ChangeInfo
+	80,  // 115: gerrit.Gerrit.ChangeEditFileContent:output_type -> google.protobuf.Empty
+	80,  // 116: gerrit.Gerrit.DeleteEditFileContent:output_type -> google.protobuf.Empty
+	80,  // 117: gerrit.Gerrit.ChangeEditPublish:output_type -> google.protobuf.Empty
+	37,  // 118: gerrit.Gerrit.AddReviewer:output_type -> gerrit.AddReviewerResult
+	80,  // 119: gerrit.Gerrit.DeleteReviewer:output_type -> google.protobuf.Empty
+	40,  // 120: gerrit.Gerrit.SetReview:output_type -> gerrit.ReviewResult
+	16,  // 121: gerrit.Gerrit.AddToAttentionSet:output_type -> gerrit.AccountInfo
+	17,  // 122: gerrit.Gerrit.SubmitChange:output_type -> gerrit.ChangeInfo
+	17,  // 123: gerrit.Gerrit.AbandonChange:output_type -> gerrit.ChangeInfo
+	30,  // 124: gerrit.Gerrit.SubmitRevision:output_type -> gerrit.SubmitInfo
+	104, // [104:125] is the sub-list for method output_type
+	83,  // [83:104] is the sub-list for method input_type
+	83,  // [83:83] is the sub-list for extension type_name
+	83,  // [83:83] is the sub-list for extension extendee
+	0,   // [0:83] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() }
@@ -6974,7 +7186,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[51].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*NotifyDetails_Info); i {
+			switch v := v.(*GetMetaDiffRequest); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -6986,6 +7198,30 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[52].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*MetaDiff); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[53].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*NotifyDetails_Info); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[54].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*NotifyDetails_Recipient); i {
 			case 0:
 				return &v.state
@@ -6997,7 +7233,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[56].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[58].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*CommitInfo_Parent); i {
 			case 0:
 				return &v.state
@@ -7009,7 +7245,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[62].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[64].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*GetRelatedChangesResponse_ChangeAndCommit); i {
 			case 0:
 				return &v.state
@@ -7028,7 +7264,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_rawDesc,
 			NumEnums:      12,
-			NumMessages:   65,
+			NumMessages:   67,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
@@ -7041,4 +7277,1146 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 	file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_rawDesc = nil
 	file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_goTypes = nil
 	file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_depIdxs = nil
+}
+
+// Reference imports to suppress errors if they are not otherwise used.
+var _ context.Context
+var _ grpc.ClientConnInterface
+
+// This is a compile-time assertion to ensure that this generated file
+// is compatible with the grpc package it is being compiled against.
+const _ = grpc.SupportPackageIsVersion6
+
+// GerritClient is the client API for Gerrit service.
+//
+// For semantics around ctx use and closing/ending streaming RPCs, please refer to https://godoc.org/google.golang.org/grpc#ClientConn.NewStream.
+type GerritClient interface {
+	// Lists the projects on a Gerrit host
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-projects.html#list-projects
+	ListProjects(ctx context.Context, in *ListProjectsRequest, opts ...grpc.CallOption) (*ListProjectsResponse, error)
+	// Retrieve information about a ref of a project.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-projects.html#get-branch
+	GetRefInfo(ctx context.Context, in *RefInfoRequest, opts ...grpc.CallOption) (*RefInfo, error)
+	// Lists the code owners for a file/folder in a branch
+	//
+	// https://gerrit.googlesource.com/plugins/code-owners/+/refs/heads/master/resources/Documentation/rest-api.md#list-code-owners-for-path-in-branch
+	ListFileOwners(ctx context.Context, in *ListFileOwnersRequest, opts ...grpc.CallOption) (*ListOwnersResponse, error)
+	// Lists changes that match a query.
+	//
+	// TODO(tandrii): recommend a paging query.
+	//
+	// Note, although the Gerrit API supports multiple queries, for which
+	// it can return multiple lists of changes, this is not a foreseen use-case
+	// so this API just includes one query with one returned list of changes.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#list-changes
+	ListChanges(ctx context.Context, in *ListChangesRequest, opts ...grpc.CallOption) (*ListChangesResponse, error)
+	// Loads a change by id.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#get-change
+	GetChange(ctx context.Context, in *GetChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error)
+	// Gets Mergeable status for a change.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#get-mergeable
+	GetMergeable(ctx context.Context, in *GetMergeableRequest, opts ...grpc.CallOption) (*MergeableInfo, error)
+	// Lists the files that were modified, added or deleted in a revision.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#list-files
+	ListFiles(ctx context.Context, in *ListFilesRequest, opts ...grpc.CallOption) (*ListFilesResponse, error)
+	// Retrieves related changes of a revision.
+	//
+	// Related changes are changes that either depend on, or are dependencies of
+	// the revision.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#get-related-changes
+	GetRelatedChanges(ctx context.Context, in *GetRelatedChangesRequest, opts ...grpc.CallOption) (*GetRelatedChangesResponse, error)
+	// Check if the given change is a pure revert of the change it references in
+	// revertOf. See also ChangeInfo.revert_of.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#get-pure-revert
+	GetPureRevert(ctx context.Context, in *GetPureRevertRequest, opts ...grpc.CallOption) (*PureRevertInfo, error)
+	// Retrieves the difference between two historical states of a change.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#get-meta-diff
+	GetMetaDiff(ctx context.Context, in *GetMetaDiffRequest, opts ...grpc.CallOption) (*MetaDiff, error)
+	// Create a new empty change.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#create-change
+	CreateChange(ctx context.Context, in *CreateChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error)
+	// Edit a single file within an existing change edit.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#put-edit-file
+	ChangeEditFileContent(ctx context.Context, in *ChangeEditFileContentRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// Delete a single file within an existing change edit.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#delete-edit-file
+	DeleteEditFileContent(ctx context.Context, in *DeleteEditFileContentRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// Publish all changes in a a change edit.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#publish-edit
+	ChangeEditPublish(ctx context.Context, in *ChangeEditPublishRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// Add a reviewer to a change
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#add-reviewer
+	AddReviewer(ctx context.Context, in *AddReviewerRequest, opts ...grpc.CallOption) (*AddReviewerResult, error)
+	// Deletes a reviewer from a change.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#delete-reviewer
+	DeleteReviewer(ctx context.Context, in *DeleteReviewerRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	// Set various review bits on a change.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#set-review
+	SetReview(ctx context.Context, in *SetReviewRequest, opts ...grpc.CallOption) (*ReviewResult, error)
+	// Adds a single user to the attention set of a change.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#add-to-attention-set
+	AddToAttentionSet(ctx context.Context, in *AttentionSetRequest, opts ...grpc.CallOption) (*AccountInfo, error)
+	// Submit a change.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#submit-change
+	SubmitChange(ctx context.Context, in *SubmitChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error)
+	// Abandon a change.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#abandon-change
+	AbandonChange(ctx context.Context, in *AbandonChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error)
+	// Submit a revision.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#submit-revision
+	SubmitRevision(ctx context.Context, in *SubmitRevisionRequest, opts ...grpc.CallOption) (*SubmitInfo, error)
+}
+type gerritPRPCClient struct {
+	client *prpc.Client
+}
+
+func NewGerritPRPCClient(client *prpc.Client) GerritClient {
+	return &gerritPRPCClient{client}
+}
+
+func (c *gerritPRPCClient) ListProjects(ctx context.Context, in *ListProjectsRequest, opts ...grpc.CallOption) (*ListProjectsResponse, error) {
+	out := new(ListProjectsResponse)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "ListProjects", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) GetRefInfo(ctx context.Context, in *RefInfoRequest, opts ...grpc.CallOption) (*RefInfo, error) {
+	out := new(RefInfo)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "GetRefInfo", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) ListFileOwners(ctx context.Context, in *ListFileOwnersRequest, opts ...grpc.CallOption) (*ListOwnersResponse, error) {
+	out := new(ListOwnersResponse)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "ListFileOwners", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) ListChanges(ctx context.Context, in *ListChangesRequest, opts ...grpc.CallOption) (*ListChangesResponse, error) {
+	out := new(ListChangesResponse)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "ListChanges", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) GetChange(ctx context.Context, in *GetChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error) {
+	out := new(ChangeInfo)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "GetChange", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) GetMergeable(ctx context.Context, in *GetMergeableRequest, opts ...grpc.CallOption) (*MergeableInfo, error) {
+	out := new(MergeableInfo)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "GetMergeable", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) ListFiles(ctx context.Context, in *ListFilesRequest, opts ...grpc.CallOption) (*ListFilesResponse, error) {
+	out := new(ListFilesResponse)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "ListFiles", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) GetRelatedChanges(ctx context.Context, in *GetRelatedChangesRequest, opts ...grpc.CallOption) (*GetRelatedChangesResponse, error) {
+	out := new(GetRelatedChangesResponse)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "GetRelatedChanges", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) GetPureRevert(ctx context.Context, in *GetPureRevertRequest, opts ...grpc.CallOption) (*PureRevertInfo, error) {
+	out := new(PureRevertInfo)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "GetPureRevert", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) GetMetaDiff(ctx context.Context, in *GetMetaDiffRequest, opts ...grpc.CallOption) (*MetaDiff, error) {
+	out := new(MetaDiff)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "GetMetaDiff", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) CreateChange(ctx context.Context, in *CreateChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error) {
+	out := new(ChangeInfo)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "CreateChange", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) ChangeEditFileContent(ctx context.Context, in *ChangeEditFileContentRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	out := new(emptypb.Empty)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "ChangeEditFileContent", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) DeleteEditFileContent(ctx context.Context, in *DeleteEditFileContentRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	out := new(emptypb.Empty)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "DeleteEditFileContent", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) ChangeEditPublish(ctx context.Context, in *ChangeEditPublishRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	out := new(emptypb.Empty)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "ChangeEditPublish", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) AddReviewer(ctx context.Context, in *AddReviewerRequest, opts ...grpc.CallOption) (*AddReviewerResult, error) {
+	out := new(AddReviewerResult)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "AddReviewer", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) DeleteReviewer(ctx context.Context, in *DeleteReviewerRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	out := new(emptypb.Empty)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "DeleteReviewer", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) SetReview(ctx context.Context, in *SetReviewRequest, opts ...grpc.CallOption) (*ReviewResult, error) {
+	out := new(ReviewResult)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "SetReview", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) AddToAttentionSet(ctx context.Context, in *AttentionSetRequest, opts ...grpc.CallOption) (*AccountInfo, error) {
+	out := new(AccountInfo)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "AddToAttentionSet", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) SubmitChange(ctx context.Context, in *SubmitChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error) {
+	out := new(ChangeInfo)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "SubmitChange", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) AbandonChange(ctx context.Context, in *AbandonChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error) {
+	out := new(ChangeInfo)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "AbandonChange", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritPRPCClient) SubmitRevision(ctx context.Context, in *SubmitRevisionRequest, opts ...grpc.CallOption) (*SubmitInfo, error) {
+	out := new(SubmitInfo)
+	err := c.client.Call(ctx, "gerrit.Gerrit", "SubmitRevision", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+type gerritClient struct {
+	cc grpc.ClientConnInterface
+}
+
+func NewGerritClient(cc grpc.ClientConnInterface) GerritClient {
+	return &gerritClient{cc}
+}
+
+func (c *gerritClient) ListProjects(ctx context.Context, in *ListProjectsRequest, opts ...grpc.CallOption) (*ListProjectsResponse, error) {
+	out := new(ListProjectsResponse)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/ListProjects", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) GetRefInfo(ctx context.Context, in *RefInfoRequest, opts ...grpc.CallOption) (*RefInfo, error) {
+	out := new(RefInfo)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/GetRefInfo", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) ListFileOwners(ctx context.Context, in *ListFileOwnersRequest, opts ...grpc.CallOption) (*ListOwnersResponse, error) {
+	out := new(ListOwnersResponse)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/ListFileOwners", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) ListChanges(ctx context.Context, in *ListChangesRequest, opts ...grpc.CallOption) (*ListChangesResponse, error) {
+	out := new(ListChangesResponse)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/ListChanges", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) GetChange(ctx context.Context, in *GetChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error) {
+	out := new(ChangeInfo)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/GetChange", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) GetMergeable(ctx context.Context, in *GetMergeableRequest, opts ...grpc.CallOption) (*MergeableInfo, error) {
+	out := new(MergeableInfo)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/GetMergeable", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) ListFiles(ctx context.Context, in *ListFilesRequest, opts ...grpc.CallOption) (*ListFilesResponse, error) {
+	out := new(ListFilesResponse)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/ListFiles", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) GetRelatedChanges(ctx context.Context, in *GetRelatedChangesRequest, opts ...grpc.CallOption) (*GetRelatedChangesResponse, error) {
+	out := new(GetRelatedChangesResponse)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/GetRelatedChanges", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) GetPureRevert(ctx context.Context, in *GetPureRevertRequest, opts ...grpc.CallOption) (*PureRevertInfo, error) {
+	out := new(PureRevertInfo)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/GetPureRevert", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) GetMetaDiff(ctx context.Context, in *GetMetaDiffRequest, opts ...grpc.CallOption) (*MetaDiff, error) {
+	out := new(MetaDiff)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/GetMetaDiff", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) CreateChange(ctx context.Context, in *CreateChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error) {
+	out := new(ChangeInfo)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/CreateChange", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) ChangeEditFileContent(ctx context.Context, in *ChangeEditFileContentRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/ChangeEditFileContent", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) DeleteEditFileContent(ctx context.Context, in *DeleteEditFileContentRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/DeleteEditFileContent", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) ChangeEditPublish(ctx context.Context, in *ChangeEditPublishRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/ChangeEditPublish", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) AddReviewer(ctx context.Context, in *AddReviewerRequest, opts ...grpc.CallOption) (*AddReviewerResult, error) {
+	out := new(AddReviewerResult)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/AddReviewer", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) DeleteReviewer(ctx context.Context, in *DeleteReviewerRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/DeleteReviewer", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) SetReview(ctx context.Context, in *SetReviewRequest, opts ...grpc.CallOption) (*ReviewResult, error) {
+	out := new(ReviewResult)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/SetReview", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) AddToAttentionSet(ctx context.Context, in *AttentionSetRequest, opts ...grpc.CallOption) (*AccountInfo, error) {
+	out := new(AccountInfo)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/AddToAttentionSet", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) SubmitChange(ctx context.Context, in *SubmitChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error) {
+	out := new(ChangeInfo)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/SubmitChange", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) AbandonChange(ctx context.Context, in *AbandonChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error) {
+	out := new(ChangeInfo)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/AbandonChange", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *gerritClient) SubmitRevision(ctx context.Context, in *SubmitRevisionRequest, opts ...grpc.CallOption) (*SubmitInfo, error) {
+	out := new(SubmitInfo)
+	err := c.cc.Invoke(ctx, "/gerrit.Gerrit/SubmitRevision", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// GerritServer is the server API for Gerrit service.
+type GerritServer interface {
+	// Lists the projects on a Gerrit host
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-projects.html#list-projects
+	ListProjects(context.Context, *ListProjectsRequest) (*ListProjectsResponse, error)
+	// Retrieve information about a ref of a project.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-projects.html#get-branch
+	GetRefInfo(context.Context, *RefInfoRequest) (*RefInfo, error)
+	// Lists the code owners for a file/folder in a branch
+	//
+	// https://gerrit.googlesource.com/plugins/code-owners/+/refs/heads/master/resources/Documentation/rest-api.md#list-code-owners-for-path-in-branch
+	ListFileOwners(context.Context, *ListFileOwnersRequest) (*ListOwnersResponse, error)
+	// Lists changes that match a query.
+	//
+	// TODO(tandrii): recommend a paging query.
+	//
+	// Note, although the Gerrit API supports multiple queries, for which
+	// it can return multiple lists of changes, this is not a foreseen use-case
+	// so this API just includes one query with one returned list of changes.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#list-changes
+	ListChanges(context.Context, *ListChangesRequest) (*ListChangesResponse, error)
+	// Loads a change by id.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#get-change
+	GetChange(context.Context, *GetChangeRequest) (*ChangeInfo, error)
+	// Gets Mergeable status for a change.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#get-mergeable
+	GetMergeable(context.Context, *GetMergeableRequest) (*MergeableInfo, error)
+	// Lists the files that were modified, added or deleted in a revision.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#list-files
+	ListFiles(context.Context, *ListFilesRequest) (*ListFilesResponse, error)
+	// Retrieves related changes of a revision.
+	//
+	// Related changes are changes that either depend on, or are dependencies of
+	// the revision.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#get-related-changes
+	GetRelatedChanges(context.Context, *GetRelatedChangesRequest) (*GetRelatedChangesResponse, error)
+	// Check if the given change is a pure revert of the change it references in
+	// revertOf. See also ChangeInfo.revert_of.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#get-pure-revert
+	GetPureRevert(context.Context, *GetPureRevertRequest) (*PureRevertInfo, error)
+	// Retrieves the difference between two historical states of a change.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#get-meta-diff
+	GetMetaDiff(context.Context, *GetMetaDiffRequest) (*MetaDiff, error)
+	// Create a new empty change.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#create-change
+	CreateChange(context.Context, *CreateChangeRequest) (*ChangeInfo, error)
+	// Edit a single file within an existing change edit.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#put-edit-file
+	ChangeEditFileContent(context.Context, *ChangeEditFileContentRequest) (*emptypb.Empty, error)
+	// Delete a single file within an existing change edit.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#delete-edit-file
+	DeleteEditFileContent(context.Context, *DeleteEditFileContentRequest) (*emptypb.Empty, error)
+	// Publish all changes in a a change edit.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#publish-edit
+	ChangeEditPublish(context.Context, *ChangeEditPublishRequest) (*emptypb.Empty, error)
+	// Add a reviewer to a change
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#add-reviewer
+	AddReviewer(context.Context, *AddReviewerRequest) (*AddReviewerResult, error)
+	// Deletes a reviewer from a change.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#delete-reviewer
+	DeleteReviewer(context.Context, *DeleteReviewerRequest) (*emptypb.Empty, error)
+	// Set various review bits on a change.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#set-review
+	SetReview(context.Context, *SetReviewRequest) (*ReviewResult, error)
+	// Adds a single user to the attention set of a change.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#add-to-attention-set
+	AddToAttentionSet(context.Context, *AttentionSetRequest) (*AccountInfo, error)
+	// Submit a change.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#submit-change
+	SubmitChange(context.Context, *SubmitChangeRequest) (*ChangeInfo, error)
+	// Abandon a change.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#abandon-change
+	AbandonChange(context.Context, *AbandonChangeRequest) (*ChangeInfo, error)
+	// Submit a revision.
+	//
+	// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#submit-revision
+	SubmitRevision(context.Context, *SubmitRevisionRequest) (*SubmitInfo, error)
+}
+
+// UnimplementedGerritServer can be embedded to have forward compatible implementations.
+type UnimplementedGerritServer struct {
+}
+
+func (*UnimplementedGerritServer) ListProjects(context.Context, *ListProjectsRequest) (*ListProjectsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListProjects not implemented")
+}
+func (*UnimplementedGerritServer) GetRefInfo(context.Context, *RefInfoRequest) (*RefInfo, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetRefInfo not implemented")
+}
+func (*UnimplementedGerritServer) ListFileOwners(context.Context, *ListFileOwnersRequest) (*ListOwnersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListFileOwners not implemented")
+}
+func (*UnimplementedGerritServer) ListChanges(context.Context, *ListChangesRequest) (*ListChangesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListChanges not implemented")
+}
+func (*UnimplementedGerritServer) GetChange(context.Context, *GetChangeRequest) (*ChangeInfo, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetChange not implemented")
+}
+func (*UnimplementedGerritServer) GetMergeable(context.Context, *GetMergeableRequest) (*MergeableInfo, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetMergeable not implemented")
+}
+func (*UnimplementedGerritServer) ListFiles(context.Context, *ListFilesRequest) (*ListFilesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListFiles not implemented")
+}
+func (*UnimplementedGerritServer) GetRelatedChanges(context.Context, *GetRelatedChangesRequest) (*GetRelatedChangesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetRelatedChanges not implemented")
+}
+func (*UnimplementedGerritServer) GetPureRevert(context.Context, *GetPureRevertRequest) (*PureRevertInfo, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetPureRevert not implemented")
+}
+func (*UnimplementedGerritServer) GetMetaDiff(context.Context, *GetMetaDiffRequest) (*MetaDiff, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetMetaDiff not implemented")
+}
+func (*UnimplementedGerritServer) CreateChange(context.Context, *CreateChangeRequest) (*ChangeInfo, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method CreateChange not implemented")
+}
+func (*UnimplementedGerritServer) ChangeEditFileContent(context.Context, *ChangeEditFileContentRequest) (*emptypb.Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ChangeEditFileContent not implemented")
+}
+func (*UnimplementedGerritServer) DeleteEditFileContent(context.Context, *DeleteEditFileContentRequest) (*emptypb.Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteEditFileContent not implemented")
+}
+func (*UnimplementedGerritServer) ChangeEditPublish(context.Context, *ChangeEditPublishRequest) (*emptypb.Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ChangeEditPublish not implemented")
+}
+func (*UnimplementedGerritServer) AddReviewer(context.Context, *AddReviewerRequest) (*AddReviewerResult, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AddReviewer not implemented")
+}
+func (*UnimplementedGerritServer) DeleteReviewer(context.Context, *DeleteReviewerRequest) (*emptypb.Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteReviewer not implemented")
+}
+func (*UnimplementedGerritServer) SetReview(context.Context, *SetReviewRequest) (*ReviewResult, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetReview not implemented")
+}
+func (*UnimplementedGerritServer) AddToAttentionSet(context.Context, *AttentionSetRequest) (*AccountInfo, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AddToAttentionSet not implemented")
+}
+func (*UnimplementedGerritServer) SubmitChange(context.Context, *SubmitChangeRequest) (*ChangeInfo, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SubmitChange not implemented")
+}
+func (*UnimplementedGerritServer) AbandonChange(context.Context, *AbandonChangeRequest) (*ChangeInfo, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AbandonChange not implemented")
+}
+func (*UnimplementedGerritServer) SubmitRevision(context.Context, *SubmitRevisionRequest) (*SubmitInfo, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SubmitRevision not implemented")
+}
+
+func RegisterGerritServer(s prpc.Registrar, srv GerritServer) {
+	s.RegisterService(&_Gerrit_serviceDesc, srv)
+}
+
+func _Gerrit_ListProjects_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListProjectsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).ListProjects(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/ListProjects",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).ListProjects(ctx, req.(*ListProjectsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_GetRefInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RefInfoRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).GetRefInfo(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/GetRefInfo",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).GetRefInfo(ctx, req.(*RefInfoRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_ListFileOwners_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListFileOwnersRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).ListFileOwners(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/ListFileOwners",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).ListFileOwners(ctx, req.(*ListFileOwnersRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_ListChanges_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListChangesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).ListChanges(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/ListChanges",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).ListChanges(ctx, req.(*ListChangesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_GetChange_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetChangeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).GetChange(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/GetChange",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).GetChange(ctx, req.(*GetChangeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_GetMergeable_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMergeableRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).GetMergeable(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/GetMergeable",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).GetMergeable(ctx, req.(*GetMergeableRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_ListFiles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ListFilesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).ListFiles(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/ListFiles",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).ListFiles(ctx, req.(*ListFilesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_GetRelatedChanges_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetRelatedChangesRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).GetRelatedChanges(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/GetRelatedChanges",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).GetRelatedChanges(ctx, req.(*GetRelatedChangesRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_GetPureRevert_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetPureRevertRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).GetPureRevert(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/GetPureRevert",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).GetPureRevert(ctx, req.(*GetPureRevertRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_GetMetaDiff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMetaDiffRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).GetMetaDiff(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/GetMetaDiff",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).GetMetaDiff(ctx, req.(*GetMetaDiffRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_CreateChange_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CreateChangeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).CreateChange(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/CreateChange",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).CreateChange(ctx, req.(*CreateChangeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_ChangeEditFileContent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ChangeEditFileContentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).ChangeEditFileContent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/ChangeEditFileContent",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).ChangeEditFileContent(ctx, req.(*ChangeEditFileContentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_DeleteEditFileContent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteEditFileContentRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).DeleteEditFileContent(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/DeleteEditFileContent",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).DeleteEditFileContent(ctx, req.(*DeleteEditFileContentRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_ChangeEditPublish_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(ChangeEditPublishRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).ChangeEditPublish(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/ChangeEditPublish",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).ChangeEditPublish(ctx, req.(*ChangeEditPublishRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_AddReviewer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AddReviewerRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).AddReviewer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/AddReviewer",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).AddReviewer(ctx, req.(*AddReviewerRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_DeleteReviewer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteReviewerRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).DeleteReviewer(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/DeleteReviewer",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).DeleteReviewer(ctx, req.(*DeleteReviewerRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_SetReview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetReviewRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).SetReview(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/SetReview",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).SetReview(ctx, req.(*SetReviewRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_AddToAttentionSet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AttentionSetRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).AddToAttentionSet(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/AddToAttentionSet",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).AddToAttentionSet(ctx, req.(*AttentionSetRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_SubmitChange_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubmitChangeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).SubmitChange(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/SubmitChange",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).SubmitChange(ctx, req.(*SubmitChangeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_AbandonChange_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AbandonChangeRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).AbandonChange(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/AbandonChange",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).AbandonChange(ctx, req.(*AbandonChangeRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Gerrit_SubmitRevision_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SubmitRevisionRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(GerritServer).SubmitRevision(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/gerrit.Gerrit/SubmitRevision",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(GerritServer).SubmitRevision(ctx, req.(*SubmitRevisionRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+var _Gerrit_serviceDesc = grpc.ServiceDesc{
+	ServiceName: "gerrit.Gerrit",
+	HandlerType: (*GerritServer)(nil),
+	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "ListProjects",
+			Handler:    _Gerrit_ListProjects_Handler,
+		},
+		{
+			MethodName: "GetRefInfo",
+			Handler:    _Gerrit_GetRefInfo_Handler,
+		},
+		{
+			MethodName: "ListFileOwners",
+			Handler:    _Gerrit_ListFileOwners_Handler,
+		},
+		{
+			MethodName: "ListChanges",
+			Handler:    _Gerrit_ListChanges_Handler,
+		},
+		{
+			MethodName: "GetChange",
+			Handler:    _Gerrit_GetChange_Handler,
+		},
+		{
+			MethodName: "GetMergeable",
+			Handler:    _Gerrit_GetMergeable_Handler,
+		},
+		{
+			MethodName: "ListFiles",
+			Handler:    _Gerrit_ListFiles_Handler,
+		},
+		{
+			MethodName: "GetRelatedChanges",
+			Handler:    _Gerrit_GetRelatedChanges_Handler,
+		},
+		{
+			MethodName: "GetPureRevert",
+			Handler:    _Gerrit_GetPureRevert_Handler,
+		},
+		{
+			MethodName: "GetMetaDiff",
+			Handler:    _Gerrit_GetMetaDiff_Handler,
+		},
+		{
+			MethodName: "CreateChange",
+			Handler:    _Gerrit_CreateChange_Handler,
+		},
+		{
+			MethodName: "ChangeEditFileContent",
+			Handler:    _Gerrit_ChangeEditFileContent_Handler,
+		},
+		{
+			MethodName: "DeleteEditFileContent",
+			Handler:    _Gerrit_DeleteEditFileContent_Handler,
+		},
+		{
+			MethodName: "ChangeEditPublish",
+			Handler:    _Gerrit_ChangeEditPublish_Handler,
+		},
+		{
+			MethodName: "AddReviewer",
+			Handler:    _Gerrit_AddReviewer_Handler,
+		},
+		{
+			MethodName: "DeleteReviewer",
+			Handler:    _Gerrit_DeleteReviewer_Handler,
+		},
+		{
+			MethodName: "SetReview",
+			Handler:    _Gerrit_SetReview_Handler,
+		},
+		{
+			MethodName: "AddToAttentionSet",
+			Handler:    _Gerrit_AddToAttentionSet_Handler,
+		},
+		{
+			MethodName: "SubmitChange",
+			Handler:    _Gerrit_SubmitChange_Handler,
+		},
+		{
+			MethodName: "AbandonChange",
+			Handler:    _Gerrit_AbandonChange_Handler,
+		},
+		{
+			MethodName: "SubmitRevision",
+			Handler:    _Gerrit_SubmitRevision_Handler,
+		},
+	},
+	Streams:  []grpc.StreamDesc{},
+	Metadata: "go.chromium.org/luci/common/proto/gerrit/gerrit.proto",
 }
