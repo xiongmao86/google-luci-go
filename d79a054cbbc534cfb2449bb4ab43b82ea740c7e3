@@ -22,6 +22,30 @@
       },
       "revId": "d79a054cbbc534cfb2449bb4ab43b82ea740c7e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4b0c49_221d93a2",
+        "filename": "milo/frontend/resultui/src/pages/build_page/steps_tab/step_display_config.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-06T00:13:11Z",
+      "side": 1,
+      "message": "Yeah. It gets pretty long.\nLet\u0027s leave it as is. We can change to use the whole word if users find it confusing.",
+      "parentUuid": "1d9c15d2_55da733a",
+      "range": {
+        "startLine": 42,
+        "startChar": 41,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "d79a054cbbc534cfb2449bb4ab43b82ea740c7e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
