@@ -16,6 +16,24 @@
       "message": "I think this was supposed to be RM (Run Manager) based on\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/update/update.go;l\u003d60",
       "revId": "b31d35e93db5fbd6ae2cdb8a0226427d621add06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac7b072e_656a89b3",
+        "filename": "cv/internal/tryjob/update/updater_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-06T18:51:30Z",
+      "side": 1,
+      "message": "run notifier also makes sense, as per https://chromium.googlesource.com/infra/luci/luci-go/+/f0f02af4e542/cv/internal/run/notify.go#150\n\nBut I have no preference.",
+      "parentUuid": "9923f1f5_d2da7b84",
+      "revId": "b31d35e93db5fbd6ae2cdb8a0226427d621add06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
