@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75bae96a_0e2f404e",
+        "filename": "bisection/proto/gofindit.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-06T07:05:29Z",
+      "side": 1,
+      "message": "If it is unimplemented you should say so in the comments, or leave the field out entirely.",
+      "revId": "f6e2f696b05d8009999444954ab5530381604283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ac02c1c4_62d07df8",
         "filename": "bisection/server/gofindit_server.go",
         "patchSetId": 5
@@ -14,6 +31,23 @@
       "writtenOn": "2022-09-06T05:46:43Z",
       "side": 1,
       "message": "Have you had a look at https://pkg.go.dev/go.chromium.org/luci/common/sync/parallel (particularly the WorkPool or FanOutIn function)? I think they can handle the MultiError here.",
+      "revId": "f6e2f696b05d8009999444954ab5530381604283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfae9a4e_0506a441",
+        "filename": "bisection/server/gofindit_server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-06T07:05:29Z",
+      "side": 1,
+      "message": "It is unusual to do parallel fetches of the full objects in a list method, as it is slow.  What information on the full objects do you need for the UI?  Can it be retrieved in some other way?",
       "revId": "f6e2f696b05d8009999444954ab5530381604283",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

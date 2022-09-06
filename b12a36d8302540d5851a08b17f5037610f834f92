@@ -118,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0833527a_0e397d17",
+        "filename": "bisection/proto/gofindit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-06T07:05:29Z",
+      "side": 1,
+      "message": "LUCI Analysis follows AIP-160 using a string.\n\nYou might be able to reuse the parser part, but the generator part generates SQL so it won\u0027t work as is for datastore.\n\nThat said, the full AIP-160 filtering is way more than what datastore can support, so you might end up wanting something simpler.\n\nIn general it is probably better to remove any filtering from this CL and introduce the fields when you actually implement it.  Then you will have a much better idea of what it should look like.",
+      "parentUuid": "3095b6cb_825db3bd",
+      "revId": "b12a36d8302540d5851a08b17f5037610f834f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c03f9fd_ea241368",
