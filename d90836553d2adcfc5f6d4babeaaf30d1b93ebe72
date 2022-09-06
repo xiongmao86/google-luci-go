@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b79a01_7c37b163",
+        "filename": "analysis/internal/aip/filter_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-06T00:04:51Z",
+      "side": 1,
+      "message": "I would be more comfortable if the EXISTS (SELECT ...) was in parentheses. The guarantee of each method in this file is that the caller need not know the structure of the expression returned to be able to safely put it together (without adding parentheses themselves).",
+      "revId": "d90836553d2adcfc5f6d4babeaaf30d1b93ebe72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54ca260_5e7b7cc1",
+        "filename": "analysis/internal/aip/filter_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-06T00:04:51Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "d90836553d2adcfc5f6d4babeaaf30d1b93ebe72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "189cdf58_a2bf5671",
+        "filename": "analysis/internal/aip/filter_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-06T00:04:51Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "d90836553d2adcfc5f6d4babeaaf30d1b93ebe72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
