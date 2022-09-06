@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdfe96fa_07ca3832",
+        "filename": "cv/internal/gerrit/poller/query.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-06T17:50:05Z",
+      "side": 1,
+      "message": "Last time we make this change, it caused an outage https://crbug.com/1328712. I don\u0027t think we have done any improvement since last time so I\u0027m afraid if we land this, the outage will reoccur. Is this change necessary for supporting full patchset run? I believe the incremental poll is already getting the update for CL without CQ vote.",
+      "revId": "30b2b6081c13cc154ef54eb50b5b0dd49520315f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93309190_fcc35ea0",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-06T17:50:05Z",
+      "side": 1,
+      "message": "This looks like the fix for other usage of pure CQ-vote trigger. Should we move it to a separate CL?",
+      "revId": "30b2b6081c13cc154ef54eb50b5b0dd49520315f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9b0eb0b_a0a32c3a",
+        "filename": "cv/internal/prjmanager/triager/runs.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-06T17:50:05Z",
+      "side": 1,
+      "message": "nit: consider simplifying it to\n\n```\ncombo \u003d \u0026combo{}\ncombo.add(info, useNewPatchsetTrigger)\n```",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 2
+      },
+      "revId": "30b2b6081c13cc154ef54eb50b5b0dd49520315f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
