@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf19668b_9e5fd3df",
+        "filename": "cv/internal/run/impl/manager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-06T17:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e32121cd_095610a4",
+      "revId": "a9c1e87dd89de3b7c5912b614e5590a23afd7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfa955af_cc0cfa2c",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-09-04T00:11:25Z",
       "side": 1,
       "message": "because the change",
+      "range": {
+        "startLine": 313,
+        "startChar": 32,
+        "endLine": 313,
+        "endChar": 46
+      },
+      "revId": "a9c1e87dd89de3b7c5912b614e5590a23afd7bb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aff662d1_a51af132",
+        "filename": "cv/internal/run/impl/submit/submitter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-06T17:48:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfa955af_cc0cfa2c",
       "range": {
         "startLine": 313,
         "startChar": 32,
