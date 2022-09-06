@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3f5e80_3f530fb4",
+        "filename": "analysis/internal/analysis/cluster_failures.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-06T06:36:26Z",
+      "side": 1,
+      "message": "In your observation, do we still get a benefit from this group by? Or should we just fall back to getting rid of it and listing the test results individually?",
+      "revId": "40787773583e2d1341eff074ad696017592a629e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4cfaa5e_bf1f843a",
+        "filename": "analysis/internal/analysis/cluster_failures.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-06T06:36:26Z",
+      "side": 1,
+      "message": "Perhaps a brief comment that this is grouping by r.tags. Note that I think the semantics of the SQL here does not guarantee the order of the array so I don\u0027t think this reflects the intended semantics, even if it does work with this version of BigQuery.",
+      "revId": "40787773583e2d1341eff074ad696017592a629e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
