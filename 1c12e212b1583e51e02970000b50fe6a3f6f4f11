@@ -67,6 +67,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfefb1b8_2325e3ff",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-06T18:12:54Z",
+      "side": 1,
+      "message": "remove the trailing \u0027s\u0027",
+      "range": {
+        "startLine": 38,
+        "startChar": 72,
+        "endLine": 38,
+        "endChar": 73
+      },
+      "revId": "1c12e212b1583e51e02970000b50fe6a3f6f4f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8556984_f72db933",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-06T18:12:54Z",
+      "side": 1,
+      "message": "1) This can hide consecutive failures occurring to a small set of tryjob builders.\nFIELDS[\"metric:is_retry\"] is a boolean field, and won\u0027t tell us the number of failures. If a symptom appears in a certain set of builders, it\u0027d be hard to distinguish between transient failures and hard failures.\n2) This wouldn\u0027t report failures until the success.\nIt\u0027d be nice if this metric is reported while attempt failures are occurring.\n\nWDYT of making both changes?\n\na) Change FIELDS[\"metric:is_try\"] to FIELDS[\"metric:attempt\"]\nb) Add a new metric, \"tryjob/attempt\", which will show the result and timeline of each attempt.\n\nIf we look at both \"tryjob/attempt\" and \"tryjob/launched\", then we can find the reason of high attempt failures reported in \"tryjob/launched\". Also, we can alert ourselves before the tryjob success as soon as attempts failed a given number of times.",
+      "range": {
+        "startLine": 391,
+        "startChar": 4,
+        "endLine": 391,
+        "endChar": 37
+      },
+      "revId": "1c12e212b1583e51e02970000b50fe6a3f6f4f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36d4a629_dfbf96f3",
         "filename": "cv/internal/tryjob/execute/execute.go",
         "patchSetId": 2
@@ -102,6 +148,30 @@
       "side": 1,
       "message": "I\u0027ve considered to add the callbacks to the return argument of `executePlan`. However, I dislike it because it will make the return arguments list very long and I admit that I\u0027m lazy to make them a struct. Given that `Executor` has already been modified in `executePlan` function and `preparePlan` function (see `logEntries`), therefore, I decide to do it in a similar way. \n\n\u003e I didn\u0027t trace all the parent call paths, but I feel that this can be buggy. If this Executor{} object is ever reused, or executePlan() is called more than once for retries, then it will cause this stagedMetricReportFns to keep grow with duplicated closures.\n\nExecutor is definitely a one off object and is created at the beginning of long op. I can add some comment to emphasize that. Also, I can reset those mutate fields at the beginning of the function. WDYT?",
       "parentUuid": "36d4a629_dfbf96f3",
+      "range": {
+        "startLine": 392,
+        "startChar": 4,
+        "endLine": 392,
+        "endChar": 27
+      },
+      "revId": "1c12e212b1583e51e02970000b50fe6a3f6f4f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4cf293c_fe3cfde6",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-06T18:12:54Z",
+      "side": 1,
+      "message": "sg. please reset e.stagedMetricReportFns.",
+      "parentUuid": "0540d375_01165a22",
       "range": {
         "startLine": 392,
         "startChar": 4,
