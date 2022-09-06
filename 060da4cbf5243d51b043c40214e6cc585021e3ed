@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b0adab_43dc872e",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-06T01:34:25Z",
+      "side": 1,
+      "message": "Yes, that is correct. This part is actually the same as the existing logic around old line 494.\n\nRegarding page tokens yielding pages of size zero, that is actually possible in more than one way. Fetching pages with expected test variants may repeatedly return empty pages until the page token advances to a point where there are expected test variants.\n\nquery_test_variants.go attempts to hide some of these artifacts by repeatedly fetching the next page automatically if the page size would be zero. But if it detects it is near a deadline, it will will prefer to return an empty page with a new page token instead.\n\nI have checked we handle this correctly on the LUCI Analysis side. Not sure about other clients.",
+      "parentUuid": "529be76e_e0ba1f11",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 27
+      },
+      "revId": "060da4cbf5243d51b043c40214e6cc585021e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9562887f_eae1fe60",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-06T01:23:09Z",
       "side": 1,
       "message": "Just double-checking: this is a pre-existing bug, not new to this CL?\n\nIf so, thanks for adding the TODO!",
+      "range": {
+        "startLine": 373,
+        "startChar": 0,
+        "endLine": 373,
+        "endChar": 75
+      },
+      "revId": "060da4cbf5243d51b043c40214e6cc585021e3ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5b1acd_a0ee202e",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-06T01:34:25Z",
+      "side": 1,
+      "message": "Correct, this is an existing bug. I believe ResultDB will get trapped in an infinite loop and produce an unending sequence of empty pages if this occurs.",
+      "parentUuid": "9562887f_eae1fe60",
       "range": {
         "startLine": 373,
         "startChar": 0,
