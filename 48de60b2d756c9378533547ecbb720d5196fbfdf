@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bb6da38_82c31a95",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-06T06:54:36Z",
+      "side": 1,
+      "message": "There will be needs for finding the current balances. e.g., admin console/rpc/metrics.\n\nSo...should the apps call Delta(change\u003d0) to get the current account? If yes, this doc string can be updated. If not, then a getter operation can be added in this section. (with the implication of the side-effect, if the get operation refills the balance and LastUpdate)",
+      "range": {
+        "startLine": 79,
+        "startChar": 22,
+        "endLine": 79,
+        "endChar": 42
+      },
+      "revId": "48de60b2d756c9378533547ecbb720d5196fbfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c810e346_12c90ed3",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-06T06:54:36Z",
+      "side": 1,
+      "message": "I read this text as \"{\" is not allowed in ASIs, and quota lib would return an error if \"{\" is used in an ASI. However, if \"{\" is used as the first character in a ASI section, it\u0027s treated specially and the quota lib accepts it?\n\nQ. I don\u0027t find a section listing a full set of valid characters in ASIs. The only constraint I can find is L102 for \"~\". Isn\u0027t \"{\" a valid character in ASIs?",
+      "range": {
+        "startLine": 112,
+        "startChar": 35,
+        "endLine": 112,
+        "endChar": 47
+      },
+      "revId": "48de60b2d756c9378533547ecbb720d5196fbfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa2516c4_41ce5c0a",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-06T06:54:36Z",
+      "side": 1,
+      "message": "I\u0027m not sure if these examples make sense. \"A name which makes sense in the context of the application\" would be what resource_type describes under \"Entity Identities - Account\", like\n- # of builds created\n- # of RPCs served, etc.,\n\nI don\u0027t think it\u0027d make sense if a policy was named without the resource type. If we are on the same page, I\u0027d change these examples as following \"build_creation_limit_for_super_users\", \"default_build_creation_limit\", etc.",
+      "range": {
+        "startLine": 165,
+        "startChar": 28,
+        "endLine": 165,
+        "endChar": 63
+      },
+      "revId": "48de60b2d756c9378533547ecbb720d5196fbfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea4b9997_17f5c667",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-06T06:54:36Z",
+      "side": 1,
+      "message": "Shouldn\u0027t resource-type be part of the policy definition? Policy defines the limit. Hence, the Policy itself should describe what the resource is to apply the limit to.\n\nIIUC, it looks to me that\n\nA policy is defined with\n- the resource limit, and\n- the principals whose resource the policy is applicable for, but\n- it doesn\u0027t define what the actual resource is.\n\n-------------------------\nBelow is how I understood.\n\n# this is a policy for googlers, and applicable for any resource types?\nPolicy {\n  id: \"for_googlers\",\n  limit: 3,\n}\n\n# The resource is actually defined by the Account key.\n# Policy is just to find the limit, and the policy definition itself\n# isn\u0027t tied to any resource type.\nAccount {\n  id: \"max_build_creation\"\n  name: \"ddoman@\"\n}\n\nI\u0027m not sure if it makes sense that a Policy is just to define the limit and refill-rate w/o the applicable resource. At least in the config layer, I expect that all policies should be defined with the applicable resources. Also, if a policy was bound to principals only, then I\u0027m not sure how to differentiate Policy keys for the same principals, but different resource types.\n\nFor example, Googlers would be allowed to create 10 builds, and trigger 5 CV runs. If a policy key is made of the principal, (here, Googlers) w/o the resource type, then wouldn\u0027t their keys be conflict?",
+      "range": {
+        "startLine": 171,
+        "startChar": 6,
+        "endLine": 172,
+        "endChar": 17
+      },
+      "revId": "48de60b2d756c9378533547ecbb720d5196fbfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "768a47ae_ea528a2a",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-06T06:54:36Z",
+      "side": 1,
+      "message": "typo; policies",
+      "range": {
+        "startLine": 187,
+        "startChar": 20,
+        "endLine": 187,
+        "endChar": 28
+      },
+      "revId": "48de60b2d756c9378533547ecbb720d5196fbfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba69d7f8_2993474f",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-06T06:54:36Z",
+      "side": 1,
+      "message": "Could you explain what \"Manually\" means here? In my understanding, apps are expected to access the quota system only via the Operations listed in the section \"Operations\" at L79.\n\nIs calling Delta() or Set() considered as a manual write? If so, using the operation names instead of \"manually\" may make the sentence more intuitive.",
+      "range": {
+        "startLine": 209,
+        "startChar": 18,
+        "endLine": 209,
+        "endChar": 26
+      },
+      "revId": "48de60b2d756c9378533547ecbb720d5196fbfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "065b312b_f7af03bf",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-06T06:54:36Z",
+      "side": 1,
+      "message": "leads",
+      "range": {
+        "startLine": 234,
+        "startChar": 75,
+        "endLine": 234,
+        "endChar": 79
+      },
+      "revId": "48de60b2d756c9378533547ecbb720d5196fbfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d84a93e4_769c535f",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-06T06:54:36Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 333,
+        "startChar": 52,
+        "endLine": 335,
+        "endChar": 37
+      },
+      "revId": "48de60b2d756c9378533547ecbb720d5196fbfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
