@@ -22,6 +22,30 @@
       },
       "revId": "d559706888ce5aa765c3f2519f172444c6dc052d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c47bd6_e3bfbf3e",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-06T07:11:55Z",
+      "side": 1,
+      "message": "Good suggestion. I modified it to 1000 + proto.Size(tv).",
+      "parentUuid": "a5d7b410_6a6acf34",
+      "range": {
+        "startLine": 739,
+        "startChar": 0,
+        "endLine": 739,
+        "endChar": 54
+      },
+      "revId": "d559706888ce5aa765c3f2519f172444c6dc052d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
