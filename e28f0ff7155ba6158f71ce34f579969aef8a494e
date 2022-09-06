@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27dbbc64_1b82dec3",
+        "filename": "analysis/internal/aip/datamodel_builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-06T07:02:50Z",
+      "side": 1,
+      "message": "suggestion: NullBool leads one to think there may be a non-nullable bool in future. From a query language perspective, I don\u0027t think it is useful to be able to distinguish null values from false (or empty string), so I think we should hide null values (e.g. by means of a  COALESCE(column, defaultValue(type))).\n\nMy concrete proposal would be:\n- Define a column type enumeration with the values STRING and BOOL.\n- Let the column type be set using a method String() and Bool() on the column builder.\n- When querying, we would then perform a COALESCE(column, defaultValue(type)) before performing any comparisons to make nulls disappear.",
+      "revId": "e28f0ff7155ba6158f71ce34f579969aef8a494e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba6edb4_dff07995",
+        "filename": "analysis/internal/aip/filter_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-06T07:02:50Z",
+      "side": 1,
+      "message": "See below.",
+      "revId": "e28f0ff7155ba6158f71ce34f579969aef8a494e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54bf94e1_7ec7cb8b",
+        "filename": "analysis/internal/aip/filter_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-06T07:02:50Z",
+      "side": 1,
+      "message": "suggestion: As noted above, I think a cleaner approach would be: \"COALESCE(columnName, defaultValue(type)) \u003c\u003e DesiredValue\"\n\ni.e. COALESCE(columnName, FALSE) for booleans.\n\nThe arg \u003d\u003d \"NULL\" comparison here assumes implementation details of argValue. A return value of \"(NULL)\" or \" NULL \" (or even \"FALSE\") might satisfy the contract of argValue but would not be handled correctly here.",
+      "revId": "e28f0ff7155ba6158f71ce34f579969aef8a494e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d16a9e03_0a776056",
+        "filename": "analysis/internal/aip/filter_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-06T07:02:50Z",
+      "side": 1,
+      "message": "\u003e ST1016: methods on the same type should have the same receiver name (seen 1x \"q\", 9x \"w\")\n\nPlease fix. (the usage with q should go)",
+      "parentUuid": "1642fc75_bea01adc",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 0
+      },
+      "revId": "e28f0ff7155ba6158f71ce34f579969aef8a494e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec553606_02040969",
+        "filename": "analysis/internal/aip/filter_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-06T07:02:50Z",
+      "side": 1,
+      "message": "To avoid unnecessary dependencies on the column, I think it would be better to pass just the column type here (if we had a column type enum value, we could just pass that).",
+      "range": {
+        "startLine": 247,
+        "startChar": 62,
+        "endLine": 247,
+        "endChar": 76
+      },
+      "revId": "e28f0ff7155ba6158f71ce34f579969aef8a494e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97bf008d_782d747c",
+        "filename": "analysis/internal/aip/filter_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-06T07:02:50Z",
+      "side": 1,
+      "message": "nit: This feels like it would be more readable if this were switch statement based on the data type enum. The implication that is currently not obvious to the reader is that absence of nullBool means string.",
+      "revId": "e28f0ff7155ba6158f71ce34f579969aef8a494e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982e81e0_552efd6b",
+        "filename": "analysis/internal/aip/filter_generator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-06T07:02:50Z",
+      "side": 1,
+      "message": "nit: As suggested above, I think it would simplify the code to remove concerns of nullability via a COALESCE Statement and to let this return either \"TRUE\" or \"FALSE\".",
+      "revId": "e28f0ff7155ba6158f71ce34f579969aef8a494e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
