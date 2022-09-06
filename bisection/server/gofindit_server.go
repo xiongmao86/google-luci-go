@@ -17,6 +17,7 @@ package server
 
 import (
 	"context"
+	"sync"
 
 	"go.chromium.org/luci/bisection/compilefailureanalysis/heuristic"
 	gfim "go.chromium.org/luci/bisection/model"
@@ -24,11 +25,22 @@ import (
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/pagination"
+	"go.chromium.org/luci/common/pagination/dscursor"
 	"go.chromium.org/luci/gae/service/datastore"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
+
+var listAnalysesPageTokenVault = dscursor.NewVault([]byte("LUCIBisection.v1.ListAnalyses"))
+
+// Max and default page sizes for ListAnalyses - the proto should be updated
+// to reflect any changes to these values
+var listAnalysesPageSizeLimiter = PageSizeLimiter{
+	Max:     200,
+	Default: 50,
+}
 
 // GoFinditServer implements the proto service GoFinditService.
 type GoFinditServer struct{}
@@ -181,5 +193,101 @@ func validateQueryAnalysisRequest(req *gfipb.QueryAnalysisRequest) error {
 	if req.BuildFailure.GetBbid() == 0 {
 		return status.Errorf(codes.InvalidArgument, "BuildFailure bbid must not be empty")
 	}
+	return nil
+}
+
+// ListAnalyses returns existing analyses
+func (server *GoFinditServer) ListAnalyses(c context.Context, req *gfipb.ListAnalysesRequest) (*gfipb.ListAnalysesResponse, error) {
+	// Validate the request
+	if err := validateListAnalysesRequest(req); err != nil {
+		return nil, err
+	}
+
+	// TODO (aredulla):  implement filtering for ListAnalyses
+	if req.Filter != "" {
+		return nil, status.Errorf(codes.Unimplemented, "ListAnalyses filter is not yet supported")
+	}
+
+	// Decode cursor from page token
+	cursor, err := listAnalysesPageTokenVault.Cursor(c, req.PageToken)
+	switch err {
+	case pagination.ErrInvalidPageToken:
+		return nil, status.Errorf(codes.InvalidArgument, "Invalid page token")
+	case nil:
+		// Continue
+	default:
+		return nil, err
+	}
+
+	// Override the page size if necessary
+	pageSize := int(listAnalysesPageSizeLimiter.Adjust(req.PageSize))
+
+	// Construct the query
+	q := datastore.NewQuery("CompileFailureAnalysis").Order("-create_time").Start(cursor)
+
+	// Query datastore for compile failure analyses
+	compileFailureAnalyses := make([]*gfim.CompileFailureAnalysis, 0, pageSize)
+	var nextCursor datastore.Cursor
+	err = datastore.Run(c, q, func(compileFailureAnalysis *gfim.CompileFailureAnalysis, getCursor datastore.CursorCB) error {
+		compileFailureAnalyses = append(compileFailureAnalyses, compileFailureAnalysis)
+
+		// Check whether the page size limit has been reached
+		if len(compileFailureAnalyses) == pageSize {
+			nextCursor, err = getCursor()
+			if err != nil {
+				return err
+			}
+			return datastore.Stop
+		}
+		return nil
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	// Construct the next page token
+	nextPageToken, err := listAnalysesPageTokenVault.PageToken(c, nextCursor)
+	if err != nil {
+		return nil, err
+	}
+
+	// Get the result for each compile failure analysis
+	var wg sync.WaitGroup
+	count := len(compileFailureAnalyses)
+	analyses := make([]*gfipb.Analysis, count)
+	errs := make([]error, count)
+	for index, compileFailureAnalysis := range compileFailureAnalyses {
+		wg.Add(1)
+		go func(i int, cfa *gfim.CompileFailureAnalysis) {
+			defer wg.Done()
+			analysis, err := GetAnalysisResult(c, cfa)
+			analyses[i] = analysis
+			errs[i] = err
+		}(index, compileFailureAnalysis)
+	}
+	wg.Wait()
+
+	// Check if there were any errors when getting the result
+	// for each compile failure analysis
+	for i, err := range errs {
+		if err != nil {
+			logging.Errorf(c, "Could not get analysis data for analysis %d: %s",
+				compileFailureAnalyses[i].Id, err)
+			return nil, err
+		}
+	}
+
+	res := &gfipb.ListAnalysesResponse{
+		Analyses:      analyses,
+		NextPageToken: nextPageToken,
+	}
+	return res, nil
+}
+
+func validateListAnalysesRequest(req *gfipb.ListAnalysesRequest) error {
+	if req.PageSize < 0 {
+		return status.Errorf(codes.InvalidArgument, "Page size can't be negative")
+	}
+
 	return nil
 }
