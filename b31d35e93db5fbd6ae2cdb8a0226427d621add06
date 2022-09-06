@@ -34,6 +34,24 @@
       "parentUuid": "9923f1f5_d2da7b84",
       "revId": "b31d35e93db5fbd6ae2cdb8a0226427d621add06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5e7504_ee3cb0a4",
+        "filename": "cv/internal/tryjob/update/updater_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-06T21:01:03Z",
+      "side": 1,
+      "message": "Oh, you\u0027re right -- Inside the run package it\u0027s Notifier but in tryjob/update it\u0027s referred to as rmNotifier. Clarifying.",
+      "parentUuid": "ac7b072e_656a89b3",
+      "revId": "b31d35e93db5fbd6ae2cdb8a0226427d621add06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
