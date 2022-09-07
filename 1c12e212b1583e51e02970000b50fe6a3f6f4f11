@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b6a53e3_daec6f5f",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-07T00:53:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfefb1b8_2325e3ff",
+      "range": {
+        "startLine": 38,
+        "startChar": 72,
+        "endLine": 38,
+        "endChar": 73
+      },
+      "revId": "1c12e212b1583e51e02970000b50fe6a3f6f4f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8556984_f72db933",
@@ -196,6 +220,30 @@
       "side": 1,
       "message": "sg. please reset e.stagedMetricReportFns.",
       "parentUuid": "0540d375_01165a22",
+      "range": {
+        "startLine": 392,
+        "startChar": 4,
+        "endLine": 392,
+        "endChar": 27
+      },
+      "revId": "1c12e212b1583e51e02970000b50fe6a3f6f4f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec3af6a_89e03a10",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-07T00:53:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4cf293c_fe3cfde6",
       "range": {
         "startLine": 392,
         "startChar": 4,
