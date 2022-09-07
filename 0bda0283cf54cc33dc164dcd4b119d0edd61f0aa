@@ -62,6 +62,30 @@
       },
       "revId": "0bda0283cf54cc33dc164dcd4b119d0edd61f0aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86317565_b426964e",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-07T03:40:33Z",
+      "side": 1,
+      "message": "\u003e This basically creates data points for each combination of (project, cg, mode)\n\nCan you help me understand more about this statement. I believe I\u0027m simply initializing an empty distribution here and the count of the data point in the distribution is 0. iiuc, this should not be impacting percentile computation right?",
+      "parentUuid": "dfeb48a7_f6439933",
+      "range": {
+        "startLine": 153,
+        "startChar": 7,
+        "endLine": 153,
+        "endChar": 95
+      },
+      "revId": "0bda0283cf54cc33dc164dcd4b119d0edd61f0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
