@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2d9fc7_ca367ff3",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-07T01:43:05Z",
+      "side": 0,
+      "message": "Is it intentional to remove this statement in the new patchset? How would `len(exec.Attempts) \u003e 0` at L397 (in the new patchset) be true?",
+      "range": {
+        "startLine": 370,
+        "startChar": 3,
+        "endLine": 370,
+        "endChar": 49
+      },
+      "revId": "a051e4290375e8515895532b9ba1bf529f9cb846",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
