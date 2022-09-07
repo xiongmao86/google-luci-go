@@ -39,6 +39,30 @@
       },
       "revId": "19a466a31a62821a5fffb833bb31e924fecc72e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67567516_04b31a84",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-07T20:08:23Z",
+      "side": 1,
+      "message": "My thinking is this metrics reflects the number of Runs that have transitioned to the given state (i.e. created, started, ended). If a Run has transitioned to created state then directly to ended state, both metrics should be incremented, because those are actual Runs that have been ended. In other world, you do want the result of the CV API for \"give me all the Runs in this interval\" to be in sync with the metrics. I believe buildbucket also chooses the same route (created/started/completed).\n\nHowever, I think what we should do is to minimize the number of Run created but not started by moving the acl check and all other checks more upfront (meaning even before the Run creation). If you think of creating a Run via an API call, if the caller or CL owner doesn\u0027t have the access to create the Run, the API should reject it right away rather than accept the creation and then end the Run immediately. In that case, we should experience any confusion like you mentioned before. WDYT?",
+      "parentUuid": "fae736b8_fcabb9fb",
+      "range": {
+        "startLine": 104,
+        "startChar": 36,
+        "endLine": 105,
+        "endChar": 45
+      },
+      "revId": "19a466a31a62821a5fffb833bb31e924fecc72e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
