@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "0bda0283cf54cc33dc164dcd4b119d0edd61f0aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33575d80_3b3f9a5d",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-07T01:37:09Z",
+      "side": 1,
+      "message": "I think prjcfg should have GetLatestMetas(). Then, this wouldn\u0027t need parallel.WorkPool() and mutex.\n\nThat said, I think it\u0027s also ok to add a TODO.\n// TODO: Add and use GetLatestMetas() instead of parallel.WorkPool() with it. \n\nMaybe, this can be a polish day work for next week. 😊",
+      "range": {
+        "startLine": 126,
+        "startChar": 7,
+        "endLine": 126,
+        "endChar": 26
+      },
+      "revId": "0bda0283cf54cc33dc164dcd4b119d0edd61f0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfeb48a7_f6439933",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-07T01:37:09Z",
+      "side": 1,
+      "message": "I\u0027m not sure about the implication of this default statement.\n\nThis basically creates data points for each combination of (project, cg, mode). Let\u0027s say that a Percentile is computed across all the cg and mode. Then, the default data points will be counted in the percentile computation and will effectively lift up all the real values to an upper percentile bucket.\n\nIf the intention was to provide a default value for a *given percentile*, then it should be done by Join() with a presence metric, like https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/metrics/public.go;l\u003d159\n\nFor example, let\u0027s say that you want to construct a graph computing P50 per projects. Then, the query should be like below\n\n```\np50_dur \u003d Fetch(metric\u003d\u0027.../runs/active/duration\u0027) | Rate() | Percentile(50) | GroupBy(group_by\u003d[\"project\"])\nprojects \u003d Fetch(metric\u003d\u0027.../config_group/presence\u0027) | Window(Align()) | GroupBy(group_by\u003d[\"project\"])\n\n# With left_default\u003d0, the P50 of a given project will be rendered as 0\n# while there was no active run at all.\n(p50_dur, projects) | Join(left_default\u003d0)\n```",
+      "range": {
+        "startLine": 153,
+        "startChar": 7,
+        "endLine": 153,
+        "endChar": 95
+      },
+      "revId": "0bda0283cf54cc33dc164dcd4b119d0edd61f0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
