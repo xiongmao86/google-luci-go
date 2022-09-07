@@ -22,6 +22,30 @@
       },
       "revId": "d09ed89cd8d7005cae6cf37bcf2962651adf3241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4145b724_38e9b329",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-07T21:40:44Z",
+      "side": 1,
+      "message": "but it wouldn\u0027t change the length of the `commonFields` slice right? actually, let me just make it clearer by having another slice.",
+      "parentUuid": "f72da089_b428fbfb",
+      "range": {
+        "startLine": 102,
+        "startChar": 40,
+        "endLine": 102,
+        "endChar": 46
+      },
+      "revId": "d09ed89cd8d7005cae6cf37bcf2962651adf3241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
