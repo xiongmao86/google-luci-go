@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4614365b_e95dcaaf",
+        "filename": "cv/internal/aggrmetrics/runs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-07T17:26:11Z",
+      "side": 1,
+      "message": "Good point. Added a TODO for polish day;",
+      "parentUuid": "33575d80_3b3f9a5d",
+      "range": {
+        "startLine": 126,
+        "startChar": 7,
+        "endLine": 126,
+        "endChar": 26
+      },
+      "revId": "0bda0283cf54cc33dc164dcd4b119d0edd61f0aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfeb48a7_f6439933",
