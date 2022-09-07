@@ -16,6 +16,46 @@
       "message": "I added the test after all, then I lost you CR+1... Could you take another look?",
       "revId": "5c5a458214406ddffdb3044c4068b71d23dc3bed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d965cc1c_eaadbeab",
+        "filename": "common/sync/dispatcher/channel_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-07T22:28:07Z",
+      "side": 1,
+      "message": "why was it missing before, was it intentional?",
+      "range": {
+        "startLine": 674,
+        "startChar": 0,
+        "endLine": 674,
+        "endChar": 13
+      },
+      "revId": "5c5a458214406ddffdb3044c4068b71d23dc3bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0fab3d_549cc231",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-07T22:28:07Z",
+      "side": 1,
+      "message": "should happen outside goroutine. This goroutine could race with writes to state.closed.\n\nI think this should also avoid changing lastSend? maybe move to right after `// No more batches` and change to break? Would it still need to cancel res in that case?",
+      "revId": "5c5a458214406ddffdb3044c4068b71d23dc3bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
