@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// tjupdate updates the Tryjob entity by querying backend system.
+// tjupdate updates the Tryjob entity by querying the backend system.
 package tjupdate
 
 import (
@@ -44,7 +44,7 @@ type updaterBackend interface {
 	Update(ctx context.Context, saved *tryjob.Tryjob) (tryjob.Status, *tryjob.Result, error)
 }
 
-// rmNotifier abstracts out Run Manager notifier.
+// rmNotifier abstracts out the Run Manager's Notifier.
 type rmNotifier interface {
 	NotifyTryjobsUpdated(context.Context, common.RunID, *tryjob.TryjobUpdatedEvents) error
 }
@@ -59,7 +59,7 @@ type Updater struct {
 
 // NewUpdater creates a new Updater.
 //
-// Starts without backends, but they should be added via RegisterBackend().
+// Starts without backends; they should be added via RegisterBackend().
 func NewUpdater(tn *tryjob.Notifier, rm rmNotifier) *Updater {
 	u := &Updater{
 		rmNotifier: rm,
@@ -87,6 +87,10 @@ func (u *Updater) RegisterBackend(b updaterBackend) {
 	u.backends[kind] = b
 }
 
+// handleTask handles an UpdateTryjobTask.
+//
+// This task involves checking the status of a Tryjob and updating its
+// Datastore entity, and notifying Runs which care about this Tryjob.
 func (u *Updater) handleTask(ctx context.Context, task *tryjob.UpdateTryjobTask) error {
 	tj := &tryjob.Tryjob{ID: common.TryjobID(task.Id)}
 	switch {
@@ -166,7 +170,7 @@ func (u *Updater) handleTask(ctx context.Context, task *tryjob.UpdateTryjobTask)
 	case innerErr != nil:
 		return innerErr
 	case err != nil:
-		return errors.Annotate(err, "failed to commit transaction updating tryjob %v", tj.ExternalID).Tag(transient.Tag).Err()
+		return errors.Annotate(err, "failed to commit transaction updating Tryjob %v", tj.ExternalID).Tag(transient.Tag).Err()
 	}
 	return nil
 }
