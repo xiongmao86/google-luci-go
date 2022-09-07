@@ -46,6 +46,30 @@
       },
       "revId": "d09ed89cd8d7005cae6cf37bcf2962651adf3241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6be371d7_6760fbd3",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-07T21:52:28Z",
+      "side": 1,
+      "message": "ah right; I think I previously left the same comment and you gave me the same response. 😂 Each var would point the same slice with different length. I\u0027m sorry for an incorrect comment.",
+      "parentUuid": "4145b724_38e9b329",
+      "range": {
+        "startLine": 102,
+        "startChar": 40,
+        "endLine": 102,
+        "endChar": 46
+      },
+      "revId": "d09ed89cd8d7005cae6cf37bcf2962651adf3241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
