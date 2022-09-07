@@ -318,6 +318,7 @@ message Verifiers {
   Fake fake = 5;
 
 
+  // Next tag: 6.
   message GerritCQAbility {
     // Required. List of chrome-infra-auth groups, whose members are authorized
     // to trigger full CQ runs.
@@ -331,6 +332,14 @@ message Verifiers {
     //
     // Typically, such groups are named "project-<name>-tryjob-access".
     repeated string dry_run_access_list = 2;
+
+    // Only required for setting auto-triggered runs on new patchset upload.
+    //
+    // If CV is notified about a new patchset uploaded to a CL in a monitored
+    // gerrit project, and the owner of the CL is in this list, and at least one
+    // builder has been configured to run tryjobs on new patchset uploads (using
+    // the `run.NewPatchsetRun` mode), then CV will create a NewPatchsetRun.
+    repeated string new_patchset_run_access_list = 5;
 
     // Optional. allow_submit_with_open_deps controls how CQ full run behaves
     // when current Gerrit CL has open dependencies (not yet submitted CLs on
