@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d942cf4c_0d25b1b7",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-07T23:12:32Z",
+      "side": 1,
+      "message": "Is this accurate? Let me know if anything should be added/changed.",
+      "revId": "d4065a7437175016de2b749d0e4fa0a95e7ea028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a95b1c0_44dbd94c",
+        "filename": "cv/internal/tryjob/execute/launch.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-07T23:12:32Z",
+      "side": 1,
+      "message": "Is this accurate? (Is it worth noting when/how this kind of thing might happen, if we know?)",
+      "revId": "d4065a7437175016de2b749d0e4fa0a95e7ea028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b768d1c_b6dad290",
+        "filename": "cv/internal/tryjob/execute/reuse_backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-07T23:12:32Z",
+      "side": 1,
+      "message": "Is this accurate?",
+      "revId": "d4065a7437175016de2b749d0e4fa0a95e7ea028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc8e234_367fcef6",
+        "filename": "cv/internal/tryjob/execute/reuse_internal.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-07T23:12:32Z",
+      "side": 1,
+      "message": "Is this accurate?",
+      "range": {
+        "startLine": 31,
+        "startChar": 25,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "d4065a7437175016de2b749d0e4fa0a95e7ea028",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
