@@ -63,6 +63,30 @@
       },
       "revId": "19a466a31a62821a5fffb833bb31e924fecc72e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63444057_b118f8fe",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-07T21:10:38Z",
+      "side": 1,
+      "message": "\u003e\u003e If a Run has transitioned to created state then directly to ended state, both metrics should be incremented, \nI\u0027m convinced. It makes sense to me.\n\n\u003e\u003e In that case, we should experience any confusion like you mentioned before. WDYT?\nYes, you are right. WDYT of adding FIELDS[\"metric:was_started\"] in \"runs/ended\", then? Whoever fetches data from \"runs/ended\" would be able to see the field, and wonder about it. I think the field name is clear enough such that people would understand the meaning of the field easily.\n\nThe field can be useful to see how many Runs are actually failing to start. It is not expected to happen very often. People can filter on the field to count # of Runs stared and ended, too.",
+      "parentUuid": "67567516_04b31a84",
+      "range": {
+        "startLine": 104,
+        "startChar": 36,
+        "endLine": 105,
+        "endChar": 45
+      },
+      "revId": "19a466a31a62821a5fffb833bb31e924fecc72e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
