@@ -17,13 +17,60 @@ package rpc
 import (
 	"context"
 
+	"google.golang.org/grpc/codes"
+
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
 
 	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
+var (
+	// updateTaskStatuses is a set of task statuses supported by UpdateBuildTask RPC.
+	updateTaskStatuses = map[pb.Status]struct{}{
+		pb.Status_STARTED:       {},
+		pb.Status_SUCCESS:       {},
+		pb.Status_FAILURE:       {},
+		pb.Status_INFRA_FAILURE: {},
+		pb.Status_CANCELED:      {},
+	}
+)
+
+func validateSummaryHTML(html string) error {
+	htmlInKb := float64(len(html) / 1024)
+	// This is limited to 10KB (binary PB + gzip(5))
+	if htmlInKb > 10 {
+		return errors.Reason("task.summaryHtml is greater than 10 kb").Err()
+	}
+	return nil
+}
+
+func validateTaskUpdate(ctx context.Context, req *pb.UpdateBuildTaskRequest) error {
+	if req.GetTask().GetId().GetId() == "" {
+		return errors.Reason("task.id: required").Err()
+	}
+	if _, ok := updateTaskStatuses[req.Task.Status]; !ok {
+		return errors.Reason("build.status: invalid status %s for UpdateBuildTask", req.Task.Status).Err()
+	}
+	if err := validateSummaryHTML(req.Task.GetSummaryHtml()); err != nil {
+		return errors.Annotate(err, "task.SummaryHtml was invalid for task").Err()
+	}
+	if req.Task.StatusDetails != nil {
+		if req.Task.StatusDetails.GetResourceExhaustion() == nil {
+			return errors.Reason("task.status_details.resource_exhaustion: value is not set; if necessary, use null_value instead").Err()
+		}
+		if req.Task.StatusDetails.GetTimeout() == nil {
+			return errors.Reason("task.status_details.timeout: value is not set; if necessary, use null_value instead").Err()
+		}
+	}
+	return nil
+}
+
 func (*Builds) UpdateBuildTask(ctx context.Context, req *pb.UpdateBuildTaskRequest) (*pb.Task, error) {
+	if err := validateTaskUpdate(ctx, req); err != nil {
+		return nil, appstatus.Errorf(codes.InvalidArgument, "%s", err)
+	}
+
 	_, _, err := validateBuildTaskToken(ctx, req.GetBuildId())
 	if err != nil {
 		return nil, appstatus.BadRequest(errors.Annotate(err, "invalid build").Err())

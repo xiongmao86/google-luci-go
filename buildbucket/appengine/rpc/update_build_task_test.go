@@ -37,16 +37,94 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
+func TestValidateTaskUpdate(t *testing.T) {
+	t.Parallel()
+
+	Convey("ValidateTaskUpdate", t, func() {
+		ctx := memory.Use(context.Background())
+
+		Convey("is valid task", func() {
+			req := &pb.UpdateBuildTaskRequest{
+				BuildId: "1",
+				Task: &pb.Task{
+					Status: pb.Status_STARTED,
+					Id: &pb.TaskID{
+						Id:     "one",
+						Target: "swarming",
+					},
+				},
+			}
+			So(validateTaskUpdate(ctx, req), ShouldBeNil)
+		})
+		Convey("is invalid html", func() {
+			a := []rune("a")
+			testHTML := make([]rune, 100000)
+			for i := range testHTML {
+				testHTML[i] = a[0]
+			}
+			req := &pb.UpdateBuildTaskRequest{
+				BuildId: "1",
+				Task: &pb.Task{
+					SummaryHtml: string(testHTML),
+					Status:      pb.Status_STARTED,
+					Id: &pb.TaskID{
+						Id:     "one",
+						Target: "swarming",
+					},
+				},
+			}
+			So(validateTaskUpdate(ctx, req), ShouldBeError)
+		})
+		Convey("is invalid task status", func() {
+			req := &pb.UpdateBuildTaskRequest{
+				BuildId: "1",
+				Task: &pb.Task{
+					Status: pb.Status_SCHEDULED,
+					Id: &pb.TaskID{
+						Id:     "one",
+						Target: "swarming",
+					},
+				},
+			}
+			So(validateTaskUpdate(ctx, req), ShouldBeError)
+		})
+		Convey("is invalid task status_details", func() {
+			req := &pb.UpdateBuildTaskRequest{
+				BuildId: "1",
+				Task: &pb.Task{
+					Status: pb.Status_SCHEDULED,
+					StatusDetails: &pb.StatusDetails{
+						ResourceExhaustion: &pb.StatusDetails_ResourceExhaustion{},
+						Timeout:            &pb.StatusDetails_Timeout{},
+					},
+					Id: &pb.TaskID{
+						Id:     "one",
+						Target: "swarming",
+					},
+				},
+			}
+			So(validateTaskUpdate(ctx, req), ShouldBeError)
+		})
+	})
+}
+
 func TestUpdateBuildTask(t *testing.T) {
 	t.Parallel()
 
-	tk, _ := buildtoken.GenerateToken(1, pb.TokenBody_TASK)
+	var tk string
+
+	updateContextForNewBuildToken := func(ctx context.Context, buildID int64) (string, context.Context) {
+		newToken, _ := buildtoken.GenerateToken(buildID, pb.TokenBody_TASK)
+		ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketBackendTokenHeader, newToken))
+		return newToken, ctx
+	}
 
 	Convey("UpdateBuildTask", t, func() {
+
 		srv := &Builds{}
 		ctx := memory.Use(context.Background())
 		ctx = metrics.WithServiceInfo(ctx, "svc", "job", "ins")
-		ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketBackendTokenHeader, tk))
+		tk, ctx = updateContextForNewBuildToken(ctx, 1)
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
 		ctx, _ = tsmon.WithDummyInMemory(ctx)
@@ -95,14 +173,26 @@ func TestUpdateBuildTask(t *testing.T) {
 			Convey("buildID matches token", func() {
 				req := &pb.UpdateBuildTaskRequest{
 					BuildId: "1",
-					Task:    &pb.Task{},
+					Task: &pb.Task{
+						Status: pb.Status_STARTED,
+						Id: &pb.TaskID{
+							Id:     "one",
+							Target: "swarming",
+						},
+					},
 				}
 				So(updateBuildTask(ctx, req), ShouldBeRPCOK)
 			})
 			Convey("buildID does not match token", func() {
 				req := &pb.UpdateBuildTaskRequest{
-					BuildId: "one",
-					Task:    &pb.Task{},
+					BuildId: "2",
+					Task: &pb.Task{
+						Status: pb.Status_STARTED,
+						Id: &pb.TaskID{
+							Id:     "two",
+							Target: "swarming",
+						},
+					},
 				}
 				So(updateBuildTask(ctx, req), ShouldBeRPCUnknown)
 			})
