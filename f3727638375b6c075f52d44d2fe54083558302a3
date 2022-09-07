@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "989e0751_84eddce0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-07T16:27:13Z",
+      "side": 1,
+      "message": "if?",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "f3727638375b6c075f52d44d2fe54083558302a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "477550f4_7ba4f43f",
@@ -14,6 +37,40 @@
       "writtenOn": "2022-09-06T21:18:09Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "f3727638375b6c075f52d44d2fe54083558302a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72bea97b_878bf164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-07T16:27:13Z",
+      "side": 1,
+      "message": "Good find! Can you add a test for this?",
+      "revId": "f3727638375b6c075f52d44d2fe54083558302a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46723f87_db80498f",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-07T16:27:13Z",
+      "side": 1,
+      "message": "I would pull out nextSend assignment and zero check like\n\n```\nif nextSend :\u003d state.buf.NextSendTime(); !nextSend.IsZero() {\n  if nextSend.After(now) {\n    ...\n  } else {\n    nextSendReached \u003d true\n  }\n}\n```\n\nReading this change right now, maybe we should make resetDuration a pointer to distinguish \"unset\" from \"0\"? I think that\u0027s where the bug came from in the code below (i.e. \"resetDuration \u003d\u003d 0\")",
       "revId": "f3727638375b6c075f52d44d2fe54083558302a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
