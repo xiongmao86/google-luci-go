@@ -16,6 +16,24 @@
       "message": "LGTM, but I think it\u0027s better to split the work into two different Aggregators.\n\nThis aggregator defines an error condition for maxRuns. If # of pending/active runs goes above the limit, it returns the error. If two different jobs - calculating active and pending jobs - are computed and reported by a separate aggregator, having an error condition on one wouldn\u0027t affect the other.",
       "revId": "8561ce76e74d33317a300bd715bf735adac11af0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af99e729_c071d2a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-07T22:28:58Z",
+      "side": 1,
+      "message": "oh sorry, I missed this comment. This is a good point and I will follow up on that. I think I\u0027d better load all the config in advance so that all aggregator can share instead of loading the config over and over again in aggregator.",
+      "parentUuid": "6a16e382_1e585d3a",
+      "revId": "8561ce76e74d33317a300bd715bf735adac11af0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
