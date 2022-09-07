@@ -87,6 +87,30 @@
       },
       "revId": "19a466a31a62821a5fffb833bb31e924fecc72e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6e3d53_1d94f75f",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-07T21:28:52Z",
+      "side": 1,
+      "message": "\u003e Yes, you are right. WDYT of adding FIELDS[\"metric:was_started\"] in \"runs/ended\", then? Whoever fetches data from \"runs/ended\" would be able to see the field, and wonder about it. I think the field name is clear enough such that people would understand the meaning of the field easily.\n\ngood idea. Added but with metric name `successfully_started`. PTAL",
+      "parentUuid": "63444057_b118f8fe",
+      "range": {
+        "startLine": 104,
+        "startChar": 36,
+        "endLine": 105,
+        "endChar": 45
+      },
+      "revId": "19a466a31a62821a5fffb833bb31e924fecc72e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
