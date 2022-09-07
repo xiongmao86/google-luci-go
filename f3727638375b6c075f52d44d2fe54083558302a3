@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5d5b75ef_8836cde2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-07T18:46:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "989e0751_84eddce0",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "f3727638375b6c075f52d44d2fe54083558302a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "477550f4_7ba4f43f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a072df45_cd3dc33f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-07T18:46:46Z",
+      "side": 1,
+      "message": "I need a bit more time to add a proper test for this (I need to check the time reset time). So I will do that in a follow-up CL.",
+      "parentUuid": "72bea97b_878bf164",
+      "revId": "f3727638375b6c075f52d44d2fe54083558302a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46723f87_db80498f",
@@ -71,6 +113,24 @@
       "writtenOn": "2022-09-07T16:27:13Z",
       "side": 1,
       "message": "I would pull out nextSend assignment and zero check like\n\n```\nif nextSend :\u003d state.buf.NextSendTime(); !nextSend.IsZero() {\n  if nextSend.After(now) {\n    ...\n  } else {\n    nextSendReached \u003d true\n  }\n}\n```\n\nReading this change right now, maybe we should make resetDuration a pointer to distinguish \"unset\" from \"0\"? I think that\u0027s where the bug came from in the code below (i.e. \"resetDuration \u003d\u003d 0\")",
+      "revId": "f3727638375b6c075f52d44d2fe54083558302a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e1595f_7d25a413",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-07T18:46:46Z",
+      "side": 1,
+      "message": "Done.\n\nI kept the nextSendReached bool though. I think that should make the code easier to read than making resetDuration a pointer.",
+      "parentUuid": "46723f87_db80498f",
       "revId": "f3727638375b6c075f52d44d2fe54083558302a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
