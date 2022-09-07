@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d646da0d_e8b8c74c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-07T19:16:00Z",
+      "side": 1,
+      "message": "Code LGTM, but left a question about how users may think of what ended run means.",
+      "revId": "19a466a31a62821a5fffb833bb31e924fecc72e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae736b8_fcabb9fb",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-07T19:16:00Z",
+      "side": 1,
+      "message": "I agree with your reasoning here for excluding the duration, but it reminds me that some engineers use DistributionCount() over the duration metric, instead of querying the count metric, assuming that a completion event is always reported to both duration and completion metrics.\n\ne.g.,\nFetch(\"../http/duration\") | DistributionCount() | Rate()\nvs\nFetch(\"../http/completed\") | Rate()\n\nAlso, it may look confusing that \"runs/started\" and \"runs/ended\" report a different number of runs. For example, let\u0027s say that CV created 10 runs, but they all failed to start.\n- \"runs/started\" reports 0 runs, because it only reports successfully started runs.\n- \"runs/ended\" reports 10 runs, because it reports the Runs that didn\u0027t start.\n- \"runs/duration\" reports 0 samples, because it only includes the Runs that were started successfully.\n\nBecause we have \"runs/created\", we may consider to exclude such Runs that couldn\u0027t start in \"runs/ended\u0027, too. WDYT? This is much about how people thinks runs/ended should include. i.e., a run didn\u0027t start. Is it considered as ended?",
+      "range": {
+        "startLine": 104,
+        "startChar": 36,
+        "endLine": 105,
+        "endChar": 45
+      },
+      "revId": "19a466a31a62821a5fffb833bb31e924fecc72e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
