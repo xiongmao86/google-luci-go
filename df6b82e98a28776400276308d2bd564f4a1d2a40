@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f0abff_149d020b",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1407840
+      },
+      "writtenOn": "2022-09-07T22:08:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfd38b9c_2e835f8e",
+      "range": {
+        "startLine": 599,
+        "startChar": 23,
+        "endLine": 599,
+        "endChar": 38
+      },
+      "revId": "df6b82e98a28776400276308d2bd564f4a1d2a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cd52cf2_8f19da22",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-07T21:56:10Z",
       "side": 1,
       "message": "please run go fmt",
+      "range": {
+        "startLine": 614,
+        "startChar": 14,
+        "endLine": 614,
+        "endChar": 16
+      },
+      "revId": "df6b82e98a28776400276308d2bd564f4a1d2a40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e826614_be9c9cd8",
+        "filename": "auth/client/authcli/authcli.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1407840
+      },
+      "writtenOn": "2022-09-07T22:08:24Z",
+      "side": 1,
+      "message": "Done, but this is still double tabs. The alignment looks off in Gerrit, but is aligned well in other editors.",
+      "parentUuid": "2cd52cf2_8f19da22",
       "range": {
         "startLine": 614,
         "startChar": 14,
