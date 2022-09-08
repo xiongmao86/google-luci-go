@@ -62,6 +62,30 @@
       },
       "revId": "2eb4d0ef6199d75a7ba2ee59b4c5bebfb4947904",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e64118d4_224a2b7d",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-08T22:58:02Z",
+      "side": 1,
+      "message": "Scratch this comment. Discussed offline, the intention is to capture all the error instead of exiting early when the first error is detected.",
+      "parentUuid": "11f06f82_da81c559",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 92
+      },
+      "revId": "2eb4d0ef6199d75a7ba2ee59b4c5bebfb4947904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
