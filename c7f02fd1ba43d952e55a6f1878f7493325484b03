@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b2cae61_e9186827",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-08T00:47:38Z",
+      "side": 1,
+      "message": "I think you could directly use https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/common.pb.go;l\u003d74;drc\u003d5ed3d5ef70990916f37b8e1bf5f5a2b4cddaeaac If you want to check if the status is valid (we use that to check step.Status in UpdateBuild). This will save us effort if we add new status later.\n\nSome status may be not allowed for tasks, like Status_ENDED_MASK or Status_STATUS_UNSPECIFIED, so you may want to check those specifically.",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "c7f02fd1ba43d952e55a6f1878f7493325484b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fc02f79_e2775251",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-08T00:47:38Z",
+      "side": 1,
+      "message": "According to proto, task.Details has this size limit, not summaryHtml?",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 49
+      },
+      "revId": "c7f02fd1ba43d952e55a6f1878f7493325484b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10d6faec_f46ee136",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-08T00:47:38Z",
+      "side": 1,
+      "message": "nit: duplicated with L56",
+      "range": {
+        "startLine": 43,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "c7f02fd1ba43d952e55a6f1878f7493325484b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0fdb5cc_c86368c4",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-08T00:47:38Z",
+      "side": 1,
+      "message": "Should also check that build_id and task are provided (since they are required).\n\nTo do that:\n\nif procRes :\u003d protowalk.Fields(req, \u0026protowalk.RequiredProcessor{}); procRes !\u003d nil {\n\t\tif resStrs :\u003d procRes.Strings(); len(resStrs) \u003e 0 {\n\t\t\treturn nil, errors.Reason(strings.Join(resStrs, \". \")).Err()\n\t\t}\n\t}",
+      "revId": "c7f02fd1ba43d952e55a6f1878f7493325484b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f192a10f_db141890",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-08T00:47:38Z",
+      "side": 1,
+      "message": "nit: Name it validateUpdateBuildTask?",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "c7f02fd1ba43d952e55a6f1878f7493325484b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a78761ca_7520b6ec",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-08T00:47:38Z",
+      "side": 1,
+      "message": "nit: this part can also be dropped.",
+      "range": {
+        "startLine": 56,
+        "startChar": 47,
+        "endLine": 56,
+        "endChar": 68
+      },
+      "revId": "c7f02fd1ba43d952e55a6f1878f7493325484b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f34d8d3_6dcdd6ce",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-08T00:47:38Z",
+      "side": 1,
+      "message": "I think these fields could be nil?",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "c7f02fd1ba43d952e55a6f1878f7493325484b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
