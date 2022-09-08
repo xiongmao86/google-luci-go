@@ -16,6 +16,108 @@
       "message": "Example list of analyses: https://11950-a051e42-aredul-bisection-ui-list-a-dot-chops-gofindit-dev.appspot.com/",
       "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae57c3be_63c1af3e",
+        "filename": "bisection/frontend/ui/src/components/analyses_table/analyses_table.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-08T07:22:19Z",
+      "side": 1,
+      "message": "nit: for CSS classes prefer `dash-case`",
+      "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee8d40c0_8ad46361",
+        "filename": "bisection/frontend/ui/src/components/no_data_message_row/no_data_message_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-08T07:22:19Z",
+      "side": 1,
+      "message": "this seems to be quite small of a component to warrant it\u0027s own separate file.",
+      "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1df94e5_107daaee",
+        "filename": "bisection/frontend/ui/src/components/suspects_overview/suspects_overview.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-08T07:22:19Z",
+      "side": 1,
+      "message": "components should not be used as functions, use `\u003cNoDataMessageRow .../\u003e` form",
+      "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf91c70b_df60b1f6",
+        "filename": "bisection/frontend/ui/src/tools/link_constructors.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-08T07:22:19Z",
+      "side": 1,
+      "message": "Also is this function used in more that one place? consider the time being saved by externalizing this function as opposed to having just:\n```ts\n\u003cLink to\u003d{`/analysis/b/${buildID}`}\u003e {buildId} \u003c/Link\u003e\n```",
+      "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f423c88_5cda295d",
+        "filename": "bisection/frontend/ui/src/tools/link_constructors.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-08T07:22:19Z",
+      "side": 1,
+      "message": "where does that link go? is it in the same app or a separate app? if so then you should use a `Route` to get to this page and a `Link` component from React Router, rather than a regular `href` link.",
+      "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f444727f_989f559c",
+        "filename": "bisection/frontend/ui/src/tools/timestamp.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-08T07:22:19Z",
+      "side": 1,
+      "message": "you should name this file as something more descriptive, such as `timestampFormatter`",
+      "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
