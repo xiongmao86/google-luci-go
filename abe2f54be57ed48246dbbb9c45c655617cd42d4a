@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eb89325_a3157d01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-08T17:59:01Z",
+      "side": 1,
+      "message": "Most of the time, I expect that the ",
+      "revId": "abe2f54be57ed48246dbbb9c45c655617cd42d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eac57f9_2a6aff7c",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-08T17:59:01Z",
+      "side": 1,
+      "message": "Out of curiosity, was 4 used before then removed?",
+      "revId": "abe2f54be57ed48246dbbb9c45c655617cd42d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce8e8b61_e3f92494",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-08T17:59:01Z",
+      "side": 1,
+      "message": "Nit: capitalize Gerrit",
+      "range": {
+        "startLine": 339,
+        "startChar": 7,
+        "endLine": 339,
+        "endChar": 8
+      },
+      "revId": "abe2f54be57ed48246dbbb9c45c655617cd42d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0641fa78_d0fcd55f",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-08T17:59:01Z",
+      "side": 1,
+      "message": "Just a thought:\n\nMost of the time, I expect that the new patchset access list may be the same as the dry run access list (e.g. \"...-tryjob-access\").\n\nThe reason is that the security risks are basically the same, as both dry runs and new patchset runs trigger tryjobs that execute code, but don\u0027t land anything.\n\nWith this in mind, what should the behavior be if if dry_run_access_list is specified but new_patchset_run_access_list is not? Disallow all new patchset runs until a value is specified in config?",
+      "revId": "abe2f54be57ed48246dbbb9c45c655617cd42d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
