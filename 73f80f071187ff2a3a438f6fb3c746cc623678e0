@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f665e23_24c67f31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-08T19:09:39Z",
+      "side": 1,
+      "message": "Thank you for adding those comments",
+      "revId": "73f80f071187ff2a3a438f6fb3c746cc623678e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9a4aa5_9c78013b",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-08T19:09:39Z",
+      "side": 1,
+      "message": "I\u0027d say `updates the ExecutionState given the latest Tryjobs and computes the next step if any`.",
+      "range": {
+        "startLine": 196,
+        "startChar": 24,
+        "endLine": 196,
+        "endChar": 79
+      },
+      "revId": "73f80f071187ff2a3a438f6fb3c746cc623678e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7155d4c9_e951417b",
+        "filename": "cv/internal/tryjob/execute/execute.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-08T19:09:39Z",
+      "side": 1,
+      "message": "I feel like this is too tightly coupled with the implementation. I\u0027d rephrase to following instead:\n\n```\nReturns a ExecutionState with failed status and empty plan if any critical Tryjob(s) have failed and can not be retried.\nReturns a ExecutionState with succeeded status and empty plan if all critical Tryjobs have ended successfully.\nReturns a non-empty plan if any Tryjob should be retried.\n```",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 203,
+        "endChar": 68
+      },
+      "revId": "73f80f071187ff2a3a438f6fb3c746cc623678e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fcd5540_83f3c5d8",
+        "filename": "cv/internal/tryjob/execute/reuse_common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-08T19:09:39Z",
+      "side": 1,
+      "message": "isTryjobStale returns",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 10
+      },
+      "revId": "73f80f071187ff2a3a438f6fb3c746cc623678e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea23d6e6_fd40d9aa",
+        "filename": "cv/internal/tryjob/execute/reuse_common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-08T19:09:39Z",
+      "side": 1,
+      "message": "isModeAllowed returns",
+      "range": {
+        "startLine": 100,
+        "startChar": 3,
+        "endLine": 100,
+        "endChar": 10
+      },
+      "revId": "73f80f071187ff2a3a438f6fb3c746cc623678e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fbefeba_c4ed7fc8",
+        "filename": "cv/internal/tryjob/execute/work.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-08T19:09:39Z",
+      "side": 1,
+      "message": "triggers Tryjobs for the given definitions by either reusing existing Tryjobs or launching new one.",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 36,
+        "endChar": 58
+      },
+      "revId": "73f80f071187ff2a3a438f6fb3c746cc623678e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eff3d2a_093e1fd1",
+        "filename": "cv/internal/tryjob/execute/work.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-08T19:09:39Z",
+      "side": 1,
+      "message": "reuse is not mentioned? it basically does what the comment for worker says.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 38
+      },
+      "revId": "73f80f071187ff2a3a438f6fb3c746cc623678e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7687b9d_308845ba",
+        "filename": "cv/internal/tryjob/execution.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-08T19:09:39Z",
+      "side": 1,
+      "message": "Del",
+      "range": {
+        "startLine": 31,
+        "startChar": 29,
+        "endLine": 31,
+        "endChar": 44
+      },
+      "revId": "73f80f071187ff2a3a438f6fb3c746cc623678e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b482e08_5ca85a0e",
+        "filename": "cv/internal/tryjob/update/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-08T19:09:39Z",
+      "side": 1,
+      "message": "nit: move to a new paragraph.",
+      "range": {
+        "startLine": 15,
+        "startChar": 73,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "73f80f071187ff2a3a438f6fb3c746cc623678e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
