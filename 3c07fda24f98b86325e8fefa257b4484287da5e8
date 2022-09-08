@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cce681cd_f70336d5",
+        "filename": "bisection/frontend/ui/src/components/analyses_table/analyses_table.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-08T08:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae57c3be_63c1af3e",
+      "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee8d40c0_8ad46361",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-09-08T07:22:19Z",
       "side": 1,
       "message": "this seems to be quite small of a component to warrant it\u0027s own separate file.",
+      "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a67fa037_9f938af1",
+        "filename": "bisection/frontend/ui/src/components/no_data_message_row/no_data_message_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-08T08:51:57Z",
+      "side": 1,
+      "message": "It\u0027s small, but used in both the list of analyses, and the heuristic analysis results table. It might also be used in the nth section and culprit verification results tables, if there is no data.",
+      "parentUuid": "ee8d40c0_8ad46361",
       "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8732fbf0_ff831eb9",
+        "filename": "bisection/frontend/ui/src/components/suspects_overview/suspects_overview.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-08T08:51:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1df94e5_107daaee",
+      "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf91c70b_df60b1f6",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-09-08T07:22:19Z",
       "side": 1,
       "message": "Also is this function used in more that one place? consider the time being saved by externalizing this function as opposed to having just:\n```ts\n\u003cLink to\u003d{`/analysis/b/${buildID}`}\u003e {buildId} \u003c/Link\u003e\n```",
+      "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91975bfb_e1c0d9ba",
+        "filename": "bisection/frontend/ui/src/tools/link_constructors.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-08T08:51:57Z",
+      "side": 1,
+      "message": "Done, I do believe it will be just in this table (to link to an analysis).",
+      "parentUuid": "cf91c70b_df60b1f6",
       "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2272531_dc3530bf",
+        "filename": "bisection/frontend/ui/src/tools/link_constructors.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-08T08:51:57Z",
+      "side": 1,
+      "message": "Done.\n\nSame app. I have switched to use the MUI `Link` component with `component\u003d{BrowserLink}`, where `BrowserLink` is `react-router-dom`\u0027s `Link` component.",
+      "parentUuid": "5f423c88_5cda295d",
+      "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f444727f_989f559c",
@@ -116,6 +206,24 @@
       "writtenOn": "2022-09-08T07:22:19Z",
       "side": 1,
       "message": "you should name this file as something more descriptive, such as `timestampFormatter`",
+      "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "118da21f_30012205",
+        "filename": "bisection/frontend/ui/src/tools/timestamp.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-08T08:51:57Z",
+      "side": 1,
+      "message": "Done, renamed to `timestamp_formatter.ts`",
+      "parentUuid": "f444727f_989f559c",
       "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
