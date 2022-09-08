@@ -55,6 +55,42 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "573ebea7_45646815",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-08T23:27:25Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "5d14a7c7_e0d8cadf",
+      "revId": "abe2f54be57ed48246dbbb9c45c655617cd42d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec2a1de_43277050",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-08T23:27:25Z",
+      "side": 1,
+      "message": "Good catch! Done.",
+      "parentUuid": "78c86300_c521aefd",
+      "revId": "abe2f54be57ed48246dbbb9c45c655617cd42d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5eac57f9_2a6aff7c",
         "filename": "cv/api/config/v2/config.proto",
         "patchSetId": 3
@@ -66,6 +102,24 @@
       "writtenOn": "2022-09-08T17:59:01Z",
       "side": 1,
       "message": "Out of curiosity, was 4 used before then removed?",
+      "revId": "abe2f54be57ed48246dbbb9c45c655617cd42d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dbb3fc4_fcfc90c1",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-08T23:27:25Z",
+      "side": 1,
+      "message": "I don\u0027t know when it was removed, but it seems when you moved this proto it in https://crrev.com/c/2343211, it existed: https://chromium.googlesource.com/infra/luci/luci-go/+/fc7c13ed4bb5d6244b6dada327722ff6aa63ba5c/cv/api/config/v2/cq.proto#308",
+      "parentUuid": "5eac57f9_2a6aff7c",
       "revId": "abe2f54be57ed48246dbbb9c45c655617cd42d4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +137,30 @@
       "writtenOn": "2022-09-08T17:59:01Z",
       "side": 1,
       "message": "Nit: capitalize Gerrit",
+      "range": {
+        "startLine": 339,
+        "startChar": 7,
+        "endLine": 339,
+        "endChar": 8
+      },
+      "revId": "abe2f54be57ed48246dbbb9c45c655617cd42d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a31c15d2_71dbaa48",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-08T23:27:25Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ce8e8b61_e3f92494",
       "range": {
         "startLine": 339,
         "startChar": 7,
@@ -118,6 +196,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c01c995c_061f8c36",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-08T23:27:25Z",
+      "side": 1,
+      "message": "Is it clearer now?",
+      "parentUuid": "81fdacf9_79f2db99",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 76
+      },
+      "revId": "abe2f54be57ed48246dbbb9c45c655617cd42d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0641fa78_d0fcd55f",
         "filename": "cv/api/config/v2/config.proto",
         "patchSetId": 3
@@ -129,6 +231,24 @@
       "writtenOn": "2022-09-08T17:59:01Z",
       "side": 1,
       "message": "Just a thought:\n\nMost of the time, I expect that the new patchset access list may be the same as the dry run access list (e.g. \"...-tryjob-access\").\n\nThe reason is that the security risks are basically the same, as both dry runs and new patchset runs trigger tryjobs that execute code, but don\u0027t land anything.\n\nWith this in mind, what should the behavior be if if dry_run_access_list is specified but new_patchset_run_access_list is not? Disallow all new patchset runs until a value is specified in config?",
+      "revId": "abe2f54be57ed48246dbbb9c45c655617cd42d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f9542b8_6b6f5805",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-08T23:27:25Z",
+      "side": 1,
+      "message": "I agree, but perhaps there\u0027s a distinction one of our customers would want to make. E.g. when dry runs run on very limited resources, i.e., specific hardware, yet new patchset runs trigger tryjob in generic shared infrastructure.\n\nI think having users of this feature specify the new field and set it to the same value as the dry runners access list isn\u0027t too much to ask of them.",
+      "parentUuid": "0641fa78_d0fcd55f",
       "revId": "abe2f54be57ed48246dbbb9c45c655617cd42d4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -168,6 +288,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abafbad9_4bf37ff0",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-08T23:27:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f772a6ad_608a70e0",
+      "revId": "abe2f54be57ed48246dbbb9c45c655617cd42d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "662af1d6_a6a3bedf",
@@ -191,6 +329,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d84abb58_952869e7",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-08T23:27:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "662af1d6_a6a3bedf",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 0
+      },
+      "revId": "abe2f54be57ed48246dbbb9c45c655617cd42d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0560cb1c_241e6c5a",
@@ -204,6 +366,30 @@
       "writtenOn": "2022-09-08T18:39:45Z",
       "side": 1,
       "message": "just `CL owner is not in the allowlist`. I think `CV cannot start a new patchset run` is the context that should be added at the outer layer if necessary. Once possible scenario is that user A successfully start a new patchset Run but while the run is running, the group membership changes and CV must stop the Run immediately, then \"CV cannot start a new patchset run\" is not the correct statement any more.",
+      "range": {
+        "startLine": 190,
+        "startChar": 22,
+        "endLine": 190,
+        "endChar": 102
+      },
+      "revId": "abe2f54be57ed48246dbbb9c45c655617cd42d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76daff4_fcdad48e",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-08T23:27:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0560cb1c_241e6c5a",
       "range": {
         "startLine": 190,
         "startChar": 22,
