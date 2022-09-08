@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b88707e3_b449d906",
+        "filename": "common/sync/dispatcher/channel_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-08T17:54:14Z",
+      "side": 1,
+      "message": "There was only one test case before, so it\u0027s fine not having it?",
+      "parentUuid": "d965cc1c_eaadbeab",
+      "range": {
+        "startLine": 674,
+        "startChar": 0,
+        "endLine": 674,
+        "endChar": 13
+      },
+      "revId": "5c5a458214406ddffdb3044c4068b71d23dc3bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d0fab3d_549cc231",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-09-07T22:28:07Z",
       "side": 1,
       "message": "should happen outside goroutine. This goroutine could race with writes to state.closed.\n\nI think this should also avoid changing lastSend? maybe move to right after `// No more batches` and change to break? Would it still need to cancel res in that case?",
+      "revId": "5c5a458214406ddffdb3044c4068b71d23dc3bed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8920bf8e_fe1c2ad9",
+        "filename": "common/sync/dispatcher/coordinator.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-08T17:54:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d0fab3d_549cc231",
       "revId": "5c5a458214406ddffdb3044c4068b71d23dc3bed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
