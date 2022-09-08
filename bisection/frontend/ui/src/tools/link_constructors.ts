@@ -20,6 +20,13 @@ export interface ExternalLink {
   url: string;
 }
 
+export const linkToAnalysis = (buildID: string) => {
+  return {
+    linkText: buildID,
+    url: `/analysis/b/${buildID}`,
+  };
+};
+
 export const linkToBuild = (buildID: string) => {
   return {
     linkText: buildID,

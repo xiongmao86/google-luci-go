@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 import './analysis_details.css';
 
 import { useState } from 'react';
@@ -21,7 +20,8 @@ import { useQuery } from 'react-query';
 
 import Alert from '@mui/material/Alert';
 import AlertTitle from '@mui/material/AlertTitle';
-import LinearProgress from '@mui/material/LinearProgress';
+import Box from '@mui/material/Box';
+import CircularProgress from '@mui/material/CircularProgress';
 import Tab from '@mui/material/Tab';
 import Tabs from '@mui/material/Tabs';
 import Typography from '@mui/material/Typography';
@@ -114,8 +114,14 @@ export const AnalysisDetailsPage = () => {
         </div>
       )}
       {isLoading && (
-        // TODO: update layout so this loading bar spans the entire screen
-        <LinearProgress />
+        <Box
+          display='flex'
+          justifyContent='center'
+          alignItems='center'
+          height='80vh'
+        >
+          <CircularProgress />
+        </Box>
       )}
       {isSuccess && (
         <>
