@@ -83,6 +83,9 @@ func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequ
 			bb.BbagentArgs, err = getBbagentArgsFromCMD(ctx, cmd, authClient)
 			bb.UpdateBuildFromBbagentArgs()
 		}
+		if bb.BbagentDownloadCIPDPkgs() {
+			bb.CipdPackages = nil
+		}
 
 	case "kitchen":
 		bb := &job.Buildbucket{LegacyKitchen: true}
@@ -141,7 +144,9 @@ func FromNewTaskRequest(ctx context.Context, r *swarming.SwarmingRpcsNewTaskRequ
 			bb.BbagentArgs.Build.Exe.Cmd = []string{arg}
 		}
 
-		dropRecipePackage(&bb.CipdPackages, bb.PayloadPath())
+		if !bb.BbagentDownloadCIPDPkgs() {
+			dropRecipePackage(&bb.CipdPackages, bb.PayloadPath())
+		}
 
 		props := bb.BbagentArgs.GetBuild().GetInput().GetProperties()
 		// everything in here is reflected elsewhere in the Build and will be

@@ -28,7 +28,9 @@ func bbCommonFromTaskRequest(bb *job.Buildbucket, r *swarming.SwarmingRpcsNewTas
 
 	bb.EnsureBasics()
 
-	bb.CipdPackages = cipdPins(ts.Properties.CipdInput)
+	if !bb.BbagentDownloadCIPDPkgs() {
+		bb.CipdPackages = cipdPins(ts.Properties.CipdInput)
+	}
 	bb.EnvVars = strPairs(ts.Properties.Env, func(key string) bool {
 		if key == "BUILDBUCKET_EXPERIMENTAL" {
 			return false
