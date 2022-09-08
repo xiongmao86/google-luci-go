@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5d14a7c7_e0d8cadf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-08T17:59:57Z",
+      "side": 1,
+      "message": "Ignore unfinished sentence, I was going to say \"... I expect that new patchset access list may be the same as the dry run access list, e.g. \"...-tryjob-access\"...\", same as other comment",
+      "parentUuid": "3eb89325_a3157d01",
+      "revId": "abe2f54be57ed48246dbbb9c45c655617cd42d4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5eac57f9_2a6aff7c",
         "filename": "cv/api/config/v2/config.proto",
         "patchSetId": 3
