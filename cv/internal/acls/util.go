@@ -32,7 +32,8 @@ func (res CheckResult) OK() bool {
 
 // Failure returns a failure message for a given RunCL.
 //
-// Returns an empty string, if the result was ok.
+// Returns an empty string, if the result was ok or if the check failed without
+// a reason.
 func (res CheckResult) Failure(cl *changelist.CL) string {
 	if res.OK() {
 		return ""

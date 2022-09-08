@@ -334,6 +334,13 @@ func validateVerifiers(ctx *validation.Context, v *cfgpb.Verifiers, supportedMod
 				ctx.Exit()
 			}
 		}
+		for i, l := range v.GerritCqAbility.NewPatchsetRunAccessList {
+			if l == "" {
+				ctx.Enter("new_patchset_run_access_list #%d", i+1)
+				ctx.Errorf("must not be empty string")
+				ctx.Exit()
+			}
+		}
 		ctx.Exit()
 	}
 	if v.Tryjob != nil && len(v.Tryjob.Builders) > 0 {
