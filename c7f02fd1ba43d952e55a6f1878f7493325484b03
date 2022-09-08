@@ -340,6 +340,30 @@
       },
       "revId": "c7f02fd1ba43d952e55a6f1878f7493325484b03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cceb050_a0932be9",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-09-08T17:27:37Z",
+      "side": 1,
+      "message": "removed!",
+      "parentUuid": "4b8f510d_7595254f",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "c7f02fd1ba43d952e55a6f1878f7493325484b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
