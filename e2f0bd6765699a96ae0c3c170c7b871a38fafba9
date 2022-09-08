@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb2d733_48ae10fd",
+        "filename": "bisection/frontend/ui/src/views/failure_analyses.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-08T23:50:46Z",
+      "side": 1,
+      "message": "`\u003cbr /\u003e` are generally not good to create some separation, a better way is to use CSS to add margins or paddings.",
+      "revId": "e2f0bd6765699a96ae0c3c170c7b871a38fafba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca59dee8_1ce31577",
+        "filename": "bisection/frontend/ui/src/views/failure_analyses.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-08T23:50:46Z",
+      "side": 1,
+      "message": "did you mean `analysis` as a noun rather than `analyses` which is the verb?",
+      "revId": "e2f0bd6765699a96ae0c3c170c7b871a38fafba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

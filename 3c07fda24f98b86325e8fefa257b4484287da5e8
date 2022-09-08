@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e49baed0_3c444453",
+        "filename": "bisection/frontend/ui/src/components/no_data_message_row/no_data_message_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-08T23:50:46Z",
+      "side": 1,
+      "message": "alright sounds good. My idea was that it\u0027s not bad to just copy that code as it is quite small.",
+      "parentUuid": "a67fa037_9f938af1",
+      "revId": "3c07fda24f98b86325e8fefa257b4484287da5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1df94e5_107daaee",
