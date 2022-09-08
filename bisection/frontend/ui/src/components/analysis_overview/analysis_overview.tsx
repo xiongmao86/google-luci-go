@@ -142,7 +142,7 @@ export const AnalysisOverview = ({ analysis }: Props) => {
                 <TableCell variant='head'>Related bugs</TableCell>
                 <TableCell colSpan={3}>
                   {bugLinks.map((bugLink) => (
-                    <span className='bugLink' key={bugLink.url}>
+                    <span className='bug-link' key={bugLink.url}>
                       <Link
                         href={bugLink.url}
                         target='_blank'
