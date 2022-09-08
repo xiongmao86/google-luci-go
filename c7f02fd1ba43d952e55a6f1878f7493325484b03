@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c36a71d_f59659ef",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-09-08T15:19:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b2cae61_e9186827",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 19
+      },
+      "revId": "c7f02fd1ba43d952e55a6f1878f7493325484b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fc02f79_e2775251",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a640f32_dda9ae07",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-09-08T15:19:40Z",
+      "side": 1,
+      "message": "oh yup! I probably wrote it in my notes wrong. just going to remove the html check then and check details.",
+      "parentUuid": "3fc02f79_e2775251",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 49
+      },
+      "revId": "c7f02fd1ba43d952e55a6f1878f7493325484b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10d6faec_f46ee136",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-09-08T00:47:38Z",
       "side": 1,
       "message": "nit: duplicated with L56",
+      "range": {
+        "startLine": 43,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "c7f02fd1ba43d952e55a6f1878f7493325484b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "271db188_7e3d0415",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-09-08T15:19:40Z",
+      "side": 1,
+      "message": "this function was removed.",
+      "parentUuid": "10d6faec_f46ee136",
       "range": {
         "startLine": 43,
         "startChar": 24,
@@ -110,6 +182,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47e9b53e_65efe5b0",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-09-08T15:19:40Z",
+      "side": 1,
+      "message": "will add!",
+      "parentUuid": "d0fdb5cc_c86368c4",
+      "revId": "c7f02fd1ba43d952e55a6f1878f7493325484b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8b3e555_be07b0d6",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-09-08T15:19:40Z",
+      "side": 1,
+      "message": "Named it validateUpdateBuildTaskRequest since that is what it is doing.",
+      "parentUuid": "f192a10f_db141890",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "c7f02fd1ba43d952e55a6f1878f7493325484b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a78761ca_7520b6ec",
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c433ab_e6685781",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-09-08T15:19:40Z",
+      "side": 1,
+      "message": "this section was removed.",
+      "parentUuid": "a78761ca_7520b6ec",
+      "range": {
+        "startLine": 56,
+        "startChar": 47,
+        "endLine": 56,
+        "endChar": 68
+      },
+      "revId": "c7f02fd1ba43d952e55a6f1878f7493325484b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f34d8d3_6dcdd6ce",
@@ -146,6 +284,30 @@
       "writtenOn": "2022-09-08T00:47:38Z",
       "side": 1,
       "message": "I think these fields could be nil?",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "c7f02fd1ba43d952e55a6f1878f7493325484b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "928ed207_92083390",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-09-08T15:19:40Z",
+      "side": 1,
+      "message": "should I remove the check of `Task.StatusDetails` for now?",
+      "parentUuid": "9f34d8d3_6dcdd6ce",
       "range": {
         "startLine": 59,
         "startChar": 2,
