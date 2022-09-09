@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2099103_79f27d40",
+        "filename": "server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-09T23:24:49Z",
+      "side": 1,
+      "message": "nit: maybe `defaultTsMonFlushInterval \u003d 1 * time.Minute`? Same for `defaultTsMonFlushTimeoutSec`",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 261,
+        "endChar": 34
+      },
+      "revId": "3341e8cbcd1ca79ded091bf459ee24145f46d480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
