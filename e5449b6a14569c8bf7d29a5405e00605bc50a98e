@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6d17ba4_a352eae2",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-09-09T17:44:23Z",
+      "side": 1,
+      "message": "Yes, so `Status_name` is a map with keys that are `int32` and values that are `string` (what we want). `Status_value` is the inverse, where it is a map that has `string` keys with `int32` values.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/common.pb.go;l\u003d74-94;drc\u003d5ed3d5ef70990916f37b8e1bf5f5a2b4cddaeaac",
+      "parentUuid": "057e45bc_1b300354",
+      "range": {
+        "startLine": 38,
+        "startChar": 16,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "e5449b6a14569c8bf7d29a5405e00605bc50a98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "49f354e8_8295b78a",
