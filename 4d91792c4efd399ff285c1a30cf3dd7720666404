@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ecfb8f3c_73aaab0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-09T23:09:49Z",
+      "side": 1,
+      "message": "👍 done",
+      "parentUuid": "9bb38496_7319db59",
+      "revId": "4d91792c4efd399ff285c1a30cf3dd7720666404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "e5a626b2_a2158d6c",
         "filename": "server/server.go",
         "patchSetId": 1
@@ -105,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b22e17_e73559ba",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-09T23:09:49Z",
+      "side": 1,
+      "message": "👍 done",
+      "parentUuid": "ce7719a5_558f9f42",
+      "range": {
+        "startLine": 363,
+        "startChar": 23,
+        "endLine": 363,
+        "endChar": 26
+      },
+      "revId": "4d91792c4efd399ff285c1a30cf3dd7720666404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7e2267d_0730ec36",
@@ -118,6 +160,30 @@
       "writtenOn": "2022-09-09T22:41:27Z",
       "side": 1,
       "message": "same ehre",
+      "range": {
+        "startLine": 364,
+        "startChar": 23,
+        "endLine": 364,
+        "endChar": 26
+      },
+      "revId": "4d91792c4efd399ff285c1a30cf3dd7720666404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4311df4f_b8cc3947",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-09T23:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7e2267d_0730ec36",
       "range": {
         "startLine": 364,
         "startChar": 23,
@@ -151,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0563e05_8f2763da",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-09T23:09:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bc0c315_3ed6539b",
+      "range": {
+        "startLine": 495,
+        "startChar": 3,
+        "endLine": 495,
+        "endChar": 9
+      },
+      "revId": "4d91792c4efd399ff285c1a30cf3dd7720666404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6443c82_b926efb9",
@@ -164,6 +254,30 @@
       "writtenOn": "2022-09-09T22:41:27Z",
       "side": 1,
       "message": "Something like \n\n```\n   int(s.Options.TsMonFlushInterval / time.Second)\n```\n   \n:-/",
+      "range": {
+        "startLine": 1900,
+        "startChar": 23,
+        "endLine": 1900,
+        "endChar": 54
+      },
+      "revId": "4d91792c4efd399ff285c1a30cf3dd7720666404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f713ca5_7e14b2d4",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1900,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-09T23:09:49Z",
+      "side": 1,
+      "message": "Done with Seconds(). I vaguely remember that Seconds()/NanoSeconds()/etc. were not available in an ancient version of Go, but I can no longer find the doc. please correct me if I misremember.",
+      "parentUuid": "b6443c82_b926efb9",
       "range": {
         "startLine": 1900,
         "startChar": 23,
