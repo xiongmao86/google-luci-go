@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "057e45bc_1b300354",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-09T17:38:00Z",
+      "side": 1,
+      "message": "Curious, I think either is fine, but do you have any reason to use Status_value instead of Status_name?",
+      "range": {
+        "startLine": 38,
+        "startChar": 16,
+        "endLine": 38,
+        "endChar": 28
+      },
+      "revId": "e5449b6a14569c8bf7d29a5405e00605bc50a98e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "49f354e8_8295b78a",
