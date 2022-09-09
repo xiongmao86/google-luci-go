@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b630fd_685717da",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-09T17:53:17Z",
+      "side": 1,
+      "message": "It\u0027s fine for the task in the request having an ended status. Instead you should check the status of the task stored in that build (after confirming it matches the task id in the request), if that task has ended, then this precondition is failed.",
+      "range": {
+        "startLine": 31,
+        "startChar": 22,
+        "endLine": 31,
+        "endChar": 47
+      },
+      "revId": "2209d287a93327eae607b521c4e6c3c5e65dafad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9491698_33f23c5f",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-09T17:53:17Z",
+      "side": 1,
+      "message": "This should be always be true since build infra is saved in a separate datastore entity. You\u0027ll need to do a new datastore read to get the BuildInfra entity.\n\nSee: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/model/build.go;l\u003d82;drc\u003da53ea56c71ea6dcbf8a47f8c00d3885e1e31a1ef",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 43
+      },
+      "revId": "2209d287a93327eae607b521c4e6c3c5e65dafad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9e0bcd_054f5a83",
+        "filename": "buildbucket/appengine/rpc/update_build_task_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-09T17:53:17Z",
+      "side": 1,
+      "message": "Actually put the build to datastore? See https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/update_build_task_test.go;l\u003d64-92;drc\u003d755344d49959455b7ccf78e93633b9686b23dd69",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "2209d287a93327eae607b521c4e6c3c5e65dafad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
