@@ -37,6 +37,175 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
+func TestValidateTaskIdInBuild(t *testing.T) {
+	t.Parallel()
+
+	tk, _ := buildtoken.GenerateToken(1, pb.TokenBody_TASK)
+
+	Convey("ValidateTaskIdInBuild", t, func() {
+		ctx := memory.Use(context.Background())
+		t0 := testclock.TestRecentTimeUTC
+		build := &model.Build{
+			ID: 1,
+			Proto: &pb.Build{
+				Id: 1,
+				Builder: &pb.BuilderID{
+					Project: "project",
+					Bucket:  "bucket",
+					Builder: "builder",
+				},
+				Status: pb.Status_STARTED,
+				Infra: &pb.BuildInfra{
+					Backend: &pb.BuildInfra_Backend{
+						Task: &pb.Task{
+							Id: &pb.TaskID{
+								Id:     "1",
+								Target: "swarming",
+							},
+						},
+					},
+				},
+			},
+			CreateTime:  t0,
+			UpdateToken: tk,
+		}
+		Convey("task id in build", func() {
+			req := &pb.UpdateBuildTaskRequest{
+				BuildId: "1",
+				Task: &pb.Task{
+					Id: &pb.TaskID{
+						Id:     "1",
+						Target: "swarming",
+					},
+				},
+			}
+			_, err := validateTaskIdInBuild(ctx, req, build)
+			So(err, ShouldBeNil)
+		})
+		Convey("task id target mismatch", func() {
+			req := &pb.UpdateBuildTaskRequest{
+				BuildId: "1",
+				Task: &pb.Task{
+					Id: &pb.TaskID{
+						Id:     "1",
+						Target: "other",
+					},
+				},
+			}
+			_, err := validateTaskIdInBuild(ctx, req, build)
+			So(err, ShouldBeError)
+		})
+		Convey("backend not in build infra", func() {
+			build := &model.Build{
+				ID: 1,
+				Proto: &pb.Build{
+					Id: 1,
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					Status: pb.Status_STARTED,
+					Infra:  &pb.BuildInfra{},
+				},
+				CreateTime:  t0,
+				UpdateToken: tk,
+			}
+			expectedBuildInfra := &pb.BuildInfra{
+				Backend: &pb.BuildInfra_Backend{
+					Task: &pb.Task{
+						Id: &pb.TaskID{
+							Id:     "1",
+							Target: "swarming",
+						},
+					},
+				},
+			}
+			req := &pb.UpdateBuildTaskRequest{
+				BuildId: "1",
+				Task: &pb.Task{
+					Id: &pb.TaskID{
+						Id:     "1",
+						Target: "swarming",
+					},
+				},
+			}
+			_, err := validateTaskIdInBuild(ctx, req, build)
+			So(err, ShouldBeNil)
+			So(build.Proto.Infra, ShouldResemble, expectedBuildInfra)
+		})
+		Convey("task not in build infra", func() {
+			build := &model.Build{
+				ID: 1,
+				Proto: &pb.Build{
+					Id: 1,
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					Status: pb.Status_STARTED,
+					Infra: &pb.BuildInfra{
+						Backend: &pb.BuildInfra_Backend{},
+					},
+				},
+				CreateTime:  t0,
+				UpdateToken: tk,
+			}
+			expectedBuildInfra := &pb.BuildInfra{
+				Backend: &pb.BuildInfra_Backend{
+					Task: &pb.Task{
+						Id: &pb.TaskID{
+							Id:     "2",
+							Target: "other",
+						},
+					},
+				},
+			}
+			req := &pb.UpdateBuildTaskRequest{
+				BuildId: "1",
+				Task: &pb.Task{
+					Id: &pb.TaskID{
+						Id:     "2",
+						Target: "other",
+					},
+				},
+			}
+			_, err := validateTaskIdInBuild(ctx, req, build)
+			So(err, ShouldBeNil)
+			So(build.Proto.Infra, ShouldResemble, expectedBuildInfra)
+		})
+		Convey("task is success", func() {
+			req := &pb.UpdateBuildTaskRequest{
+				BuildId: "1",
+				Task: &pb.Task{
+					Status: pb.Status_SUCCESS,
+					Id: &pb.TaskID{
+						Id:     "1",
+						Target: "swarming",
+					},
+				},
+			}
+			_, err := validateTaskIdInBuild(ctx, req, build)
+			So(err, ShouldBeError)
+		})
+		Convey("task is cancelled", func() {
+			req := &pb.UpdateBuildTaskRequest{
+				BuildId: "1",
+				Task: &pb.Task{
+					Status: pb.Status_CANCELED,
+					Id: &pb.TaskID{
+						Id:     "1",
+						Target: "swarming",
+					},
+				},
+			}
+			_, err := validateTaskIdInBuild(ctx, req, build)
+			So(err, ShouldBeError)
+		})
+	})
+}
+
 func TestUpdateBuildTask(t *testing.T) {
 	t.Parallel()
 
@@ -61,6 +230,17 @@ func TestUpdateBuildTask(t *testing.T) {
 		}
 
 		// create and save a sample build in the datastore
+		bldInfraProto := &pb.BuildInfra{
+			Buildbucket: &pb.BuildInfra_Buildbucket{
+				Hostname: "bbhost",
+				Agent: &pb.BuildInfra_Buildbucket_Agent{
+					Input: &pb.BuildInfra_Buildbucket_Agent_Input{
+						Data: map[string]*pb.InputDataRef{},
+					},
+				},
+			},
+		}
+
 		build := &model.Build{
 			ID: 1,
 			Proto: &pb.Build{
@@ -71,6 +251,7 @@ func TestUpdateBuildTask(t *testing.T) {
 					Builder: "builder",
 				},
 				Status: pb.Status_STARTED,
+				Infra:  bldInfraProto,
 			},
 			CreateTime:  t0,
 			UpdateToken: tk,
@@ -78,16 +259,7 @@ func TestUpdateBuildTask(t *testing.T) {
 		bk := datastore.KeyForObj(ctx, build)
 		infra := &model.BuildInfra{
 			Build: bk,
-			Proto: &pb.BuildInfra{
-				Buildbucket: &pb.BuildInfra_Buildbucket{
-					Hostname: "bbhost",
-					Agent: &pb.BuildInfra_Buildbucket_Agent{
-						Input: &pb.BuildInfra_Buildbucket_Agent_Input{
-							Data: map[string]*pb.InputDataRef{},
-						},
-					},
-				},
-			},
+			Proto: bldInfraProto,
 		}
 		So(datastore.Put(ctx, build, infra), ShouldBeNil)
 
@@ -95,14 +267,24 @@ func TestUpdateBuildTask(t *testing.T) {
 			Convey("buildID matches token", func() {
 				req := &pb.UpdateBuildTaskRequest{
 					BuildId: "1",
-					Task:    &pb.Task{},
+					Task: &pb.Task{
+						Id: &pb.TaskID{
+							Id:     "4",
+							Target: "swarming",
+						},
+					},
 				}
 				So(updateBuildTask(ctx, req), ShouldBeRPCOK)
 			})
 			Convey("buildID does not match token", func() {
 				req := &pb.UpdateBuildTaskRequest{
 					BuildId: "one",
-					Task:    &pb.Task{},
+					Task: &pb.Task{
+						Id: &pb.TaskID{
+							Id:     "4",
+							Target: "swarming",
+						},
+					},
 				}
 				So(updateBuildTask(ctx, req), ShouldBeRPCUnknown)
 			})
