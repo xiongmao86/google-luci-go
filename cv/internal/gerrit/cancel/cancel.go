@@ -189,21 +189,8 @@ func Cancel(ctx context.Context, in Input) error {
 
 	switch run.Mode(in.Trigger.GetMode()) {
 	case run.NewPatchsetRun:
-		updatedCL, err := cancelByUpdatingCLEntity(ctx, client, &in)
-		if err != nil {
-			return err
-		}
-		if in.Message != "" {
-			c := makeChange(client, &in, updatedCL)
-			leaseCtx, close, lErr := lease.ApplyOnCL(ctx, in.CL.ID, in.LeaseDuration, in.Requester)
-			if lErr != nil {
-				return lErr
-			}
-			defer close()
-			return c.postGerritMsg(
-				leaseCtx, updatedCL.Snapshot.GetGerrit().GetInfo(), in.Message, in.Trigger, in.Notify, in.AddToAttentionSet, in.AttentionReason)
-		}
-		return nil
+		_, err := cancelByUpdatingCLEntity(ctx, client, &in)
+		return err
 	case run.FullRun, run.DryRun, run.QuickDryRun:
 		if err := ensurePSLatestInCV(ctx, in.CL); err != nil {
 			return err
