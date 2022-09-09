@@ -676,6 +676,8 @@ func newTestServer(ctx context.Context, o *Options) (srv *testServer, err error)
 	opts.CloudProject = testCloudProjectID
 	opts.TsMonServiceName = "service-name"
 	opts.TsMonJobName = "namespace/job"
+	opts.TsMonFlushIntervalSec = 123
+	opts.TsMonFlushTimeoutSec = 234
 	opts.ContainerImageID = "registry/image:" + testImageVersion
 	opts.EnableExperiments = []string{testExperiment.String()}
 
