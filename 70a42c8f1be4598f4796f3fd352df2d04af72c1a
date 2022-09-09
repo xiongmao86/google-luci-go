@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b65882bd_8e831e68",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-09-09T14:32:28Z",
+      "side": 1,
+      "message": "\u003e ST1003: func validateTaskIdInBuild should be validateTaskIDInBuild\n\nFixed.",
+      "parentUuid": "a5122c49_37cc8e3c",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "70a42c8f1be4598f4796f3fd352df2d04af72c1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
