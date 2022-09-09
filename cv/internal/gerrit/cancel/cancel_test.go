@@ -222,7 +222,7 @@ func TestCancel(t *testing.T) {
 			So(cl.TriggerNewPatchsetRunAfterPS, ShouldNotEqual, originalValue)
 			So(cl.TriggerNewPatchsetRunAfterPS, ShouldEqual, input.CL.Snapshot.Patchset)
 			change := ct.GFake.GetChange(input.CL.Snapshot.GetGerrit().GetHost(), int(input.CL.Snapshot.GetGerrit().GetInfo().GetNumber()))
-			So(change.Info.GetMessages()[len(change.Info.GetMessages())-1].Message, ShouldEqual, input.Message)
+			So(change.Info.GetMessages(), ShouldBeEmpty)
 		})
 
 		splitSetReviewRequests := func() (onBehalf, asSelf []*gerritpb.SetReviewRequest) {
