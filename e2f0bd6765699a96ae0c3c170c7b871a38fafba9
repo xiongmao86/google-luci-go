@@ -125,6 +125,24 @@
       "message": "did you mean `analysis` as a noun rather than `analyses` which is the verb?",
       "revId": "e2f0bd6765699a96ae0c3c170c7b871a38fafba9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0639b746_b1c6b1c8",
+        "filename": "bisection/frontend/ui/src/views/failure_analyses.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-09T00:46:03Z",
+      "side": 1,
+      "message": "oh got it now, it\u0027s the plural form 😊",
+      "parentUuid": "ca59dee8_1ce31577",
+      "revId": "e2f0bd6765699a96ae0c3c170c7b871a38fafba9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
