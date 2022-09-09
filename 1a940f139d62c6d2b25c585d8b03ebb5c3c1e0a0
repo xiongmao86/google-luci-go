@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4f7c69_58ddbfde",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-09T19:29:10Z",
+      "side": 1,
+      "message": "Yes, but I figured that we already have a way to bypass the message posting by simply having an empty message [1] \n\nNow that I think of it, do we ever want to post a message on a cancellation of a new patchset run? My guess is probably not as the only other case is when a new patchset is uploaded while the previous patchset run was still ongoing.\n\nIf so, then I will just remove the clause in [1]\n\n[1]: https://chromium.googlesource.com/infra/luci/luci-go/+/396c2270e685/cv/internal/gerrit/cancel/cancel.go#196",
+      "parentUuid": "678c444c_362ed00a",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 16
+      },
+      "revId": "1a940f139d62c6d2b25c585d8b03ebb5c3c1e0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd2153d9_10775572",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-09-09T17:28:57Z",
       "side": 1,
       "message": "wdyt of additional check that if any builder chooses to opt-in new patchset run mode then error if the access list is empty? I\u0027m not sure how hard to implement this. Follow-up CL is okay for me.",
+      "revId": "1a940f139d62c6d2b25c585d8b03ebb5c3c1e0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acbd60b6_e99fefb2",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-09T19:29:10Z",
+      "side": 1,
+      "message": "I like it, the only tricky part was that I had to pass the whole cfgpb.Verifiers to the func that validates the tryjobs instead of cfgpb.Verifiers.Tryjob, and change the tests accordingly.",
+      "parentUuid": "cd2153d9_10775572",
       "revId": "1a940f139d62c6d2b25c585d8b03ebb5c3c1e0a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
