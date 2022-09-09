@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49c79401_e0ac6e2c",
+        "filename": "cv/internal/acls/run_create.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-09T22:27:55Z",
+      "side": 1,
+      "message": "\u003e Now that I think of it, do we ever want to post a message on a cancellation of a new patchset run? My guess is probably not as the only other case is when a new patchset is uploaded while the previous patchset run was still ongoing.\n\nWe\u0027d still need this logic. Because if the new patchset run has failed Tryjobs, I believe we will need to cancel the trigger and post the message with the failure message.\n\nSorry for not being clear enough. What I mean CheckRunCreate should keep returning detailed failure message. However, it is up to the callsite to determine how to use this message. So here[1], I think we should only populate meta if the runMode is one of dry run, full run or quick dry run. New patchset run should have an empty meta.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/common.go;l\u003d336-341;drc\u003da3552134fd0a05f58b4b9f23726f9311595646df",
+      "parentUuid": "0e4f7c69_58ddbfde",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 16
+      },
+      "revId": "1a940f139d62c6d2b25c585d8b03ebb5c3c1e0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd2153d9_10775572",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "I like it, the only tricky part was that I had to pass the whole cfgpb.Verifiers to the func that validates the tryjobs instead of cfgpb.Verifiers.Tryjob, and change the tests accordingly.",
       "parentUuid": "cd2153d9_10775572",
+      "revId": "1a940f139d62c6d2b25c585d8b03ebb5c3c1e0a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "529239e0_247c886f",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-09T22:27:55Z",
+      "side": 1,
+      "message": "nice. thanks for making the change.",
+      "parentUuid": "acbd60b6_e99fefb2",
       "revId": "1a940f139d62c6d2b25c585d8b03ebb5c3c1e0a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
