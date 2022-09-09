@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a626b2_a2158d6c",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-09T22:27:23Z",
+      "side": 1,
+      "message": "All the styling changes, including this block, were made by one of the go lint/fmt/vet tools installed in my environment. I believe that g3 go recently updated them.",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 4
+      },
+      "revId": "4d91792c4efd399ff285c1a30cf3dd7720666404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c92f0a7_ec597654",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-09T22:27:23Z",
+      "side": 1,
+      "message": "this too. I don\u0027t know how the linting too recognized this.",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "4d91792c4efd399ff285c1a30cf3dd7720666404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
