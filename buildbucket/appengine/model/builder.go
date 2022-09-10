@@ -16,6 +16,8 @@ package model
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"fmt"
 	"math/rand"
 	"time"
@@ -23,6 +25,7 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
+	"google.golang.org/protobuf/proto"
 
 	pb "go.chromium.org/luci/buildbucket/proto"
 )
@@ -55,6 +58,21 @@ type Builder struct {
 
 	// ConfigHash is used for fast deduplication of configs.
 	ConfigHash string `gae:"config_hash"`
+}
+
+// FullBuilderName return the builder name in the format of "<project>.<bucket>.<builder>".
+func (b *Builder) FullBuilderName() string {
+	return fmt.Sprintf("%s.%s.%s", b.Parent.Parent().StringID(), b.Parent.StringID(), b.ID)
+}
+
+// ComputeBuilderHash computes BuilderConfig hash.
+func ComputeBuilderHash(cfg *pb.BuilderConfig) (string, error) {
+	bCfg, err := proto.Marshal(cfg)
+	if err != nil {
+		return "", err
+	}
+	sha256Bldr := sha256.Sum256(bCfg)
+	return hex.EncodeToString(sha256Bldr[:]), nil
 }
 
 // BuilderKey returns a datastore key of a builder.

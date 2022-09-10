@@ -1397,6 +1397,7 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 			resBlds[idxMapValidBlds[i]] = bld
 		}
 	}
+
 	return resBlds, merr
 }
 
