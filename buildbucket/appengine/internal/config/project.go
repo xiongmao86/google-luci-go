@@ -15,6 +15,9 @@
 package config
 
 import (
+	"context"
+	"crypto/sha1"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"regexp"
@@ -27,8 +30,12 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/config/cfgclient"
 	"go.chromium.org/luci/config/validation"
+	"go.chromium.org/luci/gae/service/datastore"
 
+	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
 )
@@ -36,6 +43,8 @@ import (
 // maximumExpiration is the maximum allowed expiration_secs for a builder
 // dimensions field.
 const maximumExpiration = 21 * (24 * time.Hour)
+
+const CurrentBucketSchemaVersion = 13
 
 var (
 	authGroupNameRegex = regexp.MustCompile(`^([a-z\-]+/)?[0-9a-z_\-\.@]{1,100}$`)
@@ -57,6 +66,166 @@ var (
 
 	experimentNameRE = regexp.MustCompile(`^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*)*$`)
 )
+
+// UpdateProjectCfg fetches all projects' Buildbucket configs from luci-config
+// and update into Datastore.
+func UpdateProjectCfg(ctx context.Context) error {
+	cfgs, err := cfgclient.Client(ctx).GetProjectConfigs(ctx, "${appid}.cfg", false)
+	if err != nil {
+		return errors.Annotate(err, "while fetching project configs").Err()
+	}
+
+	var bucketKeys []*datastore.Key
+	if err := datastore.GetAll(ctx, datastore.NewQuery(model.BucketKind), &bucketKeys); err != nil {
+		return errors.Annotate(err, "failed to fetch all bucket keys").Err()
+	}
+	bucketsToDelete := make(map[string]map[string]*datastore.Key) // project -> bucket -> bucket keys
+	for _, bk := range bucketKeys {
+		project := bk.Parent().StringID()
+		if _, ok := bucketsToDelete[project]; !ok {
+			bucketsToDelete[project] = make(map[string]*datastore.Key)
+		}
+		bucketsToDelete[project][bk.StringID()] = bk
+	}
+
+	for _, cfg := range cfgs {
+		project := cfg.Meta.ConfigSet.Project()
+		pCfg := &pb.BuildbucketCfg{}
+		if err := prototext.Unmarshal([]byte(cfg.Content), pCfg); err != nil {
+			logging.Errorf(ctx, "config of project %s is broken: %s", project, err)
+			// Do not delete all buckets of a broken project.
+			if _, ok := bucketsToDelete[project]; ok {
+				delete(bucketsToDelete, project)
+			}
+			continue
+		}
+
+		revision := cfg.Meta.Revision
+		// revision is empty in file-system mode. Use SHA1 of the config as revision.
+		if revision == "" {
+			cntHash := sha1.Sum([]byte(cfg.Content))
+			revision = "sha1:" + hex.EncodeToString(cntHash[:])
+		}
+
+		for _, cfgBucket := range pCfg.Buckets {
+			cfgBktName := shortBucketName(cfgBucket.Name)
+			storedBucket := &model.Bucket{
+				ID:     cfgBktName,
+				Parent: model.ProjectKey(ctx, project),
+			}
+			if _, ok := bucketsToDelete[project][cfgBktName]; ok {
+				delete(bucketsToDelete[project], cfgBktName)
+			}
+			if err := model.GetIgnoreMissing(ctx, storedBucket); err != nil{
+				return err
+			}
+
+			if storedBucket.Schema == CurrentBucketSchemaVersion && storedBucket.Revision == revision {
+				continue
+			}
+
+			var builders []*model.Builder
+			bktKey := model.BucketKey(ctx, project, cfgBktName)
+			if err := datastore.GetAll(ctx, datastore.NewQuery(model.BuilderKind).Ancestor(bktKey), &builders); err != nil {
+				return errors.Annotate(err, "failed to fetch builders for %s.%s", project, cfgBktName).Err()
+			}
+
+			// Builders that in the current Datastore.
+			// The map item will be dynamically removed when iterating on builder
+			// configs in order to know which builders no longer exist in the latest configs.
+			bldrMap := make(map[string]*model.Builder) // full builder name -> *model.Builder
+			for _, bldr := range builders {
+				bldrMap[bldr.FullBuilderName()] = bldr
+			}
+			buildersToPut := make([]*model.Builder, 0, len(builders))
+ 			if cfgBucket.Swarming != nil {
+				for _, cfgBuilder := range cfgBucket.Swarming.Builders {
+					if !checkPoolDimExists(cfgBuilder) {
+						cfgBuilder.Dimensions = append(cfgBuilder.Dimensions, fmt.Sprintf("pool:luci.%s.%s", project, cfgBktName))
+					}
+
+					cfgBldrName := fmt.Sprintf("%s.%s.%s", project, cfgBktName, cfgBuilder.Name)
+					cfgBuilderHash, err := model.ComputeBuilderHash(cfgBuilder)
+					if err != nil {
+						return errors.Annotate(err, "while computing hash for builder:%s", cfgBldrName).Err()
+					}
+					if bldr, ok := bldrMap[cfgBldrName]; ok {
+						delete(bldrMap, cfgBldrName)
+						if bldr.ConfigHash == cfgBuilderHash {
+							continue
+						}
+					}
+					buildersToPut = append(buildersToPut, &model.Builder{
+						ID:     cfgBuilder.Name,
+						Parent: model.BucketKey(ctx, project, cfgBktName),
+						Config: cfgBuilder,
+						ConfigHash: cfgBuilderHash,
+					})
+				}
+			}
+
+			// Update buckets, builders and delete non-existent builders.
+			err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+				if len(cfgBucket.Swarming.GetBuilders()) != 0 {
+					// Trim builders. They're stored in separate Builder entities.
+					cfgBucket.Swarming.Builders = []*pb.BuilderConfig{}
+				}
+				datastore.Put(ctx, &model.Bucket{
+					ID: cfgBktName,
+					Parent: model.ProjectKey(ctx, project),
+					Schema: CurrentBucketSchemaVersion,
+					Revision: revision,
+					Proto: cfgBucket,
+				})
+
+				datastore.Put(ctx, buildersToPut)
+
+				var bldrToDel[]*model.Builder
+				for _, bldr := range bldrMap {
+					bldrToDel = append(bldrToDel, bldr)
+				}
+				datastore.Delete(ctx, bldrToDel)
+				return nil
+			}, nil)
+			if err != nil {
+				return errors.Annotate(err, "failed to update bucket/builder entities in transaction").Err()
+			}
+		}
+	}
+
+	// Delete non-existent buckets (and all associated builders).
+	var toDelete []*datastore.Key
+	for _, bktMap := range bucketsToDelete {
+		for _, bktKey := range bktMap {
+			bldrKeys := []*datastore.Key{}
+			if err := datastore.GetAll(ctx, datastore.NewQuery(model.BuilderKind).Ancestor(bktKey), &bldrKeys); err != nil {
+				return err
+			}
+			toDelete = append(toDelete, bldrKeys...)
+			toDelete = append(toDelete, bktKey)
+		}
+	}
+	return datastore.Delete(ctx, toDelete)
+}
+
+// checkPoolDimExists check if the pool dimension exists in the builder config.
+func checkPoolDimExists(cfgBuilder *pb.BuilderConfig) bool {
+	for _, dim := range cfgBuilder.GetDimensions() {
+		if strings.HasPrefix(dim, "pool:") {
+			return true
+		}
+	}
+	return false
+}
+
+// shortBucketName returns bucket name without "luci.<project_id>." prefix.
+func shortBucketName (name string) string {
+	parts := strings.SplitN(name, ".", 3)
+	if len(parts) == 3 && parts[0] == "luci"{
+		return parts[2]
+	}
+	return name
+}
 
 // validateProjectCfg implements validation.Func and validates the content of
 // Buildbucket project config file.
