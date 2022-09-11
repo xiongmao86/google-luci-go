@@ -86,6 +86,10 @@ func (server *GoFinditBotServer) UpdateAnalysisProgress(c context.Context, req *
 		return nil, status.Errorf(codes.Internal, "error updating suspect %s", err)
 	}
 
+	if suspect.VerificationStatus == gfim.SuspectVerificationStatus_ConfirmedCulprit {
+		updateSuspectAsConfirmedCulprit(c, suspect)
+	}
+
 	return &gfipb.UpdateAnalysisProgressResponse{}, nil
 }
 
@@ -120,6 +124,26 @@ func updateSuspect(c context.Context, suspect *gfim.Suspect) error {
 	suspectStatus := getSuspectStatus(c, rerunStatus, parentRerunStatus)
 	suspect.VerificationStatus = suspectStatus
 	return datastore.Put(c, suspect)
+}
+
+// updateSuspectAsConfirmedCulprit update the suspect as the confirmed culprit of analysis
+func updateSuspectAsConfirmedCulprit(c context.Context, suspect *gfim.Suspect) error {
+	analysisKey := suspect.ParentAnalysis.Parent()
+	analysis := &gfim.CompileFailureAnalysis{
+		Id: analysisKey.IntID(),
+	}
+	err := datastore.Get(c, analysis)
+	if err != nil {
+		return err
+	}
+	// We have found another culprit
+	if analysis.HeuristicCulprit != nil && analysis.HeuristicCulprit != datastore.KeyForObj(c, suspect) {
+		// TODO (nqmtuan): In this case, we should not do any action (like revert etc)
+		logging.Errorf(c, "found more than 2 suspects for analysis %d", analysis.Id)
+	}
+	analysis.HeuristicCulprit = datastore.KeyForObj(c, suspect)
+	analysis.Status = gfipb.AnalysisStatus_FOUND
+	return datastore.Put(c, analysis)
 }
 
 func getSuspectStatus(c context.Context, rerunStatus gfipb.RerunStatus, parentRerunStatus gfipb.RerunStatus) gfim.SuspectVerificationStatus {

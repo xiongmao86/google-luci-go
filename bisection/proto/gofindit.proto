@@ -183,6 +183,10 @@ message Analysis {
   buildbucket.v2.BuilderID builder = 13;
   // Type of the failure associated with the analysis
   BuildFailureType build_failure_type = 14;
+  // Optional, review URL of culprit
+  string review_url = 15;
+  // Optional, review title of culprit
+  string review_title = 16;
 }
 
 message HeuristicAnalysisResult {
