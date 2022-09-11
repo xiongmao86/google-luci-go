@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b071d629_8c6d1e7b",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-11T03:20:44Z",
+      "side": 1,
+      "message": "We can get this information by going down the \"chain\" and get check all the suspects. However, exposing the information here gives a useful shortcut, and as culprit is the most important information of an analysis, it makes sense to expose it at top level",
+      "revId": "4609f2bf08e17e53e3f58958b5b2ea043fce1c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
