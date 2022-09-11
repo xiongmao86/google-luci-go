@@ -177,6 +177,20 @@ func GetAnalysisResult(c context.Context, analysis *gfim.CompileFailureAnalysis)
 
 	result.HeuristicResult = heuristicResult
 
+	if analysis.HeuristicCulprit != nil {
+		culprit := &gfim.Suspect{
+			Id:             analysis.HeuristicCulprit.IntID(),
+			ParentAnalysis: analysis.HeuristicCulprit.Parent(),
+		}
+		err = datastore.Get(c, culprit)
+		if err != nil {
+			return nil, err
+		}
+		result.Culprit = &culprit.GitilesCommit
+		result.ReviewUrl = culprit.ReviewUrl
+		result.ReviewTitle = culprit.ReviewTitle
+	}
+
 	// TODO (nqmtuan): query for nth-section result
 
 	// TODO (aredulla): get culprit actions, such as the revert CL for the culprit
