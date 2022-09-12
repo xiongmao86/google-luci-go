@@ -9,6 +9,8 @@ PROTOS_TO_IMPORT=(
   google/api/http.proto
   google/api/resource.proto
 
+  google/cloud/security/privateca/v1/resources.proto
+
   google/rpc/code.proto
   google/rpc/error_details.proto
   google/rpc/status.proto
