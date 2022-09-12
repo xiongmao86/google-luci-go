@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33161b22_06f56563",
+        "filename": "cv/internal/gerrit/updater/fetcher.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-12T16:37:59Z",
+      "side": 0,
+      "message": "(1) rescheduleLater\nthis shows what the function does\n(2) recheckAccessLater\nthis shows what setLikelyNoAccess() uses this for.\n\nThe implementation of this function doesn\u0027t have anything special for the usage of (2). Hence, (1) seems to be a better pick but I think *Later* is unnecessary. The word, reschedule, provides enough context about what it does.",
+      "range": {
+        "startLine": 296,
+        "startChar": 3,
+        "endLine": 296,
+        "endChar": 18
+      },
+      "revId": "f51734645d30dd55c8b64fc87e659c93435bfdaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
