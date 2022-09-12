@@ -16,6 +16,24 @@
       "message": "https://crrev.com/c/3892456 removed the monitoring cron config from cron.yaml. Will it be added in a separate CL?\n\nAlso, I found that CV\u0027s cron.yaml doesn\u0027t specify `target`. I\"m not sure if it\u0027d be necessary - https://cloud.google.com/appengine/docs/legacy/standard/python/config/cronref#cron_job_definitions",
       "revId": "6efc5a232647f73445c702d69e819d83125161e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee80191_447e406e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-12T19:44:33Z",
+      "side": 1,
+      "message": "ah, nvm. rollout will be easier if cron.yaml is updated in a separate CL.",
+      "parentUuid": "a0210439_793d0ca8",
+      "revId": "6efc5a232647f73445c702d69e819d83125161e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
