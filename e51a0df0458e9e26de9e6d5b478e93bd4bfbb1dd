@@ -1,0 +1,194 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06161824_79c16e93",
+        "filename": "buildbucket/appengine/internal/config/fakecfgclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-12T18:54:33Z",
+      "side": 1,
+      "message": "nit: add a newline",
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a91a1b_4d11e21d",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-12T18:54:33Z",
+      "side": 1,
+      "message": "Interesting... This can get the app id?",
+      "range": {
+        "startLine": 73,
+        "startChar": 60,
+        "endLine": 73,
+        "endChar": 68
+      },
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78d3534a_03fc1467",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-12T18:54:33Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 13
+      },
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c1dacf_970933cc",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-12T18:54:33Z",
+      "side": 1,
+      "message": "This if condition could be removed? I mean you could just do \n\nfor _, cfgBuilder :\u003d range cfgBucket.GetSwarming().GetBuilders() ?",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 34
+      },
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e1b97c_3e7a5cd0",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-12T18:54:33Z",
+      "side": 1,
+      "message": "bktKey?",
+      "range": {
+        "startLine": 160,
+        "startChar": 14,
+        "endLine": 160,
+        "endChar": 55
+      },
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d81e3aa7_d58e4c2e",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-12T18:54:33Z",
+      "side": 1,
+      "message": "\u003e Error return value of `datastore.Put` is not checked\n\nPlease fix.",
+      "parentUuid": "e14ef8a2_5e9cd7b0",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 0
+      },
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28559370_254ad1a1",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-12T18:54:33Z",
+      "side": 1,
+      "message": "nit: bldrsToDel?",
+      "range": {
+        "startLine": 183,
+        "startChar": 8,
+        "endLine": 183,
+        "endChar": 17
+      },
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c63d0b_d6917c82",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-12T18:54:33Z",
+      "side": 1,
+      "message": "nit: newline",
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc70e52b_911240e2",
+        "filename": "buildbucket/appengine/model/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-12T18:54:33Z",
+      "side": 1,
+      "message": "Why put this function here instead of buildbucket/appengine/internal/config/project.go?",
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
