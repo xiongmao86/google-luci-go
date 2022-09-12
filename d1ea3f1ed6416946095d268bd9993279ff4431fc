@@ -33,6 +33,24 @@
       "message": "Protos imported by the script should be added to this CL as well. Also I\u0027m not sure how it can  work since at least google/type/expr.proto is missing from copied imports (making private CA proto non-usable). The script is supposed to catch this by trying to compile protos.",
       "revId": "d1ea3f1ed6416946095d268bd9993279ff4431fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee17409d_8fbb9c08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-12T18:49:52Z",
+      "side": 1,
+      "message": "Crap, I\u0027m looking at a wrong resource.proto[1] and falsely conclude that all dependencies have been included. Vadim is right, `google/type/expr.proto` and its dependencies(if any) should also be included.\n\n[1]: https://github.com/googleapis/googleapis/blob/master/google/cloud/secretmanager/v1/resources.proto#L19",
+      "parentUuid": "549e8c52_4fd8366d",
+      "revId": "d1ea3f1ed6416946095d268bd9993279ff4431fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
