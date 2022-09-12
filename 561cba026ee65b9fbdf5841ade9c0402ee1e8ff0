@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e890f3_48df88e6",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-12T21:30:34Z",
+      "side": 1,
+      "message": "I\u0027d suggest make this a separate CL and add test for it so that we can land the existing code",
+      "revId": "561cba026ee65b9fbdf5841ade9c0402ee1e8ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b76aae_f378aebc",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-12T21:30:34Z",
+      "side": 1,
+      "message": "why not just `rs.Mode`? I think all CL would agree on rs.Mode so that the run can be created.",
+      "range": {
+        "startLine": 344,
+        "startChar": 5,
+        "endLine": 344,
+        "endChar": 18
+      },
+      "revId": "561cba026ee65b9fbdf5841ade9c0402ee1e8ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65808df4_d2d0286a",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-12T21:30:34Z",
+      "side": 1,
+      "message": "would this work? would trigger cancellation know what CLs to cancel if it is not provided at least a list of CLs?",
+      "range": {
+        "startLine": 345,
+        "startChar": 41,
+        "endLine": 345,
+        "endChar": 44
+      },
+      "revId": "561cba026ee65b9fbdf5841ade9c0402ee1e8ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
