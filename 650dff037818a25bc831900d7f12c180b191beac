@@ -46,6 +46,30 @@
       },
       "revId": "650dff037818a25bc831900d7f12c180b191beac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5b1bb4d_c84566f2",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-12T21:31:25Z",
+      "side": 1,
+      "message": "ah, that\u0027s fine. It\u0027s not a big deal. we can follow up on moving to common package later.",
+      "parentUuid": "db02136f_75718290",
+      "range": {
+        "startLine": 444,
+        "startChar": 14,
+        "endLine": 444,
+        "endChar": 32
+      },
+      "revId": "650dff037818a25bc831900d7f12c180b191beac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
