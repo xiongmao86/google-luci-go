@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa817087_19ab43e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-12T05:50:26Z",
+      "side": 1,
+      "message": "Love all the deletions!",
+      "revId": "67b29ac759b47cf5ef048c5ad111126cdf09e919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e55c082_14b68137",
+        "filename": "analysis/frontend/ui/App.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-12T05:50:26Z",
+      "side": 1,
+      "message": "delete?",
+      "range": {
+        "startLine": 56,
+        "startChar": 51,
+        "endLine": 56,
+        "endChar": 53
+      },
+      "revId": "67b29ac759b47cf5ef048c5ad111126cdf09e919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f65fbe8_8a794073",
+        "filename": "analysis/frontend/ui/App.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-12T05:50:26Z",
+      "side": 1,
+      "message": "nit: Should this be called NewRulePage to be consistent?",
+      "range": {
+        "startLine": 62,
+        "startChar": 44,
+        "endLine": 62,
+        "endChar": 51
+      },
+      "revId": "67b29ac759b47cf5ef048c5ad111126cdf09e919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "051ff129_dc07c490",
+        "filename": "analysis/frontend/ui/cypress/integration/new_rule_page.spec.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-12T05:50:26Z",
+      "side": 1,
+      "message": "nit: Does this have to be at the top of the file or can it be moved below the copyright header?\n\nNormally the copyright header should be first...",
+      "revId": "67b29ac759b47cf5ef048c5ad111126cdf09e919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e0de301_53a40bcc",
+        "filename": "analysis/frontend/ui/index.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-12T05:50:26Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "67b29ac759b47cf5ef048c5ad111126cdf09e919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "750bdda4_96732e91",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_info/cluster_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-12T05:50:26Z",
+      "side": 1,
+      "message": "nit: change to \"not specified\"\n\n\"not found\" suggests we looked up the project in LUCI Analysis and did not find it.",
+      "range": {
+        "startLine": 117,
+        "startChar": 28,
+        "endLine": 117,
+        "endChar": 37
+      },
+      "revId": "67b29ac759b47cf5ef048c5ad111126cdf09e919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06425d5d_763ec54e",
+        "filename": "analysis/frontend/ui/src/components/impact_section/impact_section.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-12T05:50:26Z",
+      "side": 1,
+      "message": "nit: delete",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 4
+      },
+      "revId": "67b29ac759b47cf5ef048c5ad111126cdf09e919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
