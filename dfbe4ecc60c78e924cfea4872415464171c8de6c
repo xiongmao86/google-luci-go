@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "145d728c_1fa65784",
+        "filename": "server/server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1906,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-12T21:07:02Z",
+      "side": 1,
+      "message": "`-ts-mon-flush-timeout (%ds) ... -ts-mon-flush-interval (%ds)`\n\nCallers are providing timeouts using time.Duration, the error message should also report it as time.Duration (e.g. append `s` to indicate units).",
+      "range": {
+        "startLine": 1906,
+        "startChar": 24,
+        "endLine": 1906,
+        "endChar": 49
+      },
+      "revId": "dfbe4ecc60c78e924cfea4872415464171c8de6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
