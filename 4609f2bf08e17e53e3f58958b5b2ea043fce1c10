@@ -20,6 +20,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5663a82_de1c1a5a",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-12T01:18:04Z",
+      "side": 1,
+      "message": "According to the comment, shouldn\u0027t this be \"verifiedCulprit\"?\n\nIs it filled in after heuristic analysis but before verification is complete?",
+      "parentUuid": "b071d629_8c6d1e7b",
+      "revId": "4609f2bf08e17e53e3f58958b5b2ea043fce1c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbac9813_9e3b450a",
+        "filename": "bisection/proto/gofindit.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-12T01:18:04Z",
+      "side": 1,
+      "message": "Optional is the word you use when the client is providing you with information.  Better to say \"May be empty\", and ideally describe the circumstances under which it will be empty.",
+      "range": {
+        "startLine": 186,
+        "startChar": 5,
+        "endLine": 186,
+        "endChar": 13
+      },
+      "revId": "4609f2bf08e17e53e3f58958b5b2ea043fce1c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2017d8ba_b150fb55",
+        "filename": "bisection/server/gofindit_bot_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-12T01:18:04Z",
+      "side": 1,
+      "message": "This is a late stage to be making this discovery, as reverts etc would already have been performed for the first culprit.  Shouldn\u0027t this be detected that there are multiple verification runs happening and these actions be delayed until all are complete?",
+      "revId": "4609f2bf08e17e53e3f58958b5b2ea043fce1c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a56c3c2_11acd3c0",
+        "filename": "bisection/server/gofindit_bot_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-12T01:18:04Z",
+      "side": 1,
+      "message": "There is no test for this case.",
+      "revId": "4609f2bf08e17e53e3f58958b5b2ea043fce1c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14145944_1faa88da",
+        "filename": "bisection/server/gofindit_bot_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-12T01:18:04Z",
+      "side": 1,
+      "message": "You are falling through and overwriting the old one here, is this intentional?",
+      "revId": "4609f2bf08e17e53e3f58958b5b2ea043fce1c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af2d9261_6271584b",
         "filename": "bisection/server/gofindit_server.go",
         "patchSetId": 3
@@ -31,6 +123,24 @@
       "writtenOn": "2022-09-12T00:02:33Z",
       "side": 1,
       "message": "Not so much for this CL but for later: will nth section analysis only be run if the heuristic analysis fails to find the culprit? Otherwise what happens if there is a heuristic culprit and also an nth section culprit?",
+      "revId": "4609f2bf08e17e53e3f58958b5b2ea043fce1c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b8be9b_6a800a0b",
+        "filename": "bisection/server/gofindit_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-12T01:18:04Z",
+      "side": 1,
+      "message": "To me, culprit analysis can be seen as part of the nth section analysis.  Essentially nth section analysis has a list of CLs to run, culprit analysis just gives 2 of those higher priority so they should be run first.  A successful culprit analysis should immediately cancel any remaining nth section runs as the nth section is complete (was made faster by heuristics).\n\nThat said there is a lot of subtlety in implementation here, and I am interested in Tuans opinion as well.",
+      "parentUuid": "af2d9261_6271584b",
       "revId": "4609f2bf08e17e53e3f58958b5b2ea043fce1c10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
