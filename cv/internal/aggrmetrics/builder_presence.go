@@ -16,10 +16,8 @@ package aggrmetrics
 
 import (
 	"context"
-	"sync"
 
 	bbutil "go.chromium.org/luci/buildbucket/protoutil"
-	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/common/tsmon/types"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
@@ -47,12 +45,8 @@ type builderInfo struct {
 	experimental      bool
 }
 
-// metrics implements aggregator interface.
-func (t *builderPresenceAggregator) prepare(ctx context.Context, activeProjects stringset.Set) (reportFunc, error) {
-	projects := activeProjects.ToSlice()
-	infosByProject := make(map[string][]builderInfo, len(projects))
-	var infosByProjectMu sync.Mutex
-
+// report implements aggregator interface.
+func (t *builderPresenceAggregator) report(ctx context.Context, projects []string) error {
 	err := parallel.WorkPool(min(8, len(projects)), func(work chan<- func() error) {
 		for _, project := range projects {
 			project := project
@@ -74,31 +68,22 @@ func (t *builderPresenceAggregator) prepare(ctx context.Context, activeProjects 
 				if err != nil {
 					return err
 				}
-				infosByProjectMu.Lock()
-				infosByProject[project] = builderInfos
-				infosByProjectMu.Unlock()
+				for _, builderInfo := range builderInfos {
+					metrics.RunWithBuilderTarget(ctx, t.env, builderInfo.definition, func(ctx context.Context) {
+						metrics.Public.TryjobBuilderPresence.Set(ctx, true,
+							project,
+							builderInfo.configGroup,
+							builderInfo.includableOnly,
+							builderInfo.hasLocationFilter,
+							builderInfo.experimental,
+						)
+					})
+				}
 				return nil
 			}
 		}
 	})
-	if err != nil {
-		return nil, err
-	}
-	return func(ctx context.Context) {
-		for project, builderInfos := range infosByProject {
-			for _, builderInfo := range builderInfos {
-				metrics.RunWithBuilderTarget(ctx, t.env, builderInfo.definition, func(ctx context.Context) {
-					metrics.Public.TryjobBuilderPresence.Set(ctx, true,
-						project,
-						builderInfo.configGroup,
-						builderInfo.includableOnly,
-						builderInfo.hasLocationFilter,
-						builderInfo.experimental,
-					)
-				})
-			}
-		}
-	}, nil
+	return err
 }
 
 func computeBuilderInfos(cgs []*prjcfg.ConfigGroup) ([]builderInfo, error) {
