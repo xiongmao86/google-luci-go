@@ -33,6 +33,29 @@
       "message": "ping, vadimsh@. I\u0027d like to land this soon.",
       "revId": "f318ba982460c839325cbf40f70aa73a686f90cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d07e81fb_d1588440",
+        "filename": "server/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1906,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-12T20:56:07Z",
+      "side": 1,
+      "message": "nit: -ts-mon-flush-timeout must be shorter than -ts-mon-flush-interval.\n\nThese properties will almost always be set via CLI flags, using CLI flags in error messages makes more sense.\n\nAlso `errors.Reason(...).Err()` for consistency with the rest of the package.",
+      "range": {
+        "startLine": 1906,
+        "startChar": 21,
+        "endLine": 1906,
+        "endChar": 86
+      },
+      "revId": "f318ba982460c839325cbf40f70aa73a686f90cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
