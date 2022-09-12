@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89a5a3a_2e9be79f",
+        "filename": "milo/backend/list_builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-12T04:39:54Z",
+      "side": 1,
+      "message": "We don\u0027t have similar logs for other RPC endpoints though.\nWe can add this in the future if needed.",
+      "parentUuid": "c69cc8e3_7724facf",
+      "range": {
+        "startLine": 93,
+        "startChar": 56,
+        "endLine": 93,
+        "endChar": 58
+      },
+      "revId": "2c049e5df57f354dce88c97d0894e97b697fdbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cad2b306_285f1f63",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-08-17T00:28:33Z",
       "side": 1,
       "message": "Is it worth it to abstract this into helper function, as this looks repeated?",
+      "revId": "2c049e5df57f354dce88c97d0894e97b697fdbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e895219_e6fa1b3d",
+        "filename": "milo/backend/list_builders.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-12T04:39:54Z",
+      "side": 1,
+      "message": "I tried to extract this into a helper function. But the result wasn\u0027t very good.\nThe issue is that there will be a lot of hard to understand if-conditions.\nE.g. which page token index to use",
+      "parentUuid": "cad2b306_285f1f63",
       "revId": "2c049e5df57f354dce88c97d0894e97b697fdbfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
