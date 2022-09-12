@@ -16,6 +16,23 @@
       "message": "We can get this information by going down the \"chain\" and get check all the suspects. However, exposing the information here gives a useful shortcut, and as culprit is the most important information of an analysis, it makes sense to expose it at top level",
       "revId": "4609f2bf08e17e53e3f58958b5b2ea043fce1c10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2d9261_6271584b",
+        "filename": "bisection/server/gofindit_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-12T00:02:33Z",
+      "side": 1,
+      "message": "Not so much for this CL but for later: will nth section analysis only be run if the heuristic analysis fails to find the culprit? Otherwise what happens if there is a heuristic culprit and also an nth section culprit?",
+      "revId": "4609f2bf08e17e53e3f58958b5b2ea043fce1c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
