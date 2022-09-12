@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e792b82_3b69db64",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-12T21:35:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c835346_01e5ead0",
+      "range": {
+        "startLine": 80,
+        "startChar": 5,
+        "endLine": 80,
+        "endChar": 40
+      },
+      "revId": "6463643f79bf49ecd13bfa0a8cf808f95c40ffb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "272f8891_32182011",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-31T01:05:49Z",
       "side": 1,
       "message": "remove this line, the `default` statement will catch it.",
+      "range": {
+        "startLine": 337,
+        "startChar": 0,
+        "endLine": 338,
+        "endChar": 12
+      },
+      "revId": "6463643f79bf49ecd13bfa0a8cf808f95c40ffb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c358a1a_7b109b73",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-12T21:35:54Z",
+      "side": 1,
+      "message": "Done. exe is required by CreateBuild",
+      "parentUuid": "272f8891_32182011",
       "range": {
         "startLine": 337,
         "startChar": 0,
