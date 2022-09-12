@@ -22,6 +22,30 @@
       },
       "revId": "650dff037818a25bc831900d7f12c180b191beac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db02136f_75718290",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-12T20:29:25Z",
+      "side": 1,
+      "message": "There\u0027s an import loop: `run` imports `projectcfg` (in model.go, for using `ConfigGroupID`), `projectcfg` imports `validation`(in refresh.go, to validate a project config on `UpdateProject`), so `validation` can\u0027t import `run`.\n\nPerhaps I can refactor later to move `run.Mode` to be `common.RunMode`, `and run.{Dry/Full/QuickDry/NewPatchset}Run` to be `common.\u003cthe same\u003e`",
+      "parentUuid": "22133321_225953b9",
+      "range": {
+        "startLine": 444,
+        "startChar": 14,
+        "endLine": 444,
+        "endChar": 32
+      },
+      "revId": "650dff037818a25bc831900d7f12c180b191beac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
