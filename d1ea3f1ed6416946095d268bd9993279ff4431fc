@@ -16,6 +16,23 @@
       "message": "+Vadim as a second pair of eye to make sure this is the right thing to do.",
       "revId": "d1ea3f1ed6416946095d268bd9993279ff4431fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "549e8c52_4fd8366d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-12T18:44:50Z",
+      "side": 1,
+      "message": "Protos imported by the script should be added to this CL as well. Also I\u0027m not sure how it can  work since at least google/type/expr.proto is missing from copied imports (making private CA proto non-usable). The script is supposed to catch this by trying to compile protos.",
+      "revId": "d1ea3f1ed6416946095d268bd9993279ff4431fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
