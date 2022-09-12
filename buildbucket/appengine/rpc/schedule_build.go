@@ -1129,6 +1129,25 @@ func setInfraAgentInputData(build *pb.Build, globalCfg *pb.SettingsCfg) {
 // The build.Canary, build.Infra.Buildbucket.Agent must be set
 func setInfraAgentSource(build *pb.Build, globalCfg *pb.SettingsCfg) error {
 	bbagent := globalCfg.GetSwarming().GetBbagentPackage()
+	bbagentAlternatives := make([]*pb.SwarmingSettings_Package, 0, len(globalCfg.GetSwarming().GetAlternativeAgentPackages()))
+	experiments := stringset.NewFromSlice(build.GetInput().GetExperiments()...)
+	for _, p := range globalCfg.GetSwarming().GetAlternativeAgentPackages() {
+		if !builderMatches(protoutil.FormatBuilderID(build.Builder), p.Builders) {
+			continue
+		}
+
+		if !experimentsMatch(experiments, p.GetIncludeOnExperiment(), p.GetOmitOnExperiment()) {
+			continue
+		}
+
+		bbagentAlternatives = append(bbagentAlternatives, p)
+	}
+	if len(bbagentAlternatives) > 1 {
+		return errors.Reason("cannot decide buildbucket agent source").Err()
+	}
+	if len(bbagentAlternatives) == 1 {
+		bbagent = bbagentAlternatives[0]
+	}
 	if bbagent == nil {
 		return nil
 	}
