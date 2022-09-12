@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ae920d0_60ae2e4d",
+        "filename": "auth_service/services/backend/cron.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-12T17:54:22Z",
+      "side": 1,
+      "message": "This is different than the current cron `update_config` I figured it\u0027d be better to have a different cron during testing and then switch over once we\u0027re ready, PTAL and LMK if you think that\u0027s fine or it\u0027d be better to just use the same Cron name as the v1 Auth Service",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "17f92f2f940932b56b3c05f36ef86e32e6ddd120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
