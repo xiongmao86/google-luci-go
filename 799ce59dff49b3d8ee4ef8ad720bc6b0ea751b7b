@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb6cbd8_06799fad",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-13T21:17:51Z",
+      "side": 1,
+      "message": "note for next CL: one way to do this would be to just have resolveAllowlistIncludes return an error, and then only add it to vctx from the validateAllowlist function.",
+      "revId": "799ce59dff49b3d8ee4ef8ad720bc6b0ea751b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e292de1_6a9395bc",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-13T21:17:51Z",
+      "side": 1,
+      "message": "the second \" -\u003e \" can just be in the format string directly",
+      "revId": "799ce59dff49b3d8ee4ef8ad720bc6b0ea751b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
