@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "8d5da67e48cb62d766f6e4ccecba8f7ca775f5e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c7f32f_50a09bfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-13T00:36:28Z",
+      "side": 1,
+      "message": "Will this new field be permanent? Or it will be reverted? ",
+      "revId": "8d5da67e48cb62d766f6e4ccecba8f7ca775f5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ce5c01_daa1c4bb",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-13T00:36:28Z",
+      "side": 1,
+      "message": "The above `builderMatches()` code should suffice? It can filter which builder will have the alternative agent package.",
+      "range": {
+        "startLine": 1139,
+        "startChar": 2,
+        "endLine": 1141,
+        "endChar": 3
+      },
+      "revId": "8d5da67e48cb62d766f6e4ccecba8f7ca775f5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed8a0d9f_ce2b5d68",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-13T00:36:28Z",
+      "side": 1,
+      "message": "why \"repeated\"?  Like the field\n` Package bbagent_package \u003d 8;` `alternative_agent_packages` sounds like only needs to be one.",
+      "range": {
+        "startLine": 101,
+        "startChar": 19,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "revId": "8d5da67e48cb62d766f6e4ccecba8f7ca775f5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
