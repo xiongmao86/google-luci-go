@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eecaa67c_db6b2a96",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-13T17:57:31Z",
+      "side": 1,
+      "message": "I don\u0027t think this function is necessary. You could use model.LoadBuildDetails instead.",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 18
+      },
+      "revId": "f98c6eda64eb4809d20792bf9059a961fbd589c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca211a6b_7d119cad",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-13T17:57:31Z",
+      "side": 1,
+      "message": "Naming nit: validateBuildTask should be fine?",
+      "range": {
+        "startLine": 105,
+        "startChar": 15,
+        "endLine": 105,
+        "endChar": 41
+      },
+      "revId": "f98c6eda64eb4809d20792bf9059a961fbd589c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
