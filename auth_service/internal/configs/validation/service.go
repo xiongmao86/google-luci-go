@@ -31,6 +31,10 @@ import (
 // ipAllowlistNameRE is the regular expression for IP Allowlist Names.
 var ipAllowlistNameRE = regexp.MustCompile(`^[0-9A-Za-z_\-\+\.\ ]{2,200}$`)
 
+func ValidateDev(ctx *validation.Context, configSet, path string, content []byte) error {
+	return validateAllowlist(ctx, configSet, path, content)
+}
+
 // validateAllowlist validates an ip_allowlist.cfg file.
 //
 // Validation result is returned via validation ctx, while error returned
@@ -109,7 +113,6 @@ func resolveAllowlistIncludes(vctx *validation.Context, allowlists []*configspb.
 	}
 }
 
-
 // getSubnetsRecursive does a depth first search traversal to find all transitively included subnets for a given allowlist.
 func getSubnetsRecursive(vctx *validation.Context, al *configspb.IPAllowlistConfig_IPAllowlist, visiting []string, allowlistsByName map[string]*configspb.IPAllowlistConfig_IPAllowlist, subnetMap map[string][]string) []string {
 	alName := al.GetName()
@@ -132,7 +135,7 @@ func getSubnetsRecursive(vctx *validation.Context, al *configspb.IPAllowlistConf
 		val, ok := allowlistsByName[inc]
 		if !ok {
 			vctx.Errorf("IP Allowlist contains unknown allowlist %s", inc)
-			continue;
+			continue
 		}
 
 		resolved := getSubnetsRecursive(vctx, val, visiting, allowlistsByName, subnetMap)
@@ -140,8 +143,6 @@ func getSubnetsRecursive(vctx *validation.Context, al *configspb.IPAllowlistConf
 	}
 	return subnets.ToSortedSlice()
 }
-
-
 
 func contains(s []string, val string) bool {
 	for _, v := range s {

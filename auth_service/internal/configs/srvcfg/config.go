@@ -18,9 +18,15 @@ import (
 	"context"
 
 	"go.chromium.org/luci/auth_service/api/configspb"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 
 	"go.chromium.org/luci/config"
+	"go.chromium.org/luci/config/cfgclient"
 	"go.chromium.org/luci/config/server/cfgcache"
+	"go.chromium.org/luci/config/validation"
+
+	asvalidation "go.chromium.org/luci/auth_service/internal/configs/validation"
 )
 
 var cachedAllowlistCfg = cfgcache.Register(&cfgcache.Entry{
@@ -45,4 +51,24 @@ func SetConfig(ctx context.Context, cfg *configspb.IPAllowlistConfig) error {
 func Update(ctx context.Context) error {
 	_, err := cachedAllowlistCfg.Update(ctx, nil)
 	return err
+}
+
+// ValidateAndLog is for Dev purposes only.
+// TODO(cjacomet): Remove this code when migrating crons.
+func ValidateAndLog(ctx context.Context) error {
+	cfgPath := "ip_allowlist.cfg"
+	cfgSet := "services/chrome-infra-auth-dev"
+	vctx := validation.Context{Context: ctx}
+	var raw string
+	var fetchedMeta config.Meta
+	err := cfgclient.Get(ctx, config.Set(cfgSet), cfgPath, cfgclient.String(&raw), &fetchedMeta)
+	if err != nil {
+		return errors.Annotate(err, "unable to get config from cfg service").Err()
+	}
+	asvalidation.ValidateDev(&vctx, cfgSet, cfgPath, []byte(raw))
+	logging.Infof(ctx, "ip_allowlist.cfg: %s", raw)
+	if vctx.Finalize() != nil {
+		logging.Infof(ctx, "errors: %s", vctx.Finalize().Error())
+	}
+	return nil
 }
