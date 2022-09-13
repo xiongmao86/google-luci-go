@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20198319_71cb8b68",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-13T06:39:37Z",
+      "side": 1,
+      "message": "It only be filled in when verification is complete. I will change the name.",
+      "parentUuid": "c5663a82_de1c1a5a",
+      "revId": "4609f2bf08e17e53e3f58958b5b2ea043fce1c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbac9813_9e3b450a",
         "filename": "bisection/proto/gofindit.proto",
         "patchSetId": 3
@@ -72,6 +90,24 @@
       "writtenOn": "2022-09-12T01:18:04Z",
       "side": 1,
       "message": "This is a late stage to be making this discovery, as reverts etc would already have been performed for the first culprit.  Shouldn\u0027t this be detected that there are multiple verification runs happening and these actions be delayed until all are complete?",
+      "revId": "4609f2bf08e17e53e3f58958b5b2ea043fce1c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3baa819a_b5da4485",
+        "filename": "bisection/server/gofindit_bot_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-13T06:39:37Z",
+      "side": 1,
+      "message": "I think this is a rare event, indicating that:\n1. Maybe the culprit verification is not doing a good job.\n2. Maybe there are actually more than 1 culprit for the regression range (i.e. the build may go Pass-Fail-Pass-Fail). But I am not sure if we want to support this case. If we do, perhaps we should make it an array instead of a single element.\n\nI think the decision to take action should be based on the fact that we trust the culprit verification to do a good job, so I don\u0027t think we should wait for all verification run to complete. Instead, if possible, we should cancel all running verification run to save resource (low priority though - and only if we don\u0027t support multiple culprit).\n\nWDYT?",
+      "parentUuid": "2017d8ba_b150fb55",
       "revId": "4609f2bf08e17e53e3f58958b5b2ea043fce1c10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -141,6 +177,24 @@
       "side": 1,
       "message": "To me, culprit analysis can be seen as part of the nth section analysis.  Essentially nth section analysis has a list of CLs to run, culprit analysis just gives 2 of those higher priority so they should be run first.  A successful culprit analysis should immediately cancel any remaining nth section runs as the nth section is complete (was made faster by heuristics).\n\nThat said there is a lot of subtlety in implementation here, and I am interested in Tuans opinion as well.",
       "parentUuid": "af2d9261_6271584b",
+      "revId": "4609f2bf08e17e53e3f58958b5b2ea043fce1c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0806a1e9_aab880b8",
+        "filename": "bisection/server/gofindit_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-13T06:39:37Z",
+      "side": 1,
+      "message": "I generally agree with Matthew on the approach here. I think heuristic analysis (+ culprit verification) and nth section analysis can be run in parallel. If the culprit verification confirm a culprit, we don\u0027t need to continue the nth-section analysis anymore. For unsuccessful verification, the result of those run can also be used as input to the nth-section analysis (e.g. to shorten the regression range etc)",
+      "parentUuid": "92b8be9b_6a800a0b",
       "revId": "4609f2bf08e17e53e3f58958b5b2ea043fce1c10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
