@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc71e04_56e98833",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-13T00:54:25Z",
+      "side": 1,
+      "message": "I see.",
+      "parentUuid": "788454e3_1d05aa53",
+      "range": {
+        "startLine": 1139,
+        "startChar": 2,
+        "endLine": 1141,
+        "endChar": 3
+      },
+      "revId": "8d5da67e48cb62d766f6e4ccecba8f7ca775f5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed8a0d9f_ce2b5d68",
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "I\u0027m thinking it\u0027s possible that we have different experients going on and they need different agent alternatives",
       "parentUuid": "ed8a0d9f_ce2b5d68",
+      "range": {
+        "startLine": 101,
+        "startChar": 19,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "revId": "8d5da67e48cb62d766f6e4ccecba8f7ca775f5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "858835b6_1b73409f",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-13T00:54:25Z",
+      "side": 1,
+      "message": "might be true in future.",
+      "parentUuid": "6e31c722_8213079f",
       "range": {
         "startLine": 101,
         "startChar": 19,
