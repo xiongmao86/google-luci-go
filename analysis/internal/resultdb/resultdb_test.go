@@ -34,7 +34,7 @@ func TestResultDB(t *testing.T) {
 		So(err, ShouldBeNil)
 
 		inv := "invocations/build-87654321"
-		Convey(`QueryTestVariantsMany`, func() {
+		Convey(`QueryTestVariants`, func() {
 			req := &rdbpb.QueryTestVariantsRequest{
 				Invocations: []string{inv},
 				PageSize:    1000,
@@ -59,14 +59,9 @@ func TestResultDB(t *testing.T) {
 			}
 			mc.QueryTestVariants(req, res)
 
-			maxPages := 1
-			var tvs []*rdbpb.TestVariant
-			err := rc.QueryTestVariantsMany(mc.Ctx, req, func(res []*rdbpb.TestVariant) error {
-				tvs = append(tvs, res...)
-				return nil
-			}, maxPages)
+			rsp, err := rc.QueryTestVariants(mc.Ctx, req)
 			So(err, ShouldBeNil)
-			So(len(tvs), ShouldEqual, 2)
+			So(len(rsp.TestVariants), ShouldEqual, 2)
 		})
 
 		Convey(`GetInvocation`, func() {
