@@ -88,7 +88,7 @@ func main() {
 		gFactory, err := gerrit.NewFactory(
 			srv.Context,
 			// 3 US mirrors should suffice, effectively replicating a "quorum".
-			// These can be moved to to the service config if they have to be changed
+			// These can be moved to the service config if they have to be changed
 			// frequently.
 			"us1-mirror-", "us2-mirror-", "us3-mirror-",
 		)
