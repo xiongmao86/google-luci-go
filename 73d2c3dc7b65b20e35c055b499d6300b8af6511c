@@ -85,6 +85,29 @@
       },
       "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b25d9e6d_5bdc012e",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2022-09-13T18:56:49Z",
+      "side": 1,
+      "message": "Is this field something which could be either an enum or user specified?\nIE : \"version\u003d\u0027contentaddressed|policyhash|\u003csomething-else\u003e\" ?",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 177,
+        "endChar": 52
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
