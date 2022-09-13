@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1566b0ef_3ae383f9",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-09-13T18:08:35Z",
+      "side": 1,
+      "message": "So I did see `model.LoadBuildDetails`, however I thought that was too computationally expensive for this purpose. We only need to look at `model.BuildInfra` for now and `LoadBuildDetails` loads in `BuildInputProperties`, `BuildOutputProperties`, and `BuildSteps` in addition to  `BuildInfra`. \n\nIf you think that it will be worth it for future iterations of this RPC, or if  `LoadBuildDetails` isn\u0027t actually that computationally expensive, then I can make a change to use `LoadBuildDetails`.",
+      "parentUuid": "eecaa67c_db6b2a96",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 18
+      },
+      "revId": "f98c6eda64eb4809d20792bf9059a961fbd589c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca211a6b_7d119cad",
         "filename": "buildbucket/appengine/rpc/update_build_task.go",
         "patchSetId": 4
