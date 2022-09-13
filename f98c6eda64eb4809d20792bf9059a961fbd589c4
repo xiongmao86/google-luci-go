@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e48b73_53c6cc1d",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-09-13T19:21:10Z",
+      "side": 1,
+      "message": "ahh I see. thanks! changed this!",
+      "parentUuid": "76a86f75_9d32ae33",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 18
+      },
+      "revId": "f98c6eda64eb4809d20792bf9059a961fbd589c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca211a6b_7d119cad",
@@ -85,6 +109,30 @@
       "writtenOn": "2022-09-13T17:57:31Z",
       "side": 1,
       "message": "Naming nit: validateBuildTask should be fine?",
+      "range": {
+        "startLine": 105,
+        "startChar": 15,
+        "endLine": 105,
+        "endChar": 41
+      },
+      "revId": "f98c6eda64eb4809d20792bf9059a961fbd589c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6270c6_9700c586",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-09-13T19:21:10Z",
+      "side": 1,
+      "message": "changed!",
+      "parentUuid": "ca211a6b_7d119cad",
       "range": {
         "startLine": 105,
         "startChar": 15,
