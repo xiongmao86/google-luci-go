@@ -22,6 +22,30 @@
       },
       "revId": "17f92f2f940932b56b3c05f36ef86e32e6ddd120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "328a870b_04976f2c",
+        "filename": "auth_service/services/backend/cron.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-13T21:57:26Z",
+      "side": 1,
+      "message": "Does it make sense to have both running at once? I think that means you\u0027ll have two crons running once a minute trying to do the same thing, right?\n\nI\u0027m actually not sure what the best way to test this is, let\u0027s chat about it over VC.",
+      "parentUuid": "9ae920d0_60ae2e4d",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "17f92f2f940932b56b3c05f36ef86e32e6ddd120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

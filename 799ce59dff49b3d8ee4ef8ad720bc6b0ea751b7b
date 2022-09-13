@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d132e30_87195595",
+        "filename": "auth_service/services/backend/service-backendv2.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-13T21:57:26Z",
+      "side": 0,
+      "message": "do we not need to keep this handler block too? or is it implicit?",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "799ce59dff49b3d8ee4ef8ad720bc6b0ea751b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
