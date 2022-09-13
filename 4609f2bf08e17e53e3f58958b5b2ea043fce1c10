@@ -112,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "187a4b25_eb8639b6",
+        "filename": "bisection/server/gofindit_bot_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-13T07:07:52Z",
+      "side": 1,
+      "message": "ok, just put it as you see fit.  If it is rare it should not be too much of a problem as long as you are logging it here.",
+      "parentUuid": "3baa819a_b5da4485",
+      "revId": "4609f2bf08e17e53e3f58958b5b2ea043fce1c10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a56c3c2_11acd3c0",
