@@ -37,6 +37,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93bfa055_c1fd303e",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1133,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-13T02:58:22Z",
+      "side": 1,
+      "message": "I wonder if this should be refactored up the stack... or if the list is so short we should just loop instead?",
+      "range": {
+        "startLine": 1133,
+        "startChar": 16,
+        "endLine": 1133,
+        "endChar": 25
+      },
+      "revId": "8d5da67e48cb62d766f6e4ccecba8f7ca775f5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ebb6103_7db1425b",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1135,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-13T02:58:22Z",
+      "side": 1,
+      "message": "probably also could be pulled up stack",
+      "range": {
+        "startLine": 1135,
+        "startChar": 21,
+        "endLine": 1135,
+        "endChar": 60
+      },
+      "revId": "8d5da67e48cb62d766f6e4ccecba8f7ca775f5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4ce5c01_daa1c4bb",
         "filename": "buildbucket/appengine/rpc/schedule_build.go",
         "patchSetId": 4
