@@ -56,6 +56,30 @@
       },
       "revId": "62d72fb519d07a04cda5bb3c7c08692da308a261",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f40f19ae_316e6d88",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-13T00:43:09Z",
+      "side": 1,
+      "message": "Chatted offline. should be fine",
+      "parentUuid": "a95f9740_bc4c2e3f",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 182,
+        "endChar": 0
+      },
+      "revId": "62d72fb519d07a04cda5bb3c7c08692da308a261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
