@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "984272b5_8f6e84d8",
+        "filename": "milo/frontend/resultui/src/pages/build_page/blamelist_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-13T23:34:34Z",
+      "side": 1,
+      "message": "This is required for it to work because `key` is no longer marked with `@property`\nAnd if anything, this should reduce parsing, since it\u0027s directly assigned to the component rather than being passed as a properly.",
+      "parentUuid": "d21ba5e6_ed7b8a2b",
+      "revId": "a37731362ea7f2d3edccae1a62a9e6a785d3c2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e939873_0d0afc69",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-13T00:59:02Z",
       "side": 1,
       "message": "ditto",
+      "revId": "a37731362ea7f2d3edccae1a62a9e6a785d3c2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c6cd32_c5bc54a7",
+        "filename": "milo/frontend/resultui/src/pages/build_page/steps_tab/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-13T23:34:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e939873_0d0afc69",
       "revId": "a37731362ea7f2d3edccae1a62a9e6a785d3c2ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
