@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f7b094d_8b4ab544",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_info/cluster_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-13T03:50:30Z",
+      "side": 1,
+      "message": "nit: capitalize?",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "revId": "2958549f4cbada193382611cb185c6736038d9df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9d42468_f6c8d124",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_info/cluster_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-13T03:50:30Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 102,
+        "startChar": 96,
+        "endLine": 102,
+        "endChar": 103
+      },
+      "revId": "2958549f4cbada193382611cb185c6736038d9df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe5b7cb5_2be12dad",
+        "filename": "analysis/frontend/ui/src/hooks/use_fetch_cluster.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-13T03:50:30Z",
+      "side": 1,
+      "message": "Why declare this as a named type?",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 22
+      },
+      "revId": "2958549f4cbada193382611cb185c6736038d9df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e34149_859bcb30",
+        "filename": "analysis/frontend/ui/src/hooks/use_fetch_cluster.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-13T03:50:30Z",
+      "side": 1,
+      "message": "Optional: This is called in various locations with potentially invalid project/algorithm/id\n\nShould we make the call if these are missing?",
+      "revId": "2958549f4cbada193382611cb185c6736038d9df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
