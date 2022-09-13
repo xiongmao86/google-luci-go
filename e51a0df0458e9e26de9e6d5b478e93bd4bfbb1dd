@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f3a21b_3eac8f20",
+        "filename": "buildbucket/appengine/internal/config/fakecfgclient.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-13T00:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06161824_79c16e93",
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1a91a1b_4d11e21d",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-09-12T18:54:33Z",
       "side": 1,
       "message": "Interesting... This can get the app id?",
+      "range": {
+        "startLine": 73,
+        "startChar": 60,
+        "endLine": 73,
+        "endChar": 68
+      },
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f056a8c0_9ed3b04d",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-13T00:13:15Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s how the luci/config lib will interpret it[1]. \n```\n ${appid} - expands into a GAE app ID of the running service.\n ```\n Also tests on Dev and they all work fine.\n \n [1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/config/appengine/gaeconfig/validation.go;l\u003d41;drc\u003d85629364b999c3b1a5ded8c9f264dd82c0a6f5ef",
+      "parentUuid": "b1a91a1b_4d11e21d",
       "range": {
         "startLine": 73,
         "startChar": 60,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a66f2d0_7ee8831e",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-13T00:13:15Z",
+      "side": 1,
+      "message": "Rephrased the comment. If a project config happen to be in a bad format and can\u0027t be parsed into BuildbucketCfg, we don\u0027t want to deleted the old and already stored buckets.",
+      "parentUuid": "78d3534a_03fc1467",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 96,
+        "endChar": 13
+      },
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57c1dacf_970933cc",
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "265211ae_2cfb6dfc",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-13T00:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57c1dacf_970933cc",
+      "range": {
+        "startLine": 141,
+        "startChar": 4,
+        "endLine": 141,
+        "endChar": 34
+      },
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29e1b97c_3e7a5cd0",
@@ -100,6 +190,30 @@
       "writtenOn": "2022-09-12T18:54:33Z",
       "side": 1,
       "message": "bktKey?",
+      "range": {
+        "startLine": 160,
+        "startChar": 14,
+        "endLine": 160,
+        "endChar": 55
+      },
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a28bb2_ac490a6f",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-13T00:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29e1b97c_3e7a5cd0",
       "range": {
         "startLine": 160,
         "startChar": 14,
@@ -134,6 +248,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "566153eb_6209df4f",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-13T00:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d81e3aa7_d58e4c2e",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 0
+      },
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28559370_254ad1a1",
@@ -147,6 +285,30 @@
       "writtenOn": "2022-09-12T18:54:33Z",
       "side": 1,
       "message": "nit: bldrsToDel?",
+      "range": {
+        "startLine": 183,
+        "startChar": 8,
+        "endLine": 183,
+        "endChar": 17
+      },
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdff1ca4_6cf2554a",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-13T00:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28559370_254ad1a1",
       "range": {
         "startLine": 183,
         "startChar": 8,
@@ -174,6 +336,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fdf1cee_2034d5e6",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-13T00:13:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8c63d0b_d6917c82",
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc70e52b_911240e2",
@@ -187,6 +367,24 @@
       "writtenOn": "2022-09-12T18:54:33Z",
       "side": 1,
       "message": "Why put this function here instead of buildbucket/appengine/internal/config/project.go?",
+      "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ffca10_aef5a003",
+        "filename": "buildbucket/appengine/model/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-13T00:13:15Z",
+      "side": 1,
+      "message": "yeah, it should be moved into project.go. It\u0027s not binding with builder model.",
+      "parentUuid": "bc70e52b_911240e2",
       "revId": "e51a0df0458e9e26de9e6d5b478e93bd4bfbb1dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
