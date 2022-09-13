@@ -33,6 +33,7 @@ message UpdateCLTask {
   string external_id = 3;
 
   google.protobuf.Timestamp updated_hint = 4;
+  RequesterClass requester = 5;
 }
 
 // BatchUpdateCLTask is for updating many CLs.
@@ -51,4 +52,24 @@ message BatchUpdateCLTask {
 message BatchOnCLUpdatedTask {
   map<string, CLUpdatedEvents> projects = 1;
   map<string, CLUpdatedEvents> runs = 2;
+}
+
+
+// RequesterClass identifies the CV packages that enqueues a UpdateCLTask.
+//
+// This is used to track UpdateCLTask(s) by the requester for monitoring
+// purposes.
+enum RequesterClass {
+  REQUESTER_CLASS_UNSPECIFIED = 0;
+  INCREMENTAL_POLL_MATCHED = 1;
+  INCREMENTAL_POLL_UNMATCHED = 2;
+  FULL_POLL_MATCHED = 3;
+  FULL_POLL_UNMATCHED = 4;
+  PUBSUB_POLL = 5;
+  CL_PURGER = 6;
+  RPC_ADMIN = 7;
+  RUN_POKE = 8;
+  RUN_REMOVAL = 9;
+  CANCEL_CL_TRIGGER = 10;
+  DEP_RESOLVER = 11;
 }
