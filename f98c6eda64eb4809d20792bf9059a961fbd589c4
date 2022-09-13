@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76a86f75_9d32ae33",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-13T18:17:45Z",
+      "side": 1,
+      "message": "In `model.LoadBuildDetails`, it\u0027ll only load the sub-entities if they are mentioned in the reading mask [1]\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/model/build.go;l\u003d383-392;drc\u003da53ea56c71ea6dcbf8a47f8c00d3885e1e31a1ef",
+      "parentUuid": "1566b0ef_3ae383f9",
+      "range": {
+        "startLine": 173,
+        "startChar": 5,
+        "endLine": 173,
+        "endChar": 18
+      },
+      "revId": "f98c6eda64eb4809d20792bf9059a961fbd589c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca211a6b_7d119cad",
         "filename": "buildbucket/appengine/rpc/update_build_task.go",
         "patchSetId": 4
