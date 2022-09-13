@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7449651c_38556140",
+        "filename": "analysis/frontend/ui/src/tools/failures_tools.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-13T08:00:13Z",
+      "side": 1,
+      "message": "We don\u0027t have any tests yet, and the change here is pretty simple, so I will leave it for now.",
+      "parentUuid": "1a677399_3a52a8a3",
+      "revId": "40787773583e2d1341eff074ad696017592a629e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d3f5e80_3f530fb4",
@@ -48,6 +66,42 @@
       "writtenOn": "2022-09-06T06:36:26Z",
       "side": 1,
       "message": "Perhaps a brief comment that this is grouping by r.tags. Note that I think the semantics of the SQL here does not guarantee the order of the array so I don\u0027t think this reflects the intended semantics, even if it does work with this version of BigQuery.",
+      "revId": "40787773583e2d1341eff074ad696017592a629e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f54cf314_1d67f2cf",
+        "filename": "analysis/internal/analysis/cluster_failures.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-13T08:00:13Z",
+      "side": 1,
+      "message": "On the biggest cluster at present it is showing 4034 failures despite the limit 2000, so it is still doing ~50% compression.  Seems worthwhile keeping I guess?  Biggest tradeoff would be number of examples vs latency of the query, but I haven\u0027t measured the speed without the grouping.",
+      "parentUuid": "6d3f5e80_3f530fb4",
+      "revId": "40787773583e2d1341eff074ad696017592a629e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5cba90f_b686fcc8",
+        "filename": "analysis/internal/analysis/cluster_failures.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-13T08:00:13Z",
+      "side": 1,
+      "message": "Done, and ordered the keys/values to ensure maximum grouping.",
+      "parentUuid": "d4cfaa5e_bf1f843a",
       "revId": "40787773583e2d1341eff074ad696017592a629e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
