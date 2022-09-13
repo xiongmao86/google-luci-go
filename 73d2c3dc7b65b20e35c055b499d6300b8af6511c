@@ -20,6 +20,213 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "baef5c54_54b91656",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "do policies have names? Are policies immutable?",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 11
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b6ed9dd_d0408c1f",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "supernit: either use \"Thing is the thing\" or \"Thing - the thing\" consistently, don\u0027t switch from one to another midway though an enumeration.",
+      "range": {
+        "startLine": 46,
+        "startChar": 16,
+        "endLine": 46,
+        "endChar": 21
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee7aa2b_fcb6c67e",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "since when?",
+      "range": {
+        "startLine": 46,
+        "startChar": 40,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f984705a_02b90627",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "I don\u0027t understand that part. Interval is defined as time.Duration (\"number of seconds\"). Why does it care about UTC midnight? Is it like a cron job that ticks at \"midnight+offset\", \"midnight+offset+interval\", \"midnight+offset+2*internal\"?\n\nWill anything bad happen when e.g. 1000 accounts are all being refilled synchronously at XXh:00m?",
+      "range": {
+        "startLine": 51,
+        "startChar": 64,
+        "endLine": 52,
+        "endChar": 45
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d76b7637_67cf9587",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "Will anyone actually be configuring this? If so, should we just use a timezone name instead?",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 54,
+        "endChar": 16
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b05d3e1_c90d0f41",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "This should probably be mentioned in the section that explains how to mutate policies. At this point it is not clear what \"versioned atomically\" means.",
+      "range": {
+        "startLine": 56,
+        "startChar": 47,
+        "endLine": 56,
+        "endChar": 57
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02caf872_7c0e92d8",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "this is not defined (yet?)",
+      "range": {
+        "startLine": 73,
+        "startChar": 41,
+        "endLine": 73,
+        "endChar": 53
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7baa677a_f2e4cabf",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "how is this different from PolicyName? How this key is structured?",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 16
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ddcadff_09254f15",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "is it just leaking implementation detail? Logically can it always be derived from PolicyKey? For the sake of the high-level doc, can be just say that account holds a snapshot of the last policy used with it (and omit details)?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 50
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2129831d_bf96f193",
         "filename": "server/quota/doc.go",
         "patchSetId": 4
@@ -36,6 +243,52 @@
         "startChar": 3,
         "endLine": 90,
         "endChar": 21
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51162c5e_e5f0d8ee",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "if policies are mutable, this may be confusing",
+      "range": {
+        "startLine": 90,
+        "startChar": 22,
+        "endLine": 90,
+        "endChar": 43
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ded855f_40786357",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "what does this mean? It hasn\u0027t been defined. Is it \"Delta\"?",
+      "range": {
+        "startLine": 93,
+        "startChar": 53,
+        "endLine": 93,
+        "endChar": 59
       },
       "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -66,6 +319,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6978335d_7f4285cc",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "LastRefill",
+      "range": {
+        "startLine": 103,
+        "startChar": 33,
+        "endLine": 103,
+        "endChar": 44
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8148a673_5a97ba76",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "supernit: either use \"redis\" or \"Redis\" consistently",
+      "range": {
+        "startLine": 112,
+        "startChar": 23,
+        "endLine": 112,
+        "endChar": 28
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b8acd90_bc83afbe",
         "filename": "server/quota/doc.go",
         "patchSetId": 4
@@ -89,6 +388,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f12d3bcf_f99fcfdc",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 138,
+        "startChar": 19,
+        "endLine": 138,
+        "endChar": 20
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3e94b58_cca2c363",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "I had two questions here that were answered at the end of the doc. Maybe quickly mention that these design choices (in particular discreet balances and tying to wallclock time) are explained in detail later.",
+      "range": {
+        "startLine": 146,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 21
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc172d0e_1e92d723",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "is it like datastore entities or some generic entities?",
+      "range": {
+        "startLine": 157,
+        "startChar": 5,
+        "endLine": 157,
+        "endChar": 11
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99114ce0_c1575c04",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "do we really need this together with namespaces? At least based on \"Access control\" section, they serve similar purpose.",
+      "range": {
+        "startLine": 161,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 12
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b692227a_7eef0553",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "what about namespaces mentioned in the first section? \"Policies are grouped ... under a \u0027Policy namespace\u0027\".",
+      "range": {
+        "startLine": 173,
+        "startChar": 3,
+        "endLine": 173,
+        "endChar": 11
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b25d9e6d_5bdc012e",
         "filename": "server/quota/doc.go",
         "patchSetId": 4
@@ -105,6 +519,322 @@
         "startChar": 4,
         "endLine": 177,
         "endChar": 52
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db087372_22281c9c",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "can policies for different resource_type have identical `name`? (I assume so, based on the definitions, will it cause a confusion?). If `name` is supposed to be unique, maybe `resource_type` should become a policy field?",
+      "range": {
+        "startLine": 180,
+        "startChar": 6,
+        "endLine": 180,
+        "endChar": 10
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b34802a_a3404171",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "why is it not just a part of `name`? (since we already established names can use \"|\" to group stuff)",
+      "range": {
+        "startLine": 190,
+        "startChar": 6,
+        "endLine": 190,
+        "endChar": 15
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2595f222_4c2d3f37",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "positive",
+      "range": {
+        "startLine": 212,
+        "startChar": 40,
+        "endLine": 212,
+        "endChar": 48
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a9fa048_e20e6371",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "I like that it makes it \"revert safe\", e.g. a screw up config CL can be reverted, and it would restore the previous state.",
+      "range": {
+        "startLine": 213,
+        "startChar": 3,
+        "endLine": 213,
+        "endChar": 9
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e415a8_1119619a",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "loadCas\n\nalso what it means and do we really need it?",
+      "range": {
+        "startLine": 235,
+        "startChar": 22,
+        "endLine": 235,
+        "endChar": 30
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29f5361d_bcf41554",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "loadManual\n\nalso what do \"manually-versioned policy configs\" mean?",
+      "range": {
+        "startLine": 237,
+        "startChar": 22,
+        "endLine": 237,
+        "endChar": 33
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3611c4ed_35e71a76",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "purging\n\nalso does this mean?\n\nwhat happens to an Account that was previously associated with a Policy that is now purged?\n\nwhat happens when trying to refer to a missing Policy in Operation?",
+      "range": {
+        "startLine": 241,
+        "startChar": 37,
+        "endLine": 241,
+        "endChar": 44
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7255c85f_ddb6b32c",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "service-cloud-project maybe, or service-app-id, to be more concrete",
+      "range": {
+        "startLine": 244,
+        "startChar": 50,
+        "endLine": 244,
+        "endChar": 68
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a46c85e3_dae99c99",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "this sounds confusing\n\nmaybe reformulate that the each permission is checked like: `hasPermission(perm, operation_realm) || hasPermission(perm, \"@internal:\u003cservice-app-id\u003e\")`?",
+      "range": {
+        "startLine": 245,
+        "startChar": 20,
+        "endLine": 245,
+        "endChar": 39
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b920798e_f29b2018",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "which is a bad thing why? From system load PoV, random times are much better than \"everyday, once a day, our server melts down\".",
+      "range": {
+        "startLine": 285,
+        "startChar": 8,
+        "endLine": 285,
+        "endChar": 67
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a19833b4_3a07f895",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "this should be quickly defined in Operations section",
+      "range": {
+        "startLine": 307,
+        "startChar": 33,
+        "endLine": 307,
+        "endChar": 50
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda73f6e_e3245cbf",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "atomically?",
+      "range": {
+        "startLine": 312,
+        "startChar": 38,
+        "endLine": 312,
+        "endChar": 67
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0ce688c_dfe5ad0b",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "what if the subsequent datastore (or whatever) operation failed in a fatal way or something, is it possible to \"rollback\" thus committed RequestID and get refund on account balances?\n\nIt might not always be possible to check everything in advance.",
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d90131_0dd2b0bc",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-13T23:48:20Z",
+      "side": 1,
+      "message": "TBH this section horrifies me 😮 Lua? In my Redis? More common than you think.",
+      "range": {
+        "startLine": 339,
+        "startChar": 5,
+        "endLine": 339,
+        "endChar": 42
       },
       "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
