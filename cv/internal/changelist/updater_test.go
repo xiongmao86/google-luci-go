@@ -207,22 +207,24 @@ func TestUpdaterBatch(t *testing.T) {
 				LuciProject: "proj",
 				ExternalId:  "foo/a/1",
 				Id:          int64(clA.ID),
+				Requester:   RequesterClass_RUN_POKE,
 			},
 			&UpdateCLTask{
 				LuciProject: "proj",
 				ExternalId:  "foo/b/2",
 				Id:          int64(clB.ID),
+				Requester:   RequesterClass_RUN_POKE,
 			},
 		}
 
 		Convey("outside of a transaction, enqueues individual tasks", func() {
 			Convey("special case of just one task", func() {
-				err := u.ScheduleBatch(ctx, "proj", []*CL{clA})
+				err := u.ScheduleBatch(ctx, "proj", []*CL{clA}, RequesterClass_RUN_POKE)
 				So(err, ShouldBeNil)
 				So(sortedTQPayloads(), ShouldResembleProto, expectedPayloads[:1])
 			})
 			Convey("multiple", func() {
-				err := u.ScheduleBatch(ctx, "proj", []*CL{clA, clB})
+				err := u.ScheduleBatch(ctx, "proj", []*CL{clA, clB}, RequesterClass_RUN_POKE)
 				So(err, ShouldBeNil)
 				So(sortedTQPayloads(), ShouldResembleProto, expectedPayloads)
 			})
@@ -230,7 +232,7 @@ func TestUpdaterBatch(t *testing.T) {
 
 		Convey("inside of a transaction, enqueues just one task", func() {
 			err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-				return u.ScheduleBatch(ctx, "proj", []*CL{clA, clB})
+				return u.ScheduleBatch(ctx, "proj", []*CL{clA, clB}, RequesterClass_RUN_POKE)
 			}, nil)
 			So(err, ShouldBeNil)
 			So(ct.TQ.Tasks(), ShouldHaveLength, 1)
