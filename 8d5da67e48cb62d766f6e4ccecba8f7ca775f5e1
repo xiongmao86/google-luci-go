@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "788454e3_1d05aa53",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-13T00:44:15Z",
+      "side": 1,
+      "message": "but it\u0027s possible that p.Builders\u003d\u003dnil and we only use, say, IncludeOnExperiment to control when to use the alternative",
+      "parentUuid": "d4ce5c01_daa1c4bb",
+      "range": {
+        "startLine": 1139,
+        "startChar": 2,
+        "endLine": 1141,
+        "endChar": 3
+      },
+      "revId": "8d5da67e48cb62d766f6e4ccecba8f7ca775f5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ed8a0d9f_ce2b5d68",
         "filename": "buildbucket/proto/service_config.proto",
         "patchSetId": 4
@@ -71,6 +95,30 @@
       "writtenOn": "2022-09-13T00:36:28Z",
       "side": 1,
       "message": "why \"repeated\"?  Like the field\n` Package bbagent_package \u003d 8;` `alternative_agent_packages` sounds like only needs to be one.",
+      "range": {
+        "startLine": 101,
+        "startChar": 19,
+        "endLine": 101,
+        "endChar": 45
+      },
+      "revId": "8d5da67e48cb62d766f6e4ccecba8f7ca775f5e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e31c722_8213079f",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-13T00:44:15Z",
+      "side": 1,
+      "message": "I\u0027m thinking it\u0027s possible that we have different experients going on and they need different agent alternatives",
+      "parentUuid": "ed8a0d9f_ce2b5d68",
       "range": {
         "startLine": 101,
         "startChar": 19,
