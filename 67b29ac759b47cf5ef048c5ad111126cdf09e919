@@ -274,6 +274,30 @@
       },
       "revId": "67b29ac759b47cf5ef048c5ad111126cdf09e919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb6aaf5_4875d84a",
+        "filename": "analysis/frontend/ui/src/components/impact_section/impact_section.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-13T05:02:13Z",
+      "side": 1,
+      "message": "Not done, trailing whitespace still present.",
+      "parentUuid": "857bbf5c_8c09844d",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 4
+      },
+      "revId": "67b29ac759b47cf5ef048c5ad111126cdf09e919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
