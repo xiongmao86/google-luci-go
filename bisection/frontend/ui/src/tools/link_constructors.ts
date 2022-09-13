@@ -15,6 +15,11 @@
 
 import { BuilderID, GitilesCommit } from '../services/luci_bisection';
 
+export const EMPTY_LINK: ExternalLink = {
+  linkText: '',
+  url: '',
+};
+
 export interface ExternalLink {
   linkText: string;
   url: string;
@@ -27,18 +32,28 @@ export const linkToBuild = (buildID: string) => {
   };
 };
 
-export const linkToBuilder = ({ project, bucket, builder }: BuilderID) => {
-  return {
-    linkText: `${project}/${bucket}/${builder}`,
-    url: `https://ci.chromium.org/p/${project}/builders/${bucket}/${builder}`,
-  };
+export const linkToBuilder = (builderID: BuilderID | undefined) => {
+  if (builderID) {
+    let { project, bucket, builder } = builderID;
+    return {
+      linkText: `${project}/${bucket}/${builder}`,
+      url: `https://ci.chromium.org/p/${project}/builders/${bucket}/${builder}`,
+    };
+  }
+
+  return EMPTY_LINK;
 };
 
-export const linkToCommit = (commit: GitilesCommit) => {
-  return {
-    linkText: getCommitShortHash(commit.id),
-    url: `https://${commit.host}/${commit.project}/+log/${commit.id}$`,
-  };
+export const linkToCommit = (commit: GitilesCommit | undefined) => {
+  if (commit) {
+    const { host, project, id } = commit;
+    return {
+      linkText: getCommitShortHash(id),
+      url: `https://${host}/${project}/+log/${id}$`,
+    };
+  }
+
+  return EMPTY_LINK;
 };
 
 export const linkToCommitRange = (
