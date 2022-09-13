@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "627c8a72_ad66f663",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-13T03:02:57Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2129831d_bf96f193",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-13T03:02:57Z",
+      "side": 1,
+      "message": "PolicyRaw has been renamed to PolicyLimit, and I think this phrase needs to be reworded.",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 90,
+        "endChar": 21
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19b02d65_f9545840",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-13T03:02:57Z",
+      "side": 1,
+      "message": "It is?",
+      "range": {
+        "startLine": 96,
+        "startChar": 3,
+        "endLine": 96,
+        "endChar": 9
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8acd90_bc83afbe",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-13T03:02:57Z",
+      "side": 1,
+      "message": "what does ... mean here?",
+      "range": {
+        "startLine": 128,
+        "startChar": 34,
+        "endLine": 128,
+        "endChar": 37
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

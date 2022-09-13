@@ -308,6 +308,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6a4325e6_427f5dd5",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-13T03:02:57Z",
+      "side": 1,
+      "message": "resolving; this was done in the new patchset.",
+      "parentUuid": "065b312b_f7af03bf",
+      "range": {
+        "startLine": 234,
+        "startChar": 75,
+        "endLine": 234,
+        "endChar": 79
+      },
+      "revId": "48de60b2d756c9378533547ecbb720d5196fbfdf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d84a93e4_769c535f",
         "filename": "server/quota/doc.go",
         "patchSetId": 3
