@@ -16,6 +16,7 @@ package testvariantbqexporter
 
 import (
 	"context"
+	"encoding/base64"
 	"fmt"
 	"sort"
 	"sync"
@@ -62,6 +63,20 @@ func (i *mockFailInserter) PutWithRetries(ctx context.Context, src []*bq.Row) er
 }
 
 func TestQueryTestVariantsToExport(t *testing.T) {
+	Convey(`decodeNominated`, t, func() {
+
+		b, err := base64.StdEncoding.DecodeString("enRkCii1L/0EAL0DAJLHGBqgpw2PY/91JpHQvgutyZb9oLpoG5nfnK3sCOjv+geiBiywVQgivk07Tm96xIGR7bg4i2Yn7KoQMyor2cWdEjHg7T+VApAw1PpUWhFG3dFje0cRMymP8R09LAER21/ntjgFRQUAiNgBXMN701NDSRFFhskEi04w0g==")
+
+		//		b, err := base64.StdEncoding.DecodeString("enRkCii1L/0EANUBANKDDRSgtwGJYm5fBPW0LWL/2zc6VWd1BCfXBAUe5NThOh3lrdR1WJQYK73X6agODRNCUa/TUd4GIACY3wqA")
+		So(err, ShouldBeNil)
+		b, err = span.Decompress(b, nil)
+		So(err, ShouldBeNil)
+
+		tmd := &pb.TestMetadata{}
+		err = proto.Unmarshal(b, tmd)
+		So(err, ShouldBeNil)
+		So(tmd.Location, ShouldNotBeNil)
+	})
 	Convey(`queryTestVariantsToExport`, t, func() {
 		ctx := testutil.SpannerTestContext(t)
 		realm := "chromium:ci"
@@ -234,6 +249,7 @@ func TestQueryTestVariantsToExport(t *testing.T) {
 					Status:          r.Status,
 					TimeRange:       r.TimeRange,
 					FlakeStatistics: r.FlakeStatistics,
+					TestMetadata:    r.TestMetadata,
 					Verdicts:        r.Verdicts,
 				}
 			}
@@ -277,7 +293,8 @@ func TestQueryTestVariantsToExport(t *testing.T) {
 						Earliest: op.TimeRange.Earliest,
 						Latest:   op.TimeRange.Latest,
 					},
-					Status: "FLAKY",
+					TestMetadata: tmd,
+					Status:       "FLAKY",
 					FlakeStatistics: &atvpb.FlakeStatistics{
 						FlakyVerdictRate:      0.5,
 						FlakyVerdictCount:     1,
@@ -297,6 +314,7 @@ func TestQueryTestVariantsToExport(t *testing.T) {
 						Earliest: op.TimeRange.Earliest,
 						Latest:   op.TimeRange.Latest,
 					},
+					TestMetadata:    tmd,
 					Status:          "CONSISTENTLY_UNEXPECTED",
 					FlakeStatistics: zeroFlakyStatistics(),
 				},
@@ -306,7 +324,8 @@ func TestQueryTestVariantsToExport(t *testing.T) {
 						Earliest: timestamppb.New(halfHAgo),
 						Latest:   op.TimeRange.Latest,
 					},
-					Status: "FLAKY",
+					TestMetadata: tmd,
+					Status:       "FLAKY",
 					FlakeStatistics: &atvpb.FlakeStatistics{
 						FlakyVerdictRate:      1.0,
 						FlakyVerdictCount:     1,
@@ -325,7 +344,8 @@ func TestQueryTestVariantsToExport(t *testing.T) {
 						Earliest: timestamppb.New(m46Ago),
 						Latest:   timestamppb.New(halfHAgo),
 					},
-					Status: "CONSISTENTLY_EXPECTED",
+					TestMetadata: tmd,
+					Status:       "CONSISTENTLY_EXPECTED",
 					FlakeStatistics: &atvpb.FlakeStatistics{
 						FlakyVerdictRate:      0.0,
 						FlakyVerdictCount:     0,
@@ -344,6 +364,7 @@ func TestQueryTestVariantsToExport(t *testing.T) {
 						Earliest: op.TimeRange.Earliest,
 						Latest:   timestamppb.New(m46Ago),
 					},
+					TestMetadata:    tmd,
 					Status:          "FLAKY",
 					FlakeStatistics: zeroFlakyStatistics(),
 				},
@@ -353,7 +374,8 @@ func TestQueryTestVariantsToExport(t *testing.T) {
 						Earliest: timestamppb.New(halfHAgo),
 						Latest:   op.TimeRange.Latest,
 					},
-					Status: "FLAKY",
+					TestMetadata: tmd,
+					Status:       "FLAKY",
 					FlakeStatistics: &atvpb.FlakeStatistics{
 						FlakyVerdictRate:      1.0,
 						FlakyVerdictCount:     1,
@@ -372,6 +394,7 @@ func TestQueryTestVariantsToExport(t *testing.T) {
 						Earliest: op.TimeRange.Earliest,
 						Latest:   op.TimeRange.Latest,
 					},
+					TestMetadata:    tmd,
 					Status:          "CONSISTENTLY_EXPECTED",
 					FlakeStatistics: zeroFlakyStatistics(),
 				},
@@ -381,6 +404,7 @@ func TestQueryTestVariantsToExport(t *testing.T) {
 						Earliest: op.TimeRange.Earliest,
 						Latest:   op.TimeRange.Latest,
 					},
+					TestMetadata:    tmd,
 					Status:          "FLAKY",
 					FlakeStatistics: zeroFlakyStatistics(),
 				},
@@ -400,7 +424,8 @@ func TestQueryTestVariantsToExport(t *testing.T) {
 						Earliest: timestamppb.New(halfHAgo),
 						Latest:   op.TimeRange.Latest,
 					},
-					Status: "FLAKY",
+					TestMetadata: tmd,
+					Status:       "FLAKY",
 					FlakeStatistics: &atvpb.FlakeStatistics{
 						FlakyVerdictRate:      1.0,
 						FlakyVerdictCount:     1,
@@ -419,7 +444,8 @@ func TestQueryTestVariantsToExport(t *testing.T) {
 						Earliest: op.TimeRange.Earliest,
 						Latest:   op.TimeRange.Latest,
 					},
-					Status: "FLAKY",
+					TestMetadata: tmd,
+					Status:       "FLAKY",
 					FlakeStatistics: &atvpb.FlakeStatistics{
 						FlakyVerdictRate:      0.5,
 						FlakyVerdictCount:     1,
@@ -439,6 +465,7 @@ func TestQueryTestVariantsToExport(t *testing.T) {
 						Earliest: op.TimeRange.Earliest,
 						Latest:   op.TimeRange.Latest,
 					},
+					TestMetadata:    tmd,
 					Status:          "FLAKY",
 					FlakeStatistics: zeroFlakyStatistics(),
 				},
@@ -448,7 +475,8 @@ func TestQueryTestVariantsToExport(t *testing.T) {
 						Earliest: timestamppb.New(halfHAgo),
 						Latest:   op.TimeRange.Latest,
 					},
-					Status: "FLAKY",
+					TestMetadata: tmd,
+					Status:       "FLAKY",
 					FlakeStatistics: &atvpb.FlakeStatistics{
 						FlakyVerdictRate:      1.0,
 						FlakyVerdictCount:     1,
@@ -471,6 +499,7 @@ func TestQueryTestVariantsToExport(t *testing.T) {
 						Earliest: op.TimeRange.Earliest,
 						Latest:   timestamppb.New(m46Ago),
 					},
+					TestMetadata:    tmd,
 					Status:          "FLAKY",
 					FlakeStatistics: zeroFlakyStatistics(),
 				},
@@ -490,7 +519,8 @@ func TestQueryTestVariantsToExport(t *testing.T) {
 						Earliest: op.TimeRange.Earliest,
 						Latest:   op.TimeRange.Latest,
 					},
-					Status: "FLAKY",
+					TestMetadata: tmd,
+					Status:       "FLAKY",
 					FlakeStatistics: &atvpb.FlakeStatistics{
 						FlakyVerdictRate:      0.5,
 						FlakyVerdictCount:     1,
@@ -516,6 +546,7 @@ func TestQueryTestVariantsToExport(t *testing.T) {
 					Earliest: op.TimeRange.Earliest,
 					Latest:   op.TimeRange.Latest,
 				},
+				TestMetadata:    tmd,
 				Status:          "CONSISTENTLY_EXPECTED",
 				FlakeStatistics: zeroFlakyStatistics(),
 			},
