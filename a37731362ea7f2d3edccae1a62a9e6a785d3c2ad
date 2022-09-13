@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d21ba5e6_ed7b8a2b",
+        "filename": "milo/frontend/resultui/src/pages/build_page/blamelist_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-13T00:59:02Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this add unnecessary string parsing?",
+      "revId": "a37731362ea7f2d3edccae1a62a9e6a785d3c2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e939873_0d0afc69",
+        "filename": "milo/frontend/resultui/src/pages/build_page/steps_tab/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-13T00:59:02Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "a37731362ea7f2d3edccae1a62a9e6a785d3c2ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
