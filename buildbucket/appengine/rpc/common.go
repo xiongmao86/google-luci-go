@@ -170,6 +170,19 @@ func getBuild(ctx context.Context, id int64) (*model.Build, error) {
 	}
 }
 
+func getBuildInfra(ctx context.Context, bld *model.Build) (*model.BuildInfra, error) {
+	key := datastore.KeyForObj(ctx, &model.Build{ID: bld.ID})
+	infra := &model.BuildInfra{Build: key}
+	switch err := datastore.Get(ctx, infra); {
+	case err == datastore.ErrNoSuchEntity:
+		return nil, perm.NotFoundErr(ctx)
+	case err != nil:
+		return nil, errors.Annotate(err, "error fetching buildInfra with ID %d", bld.ID).Err()
+	default:
+		return infra, nil
+	}
+}
+
 // validateTags validates build tags.
 // tagValidationMode should be one of the enum - TagNew, TagAppend
 // Note: Duplicate tags can pass the validation, which will be eventually deduplicated when storing into DB.

@@ -24,7 +24,9 @@ import (
 	"go.chromium.org/luci/common/proto/protowalk"
 	"go.chromium.org/luci/grpc/appstatus"
 
+	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
 func validateTaskStatus(taskStatus pb.Status) error {
@@ -60,15 +62,50 @@ func validateUpdateBuildTaskRequest(ctx context.Context, req *pb.UpdateBuildTask
 	return nil
 }
 
+// ensures that the taskID provided in the request matches the taskID that is
+// stored in the build model. If there is no task associated with the build,
+// the task is associated here.
+func validateTaskIDInBuildInfra(ctx context.Context, req *pb.UpdateBuildTaskRequest, build *model.Build) (*model.BuildInfra, error) {
+	infra, err := getBuildInfra(ctx, build)
+	if err != nil {
+		return nil, err
+	}
+	if infra.Proto.GetBackend() == nil {
+		infra.Proto.Backend = &pb.BuildInfra_Backend{Task: req.Task}
+		return infra, nil
+	}
+	if infra.Proto.Backend.GetTask() == nil {
+		infra.Proto.Backend.Task = req.Task
+		return infra, nil
+	}
+	if infra.Proto.Backend.Task.Id.GetId() != req.Task.Id.GetId() ||
+		infra.Proto.Backend.Task.Id.GetTarget() != req.Task.Id.GetTarget() {
+		return nil, errors.Reason("task id in reuqest does not match task id associated with build").Err()
+	}
+	if protoutil.IsEnded(infra.Proto.Backend.Task.Status) {
+		return nil, appstatus.Errorf(codes.FailedPrecondition, "cannot update an ended task")
+	}
+	return infra, nil
+}
+
 func (*Builds) UpdateBuildTask(ctx context.Context, req *pb.UpdateBuildTaskRequest) (*pb.Task, error) {
 	if err := validateUpdateBuildTaskRequest(ctx, req); err != nil {
 		return nil, appstatus.Errorf(codes.InvalidArgument, "%s", err)
 	}
 
-	_, _, err := validateBuildTaskToken(ctx, req.GetBuildId())
+	_, bld, err := validateBuildTaskToken(ctx, req.GetBuildId())
 	if err != nil {
 		return nil, appstatus.BadRequest(errors.Annotate(err, "invalid build").Err())
 	}
 
-	return req.GetTask(), nil
+	// pre-check if the task can be updated before updating it with a transaction.
+	// ensures that the taskID provided in the request matches the taskID that is
+	// stored in the build model. If there is no task associated with the build model,
+	// the task is associated here in buildInfra.Infra.Backend.Task
+	infra, err := validateTaskIDInBuildInfra(ctx, req, bld)
+	if err != nil {
+		return nil, errors.Annotate(err, "invalid task").Err()
+	}
+
+	return infra.Proto.Backend.Task, nil
 }
