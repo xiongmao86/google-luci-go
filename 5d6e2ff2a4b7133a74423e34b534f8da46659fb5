@@ -16,6 +16,24 @@
       "message": "Maybe update this comment to \"Add details from associated compile failure\"?",
       "revId": "5d6e2ff2a4b7133a74423e34b534f8da46659fb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93663714_876bc6a9",
+        "filename": "bisection/server/gofindit_server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-14T01:00:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d31d584e_7f2b6cbf",
+      "revId": "5d6e2ff2a4b7133a74423e34b534f8da46659fb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
