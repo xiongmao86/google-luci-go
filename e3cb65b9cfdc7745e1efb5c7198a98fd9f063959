@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d30fa6c4_913857a2",
+        "filename": "bisection/frontend/ui/src/components/analysis_overview/analysis_overview.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-14T02:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "141d59c7_3e2cdd06",
+      "revId": "e3cb65b9cfdc7745e1efb5c7198a98fd9f063959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d4f0720_b569d702",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29804171_a2a6784a",
+        "filename": "bisection/frontend/ui/src/components/analysis_overview/analysis_overview.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-14T02:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d4f0720_b569d702",
+      "revId": "e3cb65b9cfdc7745e1efb5c7198a98fd9f063959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d57285b_bfcb84d1",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-09-14T02:25:39Z",
       "side": 1,
       "message": "is this related to link construction? seems like we can move this to another tools file.",
+      "revId": "e3cb65b9cfdc7745e1efb5c7198a98fd9f063959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc5b6e80_f2a8d010",
+        "filename": "bisection/frontend/ui/src/tools/link_constructors.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-14T02:49:25Z",
+      "side": 1,
+      "message": "Done, moved to new file `commit_formatters.ts` instead.",
+      "parentUuid": "2d57285b_bfcb84d1",
       "revId": "e3cb65b9cfdc7745e1efb5c7198a98fd9f063959",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
