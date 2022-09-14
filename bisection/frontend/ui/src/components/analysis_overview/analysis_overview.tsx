@@ -24,6 +24,7 @@ import { Analysis } from '../../services/luci_bisection';
 import { PlainTable } from '../plain_table/plain_table';
 
 import {
+  EMPTY_LINK,
   ExternalLink,
   linkToBuild,
   linkToBuilder,
@@ -55,10 +56,7 @@ function getSuspectRange(analysis: Analysis): ExternalLink {
     }
   }
 
-  return {
-    linkText: '',
-    url: '',
-  };
+  return EMPTY_LINK;
 }
 
 function getBugLinks(analysis: Analysis): ExternalLink[] {
