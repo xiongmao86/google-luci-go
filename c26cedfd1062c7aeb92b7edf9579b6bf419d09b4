@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a0e6d8_091afd69",
+        "filename": "analysis/frontend/ui/package.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-14T08:05:30Z",
+      "side": 0,
+      "message": "hooray!",
+      "range": {
+        "startLine": 76,
+        "startChar": 5,
+        "endLine": 76,
+        "endChar": 8
+      },
+      "revId": "c26cedfd1062c7aeb92b7edf9579b6bf419d09b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
