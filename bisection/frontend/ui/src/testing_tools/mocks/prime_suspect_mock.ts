@@ -15,7 +15,7 @@
 
 import { PrimeSuspect } from '../../services/luci_bisection';
 
-export const getMockPrimeSuspect = (commitID: string): PrimeSuspect => {
+export const createMockPrimeSuspect = (commitID: string): PrimeSuspect => {
   return {
     cl: {
       commitID: commitID,
