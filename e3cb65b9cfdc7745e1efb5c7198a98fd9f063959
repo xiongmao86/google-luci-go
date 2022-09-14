@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141d59c7_3e2cdd06",
+        "filename": "bisection/frontend/ui/src/components/analysis_overview/analysis_overview.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-14T02:25:39Z",
+      "side": 1,
+      "message": "you can just use this conditional in the React component to displat the element conditionally:\n```js\n{\nanalysis.firstFailedBbid \u0026\u0026 (\n    \u003cLink\n        href\u003d{buildLink.url}\n        target\u003d\u0027_blank\u0027\n        rel\u003d\u0027noreferrer\u0027\n        underline\u003d\u0027always\u0027\n      \u003e\n        {buildLink.linkText}\n      \u003c/Link\u003e\n  )\n}\n```",
+      "revId": "e3cb65b9cfdc7745e1efb5c7198a98fd9f063959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4f0720_b569d702",
+        "filename": "bisection/frontend/ui/src/components/analysis_overview/analysis_overview.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-14T02:25:39Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "e3cb65b9cfdc7745e1efb5c7198a98fd9f063959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d57285b_bfcb84d1",
+        "filename": "bisection/frontend/ui/src/tools/link_constructors.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-14T02:25:39Z",
+      "side": 1,
+      "message": "is this related to link construction? seems like we can move this to another tools file.",
+      "revId": "e3cb65b9cfdc7745e1efb5c7198a98fd9f063959",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
