@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "917629b651f7dd3afb697acc32b2e9189d59ad59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d09ab400_95cce4b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-14T23:23:16Z",
+      "side": 1,
+      "message": "This remind me of the topic for finding a generic way of monitoring outgoing pRPC traffic. 😞 This CL lgtm but I wish that we will implement it soon.",
+      "revId": "917629b651f7dd3afb697acc32b2e9189d59ad59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
