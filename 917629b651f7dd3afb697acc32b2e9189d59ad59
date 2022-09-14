@@ -69,6 +69,24 @@
       "parentUuid": "0683b5b9_cd223b97",
       "revId": "917629b651f7dd3afb697acc32b2e9189d59ad59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2066a0b6_c49be240",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-14T23:40:08Z",
+      "side": 1,
+      "message": "Vadim and I talked about this topic years ago, and the challenge is how we will figure out the method name. The method name is currently hard-coded in the generated pb.go. We didn\u0027t want to edit cproto, but, I\u0027m wondering if there may be a neat way. Robbie recently added a support for field value validation expressed in proto file, like max and min.\n\nMaybe, we could do it. Alternatively, we could intercept an HTTP request in the HTTP layer, and parse the request URL, assuming that the method name is in the URL. (I believe that it\u0027s part of the pRPC protocol.)",
+      "parentUuid": "9944cec3_92ee1c93",
+      "revId": "917629b651f7dd3afb697acc32b2e9189d59ad59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
