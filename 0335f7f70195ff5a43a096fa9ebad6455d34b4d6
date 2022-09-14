@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d25bc8_0525aa00",
+        "filename": "cv/appengine/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-14T23:35:50Z",
+      "side": 0,
+      "message": "bb.monitor avoided the issue by using this tsmon context.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/monitor/main.go;l\u003d92\n\nThis is not a big deal, but by initializing the state and the store, this will be able to reuse the same gRPC connection pool.\n\n```\n# The param is \"_ context.Context\"\ncron.RegisterHandler(..., func(_ context.Context) error {\n```\n\nI understand that using the server context is better, in case the server/cron module sets an own context like own timeout. If then, consider the following.\n\n```\nserver.Main(....) error {\n    // create and initialize a separate TSMon state.\n    ...\n    state :\u003d tsmon.NewState()\n    ...\n    \n    cron.RegisterHandler(\"report...\", func(ctx context.Context) error {\n        ctx \u003d tsmon.WithState(ctx, state)\n        start :\u003d clock.Now(ctx)\n        if err :\u003d aggregator.Cron(ctx): err !\u003d nil {\n            ...\n        }\n        ....\n    }\n}\n```",
+      "range": {
+        "startLine": 80,
+        "startChar": 57,
+        "endLine": 80,
+        "endChar": 60
+      },
+      "revId": "0335f7f70195ff5a43a096fa9ebad6455d34b4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
