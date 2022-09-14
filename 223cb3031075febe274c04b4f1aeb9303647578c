@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f255c543_d5b12e25",
+        "filename": "common/tsmon/metric/metric.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-14T18:13:09Z",
+      "side": 1,
+      "message": "nit: I think in the tsmon term, it is called `metadata` or `metric metadata`.",
+      "range": {
+        "startLine": 221,
+        "startChar": 22,
+        "endLine": 221,
+        "endChar": 31
+      },
+      "revId": "223cb3031075febe274c04b4f1aeb9303647578c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c1a1f0_5ac2a527",
+        "filename": "common/tsmon/monitor/serialize.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-14T18:13:09Z",
+      "side": 1,
+      "message": "nit: since this is only used in the if block below, I\u0027d suggest to move it into the if block.",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 11
+      },
+      "revId": "223cb3031075febe274c04b4f1aeb9303647578c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
