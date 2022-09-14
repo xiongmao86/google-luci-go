@@ -33,6 +33,9 @@ message UpdateCLTask {
   string external_id = 3;
 
   google.protobuf.Timestamp updated_hint = 4;
+  RequesterClass requester = 5;
+  // True if the UpdateCLTask was enqueued to resolve a dependency.
+  bool is_for_dep = 6;
 }
 
 // BatchUpdateCLTask is for updating many CLs.
@@ -51,4 +54,24 @@ message BatchUpdateCLTask {
 message BatchOnCLUpdatedTask {
   map<string, CLUpdatedEvents> projects = 1;
   map<string, CLUpdatedEvents> runs = 2;
+}
+
+
+// RequesterClass identifies various scenarios that enqueue UpdateCLTask(s).
+//
+// This is used to track UpdateCLTask(s) by the requester for monitoring
+// purposes.
+enum RequesterClass {
+  REQUESTER_CLASS_UNSPECIFIED = 0;
+  INCREMENTAL_POLL_MATCHED = 1;
+  FULL_POLL_MATCHED = 2;
+  FULL_POLL_UNMATCHED = 3;
+  PUBSUB_POLL = 4;
+  CL_PURGER = 5;
+  RPC_ADMIN = 6;
+  RUN_POKE = 7;
+  RUN_REMOVAL = 8;
+  CANCEL_CL_TRIGGER = 90;
+  DEP_RESOLVER = 10;
+  UPDATE_CONFIG = 11;
 }

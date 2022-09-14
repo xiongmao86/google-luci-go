@@ -72,11 +72,12 @@ type fetcher struct {
 	gFactory                     gerrit.Factory
 	g                            gerrit.Client
 	scheduleRefresh              func(context.Context, *changelist.UpdateCLTask, time.Duration) error
-	resolveAndScheduleDepsUpdate func(ctx context.Context, luciProject string, deps map[changelist.ExternalID]changelist.DepKind) ([]*changelist.Dep, error)
+	resolveAndScheduleDepsUpdate func(ctx context.Context, luciProject string, deps map[changelist.ExternalID]changelist.DepKind, requester changelist.RequesterClass) ([]*changelist.Dep, error)
 	luciProject                  string
 	host                         string
 	change                       int64
 	updatedHint                  time.Time
+	requester                    changelist.RequesterClass
 	externalID                   changelist.ExternalID
 	priorCL                      *changelist.CL // not-nil, if CL already exists in Datastore.
 
@@ -300,6 +301,7 @@ func (f *fetcher) reschedule(ctx context.Context, delay time.Duration) error {
 		ExternalId:  string(f.externalID),
 		Id:          int64(f.clidIfKnown()),
 		UpdatedHint: common.Time2PBNillable(f.updatedHint),
+		Requester:   f.requester,
 	}
 	return f.scheduleRefresh(ctx, t, delay)
 }
@@ -564,7 +566,7 @@ func (f *fetcher) resolveDeps(ctx context.Context) error {
 	if depsCnt := len(depsMap); depsCnt > 500 {
 		logging.Warningf(ctx, "CL has high number of dependency CLs. Deps count: %d", depsCnt)
 	}
-	resolved, err := f.resolveAndScheduleDepsUpdate(ctx, f.luciProject, depsMap)
+	resolved, err := f.resolveAndScheduleDepsUpdate(ctx, f.luciProject, depsMap, f.requester)
 	if err != nil {
 		return err
 	}
