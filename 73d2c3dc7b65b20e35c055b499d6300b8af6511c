@@ -206,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f818750_5dd53c12",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-14T23:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eeb13f2_929266d4",
+      "range": {
+        "startLine": 51,
+        "startChar": 64,
+        "endLine": 52,
+        "endChar": 45
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d76b7637_67cf9587",
@@ -1512,6 +1536,30 @@
       "side": 1,
       "message": "recall that refills only happen on access though; there\u0027s no stampede.",
       "parentUuid": "b920798e_f29b2018",
+      "range": {
+        "startLine": 285,
+        "startChar": 8,
+        "endLine": 285,
+        "endChar": 67
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5064def6_0262b295",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-14T23:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36719d54_20167c88",
       "range": {
         "startLine": 285,
         "startChar": 8,
