@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "807bd2a0_988ea148",
+        "filename": "buildbucket/appengine/frontend/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-14T19:13:41Z",
+      "side": 1,
+      "message": "So this change will make the config ingestion less frequent, is that intended?",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "88ce9449238957ebf8b5545872715c5cbf17e96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5f24c68f_4da3020e",
@@ -36,6 +59,29 @@
         "startChar": 12,
         "endLine": 36,
         "endChar": 26
+      },
+      "revId": "88ce9449238957ebf8b5545872715c5cbf17e96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5068a787_dc595d10",
+        "filename": "buildbucket/appengine/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-14T19:13:41Z",
+      "side": 1,
+      "message": "Naming nit: update_project_config?",
+      "range": {
+        "startLine": 104,
+        "startChar": 24,
+        "endLine": 104,
+        "endChar": 47
       },
       "revId": "88ce9449238957ebf8b5545872715c5cbf17e96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
