@@ -16,7 +16,6 @@ package updater
 
 import (
 	"context"
-	"time"
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
@@ -57,7 +56,7 @@ func (u *updaterBackend) LookupApplicableConfig(ctx context.Context, saved *chan
 }
 
 // Fetch implements the changelist.UpdaterBackend.
-func (u *updaterBackend) Fetch(ctx context.Context, cl *changelist.CL, luciProject string, updatedHint time.Time) (changelist.UpdateFields, error) {
+func (u *updaterBackend) Fetch(ctx context.Context, cl *changelist.CL, task *changelist.UpdateCLTask) (changelist.UpdateFields, error) {
 	gHost, gChange, err := cl.ExternalID.ParseGobID()
 	if err != nil {
 		return changelist.UpdateFields{}, err
@@ -68,11 +67,12 @@ func (u *updaterBackend) Fetch(ctx context.Context, cl *changelist.CL, luciProje
 		scheduleRefresh:              u.clUpdater.ScheduleDelayed,
 		resolveAndScheduleDepsUpdate: u.clUpdater.ResolveAndScheduleDepsUpdate,
 
-		luciProject: luciProject,
+		luciProject: task.GetLuciProject(),
 		externalID:  cl.ExternalID,
 		host:        gHost,
 		change:      gChange,
-		updatedHint: updatedHint,
+		updatedHint: common.PB2TimeNillable(task.GetUpdatedHint()),
+		requester:   task.GetRequester(),
 	}
 	if cl.ID > 0 {
 		f.priorCL = cl
