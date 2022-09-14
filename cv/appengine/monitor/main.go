@@ -63,23 +63,23 @@ func main() {
 	server.Main(nil, modules, func(srv *server.Server) error {
 		opts := srv.Options
 		env := common.MakeEnv(opts)
-
-		// Init a new tsmon.State with the default task target,
-		// configured in luci/server.
-		target := *tsmon.GetState(srv.Context).Store().DefaultTarget().(*target.Task)
-		state := tsmon.NewState()
-		state.SetStore(store.NewInMemory(&target))
-		state.InhibitGlobalCallbacksOnFlush()
-		ctx := tsmon.WithState(srv.Context, state)
-		mon, err := newMonitor(ctx, opts.TsMonAccount)
-		if err != nil {
-			return errors.Annotate(err, "failed to initiate monitoring client").Err()
-		}
 		aggregator := aggrmetrics.New(env)
 
 		cron.RegisterHandler("report-aggregated-metrics", func(ctx context.Context) error {
 			ctx, cancel := context.WithTimeout(ctx, aggregateMetricsCronTimeout)
 			defer cancel()
+
+			// Init a new tsmon.State with the default task target,
+			// configured in luci/server.
+			target := *tsmon.GetState(srv.Context).Store().DefaultTarget().(*target.Task)
+			state := tsmon.NewState()
+			state.SetStore(store.NewInMemory(&target))
+			state.InhibitGlobalCallbacksOnFlush()
+			ctx = tsmon.WithState(ctx, state)
+			mon, err := newMonitor(ctx, opts.TsMonAccount)
+			if err != nil {
+				return errors.Annotate(err, "failed to initiate monitoring client").Err()
+			}
 
 			start := clock.Now(ctx)
 			if err := aggregator.Cron(ctx); err != nil {
