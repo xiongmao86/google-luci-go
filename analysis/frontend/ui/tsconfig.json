@@ -29,6 +29,6 @@
         }
     },
     "include": [
-        "src/**/*.ts", "src/**/*.tsx",
+        "src/**/*.ts", "src/**/*.tsx", "src/views/bug/bug_page/bug_page.ts.old",
     ],
 }
