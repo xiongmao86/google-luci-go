@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b544387_0026d352",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-14T23:17:54Z",
+      "side": 1,
+      "message": "clarify if it is a global realm name (\"project:some\") or project-scoped name (\"some\", where the project part comes from some other context)? I assume global.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "01f1c08e01aa0598c7baf1913d13266b1d5e59b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d491eae_6651580d",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-14T23:17:54Z",
+      "side": 1,
+      "message": "this was already mentioned above",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 89,
+        "endChar": 36
+      },
+      "revId": "01f1c08e01aa0598c7baf1913d13266b1d5e59b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adb4d1a2_87c09fc5",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-14T23:17:54Z",
+      "side": 1,
+      "message": "Policy?\n\notherwise I\u0027m confused, PolicyConfig ID was already defined above",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 15
+      },
+      "revId": "01f1c08e01aa0598c7baf1913d13266b1d5e59b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e99b37e5_17892ab3",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-14T23:17:54Z",
+      "side": 1,
+      "message": "is there overall limit on length of the ID?",
+      "range": {
+        "startLine": 123,
+        "startChar": 7,
+        "endLine": 123,
+        "endChar": 56
+      },
+      "revId": "01f1c08e01aa0598c7baf1913d13266b1d5e59b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28775cbb_928d7516",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-14T23:17:54Z",
+      "side": 1,
+      "message": "WHY ARE YOU SHOUTING?",
+      "range": {
+        "startLine": 205,
+        "startChar": 48,
+        "endLine": 205,
+        "endChar": 53
+      },
+      "revId": "01f1c08e01aa0598c7baf1913d13266b1d5e59b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

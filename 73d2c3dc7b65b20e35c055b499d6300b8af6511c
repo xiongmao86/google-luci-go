@@ -230,6 +230,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9cbf54a_f9de4c99",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-14T23:17:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2eeb13f2_929266d4",
+      "range": {
+        "startLine": 51,
+        "startChar": 64,
+        "endLine": 52,
+        "endChar": 45
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d76b7637_67cf9587",
@@ -982,6 +1006,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43166e6c_5257c1da",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-14T23:17:54Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3011f9dc_44b7e485",
+      "range": {
+        "startLine": 161,
+        "startChar": 6,
+        "endLine": 161,
+        "endChar": 12
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b692227a_7eef0553",
@@ -1170,6 +1218,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d0b8ad_9f81028a",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-14T23:17:54Z",
+      "side": 1,
+      "message": "Explicit namespace is fine.",
+      "parentUuid": "924d3bd6_b9b367a1",
+      "range": {
+        "startLine": 190,
+        "startChar": 6,
+        "endLine": 190,
+        "endChar": 15
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2595f222_4c2d3f37",
@@ -1301,6 +1373,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "49e415a8_1119619a",
+      "range": {
+        "startLine": 235,
+        "startChar": 22,
+        "endLine": 235,
+        "endChar": 30
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90153e0d_17129fe8",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-14T23:17:54Z",
+      "side": 1,
+      "message": "Well, strictly speaking `loadCas`, not `loadCAS`.",
+      "parentUuid": "6e2efc1d_a9a1b336",
       "range": {
         "startLine": 235,
         "startChar": 22,
@@ -1559,6 +1655,30 @@
       "writtenOn": "2022-09-14T23:12:50Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "36719d54_20167c88",
+      "range": {
+        "startLine": 285,
+        "startChar": 8,
+        "endLine": 285,
+        "endChar": 67
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9201dd06_e2aef0f1",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-14T23:17:54Z",
+      "side": 1,
+      "message": "Ack",
       "parentUuid": "36719d54_20167c88",
       "range": {
         "startLine": 285,
