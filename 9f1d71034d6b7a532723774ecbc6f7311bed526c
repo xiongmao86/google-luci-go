@@ -58,6 +58,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dafab93_35a914e1",
+        "filename": "bisection/frontend/ui/src/components/analyses_table/analyses_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-14T04:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "645cac6a_9f1065a6",
+      "range": {
+        "startLine": 169,
+        "startChar": 45,
+        "endLine": 169,
+        "endChar": 49
+      },
+      "revId": "9f1d71034d6b7a532723774ecbc6f7311bed526c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "582627c6_64b11cc5",
+        "filename": "bisection/frontend/ui/src/components/analyses_table/analyses_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-14T04:46:36Z",
+      "side": 1,
+      "message": "Good point - removed.",
+      "parentUuid": "8aa70f93_8ce7c297",
+      "revId": "9f1d71034d6b7a532723774ecbc6f7311bed526c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec64d9ba_fa445618",
@@ -71,6 +113,30 @@
       "writtenOn": "2022-09-14T04:03:36Z",
       "side": 1,
       "message": "Just double check if get() will return empty string for the last page (i.e. it does not return error)",
+      "range": {
+        "startLine": 233,
+        "startChar": 68,
+        "endLine": 233,
+        "endChar": 70
+      },
+      "revId": "9f1d71034d6b7a532723774ecbc6f7311bed526c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12671200_4e053d0f",
+        "filename": "bisection/frontend/ui/src/components/analyses_table/analyses_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-14T04:46:36Z",
+      "side": 1,
+      "message": "Good catch! `get` will return `undefined` if it\u0027s not in the map. I have added a `isLastPage` bool to check for `undefined` or empty string.",
+      "parentUuid": "ec64d9ba_fa445618",
       "range": {
         "startLine": 233,
         "startChar": 68,
