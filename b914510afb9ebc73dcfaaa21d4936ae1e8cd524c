@@ -1,0 +1,148 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76bccb79_6685f42b",
+        "filename": "common/tsmon/metric/metric.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-14T17:46:01Z",
+      "side": 1,
+      "message": "\u003e ST1005: error strings should not be capitalized\n\ndone",
+      "parentUuid": "1fd280eb_7f03614c",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 0
+      },
+      "revId": "b914510afb9ebc73dcfaaa21d4936ae1e8cd524c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8021f29c_92ed2c39",
+        "filename": "common/tsmon/metric/metric.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-14T17:46:01Z",
+      "side": 1,
+      "message": "\u003e ST1005: error strings should not be capitalized\n\ndone",
+      "parentUuid": "3b319f7b_227a6d99",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 0
+      },
+      "revId": "b914510afb9ebc73dcfaaa21d4936ae1e8cd524c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca4ca5ed_5c17a466",
+        "filename": "common/tsmon/monitor/serialize_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-14T17:46:01Z",
+      "side": 1,
+      "message": "\u003e composites: `go.chromium.org/luci/common/tsmon/types.Cell` composite literal uses unkeyed fields\n\ndone",
+      "parentUuid": "3b307c2e_8f982f71",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 380,
+        "endChar": 0
+      },
+      "revId": "b914510afb9ebc73dcfaaa21d4936ae1e8cd524c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aaf9bb4_a5857ede",
+        "filename": "common/tsmon/monitor/serialize_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-14T17:46:01Z",
+      "side": 1,
+      "message": "\u003e composites: `go.chromium.org/luci/common/tsmon/ts_mon_proto.MetricsData_DistributionValue` composite literal uses unkeyed fields\n\ndone",
+      "parentUuid": "7ec050a7_3fd8ba19",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 0
+      },
+      "revId": "b914510afb9ebc73dcfaaa21d4936ae1e8cd524c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3834023_61df8453",
+        "filename": "common/tsmon/monitor/serialize_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-14T17:46:01Z",
+      "side": 1,
+      "message": "\u003e composites: `go.chromium.org/luci/common/tsmon/types.Cell` composite literal uses unkeyed fields\n\ndone",
+      "parentUuid": "9c103697_d4668fd7",
+      "range": {
+        "startLine": 441,
+        "startChar": 0,
+        "endLine": 441,
+        "endChar": 0
+      },
+      "revId": "b914510afb9ebc73dcfaaa21d4936ae1e8cd524c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ca4c4d_075cc2e1",
+        "filename": "common/tsmon/monitor/serialize_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-14T17:46:01Z",
+      "side": 1,
+      "message": "\u003e composites: `go.chromium.org/luci/common/tsmon/ts_mon_proto.MetricsData_DistributionValue` composite literal uses unkeyed fields\n\ndone.",
+      "parentUuid": "3b2be581_7aeba782",
+      "range": {
+        "startLine": 473,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 0
+      },
+      "revId": "b914510afb9ebc73dcfaaa21d4936ae1e8cd524c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
