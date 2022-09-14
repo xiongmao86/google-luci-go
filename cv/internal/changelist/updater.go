@@ -38,15 +38,14 @@ import (
 )
 
 const (
-	// BatchCLUpdateTaskClass is the Task Class ID of the BatchUpdateCLTask,
+	// BatchUpdateCLTaskClass is the Task Class ID of the BatchUpdateCLTask,
 	// which is enqueued only during a transaction.
 	BatchUpdateCLTaskClass = "batch-update-cl"
-	// CLUpdateTaskClass is the Task Class ID of the UpdateCLTask.
+	// UpdateCLTaskClass is the Task Class ID of the UpdateCLTask.
 	UpdateCLTaskClass = "update-cl"
 
 	// blindRefreshInterval sets interval between blind refreshes of a CL.
 	blindRefreshInterval = time.Minute
-	BlindRefreshInterval = blindRefreshInterval
 
 	// knownRefreshInterval sets interval between refreshes of a CL when
 	// updatedHint is known.
@@ -149,6 +148,7 @@ func (u UpdateFields) shouldUpdateSnapshot(cl *CL, backend UpdaterBackend) bool 
 	}
 }
 
+// Apply applies the UpdatedFields to a given CL.
 func (u UpdateFields) Apply(cl *CL, backend UpdaterBackend) (changed bool) {
 	if u.ApplicableConfig != nil && !cl.ApplicableConfig.SemanticallyEqual(u.ApplicableConfig) {
 		cl.ApplicableConfig = u.ApplicableConfig
@@ -271,13 +271,14 @@ func (u *Updater) RegisterBackend(b UpdaterBackend) {
 // entities if Schedule() was used for each CL.
 //
 // Otherwise, enqueues 1 TQ task per CL non-transactionally and in parallel.
-func (u *Updater) ScheduleBatch(ctx context.Context, luciProject string, cls []*CL) error {
+func (u *Updater) ScheduleBatch(ctx context.Context, luciProject string, cls []*CL, requester RequesterClass) error {
 	tasks := make([]*UpdateCLTask, len(cls))
 	for i, cl := range cls {
 		tasks[i] = &UpdateCLTask{
 			LuciProject: luciProject,
 			ExternalId:  string(cl.ExternalID),
 			Id:          int64(cl.ID),
+			Requester:   requester,
 		}
 	}
 
@@ -685,7 +686,8 @@ func makeTaskDeduplicationKey(ctx context.Context, t *UpdateCLTask, delay time.D
 // log of the process (which is where logging.Logf calls go into).
 //
 // For example, the title for the task with all the field specified:
-//   "proj/gerrit/chromium/1111111/u2016-02-03T04:05:06Z"
+//
+//	"proj/gerrit/chromium/1111111/u2016-02-03T04:05:06Z"
 func makeTQTitleForHumans(t *UpdateCLTask) string {
 	var sb strings.Builder
 	sb.WriteString(t.GetLuciProject())
@@ -786,6 +788,13 @@ func (d *resolvingDep) schedule(ctx context.Context, u *Updater, luciProject str
 		ExternalId:  string(d.eid),
 		Id:          d.resolvedDep.GetClid(),
 		LuciProject: luciProject,
+		// This function is called by a Gerrit fetcher to fetch all the deps
+		// of a given CL, when it is triggerring either a full or incremental
+		// run.
+		//
+		// This doesn't figure out whether this function was called by
+		// a full or incremental run.
+		Requester: RequesterClass_DEP_RESOLVER,
 	})
 }
 
