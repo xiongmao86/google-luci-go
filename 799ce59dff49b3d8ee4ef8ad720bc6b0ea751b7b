@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79106c6b_6bc68bf8",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-14T19:26:15Z",
+      "side": 1,
+      "message": "Good point, thank you.",
+      "parentUuid": "bfb6cbd8_06799fad",
+      "revId": "799ce59dff49b3d8ee4ef8ad720bc6b0ea751b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e292de1_6a9395bc",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-13T21:17:51Z",
       "side": 1,
       "message": "the second \" -\u003e \" can just be in the format string directly",
+      "revId": "799ce59dff49b3d8ee4ef8ad720bc6b0ea751b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f083d3_ca595ff8",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-14T19:26:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e292de1_6a9395bc",
       "revId": "799ce59dff49b3d8ee4ef8ad720bc6b0ea751b7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
