@@ -47,7 +47,11 @@ function getSuspectRange(analysis: Analysis): ExternalLink {
       return linkToCommit(result.culprit);
     }
 
-    if (result.remainingNthSectionRange) {
+    if (
+      result.remainingNthSectionRange &&
+      result.remainingNthSectionRange.lastPassed &&
+      result.remainingNthSectionRange.firstFailed
+    ) {
       return linkToCommitRange(
         result.remainingNthSectionRange.lastPassed,
         result.remainingNthSectionRange.firstFailed
@@ -80,10 +84,39 @@ function getBugLinks(analysis: Analysis): ExternalLink[] {
 }
 
 export const AnalysisOverview = ({ analysis }: Props) => {
-  const buildLink = linkToBuild(analysis.firstFailedBbid);
-  const builderLink = linkToBuilder(analysis.builder);
+  let buildLinkElement = <></>;
+  if (analysis.firstFailedBbid) {
+    const buildLink = linkToBuild(analysis.firstFailedBbid);
+    buildLinkElement = (
+      <Link
+        href={buildLink.url}
+        target='_blank'
+        rel='noreferrer'
+        underline='always'
+      >
+        {buildLink.linkText}
+      </Link>
+    );
+  }
+
+  let builderLinkElement = <></>;
+  if (analysis.builder) {
+    const builderLink = linkToBuilder(analysis.builder);
+    builderLinkElement = (
+      <Link
+        href={builderLink.url}
+        target='_blank'
+        rel='noreferrer'
+        underline='always'
+      >
+        {builderLink.linkText}
+      </Link>
+    );
+  }
+
   const suspectRange = getSuspectRange(analysis);
   const bugLinks = getBugLinks(analysis);
+
   return (
     <TableContainer>
       <PlainTable>
@@ -98,33 +131,13 @@ export const AnalysisOverview = ({ analysis }: Props) => {
             <TableCell variant='head'>Analysis ID</TableCell>
             <TableCell>{analysis.analysisId}</TableCell>
             <TableCell variant='head'>Buildbucket ID</TableCell>
-            <TableCell>
-              <Link
-                href={buildLink.url}
-                target='_blank'
-                rel='noreferrer'
-                underline='always'
-              >
-                {buildLink.linkText}
-              </Link>
-            </TableCell>
+            <TableCell>{buildLinkElement}</TableCell>
           </TableRow>
           <TableRow>
             <TableCell variant='head'>Status</TableCell>
             <TableCell>{analysis.status}</TableCell>
             <TableCell variant='head'>Builder</TableCell>
-            <TableCell>
-              {analysis.builder && (
-                <Link
-                  href={builderLink.url}
-                  target='_blank'
-                  rel='noreferrer'
-                  underline='always'
-                >
-                  {builderLink.linkText}
-                </Link>
-              )}
-            </TableCell>
+            <TableCell>{builderLinkElement}</TableCell>
           </TableRow>
           <TableRow>
             <TableCell variant='head'>Suspect range</TableCell>

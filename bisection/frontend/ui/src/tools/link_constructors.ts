@@ -20,41 +20,49 @@ export interface ExternalLink {
   url: string;
 }
 
-export const linkToBuild = (buildID: string) => {
+export const linkToBuild = (buildID: string): ExternalLink => {
   return {
     linkText: buildID,
     url: `https://ci.chromium.org/b/${buildID}`,
   };
 };
 
-export const linkToBuilder = ({ project, bucket, builder }: BuilderID) => {
+export const linkToBuilder = (builderID: BuilderID): ExternalLink => {
+  const { project, bucket, builder } = builderID;
   return {
     linkText: `${project}/${bucket}/${builder}`,
     url: `https://ci.chromium.org/p/${project}/builders/${bucket}/${builder}`,
   };
 };
 
-export const linkToCommit = (commit: GitilesCommit) => {
+export const linkToCommit = (commit: GitilesCommit): ExternalLink => {
+  const { host, project, id } = commit;
   return {
-    linkText: getCommitShortHash(commit.id),
-    url: `https://${commit.host}/${commit.project}/+log/${commit.id}$`,
+    linkText: getCommitShortHash(id),
+    url: `https://${host}/${project}/+log/${id}`,
   };
 };
 
 export const linkToCommitRange = (
   lastPassed: GitilesCommit,
   firstFailed: GitilesCommit
-) => {
+): ExternalLink => {
   const host = lastPassed.host;
   const project = lastPassed.project;
   const lastPassedShortHash = getCommitShortHash(lastPassed.id);
   const firstFailedShortHash = getCommitShortHash(firstFailed.id);
   return {
     linkText: `${lastPassedShortHash} ... ${firstFailedShortHash}`,
-    url: `https://${host}/${project}/+log/${lastPassedShortHash}..${firstFailedShortHash}`,
+    url: `https://${host}/${project}/+log/${lastPassed.id}..${firstFailed.id}`,
   };
 };
 
-export const getCommitShortHash = (commitID: string) => {
+export const getCommitShortHash = (
+  commitID: string | null | undefined
+): string => {
+  if (commitID == null) {
+    return '';
+  }
+
   return commitID.substring(0, 7);
 };

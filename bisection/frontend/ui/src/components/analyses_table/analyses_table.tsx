@@ -42,7 +42,21 @@ interface AnalysisTableProps {
 }
 
 const AnalysisRow = ({ analysis }: AnalysisRowProps) => {
-  const builderLink = linkToBuilder(analysis.builder);
+  let builderLinkElement = <></>;
+  if (analysis.builder) {
+    const builderLink = linkToBuilder(analysis.builder);
+    builderLinkElement = (
+      <Link
+        href={builderLink.url}
+        target='_blank'
+        rel='noreferrer'
+        underline='always'
+      >
+        {builderLink.linkText}
+      </Link>
+    );
+  }
+
   return (
     <TableRow key={analysis.analysisId} hover>
       <TableCell>
@@ -59,18 +73,7 @@ const AnalysisRow = ({ analysis }: AnalysisRowProps) => {
       <TableCell>
         {getFormattedDuration(analysis.createdTime, analysis.endTime)}
       </TableCell>
-      <TableCell>
-        {analysis.builder && (
-          <Link
-            href={builderLink.url}
-            target='_blank'
-            rel='noreferrer'
-            underline='always'
-          >
-            {builderLink.linkText}
-          </Link>
-        )}
-      </TableCell>
+      <TableCell>{builderLinkElement}</TableCell>
       {/* TODO: add culprit CL information */}
     </TableRow>
   );
