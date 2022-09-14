@@ -418,7 +418,6 @@ func (u *Updater) handleCL(ctx context.Context, task *UpdateCLTask) error {
 	if err != nil {
 		return common.TQifyError(ctx, err)
 	}
-
 	switch err := u.handleCLWithBackend(ctx, task, cl, backend); {
 	case err == errHackRetryForOutOfQuota:
 		return tq.Ignore.Apply(err)
@@ -459,8 +458,9 @@ func (u *Updater) handleCLWithBackend(ctx context.Context, task *UpdateCLTask, c
 	}
 
 	// Transactionally update the CL.
+	var changed bool
 	transClbk := func(latest *CL) error {
-		if changed := updateFields.Apply(latest, backend); !changed {
+		if changed = updateFields.Apply(latest, backend); !changed {
 			// Someone, possibly even us in case of Datastore transaction retry, has
 			// already updated this CL.
 			return ErrStopMutation
@@ -471,6 +471,31 @@ func (u *Updater) handleCLWithBackend(ctx context.Context, task *UpdateCLTask, c
 		_, err = u.mutator.Upsert(ctx, task.GetLuciProject(), eid, transClbk)
 	} else {
 		_, err = u.mutator.Update(ctx, task.GetLuciProject(), id, transClbk)
+	}
+
+	// If Snapshot is nil, the fetch was skipped or failed.
+	// Skip reporting the metric if so.
+	if err == nil {
+		switch {
+		case updateFields.Snapshot == nil:
+			// Skip reporting the fetch metrics. It's either the fetch operation
+			// failed or skipped.
+		case skip:
+			// Fetch was not performed; skip reporting the fetch events.
+		case changed:
+			// Report the duration metrics only if the fetch actually returned
+			// new data. If the data was the same as the existing snapshot,
+			// the fetch wasn't needed, indeed.
+			delay := clock.Now(ctx).Sub(updateFields.Snapshot.ExternalUpdateTime.AsTime()).Seconds()
+			if delay < 0 {
+				logging.Errorf(ctx, "negative CL fetch duration (%d) detected", delay)
+				delay = 0
+			}
+			metricCLFetchLatency.Add(ctx, delay, task.GetRequester().String())
+			fallthrough
+		default:
+			metricCLFetched.Add(ctx, 1, task.GetRequester().String(), changed)
+		}
 	}
 	return err
 }
