@@ -16,6 +16,69 @@
       "message": "View the list of analyses at: https://11980-6d25f1a-aredul-bisection-ui-analys-dot-chops-gofindit-dev.appspot.com/",
       "revId": "9f1d71034d6b7a532723774ecbc6f7311bed526c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa70f93_8ce7c297",
+        "filename": "bisection/frontend/ui/src/components/analyses_table/analyses_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-14T04:03:36Z",
+      "side": 1,
+      "message": "Nits: Do you need to declare a new variable count here",
+      "revId": "9f1d71034d6b7a532723774ecbc6f7311bed526c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "645cac6a_9f1065a6",
+        "filename": "bisection/frontend/ui/src/components/analyses_table/analyses_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-14T04:03:36Z",
+      "side": 1,
+      "message": "Nits: I would omit the \"of many\" here. If we have only a few results, \"of many\" would be weird.",
+      "range": {
+        "startLine": 169,
+        "startChar": 45,
+        "endLine": 169,
+        "endChar": 49
+      },
+      "revId": "9f1d71034d6b7a532723774ecbc6f7311bed526c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec64d9ba_fa445618",
+        "filename": "bisection/frontend/ui/src/components/analyses_table/analyses_table.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-14T04:03:36Z",
+      "side": 1,
+      "message": "Just double check if get() will return empty string for the last page (i.e. it does not return error)",
+      "range": {
+        "startLine": 233,
+        "startChar": 68,
+        "endLine": 233,
+        "endChar": 70
+      },
+      "revId": "9f1d71034d6b7a532723774ecbc6f7311bed526c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
