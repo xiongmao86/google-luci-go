@@ -264,7 +264,7 @@ func TestUpdaterHappyPath(t *testing.T) {
 
 		b.fetchResult = UpdateFields{
 			Snapshot: &Snapshot{
-				ExternalUpdateTime:    timestamppb.New(ct.Clock.Now()),
+				ExternalUpdateTime:    timestamppb.New(ct.Clock.Now().Add(-1 * time.Second)),
 				Patchset:              2,
 				MinEquivalentPatchset: 1,
 				LuciProject:           "luci-project",
@@ -283,7 +283,14 @@ func TestUpdaterHappyPath(t *testing.T) {
 		So(u.handleCL(ctx, &UpdateCLTask{
 			LuciProject: "luci-project",
 			ExternalId:  "fake/123",
+			Requester:   RequesterClass_PUBSUB_POLL,
 		}), ShouldBeNil)
+
+		// Ensure that it reported metrics for the CL fetch events.
+		So(ct.TSMonSentValue(ctx, metricCLFetched,
+			RequesterClass_PUBSUB_POLL.String(), true), ShouldEqual, 1)
+		So(ct.TSMonSentDistr(ctx, metricCLFetchLatency,
+			RequesterClass_PUBSUB_POLL.String()).Sum(), ShouldAlmostEqual, 1)
 
 		// Ensure CL is created with correct data.
 		cl, err := ExternalID("fake/123").Load(ctx)
@@ -308,7 +315,6 @@ func TestUpdaterHappyPath(t *testing.T) {
 		///////////////////////////////////////////////////
 		// Phase 2: update the CL with the new patchset. //
 		///////////////////////////////////////////////////
-
 		ct.Clock.Add(time.Hour)
 		b.reset()
 		b.fetchResult.Snapshot = proto.Clone(cl.Snapshot).(*Snapshot)
@@ -403,8 +409,26 @@ func TestUpdaterFetchedNoNewData(t *testing.T) {
 			}
 		})
 
-		err := u.handleCL(ctx, &UpdateCLTask{LuciProject: "luci-project", ExternalId: "fake/1"})
+		err := u.handleCL(ctx, &UpdateCLTask{
+			LuciProject: "luci-project",
+			ExternalId:  "fake/1",
+			Requester:   RequesterClass_PUBSUB_POLL})
+
 		So(err, ShouldBeNil)
+
+		// Check the monitoring data
+		if b.fetchResult.IsEmpty() {
+			// Empty fetched result implies that it didn't even perform
+			// a fetch. Hence, no metrics should have been reported.
+			So(ct.TSMonStore.GetAll(ctx), ShouldBeNil)
+		} else {
+			// This is the case where a fetch was performed but
+			// the data was actually the same as the existing snapshot.
+			So(ct.TSMonSentValue(ctx, metricCLFetched,
+				RequesterClass_PUBSUB_POLL.String(), false), ShouldEqual, 1)
+			So(ct.TSMonSentDistr(ctx, metricCLFetchLatency,
+				RequesterClass_PUBSUB_POLL.String()), ShouldBeNil)
+		}
 
 		// CL entity shouldn't change and notifications should not be emitted.
 		cl2 := reloadCL(ctx, cl)
