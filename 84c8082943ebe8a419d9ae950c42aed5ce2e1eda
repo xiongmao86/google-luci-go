@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "114f14db_3cdd60fe",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-14T21:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff483d6_fac969c6",
+      "range": {
+        "startLine": 408,
+        "startChar": 29,
+        "endLine": 408,
+        "endChar": 60
+      },
+      "revId": "84c8082943ebe8a419d9ae950c42aed5ce2e1eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc3a0c1f_10b92a01",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-31T23:48:05Z",
       "side": 1,
       "message": "nit: like scheduleBuilds, also add a comment to explain the error:\n```\n// A single returned error means a top-level error.\n// Otherwise, it would be a MultiError where len(MultiError) equals to len(reqIDs).\n```",
+      "range": {
+        "startLine": 421,
+        "startChar": 2,
+        "endLine": 421,
+        "endChar": 30
+      },
+      "revId": "84c8082943ebe8a419d9ae950c42aed5ce2e1eda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b433781d_ecbf5012",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-14T21:01:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc3a0c1f_10b92a01",
       "range": {
         "startLine": 421,
         "startChar": 2,
