@@ -91,6 +91,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fb11c9fa_54185d66",
+        "filename": "buildbucket/appengine/frontend/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-14T20:31:23Z",
+      "side": 1,
+      "message": "I don\u0027t find we defined any SLO for this. We could try 5min first and collect data e.g how long does it take for luci-config to response in Prod, how long does a job take. And then adjust it accordingly.",
+      "parentUuid": "0130a70e_a5687d17",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "88ce9449238957ebf8b5545872715c5cbf17e96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5f24c68f_4da3020e",
         "filename": "buildbucket/appengine/frontend/cron.yaml",
         "patchSetId": 1
