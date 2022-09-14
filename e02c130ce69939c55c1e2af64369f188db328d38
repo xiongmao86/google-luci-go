@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346117a5_73daca17",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-14T20:02:52Z",
+      "side": 1,
+      "message": "nit: various scenarios that enqueue UpdateCLTask(s).",
+      "range": {
+        "startLine": 58,
+        "startChar": 29,
+        "endLine": 58,
+        "endChar": 74
+      },
+      "revId": "e02c130ce69939c55c1e2af64369f188db328d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6883540_4e251a89",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-14T20:02:52Z",
+      "side": 1,
+      "message": "consider panic if requester is not specified.",
+      "range": {
+        "startLine": 274,
+        "startChar": 84,
+        "endLine": 274,
+        "endChar": 93
+      },
+      "revId": "e02c130ce69939c55c1e2af64369f188db328d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d840bfcb_97f08301",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-14T20:02:52Z",
+      "side": 1,
+      "message": "poll",
+      "range": {
+        "startLine": 793,
+        "startChar": 5,
+        "endLine": 793,
+        "endChar": 8
+      },
+      "revId": "e02c130ce69939c55c1e2af64369f188db328d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dddf81b5_3eade737",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-14T20:02:52Z",
+      "side": 1,
+      "message": "poll",
+      "range": {
+        "startLine": 796,
+        "startChar": 27,
+        "endLine": 796,
+        "endChar": 30
+      },
+      "revId": "e02c130ce69939c55c1e2af64369f188db328d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
