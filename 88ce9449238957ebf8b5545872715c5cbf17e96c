@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e8b1e9_8015defd",
+        "filename": "buildbucket/appengine/frontend/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-14T20:08:38Z",
+      "side": 1,
+      "message": "yeah, because the Go cfgclient is a bit slower, and the doc says `They *must not* be used in a hot path of requests.` I\u0027m not sure if running every one will make it a hot path. Besides, the whole update flow may not be completed within 1 min if the response is huge and there are many changes.  I think it should be fine to have some delay.  \n\nOr we can try 5min first and see. WDYT?",
+      "parentUuid": "807bd2a0_988ea148",
+      "range": {
+        "startLine": 31,
+        "startChar": 18,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "88ce9449238957ebf8b5545872715c5cbf17e96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "5f24c68f_4da3020e",
@@ -77,6 +101,30 @@
       "writtenOn": "2022-09-14T19:13:41Z",
       "side": 1,
       "message": "Naming nit: update_project_config?",
+      "range": {
+        "startLine": 104,
+        "startChar": 24,
+        "endLine": 104,
+        "endChar": 47
+      },
+      "revId": "88ce9449238957ebf8b5545872715c5cbf17e96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd71a5a_8b7fdb9a",
+        "filename": "buildbucket/appengine/frontend/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-14T20:08:38Z",
+      "side": 1,
+      "message": "either is fine. I don\u0027t have a strong preference.",
+      "parentUuid": "5068a787_dc595d10",
       "range": {
         "startLine": 104,
         "startChar": 24,
