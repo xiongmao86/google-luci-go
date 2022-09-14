@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d38e426_e1cadd49",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-14T20:04:09Z",
+      "side": 1,
+      "message": "Those are never used, do you plan to have it in another CL?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "e02c130ce69939c55c1e2af64369f188db328d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6883540_4e251a89",
         "filename": "cv/internal/changelist/updater.go",
         "patchSetId": 3
