@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf7971c6_c56a285e",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-14T23:15:16Z",
+      "side": 1,
+      "message": "👍 done",
+      "parentUuid": "346117a5_73daca17",
+      "range": {
+        "startLine": 58,
+        "startChar": 29,
+        "endLine": 58,
+        "endChar": 74
+      },
+      "revId": "e02c130ce69939c55c1e2af64369f188db328d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d38e426_e1cadd49",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-14T20:04:09Z",
       "side": 1,
       "message": "Those are never used, do you plan to have it in another CL?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "e02c130ce69939c55c1e2af64369f188db328d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "556229d2_87bba83b",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-14T23:15:16Z",
+      "side": 1,
+      "message": "oops. added missing changes in this CL.",
+      "parentUuid": "3d38e426_e1cadd49",
       "range": {
         "startLine": 64,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ab29e0_2c0472a8",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-14T23:15:16Z",
+      "side": 1,
+      "message": "Thanks for this proposal. I was able to find a missing place in fetcher.reschedule().\n\nAlso, I was lazy to pass the requester information to the UpdateCLTask(s) created in resolvingDep.Schedule() via gerrit/updater/fetcher.go. Hence, I simply passed RequesterClass_DEP_RESOLVE without finding the origin of the UpdateCLTask.\n\nIn the new patchset, it figures out for whom the resolve-dep UpdateCLTask was enqueued, so that we should be able to see more accurate views of who and how UpdateCLTask(s) are enqueued.\n\nPTAL. Marking this comment, as it\u0027s now panicking, if requester is not specified.",
+      "parentUuid": "c6883540_4e251a89",
+      "range": {
+        "startLine": 274,
+        "startChar": 84,
+        "endLine": 274,
+        "endChar": 93
+      },
+      "revId": "e02c130ce69939c55c1e2af64369f188db328d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d840bfcb_97f08301",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a4dedf_c973da68",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-14T23:15:16Z",
+      "side": 1,
+      "message": "This comment was removed, and this logic now passes the original requester w/ IsForDep \u003d true.",
+      "parentUuid": "d840bfcb_97f08301",
+      "range": {
+        "startLine": 793,
+        "startChar": 5,
+        "endLine": 793,
+        "endChar": 8
+      },
+      "revId": "e02c130ce69939c55c1e2af64369f188db328d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dddf81b5_3eade737",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-09-14T20:02:52Z",
       "side": 1,
       "message": "poll",
+      "range": {
+        "startLine": 796,
+        "startChar": 27,
+        "endLine": 796,
+        "endChar": 30
+      },
+      "revId": "e02c130ce69939c55c1e2af64369f188db328d38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89ad7011_c6bc2ab1",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-14T23:15:16Z",
+      "side": 1,
+      "message": "This comment was removed, and this logic now passes the original requester w/ IsForDep \u003d true.",
+      "parentUuid": "dddf81b5_3eade737",
       "range": {
         "startLine": 796,
         "startChar": 27,
