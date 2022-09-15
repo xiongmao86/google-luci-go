@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a64f8312_1668cc59",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-15T03:44:23Z",
+      "side": 1,
+      "message": "Yeah, I feel like I can hardly think of a use case to group the metrics by is_for_dep. I think mostly we just care about whether the CL update task originates from FULL_POLL or INCREMENT_POLL and no more than that. I\u0027d say remove it for now and if we really need it, add it later.",
+      "parentUuid": "90e32a82_58a401d9",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "34d04df69540a7ec96bfb54f1e8f1ff8a489a2a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc9b3ed1_051339e0",
         "filename": "cv/internal/changelist/task.proto",
         "patchSetId": 5
@@ -149,6 +173,30 @@
       "side": 1,
       "message": "1) Ideally, FetchInput{} should be defined in internal/gerrit/updater (I think)\n2) internal/changelist cannot import internal/gerrit/updater due to import cycle.\n3) I\u0027m not sure it\u0027d make sense to define FetchInput{} in internal/changelist or internal/gerrit\n4) WDYT of passing CL, project,updatedHint, and requester all as a separate arg?",
       "parentUuid": "3d349ab5_408a9f8a",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 54
+      },
+      "revId": "34d04df69540a7ec96bfb54f1e8f1ff8a489a2a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dde43ce3_01dfc2c5",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-15T03:44:23Z",
+      "side": 1,
+      "message": "I think if the interface that contains Fetch is defined in `internal/changelist`, I would expect FetchInput being defined in the same package. Would that create an import cycle? Ideally, you want every backend implementation (e.g. gerrit, github) to be able to access this type, so defining the struct in ` internal/gerrit/updater` would actually be weird since now the github implementation would need to depend on the gerrit implementation. I\u0027m okay with 4 if defining FetchInput in `internal/changelist` still have a cycle, but please add a TODO to document the idea of making all input args into a struct.",
+      "parentUuid": "678f92bf_7b1bb60d",
       "range": {
         "startLine": 93,
         "startChar": 28,
