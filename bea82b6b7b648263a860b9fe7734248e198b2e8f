@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2970d075_e9c394e2",
+        "filename": "buildbucket/appengine/rpc/testutil/test_util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-15T18:20:00Z",
+      "side": 1,
+      "message": "\u003e ST1001: should not use dot imports\n\nPlease fix.",
+      "parentUuid": "93eff9be_4d9bc0e4",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "bea82b6b7b648263a860b9fe7734248e198b2e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
