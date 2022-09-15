@@ -312,6 +312,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3565763d_b4b359ce",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-09-15T21:20:17Z",
+      "side": 1,
+      "message": "I would lean towards not unnecessarily coupling knowledge of other systems into this operation, but I\u0027ll of course defer to your team. Though the existing check for the filesystem root should still be kept so that if someone runs it not in a git repo/gclient checkout it doesn\u0027t hang.",
+      "parentUuid": "c631d82c_ed481010",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 32
+      },
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0da94d69_a2e36db2",
         "filename": "lucicfg/cli/cmds/fmt/fmt.go",
         "patchSetId": 15
