@@ -163,6 +163,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32ce63ee_490fe58b",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-09-15T18:26:27Z",
+      "side": 1,
+      "message": "That\u0027s correct, but I don\u0027t think there\u0027s a way to determine the root of the configuration: the root of the configuration is whatever directory contains whatever top-level script lucicfg invokes.",
+      "parentUuid": "7ffa11a5_90b21b46",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 32
+      },
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0da94d69_a2e36db2",
         "filename": "lucicfg/cli/cmds/fmt/fmt.go",
         "patchSetId": 15
