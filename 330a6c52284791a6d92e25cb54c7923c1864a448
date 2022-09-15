@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240069c9_9a7c0b3c",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-15T17:20:55Z",
+      "side": 1,
+      "message": "Ah I just realized a better function to use here is build.ToProto(ctx, mask)",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 59
+      },
+      "revId": "330a6c52284791a6d92e25cb54c7923c1864a448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
