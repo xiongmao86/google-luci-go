@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98c113a9_a36ffdbc",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-15T16:34:36Z",
+      "side": 1,
+      "message": "I\u0027d like to keep it reported in the metrics, primarily to distinguish the between\n1) UpdateCLTasks enqueued by pollers, and\n2) UpdateCLTasks enqueued by gerrit backend when it processed (1)\n\nI expect that switching to pubsub would have minimal impacts to (2, and I\u0027m not sure if the percentage of (2) in the entire traffic. It\u0027s possible that\n- pubsub will greatly reduce the discovery latency of (1), but\n- it will be hidden by (2), if the streams don\u0027t have a field to distinguish them.\n\nI think it will provide some meaningful information.",
+      "parentUuid": "a64f8312_1668cc59",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "34d04df69540a7ec96bfb54f1e8f1ff8a489a2a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc9b3ed1_051339e0",
         "filename": "cv/internal/changelist/task.proto",
         "patchSetId": 5
@@ -197,6 +221,30 @@
       "side": 1,
       "message": "I think if the interface that contains Fetch is defined in `internal/changelist`, I would expect FetchInput being defined in the same package. Would that create an import cycle? Ideally, you want every backend implementation (e.g. gerrit, github) to be able to access this type, so defining the struct in ` internal/gerrit/updater` would actually be weird since now the github implementation would need to depend on the gerrit implementation. I\u0027m okay with 4 if defining FetchInput in `internal/changelist` still have a cycle, but please add a TODO to document the idea of making all input args into a struct.",
       "parentUuid": "678f92bf_7b1bb60d",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 54
+      },
+      "revId": "34d04df69540a7ec96bfb54f1e8f1ff8a489a2a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f45f6190_3bf12ee5",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-15T16:34:36Z",
+      "side": 1,
+      "message": "\u003e\u003e if the interface that contains Fetch is defined in  internal/changelist , I would expect FetchInput being defined in the same package.\n\nThat\u0027s a good point. FetchInput{} in `internal/changelist` sounds good to me, and made the change. Done",
+      "parentUuid": "dde43ce3_01dfc2c5",
       "range": {
         "startLine": 93,
         "startChar": 28,
