@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90e32a82_58a401d9",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-15T00:26:15Z",
+      "side": 1,
+      "message": "I don\u0027t know. I\u0027d like to populate a metric field so that I can group streams by\n(requester, is_for_dep, changed)\n\ne.g.,\n\n(FULL_POLL, true, false)\n(INCR_POLL, true, true)\n...\n\nIf there was nothing interesting, I can remove this field from UpdateCLTask and the metric definition. WDYT",
+      "parentUuid": "989c587c_5509f933",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "34d04df69540a7ec96bfb54f1e8f1ff8a489a2a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc9b3ed1_051339e0",
         "filename": "cv/internal/changelist/task.proto",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-15T00:03:05Z",
       "side": 1,
       "message": "nit-nit: I think `Requester` would just be enough. Also, I\u0027d consider moving it into the `UpdateCLTask` because it is scoped to the task unless it will be used anywhere else. WDYT?",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "34d04df69540a7ec96bfb54f1e8f1ff8a489a2a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20fef070_4b0bfadf",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-15T00:26:15Z",
+      "side": 1,
+      "message": "sg. done",
+      "parentUuid": "cc9b3ed1_051339e0",
       "range": {
         "startLine": 64,
         "startChar": 5,
@@ -77,6 +125,30 @@
       "writtenOn": "2022-09-15T00:03:05Z",
       "side": 1,
       "message": "It looks odd that Fetch takes in updateCLTasks which may contain unnecessary information. I\u0027d consider creating a new struct like FetchInput that encloses CL, project, updatedHint and requester. WDYT?",
+      "range": {
+        "startLine": 93,
+        "startChar": 28,
+        "endLine": 93,
+        "endChar": 54
+      },
+      "revId": "34d04df69540a7ec96bfb54f1e8f1ff8a489a2a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "678f92bf_7b1bb60d",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-15T00:26:15Z",
+      "side": 1,
+      "message": "1) Ideally, FetchInput{} should be defined in internal/gerrit/updater (I think)\n2) internal/changelist cannot import internal/gerrit/updater due to import cycle.\n3) I\u0027m not sure it\u0027d make sense to define FetchInput{} in internal/changelist or internal/gerrit\n4) WDYT of passing CL, project,updatedHint, and requester all as a separate arg?",
+      "parentUuid": "3d349ab5_408a9f8a",
       "range": {
         "startLine": 93,
         "startChar": 28,
