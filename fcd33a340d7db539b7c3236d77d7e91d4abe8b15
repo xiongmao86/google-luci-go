@@ -336,6 +336,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ef7694f_898753eb",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-15T22:00:58Z",
+      "side": 1,
+      "message": "if it doesn\u0027t stop at the repo root, it could end up finding a config file from an entirely unrelated repo. IMO this implementation needs to include some kind of barrier for the \u0027top\u0027 of the config directory.",
+      "parentUuid": "3565763d_b4b359ce",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 32
+      },
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0da94d69_a2e36db2",
         "filename": "lucicfg/cli/cmds/fmt/fmt.go",
         "patchSetId": 15
