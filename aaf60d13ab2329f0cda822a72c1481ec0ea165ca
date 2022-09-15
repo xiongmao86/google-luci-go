@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6847f7_309f6bec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-15T23:38:56Z",
+      "side": 1,
+      "message": "Perhaps you should create the bug (and maybe linked to the screenshot) for the context.",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 9
+      },
+      "revId": "aaf60d13ab2329f0cda822a72c1481ec0ea165ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92ee44bd_f0b3e5e8",
+        "filename": "milo/frontend/resultui/src/pages/search_page/index.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-15T23:38:56Z",
+      "side": 1,
+      "message": "What is the main purpose of removeMatchedParams here? Is it to make the query shorter?",
+      "range": {
+        "startLine": 82,
+        "startChar": 7,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "aaf60d13ab2329f0cda822a72c1481ec0ea165ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
