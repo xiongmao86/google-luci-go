@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65a27835_b2e65223",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-09-15T18:49:07Z",
+      "side": 1,
+      "message": "You mean while it traverses to find the files, create the Rewriter when it finds an fmtrc file?",
+      "parentUuid": "016683ac_e036c11a",
+      "range": {
+        "startLine": 123,
+        "startChar": 20,
+        "endLine": 123,
+        "endChar": 25
+      },
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9e49532_dff80669",
         "filename": "lucicfg/cli/cmds/fmt/fmt.go",
         "patchSetId": 15
