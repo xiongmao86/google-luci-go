@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa74a62_298ecdf9",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-15T16:53:46Z",
+      "side": 1,
+      "message": "nit: \n1. normally we name it `LUCIProject` or just `Project`.\n1. Please add simple doc. You can also mention that we will use the Project Scoped Service Account for this provided Project to call Gerrit.",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 12
+      },
+      "revId": "e130ace987ab9faabb2659b68552eca0736b84c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

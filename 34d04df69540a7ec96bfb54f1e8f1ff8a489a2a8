@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b387cb00_a4b7496b",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-15T16:53:46Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "98c113a9_a36ffdbc",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 22
+      },
+      "revId": "34d04df69540a7ec96bfb54f1e8f1ff8a489a2a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc9b3ed1_051339e0",
