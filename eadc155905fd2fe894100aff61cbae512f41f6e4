@@ -22,6 +22,30 @@
       },
       "revId": "eadc155905fd2fe894100aff61cbae512f41f6e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a54a4c6d_23e9f87d",
+        "filename": "cv/appengine/monitor/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-15T03:32:58Z",
+      "side": 1,
+      "message": "I think this is mostly personal preference. I believe it is considered as the best practice to minimize the lifetime of the variable to avoid unexpected behavior. For example, if the driver happens to maintain an internal state, modifying it in the previous request would possibly impact the subsequent request, then putting the variable initialization inside the request handler would effectively prevent that from happening. However, if initializing an object is expensive or the object need to maintain a state (like, maintaining a connection pool), then it is totally fine to define it outside of the request handler. But I don\u0027t see this is happening for the current Driver, so I move the initialization into the request handler. I might move it out later because I want to implement something in the driver that if it doesn\u0027t flush successfully for a long time, it should log an error. That requires maintaining last successfully flush time in the driver.",
+      "parentUuid": "bf815256_6b043e7c",
+      "range": {
+        "startLine": 85,
+        "startChar": 3,
+        "endLine": 85,
+        "endChar": 37
+      },
+      "revId": "eadc155905fd2fe894100aff61cbae512f41f6e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
