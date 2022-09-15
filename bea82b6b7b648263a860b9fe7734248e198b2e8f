@@ -24,6 +24,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48eb2de1_2c679ed7",
+        "filename": "buildbucket/appengine/rpc/cancel_build_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-15T20:02:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c52d233_9aec6361",
+      "range": {
+        "startLine": 99,
+        "startChar": 13,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "revId": "bea82b6b7b648263a860b9fe7734248e198b2e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "336f9a1d_7788d87f",
+        "filename": "buildbucket/appengine/rpc/cancel_build_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-15T20:02:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c52d233_9aec6361",
+      "range": {
+        "startLine": 99,
+        "startChar": 13,
+        "endLine": 99,
+        "endChar": 19
+      },
+      "revId": "bea82b6b7b648263a860b9fe7734248e198b2e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2970d075_e9c394e2",
@@ -62,6 +110,30 @@
       "side": 1,
       "message": "the normal exception is only for _test.go files... which this is not.\n\nI would just do `convey.So` below",
       "parentUuid": "2970d075_e9c394e2",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "bea82b6b7b648263a860b9fe7734248e198b2e8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42ab4a3b_bf3a708c",
+        "filename": "buildbucket/appengine/rpc/testutil/test_util.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-15T20:02:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0d7908c_97520dd8",
       "range": {
         "startLine": 25,
         "startChar": 0,
