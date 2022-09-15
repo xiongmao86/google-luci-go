@@ -22,6 +22,30 @@
       },
       "revId": "e130ace987ab9faabb2659b68552eca0736b84c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a453eb35_b1f03f76",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-15T18:29:58Z",
+      "side": 1,
+      "message": "Done. (Without mentioning Gerrit, as it\u0027s not visible in this abstraction layer)",
+      "parentUuid": "8aa74a62_298ecdf9",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 12
+      },
+      "revId": "e130ace987ab9faabb2659b68552eca0736b84c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
