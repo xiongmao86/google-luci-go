@@ -59,6 +59,8 @@ type FindInput struct {
 
 // Find computes the triggers corresponding to a given CL.
 //
+// DO NOT COMMIT: without first fixing this docstring. It's outadated.
+//
 // It will return the highest priority trigger based on CQ+1 and CQ+2 votes,
 // if the CQ label is non-zero, and an additional trigger for the most recently
 // uploaded patchset if new patchset runs are enabled and a run has not yet been

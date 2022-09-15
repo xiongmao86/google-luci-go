@@ -25,7 +25,6 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
@@ -315,13 +314,6 @@ func loadRunCLsAndCLs(ctx context.Context, rid common.RunID, clids common.CLIDs)
 }
 
 func checkRunCreate(ctx context.Context, rs *state.RunState, cg *prjcfg.ConfigGroup, runCLs []*run.RunCL, cls []*changelist.CL) (ok bool, err error) {
-	allModes := func(ts []*run.Trigger) string {
-		ss := stringset.New(1)
-		for _, t := range ts {
-			ss.Add(t.Mode)
-		}
-		return strings.Join(ss.ToSortedSlice(), ", ")
-	}
 	if len(runCLs) == 0 {
 		return true, nil
 	}
@@ -339,16 +331,14 @@ func checkRunCreate(ctx context.Context, rs *state.RunState, cg *prjcfg.ConfigGr
 			fmt.Fprintf(&b, "\n  * %s", cl.ExternalID.MustURL())
 		}
 		rs.LogInfof(ctx, "Run failed", b.String())
-		// Skip posting a gerrit message if the owner is not allowed to
-		// trigger new patchset runs. This is to avoid spamming the CLs.
-		if allModes(trs) == string(run.NewPatchsetRun) {
-			scheduleTriggersCancellation(ctx, rs, nil, run.Status_FAILED)
-			return false, nil
-		}
 		metas := make(map[common.CLID]reviewInputMeta, len(cls))
 		for _, cl := range cls {
+			message := aclResult.Failure(cl)
+			if rs.Mode == run.NewPatchsetRun {
+				message = ""
+			}
 			metas[cl.ID] = reviewInputMeta{
-				message:        aclResult.Failure(cl),
+				message:        message,
 				notify:         gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
 				addToAttention: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
 				reason:         "CQ/CV Run failed",
