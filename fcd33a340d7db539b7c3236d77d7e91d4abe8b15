@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb5b7d7_37ec93e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-15T19:01:52Z",
+      "side": 1,
+      "message": "This call to build.Format should also use exact same parameters otherwise you will constantly get \"you need to format your file\" when running \"lucicfg validate\": https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/buildifier/buildifier.go;l\u003d145?q\u003d%22build.Format%22%20\u0026ss\u003dchromium\n\nAlso I really don\u0027t like .lucicfgfmtrc. Can you show what you intended to put there exactly?",
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbe4b922_9ef40bcc",
