@@ -1407,6 +1407,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb94c6fd_42c5f415",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-15T00:10:46Z",
+      "side": 1,
+      "message": "Done another way",
+      "parentUuid": "90153e0d_17129fe8",
+      "range": {
+        "startLine": 235,
+        "startChar": 22,
+        "endLine": 235,
+        "endChar": 30
+      },
+      "revId": "73d2c3dc7b65b20e35c055b499d6300b8af6511c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29f5361d_bcf41554",

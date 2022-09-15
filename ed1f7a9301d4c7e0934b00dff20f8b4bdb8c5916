@@ -22,6 +22,30 @@
       },
       "revId": "ed1f7a9301d4c7e0934b00dff20f8b4bdb8c5916",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74d5b43_c05ca4a5",
+        "filename": "server/quota/doc.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-15T00:10:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acbc074e_427e2093",
+      "range": {
+        "startLine": 273,
+        "startChar": 22,
+        "endLine": 273,
+        "endChar": 26
+      },
+      "revId": "ed1f7a9301d4c7e0934b00dff20f8b4bdb8c5916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
