@@ -46,6 +46,30 @@
       },
       "revId": "0335f7f70195ff5a43a096fa9ebad6455d34b4d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae3c4952_9d8af7a7",
+        "filename": "cv/appengine/monitor/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-15T00:01:22Z",
+      "side": 0,
+      "message": "acked. lgtm",
+      "parentUuid": "e6556c5c_1cb782b0",
+      "range": {
+        "startLine": 80,
+        "startChar": 57,
+        "endLine": 80,
+        "endChar": 60
+      },
+      "revId": "0335f7f70195ff5a43a096fa9ebad6455d34b4d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
