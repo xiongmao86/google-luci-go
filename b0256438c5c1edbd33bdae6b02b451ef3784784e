@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce5f3db_acf8d946",
+        "filename": "cv/internal/changelist/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-15T18:56:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ca88da7_c78fdff7",
+      "revId": "b0256438c5c1edbd33bdae6b02b451ef3784784e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6e931b7_d4c00936",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "836c7c8f_814b8fe2",
+        "filename": "cv/internal/changelist/metrics.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-15T18:56:49Z",
+      "side": 1,
+      "message": "Done with ingestion_latency",
+      "parentUuid": "a6e931b7_d4c00936",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 29,
+        "endChar": 39
+      },
+      "revId": "b0256438c5c1edbd33bdae6b02b451ef3784784e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e253648_b5efe158",
@@ -71,6 +113,24 @@
       "writtenOn": "2022-09-14T20:19:24Z",
       "side": 1,
       "message": "nit: I\u0027d reformat the code to \n```\nif err !\u003d nil {\n  return err\n}\n\nswitch {\ncase updateFields.Snapshot \u003d\u003d nil:\ncase ...\ncase ...\n}\n```",
+      "revId": "b0256438c5c1edbd33bdae6b02b451ef3784784e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfee988e_087e74c8",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-15T18:56:49Z",
+      "side": 1,
+      "message": "Good point! done.",
+      "parentUuid": "3e253648_b5efe158",
       "revId": "b0256438c5c1edbd33bdae6b02b451ef3784784e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
