@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4295eba_b0e7444c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-15T22:19:27Z",
+      "side": 1,
+      "message": "Please update",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "8177d03290afa4c287cfc0c1a64989d6d1bd3835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a9416e3e_bb692630",
@@ -14,6 +37,98 @@
       "writtenOn": "2022-09-15T22:17:52Z",
       "side": 1,
       "message": "friendly ping 😊\n(trying to land this today before it gets too late)",
+      "revId": "8177d03290afa4c287cfc0c1a64989d6d1bd3835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c97ab679_5cbf7f80",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-15T22:19:27Z",
+      "side": 1,
+      "message": "nit: To be more accurate, I\u0027d consider rename the metric to `ingestion_attempted` because otherwise, we are counting CL that is not changed in the task into ingested as well which doesn\u0027t sound right to me.",
+      "range": {
+        "startLine": 59,
+        "startChar": 26,
+        "endLine": 59,
+        "endChar": 34
+      },
+      "revId": "8177d03290afa4c287cfc0c1a64989d6d1bd3835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bdae361_36b940d0",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-15T22:19:27Z",
+      "side": 1,
+      "message": "s",
+      "range": {
+        "startLine": 64,
+        "startChar": 42,
+        "endLine": 64,
+        "endChar": 43
+      },
+      "revId": "8177d03290afa4c287cfc0c1a64989d6d1bd3835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8aec1d1_db297d36",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-15T22:19:27Z",
+      "side": 1,
+      "message": "nit: CL entity.",
+      "range": {
+        "startLine": 64,
+        "startChar": 48,
+        "endLine": 64,
+        "endChar": 56
+      },
+      "revId": "8177d03290afa4c287cfc0c1a64989d6d1bd3835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da79de0d_999244e4",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-15T22:19:27Z",
+      "side": 1,
+      "message": "would 1s too large for the lower bound? tbh, I expect mean latency less than or probably ~1s. Therefore, I\u0027d choose 1ms as the lowerbound.",
+      "range": {
+        "startLine": 80,
+        "startChar": 18,
+        "endLine": 80,
+        "endChar": 20
+      },
       "revId": "8177d03290afa4c287cfc0c1a64989d6d1bd3835",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
