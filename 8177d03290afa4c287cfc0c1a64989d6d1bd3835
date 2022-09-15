@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "654f8e75_8522880d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-15T22:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4295eba_b0e7444c",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 36
+      },
+      "revId": "8177d03290afa4c287cfc0c1a64989d6d1bd3835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a9416e3e_bb692630",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2022-09-15T22:19:27Z",
       "side": 1,
       "message": "nit: To be more accurate, I\u0027d consider rename the metric to `ingestion_attempted` because otherwise, we are counting CL that is not changed in the task into ingested as well which doesn\u0027t sound right to me.",
+      "range": {
+        "startLine": 59,
+        "startChar": 26,
+        "endLine": 59,
+        "endChar": 34
+      },
+      "revId": "8177d03290afa4c287cfc0c1a64989d6d1bd3835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cdd11da_81411aff",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-15T22:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c97ab679_5cbf7f80",
       "range": {
         "startLine": 59,
         "startChar": 26,
@@ -110,6 +158,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e03fc67_41fa2bb7",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-15T22:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8aec1d1_db297d36",
+      "range": {
+        "startLine": 64,
+        "startChar": 48,
+        "endLine": 64,
+        "endChar": 56
+      },
+      "revId": "8177d03290afa4c287cfc0c1a64989d6d1bd3835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6332c6c1_bbaaf535",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-15T22:29:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bdae361_36b940d0",
+      "range": {
+        "startLine": 64,
+        "startChar": 42,
+        "endLine": 64,
+        "endChar": 43
+      },
+      "revId": "8177d03290afa4c287cfc0c1a64989d6d1bd3835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da79de0d_999244e4",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-09-15T22:19:27Z",
       "side": 1,
       "message": "would 1s too large for the lower bound? tbh, I expect mean latency less than or probably ~1s. Therefore, I\u0027d choose 1ms as the lowerbound.",
+      "range": {
+        "startLine": 80,
+        "startChar": 18,
+        "endLine": 80,
+        "endChar": 20
+      },
+      "revId": "8177d03290afa4c287cfc0c1a64989d6d1bd3835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9698a8d_a5d246eb",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-15T22:29:30Z",
+      "side": 1,
+      "message": "tsmon actually creates 2 additional buckets for the values out of the ranges.\n- [-Inf, 1)\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/tsmon/distribution/bucketer.go;l\u003d96-97\n- [the maximum covered, Inf)\n\nAlso, as I stated in L77, Gerrit API truncates microseconds off, so that the reported values always be 0 or 1, 2, 3, seconds. If the duration was actually \u003c 1s, CV would report 0.",
+      "parentUuid": "da79de0d_999244e4",
       "range": {
         "startLine": 80,
         "startChar": 18,
