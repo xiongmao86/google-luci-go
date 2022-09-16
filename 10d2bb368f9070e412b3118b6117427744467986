@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b773d20b_0e6da06a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-16T18:25:42Z",
+      "side": 1,
+      "message": "It\u0027s a common practice not to generate a metric path by joining(), spiting(), or any iteration. The intent is to make a metric path searchable in cs/ by the full path.\n\nWe are already failing to meet the practice completely because we exclude the prefix \"/chrome/infra\". That said, I think it\u0027s still better to keep the practice as much as possible.\n\nOften, including myself, engineers and users of a service look up codes by the metric path to find the implementation and meaningful of populated field values. It will make their searches easier.\n\nCan we have a unit test that iterates all the members of var Internal, and examines that metric paths configured?",
+      "revId": "10d2bb368f9070e412b3118b6117427744467986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
