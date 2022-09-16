@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc608f13_f95dffa8",
+        "filename": "tokenserver/appengine/impl/utils/bq/bq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-16T18:58:12Z",
+      "side": 0,
+      "message": "yeah, that was a bug :-/",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 72
+      },
+      "revId": "dc0ca28a288674ef098e7755062cae9a6f938f4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

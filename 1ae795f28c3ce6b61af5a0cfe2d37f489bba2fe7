@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad5ef47_b5962b55",
+        "filename": "tokenserver/appengine/impl/utils/bq/bq.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-16T18:58:12Z",
+      "side": 1,
+      "message": "server/tq has a bug in TaskClassRef implementation, better fix it there instead of shutting up the lint which is correct in this case\n\nThe code for TaskClassRef should look like\n\n```\nfunc (d *Dispatcher) TaskClassRef(id string) TaskClassRef {\n\timpl, _, _ :\u003d d.classByID(id)\n\tif impl \u003d\u003d nil {\n\t    return nil\n\t}\n\treturn impl\n}\n```\n\nPlease make this change if you are already doing this. After doing it, the lint should not longer complain.",
+      "range": {
+        "startLine": 134,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 61
+      },
+      "revId": "1ae795f28c3ce6b61af5a0cfe2d37f489bba2fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
