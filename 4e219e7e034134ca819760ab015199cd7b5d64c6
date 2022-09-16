@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7b453c4_baa72743",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-16T18:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f0585c6_8866f36e",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "4e219e7e034134ca819760ab015199cd7b5d64c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b31a669_043d4d13",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6dee50_54ac58b2",
+        "filename": "common/errors/stdlib.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-16T18:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b31a669_043d4d13",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 11
+      },
+      "revId": "4e219e7e034134ca819760ab015199cd7b5d64c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f2cb792_c7f340b1",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-09-16T03:34:20Z",
       "side": 1,
       "message": "Somewhat better check would be:\n\n```\nvar dst *fakeError\n...\nSo(As(wrappedError, \u0026dst), ShouldBeTrue)\nSo(dst \u003d\u003d newFakeError, ShouldBeTrue)\n```\n\ni.e. `As` writes the matching error to the address pointed by the second argument",
+      "range": {
+        "startLine": 44,
+        "startChar": 2,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "4e219e7e034134ca819760ab015199cd7b5d64c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "396f559e_df5e32db",
+        "filename": "common/errors/stdlib_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-16T18:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f2cb792_c7f340b1",
       "range": {
         "startLine": 44,
         "startChar": 2,
