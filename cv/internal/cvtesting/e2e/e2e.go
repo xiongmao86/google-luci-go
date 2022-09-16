@@ -73,6 +73,7 @@ const (
 	fastClockFlagName    = "cv.fastclock"
 	committers           = "committer-group"
 	dryRunners           = "dry-runner-group"
+	newPatchsetRunners   = "new-patchset-runner-group"
 )
 
 var (
@@ -457,6 +458,11 @@ func (t *Test) AddDryRunner(email string) {
 	t.AddMember(email, dryRunners)
 }
 
+// AddNewPatchsetRunner adds a given member into the new-patchset-runner group.
+func (t *Test) AddNewPatchsetRunner(email string) {
+	t.AddMember(email, newPatchsetRunners)
+}
+
 // LogPhase emits easy to recognize log like
 // ===========================
 // PHASE: ....
@@ -486,8 +492,9 @@ func MakeCfgSingular(cgName, gHost, gRepo, gRef string) *cfgpb.Config {
 				},
 				Verifiers: &cfgpb.Verifiers{
 					GerritCqAbility: &cfgpb.Verifiers_GerritCQAbility{
-						CommitterList:    []string{committers},
-						DryRunAccessList: []string{dryRunners},
+						CommitterList:            []string{committers},
+						DryRunAccessList:         []string{dryRunners},
+						NewPatchsetRunAccessList: []string{newPatchsetRunners},
 					},
 				},
 			},
