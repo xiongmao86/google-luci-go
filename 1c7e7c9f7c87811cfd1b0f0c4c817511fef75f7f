@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65dd026c_8512556e",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-16T23:23:24Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "00c21714_7a5a7bd3",
+      "range": {
+        "startLine": 549,
+        "startChar": 0,
+        "endLine": 549,
+        "endChar": 0
+      },
+      "revId": "1c7e7c9f7c87811cfd1b0f0c4c817511fef75f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45482993_5a3b5651",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-16T23:23:24Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "a76dbe27_f780bf9a",
+      "range": {
+        "startLine": 559,
+        "startChar": 0,
+        "endLine": 559,
+        "endChar": 0
+      },
+      "revId": "1c7e7c9f7c87811cfd1b0f0c4c817511fef75f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a93e2c_fb24b253",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-16T23:23:24Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "31745e78_f2da5939",
+      "range": {
+        "startLine": 572,
+        "startChar": 0,
+        "endLine": 572,
+        "endChar": 0
+      },
+      "revId": "1c7e7c9f7c87811cfd1b0f0c4c817511fef75f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
