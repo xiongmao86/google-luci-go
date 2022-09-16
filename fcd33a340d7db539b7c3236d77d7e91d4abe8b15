@@ -223,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb0b47a4_96cfb69c",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-09-16T16:24:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9e49532_dff80669",
+      "range": {
+        "startLine": 179,
+        "startChar": 5,
+        "endLine": 179,
+        "endChar": 23
+      },
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4c24857_437aabed",
@@ -236,6 +260,24 @@
       "writtenOn": "2022-09-15T18:01:55Z",
       "side": 1,
       "message": "I think this may be more readable as\n\n```\ncontents, err :\u003d ...\nif goErrors.Is(err, os.ErrNotExist) {\n  // recurse\n} else if err \u003d\u003d nil {\n  // case for rewrite file\n} \nreturn nil, err\n```\n\n?",
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e60fb3b_9eecfc9f",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-09-16T16:24:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4c24857_437aabed",
       "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
