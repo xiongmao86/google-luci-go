@@ -60,6 +60,14 @@ func send(ctx context.Context, env *common.Env, client cvbq.Client, id common.Ru
 		panic("Run status must be final before sending to BQ.")
 	}
 
+	switch r.Mode {
+	case run.DryRun, run.FullRun, run.QuickDryRun:
+	case run.NewPatchsetRun:
+		// New patchset runs need not be exported to BQ At the moment.
+		return nil
+	default:
+		panic(fmt.Errorf("Unknown run mode: %s", r.Mode))
+	}
 	// Load CLs and convert them to GerritChanges including submit status.
 	cls, err := run.LoadRunCLs(ctx, r.ID, r.CLs)
 	if err != nil {

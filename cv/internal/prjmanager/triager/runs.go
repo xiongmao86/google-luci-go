@@ -249,7 +249,6 @@ func (rs *runStage) stageNewCQVoteRunsFrom(ctx context.Context, clid int64, info
 				return rs.postponeExpandingExistingRunScope(ctx, &combo, prun)
 			}
 		}
-		panic("unreachable")
 	}
 
 	rc, err := rs.makeCreator(ctx, &combo, cg, useCQVoteTrigger)
