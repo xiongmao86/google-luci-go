@@ -22,6 +22,30 @@
       },
       "revId": "a51d556dbb7b19488d6e2a9b39b650ba62caa924",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c5de3fd_64ce8baf",
+        "filename": "milo/frontend/resultui/src/store/search_page_test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-09-16T04:05:39Z",
+      "side": 1,
+      "message": "The term is being used loosely here. But I think it is ok and I can\u0027t think of a better name.",
+      "parentUuid": "856f9d02_9fc304e9",
+      "range": {
+        "startLine": 152,
+        "startChar": 23,
+        "endLine": 152,
+        "endChar": 35
+      },
+      "revId": "a51d556dbb7b19488d6e2a9b39b650ba62caa924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
