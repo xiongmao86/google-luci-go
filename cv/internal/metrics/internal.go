@@ -16,13 +16,18 @@ package metrics
 
 import (
 	"math"
+	"reflect"
+	"strings"
 	"time"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
 )
+
+const internalPrefix = "cv/internal/"
 
 // Internal contains a collection of metric definitions internal to LUCI CV.
 var Internal = struct {
@@ -32,7 +37,7 @@ var Internal = struct {
 	CLIngestionLatency      metric.CumulativeDistribution
 }{
 	BuildbucketRPCCount: metric.NewCounter(
-		"cv/internal/buildbucket_rpc/count",
+		internalPrefix+"buildbucket_rpc/count",
 		"Total number of RPCs to Buildbucket.",
 		nil,
 
@@ -42,7 +47,7 @@ var Internal = struct {
 		field.String("canonical_code"), // grpc.Code of the result as string in UPPER_CASE.
 	),
 	BuildbucketRPCDurations: metric.NewCumulativeDistribution(
-		"cv/internal/buildbucket_rpc/durations",
+		internalPrefix+"buildbucket_rpc/durations",
 		"Distribution of RPC duration (in milliseconds).",
 		&types.MetricMetadata{Units: types.Milliseconds},
 		// Bucketer for 1ms..10m range since CV isn't going to wait longer than 10m
@@ -56,7 +61,7 @@ var Internal = struct {
 	),
 
 	CLIngestionAttempted: metric.NewCounter(
-		"cv/internal/changelist/ingestion_attempted",
+		internalPrefix+"changelist/ingestion_attempted",
 		"Occurrences of CL updates by processing UpdateCLTask with an actual "+
 			"fetch operation in the updater backend",
 		nil,
@@ -72,7 +77,7 @@ var Internal = struct {
 		field.String("project"),
 	),
 	CLIngestionLatency: metric.NewCumulativeDistribution(
-		"cv/internal/changelist/ingestion_latency",
+		internalPrefix+"changelist/ingestion_latency",
 		"Distribution of the time elapsed "+
 			"from the time of a Gerrit update event occurrence "+
 			"to the time of the snapshot ingested in CV",
@@ -85,4 +90,14 @@ var Internal = struct {
 		field.Bool("dep"),
 		field.String("project"),
 	),
+}
+
+func init() {
+	v := reflect.ValueOf(Internal)
+	for i := 0; i < v.NumField(); i++ {
+		m := v.Field(i).Interface().(types.Metric)
+		if name := m.Info().Name; strings.HasPrefix(name, internalPrefix) {
+			panic(errors.Reason("the name of the internal metric must start with %q; got %q", internalPrefix, name).Err())
+		}
+	}
 }
