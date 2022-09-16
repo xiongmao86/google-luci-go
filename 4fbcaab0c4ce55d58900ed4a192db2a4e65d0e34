@@ -16,6 +16,24 @@
       "message": "From go doc: Package signal will not block sending to c: the caller must ensure that c has sufficient buffer space to keep up with the expected signal rate. For a channel used for notification of just one signal value, a buffer of size 1 is sufficient.\n\nhttps://pkg.go.dev/os/signal#Notify\n\nI guess it\u0027s necessary :)",
       "revId": "4fbcaab0c4ce55d58900ed4a192db2a4e65d0e34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f204f0ab_8998f498",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-16T00:56:43Z",
+      "side": 1,
+      "message": "Also FYI: https://cs.opensource.google/go/go/+/refs/tags/go1.19.1:src/os/signal/signal.go;l\u003d245;drc\u003d972870da11bb4ddd3df393473c494bd2b546cc56;bpv\u003d0;bpt\u003d1\n\nFrom what I understand signal is discarded immediately if the channel is full.",
+      "parentUuid": "e5e0893b_3e6d0679",
+      "revId": "4fbcaab0c4ce55d58900ed4a192db2a4e65d0e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
