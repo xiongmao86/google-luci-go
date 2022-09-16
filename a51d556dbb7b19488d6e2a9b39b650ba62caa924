@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "856f9d02_9fc304e9",
+        "filename": "milo/frontend/resultui/src/store/search_page_test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-16T03:58:17Z",
+      "side": 1,
+      "message": "Does it call fuzzy search? I always thought fuzzy search is about not matching the search term exactly (e.g. misspell) https://www.google.com/search?q\u003dfuzzy+search). But here it seems a bit different.",
+      "range": {
+        "startLine": 152,
+        "startChar": 23,
+        "endLine": 152,
+        "endChar": 35
+      },
+      "revId": "a51d556dbb7b19488d6e2a9b39b650ba62caa924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
