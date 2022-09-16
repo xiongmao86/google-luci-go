@@ -34,6 +34,23 @@
       "parentUuid": "e5e0893b_3e6d0679",
       "revId": "4fbcaab0c4ce55d58900ed4a192db2a4e65d0e34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7331ff87_46df9db7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115868
+      },
+      "writtenOn": "2022-09-16T00:59:31Z",
+      "side": 1,
+      "message": "Yeah, I understood that the signal is discarded if the channel is full. However, in this case we remove the signal handler the first time the signal is received, which is why I think it may be a no-op.",
+      "revId": "4fbcaab0c4ce55d58900ed4a192db2a4e65d0e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
