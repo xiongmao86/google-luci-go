@@ -378,6 +378,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da109f81_f4ac2c39",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-09-16T15:51:50Z",
+      "side": 1,
+      "message": "I added a quick check to see if the directory contains a .git after looking for .lucicfgfmtrc so we can exit the repo if it exists.",
+      "parentUuid": "2ef7694f_898753eb",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 32
+      },
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0da94d69_a2e36db2",
         "filename": "lucicfg/cli/cmds/fmt/fmt.go",
         "patchSetId": 15
