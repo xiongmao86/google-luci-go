@@ -70,6 +70,30 @@
       },
       "revId": "17f92f2f940932b56b3c05f36ef86e32e6ddd120",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d110d385_9c9b1957",
+        "filename": "auth_service/services/backend/cron.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-16T17:21:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbd341cc_e798f5a9",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "17f92f2f940932b56b3c05f36ef86e32e6ddd120",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

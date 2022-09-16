@@ -22,6 +22,30 @@
       },
       "revId": "799ce59dff49b3d8ee4ef8ad720bc6b0ea751b7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6f3db2_074d32e4",
+        "filename": "auth_service/services/backend/service-backendv2.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-16T17:21:57Z",
+      "side": 0,
+      "message": "Mistake, changed it to /internal.*",
+      "parentUuid": "2d132e30_87195595",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 16
+      },
+      "revId": "799ce59dff49b3d8ee4ef8ad720bc6b0ea751b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
