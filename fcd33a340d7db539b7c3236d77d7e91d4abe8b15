@@ -202,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f7d2414_d5508c0b",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-09-16T17:24:57Z",
+      "side": 1,
+      "message": "Actually the visit method only operates on the found Starlark files. It doesn\u0027t traverse the directory looking for the .star files. That is done in the method above called ExpandDirectories. Would we still want to populate rewriters in that step?",
+      "parentUuid": "6a8d4d6c_f06315a6",
+      "range": {
+        "startLine": 123,
+        "startChar": 20,
+        "endLine": 123,
+        "endChar": 25
+      },
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9e49532_dff80669",
         "filename": "lucicfg/cli/cmds/fmt/fmt.go",
         "patchSetId": 15
