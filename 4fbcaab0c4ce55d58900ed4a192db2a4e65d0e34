@@ -51,6 +51,24 @@
       "message": "Yeah, I understood that the signal is discarded if the channel is full. However, in this case we remove the signal handler the first time the signal is received, which is why I think it may be a no-op.",
       "revId": "4fbcaab0c4ce55d58900ed4a192db2a4e65d0e34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e9a4589_1b45213d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-09-16T01:21:58Z",
+      "side": 1,
+      "message": "Intresting...from Go spec:\n\nSelect statement:  If one or more of the communications can proceed...\nChannel Types: If the capacity is zero or absent, the channel is unbuffered and communication succeeds only when both a sender and receiver are ready.\n\nFrom the channel implementation, if there is a reciever waiting for the message, `send` will bypass the buffer: https://cs.opensource.google/go/go/+/master:src/runtime/chan.go;l\u003d210;drc\u003d972870da11bb4ddd3df393473c494bd2b546cc56\n\nWhich means using an unbuffered channel can work as long as line 142 `\u003c-ch` executed. Although there is a small chance that between `Notify` and `\u003c-ch` any signal will be discarded.\n\nI think from linter\u0027s perspective using an unbuffered channel will always introduce such unexpected window that signals are discarded.",
+      "parentUuid": "7331ff87_46df9db7",
+      "revId": "4fbcaab0c4ce55d58900ed4a192db2a4e65d0e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
