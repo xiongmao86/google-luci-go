@@ -22,6 +22,30 @@
       },
       "revId": "54d4d7a7eb6ce3d602a82936a40c8425401355a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d37a24_ba4cf205",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-17T00:42:17Z",
+      "side": 0,
+      "message": "It\u0027s not needed. That\u0027s why this CL removes it.",
+      "parentUuid": "6e78daa7_a20e8b90",
+      "range": {
+        "startLine": 370,
+        "startChar": 4,
+        "endLine": 370,
+        "endChar": 8
+      },
+      "revId": "54d4d7a7eb6ce3d602a82936a40c8425401355a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
