@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25696696_d5859f57",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-09-19T20:14:14Z",
+      "side": 1,
+      "message": "What\u0027s the advantage of encapsulating it vs the way it\u0027s done right now? Wouldn\u0027t it have the same desired effect",
+      "parentUuid": "069400cf_d196f66e",
+      "range": {
+        "startLine": 120,
+        "startChar": 5,
+        "endLine": 120,
+        "endChar": 22
+      },
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "016683ac_e036c11a",
         "filename": "lucicfg/cli/cmds/fmt/fmt.go",
         "patchSetId": 15
@@ -355,6 +379,24 @@
       "writtenOn": "2022-09-15T18:01:55Z",
       "side": 1,
       "message": "imo this error should also be cached in `folderToConfigMap`.",
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56d75f21_f1103b6a",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-09-19T20:14:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa358d2c_6728ac2c",
       "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
