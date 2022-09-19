@@ -22,6 +22,30 @@
       },
       "revId": "330a6c52284791a6d92e25cb54c7923c1864a448",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "814174ad_506ed4db",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-09-19T18:43:14Z",
+      "side": 1,
+      "message": "Done. `validateBuildTask` now uses the proto to validate instead of using model.",
+      "parentUuid": "240069c9_9a7c0b3c",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 59
+      },
+      "revId": "330a6c52284791a6d92e25cb54c7923c1864a448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
