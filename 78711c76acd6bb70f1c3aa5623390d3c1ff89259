@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae529bef_629313ae",
+        "filename": "cv/internal/changelist/update_scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-19T16:43:37Z",
+      "side": 1,
+      "message": "It looks somewhat weird the the scheduler can handle tasks. PTAL my other comment on how to re-organize the code to separate the scheduling and task execution.",
+      "revId": "78711c76acd6bb70f1c3aa5623390d3c1ff89259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5274c6e_217554ea",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-19T16:43:37Z",
+      "side": 1,
+      "message": "would TQ be happy about the duplicate registration of both task classes if both Updater and UpdateScheduler is initialized?\n\nIf you want to separating task scheduling and handling, I\u0027d recommend you to mimic what other CV components is doing. Please refer to the following tryjob component implementation.\n\n1. Register Task classes and expose interface to schedule tasks: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/notifier.go;drc\u003d798f81d69d55e819bef1ca60420934a51e38ae70\n1. Attach handler to the task registration: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/update/updater.go;l\u003d71-81\n\nWith that, you could even move the updater to a sub package and most of the CV code should only care about scheduling part exposed in changelist packages.",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 3
+      },
+      "revId": "78711c76acd6bb70f1c3aa5623390d3c1ff89259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
