@@ -21,6 +21,7 @@ import (
 	"fmt"
 	"io/ioutil"
 	"os"
+	"path/filepath"
 	"sync"
 
 	"github.com/bazelbuild/buildtools/build"
@@ -112,8 +113,21 @@ func (fr *fmtRun) run(ctx context.Context, inputs []string) (*fmtResult, error) 
 		l.Unlock()
 	}
 
+	var folderToConfigMap = make(map[string]*build.Rewriter)
+	folderToConfigMapMutex := sync.Mutex{}
+	// The visit method will track down all the wanted files within the directory
 	errs := buildifier.Visit(base.PathLoader, files, func(path string, body []byte, f *build.File) errors.MultiError {
-		formatted := build.Format(f)
+		folderToConfigMapMutex.Lock()
+		rewriter, err := buildifier.GetRewriterForDir(filepath.Dir(f.Path), folderToConfigMap)
+
+		folderToConfigMapMutex.Unlock()
+
+		if err != nil {
+			return errors.NewMultiError(err)
+		}
+
+		formatted := build.FormatWithRewriter(rewriter, f)
+
 		if bytes.Equal(body, formatted) {
 			outcome(path, outcomeGood, nil)
 			return nil

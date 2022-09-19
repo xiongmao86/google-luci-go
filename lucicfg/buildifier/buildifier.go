@@ -21,14 +21,17 @@ package buildifier
 
 import (
 	"bytes"
+	goErrors "errors"
 	"fmt"
+	"os"
+	"path/filepath"
 	"runtime"
 	"strings"
 	"sync"
 
 	"github.com/bazelbuild/buildtools/build"
-	"github.com/bazelbuild/buildtools/tables"
 	"github.com/bazelbuild/buildtools/warn"
+	"google.golang.org/protobuf/encoding/protojson"
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
@@ -46,6 +49,7 @@ var (
 // It's not a real buildifier category, we should be careful not to pass it to
 // warn.FileWarnings.
 const formattingCategory = "formatting"
+const configName = ".lucicfgfmtrc"
 
 // Finding is information about one linting or formatting error.
 //
@@ -189,7 +193,6 @@ type Visitor func(path string, body []byte, f *build.File) errors.MultiError
 //
 // Collects all errors from all callbacks in a single joint multi-error.
 func Visit(loader interpreter.Loader, paths []string, v Visitor) errors.MultiError {
-	initTables()
 
 	m := sync.Mutex{}
 	perPath := make(map[string]errors.MultiError, len(paths))
@@ -219,15 +222,6 @@ func Visit(loader interpreter.Loader, paths []string, v Visitor) errors.MultiErr
 		errs = append(errs, perPath[path]...)
 	}
 	return errs
-}
-
-var tablesOnce sync.Once
-
-// initTables tweaks Buildifier to forget as much as possible about Bazel rules.
-func initTables() {
-	tablesOnce.Do(func() {
-		tables.OverrideTables(nil, nil, nil, nil, nil, nil, nil, false, false)
-	})
 }
 
 // parseFile parses a Starlark module using the buildifier parser.
@@ -324,4 +318,72 @@ func defaultChecks() stringset.Set {
 	s.Del("load-on-top")   // order of loads may matter in lucicfg
 	s.Del("uninitialized") // this check doesn't work well with lambdas and inner functions
 	return s
+}
+
+func GetRewriterForDir(path string, folderToConfigMap map[string]*build.Rewriter) (*build.Rewriter, error) {
+	if rewriter, ok := folderToConfigMap[path]; ok {
+		return rewriter, nil
+	}
+
+	contents, err := os.ReadFile(filepath.Join(path, configName))
+
+	// If the error is the file does not exist, we need to check if we have
+	// reached repo head or we have exhausted our search. If any of those
+	// are true, return nil rewriter.
+	// If those cases aren't true, recurse to parent to find config.
+	if goErrors.Is(err, os.ErrNotExist) {
+		var parent = filepath.Dir(path)
+
+		if _, err := os.Stat(filepath.Join(path, ".git")); (err == nil) || (parent == path) {
+			rewriter := rewriterFromConfig(nil)
+			folderToConfigMap[path] = rewriter
+			return rewriter, nil
+		} else {
+			return GetRewriterForDir(parent, folderToConfigMap)
+		}
+		// If error is nil, it means we have found the config. Use it
+	} else if err == nil {
+		luci := &LucicfgFmtConfig{}
+
+		if err := protojson.Unmarshal(contents, luci); err != nil {
+			return nil, err
+		}
+		rewriter := rewriterFromConfig(luci)
+		folderToConfigMap[path] = rewriter
+
+		return rewriter, nil
+	}
+	return nil, err
+}
+
+func convertOrderingToTable(nameOrdering []string) map[string]int {
+	count := len(nameOrdering)
+	table := make(map[string]int, count)
+	// This sequentially gives the names a priority value in the range
+	// [-count, 0). This ensures that all names have distinct priority
+	// values that sort them in the specified order. Since all priority
+	// values are less than the default 0, all names present in the
+	// ordering will sort before names that don't appear in the ordering.
+	for i, n := range nameOrdering {
+		table[n] = i - count
+	}
+	return table
+}
+
+func rewriterFromConfig(config *LucicfgFmtConfig) *build.Rewriter {
+	var rewriter = &build.Rewriter{
+		RewriteSet: []string{
+			"listsort",
+			"loadsort",
+			"formatdocstrings",
+			"reorderarguments",
+			"editoctal",
+		},
+	}
+	if config != nil {
+		rewriter.NamePriority =
+			convertOrderingToTable(config.ArgumentNameOrdering)
+		rewriter.RewriteSet = append(rewriter.RewriteSet, "callsort")
+	}
+	return rewriter
 }
