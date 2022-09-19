@@ -39,6 +39,30 @@
       },
       "revId": "78711c76acd6bb70f1c3aa5623390d3c1ff89259",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30a2273e_9170d4fa",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-19T19:56:31Z",
+      "side": 1,
+      "message": "that\u0027s actually a good idea. I will work on it.",
+      "parentUuid": "f5274c6e_217554ea",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 3
+      },
+      "revId": "78711c76acd6bb70f1c3aa5623390d3c1ff89259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
