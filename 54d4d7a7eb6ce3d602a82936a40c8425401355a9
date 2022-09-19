@@ -46,6 +46,30 @@
       },
       "revId": "54d4d7a7eb6ce3d602a82936a40c8425401355a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd4e8926_06d1d7cf",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-09-19T05:48:26Z",
+      "side": 0,
+      "message": "emmm, sorry. I saw it wrong. Somehow, the Gerrit page got changed to the dark mode without my permission. It\u0027s hard to distinguish the add/removal...  Trying to change it back...",
+      "parentUuid": "51d37a24_ba4cf205",
+      "range": {
+        "startLine": 370,
+        "startChar": 4,
+        "endLine": 370,
+        "endChar": 8
+      },
+      "revId": "54d4d7a7eb6ce3d602a82936a40c8425401355a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
