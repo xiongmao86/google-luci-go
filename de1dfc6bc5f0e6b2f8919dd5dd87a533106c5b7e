@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b0aab48_e1d7f0a9",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-19T17:26:09Z",
+      "side": 1,
+      "message": "The presence of character `\u003d` makes this encoding scheme NOT url-safe.",
+      "range": {
+        "startLine": 31,
+        "startChar": 28,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "de1dfc6bc5f0e6b2f8919dd5dd87a533106c5b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
