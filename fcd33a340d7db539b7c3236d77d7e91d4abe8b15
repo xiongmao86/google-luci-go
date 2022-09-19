@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b3e5227_36a24021",
+        "filename": "lucicfg/cli/cmds/fmt/LucicfgFmtConfig.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-09-19T19:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbe4b922_9ef40bcc",
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "069400cf_d196f66e",
@@ -466,6 +484,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c908c70b_26e5883b",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-09-19T19:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da109f81_f4ac2c39",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 32
+      },
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0da94d69_a2e36db2",
@@ -479,6 +521,30 @@
       "writtenOn": "2022-09-15T18:01:55Z",
       "side": 1,
       "message": "imo these also should go somewhere in/under \"go.chromium.org/luci/lucicfg/buildifier\"",
+      "range": {
+        "startLine": 225,
+        "startChar": 5,
+        "endLine": 225,
+        "endChar": 23
+      },
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "167df55d_2373af56",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-09-19T19:23:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0da94d69_a2e36db2",
       "range": {
         "startLine": 225,
         "startChar": 5,
