@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6f54868_44160c0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-09-19T19:42:06Z",
+      "side": 1,
+      "message": "I just wanted to make sure the use experience is correct before making the change to add the same parameters here. For Starlark files we want to just use fmt that changes the parameters, afterwards will we want to call validate on it?",
+      "parentUuid": "ce70ee1f_378c806e",
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbe4b922_9ef40bcc",
         "filename": "lucicfg/cli/cmds/fmt/LucicfgFmtConfig.proto",
         "patchSetId": 15
