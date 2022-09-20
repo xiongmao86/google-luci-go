@@ -381,6 +381,14 @@ func makeAuthGroup(ctx context.Context, id string) *AuthGroup {
 	}
 }
 
+func makeAuthIPAllowlist(ctx context.Context, id string) *AuthIPAllowlist {
+  return &AuthIPAllowlist{
+  	Kind:                     "AuthIPWhitelist",
+  	ID:                       id,
+  	Parent:                   RootKey(ctx),
+  }
+}
+
 // commitAuthEntity is a callback function signature that allows business logic
 // to commit changes to a versioned entity. It should be called by anything that
 // updates the AuthDB via the runAuthDBChange wrapper function.
@@ -968,6 +976,38 @@ func GetAllAuthIPAllowlists(ctx context.Context) ([]*AuthIPAllowlist, error) {
 		return nil, errors.Annotate(err, "error getting all AuthIPAllowlist entities").Err()
 	}
 	return authIPAllowlists, nil
+}
+
+// CreateAuthIPAllowlist
+func CreateAuthIPAllowlist(ctx context.Context, allowlist *AuthIPAllowlist) (*AuthIPAllowlist, error) {
+  newAllowlist := makeAuthIPAllowlist(ctx, allowlist.ID)
+
+  err := runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
+    exists, err := datastore.Exists(ctx, newAllowlist)
+    if err != nil {
+      return errors.Annotate(err, "failed to check whether allowlist name already exists").Err()
+    }
+    if exists.Get(0) {
+      return ErrAlreadyExists
+    }
+
+    // Copy in all fields from config
+    newAllowlist.Subnets = allowlist.Subnets
+    newAllowlist.Description = allowlist.Description
+    
+    creator := auth.CurrentIdentity(ctx)
+    createdTS := clock.Now(ctx).UTC()
+
+    newAllowlist.CreatedBy = string(creator)
+    newAllowlist.CreatedTS = createdTS
+    
+    return commitEntity(newAllowlist, createdTS, creator, false)
+  })
+  if err != nil {
+    return nil, err
+  }
+  
+	return newAllowlist, nil
 }
 
 // GetAuthGlobalConfig returns the AuthGlobalConfig datastore entity.
