@@ -63,6 +63,30 @@
       },
       "revId": "78711c76acd6bb70f1c3aa5623390d3c1ff89259",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2527b3_02ee91f7",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-20T01:33:16Z",
+      "side": 1,
+      "message": "I\u0027m going to abandon this CL.\n\nI attempted to split out UpdateScheduler from Updater, as you proposed. However, I found it an unnecessary refactoring. Originally, I wanted to ensure that the new binary can only schedule UpdateCLTasks, but I could ensure it in queue.yaml. I think this is an overkill. specifying the target(s) in queue.yaml seems to be enough.",
+      "parentUuid": "30a2273e_9170d4fa",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 3
+      },
+      "revId": "78711c76acd6bb70f1c3aa5623390d3c1ff89259",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
