@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73701847_eecb6126",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-20T22:14:51Z",
+      "side": 1,
+      "message": "lgtm w/ a nit",
+      "revId": "79fc98cafcc8ec5d333c578ff155f90ea532642d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acfe3a15_635969ff",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-20T22:14:51Z",
+      "side": 1,
+      "message": "nit: just \"return txErr\"?",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 119,
+        "endChar": 11
+      },
+      "revId": "79fc98cafcc8ec5d333c578ff155f90ea532642d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
