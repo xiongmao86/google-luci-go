@@ -162,7 +162,7 @@ func TestValidateTags(t *testing.T) {
 		})
 
 		Convey("id", func() {
-			Convey("invalid id", func() {
+			Convey("invalid ID", func() {
 				cm := &pb.GitilesCommit{
 					Host:    "host",
 					Project: "project",
@@ -170,7 +170,7 @@ func TestValidateTags(t *testing.T) {
 				}
 				err := validateCommit(cm)
 				// sha1
-				So(err, ShouldErrLike, "id must match")
+				So(err, ShouldErrLike, "ID must match")
 			})
 
 			Convey("position", func() {
@@ -196,7 +196,7 @@ func TestValidateTags(t *testing.T) {
 				So(err, ShouldErrLike, "ref must match")
 			})
 
-			Convey("valid, but w/ invalid id", func() {
+			Convey("valid, but w/ invalid ID", func() {
 				cm := &pb.GitilesCommit{
 					Host:    "host",
 					Project: "project",
@@ -204,11 +204,11 @@ func TestValidateTags(t *testing.T) {
 					Id:      "id",
 				}
 				err := validateCommit(cm)
-				So(err, ShouldErrLike, "id must match")
+				So(err, ShouldErrLike, "ID must match")
 			})
 		})
 
-		Convey("neither id nor ref", func() {
+		Convey("neither ID nor ref", func() {
 			cm := &pb.GitilesCommit{
 				Host:    "host",
 				Project: "project",
