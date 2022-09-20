@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c09609_6272f550",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-20T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f57b113b_4f34b3c8",
+      "revId": "63fdfc0967f429c59b806b2145da1a2f031e90a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "039602ea_d61cee1d",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-09-20T19:12:00Z",
       "side": 1,
       "message": "change it to \n\n```\nfor _, cl :\u003d range cls {\n  switch rs.Mode {\n  case run.NewPatchsetRun:\n    // fail silently if user doesn\u0027t have the permission to create\n    // the new patchset run\n    metas[cl.ID] \u003d reviewInputMeta{}\n  case run.DryRun, run.FullRun, run.QuickDryRun:\n    metas[cl.ID] \u003d reviewInputMeta{\n      message:        aclResult.Failure(cl),\n      notify:         gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},\n      addToAttention: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},\n      reason:         \"CQ/CV Run failed\",\n    }\n  default:\n    panic(errors.Reason(\"unknown run mode %s\", rs.Mode).Err())\n  }\n}\nscheduleTriggersCancellation(ctx, rs, metas, run.Status_FAILED)\n```\n\nThe problem with existing implementation is that although it doesn\u0027t supply the message, it supply the attentionset input which may add user to the attentionset accidently (although the current implementation of trigger cancellation won\u0027t, it\u0027s better to prevent from the very beginning).",
+      "range": {
+        "startLine": 335,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 3
+      },
+      "revId": "63fdfc0967f429c59b806b2145da1a2f031e90a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140ffa89_4df08bb2",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-20T23:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "039602ea_d61cee1d",
       "range": {
         "startLine": 335,
         "startChar": 0,
