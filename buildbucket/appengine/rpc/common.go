@@ -268,7 +268,7 @@ func validateCommit(cm *pb.GitilesCommit) error {
 	}
 
 	if cm.GetId() != "" && !sha1Regex.MatchString(cm.Id) {
-		return errors.Reason("id must match %q", sha1Regex).Err()
+		return errors.Reason("ID must match %q", sha1Regex).Err()
 	}
 	if cm.GetRef() == "" && cm.GetId() == "" {
 		return errors.Reason("one of id or ref is required").Err()
@@ -348,12 +348,12 @@ func validateToken(ctx context.Context, bID int64, requireToken bool, tokenHeade
 		if bID == 0 {
 			bID = tokBody.BuildId
 		} else if tokBody.BuildId != bID {
-			return nil, nil, errors.Reason("unmatched requested build id and build token").Err()
+			return nil, nil, errors.Reason("unmatched requested build ID and build token").Err()
 		}
 	}
 
 	if bID == 0 {
-		return nil, nil, errors.Reason("failed to get build id to validate the build token").Err()
+		return nil, nil, errors.Reason("failed to get build ID to validate the build token").Err()
 	}
 
 	bld, err := getBuild(ctx, bID)

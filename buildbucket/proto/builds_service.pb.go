@@ -42,7 +42,7 @@ type GetBuildRequest struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// Build id.
+	// Build ID.
 	// Mutually exclusive with builder and number.
 	Id int64 `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
 	// Builder of the build.
@@ -249,7 +249,7 @@ type SearchBuildsResponse struct {
 
 	// Search results.
 	//
-	// Ordered by build id, descending. Ids are monotonically decreasing, so in
+	// Ordered by build ID, descending. IDs are monotonically decreasing, so in
 	// other words the order is newest-to-oldest.
 	Builds []*Build `protobuf:"bytes,1,rep,name=builds,proto3" json:"builds,omitempty"`
 	// Value for SearchBuildsRequest.page_token to continue searching.
@@ -1268,14 +1268,14 @@ type BuildPredicate struct {
 	//   `ScheduleBuildRequest.experiments`). Well-known experiments are always
 	//   considered to be available.
 	Experiments []string `protobuf:"bytes,11,rep,name=experiments,proto3" json:"experiments,omitempty"`
-	// A build id.
+	// A build ID.
 	//
 	// Returned builds will be descendants of this build (e.g. "100" means
 	// "any build transitively scheduled starting from build 100").
 	//
 	// Mutually exclusive with `child_of`.
 	DescendantOf int64 `protobuf:"varint,12,opt,name=descendant_of,json=descendantOf,proto3" json:"descendant_of,omitempty"`
-	// A build id.
+	// A build ID.
 	//
 	// Returned builds will be only the immediate children of this build.
 	//
@@ -1469,7 +1469,7 @@ type UpdateBuildTaskRequest struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// A build id.
+	// A build ID.
 	BuildId string `protobuf:"bytes,1,opt,name=build_id,json=buildId,proto3" json:"build_id,omitempty"`
 	// Task
 	Task *Task `protobuf:"bytes,2,opt,name=task,proto3" json:"task,omitempty"`
