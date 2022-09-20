@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e6d877b_64942fca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-20T23:36:30Z",
+      "side": 1,
+      "message": "Sounds good - will put that in a separate CL.",
+      "parentUuid": "aca8b249_5dfd07d4",
+      "revId": "c75e165869ae8467992e04396acf200910e73273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd5d280c_591dd497",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-09-20T23:18:39Z",
       "side": 1,
       "message": "Are we using the ListAnalyses endpoint for the \"normal\" request and the QueryAnalysis endpoint for this bbid request?\n\nPerhaps it\u0027s ok for now, but do you think it worths it just to use one endpoint?",
+      "range": {
+        "startLine": 54,
+        "startChar": 21,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "c75e165869ae8467992e04396acf200910e73273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc251b79_5a6d999d",
+        "filename": "bisection/frontend/ui/src/components/analyses_tables/search_analysis_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-20T23:36:30Z",
+      "side": 1,
+      "message": "Given that the plan is to search by Buildbucket ID only, using the existing endpoint makes the most sense.\n\nI think once we start adding filter/sort string parsing to `ListAnalyses` in the near future, we could look into modifying the rpc to be able to search by bbid as well, then the frontend can be simplified to use the one endpoint.",
+      "parentUuid": "fd5d280c_591dd497",
       "range": {
         "startLine": 54,
         "startChar": 21,
