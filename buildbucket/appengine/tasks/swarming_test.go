@@ -237,7 +237,7 @@ func TestTaskDef(t *testing.T) {
 				},
 			},
 		}
-		Convey("empty swarming cach", func() {
+		Convey("empty swarming cache", func() {
 			prefixes := computeEnvPrefixes(b)
 			So(prefixes, ShouldResemble, []*swarming.SwarmingRpcsStringListPair{})
 		})
@@ -580,7 +580,7 @@ func TestSyncBuild(t *testing.T) {
 					StartedTs:   "2018-01-29T21:15:02.649750",
 					CompletedTs: "2018-01-30T00:15:18.162860"}, nil)
 				steps := model.BuildSteps{
-					ID: 1,
+					ID:    1,
 					Build: datastore.KeyForObj(ctx, &model.Build{ID: 123}),
 				}
 				So(steps.FromProto([]*pb.Step{
@@ -595,7 +595,7 @@ func TestSyncBuild(t *testing.T) {
 				So(datastore.Get(ctx, failedBuild), ShouldBeNil)
 				So(failedBuild.Status, ShouldEqual, pb.Status_INFRA_FAILURE)
 				allSteps := &model.BuildSteps{
-					ID: 1,
+					ID:    1,
 					Build: datastore.KeyForObj(ctx, &model.Build{ID: 123}),
 				}
 				So(datastore.Get(ctx, allSteps), ShouldBeNil)
@@ -603,12 +603,12 @@ func TestSyncBuild(t *testing.T) {
 				So(err, ShouldBeNil)
 				So(mSteps, ShouldResembleProto, []*pb.Step{
 					{
-						Name: "step1",
+						Name:   "step1",
 						Status: pb.Status_SUCCESS,
 					},
 					{
-						Name: "step2",
-						Status: pb.Status_CANCELED,
+						Name:    "step2",
+						Status:  pb.Status_CANCELED,
 						EndTime: &timestamppb.Timestamp{Seconds: 1517271318, Nanos: 162860000},
 					},
 				})
