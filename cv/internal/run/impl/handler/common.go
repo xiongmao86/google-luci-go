@@ -333,8 +333,12 @@ func checkRunCreate(ctx context.Context, rs *state.RunState, cg *prjcfg.ConfigGr
 		rs.LogInfof(ctx, "Run failed", b.String())
 		metas := make(map[common.CLID]reviewInputMeta, len(cls))
 		for _, cl := range cls {
+			message := aclResult.Failure(cl)
+			if rs.Mode == run.NewPatchsetRun {
+				message = ""
+			}
 			metas[cl.ID] = reviewInputMeta{
-				message:        aclResult.Failure(cl),
+				message:        message,
 				notify:         gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
 				addToAttention: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
 				reason:         "CQ/CV Run failed",
