@@ -361,6 +361,16 @@ acl = struct(
         groups_only = True,
         realms_role = "role/cq.dryRunner",
     ),
+
+    # Executing presubmit tests for CLs via CQ.
+    #
+    # DocTags:
+    #  cq_role, groups_only.
+    CQ_NEW_PATCHSET_RUN_TRIGGERER = _role(
+        "CQ_NEW_PATCHSET_RUN_TRIGGERER",
+        groups_only = True,
+        realms_role = "role/cq.newPatchsetRunTriggerer",
+    ),
 )
 
 aclimpl = struct(
