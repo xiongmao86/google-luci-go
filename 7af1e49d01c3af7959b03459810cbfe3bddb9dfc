@@ -16,6 +16,92 @@
       "message": "Friendly ping",
       "revId": "7af1e49d01c3af7959b03459810cbfe3bddb9dfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a47f2fa3_23389ad9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-20T17:07:46Z",
+      "side": 1,
+      "message": "I like it 😊\n\nChan, PTAL as well?",
+      "revId": "7af1e49d01c3af7959b03459810cbfe3bddb9dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd67475a_97d71ac9",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-20T17:07:46Z",
+      "side": 1,
+      "message": "I would note that the visibility permissions are strictly ordered; if you have GetLimited, it implies List.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 4
+      },
+      "revId": "7af1e49d01c3af7959b03459810cbfe3bddb9dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "194b24be_7dc497fe",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-20T17:07:46Z",
+      "side": 1,
+      "message": "nit: I like sending down a []string and then doing the Join once at the bottom. This should result in fewer allocations as it walks the tree.",
+      "range": {
+        "startLine": 229,
+        "startChar": 65,
+        "endLine": 229,
+        "endChar": 71
+      },
+      "revId": "7af1e49d01c3af7959b03459810cbfe3bddb9dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de33664d_003d5cb6",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-20T17:07:46Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 240,
+        "startChar": 2,
+        "endLine": 245,
+        "endChar": 69
+      },
+      "revId": "7af1e49d01c3af7959b03459810cbfe3bddb9dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
