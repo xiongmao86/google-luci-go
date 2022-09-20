@@ -36,6 +36,9 @@ func OnRunSucceeded(mode run.Mode) (notify, reason string) {
 	case run.DryRun:
 		notify = "Dry run: This CL passed the CQ dry run."
 		reason = "CQ dry run succeeded."
+	case run.NewPatchsetRun:
+		notify = "New patchset upload: This CL passed the new patchset checks."
+		reason = "New patchset checks succeeded."
 	default:
 		panic(fmt.Sprintf("impossible Run mode %q", mode))
 	}
