@@ -1071,6 +1071,36 @@ func TestGetAuthIPAllowlist(t *testing.T) {
 	})
 }
 
+func TestCreateAuthIPAllowlist(t *testing.T) {
+	t.Parallel()
+
+	Convey("Create AuthIPAllowlist", t, func() {
+		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
+			Identity: "user:someone@example.com",
+		})
+		ctx = clock.Set(ctx, testclock.New(testCreatedTS))
+		ctx = info.SetImageVersion(ctx, "test-version")
+		ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
+
+		Convey("valid AuthIP Allowlist", func() {
+			al := testIPAllowlist(ctx, "test-allowlist", []string{"0.0.0.0/24"})
+
+			allowlist, err := CreateAuthIPAllowlist(ctx, al)
+			So(err, ShouldBeNil)
+			So(allowlist, ShouldResemble, AuthIPAllowlist{
+				AuthVersionedEntityMixin: AuthVersionedEntityMixin{},
+				Kind:                     "",
+				ID:                       "test-allowlist",
+				Parent:                   &datastore.Key{},
+				Subnets:                  []string{"0.0.0.0/24"},
+				Description:              "This is a test AuthIPAllowlist",
+				CreatedTS:                testCreatedTS,
+				CreatedBy:                "user:someone@example.com",
+			})
+		})
+	})
+}
+
 func TestGetAllAuthIPAllowlists(t *testing.T) {
 	t.Parallel()
 
