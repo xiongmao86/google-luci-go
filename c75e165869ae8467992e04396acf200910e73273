@@ -16,6 +16,46 @@
       "message": "Deployed on dev: https://12061-646f7a7-aredul-bisection-search-bu-dot-luci-bisection-dev.appspot.com/",
       "revId": "c75e165869ae8467992e04396acf200910e73273",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aca8b249_5dfd07d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-20T23:18:39Z",
+      "side": 1,
+      "message": "Perhaps not for this CL, but we may want to update the URL when people search, for example https://12061-646f7a7-aredul-bisection-search-bu-dot-luci-bisection-dev.appspot.com?bbid\u003d12345",
+      "revId": "c75e165869ae8467992e04396acf200910e73273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5d280c_591dd497",
+        "filename": "bisection/frontend/ui/src/components/analyses_tables/search_analysis_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-20T23:18:39Z",
+      "side": 1,
+      "message": "Are we using the ListAnalyses endpoint for the \"normal\" request and the QueryAnalysis endpoint for this bbid request?\n\nPerhaps it\u0027s ok for now, but do you think it worths it just to use one endpoint?",
+      "range": {
+        "startLine": 54,
+        "startChar": 21,
+        "endLine": 54,
+        "endChar": 41
+      },
+      "revId": "c75e165869ae8467992e04396acf200910e73273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
