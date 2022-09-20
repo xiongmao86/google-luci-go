@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a14ee1a0_a53ca698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-20T05:59:04Z",
+      "side": 1,
+      "message": "Deployed on dev: https://12061-646f7a7-aredul-bisection-search-bu-dot-luci-bisection-dev.appspot.com/",
+      "revId": "c75e165869ae8467992e04396acf200910e73273",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
