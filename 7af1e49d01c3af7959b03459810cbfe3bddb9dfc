@@ -150,6 +150,52 @@
       },
       "revId": "7af1e49d01c3af7959b03459810cbfe3bddb9dfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fa6e4f6_16ec45ec",
+        "filename": "buildbucket/proto/build_field_visibility.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-21T01:15:54Z",
+      "side": 1,
+      "message": "I think this should be the minimum permission to view a field? I.e. a field is visible with BUILDS_LIST_PERMISSION will also be visible with BUILDS_GET_PERMISSION. Could you make this clear in the comment?",
+      "range": {
+        "startLine": 51,
+        "startChar": 18,
+        "endLine": 51,
+        "endChar": 43
+      },
+      "revId": "7af1e49d01c3af7959b03459810cbfe3bddb9dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7b6357_9e047bbf",
+        "filename": "buildbucket/proto/build_field_visibility.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-21T01:15:54Z",
+      "side": 1,
+      "message": "nit: I wonder if minimum_viewable_permission (or something similar) is a better name.",
+      "range": {
+        "startLine": 54,
+        "startChar": 23,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "7af1e49d01c3af7959b03459810cbfe3bddb9dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
