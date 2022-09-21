@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "559e8c7e_bb827c4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-21T21:41:01Z",
+      "side": 1,
+      "message": "that is what https://crrev.com/c/3449843 is trying to fix but somehow I don\u0027t find time to revisit the solution 😞",
+      "parentUuid": "53d89ada_9dc93e0e",
+      "revId": "2e6b4fbda4df323aba197a5ac2598963e365b971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0efc2615_d30b3c0d",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-09-21T21:22:12Z",
       "side": 1,
       "message": "So the bug is that the client cancels the context instead of exceeding the deadline?\n\nThat was clearer in the previous version of the comment.",
+      "range": {
+        "startLine": 543,
+        "startChar": 1,
+        "endLine": 544,
+        "endChar": 55
+      },
+      "revId": "2e6b4fbda4df323aba197a5ac2598963e365b971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e4d4455_93ba8273",
+        "filename": "common/api/gerrit/rest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-21T21:41:01Z",
+      "side": 1,
+      "message": "Sorry for the confusion. The bug is you have code like\n\n```\ncctx, cancel :\u003d context.WithTimeout(ctx, 1*time.Minute)\ndefer cancel()\nif err :\u003d gerritClient.Submit(cctx); err !\u003d nil {\n  return err\n}\n```\n\nAfter 1 minute, we are expecting the err returned is deadline exceeded. However, right now, the error is cancelled which cause the bad UX. The underlying problem is in https://crrev.com/c/3449843 but I just don\u0027t get time to fix it.",
+      "parentUuid": "0efc2615_d30b3c0d",
       "range": {
         "startLine": 543,
         "startChar": 1,
