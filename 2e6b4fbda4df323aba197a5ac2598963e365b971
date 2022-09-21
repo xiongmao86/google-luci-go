@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca83f8e_f495c533",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-09-21T21:17:57Z",
+      "side": 1,
+      "message": "Low context +1: This code does not change whether any code paths err out or not. It merely changes what kind of error is produced on cancellation, and it has a link to the bug explaining the behavior.",
+      "revId": "2e6b4fbda4df323aba197a5ac2598963e365b971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
