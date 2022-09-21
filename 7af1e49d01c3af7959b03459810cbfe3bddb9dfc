@@ -175,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be4dda3a_5da7af96",
+        "filename": "buildbucket/proto/build_field_visibility.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-21T02:16:38Z",
+      "side": 1,
+      "message": "I added a note similar to what Robbie asked for in `mask.go` describing the assumptions about permission ordering. Does that help?",
+      "parentUuid": "1fa6e4f6_16ec45ec",
+      "range": {
+        "startLine": 51,
+        "startChar": 18,
+        "endLine": 51,
+        "endChar": 43
+      },
+      "revId": "7af1e49d01c3af7959b03459810cbfe3bddb9dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f7b6357_9e047bbf",
@@ -188,6 +212,30 @@
       "writtenOn": "2022-09-21T01:15:54Z",
       "side": 1,
       "message": "nit: I wonder if minimum_viewable_permission (or something similar) is a better name.",
+      "range": {
+        "startLine": 54,
+        "startChar": 23,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "7af1e49d01c3af7959b03459810cbfe3bddb9dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa92aa5_38b9d619",
+        "filename": "buildbucket/proto/build_field_visibility.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-21T02:16:38Z",
+      "side": 1,
+      "message": "I thought about this naming for a while. The problem with something like minimum_viewable_permission or similar is that in the proto file, it sounds like the field visibility is being restricted, rather than expanded (i.e. it implies that if the annotation isn\u0027t set, everyone can see that field, which is incorrect).\n\nThis was the most concise name I could come up with to make the purpose clear at the point of usage, though happy to change it if you can think of something better. I agree the name doesn\u0027t make the permission ordering (e.g. \"list implies getLimited\") relationship clear, but it\u0027s at least in the documentation; and I think clarifying the \"visibility expansion\" semantics is more important.",
+      "parentUuid": "6f7b6357_9e047bbf",
       "range": {
         "startLine": 54,
         "startChar": 23,
