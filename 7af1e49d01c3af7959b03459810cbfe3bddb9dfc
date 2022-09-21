@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a981203c_85d12f35",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-21T00:21:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd67475a_97d71ac9",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 225,
+        "endChar": 4
+      },
+      "revId": "7af1e49d01c3af7959b03459810cbfe3bddb9dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "194b24be_7dc497fe",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-09-20T17:07:46Z",
       "side": 1,
       "message": "nit: I like sending down a []string and then doing the Join once at the bottom. This should result in fewer allocations as it walks the tree.",
+      "range": {
+        "startLine": 229,
+        "startChar": 65,
+        "endLine": 229,
+        "endChar": 71
+      },
+      "revId": "7af1e49d01c3af7959b03459810cbfe3bddb9dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f65750fa_a0c60d32",
+        "filename": "buildbucket/appengine/model/mask.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-21T00:21:30Z",
+      "side": 1,
+      "message": "Done. (At first I read this wrong and thought you meant passing an out parameter for the slice of results, so I\u0027ve implemented that too since it should also reduce allocations. Let me know what you think.)",
+      "parentUuid": "194b24be_7dc497fe",
       "range": {
         "startLine": 229,
         "startChar": 65,
