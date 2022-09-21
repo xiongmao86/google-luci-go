@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64437bca_810fc4f8",
+        "filename": "server/auth/realms/realms.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-21T18:32:45Z",
+      "side": 1,
+      "message": "meganit: lowercase p to be consistent with the rest of the doc (that don\u0027t uppercase Legacy or Root).",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 9
+      },
+      "revId": "6a57abe8c4737867781de952d55100d13d23e72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
