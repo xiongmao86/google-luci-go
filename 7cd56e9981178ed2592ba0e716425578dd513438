@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9396d80_9d36b03e",
+        "filename": "cv/internal/prjmanager/state/evalcl.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-21T20:38:41Z",
+      "side": 1,
+      "message": "I don\u0027t 😕",
+      "parentUuid": "464dbc54_a17ad3a8",
+      "range": {
+        "startLine": 392,
+        "startChar": 7,
+        "endLine": 392,
+        "endChar": 9
+      },
+      "revId": "7cd56e9981178ed2592ba0e716425578dd513438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f89d4b8_41361cfc",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43917faf_39724188",
+        "filename": "cv/internal/run/mode.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-21T20:38:41Z",
+      "side": 1,
+      "message": "Ack. I\u0027ve added an explicit opt-out of scheduling the bqexport task in the case of newpatchsetrun, PTAL. However, FetchActiveRuns in migration still requires creating a cvbqpb.GerritChange{}, and since we are still using CQD for e2e test I surmise this is needed even in NPR. I could put a check in there to not populate the mode if it\u0027s newpatchsetrun, but it seems weird to me to do that check there instead I\u0027d rather return the zero-value here. WDYT?",
+      "parentUuid": "9f89d4b8_41361cfc",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "revId": "7cd56e9981178ed2592ba0e716425578dd513438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bf10f66_02a75719",
         "filename": "cv/internal/usertext/run.go",
         "patchSetId": 4
@@ -60,6 +108,30 @@
       "writtenOn": "2022-09-21T00:51:33Z",
       "side": 1,
       "message": "I\u0027m not sure if this is the behaviour we\u0027d like to go with. Unlike dry run or full run where users imperatively vote on CQ label. New Patchset Run is something launched passively and I don\u0027t think user would like to be notified or added to the attention if the new patchset run succeeds cause it doesn\u0027t provide them much value. But we do want to notify if the new patchset run fails.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 43
+      },
+      "revId": "7cd56e9981178ed2592ba0e716425578dd513438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0896a85d_cbe32e3c",
+        "filename": "cv/internal/usertext/run.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-21T20:38:41Z",
+      "side": 1,
+      "message": "Good point. Changed it to avoid spamming.",
+      "parentUuid": "8bf10f66_02a75719",
       "range": {
         "startLine": 39,
         "startChar": 0,
