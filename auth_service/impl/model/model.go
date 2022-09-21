@@ -1007,6 +1007,56 @@ func CreateAuthIPAllowlist(ctx context.Context, allowlist *AuthIPAllowlist) (*Au
 	return newAllowlist, nil
 }
 
+// UpdateAuthIPAllowlist updates an existing AuthIPAllowilst entity in the datastore.
+// If a field mask is given then only the fields that changed will be updated.
+//
+// Possible errors:
+//  datastore.ErrNoSuchEntity if allowlistUpdate is not present in datastore
+//  ErrConcurrentModification if given allowlist was already modified by someone else
+//  ErrInvalidArgument if given updateMask includes field not found in AuthIPAllowlist entity
+func UpdateAuthIPAllowlist(ctx context.Context, allowlistUpdate *AuthIPAllowlist, updateMask *fieldmaskpb.FieldMask, etag string) (*AuthIPAllowlist, error) {
+	// If the updateMask is nil then we just want to update all the fields
+	// that the AuthIPAllowlist entity has available to update.fAu
+	if updateMask == nil {
+		updateMask = &fieldmaskpb.FieldMask{
+			Paths: []string{
+				"description",
+				"subnets",
+			},
+		}
+	}
+
+	var authIPAllowlist *AuthIPAllowlist
+	err := runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
+		var err error
+		authIPAllowlist, err = GetAuthIPAllowlist(ctx, allowlistUpdate.ID)
+		if err != nil {
+			return err
+		}
+		// Verify etag (if provided) to protect against concurrent modifications.
+		if etag != "" && allowlistUpdate.etag() != etag {
+			return errors.Annotate(ErrConcurrentModification, "allowlist %q was updated by someone else", allowlistUpdate.ID).Err()
+		}
+
+		for _, field := range updateMask.GetPaths() {
+			switch field {
+			case "description":
+				authIPAllowlist.Description = allowlistUpdate.Description
+			case "subnets":
+				authIPAllowlist.Subnets = allowlistUpdate.Subnets
+			default:
+				return errors.Annotate(ErrInvalidArgument, "unknown mask field").Err()
+			}
+		}
+
+		return commitEntity(authIPAllowlist, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), false)
+	})
+	if err != nil {
+		return nil, err
+	}
+	return authIPAllowlist, nil
+}
+
 // DeleteAuthIPAllowlist deletes the specified AuthIPAllowlist entity from
 // datastore.
 //

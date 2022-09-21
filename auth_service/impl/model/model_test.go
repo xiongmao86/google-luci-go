@@ -48,8 +48,6 @@ func testAuthVersionedEntityMixin() AuthVersionedEntityMixin {
 	return AuthVersionedEntityMixin{
 		ModifiedTS:    testModifiedTS,
 		ModifiedBy:    "user:test-modifier@example.com",
-		AuthDBRev:     1337,
-		AuthDBPrevRev: 1336,
 	}
 }
 
@@ -1136,6 +1134,72 @@ func TestCreateAuthIPAllowlist(t *testing.T) {
 			So(fetchedAl.Subnets, ShouldResemble, al.Subnets)
 			So(fetchedAl.ModifiedTS.Unix(), ShouldEqual, testCreatedTS.Unix())
 			So(fetchedAl.ModifiedBy, ShouldEqual, "user:someone@example.com")
+		})
+	})
+}
+
+func TestUpdateAuthIPAllowlist(t *testing.T) {
+	t.Parallel()
+
+	Convey("Update AuthIPAllowlist", t, func() {
+		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
+			Identity:       "user:someone@example.com",
+			IdentityGroups: []string{"owners-foo"},
+		})
+		ctx = clock.Set(ctx, testclock.New(testCreatedTS))
+		ctx = info.SetImageVersion(ctx, "test-version")
+		ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
+		al := testIPAllowlist(ctx, "test-allowlist", nil)
+
+		// Etag to use for the allowlist, derived from the last-modified time.
+		etag := `W/"MjAyMS0wOC0xNlQxMjoyMDowMFo="`
+
+		Convey("can't update if etag doesn't match", func() {
+			So(datastore.Put(ctx, al), ShouldBeNil)
+			_, err := UpdateAuthIPAllowlist(ctx, al, nil, "bad-etag")
+			So(err, ShouldErrLike, ErrConcurrentModification)
+		})
+
+		Convey("successful update no mask", func() {
+			So(datastore.Put(ctx, al), ShouldBeNil)
+			al.Description = "I'm the updated allowlist!"
+			updatedAllowlist, err := UpdateAuthIPAllowlist(ctx, al, nil, etag)
+			So(err, ShouldBeNil)
+
+			tasks := taskScheduler.Tasks()
+			So(tasks[0].Class, ShouldEqual, "process-change-task")
+
+			So(updatedAllowlist.ID, ShouldEqual, al.ID)
+			So(updatedAllowlist.Description, ShouldEqual, al.Description)
+			So(updatedAllowlist.CreatedBy, ShouldEqual, "user:test-creator@example.com")
+			So(updatedAllowlist.CreatedTS.Unix(), ShouldEqual, testCreatedTS.Unix())
+			So(updatedAllowlist.ModifiedBy, ShouldEqual, "user:someone@example.com")
+			So(updatedAllowlist.ModifiedTS.Unix(), ShouldEqual, testCreatedTS.Unix())
+			So(updatedAllowlist.AuthDBRev, ShouldEqual, 1)
+			So(updatedAllowlist.AuthDBPrevRev, ShouldEqual, 0)
+		})
+
+		Convey("successful update with mask", func() {
+			So(datastore.Put(ctx, al), ShouldBeNil)
+			al.Description = "I'm the updated allowlist!"
+			updatedAllowlist, err := UpdateAuthIPAllowlist(ctx, al, &fieldmaskpb.FieldMask{
+				Paths: []string{
+					"description",
+				},
+			}, etag)
+			So(err, ShouldBeNil)
+
+			tasks := taskScheduler.Tasks()
+			So(tasks[0].Class, ShouldEqual, "process-change-task")
+
+			So(updatedAllowlist.ID, ShouldEqual, al.ID)
+			So(updatedAllowlist.Description, ShouldEqual, al.Description)
+			So(updatedAllowlist.CreatedBy, ShouldEqual, "user:test-creator@example.com")
+			So(updatedAllowlist.CreatedTS.Unix(), ShouldEqual, testCreatedTS.Unix())
+			So(updatedAllowlist.ModifiedBy, ShouldEqual, "user:someone@example.com")
+			So(updatedAllowlist.ModifiedTS.Unix(), ShouldEqual, testCreatedTS.Unix())
+			So(updatedAllowlist.AuthDBRev, ShouldEqual, 1)
+			So(updatedAllowlist.AuthDBPrevRev, ShouldEqual, 0)
 		})
 	})
 }
