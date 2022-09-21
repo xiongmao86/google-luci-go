@@ -1140,6 +1140,45 @@ func TestCreateAuthIPAllowlist(t *testing.T) {
 	})
 }
 
+func TestDeleteAuthIPAllowlist(t *testing.T) {
+	t.Parallel()
+
+	Convey("Delete AuthIPAllowlist", t, func() {
+		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
+			Identity: "user:deleter@example.com",
+		})
+		ctx = clock.Set(ctx, testclock.New(testModifiedTS))
+		ctx = info.SetImageVersion(ctx, "test-version")
+		ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
+
+		alName := "test-allowlist"
+		allowlist := testIPAllowlist(ctx, alName, nil)
+
+		Convey("can't delete if etag doesn't match", func() {
+			So(datastore.Put(ctx, allowlist), ShouldBeNil)
+			err := DeleteAuthIPAllowlist(ctx, alName, "bad-etag")
+			So(err, ShouldErrLike, ErrConcurrentModification)
+		})
+
+		Convey("successful delete", func() {
+			So(datastore.Put(ctx, allowlist), ShouldBeNil)
+			
+			_, err := GetAuthIPAllowlist(ctx, alName)
+			So(err, ShouldBeNil)
+
+			err = DeleteAuthIPAllowlist(ctx, alName, "")
+			So(err, ShouldBeNil)
+
+			tasks := taskScheduler.Tasks()
+			So(len(tasks), ShouldEqual, 1)
+			So(tasks[0].Class, ShouldEqual, "process-change-task")
+
+			_, err = GetAuthIPAllowlist(ctx, alName)
+			So(err, ShouldErrLike, datastore.ErrNoSuchEntity)
+		})
+	})
+}
+
 func TestGetAuthGlobalConfig(t *testing.T) {
 	t.Parallel()
 
