@@ -1096,6 +1096,37 @@ func TestGetAllAuthIPAllowlists(t *testing.T) {
 	})
 }
 
+func TestCreateAuthIPAllowlist(t *testing.T) {
+	t.Parallel()
+
+	Convey("Create AuthIPAllowlist", t, func() {
+		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
+			Identity: "user:someone@example.com",
+		})
+		ctx = clock.Set(ctx, testclock.New(testCreatedTS))
+		ctx = info.SetImageVersion(ctx, "test-version")
+		ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
+
+		Convey("successfully writes to datastore", func() {
+			al := testIPAllowlist(ctx, "test-allowlist", []string{
+				"127.0.0.1/24",
+				"0.0.0.0/0",
+			})
+
+			createdAl, err := CreateAuthIPAllowlist(ctx, al)
+			So(err, ShouldBeNil)
+			So(createdAl.ID, ShouldEqual, al.ID)
+			So(createdAl.Description, ShouldEqual, al.Description)
+			So(createdAl.CreatedBy, ShouldEqual, "user:someone@example.com")
+			So(createdAl.CreatedTS.Unix(), ShouldEqual, testCreatedTS.Unix())
+
+			tasks := taskScheduler.Tasks()
+			task := tasks[0]
+			So(task.Class, ShouldEqual, "process-change-task")
+		})
+	})
+}
+
 func TestGetAuthGlobalConfig(t *testing.T) {
 	t.Parallel()
 
