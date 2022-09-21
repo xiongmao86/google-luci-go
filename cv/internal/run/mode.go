@@ -58,6 +58,8 @@ func (m Mode) BQAttemptMode() bqpb.Mode {
 		return bqpb.Mode_FULL_RUN
 	case QuickDryRun:
 		return bqpb.Mode_QUICK_DRY_RUN
+	case NewPatchsetRun:
+		return 0
 	default:
 		panic(fmt.Sprintf("unknown RunMode %q", m))
 	}
