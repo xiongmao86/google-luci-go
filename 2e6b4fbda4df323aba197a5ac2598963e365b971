@@ -33,6 +33,29 @@
       "message": "ew... why isn\u0027t the underlying call returning the correct error from context?",
       "revId": "2e6b4fbda4df323aba197a5ac2598963e365b971",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0efc2615_d30b3c0d",
+        "filename": "common/api/gerrit/rest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-21T21:22:12Z",
+      "side": 1,
+      "message": "So the bug is that the client cancels the context instead of exceeding the deadline?\n\nThat was clearer in the previous version of the comment.",
+      "range": {
+        "startLine": 543,
+        "startChar": 1,
+        "endLine": 544,
+        "endChar": 55
+      },
+      "revId": "2e6b4fbda4df323aba197a5ac2598963e365b971",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
