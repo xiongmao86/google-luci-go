@@ -21,5 +21,5 @@ package protocol
 //   appengine/components/components/auth/proto/replication.proto
 //   appengine/components/components/auth/proto/security_config.proto
 //
-// Commit: 3e5637331758eb161692e25e7ce9a470171cf346
+// Commit: 09de62737e7e21bf070ededfbc5446fca807e275
 // Modifications: see import_luci_py.sh
