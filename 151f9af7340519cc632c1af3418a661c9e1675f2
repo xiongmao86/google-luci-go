@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d224db32_ef2dec2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-21T17:30:40Z",
+      "side": 1,
+      "message": "can you revert the id -\u003e ID changes? The field in the proto is `id`, not `ID`. Thanks",
+      "revId": "151f9af7340519cc632c1af3418a661c9e1675f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de0bf323_4129b393",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-21T17:30:40Z",
+      "side": 1,
+      "message": "the proto field is `id`, not `ID`",
+      "range": {
+        "startLine": 271,
+        "startChar": 24,
+        "endLine": 271,
+        "endChar": 26
+      },
+      "revId": "151f9af7340519cc632c1af3418a661c9e1675f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae257150_e8fb206f",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-21T17:30:40Z",
+      "side": 1,
+      "message": "same",
+      "revId": "151f9af7340519cc632c1af3418a661c9e1675f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "167dde36_389f8cfe",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-21T17:30:40Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 356,
+        "startChar": 54,
+        "endLine": 356,
+        "endChar": 56
+      },
+      "revId": "151f9af7340519cc632c1af3418a661c9e1675f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
