@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7883bda_8befc5ff",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1010,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-22T21:47:53Z",
+      "side": 1,
+      "message": "typo: AuthIPAllowlist",
+      "revId": "2b5125e417b3a1ab67a72c224e87ef0891411633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b13d36e_c7e5c139",
         "filename": "auth_service/impl/model/model.go",
         "patchSetId": 3
@@ -20,6 +37,46 @@
         "endLine": 1019,
         "endChar": 63
       },
+      "revId": "2b5125e417b3a1ab67a72c224e87ef0891411633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d21941_db2553fa",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1027,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-22T21:47:53Z",
+      "side": 1,
+      "message": "shouldn\u0027t need the update mask for this",
+      "range": {
+        "startLine": 1018,
+        "startChar": 0,
+        "endLine": 1027,
+        "endChar": 2
+      },
+      "revId": "2b5125e417b3a1ab67a72c224e87ef0891411633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3257a8a1_224c2a09",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1037,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-22T21:47:53Z",
+      "side": 1,
+      "message": "let\u0027s just always expect there\u0027s an etag",
       "revId": "2b5125e417b3a1ab67a72c224e87ef0891411633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
