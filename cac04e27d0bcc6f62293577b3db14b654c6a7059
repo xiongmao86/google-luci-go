@@ -16,6 +16,23 @@
       "message": "jsc",
       "revId": "cac04e27d0bcc6f62293577b3db14b654c6a7059",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f788ce72_5e176563",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-22T21:39:16Z",
+      "side": 1,
+      "message": "typo: AuthIPAllowlist",
+      "revId": "cac04e27d0bcc6f62293577b3db14b654c6a7059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
