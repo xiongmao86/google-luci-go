@@ -130,6 +130,7 @@ type listenerStats struct {
 func (l *listener) start(ctx context.Context) error {
 	subscription := l.pubsubClient.Subscription(SubscriptionID)
 	return subscription.Receive(ctx, func(ctx context.Context, msg *pubsub.Message) {
+		logging.Debugf(ctx, "Received buildbucket pubsub message: %q", string(msg.Data))
 		switch err := l.processMsg(ctx, msg); {
 		case err == nil:
 			msg.Ack()
