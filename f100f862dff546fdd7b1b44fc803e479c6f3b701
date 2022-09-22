@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f4cd46_02057e84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-22T23:29:31Z",
+      "side": 1,
+      "message": "PTAL\n\nThis CL:\n1. Defines LoginSessions protobuf definitions.\n2. Extracts some reusable bits on the current login flow implementation into functions.\n3. Adds new login method that is engaged only when LoginSessionHost is set. Set it based on LUCI_AUTH_LOGIN_SESSIONS_HOST env var for now. Later it will be hardcoded the same way we hardcode client IDs and client secret in https://go.chromium.org/luci/hardcoded/chromeinfra",
+      "revId": "f100f862dff546fdd7b1b44fc803e479c6f3b701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
