@@ -1007,6 +1007,27 @@ func CreateAuthIPAllowlist(ctx context.Context, allowlist *AuthIPAllowlist) (*Au
 	return newAllowlist, nil
 }
 
+// DeleteAuthIPAllowlist deletes the specified AuthIPAllowlist entity from
+// datastore.
+//
+// Possible errors:
+//  Annotated error from datastore
+//  ErrConcurrencModification if there is a modification conflict
+func DeleteAuthIPAllowlist(ctx context.Context, allowlistName, etag string) error {
+	return runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
+		al, err := GetAuthIPAllowlist(ctx, allowlistName)
+		if err != nil {
+			return errors.Annotate(err, "issue while getting allowlist from datastore").Err()
+		}
+		// Verify etag (if provided) to protect against concurrent modifications.
+		if etag != "" && al.etag() != etag {
+			return errors.Annotate(ErrConcurrentModification, "allowlist %q was updated by someone else", allowlistName).Err()
+		}
+
+		return commitEntity(al, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), true)
+	})
+}
+
 // GetAuthGlobalConfig returns the AuthGlobalConfig datastore entity.
 //
 // Returns datastore.ErrNoSuchEntity if the AuthGlobalConfig is not present.
