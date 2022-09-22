@@ -25,7 +25,6 @@ import (
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/durationpb"
 
-	bbv1pb "go.chromium.org/luci/common/api/buildbucket/buildbucket/v1"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -151,7 +150,11 @@ func (l *listener) start(ctx context.Context) error {
 }
 
 func (l *listener) processMsg(ctx context.Context, msg *pubsub.Message) error {
-	eid, err := parseExternalID(ctx, msg.Data)
+	parsed, err := parseData(ctx, msg.Data)
+	if err != nil {
+		return err
+	}
+	eid, err := tryjob.BuildbucketID(parsed.Hostname, parsed.Build.Id)
 	if err != nil {
 		return err
 	}
@@ -167,21 +170,32 @@ func (l *listener) processMsg(ctx context.Context, msg *pubsub.Message) error {
 	return nil
 }
 
-type buildMessage struct {
-	Build    *bbv1pb.LegacyApiCommonBuildMessage `json:"build"`
-	Hostname string                              `json:"hostname"`
+// notificationmessage contains expected data from Buildbucket Pub/Sub.
+type notificationMessage struct {
+	Build    *buildMessage `json:"build"`
+	Hostname string        `json:"hostname"`
 }
 
-func parseExternalID(ctx context.Context, data []byte) (tryjob.ExternalID, error) {
-	build := &buildMessage{}
-	if err := json.Unmarshal(data, build); err != nil {
-		return "", errors.Annotate(err, "while unmarshalling build notification").Err()
-	}
+// buildMessage contains parts of the build message inside Buildbucket Pub/Sub
+// data that are relevant to CV.
+type buildMessage struct {
+	Id int64 `json:"id,string"`
+	// TODO(crbug/1346460): Also include ancestor_ids.
+}
 
-	if build.Build == nil || build.Hostname == "" || build.Build.Id == 0 {
-		return "", errors.Reason("missing build details in pubsub message: %s", data).Err()
+// parseData extracts the relevant information from the Pub/Sub message data.
+//
+// TODO(crbug/1346460): Also parse ancestor_ids.
+func parseData(ctx context.Context, data []byte) (*notificationMessage, error) {
+	message := &notificationMessage{}
+	// Extra fields that CV doesn't care about are ignored.
+	if err := json.Unmarshal(data, message); err != nil {
+		return nil, errors.Annotate(err, "while unmarshalling build notification").Err()
 	}
-	return tryjob.BuildbucketID(build.Hostname, build.Build.Id)
+	if message.Build == nil || message.Hostname == "" || message.Build.Id == 0 {
+		return nil, errors.Reason("missing build details in pubsub message: %s", data).Err()
+	}
+	return message, nil
 }
 
 func (l *listener) reportStats(ctx context.Context) {
