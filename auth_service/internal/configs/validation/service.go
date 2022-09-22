@@ -31,6 +31,12 @@ import (
 // ipAllowlistNameRE is the regular expression for IP Allowlist Names.
 var ipAllowlistNameRE = regexp.MustCompile(`^[0-9A-Za-z_\-\+\.\ ]{2,200}$`)
 
+// ValidateDev is used for Dev purposes only.
+// TODO(cjacomet): Remove when migrating Auth Service V2 to primary Auth Service.
+func ValidateDev(ctx *validation.Context, configSet, path string, content []byte) error {
+	return validateAllowlist(ctx, configSet, path, content)
+}
+
 // validateAllowlist validates an ip_allowlist.cfg file.
 //
 // Validation result is returned via validation ctx, while error returned
