@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d14377_fd7ba146",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-22T16:45:30Z",
+      "side": 1,
+      "message": "can you also add more test once you addressed the feedback?",
+      "revId": "bbf3fcc330e2cbe6d94dbb01b6dd3ce441d481e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5340c7ca_e291f8af",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-22T16:45:30Z",
+      "side": 1,
+      "message": "This is a bug and luckily we haven\u0027t hit it so far. Should we remove the deprecated property as CV should no longer enqueue a task with deprecated property only?",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 24
+      },
+      "revId": "bbf3fcc330e2cbe6d94dbb01b6dd3ce441d481e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c41108a_073a6c1f",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-22T16:45:30Z",
+      "side": 1,
+      "message": "1. cancel.Cancel operates on the same CL, if we run cancel in parallel, then I think it is almost guaranteed one will fail because of the contention. Therefore, cancel has to be sequential.\n1. We must be very careful about what are included in `purgeTriggers`, imo, each type of trigger can only show up in purgeTriggers only once and we should consolidate the purge message. Because you\u0027ve cancelled one type of trigger, there\u0027s no point cancelling this type of trigger again.\n1. Once we identified what triggers to purge, then we must correctly attribute the error message each trigger cancellation. Right now `usertext.SFormatPurgeReasons` is blindly aggregating all errors in purge_reasons which might include the error from other triggers.\n1. Optimization: If the same message will be posted for cq run and new patchset run, then we could teach cancel.Cancel to cancel multiple triggers so that we don\u0027t post duplicate message to the CL.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 22
+      },
+      "revId": "bbf3fcc330e2cbe6d94dbb01b6dd3ce441d481e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6a4866_235bc55e",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-22T16:45:30Z",
+      "side": 1,
+      "message": "why only checking the CqvoteTrigger? I believe the same check can be done for new patchset trigger.",
+      "revId": "bbf3fcc330e2cbe6d94dbb01b6dd3ce441d481e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf8295ac_3c54c604",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-22T16:45:30Z",
+      "side": 1,
+      "message": "I believe this is a deprecated field which should be removed together with reasons.",
+      "range": {
+        "startLine": 233,
+        "startChar": 32,
+        "endLine": 233,
+        "endChar": 59
+      },
+      "revId": "bbf3fcc330e2cbe6d94dbb01b6dd3ce441d481e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
