@@ -1007,6 +1007,27 @@ func CreateAuthIPAllowlist(ctx context.Context, allowlist *AuthIPAllowlist) (*Au
 	return newAllowlist, nil
 }
 
+// DeleteAuthIPAllowlist deletes the specified AuthIPAllowlist entity from
+// datastore.
+//
+// Possible errors:
+//  Annotated error from datastore
+//  ErrConcurrencModification if there is a modification conflict
+func DeleteAuthIPAllowlist(ctx context.Context, allowlistName, etag string) error {
+	return runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
+		al, err := GetAuthIPAllowlist(ctx, allowlistName)
+		if err != nil {
+			return errors.Annotate(err, "issue while getting allowlist from datastore").Err()
+		}
+		// Verify etag (if provided) to protect against concurrent modifications.
+		if etag != "" && al.etag() != etag {
+			return errors.Annotate(ErrConcurrentModification, "allowlist %q was updated by someone else", allowlistName).Err()
+		}
+
+		return commitEntity(al, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), true)
+	})
+}
+
 // GetAuthGlobalConfig returns the AuthGlobalConfig datastore entity.
 //
 // Returns datastore.ErrNoSuchEntity if the AuthGlobalConfig is not present.
@@ -1078,8 +1099,9 @@ func GetAuthDBSnapshotLatest(ctx context.Context) (*AuthDBSnapshotLatest, error)
 // Fetches a list of AuthDBShard entities and merges their payload.
 //
 // shardIDs:
-// 	a list of shard IDs as produced by shard_authdb.
-// 	comes in format "authdb_rev:sha256hash(blob)", e.g. 42:7F404D83A3F4405...
+//
+//  a list of shard IDs as produced by shard_authdb.
+//  comes in format "authdb_rev:sha256hash(blob)", e.g. 42:7F404D83A3F4405...
 //
 // Returns datastore.ErrNoSuchEntity if an AuthDBShard is not present.
 // Returns an annotated error for other errors.
