@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "868399b0_c0dfe6e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-22T16:34:31Z",
+      "side": 1,
+      "message": "I think what vadim was asking (and what I\u0027d like to also see) would be a new CL which populates the actual chromium configuration with some of the proposed files, containing data which actually affects the chromium star files.\n\nIt doesn\u0027t have to be a full example, but I would like to see at least an empty file at each level that you\u0027re expecting to set some of this new configuration.",
+      "parentUuid": "b6f54868_44160c0a",
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbe4b922_9ef40bcc",
         "filename": "lucicfg/cli/cmds/fmt/LucicfgFmtConfig.proto",
         "patchSetId": 15
@@ -179,6 +197,30 @@
       "side": 1,
       "message": "What\u0027s the advantage of encapsulating it vs the way it\u0027s done right now? Wouldn\u0027t it have the same desired effect",
       "parentUuid": "069400cf_d196f66e",
+      "range": {
+        "startLine": 120,
+        "startChar": 5,
+        "endLine": 120,
+        "endChar": 22
+      },
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "886f6f2a_12aaf461",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-22T16:34:31Z",
+      "side": 1,
+      "message": "Encapsulation is about capturing a single idea into a single place; right now the two variables exist together and there\u0027s a specific order of usage which is important. If someone moves one of the mutex lines, or adds code in the wrong spot, or uses the map without the mutex, it could affect the correctness of the program here.\n\nPutting them together in a single struct with a set of methods not only makes this code cleaner, but it pulls these two variables together very clearly and also allows you to use a safer unlock pattern (i.e. defer on the Unlock, because the lock/unlock pairs would be inside of their own methods).",
+      "parentUuid": "25696696_d5859f57",
       "range": {
         "startLine": 120,
         "startChar": 5,
