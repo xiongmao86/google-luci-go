@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2de7acf_bbd20f03",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1015,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-22T21:44:17Z",
+      "side": 1,
+      "message": "typo: ErrConcurrentModification",
+      "revId": "9e87e45a762bf41eb222809fd6ff3fbc55bc417d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea826539_dd5969b1",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1157,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-22T21:44:17Z",
+      "side": 1,
+      "message": "also add a test where the etag does match, since that\u0027ll be the main code path running in production",
+      "revId": "9e87e45a762bf41eb222809fd6ff3fbc55bc417d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
