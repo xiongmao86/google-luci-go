@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acdfccd0_b2b529a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-22T18:59:06Z",
+      "side": 1,
+      "message": "\u003e I believe validate just checks if there are any linter errors and does not compare the ordering of the parameters.\n\nIf you have wrong order of parameters, `lucicfg validate` will not catch this.",
+      "parentUuid": "ebfe490a_85f71b02",
+      "revId": "fcd33a340d7db539b7c3236d77d7e91d4abe8b15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbe4b922_9ef40bcc",
         "filename": "lucicfg/cli/cmds/fmt/LucicfgFmtConfig.proto",
         "patchSetId": 15
