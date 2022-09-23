@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e3950a8_12331094",
+        "filename": "cv/internal/run/mode.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-23T06:42:24Z",
+      "side": 1,
+      "message": "\u003e  However, FetchActiveRuns in migration still requires creating a cvbqpb.GerritChange{}\n\nYou are right, and this also reminds me we need to filter out new patchset Run in the response as I don\u0027t expect CQDaemon will know how to handle this type of Run.\n\nWith that, you should be able to panic. I\u0027m also okay to set it as MODE_UNSEPCIFIED and leave todo to add equivalent mode in BQ.",
+      "parentUuid": "43917faf_39724188",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "revId": "7cd56e9981178ed2592ba0e716425578dd513438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bf10f66_02a75719",
         "filename": "cv/internal/usertext/run.go",
         "patchSetId": 4
