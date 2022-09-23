@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb89af4a_124d7f3d",
+        "filename": "auth/auth.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-23T19:54:46Z",
+      "side": 1,
+      "message": "What would this generally look like? Is the host where this is being hosted or is it something that can change more often?",
+      "range": {
+        "startLine": 478,
+        "startChar": 38,
+        "endLine": 478,
+        "endChar": 67
+      },
+      "revId": "6477cc387446661009619e7940efc1d70f905f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c40e9f80_ca993ae7",
         "filename": "auth/internal/login_session.go",
         "patchSetId": 4
@@ -219,6 +242,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f18110f_f079c5a0",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-23T19:54:46Z",
+      "side": 1,
+      "message": "Why does excluding ~ and _ affect the distribution of probabilities?",
+      "range": {
+        "startLine": 252,
+        "startChar": 8,
+        "endLine": 253,
+        "endChar": 34
+      },
+      "revId": "6477cc387446661009619e7940efc1d70f905f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f260225_5c77491e",
         "filename": "auth/internal/login_session.go",
         "patchSetId": 4
@@ -259,6 +305,29 @@
         "startChar": 1,
         "endLine": 257,
         "endChar": 2
+      },
+      "revId": "6477cc387446661009619e7940efc1d70f905f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "627c5fc1_c6ad4275",
+        "filename": "auth/internal/user.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-23T19:54:46Z",
+      "side": 1,
+      "message": "Does the redirectURL stay the same for this new flow?",
+      "range": {
+        "startLine": 43,
+        "startChar": 17,
+        "endLine": 43,
+        "endChar": 44
       },
       "revId": "6477cc387446661009619e7940efc1d70f905f33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
