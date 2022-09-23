@@ -33,6 +33,23 @@
       "message": "jsca",
       "revId": "f100f862dff546fdd7b1b44fc803e479c6f3b701",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07f215bd_527e1c9f",
+        "filename": "auth/auth.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-23T05:50:16Z",
+      "side": 1,
+      "message": "IIUC the plan would be to just compile this into the binaries?\n\n(I assume since this is always real oauth we would always use the prod instance?)",
+      "revId": "f100f862dff546fdd7b1b44fc803e479c6f3b701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
