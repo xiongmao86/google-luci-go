@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "763b7b6b_f0515ba5",
+        "filename": "auth/auth.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-23T20:01:36Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "cf6c574d_d9688166",
+      "range": {
+        "startLine": 478,
+        "startChar": 38,
+        "endLine": 478,
+        "endChar": 67
+      },
+      "revId": "6477cc387446661009619e7940efc1d70f905f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c40e9f80_ca993ae7",
@@ -287,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a654e6b_9ada996f",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-23T20:01:36Z",
+      "side": 1,
+      "message": "If we kept two extra symbols, we\u0027d have 66 allowed characters. We\u0027d have to either use `blob[i]%66` (which has skewed probability distribution) or use more complex math (and more code) to generate uniformly distributed random number [0.0; 1.0) and multiply it by 66 (or something like that). With 64 allowed characters, \"\u002663\" generates uniform distribution (because 64 is power of two).\n\nAlso this is no longer relevant.",
+      "parentUuid": "0f18110f_f079c5a0",
+      "range": {
+        "startLine": 252,
+        "startChar": 8,
+        "endLine": 253,
+        "endChar": 34
+      },
+      "revId": "6477cc387446661009619e7940efc1d70f905f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f260225_5c77491e",
@@ -347,6 +395,30 @@
       "writtenOn": "2022-09-23T19:54:46Z",
       "side": 1,
       "message": "Does the redirectURL stay the same for this new flow?",
+      "range": {
+        "startLine": 43,
+        "startChar": 17,
+        "endLine": 43,
+        "endChar": 44
+      },
+      "revId": "6477cc387446661009619e7940efc1d70f905f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce18023_0e6ea047",
+        "filename": "auth/internal/user.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-23T20:01:36Z",
+      "side": 1,
+      "message": "This is code for the existing flow, it will stop working after few months. It will eventually be deleted.",
+      "parentUuid": "627c5fc1_c6ad4275",
       "range": {
         "startLine": 43,
         "startChar": 17,
