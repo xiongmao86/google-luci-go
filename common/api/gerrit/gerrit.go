@@ -510,6 +510,33 @@ func (c *Client) ListChangeComments(ctx context.Context, changeID string) (map[s
 	return resp, nil
 }
 
+// GetContent gets all comments on a single change.
+//
+// This method returns the contents of a file as present in a specific patch of
+// a change.
+//
+// Returns a string of file contents and an error.
+//
+// The changeID parameter may be in any of the forms supported by Gerrit:
+//   - "4247"
+//   - "I8473b95934b5732ac55d26311a706c9c2bde9940"
+//   - etc. See the link below.
+//
+// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#change-id
+func (c *Client) GetContent(ctx context.Context, changeID string, revisionID string, fileID string) (string, error) {
+	var resp string
+	path := fmt.Sprintf(
+		"a/changes/%s/revisions/%s/files/%s/content",
+		url.PathEscape(changeID),
+		url.PathEscape(revisionID),
+		url.PathEscape(fileID),
+	)
+	if _, err := c.get(ctx, path, url.Values{}, &resp); err != nil {
+		return "", err
+	}
+	return resp, nil
+}
+
 // ChangesSubmittedTogether returns a list of Gerrit changes which are submitted
 // when Submit is called for the given change, including the current change itself.
 // As a special case, the list is empty if this change would be submitted by itself
