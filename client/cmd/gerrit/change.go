@@ -32,6 +32,7 @@ type apiCallInput struct {
 	ChangeID   string      `json:"change_id,omitempty"`
 	ProjectID  string      `json:"project_id,omitempty"`
 	RevisionID string      `json:"revision_id,omitempty"`
+	FileID     string      `json:"file_id,omitempty"`
 	JSONInput  interface{} `json:"input,omitempty"`
 	QueryInput interface{} `json:"params,omitempty"`
 }
@@ -44,6 +45,7 @@ type changeRunOptions struct {
 	changeID   bool
 	projectID  bool
 	revisionID bool
+	fileID     bool
 	jsonInput  interface{}
 	queryInput interface{}
 }
@@ -116,6 +118,11 @@ func (c *changeRun) Parse(a subcommands.Application, args []string) error {
 	// Verify we have a revision ID if the command requires one.
 	if c.revisionID && len(c.input.RevisionID) == 0 {
 		return errors.New("revision_id is required")
+	}
+
+	// Verify we have a file ID if the command requires one.
+	if c.fileID && len(c.input.FileID) == 0 {
+		return errors.New("file is required")
 	}
 	return nil
 }
@@ -328,6 +335,38 @@ https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#chang
 		CommandRun: func() subcommands.CommandRun {
 			return newChangeRun(authOpts, changeRunOptions{
 				changeID: true,
+			}, runner)
+		},
+	}
+}
+
+func cmdGetContent(authOpts auth.Options) *subcommands.Command {
+	runner := func(ctx context.Context, client *gerrit.Client, input *apiCallInput) (interface{}, error) {
+		result, err := client.GetContent(ctx, input.ChangeID, input.RevisionID, input.FileID)
+		if err != nil {
+			return nil, err
+		}
+		return result, nil
+	}
+	return &subcommands.Command{
+		UsageLine: "get-content <options>",
+		ShortDesc: "gets file contents for a specific patchset",
+		LongDesc: `Gets file contents for a specific patchset.
+
+Input should contain a change ID, revision ID, and file, e.g.
+{
+  "change_id": <change-id>,
+  "revision_id": <revision-id>,
+  "file_id": <file-id>,
+}
+
+For more information on change-id, see
+https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#get-content`,
+		CommandRun: func() subcommands.CommandRun {
+			return newChangeRun(authOpts, changeRunOptions{
+				changeID:   true,
+				revisionID: true,
+				fileID:     true,
 			}, runner)
 		},
 	}

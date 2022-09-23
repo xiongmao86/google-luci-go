@@ -354,7 +354,7 @@ func (c *Client) ChangeQuery(ctx context.Context, qr ChangeQueryParams) ([]*Chan
 	var resp struct {
 		Collection []*Change
 	}
-	if _, err := c.get(ctx, "a/changes/", qr.queryString(), &resp.Collection); err != nil {
+	if _, err := c.getJSON(ctx, "a/changes/", qr.queryString(), &resp.Collection); err != nil {
 		return nil, false, err
 	}
 	result := resp.Collection
@@ -404,7 +404,7 @@ func (qr *ChangeDetailsParams) queryString() url.Values {
 func (c *Client) ChangeDetails(ctx context.Context, changeID string, options ChangeDetailsParams) (*Change, error) {
 	var resp Change
 	path := fmt.Sprintf("a/changes/%s/detail", url.PathEscape(changeID))
-	if _, err := c.get(ctx, path, options.queryString(), &resp); err != nil {
+	if _, err := c.getJSON(ctx, path, options.queryString(), &resp); err != nil {
 		return nil, err
 	}
 	return &resp, nil
@@ -504,8 +504,35 @@ type Comment struct {
 func (c *Client) ListChangeComments(ctx context.Context, changeID string) (map[string][]Comment, error) {
 	var resp map[string][]Comment
 	path := fmt.Sprintf("a/changes/%s/comments", url.PathEscape(changeID))
-	if _, err := c.get(ctx, path, url.Values{}, &resp); err != nil {
+	if _, err := c.getJSON(ctx, path, url.Values{}, &resp); err != nil {
 		return nil, err
+	}
+	return resp, nil
+}
+
+// GetContent gets all comments on a single change.
+//
+// This method returns the contents of a file as present in a specific patch of
+// a change.
+//
+// Returns a string of file contents and an error.
+//
+// The changeID parameter may be in any of the forms supported by Gerrit:
+//   - "4247"
+//   - "I8473b95934b5732ac55d26311a706c9c2bde9940"
+//   - etc. See the link below.
+//
+// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#change-id
+func (c *Client) GetContent(ctx context.Context, changeID string, revisionID string, fileID string) (string, error) {
+	var resp string
+	path := fmt.Sprintf(
+		"a/changes/%s/revisions/%s/files/%s/content",
+		url.PathEscape(changeID),
+		url.PathEscape(revisionID),
+		url.PathEscape(fileID),
+	)
+	if _, err := c.getRaw(ctx, path, url.Values{}, &resp); err != nil {
+		return "", err
 	}
 	return resp, nil
 }
@@ -531,7 +558,7 @@ func (c *Client) ListChangeComments(ctx context.Context, changeID string) (map[s
 func (c *Client) ChangesSubmittedTogether(ctx context.Context, changeID string, options ChangeDetailsParams) (*SubmittedTogetherInfo, error) {
 	var resp SubmittedTogetherInfo
 	path := fmt.Sprintf("a/changes/%s/submitted_together", url.PathEscape(changeID))
-	if _, err := c.get(ctx, path, options.queryString(), &resp); err != nil {
+	if _, err := c.getJSON(ctx, path, options.queryString(), &resp); err != nil {
 		return nil, err
 	}
 	return &resp, nil
@@ -650,7 +677,7 @@ func (c *Client) AbandonChange(ctx context.Context, changeID string, ai *Abandon
 func (c *Client) IsChangePureRevert(ctx context.Context, changeID string) (bool, error) {
 	resp := &pureRevertResponse{}
 	path := fmt.Sprintf("changes/%s/pure_revert", url.PathEscape(changeID))
-	sc, err := c.get(ctx, path, url.Values{}, resp)
+	sc, err := c.getJSON(ctx, path, url.Values{}, resp)
 	if err != nil {
 		switch sc {
 		case 400:
@@ -857,7 +884,7 @@ type MergeableResult struct {
 func (c *Client) GetMergeable(ctx context.Context, changeID string, revisionID string) (*MergeableResult, error) {
 	var resp MergeableResult
 	path := fmt.Sprintf("a/changes/%s/revisions/%s/mergeable", url.PathEscape(changeID), url.PathEscape(revisionID))
-	if _, err := c.get(ctx, path, url.Values{}, &resp); err != nil {
+	if _, err := c.getJSON(ctx, path, url.Values{}, &resp); err != nil {
 		return nil, err
 	}
 	return &resp, nil
@@ -1006,7 +1033,7 @@ func (qr *AccountQueryParams) queryString() url.Values {
 // https://gerrit-review.googlesource.com/Documentation/rest-api-groups.html
 func (c *Client) AccountQuery(ctx context.Context, qr AccountQueryParams) ([]*AccountInfo, bool, error) {
 	var resp struct{ Collection []*AccountInfo }
-	if _, err := c.get(ctx, "a/accounts/", qr.queryString(), &resp.Collection); err != nil {
+	if _, err := c.getJSON(ctx, "a/accounts/", qr.queryString(), &resp.Collection); err != nil {
 		return nil, false, err
 	}
 	result := resp.Collection
@@ -1018,24 +1045,44 @@ func (c *Client) AccountQuery(ctx context.Context, qr AccountQueryParams) ([]*Ac
 	return result, moreAccounts, nil
 }
 
-func (c *Client) get(ctx context.Context, path string, query url.Values, result interface{}) (int, error) {
+func (c *Client) getJSON(ctx context.Context, path string, query url.Values, result interface{}) (int, error) {
 	u := c.gerritURL
 	u.Opaque = "//" + u.Host + "/" + path
 	u.RawQuery = query.Encode()
 
 	var statusCode int
+	var body []byte
 	err := retry.Retry(ctx, transient.Only(c.retryStrategy), func() error {
 		var err error
-		statusCode, err = c.getOnce(ctx, u, result)
+		statusCode, body, err = c.getOnce(ctx, u)
 		return err
 	}, nil)
+	if err != nil {
+		return statusCode, err
+	}
+	return statusCode, parseResponse(body, result)
+}
+
+func (c *Client) getRaw(ctx context.Context, path string, query url.Values, resp *string) (int, error) {
+	u := c.gerritURL
+	u.Opaque = "//" + u.Host + "/" + path
+	u.RawQuery = query.Encode()
+
+	var statusCode int
+	var raw []byte
+	err := retry.Retry(ctx, transient.Only(c.retryStrategy), func() error {
+		var err error
+		statusCode, raw, err = c.getOnce(ctx, u)
+		return err
+	}, nil)
+	*resp = string(raw)
 	return statusCode, err
 }
 
-func (c *Client) getOnce(ctx context.Context, u url.URL, result interface{}) (int, error) {
+func (c *Client) getOnce(ctx context.Context, u url.URL) (int, []byte, error) {
 	r, err := ctxhttp.Get(ctx, c.httpClient, u.String())
 	if err != nil {
-		return 0, transient.Tag.Apply(err)
+		return 0, make([]byte, 0), transient.Tag.Apply(err)
 	}
 	defer r.Body.Close()
 	if r.StatusCode < 200 || r.StatusCode >= 300 {
@@ -1043,9 +1090,14 @@ func (c *Client) getOnce(ctx context.Context, u url.URL, result interface{}) (in
 		if r.StatusCode >= 500 {
 			err = transient.Tag.Apply(err)
 		}
-		return r.StatusCode, err
+		return r.StatusCode, make([]byte, 0), err
 	}
-	return r.StatusCode, parseResponse(r.Body, result)
+	var raw []byte
+	raw, err = io.ReadAll(r.Body)
+	if err != nil {
+		return r.StatusCode, make([]byte, 0), err
+	}
+	return r.StatusCode, raw, err
 }
 
 func (c *Client) post(ctx context.Context, path string, data interface{}, result interface{}) (int, error) {
@@ -1067,21 +1119,27 @@ func (c *Client) post(ctx context.Context, path string, data interface{}, result
 		}
 		return r.StatusCode, err
 	}
-	return r.StatusCode, parseResponse(r.Body, result)
+	var raw []byte
+	raw, err = io.ReadAll(r.Body)
+	if err != nil {
+		return r.StatusCode, err
+	}
+	return r.StatusCode, parseResponse(raw, result)
 }
 
-func parseResponse(resp io.Reader, result interface{}) error {
+func parseResponse(resp []byte, result interface{}) error {
 	// Strip out the jsonp header, which is ")]}'"
 	const gerritPrefix = ")]}'"
 	trash := make([]byte, len(gerritPrefix))
-	cnt, err := resp.Read(trash)
+	reader := bytes.NewReader(resp)
+	cnt, err := reader.Read(trash)
 	if err != nil {
 		return errors.Annotate(err, "unexpected response from Gerrit").Err()
 	}
 	if cnt != len(gerritPrefix) || gerritPrefix != string(trash) {
 		return errors.New("unexpected response from Gerrit")
 	}
-	if err = json.NewDecoder(resp).Decode(result); err != nil {
+	if err = json.NewDecoder(reader).Decode(result); err != nil {
 		return errors.Annotate(err, "failed to decode Gerrit response into %T", result).Err()
 	}
 	return nil
