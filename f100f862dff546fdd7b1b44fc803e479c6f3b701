@@ -50,6 +50,24 @@
       "message": "IIUC the plan would be to just compile this into the binaries?\n\n(I assume since this is always real oauth we would always use the prod instance?)",
       "revId": "f100f862dff546fdd7b1b44fc803e479c6f3b701",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b17f242_20df1944",
+        "filename": "auth/auth.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-23T18:42:05Z",
+      "side": 1,
+      "message": "Yes, once we have backend deployed and everything tested, I\u0027ll change https://go.chromium.org/luci/hardcoded/chromeinfra to hardcode LoginSessionsHost to point to our backend (presumably \"ci.chromium.org\").",
+      "parentUuid": "07f215bd_527e1c9f",
+      "revId": "f100f862dff546fdd7b1b44fc803e479c6f3b701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
