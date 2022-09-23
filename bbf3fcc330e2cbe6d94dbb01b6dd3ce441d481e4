@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0e13694c_1d543fab",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-23T05:15:44Z",
+      "side": 1,
+      "message": "Will do, could you please take a look at the latest changes first?",
+      "parentUuid": "45d14377_fd7ba146",
+      "revId": "bbf3fcc330e2cbe6d94dbb01b6dd3ce441d481e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5340c7ca_e291f8af",
         "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2022-09-22T16:45:30Z",
       "side": 1,
       "message": "This is a bug and luckily we haven\u0027t hit it so far. Should we remove the deprecated property as CV should no longer enqueue a task with deprecated property only?",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 24
+      },
+      "revId": "bbf3fcc330e2cbe6d94dbb01b6dd3ce441d481e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5234e00_5b5f2f99",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-23T05:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5340c7ca_e291f8af",
       "range": {
         "startLine": 102,
         "startChar": 3,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3439fb_7866129d",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-23T05:15:44Z",
+      "side": 1,
+      "message": "Done, PTAL.",
+      "parentUuid": "5c41108a_073a6c1f",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 22
+      },
+      "revId": "bbf3fcc330e2cbe6d94dbb01b6dd3ce441d481e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce6a4866_235bc55e",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e634d7f_af6528b9",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-23T05:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce6a4866_235bc55e",
+      "revId": "bbf3fcc330e2cbe6d94dbb01b6dd3ce441d481e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf8295ac_3c54c604",
@@ -94,6 +178,30 @@
       "writtenOn": "2022-09-22T16:45:30Z",
       "side": 1,
       "message": "I believe this is a deprecated field which should be removed together with reasons.",
+      "range": {
+        "startLine": 233,
+        "startChar": 32,
+        "endLine": 233,
+        "endChar": 59
+      },
+      "revId": "bbf3fcc330e2cbe6d94dbb01b6dd3ce441d481e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd15d90b_2f659b11",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-23T05:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf8295ac_3c54c604",
       "range": {
         "startLine": 233,
         "startChar": 32,
