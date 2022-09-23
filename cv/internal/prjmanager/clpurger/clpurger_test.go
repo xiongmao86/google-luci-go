@@ -112,7 +112,6 @@ func TestPurgeCL(t *testing.T) {
 				Deadline:    timestamppb.New(ct.Clock.Now().Add(10 * time.Minute)),
 				ApplyTo:     &prjpb.PurgingCL_AllActiveTriggers{AllActiveTriggers: true},
 			},
-			Trigger: trigger.Find(&trigger.FindInput{ChangeInfo: ci, ConfigGroup: cfg.GetConfigGroups()[0]}).GetCqVoteTrigger(),
 			PurgeReasons: []*prjpb.PurgeReason{{
 				ClError: &changelist.CLError{
 					Kind: &changelist.CLError_OwnerLacksEmail{OwnerLacksEmail: true},
@@ -121,7 +120,6 @@ func TestPurgeCL(t *testing.T) {
 			}},
 			ConfigGroups: []string{string(cfgMeta.ConfigGroupIDs[0])},
 		}
-		So(task.Trigger, ShouldNotBeNil)
 
 		schedule := func() error {
 			return datastore.RunInTransaction(ctx, func(tCtx context.Context) error {
@@ -180,10 +178,6 @@ func TestPurgeCL(t *testing.T) {
 			Convey("Trigger is no longer matching latest CL Snapshot", func() {
 				// Simulate old trigger for CQ+1, while snapshot contains CQ+2.
 				gf.CQ(+1, ct.Clock.Now().Add(-time.Hour), gf.U("user-1"))(ci)
-				task.Trigger = trigger.Find(&trigger.FindInput{
-					ChangeInfo:  ci,
-					ConfigGroup: cfg.GetConfigGroups()[0],
-				}).GetCqVoteTrigger()
 
 				So(schedule(), ShouldBeNil)
 				ct.TQ.Run(ctx, tqtesting.StopAfterTask(prjpb.PurgeProjectCLTaskClass))

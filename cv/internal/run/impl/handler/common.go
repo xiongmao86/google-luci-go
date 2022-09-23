@@ -156,10 +156,24 @@ type reviewInputMeta struct {
 }
 
 func (impl *Impl) cancelCLTriggers(ctx context.Context, runID common.RunID, toCancel []*run.RunCL, runCLExternalIDs []changelist.ExternalID, cg *prjcfg.ConfigGroup, meta reviewInputMeta) error {
+	triggerMap := make(map[common.CLID]*run.Triggers)
 	clids := make(common.CLIDs, len(toCancel))
 	for i, runCL := range toCancel {
 		clids[i] = runCL.ID
+		if _, ok := triggerMap[runCL.ID]; !ok {
+			triggerMap[runCL.ID] = &run.Triggers{}
+		}
+		switch run.Mode(runCL.Trigger.GetMode()) {
+		case run.DryRun, run.FullRun, run.QuickDryRun:
+			triggerMap[runCL.ID].CqVoteTrigger = runCL.Trigger
+		case run.NewPatchsetRun:
+			triggerMap[runCL.ID].NewPatchsetRunTrigger = runCL.Trigger
+		default:
+			panic(fmt.Errorf("unsupported run mode %s", runCL.Trigger.Mode))
+		}
 	}
+
+	clids.Dedupe()
 	cls, err := changelist.LoadCLsByIDs(ctx, clids)
 	if err != nil {
 		return err
@@ -169,12 +183,12 @@ func (impl *Impl) cancelCLTriggers(ctx context.Context, runID common.RunID, toCa
 	var forceRefresh []*changelist.CL
 	var lock sync.Mutex
 	err = parallel.WorkPool(min(len(toCancel), 10), func(work chan<- func() error) {
-		for i := range toCancel {
+		for i := range cls {
 			i := i
 			work <- func() error {
 				err := cancel.Cancel(ctx, cancel.Input{
 					CL:                cls[i],
-					Trigger:           toCancel[i].Trigger,
+					Triggers:          triggerMap[clids[i]],
 					LUCIProject:       luciProject,
 					Message:           meta.message,
 					Requester:         "Run Manager",

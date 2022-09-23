@@ -32,13 +32,25 @@ import (
 
 // SFormatPurgeReasons applies FormatCLErrors to the given reasons and returns a
 // string.
-func SFormatPurgeReasons(ctx context.Context, reasons []*prjpb.PurgeReason, cl *changelist.CL, mode run.Mode) (string, error) {
+func SFormatPurgeReasons(ctx context.Context, reasons []*prjpb.PurgeReason, cl *changelist.CL, purgeTriggers *run.Triggers) (string, error) {
 	var clErrors []*changelist.CLError
 	for _, pr := range reasons {
+
+		// Add the cl error to the output only if we are purging its kind of
+		// trigger, or if we are purging all active triggers.
+		switch {
+		case pr.GetAllActiveTriggers():
+		case pr.GetTriggers().GetCqVoteTrigger() != nil && purgeTriggers.GetCqVoteTrigger() != nil:
+		case pr.GetTriggers().GetNewPatchsetRunTrigger() != nil && purgeTriggers.GetNewPatchsetRunTrigger() != nil:
+		default:
+			continue
+		}
 		clErrors = append(clErrors, pr.GetClError())
 	}
 	var sb strings.Builder
-	if err := FormatCLErrors(ctx, clErrors, cl, mode, &sb); err != nil {
+	// The mode is only relevant for formatting cq vote triggers.
+	cqMode := purgeTriggers.GetCqVoteTrigger().GetMode()
+	if err := FormatCLErrors(ctx, clErrors, cl, run.Mode(cqMode), &sb); err != nil {
 		return "", err
 	}
 	return sb.String(), nil
