@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30b6b834_39c8a09b",
+        "filename": "cv/internal/run/mode.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-23T20:28:59Z",
+      "side": 1,
+      "message": "I am leaving MODE_UNSPECIFIED, because the fake CQD used in the e2e tests needs to get these for succeeding the NPR builds in E2E tests, or at least that\u0027s what my experiments suggest, i.e. if I filter out the NPR runs from fetchActiveRuns, then the CQDFake never succeeds my NP runs.\n\nI guess the right way to fix this is to exclude the NP runs from the response, and to make the tests work without CQDFake, but that would take time.",
+      "parentUuid": "4e3950a8_12331094",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "revId": "7cd56e9981178ed2592ba0e716425578dd513438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8bf10f66_02a75719",
         "filename": "cv/internal/usertext/run.go",
         "patchSetId": 4

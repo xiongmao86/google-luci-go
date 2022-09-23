@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c52be423_cd55e132",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-23T20:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b484a946_9a46fba8",
+      "range": {
+        "startLine": 66,
+        "startChar": 50,
+        "endLine": 66,
+        "endChar": 52
+      },
+      "revId": "89bbb6f233aefa6fea90d29ca6079698e29d2352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2b79b40_4c48955c",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-09-23T06:42:24Z",
       "side": 1,
       "message": "You will also need to change here[1] as it will be the code path exercised in production. This file is handling the verification complated event from CQDaemon which will only run for New Patchset Run  in the e2e test. Please also add test case when you fix the TODO in [1].\n\n[1]: https://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/cv/internal/run/impl/handler/tryjobs.go#114",
+      "revId": "89bbb6f233aefa6fea90d29ca6079698e29d2352",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c9b13be_81cee5dc",
+        "filename": "cv/internal/run/impl/handler/verification_completed.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-23T20:28:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b79b40_4c48955c",
       "revId": "89bbb6f233aefa6fea90d29ca6079698e29d2352",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
