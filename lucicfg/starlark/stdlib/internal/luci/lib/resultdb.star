@@ -58,12 +58,12 @@ def _history_options(*, by_timestamp = False):
         use_invocation_timestamp = by_timestamp,
     )
 
-def _bq_export(bq_table = None):
+def _bq_export(bq_table = None, sep = "."):
     project, dataset, table = validate.string(
         "bq_table",
         bq_table,
-        regexp = r"^([^.]+)\.([^.]+)\.([^.]+)$",
-    ).split(".")
+        regexp = r"^([^{}]+)\{}([^{}]+)\{}([^{}]+)$".format(sep),
+    ).split(sep)
 
     return resultdb_pb.BigQueryExport(
         project = project,
@@ -74,21 +74,25 @@ def _bq_export(bq_table = None):
 def _export_test_results(
         *,
         bq_table = None,
-        predicate = None):
+        predicate = None,
+        bq_table_sep = ".",
+    ):
     """Defines a mapping between a test results and a BigQuery table for them.
 
     Args:
       bq_table: string of the form `<project>.<dataset>.<table>`
         where the parts respresent the BigQuery-enabled gcp project, dataset and
-        table to export results.
+        table to export results. If you must use a separator other than `.`,
+        use the `bq_table_sep` argument (see below).
       predicate: A predicate_pb.TestResultPredicate() proto. If given, specifies
         the subset of test results to export to the above table, instead of all.
         Use resultdb.test_result_predicate(...) to generate this, if needed.
+      bq_table_sep: Separator to use in `bq_table`. Defaults to `.`.
 
     Returns:
       A populated resultdb_pb.BigQueryExport() proto.
     """
-    ret = _bq_export(bq_table)
+    ret = _bq_export(bq_table, bq_table_sep)
     ret.test_results = resultdb_pb.BigQueryExport.TestResults(
         predicate = validate.type(
             "predicate",
