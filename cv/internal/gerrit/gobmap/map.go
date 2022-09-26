@@ -78,18 +78,23 @@ type mapPart struct {
 // atomically.
 // Changes to individual Gerrit repos are atomic.  This means that
 // IF Update() is in progress from config versions 1 to 2, identified by
-//   hashes h1 and h2, respectively,
+//
+//	hashes h1 and h2, respectively,
+//
 // AND both h1 and h2 watch specific Gerrit repo, possibly among many others,
 // THEN a concurrent Lookup(host,repo,...) is guaranteed to return either
 // based on @h1 or based on @h2.
 //
 // However, there is no atomicity across entire project config. This means that
 // IF Update() is in progress from config versions 1 to 2, identified by
-//   hashes h1 and h2, respectively,
+//
+//	hashes h1 and h2, respectively,
+//
 // THEN two sequential calls to Lookup with different Gerrit repos may return
 // results based on @h2 at first and @h1 for the second, ie:
-//   Lookup(host1,repoA,...) -> @h2
-//   Lookup(host1,repoB,...) -> @h1
+//
+//	Lookup(host1,repoA,...) -> @h2
+//	Lookup(host1,repoB,...) -> @h1
 //
 // Thus, a failed Update() may leave gobmap in a corrupted state, whereby some
 // Gerrit repos may represent old and some new config versions. In such a
@@ -251,6 +256,35 @@ func internalGroups(configGroups []*prjcfg.ConfigGroup) map[string]*cfgmatcher.G
 // Always returns non-nil object, even if there are no watching projects.
 func Lookup(ctx context.Context, host, repo, ref string) (*changelist.ApplicableConfig, error) {
 	// Fetch all MapPart entities for the given host and repo.
+	hostRepo := host + "/" + repo
+	parentKey := datastore.MakeKey(ctx, parentKind, hostRepo)
+	q := datastore.NewQuery(mapKind).Ancestor(parentKey)
+	mps := []*mapPart{}
+	if err := datastore.GetAll(ctx, q, &mps); err != nil {
+		return nil, errors.Annotate(err, "failed to fetch MapParts for %s", hostRepo).Tag(transient.Tag).Err()
+	}
+
+	// For each MapPart entity, inspect the Groups to determine which configs
+	// apply for the given ref.
+	ac := &changelist.ApplicableConfig{}
+	for _, mp := range mps {
+		if groups := mp.Groups.Match(ref); len(groups) != 0 {
+			ids := make([]string, len(groups))
+			for i, g := range groups {
+				ids[i] = g.GetId()
+			}
+			ac.Projects = append(ac.Projects, &changelist.ApplicableConfig_Project{
+				Name:           mp.Project,
+				ConfigGroupIds: ids,
+			})
+		}
+	}
+	return ac, nil
+}
+
+// LookupProjects returns all the LUCI projects that have at least one
+// applicable config for a given host, repo, and ref.
+func LookupProjects(ctx context.Context, host string) (*changelist.Applicable, error) {
 	hostRepo := host + "/" + repo
 	parentKey := datastore.MakeKey(ctx, parentKind, hostRepo)
 	q := datastore.NewQuery(mapKind).Ancestor(parentKey)
