@@ -18,22 +18,34 @@ package srvcfg
 import (
 	"context"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/server/cfgcache"
 
+	listenerpb "go.chromium.org/luci/cv/api/listener"
 	migrationpb "go.chromium.org/luci/cv/api/migration"
 )
 
-var cachedMigrationCfg = cfgcache.Register(&cfgcache.Entry{
-	Path:      "migration-settings.cfg",
-	ConfigSet: "services/commit-queue",
-	Type:      (*migrationpb.Settings)(nil),
-})
+var (
+	cachedMigrationCfg = cfgcache.Register(&cfgcache.Entry{
+		Path:      "migration-settings.cfg",
+		ConfigSet: "services/commit-queue",
+		Type:      (*migrationpb.Settings)(nil),
+	})
+	cachedListenerCfg = cfgcache.Register(&cfgcache.Entry{
+		Path: "listener-settings.cfg",
+		Type: (*listenerpb.Settings)(nil),
+	})
+)
 
 // ImportConfig is called from a cron to import and cache all the configs.
 func ImportConfig(ctx context.Context) error {
+	var me errors.MultiError
 	_, err := cachedMigrationCfg.Update(ctx, nil)
-	return err
+	me = append(me, err)
+	_, err = cachedListenerCfg.Update(ctx, nil)
+	me = append(me, err)
+	return errors.Flatten(me)
 }
 
 // GetMigrationConfig loads typically cached migration config.
@@ -49,4 +61,19 @@ func GetMigrationConfig(ctx context.Context) (*migrationpb.Settings, error) {
 // SetTestMigrationConfig is used in tests only.
 func SetTestMigrationConfig(ctx context.Context, m *migrationpb.Settings) error {
 	return cachedMigrationCfg.Set(ctx, m, &config.Meta{})
+}
+
+// GetListenerConfig loads cached Listener config.
+func GetListenerConfig(ctx context.Context) (*listenerpb.Settings, error) {
+	switch v, err := cachedListenerCfg.Get(ctx, &config.Meta{}); {
+	case err != nil:
+		return nil, err
+	default:
+		return v.(*listenerpb.Settings), nil
+	}
+}
+
+// SetTestListenerConfig is used in tests only.
+func SetTestListenerConfig(ctx context.Context, m *listenerpb.Settings) error {
+	return cachedListenerCfg.Set(ctx, m, &config.Meta{})
 }
