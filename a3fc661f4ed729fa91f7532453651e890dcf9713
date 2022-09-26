@@ -16,6 +16,24 @@
       "message": "Unless I\u0027m mistaken, it looks like this just logs the contents of the config file?\n\nFYI the point of logging here is so that you can verify the new code does the same thing as the legacy Python code. The process would be something like this:\n\n* In the Go code, generate the AuthIPWhitelist Datastore entities as if you were going to write them to Datastore, but instead just log them\n* Add some logging to the Python version that also logs what it\u0027s writing to Datastore\n* Make a test change to the dev ip_allowlist.cfg\n* Check the logs for both services and verify that they would have written the same thing to Datastore\n* Update the code here to actually write to Datastore instead of logging\n* Land it and turn off the Python cron (on dev only; the prod one still needs to run because we don\u0027t have v2 running on prod yet)\n\n\nIn case it isn\u0027t clear (it wasn\u0027t to me until I did some digging): note that there are actually two separate Datastore writes involved here. The first is done by cfgcache, which write a cfgcache.CachedConfig entity when you call Update.\n\nThe second, which you haven\u0027t implemented yet, is actually parsing the config file and writing out the individual AuthIPWhitelist entities to datastore.\n\nIt\u0027s the latter that we should verify against the Python version, not the former: we should be able to trust that the cfgcache works as advertised, so no need to test that.",
       "revId": "a3fc661f4ed729fa91f7532453651e890dcf9713",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b61e1f93_cac6fd1f",
+        "filename": "auth_service/internal/configs/srvcfg/config.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-26T21:26:38Z",
+      "side": 1,
+      "message": "Okay, this has been changed to just setup the luci-cfg module for auth service and to just update the cfgcache entry in datastore when the cron is called. The logging part will come in the following CL when we plan to actually write to datastore",
+      "parentUuid": "df77863b_5e92fe03",
+      "revId": "a3fc661f4ed729fa91f7532453651e890dcf9713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
