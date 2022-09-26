@@ -16,6 +16,24 @@
       "message": "This appears to be an unrelated change?",
       "revId": "b3ae5d0a11ff1c4abbbf49bb5a8369e4ff8aaf9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e24691ff_cf819261",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-26T02:06:47Z",
+      "side": 1,
+      "message": "This is moving the TTL defined at the bottom of the file to here. \nhttps://github.com/GoogleCloudPlatform/cloud-spanner-emulator/issues/32 no longer applies.\n\nI can split it out into another CL if you prefer, this is just me sneaking in some clean-up :)",
+      "parentUuid": "a4eebddf_a771118c",
+      "revId": "b3ae5d0a11ff1c4abbbf49bb5a8369e4ff8aaf9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
