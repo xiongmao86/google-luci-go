@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10354c88_0ff48426",
+        "filename": "cv/internal/run/mode.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-26T16:42:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "30b6b834_39c8a09b",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "revId": "7cd56e9981178ed2592ba0e716425578dd513438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bf10f66_02a75719",

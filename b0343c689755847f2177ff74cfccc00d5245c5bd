@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb1e3a8_244ad5d4",
+        "filename": "cv/internal/run/impl/handler/tryjobs_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-26T16:42:34Z",
+      "side": 1,
+      "message": "This is no longer right, because you don\u0027t want to notify CQVoters about new patchset run failure. I believe we will need a new identity like gerrit.PSUploader and support that in trigger cancellator.\n\nFollow up CL is fine",
+      "range": {
+        "startLine": 350,
+        "startChar": 12,
+        "endLine": 350,
+        "endChar": 60
+      },
+      "revId": "b0343c689755847f2177ff74cfccc00d5245c5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
