@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55f93f98_fd9ef057",
+        "filename": "server/quota/quotapb/ids.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T16:51:10Z",
+      "side": 1,
+      "message": "purge?",
+      "range": {
+        "startLine": 32,
+        "startChar": 40,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "225d6ea5_f6b901d7",
+        "filename": "server/quota/quotapb/ids.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T16:51:10Z",
+      "side": 1,
+      "message": "In this file,\n\nthe doc strings inside PolicyKey{} use `e.g.,` whereas\nthe doc strings inside AccountID{} use `Examples:`.\n\nMaybe, it\u0027s good to use the same style?",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 9
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "902d54b6_537c781e",
+        "filename": "server/quota/quotapb/ids.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T16:51:10Z",
+      "side": 1,
+      "message": "nit; unnecessary blank link?",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 4
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "685f5109_57c95828",
+        "filename": "server/quota/quotapb/ids.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T16:51:10Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 12
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eb321b5_e3feb239",
+        "filename": "server/quota/quotapb/ids.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T16:51:10Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 152,
+        "startChar": 9,
+        "endLine": 152,
+        "endChar": 12
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26d8b345_aa915a7d",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T16:51:10Z",
+      "side": 1,
+      "message": "could this define the implication of performing an Op with 0 in delta?\nFor example, would it still update the last_update_ts in the account, even if there was no refill config in the policy?",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "207fe80d_34913837",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T16:51:10Z",
+      "side": 1,
+      "message": "It could be handy to support an option that applies the delta as much as possible within the bounds without a failure. There can be cases where applications just want to ensure that the current balance is greater than at least X amount.\n\nAnother use case could be to cover unexpected out-of-bound due to refill policy. Isn\u0027t refill performed prior to every op?",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 26
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "310d1877_e34d756e",
+        "filename": "server/quota/quotapb/policy.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T16:51:10Z",
+      "side": 1,
+      "message": "nit; I\u0027d remove it. This sentence started e.g., and it doesn\u0027t seem necessary to state that there are other examples by putting etc.",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 9
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bcb54c6_25a28d05",
+        "filename": "server/quota/quotapb/policy.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T16:51:10Z",
+      "side": 1,
+      "message": "missing \u0027,\u0027",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fdd0aec_2f90b226",
+        "filename": "server/quota/quotapb/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T16:51:10Z",
+      "side": 1,
+      "message": "nit; shorter\n\n// The current account. Unset, if the Account doesn\u0027t exist.",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a8653a8_c86749fd",
+        "filename": "server/quota/quotapb/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T16:51:10Z",
+      "side": 1,
+      "message": "I am wondering if the implication of `required \u003d false, gt \u003d 0` means that gt is check only if it\u0027s set.\n\n```\n[\n    (validate.rules).duration.gt \u003d 0\n    (validate.rules).duration.required \u003d false\n]\n```",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 53
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "153efaa9_d26efa5e",
+        "filename": "server/quota/quotapb/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T16:51:10Z",
+      "side": 1,
+      "message": "could there be ACL errors?",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
