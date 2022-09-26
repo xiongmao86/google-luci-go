@@ -18,18 +18,79 @@ import Link from '@mui/material/Link';
 import TableCell from '@mui/material/TableCell';
 import TableRow from '@mui/material/TableRow';
 
-import { Analysis } from '../../../services/luci_bisection';
-import { EMPTY_LINK, linkToBuilder } from '../../../tools/link_constructors';
+import {
+  Analysis,
+  AnalysisStatus,
+  Culprit,
+} from '../../../services/luci_bisection';
+import { getCommitShortHash } from '../../../tools/commit_formatters';
+import {
+  EMPTY_LINK,
+  ExternalLink,
+  linkToBuilder,
+} from '../../../tools/link_constructors';
 import {
   getFormattedDuration,
   getFormattedTimestamp,
 } from '../../../tools/timestamp_formatters';
 
-interface AnalysisTableRowProps {
+const NO_CULPRIT_PLACEHOLDER: Record<AnalysisStatus, string> = {
+  ANALYSIS_STATUS_UNSPECIFIED: 'No culprit found yet',
+  CREATED: 'No culprit found yet',
+  RUNNING: 'No culprit found yet',
+  FOUND: 'Suspect found but not verified as culprit',
+  NOTFOUND: 'No culprit found',
+  ERROR: 'No culprit found',
+};
+
+interface Props {
   analysis: Analysis;
 }
 
-export const AnalysisTableRow = ({ analysis }: AnalysisTableRowProps) => {
+function getCulpritsTableCell(
+  culprits: Culprit[] | undefined,
+  status: AnalysisStatus
+) {
+  if (culprits == null || culprits.length === 0) {
+    return (
+      <TableCell className='data-placeholder'>
+        {NO_CULPRIT_PLACEHOLDER[status]}
+      </TableCell>
+    );
+  }
+
+  let culpritLinks: ExternalLink[] = [];
+  culprits.forEach((culprit) => {
+    let description = getCommitShortHash(culprit.commit.id);
+    if (culprit.reviewTitle) {
+      description += `: ${culprit.reviewTitle}`;
+    }
+    culpritLinks.push({
+      linkText: description,
+      url: culprit.reviewUrl,
+    });
+  });
+
+  return (
+    <TableCell>
+      {culpritLinks.map((culpritLink) => (
+        <span className='span-link' key={culpritLink.url}>
+          <Link
+            data-testid='analysis_table_row_culprit_link'
+            href={culpritLink.url}
+            target='_blank'
+            rel='noreferrer'
+            underline='always'
+          >
+            {culpritLink.linkText}
+          </Link>
+        </span>
+      ))}
+    </TableCell>
+  );
+}
+
+export const AnalysisTableRow = ({ analysis }: Props) => {
   let builderLink = EMPTY_LINK;
   if (analysis.builder) {
     builderLink = linkToBuilder(analysis.builder);
@@ -68,7 +129,7 @@ export const AnalysisTableRow = ({ analysis }: AnalysisTableRowProps) => {
           </Link>
         )}
       </TableCell>
-      {/* TODO: add culprit CL information */}
+      {getCulpritsTableCell(analysis.culprits, analysis.status)}
     </TableRow>
   );
 };
