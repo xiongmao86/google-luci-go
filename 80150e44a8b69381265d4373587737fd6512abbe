@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce648b2f_816d4ce8",
+        "filename": "cv/api/listener/gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T23:38:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e29f7f6_2d65676e",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "80150e44a8b69381265d4373587737fd6512abbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fd4aa7f_5af4b029",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-26T22:13:15Z",
       "side": 1,
       "message": "then why can\u0027t we put it into internal package?",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 15,
+        "endChar": 57
+      },
+      "revId": "80150e44a8b69381265d4373587737fd6512abbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "068c4e69_f5295ce0",
+        "filename": "cv/api/listener/gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T23:38:13Z",
+      "side": 1,
+      "message": "Carried from copy\u0026paste of migration-setting.cfg. Removed. I\u0027d like to keep the proto out of the internal, because the data lives out of CV internal.\n\nI didn\u0027t look at the detail of luci-config implementation, but it provides a way to poll up the proto of a given config.\nhttps://luci-config.appspot.com/schemas/services/gce-provider:vms.cfg\n\nI think it\u0027s reasonable to keep the service config proto out of internal.",
+      "parentUuid": "2fd4aa7f_5af4b029",
       "range": {
         "startLine": 15,
         "startChar": 22,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bd687a2_b2c379c9",
+        "filename": "cv/api/listener/settings.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T23:38:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5259b4db_a7b07335",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "80150e44a8b69381265d4373587737fd6512abbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d3c7295_71fe95ff",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-26T22:13:15Z",
       "side": 1,
       "message": "I don\u0027t think we want to couple this setting with the library we are using. Either\n1. Always require a \u003e0 value\n2. Use our own default value (e.g. 1 goroutine)",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 77
+      },
+      "revId": "80150e44a8b69381265d4373587737fd6512abbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd8a88ab_275c639f",
+        "filename": "cv/api/listener/settings.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T23:38:13Z",
+      "side": 1,
+      "message": "I will go with our own default value.\nAt the end, the map will simply list all the watched gerrit hosts.\n\n```\ngerrit_subscriptions { key: \"a-host.googlesource.com\" }\ngerrit_subscriptions { key: \"b-host.googlesource.com\" }\ngerrit_subscriptions { key: \"c-host.googlesource.com\" }\ngerrit_subscriptions { key: \"d-host.googlesource.com\" }\ngerrit_subscriptions { key: \"e-host.googlesource.com\" }\ngerrit_subscriptions {\n  key: \"e-host.googlesource.com\"\n  value: {num_goroutines: 1000} \n}\n```\n\nSince only a few hosts will need custom values, it\u0027d look clean to apply our own default value if unset. Done",
+      "parentUuid": "7d3c7295_71fe95ff",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f61698d_52c794ad",
+        "filename": "cv/api/listener/settings.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T23:38:13Z",
+      "side": 1,
+      "message": "Yes, for an unordered queue, it spawns a new goroutine for each of the received messages.\n\nHowever, if ordering is enabled, a single worker goroutine can be given an ordered queue with many items, and it processes the items one by one until the queue is empty.\nhttps://github.com/googleapis/google-cloud-go/blob/75065bc8b3b1599c169158cee1451e85092c39d4/pubsub/internal/scheduler/receive_scheduler.go#L111\n\nI changed the wording. PTAL",
+      "parentUuid": "8ae54291_1ec8ef53",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "80150e44a8b69381265d4373587737fd6512abbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "604f0390_38a0cc58",
         "filename": "cv/api/listener/settings.proto",
         "patchSetId": 2
@@ -129,6 +249,30 @@
       "writtenOn": "2022-09-26T22:13:15Z",
       "side": 1,
       "message": "ditto.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 77
+      },
+      "revId": "80150e44a8b69381265d4373587737fd6512abbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f225fdc5_30da950b",
+        "filename": "cv/api/listener/settings.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T23:38:13Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "604f0390_38a0cc58",
       "range": {
         "startLine": 40,
         "startChar": 0,
@@ -158,6 +302,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "226dbfa9_5daa0fd6",
+        "filename": "cv/api/listener/settings.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T23:38:13Z",
+      "side": 1,
+      "message": "The intent of this map is not only to provide a way to override receive settings, but also list the subscription topics, which is expected to be the gerrit hosts.\n\nIt\u0027s still necessary to list all the subscription topics in this settings. Alternatively, it can wall through the gobmap to gather a list of watched Gerrit hosts. The problem of the approach is that CV has no way to determine whether a given Gerrit host is expected to be watched by the incremental poller or pubsub listener.",
+      "parentUuid": "296a7c2f_250fb6b2",
+      "revId": "80150e44a8b69381265d4373587737fd6512abbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6681e666_cda00724",
         "filename": "cv/internal/configs/srvcfg/config.go",
         "patchSetId": 2
@@ -169,6 +331,30 @@
       "writtenOn": "2022-09-26T22:13:15Z",
       "side": 1,
       "message": "This can be paralleled. E.g.\n\n```\nreturn parallel.FanOutIn(func(workCh chan\u003c- func() error) {\n\t\tfor _, entry :\u003d range []*cfgcache.Entry{cachedMigrationCfg, cachedListenerCfg} {\n\t\t\tentry :\u003d entry\n\t\t\tworkCh \u003c- func() error {\n\t\t\t\tif _, err :\u003d entry.Update(ctx, nil); err !\u003d nil {\n\t\t\t\t\treturn err\n\t\t\t\t}\n\t\t\t\treturn nil\n\t\t\t}\n\t\t}\n\t})\n```",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "revId": "80150e44a8b69381265d4373587737fd6512abbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e5b64e8_de075a05",
+        "filename": "cv/internal/configs/srvcfg/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-26T23:38:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6681e666_cda00724",
       "range": {
         "startLine": 43,
         "startChar": 0,
