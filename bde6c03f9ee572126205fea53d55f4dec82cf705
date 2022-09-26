@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4fa1be_e5432bf5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-26T07:02:18Z",
+      "side": 1,
+      "message": "Deployed on dev at: https://12067-b759847-aredul-bisection-ui-show-c-dot-luci-bisection-dev.appspot.com/",
+      "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
