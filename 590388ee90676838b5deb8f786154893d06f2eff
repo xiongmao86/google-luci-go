@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b073d38_6b703e64",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-26T23:48:17Z",
+      "side": 1,
+      "message": "As discussed in chat, I was able to pull buildbucket-dev Pub/Sub message with ancestor ID and it looks like they are a list of integers. So please fix.\n\nhttps://paste.googleplex.com/5186424067325952",
+      "parentUuid": "99be0afb_e0f7e887",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 35
+      },
+      "revId": "590388ee90676838b5deb8f786154893d06f2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c3e83db_01297c1b",
         "filename": "cv/internal/buildbucket/listener/listener.go",
         "patchSetId": 5
