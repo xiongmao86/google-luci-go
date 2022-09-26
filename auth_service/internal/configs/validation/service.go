@@ -35,20 +35,18 @@ var ipAllowlistNameRE = regexp.MustCompile(`^[0-9A-Za-z_\-\+\.\ ]{2,200}$`)
 // validateAllowlist validates an ip_allowlist.cfg file.
 func validateAllowlist(ctx *validation.Context, configSet, path string, content []byte) error {
 	ctx.SetFile(path)
-	_, err := getResultingSubnets(configSet, path, content)
+	cfg := &configspb.IPAllowlistConfig{}
+	if err := prototext.Unmarshal(content, cfg); err != nil {
+		ctx.Error(err)
+	}
+	_, err := getResultingSubnets(cfg)
 	if err != nil {
 		ctx.Error(err)
 	}
 	return nil
 }
 
-func getResultingSubnets(configSet, path string, content []byte) (map[string][]string, error) {
-	cfg := configspb.IPAllowlistConfig{}
-
-	if err := prototext.Unmarshal(content, &cfg); err != nil {
-		return nil, err
-	}
-
+func getResultingSubnets(cfg *configspb.IPAllowlistConfig) (map[string][]string, error) {
 	// Allowlist validation.
 	allowlists := stringset.New(len(cfg.GetIpAllowlists()))
 	for _, a := range cfg.GetIpAllowlists() {
