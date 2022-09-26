@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4eebddf_a771118c",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-09-26T02:01:30Z",
+      "side": 1,
+      "message": "This appears to be an unrelated change?",
+      "revId": "b3ae5d0a11ff1c4abbbf49bb5a8369e4ff8aaf9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
