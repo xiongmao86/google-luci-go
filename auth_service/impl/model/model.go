@@ -33,6 +33,7 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
@@ -83,9 +84,9 @@ func (e *AuthVersionedEntityMixin) etag() string {
 
 // makeHistoricalCopy returns a PropertyLoadSaver that represents a historical
 // copy of the provided entity at its current revision, plus some metadata:
-//   * whether the entity was deleted at this revision
-//   * a comment describing the change that created this entity version
-//   * the app version with which the change was created
+//   - whether the entity was deleted at this revision
+//   - a comment describing the change that created this entity version
+//   - the app version with which the change was created
 //
 // The copy of the entity has all of the same fields as the original, except
 // the kind is modified to end in History (e.g. AuthGroup becomes AuthGroupHistory),
@@ -376,6 +377,15 @@ func isExternalAuthGroupName(name string) bool {
 func makeAuthGroup(ctx context.Context, id string) *AuthGroup {
 	return &AuthGroup{
 		Kind:   "AuthGroup",
+		ID:     id,
+		Parent: RootKey(ctx),
+	}
+}
+
+// makeAuthIPAllowlist is a convenience function for creating an AuthIPAllowlist with the given ID.
+func makeAuthIPAllowlist(ctx context.Context, id string) *AuthIPAllowlist {
+	return &AuthIPAllowlist{
+		Kind:   "AuthIPWhitelist",
 		ID:     id,
 		Parent: RootKey(ctx),
 	}
@@ -968,6 +978,81 @@ func GetAllAuthIPAllowlists(ctx context.Context) ([]*AuthIPAllowlist, error) {
 		return nil, errors.Annotate(err, "error getting all AuthIPAllowlist entities").Err()
 	}
 	return authIPAllowlists, nil
+}
+
+// UpdateAllowlistEntities updates all the entities in datastore from ip_allowlist.cfg.
+//
+// TODO(crbug/1336135): Remove dev environment checks when turning off Python Auth Service.
+func UpdateAllowlistEntities(ctx context.Context, subnetMap map[string][]string, isDev bool) error {
+	return runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
+		dsAllowlists, err := GetAllAuthIPAllowlists(ctx)
+		if err != nil {
+			return err
+		}
+		dsAllowlistMap := make(map[string]*AuthIPAllowlist, len(dsAllowlists))
+		dsAllowlistSet := stringset.New(len(dsAllowlists))
+		for _, al := range dsAllowlists {
+			dsAllowlistSet.Add(al.ID)
+			dsAllowlistMap[al.ID] = al
+		}
+
+		updatedAllowlistSet := stringset.New(len(subnetMap))
+		for id := range subnetMap {
+			updatedAllowlistSet.Add(id)
+		}
+
+		toCreate := updatedAllowlistSet.Difference(dsAllowlistSet)
+		for id := range toCreate {
+			entity := makeAuthIPAllowlist(ctx, id)
+
+			entity.Subnets = subnetMap[id]
+			entity.Description = "Imported from ip_allowlist.cfg"
+
+			creator := auth.CurrentIdentity(ctx)
+			createdTS := clock.Now(ctx).UTC()
+
+			entity.CreatedBy = string(creator)
+			entity.CreatedTS = createdTS
+
+			if isDev {
+				logging.Infof(ctx, "creating:\n%v", entity)
+			} else {
+				if err := commitEntity(entity, createdTS, creator, false); err != nil {
+					return err
+				}
+			}
+		}
+
+		toUpdate := dsAllowlistSet.Intersect(updatedAllowlistSet)
+		for id := range toUpdate {
+			if len(dsAllowlistMap[id].Subnets) == len(subnetMap[id]) && dsAllowlistSet.HasAll(subnetMap[id]...) {
+				continue
+			}
+			entity := dsAllowlistMap[id]
+			entity.Subnets = subnetMap[id]
+
+			if isDev {
+				logging.Infof(ctx, "updating:\n%v", entity)
+			} else {
+				if err := commitEntity(entity, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), false); err != nil {
+					return err
+				}
+			}
+		}
+
+		toDelete := dsAllowlistSet.Difference(updatedAllowlistSet)
+		for id := range toDelete {
+			if isDev {
+				logging.Infof(ctx, "deleting:\n%v", id)
+			} else {
+				if err := commitEntity(dsAllowlistMap[id], clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), true); err != nil {
+					return err
+				}
+			}
+		}
+
+		return nil
+	})
 }
 
 // GetAuthGlobalConfig returns the AuthGlobalConfig datastore entity.
