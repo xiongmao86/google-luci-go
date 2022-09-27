@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9982dded_87764c3b",
+        "filename": "bisection/frontend/ui/src/components/analyses_tables/analysis_table_row/analysis_table_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-27T06:25:31Z",
+      "side": 1,
+      "message": "SGTM.\n\n(Maybe in another CL) If the CL title is very long, I think we will run into space problem if we display it in one line. Perhaps we should limit the space and either wrap to the next line or use ellipsis.",
+      "parentUuid": "ef46b83b_7bc905bc",
+      "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6943b251_f96a3402",
