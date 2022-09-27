@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff13fb0_bf28578f",
+        "filename": "bisection/frontend/ui/src/components/analyses_tables/analysis_table_row/analysis_table_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-27T06:28:20Z",
+      "side": 1,
+      "message": "Sounds good - will implement in another CL.",
+      "parentUuid": "9982dded_87764c3b",
+      "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6943b251_f96a3402",
