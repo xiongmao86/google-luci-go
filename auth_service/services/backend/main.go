@@ -23,9 +23,13 @@ import (
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/module"
+	"google.golang.org/protobuf/encoding/prototext"
 
 	// Ensure registration of validation rules.
 	// NOTE: this must go before anything that depends on validation globals, e.g. cfgcache.Register in srvcfg.
+	"go.chromium.org/luci/auth_service/api/configspb"
+	"go.chromium.org/luci/auth_service/impl/model"
+	"go.chromium.org/luci/auth_service/internal/configs/validation"
 	_ "go.chromium.org/luci/auth_service/internal/configs/validation"
 
 	"go.chromium.org/luci/auth_service/impl"
@@ -40,7 +44,19 @@ func main() {
 	impl.Main(modules, func(srv *server.Server) error {
 		// Register cron.
 		cron.RegisterHandler("update-config", func(ctx context.Context) error {
-			return srvcfg.Update(ctx)
+			if err := srvcfg.Update(ctx); err != nil {
+				return err
+			}
+			cfg, err := srvcfg.Get(ctx)
+			if err != nil {
+				return err
+			}
+			subnets, err := validation.GetSubnets(cfg.IpAllowlists)
+			if err != nil {
+				return err
+			}
+			model.UpdateAllowlistEntities(ctx, subnets, true)
+			return nil
 		})
 		return nil
 	})
