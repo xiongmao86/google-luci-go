@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724ad067_748c859c",
+        "filename": "analysis/frontend/ui/src/components/bug_picker/bug_picker.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-27T03:38:06Z",
+      "side": 1,
+      "message": "nit: add `\u0026\u0026 error` to avoid using `error!`",
+      "revId": "380daa53da7a3214a8f6bbdb6752f365a2ce68c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b50537c_43a7f74f",
+        "filename": "analysis/frontend/ui/src/components/load_error_alert/load_error_alert.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-27T03:38:06Z",
+      "side": 1,
+      "message": "nit: I wanted to change this in the other component `ErrorAlert` as well, can you make the `showError` by default true? this is the intended behaviour in most cases when we are loading stuff.",
+      "revId": "380daa53da7a3214a8f6bbdb6752f365a2ce68c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bfd1f55_0ebf8cc3",
+        "filename": "analysis/frontend/ui/src/components/reclustering_progress_indicator/reclustering_progress_indicator.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-27T03:38:06Z",
+      "side": 1,
+      "message": "bit use `@/services`",
+      "revId": "380daa53da7a3214a8f6bbdb6752f365a2ce68c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1be22db4_33c9fc8b",
+        "filename": "analysis/frontend/ui/src/components/rule/bug_info/bug_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-27T03:38:06Z",
+      "side": 1,
+      "message": "nit: move this file to using `@/` I missed in when I did my changes. 😊",
+      "revId": "380daa53da7a3214a8f6bbdb6752f365a2ce68c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "865c290f_16fd4a8e",
+        "filename": "analysis/frontend/ui/src/components/top_bar/user_actions/user_actions.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-27T03:38:06Z",
+      "side": 1,
+      "message": "nit: to improve readability, move the conditional bodies to their own components.",
+      "revId": "380daa53da7a3214a8f6bbdb6752f365a2ce68c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d6ba2c_3a33dcb3",
+        "filename": "analysis/frontend/ui/src/views/home/home_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-27T03:38:06Z",
+      "side": 1,
+      "message": "this import should be split into 3 lines.",
+      "revId": "380daa53da7a3214a8f6bbdb6752f365a2ce68c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
