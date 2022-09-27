@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e239aaed_23ebee59",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/resultdb.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1453251
+      },
+      "writtenOn": "2022-09-27T16:53:27Z",
+      "side": 1,
+      "message": "Sorry, I\u0027m a starlark newbie... Apparently there\u0027s no `assert`, so do you just recommend,\n\n```\nif len(bq_table) !\u003d 3:\n  fail(\"Expected tuple of length 3, got\", bq_table)\n```\n\nOr is there something more concise that will automatically produce the cleaner error message you mention?",
+      "parentUuid": "90bfde71_b24dc78a",
+      "range": {
+        "startLine": 63,
+        "startChar": 32,
+        "endLine": 63,
+        "endChar": 40
+      },
+      "revId": "e26b28bd2c6418078153051055e950eee16820f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65d8fc0e_72c073f6",
         "filename": "lucicfg/starlark/stdlib/internal/luci/lib/resultdb.star",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-27T16:44:01Z",
       "side": 1,
       "message": "nit: surround with ` for markdown",
+      "range": {
+        "startLine": 86,
+        "startChar": 25,
+        "endLine": 86,
+        "endChar": 50
+      },
+      "revId": "e26b28bd2c6418078153051055e950eee16820f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be0f9711_b6203bc8",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/resultdb.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1453251
+      },
+      "writtenOn": "2022-09-27T16:53:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65d8fc0e_72c073f6",
       "range": {
         "startLine": 86,
         "startChar": 25,
@@ -60,6 +108,30 @@
       "writtenOn": "2022-09-27T16:44:01Z",
       "side": 1,
       "message": "It can stay 1.33.1. That version wasn\u0027t released.",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "e26b28bd2c6418078153051055e950eee16820f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2daf91ce_b2921ab5",
+        "filename": "lucicfg/version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1453251
+      },
+      "writtenOn": "2022-09-27T16:53:27Z",
+      "side": 1,
+      "message": "Done.\n\nWhen are releases cut?",
+      "parentUuid": "c8d2fea6_89e5dc25",
       "range": {
         "startLine": 27,
         "startChar": 12,
