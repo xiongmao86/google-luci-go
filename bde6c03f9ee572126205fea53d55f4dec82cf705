@@ -16,6 +16,57 @@
       "message": "Deployed on dev at: https://12067-b759847-aredul-bisection-ui-show-c-dot-luci-bisection-dev.appspot.com/",
       "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29075920_f26c1e04",
+        "filename": "bisection/frontend/ui/src/components/analyses_tables/analysis_table_row/analysis_table_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-27T00:18:10Z",
+      "side": 1,
+      "message": "I find this string is very long, especially when displayed in a table. What do you think about leaving the culprit column empty if we don\u0027t have a culprit, and only displaying culprit(s) if we found them?",
+      "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01b4188b_e5166303",
+        "filename": "bisection/frontend/ui/src/components/analyses_tables/analysis_table_row/analysis_table_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-27T00:18:10Z",
+      "side": 1,
+      "message": "Also, I think we should change \"FOUND\" to refer to \"culprit found\", not \"suspect found\", I think it makes more sense that way.",
+      "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a46bdbf4_ee9bb760",
+        "filename": "bisection/frontend/ui/src/components/culprits_table/culprits_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-27T00:18:10Z",
+      "side": 1,
+      "message": "I think on dev, we don\u0027t run culprit verification, therefore we don\u0027t have data for culprit. But did you test to see if it works? I think you can either manually force running a culprit verification on dev, or manually change a datastore entry on dev, or just upload (without switching the version) in prod.",
+      "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
