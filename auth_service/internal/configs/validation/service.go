@@ -44,8 +44,8 @@ func validateAllowlist(ctx *validation.Context, configSet, path string, content 
 	if err := validateAllowlistCfg(&cfg); err != nil {
 		ctx.Error(err)
 	}
-	_, err := resolveAllowlistIncludes(cfg.GetIpAllowlists())
-	if err != nil {
+	
+	if _, err := resolveAllowlistIncludes(cfg.GetIpAllowlists()); err != nil {
 		ctx.Error(err)
 	}
 	return nil
