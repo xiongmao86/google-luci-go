@@ -22,6 +22,30 @@
       },
       "revId": "b3aa247d0a658209860a6acfbe1d172831eed94b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb97e794_eae79c2d",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-27T01:15:48Z",
+      "side": 1,
+      "message": "I changed it a bit to be able to get the",
+      "parentUuid": "777126b0_8523b74d",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 24
+      },
+      "revId": "b3aa247d0a658209860a6acfbe1d172831eed94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
