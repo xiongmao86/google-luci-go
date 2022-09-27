@@ -16,6 +16,24 @@
       "message": "Is there a lint error or something to make sure this doesn\u0027t regress?",
       "revId": "8f633440a3517083706f10e861ed9ef14bac3775",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc814feb_8fbfd66d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-27T00:47:08Z",
+      "side": 1,
+      "message": "I will add another CL to make this an ESLint error",
+      "parentUuid": "55787182_d05374b6",
+      "revId": "8f633440a3517083706f10e861ed9ef14bac3775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
