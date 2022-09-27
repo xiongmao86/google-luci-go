@@ -16,6 +16,24 @@
       "message": "i am not sure the best way to do this- ideally we can build inside of a docker container but in order to do so we need to pull in the `go.mod` and `go.sum` from the top level of luci-go which feels a little weird. any suggestions?",
       "revId": "e9a5e29d7a7decdeece6903a337d693ad5e336cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa026ef8_5529d9aa",
+        "filename": "sfp/dockerfiles/orchestrator/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-27T18:18:52Z",
+      "side": 1,
+      "message": "If the app is being built from luci-go, this doesn\u0027t strike me as weird, fwiw. You want these to stay in sync with the code being built.\n\nThat said, we do have a deterministic release process, so the other way would be to just pull in the built binaries directly?",
+      "parentUuid": "d84d3914_c47b5fc2",
+      "revId": "e9a5e29d7a7decdeece6903a337d693ad5e336cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
