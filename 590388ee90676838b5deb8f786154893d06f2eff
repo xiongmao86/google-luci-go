@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8fcab44_a86718a8",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-27T17:49:06Z",
+      "side": 1,
+      "message": "So, we could land as-is, but since we likely want to change the Buildbucket pubsub API to give ancestor build IDs as a list of strings (for safety) we could potentially keep this part as-is.",
+      "parentUuid": "8b073d38_6b703e64",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 185,
+        "endChar": 35
+      },
+      "revId": "590388ee90676838b5deb8f786154893d06f2eff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c3e83db_01297c1b",
         "filename": "cv/internal/buildbucket/listener/listener.go",
         "patchSetId": 5
