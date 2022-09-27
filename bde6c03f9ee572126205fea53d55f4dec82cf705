@@ -54,6 +54,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6943b251_f96a3402",
+        "filename": "bisection/frontend/ui/src/components/analyses_tables/analysis_table_row/analysis_table_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-27T01:51:22Z",
+      "side": 1,
+      "message": "that should just be a component called `CulpritsTableCell`",
+      "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b209481_61a9ea3d",
+        "filename": "bisection/frontend/ui/src/components/analyses_tables/analysis_table_row/analysis_table_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-27T01:51:22Z",
+      "side": 1,
+      "message": "you can use `map()` and convert this to a const.\n\n```ts\nconst links \u003d culprits.map((culprit) \u003d\u003e {\n    let description \u003d getCommitShortHash(culprit.commit.id);\n    if (culprit.reviewTitle) {\n      description +\u003d `: ${culprit.reviewTitle}`;\n    }\n    return {\n      linkText: description,\n      url: culprit.reviewUrl,\n    };\n  });\n```",
+      "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ee562b_df832ec3",
+        "filename": "bisection/frontend/ui/src/components/analyses_tables/analysis_table_row/analysis_table_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-09-27T01:51:22Z",
+      "side": 1,
+      "message": "This here should be a call the component `\u003cCulpritsTableCell ...\u003e`",
+      "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a46bdbf4_ee9bb760",
         "filename": "bisection/frontend/ui/src/components/culprits_table/culprits_table.tsx",
         "patchSetId": 2
