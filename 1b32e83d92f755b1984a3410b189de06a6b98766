@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "634feac6_5128ca14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-27T02:12:51Z",
+      "side": 1,
+      "message": "LGTM, we might want to rename some functions later for more clarity, but let\u0027s do it at the end when everything\u0027s all there",
+      "revId": "1b32e83d92f755b1984a3410b189de06a6b98766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fbfc479_ad72ae75",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-27T02:12:51Z",
+      "side": 1,
+      "message": "definitely want to return nil after this error, there\u0027s no point continuing if protobuf unmarshaling failed",
+      "revId": "1b32e83d92f755b1984a3410b189de06a6b98766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
