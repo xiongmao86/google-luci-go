@@ -221,6 +221,7 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 		Output:        output,
 		Meta:          meta,
 		ConfigService: vr.ConfigService,
+		AbsPath:       state.Inputs.Path,
 	})
 	return result, err
 }

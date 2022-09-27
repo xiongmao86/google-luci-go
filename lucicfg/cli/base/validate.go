@@ -41,6 +41,7 @@ type ValidateParams struct {
 	//
 	// This is usually just subcommand.ConfigService.
 	ConfigService ConfigServiceFactory
+	AbsPath       string
 }
 
 // ConfigServiceFactory returns a LUCI Config RPC client that sends requests
@@ -72,6 +73,7 @@ func Validate(ctx context.Context, params ValidateParams) ([]*buildifier.Finding
 			params.Loader,
 			params.Source,
 			params.Meta.LintChecks,
+			params.AbsPath,
 		)
 	}()
 
