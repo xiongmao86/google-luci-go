@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a9874f_120d8370",
+        "filename": "resultdb/internal/rpcquota/module.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-27T23:24:40Z",
+      "side": 1,
+      "message": "optional: Should this module be defined in a LUCI Server directory so we can also use it from other services (e.g. LUCI Analysis)?\n\nOn second thought, there seem to be a few bits referring to particular bits of the ResultDB service, perhaps this is better left to a refactoring down the track.",
+      "revId": "7172ee5fd0caccadd270b86c4485a1a2e02d26ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d091b1aa_326bb083",
+        "filename": "resultdb/internal/rpcquota/rpcquota.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-27T23:24:40Z",
+      "side": 1,
+      "message": "Is it feasible to write some tests over the quota logic implemented here?",
+      "revId": "7172ee5fd0caccadd270b86c4485a1a2e02d26ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb42b08f_985a2d2c",
+        "filename": "resultdb/internal/rpcquota/rpcquota.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-27T23:24:40Z",
+      "side": 1,
+      "message": "Do we have any monitoring on the level of quota still left?\nIt seems like this would the most useful in terms of detecting situations where we were close to quota exhaustion so we can take preventative action.",
+      "revId": "7172ee5fd0caccadd270b86c4485a1a2e02d26ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583a8f5a_6429f1fb",
+        "filename": "resultdb/internal/rpcquota/rpcquota.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-27T23:24:40Z",
+      "side": 1,
+      "message": "If this is set, don\u0027t we want to track quota only, not apply it?",
+      "revId": "7172ee5fd0caccadd270b86c4485a1a2e02d26ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
