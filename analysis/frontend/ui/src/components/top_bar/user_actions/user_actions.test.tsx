@@ -16,34 +16,44 @@ import '@testing-library/jest-dom';
 
 import {
   fireEvent,
-  render,
   screen,
 } from '@testing-library/react';
+
+import { renderWithRouter } from '@/testing_tools/libs/mock_router';
 
 import UserActions from './user_actions';
 
 describe('test UserActions component', () => {
   beforeAll(() => {
-    window.email = 'test@google.com';
-    window.avatar = '/example.png';
-    window.fullName = 'Test Name';
+    window.loginUrl = '/login';
     window.logoutUrl = '/logout';
   });
 
-  it('should display user email and logout url', async () => {
-    render(
+  it('when logged in, should display user email and logout url', async () => {
+    window.isAnonymous = false;
+    window.email = 'test@google.com';
+    window.avatar = '/example.png';
+    window.fullName = 'Test Name';
+
+    renderWithRouter(
         <UserActions />,
+        '/someurl',
     );
 
     await screen.getByText(window.email);
 
     expect(screen.getByRole('img')).toHaveAttribute('src', window.avatar);
     expect(screen.getByRole('img')).toHaveAttribute('alt', window.fullName);
-    expect(screen.getByTestId('useractions_logout')).toHaveAttribute('href', window.logoutUrl);
+    expect(screen.getByTestId('useractions_logout')).toHaveAttribute('href', '/logout?r=%2Fsomeurl');
   });
 
-  it('when clicking on email button then should display logout url', async () => {
-    render(
+  it('when logged in, clicking on email button then should display logout url', async () => {
+    window.isAnonymous = false;
+    window.email = 'test@google.com';
+    window.avatar = '/example.png';
+    window.fullName = 'Test Name';
+
+    renderWithRouter(
         <UserActions />,
     );
 
@@ -54,5 +64,21 @@ describe('test UserActions component', () => {
     await fireEvent.click(screen.getByText(window.email));
 
     expect(screen.getByTestId('user-settings-menu')).toBeVisible();
+  });
+
+  it('when logged out, should show the login in button', async () => {
+    window.isAnonymous = true;
+    window.email = '';
+    window.avatar = '';
+    window.fullName = '';
+
+    renderWithRouter(
+        <UserActions />,
+        '/someurl',
+    );
+
+    await screen.getByText('Log in');
+
+    expect(screen.getByTestId('useractions_login')).toHaveAttribute('href', '/login?r=%2Fsomeurl');
   });
 });

@@ -38,11 +38,11 @@ import {
   Rule,
   UpdateRuleRequest,
 } from '../../../services/rules';
-import { AssociatedBug } from '../../../services/shared_models';
+import { AssociatedBug, prpcRetrier } from '../../../services/shared_models';
 import { MuiDefaultColor } from '../../../types/mui_types';
-import ErrorAlert from '../../error_alert/error_alert';
 import GridLabel from '../../grid_label/grid_label';
 import HelpTooltip from '../../help_tooltip/help_tooltip';
+import LoadErrorAlert from '../../load_error_alert/load_error_alert';
 import BugEditDialog from '../bug_edit_dialog/bug_edit_dialog';
 
 const createIssueServiceRequest = (bug: AssociatedBug): GetIssueRequest => {
@@ -93,13 +93,15 @@ const BugInfo = ({
 
   const isMonorail = (rule.bug.system == 'monorail');
   const requestName = rule.bug.system + '/' + rule.bug.id;
-  const { isLoading, isError, data: issue, error } = useQuery(['bug', requestName],
+  const { isLoading, data: issue, error } = useQuery(['bug', requestName],
       async () => {
         if (isMonorail) {
           const fetchBugRequest = createIssueServiceRequest(rule.bug);
           return await issueService.getIssue(fetchBugRequest);
         }
         return null;
+      }, {
+        retry: prpcRetrier,
       },
   );
 
@@ -159,12 +161,12 @@ const BugInfo = ({
           )
         }
         {
-          isError && (
+          error && (
             <Container>
-              <ErrorAlert
-                showError={true}
-                errorTitle='Failed to load bug details.'
-                errorText={`Failed to load bug details due to: ${error}`}/>
+              <LoadErrorAlert
+                showError
+                entityName='bug details'
+                error={error}/>
             </Container>
           )
         }
