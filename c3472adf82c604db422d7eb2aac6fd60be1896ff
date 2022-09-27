@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cbfdcbd_1c1545da",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-27T05:06:59Z",
+      "side": 1,
+      "message": "This other case block is using updatedCL while this one is still using the original CL in the input. Consider change `cancelLeased` to take the CL from the input",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 213,
+        "endChar": 44
+      },
+      "revId": "c3472adf82c604db422d7eb2aac6fd60be1896ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e29be75b_58c67da3",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-27T05:06:59Z",
+      "side": 1,
+      "message": "GetCqVoteTrigger for consistency",
+      "range": {
+        "startLine": 297,
+        "startChar": 73,
+        "endLine": 297,
+        "endChar": 86
+      },
+      "revId": "c3472adf82c604db422d7eb2aac6fd60be1896ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf2fdc2e_572fda88",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-27T05:06:59Z",
+      "side": 1,
+      "message": "should we add a test case to cancel both new patchset run and cq vote run?",
+      "revId": "c3472adf82c604db422d7eb2aac6fd60be1896ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d680d833_45dffbe5",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-27T05:06:59Z",
+      "side": 1,
+      "message": "I would just early return if purgeTriggers \u003d\u003d nil because there\u0027s no point schedule a CLUpdate task if purge is skipped.",
+      "range": {
+        "startLine": 114,
+        "startChar": 53,
+        "endLine": 114,
+        "endChar": 73
+      },
+      "revId": "c3472adf82c604db422d7eb2aac6fd60be1896ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22320907_80e2c87b",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-27T05:06:59Z",
+      "side": 1,
+      "message": "early return if currentTriggers \u003d\u003d nil",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 16
+      },
+      "revId": "c3472adf82c604db422d7eb2aac6fd60be1896ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a798d8b7_f9c02878",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-27T05:06:59Z",
+      "side": 1,
+      "message": "consider using a helper method. for example\n\n```\n\nfunc (ts *Triggers) WithTrigger(t *Trigger) *Triggers{\n  switch run.Mode(t.Mode) {\n  case dry, full, quick:\n    ts.CqVoteTrigger \u003d t\n  case npr:\n    ts.NewPatchsetRunTrigger \u003d t\n  default:\n    panic()\n  }\n  return ts\n}\n```\n\nThen the only change you will need is on L191\n`(\u0026run.Triggers).WithTrigger(toCancel[i].Trigger)`",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 3
+      },
+      "revId": "c3472adf82c604db422d7eb2aac6fd60be1896ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd7fc4d7_d8583a35",
+        "filename": "cv/internal/usertext/cl_error.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-27T05:06:59Z",
+      "side": 1,
+      "message": "this sounds hacky and could be easily missed in the future development. I wonder if we can format the cl error directly in the for loop at L48 rather than aggregating all cl errors and then format them altogether.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 53
+      },
+      "revId": "c3472adf82c604db422d7eb2aac6fd60be1896ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
