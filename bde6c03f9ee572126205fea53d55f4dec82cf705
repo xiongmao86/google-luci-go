@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ef46b83b_7bc905bc",
+        "filename": "bisection/frontend/ui/src/components/analyses_tables/analysis_table_row/analysis_table_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-27T06:03:06Z",
+      "side": 1,
+      "message": "I did think about that, but it seems confusing for it to be empty when the analysis\u0027s status is \"FOUND\".\n\nI can shorten this to `\u0027Culprit found (not verified)\u0027` for `FOUND` only, otherwise empty?",
+      "parentUuid": "29075920_f26c1e04",
+      "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6943b251_f96a3402",
         "filename": "bisection/frontend/ui/src/components/analyses_tables/analysis_table_row/analysis_table_row.tsx",
         "patchSetId": 2
@@ -65,6 +83,24 @@
       "writtenOn": "2022-09-27T01:51:22Z",
       "side": 1,
       "message": "that should just be a component called `CulpritsTableCell`",
+      "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c761a87_eaf66cc1",
+        "filename": "bisection/frontend/ui/src/components/analyses_tables/analysis_table_row/analysis_table_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-27T06:03:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6943b251_f96a3402",
       "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e5337b_442ad07b",
+        "filename": "bisection/frontend/ui/src/components/analyses_tables/analysis_table_row/analysis_table_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-27T06:03:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b209481_61a9ea3d",
+      "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00ee562b_df832ec3",
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ead9a4b_0828f6bc",
+        "filename": "bisection/frontend/ui/src/components/analyses_tables/analysis_table_row/analysis_table_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-27T06:03:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00ee562b_df832ec3",
+      "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a46bdbf4_ee9bb760",
@@ -116,6 +188,24 @@
       "writtenOn": "2022-09-27T00:18:10Z",
       "side": 1,
       "message": "I think on dev, we don\u0027t run culprit verification, therefore we don\u0027t have data for culprit. But did you test to see if it works? I think you can either manually force running a culprit verification on dev, or manually change a datastore entry on dev, or just upload (without switching the version) in prod.",
+      "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9848b6d_2bbc5487",
+        "filename": "bisection/frontend/ui/src/components/culprits_table/culprits_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-27T06:03:06Z",
+      "side": 1,
+      "message": "Uploaded to prod without switching the version.\n\nList of analyses: https://screenshot.googleplex.com/3VG4cDRNzMhrxqS\nAnalysis details page: https://screenshot.googleplex.com/Wz7cT9nHTc9UTbd",
+      "parentUuid": "a46bdbf4_ee9bb760",
       "revId": "bde6c03f9ee572126205fea53d55f4dec82cf705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
