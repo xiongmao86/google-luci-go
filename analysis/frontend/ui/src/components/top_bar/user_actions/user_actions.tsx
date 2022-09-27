@@ -13,9 +13,11 @@
 // limitations under the License.
 
 import React from 'react';
+import {
+  useLocation,
+} from 'react-router-dom';
 
 import FeedbackIcon from '@mui/icons-material/Feedback';
-// import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 import LogoutIcon from '@mui/icons-material/Logout';
 import { Avatar } from '@mui/material';
 import Box from '@mui/material/Box';
@@ -26,9 +28,11 @@ import ListItemText from '@mui/material/ListItemText';
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import Tooltip from '@mui/material/Tooltip';
+import { loginLink, logoutLink } from '@/tools/urlHandling/links';
 
 const UserActions = () => {
   const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
+  const location = useLocation();
 
   const handleCloseUserMenu = () => {
     setAnchorElUser(null);
@@ -44,42 +48,59 @@ const UserActions = () => {
         <Button
           href="https://goto.google.com/luci-analysis-bug"
           target="_blank"
-          sx={{ color: 'white'}}
+          sx={{ color: 'white' }}
           endIcon={<FeedbackIcon />}>
         </Button>
       </Tooltip>
-      <Tooltip title="Open settings">
-        <Button
-          onClick={handleOpenUserMenu}
-          sx={{ color: 'white', textTransform: 'none' }}
-          endIcon={<Avatar src={window.avatar} alt={window.fullName}/>}>
-          {window.email}
-        </Button>
-      </Tooltip>
-      <Menu
-        sx={{ mt: '45px' }}
-        id="menu-appbar"
-        data-testid="user-settings-menu"
-        anchorEl={anchorElUser}
-        anchorOrigin={{
-          vertical: 'top',
-          horizontal: 'right',
-        }}
-        keepMounted
-        transformOrigin={{
-          vertical: 'top',
-          horizontal: 'right',
-        }}
-        open={Boolean(anchorElUser)}
-        onClose={handleCloseUserMenu}
-      >
-        <MenuItem data-testid="useractions_logout" component={MuiLink} href={window.logoutUrl} onClick={handleCloseUserMenu}>
-          <ListItemIcon>
-            <LogoutIcon fontSize="small" />
-          </ListItemIcon>
-          <ListItemText>Logout</ListItemText>
-        </MenuItem>
-      </Menu>
+      {
+        window.isAnonymous ?
+        (
+            <Button
+              data-testid="useractions_login"
+              href={loginLink(location.pathname + location.search + location.hash)}
+              key="log in"
+              sx={{ color: 'white' }}
+            >
+              Log in
+            </Button>
+        ) :
+        (
+          <>
+            <Tooltip title="Open settings">
+              <Button
+                onClick={handleOpenUserMenu}
+                sx={{ color: 'white', textTransform: 'none' }}
+                endIcon={<Avatar src={window.avatar} alt={window.fullName}/>}>
+                {window.email}
+              </Button>
+            </Tooltip>
+            <Menu
+              sx={{ mt: '45px' }}
+              id="menu-appbar"
+              data-testid="user-settings-menu"
+              anchorEl={anchorElUser}
+              anchorOrigin={{
+                vertical: 'top',
+                horizontal: 'right',
+              }}
+              keepMounted
+              transformOrigin={{
+                vertical: 'top',
+                horizontal: 'right',
+              }}
+              open={Boolean(anchorElUser)}
+              onClose={handleCloseUserMenu}
+            >
+              <MenuItem data-testid="useractions_logout" component={MuiLink} href={logoutLink(location.pathname + location.search + location.hash)} onClick={handleCloseUserMenu}>
+                <ListItemIcon>
+                  <LogoutIcon fontSize="small" />
+                </ListItemIcon>
+                <ListItemText>Logout</ListItemText>
+              </MenuItem>
+            </Menu>
+          </>
+        )
+      }
     </Box>
   );
 };
