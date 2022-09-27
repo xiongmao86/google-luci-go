@@ -1,0 +1,126 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5a3e9c4_e9d68bd1",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-27T02:20:19Z",
+      "side": 1,
+      "message": "suggest calling the param `dryRun` instead of `isDev`, it\u0027s more self-explanatory",
+      "revId": "f23a6e10a24d7bfde16e97eab86ad42ad7ad2dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "408c2f46_af97caba",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-27T02:20:19Z",
+      "side": 1,
+      "message": "this func needs unit tests",
+      "revId": "f23a6e10a24d7bfde16e97eab86ad42ad7ad2dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e10f2f1_93f81d92",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-27T02:20:19Z",
+      "side": 1,
+      "message": "instead of a wrapper, why not just rename resolveAllowlistIncludes to GetSubnets?",
+      "revId": "f23a6e10a24d7bfde16e97eab86ad42ad7ad2dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a974327f_102c9290",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-27T02:20:19Z",
+      "side": 1,
+      "message": "\u003e \"google.golang.org/protobuf/encoding/prototext\" imported but not used\n\nPlease fix.",
+      "parentUuid": "fce49a8c_543640b6",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "f23a6e10a24d7bfde16e97eab86ad42ad7ad2dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ace670_ab395047",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-27T02:20:19Z",
+      "side": 1,
+      "message": "keep this comment next to the import it refers to. maybe it\u0027s best to put it up top or something so automatically-added imports don\u0027t interfere with it",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 108
+      },
+      "revId": "f23a6e10a24d7bfde16e97eab86ad42ad7ad2dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4918585_90f5b5fa",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-27T02:20:19Z",
+      "side": 1,
+      "message": "\u003e \"go.chromium.org/luci/auth_service/api/configspb\" imported but not used\n\nPlease fix.",
+      "parentUuid": "f7c1d18a_a243943b",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "f23a6e10a24d7bfde16e97eab86ad42ad7ad2dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
