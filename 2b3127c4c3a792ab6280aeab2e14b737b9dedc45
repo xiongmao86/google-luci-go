@@ -16,6 +16,23 @@
       "message": "Note, since I was specifically interested in verifying whether the ancestor_ids field looks as expected, I was imagining finding a build that I know has ancestor builds (e.g. a build of https://ci.chromium.org/p/v8/builders/try.triggered/v8_linux64_cfi_rel_ng_triggered) and searching for pubsub handler logs specifically with that build ID.\n\nBut maybe logging every single pubsub message contents is overkill...",
       "revId": "2b3127c4c3a792ab6280aeab2e14b737b9dedc45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a2ae82_a8f1754a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-27T00:14:24Z",
+      "side": 1,
+      "message": "Good thinking! We no longer need this as we are able to get example message from dev pubsub",
+      "revId": "2b3127c4c3a792ab6280aeab2e14b737b9dedc45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
