@@ -44,8 +44,8 @@ func validateAllowlist(ctx *validation.Context, configSet, path string, content 
 	if err := validateAllowlistCfg(&cfg); err != nil {
 		ctx.Error(err)
 	}
-	_, err := resolveAllowlistIncludes(cfg.GetIpAllowlists())
-	if err != nil {
+
+	if _, err := resolveAllowlistIncludes(cfg.GetIpAllowlists()); err != nil {
 		ctx.Error(err)
 	}
 	return nil
@@ -101,6 +101,11 @@ func validateAllowlistCfg(cfg *configspb.IPAllowlistConfig) error {
 	}
 
 	return nil
+}
+
+// GetSubnets is wrapper for resolveAllowlistIncludes.
+func GetSubnets(allowlists []*configspb.IPAllowlistConfig_IPAllowlist) (map[string][]string, error) {
+	return resolveAllowlistIncludes(allowlists)
 }
 
 // resolveAllowlistIncludes validates the includes of all allowlists and generates a map {allowlistName: []subnets}.
