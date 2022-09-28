@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc57e6c_336539d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-09-28T15:22:52Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "61ea8c92_f6da4266",
+      "revId": "6519b7f7a755a94367ca87545f1883278f3c0b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09648717_ef3f5d9e",
@@ -31,6 +49,42 @@
       "writtenOn": "2022-09-27T20:57:36Z",
       "side": 1,
       "message": "distributed-fleet feels like a team/orgchart thing, not descriptive of the code?",
+      "revId": "6519b7f7a755a94367ca87545f1883278f3c0b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "871742fd_fb41c9af",
+        "filename": "distributed-fleet-standalone/orchestrator/.gitignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-09-28T15:22:52Z",
+      "side": 1,
+      "message": "Chatted offline about this, for posterity\n- agree about distributed-fleet\n- satlab for partner-esque naming is not ideal- requires heavy non-LUCI context, and largely describes ~why~ we are writing the software rather than ~what~ the software is\n\ntherefore i renamed to `standalone` to capture what this is (standalone subset of luci functionality). another proposal was `aio` (all in one); i prefer standalone because it conveys similar ideas without needed the user to decode an acronym",
+      "parentUuid": "09648717_ef3f5d9e",
+      "revId": "6519b7f7a755a94367ca87545f1883278f3c0b3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0211ec5d_3702ec32",
+        "filename": "distributed-fleet-standalone/orchestrator/.gitignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-09-28T15:22:52Z",
+      "side": 1,
+      "message": "discussed",
+      "parentUuid": "09648717_ef3f5d9e",
       "revId": "6519b7f7a755a94367ca87545f1883278f3c0b3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
