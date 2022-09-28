@@ -16,6 +16,24 @@
       "message": "originally was going to have @google.com, @chromium.org emails for all members but many were rejected with `[code-owners] invalid code owner config files (see https://chromium-review.googlesource.com/plugins/code-owners/Documentation/validation.html#validation-checks-for-code-owner-config-files for help)`. these are the ones that were not rejected",
       "revId": "a0b664c5a13fb57e2a072b8026807fff43a52f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "830dff3a_289a71d3",
+        "filename": "standalone/OWNERS",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-28T22:45:32Z",
+      "side": 1,
+      "message": "I\u0027m not sure we need `set noparent` here?",
+      "parentUuid": "284c5023_abb1450e",
+      "revId": "a0b664c5a13fb57e2a072b8026807fff43a52f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
