@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a16b54_5a453a05",
+        "filename": "bisection/culpritverification/verify_culprit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-28T00:02:48Z",
+      "side": 1,
+      "message": "From the failedTargets and changeLogs, we cannot determine whether the failed target is new, because failedtarget may have different path (e.g. \"obj/device/bluetooth/bluetooth/bluetooth_gatt_service_floss.o\" vs git log: \"device/bluetooth/floss/bluetooth_gatt_service_floss.cc\")",
+      "revId": "70fc84d2256b52a431c9f8ff231bba904c33c795",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
