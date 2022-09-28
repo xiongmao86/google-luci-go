@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ddcffc0_12a32b28",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-28T00:51:21Z",
+      "side": 0,
+      "message": "So the bug is that if len(cls) \u003d\u003d 0, copy(cls, in.CLs) is a no-op because from https://pkg.go.dev/builtin#copy\n\n\u003e Copy returns the number of elements copied, which will be the minimum of len(src) and len(dst).\n\n\nTherefore, nothing will be hashed and we will always use the seed that is the hash of empty data.",
+      "range": {
+        "startLine": 369,
+        "startChar": 0,
+        "endLine": 370,
+        "endChar": 18
+      },
+      "revId": "67cfd92a4653e6c264bfca0b394f4b3f4fd08bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
