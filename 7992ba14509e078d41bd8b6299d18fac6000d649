@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe03197_b116ea3f",
+        "filename": "cv/internal/buildbucket/facade/search.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-28T18:33:54Z",
+      "side": 1,
+      "message": "👍 nice description",
+      "range": {
+        "startLine": 93,
+        "startChar": 14,
+        "endLine": 93,
+        "endChar": 21
+      },
+      "revId": "7992ba14509e078d41bd8b6299d18fac6000d649",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
