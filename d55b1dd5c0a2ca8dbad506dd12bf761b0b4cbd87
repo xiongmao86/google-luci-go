@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57314290_00fa6715",
+        "filename": "cv/internal/prjmanager/state/components_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-28T21:06:45Z",
+      "side": 1,
+      "message": "I think this is always nil since L264 is to purge all active triggers?",
+      "range": {
+        "startLine": 277,
+        "startChar": 33,
+        "endLine": 277,
+        "endChar": 47
+      },
+      "revId": "d55b1dd5c0a2ca8dbad506dd12bf761b0b4cbd87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a267952_c1bd441b",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-28T21:06:45Z",
+      "side": 1,
+      "message": "nit: Del. It should NOT contain any duplicate. Also, dedupe doesn\u0027t preserve the original order so the mapping between `cls` and `toCancel` will be messed up.",
+      "revId": "d55b1dd5c0a2ca8dbad506dd12bf761b0b4cbd87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "076ad54a_09f15e74",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-28T21:06:45Z",
+      "side": 1,
+      "message": "ditto:\n```\ntriggers[runCL.ID] \u003d triggers[runCL.ID].WithTrigger(runCL.Trigger)\n```",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 4
+      },
+      "revId": "d55b1dd5c0a2ca8dbad506dd12bf761b0b4cbd87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd0df86_9fd8b811",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-28T21:06:45Z",
+      "side": 1,
+      "message": "nit: Plz add doc.",
+      "range": {
+        "startLine": 55,
+        "startChar": 20,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "d55b1dd5c0a2ca8dbad506dd12bf761b0b4cbd87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242e4585_0f677d0a",
+        "filename": "cv/internal/run/trigger.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-28T21:06:45Z",
+      "side": 1,
+      "message": "nit: `\u003d t` the formatting is offf.",
+      "range": {
+        "startLine": 58,
+        "startChar": 19,
+        "endLine": 58,
+        "endChar": 21
+      },
+      "revId": "d55b1dd5c0a2ca8dbad506dd12bf761b0b4cbd87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62ac92c6_9a38decd",
+        "filename": "cv/internal/usertext/cl_error.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-28T21:06:45Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right as active triggers could include CQ vote but the mode string will be empty. I would consider merge this function with `triggersToPurge` in clpurger.go to compute the the reason on the flight since you will have the current trigger information there. WDYT?",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "d55b1dd5c0a2ca8dbad506dd12bf761b0b4cbd87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
