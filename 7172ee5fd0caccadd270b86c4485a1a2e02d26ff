@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b561743_c4338a4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-28T05:23:15Z",
+      "side": 1,
+      "message": "lgtm but please address Patrick\u0027s comments",
+      "revId": "7172ee5fd0caccadd270b86c4485a1a2e02d26ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04a9874f_120d8370",
