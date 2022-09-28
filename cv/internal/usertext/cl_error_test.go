@@ -207,6 +207,7 @@ func TestFormatCLError(t *testing.T) {
 				{
 					ClError: &changelist.CLError{
 						Kind: &changelist.CLError_OwnerLacksEmail{OwnerLacksEmail: true}},
+					ApplyTo: &prjpb.PurgeReason_AllActiveTriggers{AllActiveTriggers: true},
 				},
 				{
 					ClError: &changelist.CLError{
@@ -216,9 +217,10 @@ func TestFormatCLError(t *testing.T) {
 							},
 						},
 					},
+					ApplyTo: &prjpb.PurgeReason_AllActiveTriggers{AllActiveTriggers: true},
 				},
 			}
-			s, err := SFormatPurgeReasons(ctx, reasons, cl, run.DryRun)
+			s, err := SFormatPurgeReasons(ctx, reasons, cl, &run.Triggers{CqVoteTrigger: &run.Trigger{Mode: string(run.DryRun)}})
 			So(err, ShouldBeNil)
 			So(s, ShouldContainSubstring, "set preferred email")
 			So(s, ShouldContainSubstring, "more than 1 config group")

@@ -51,3 +51,15 @@ func HasTriggerChanged(old *Trigger, ts *Triggers, clURL string) string {
 		return ""
 	}
 }
+
+func (ts *Triggers) WithTrigger(t *Trigger) *Triggers{
+	switch Mode(t.Mode){
+	case DryRun, FullRun, QuickDryRun:
+		ts.CqVoteTrigger =t
+	case NewPatchsetRun:
+		ts.NewPatchsetRunTrigger = t
+	default:
+		panic(fmt.Errorf("unsupported mode %s", t.Mode))
+	}
+	return ts
+}
