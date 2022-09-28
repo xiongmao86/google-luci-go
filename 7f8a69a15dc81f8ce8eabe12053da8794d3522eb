@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84952452_ff4ee01e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-28T06:37:43Z",
+      "side": 1,
+      "message": "This CL adds a build manifest as the first step in setting up LUCI GAE automatic deployment for LUCI Bisection (https://g3doc.corp.google.com/company/teams/chrome/ops/luci/how_to_deploy.md?cl\u003dhead#luci-gae-automatic-deployment).",
+      "revId": "7f8a69a15dc81f8ce8eabe12053da8794d3522eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
