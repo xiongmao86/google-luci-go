@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "994b3b9b_d350366d",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-28T22:32:36Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "1ac376f7_5826fc59",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "e1a446e359f24d124f72444b199cc6f1e204a4b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
