@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8aa6e46_ecff0ca1",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-28T22:20:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "408c2f46_af97caba",
+      "revId": "f23a6e10a24d7bfde16e97eab86ad42ad7ad2dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08ddb7d0_47513352",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 986,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-28T22:20:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5a3e9c4_e9d68bd1",
+      "revId": "f23a6e10a24d7bfde16e97eab86ad42ad7ad2dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e10f2f1_93f81d92",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-09-27T02:20:19Z",
       "side": 1,
       "message": "instead of a wrapper, why not just rename resolveAllowlistIncludes to GetSubnets?",
+      "revId": "f23a6e10a24d7bfde16e97eab86ad42ad7ad2dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "979e8064_f707e140",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-28T22:20:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e10f2f1_93f81d92",
       "revId": "f23a6e10a24d7bfde16e97eab86ad42ad7ad2dd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -66,6 +120,30 @@
       "side": 1,
       "message": "\u003e \"google.golang.org/protobuf/encoding/prototext\" imported but not used\n\nPlease fix.",
       "parentUuid": "fce49a8c_543640b6",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "f23a6e10a24d7bfde16e97eab86ad42ad7ad2dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24400bc5_27b4d680",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-28T22:20:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a974327f_102c9290",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -99,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2d135a7_033f272e",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-28T22:20:21Z",
+      "side": 1,
+      "message": "Done. Yeah the automatically added imports reformatted it 😐",
+      "parentUuid": "d7ace670_ab395047",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 108
+      },
+      "revId": "f23a6e10a24d7bfde16e97eab86ad42ad7ad2dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4918585_90f5b5fa",
@@ -113,6 +215,30 @@
       "side": 1,
       "message": "\u003e \"go.chromium.org/luci/auth_service/api/configspb\" imported but not used\n\nPlease fix.",
       "parentUuid": "f7c1d18a_a243943b",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "f23a6e10a24d7bfde16e97eab86ad42ad7ad2dd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16546fd8_8c3ad318",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-28T22:20:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4918585_90f5b5fa",
       "range": {
         "startLine": 30,
         "startChar": 0,
