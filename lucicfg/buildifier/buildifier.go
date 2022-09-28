@@ -21,14 +21,17 @@ package buildifier
 
 import (
 	"bytes"
+	goErrors "errors"
 	"fmt"
+	"os"
+	"path/filepath"
 	"runtime"
 	"strings"
 	"sync"
 
 	"github.com/bazelbuild/buildtools/build"
-	"github.com/bazelbuild/buildtools/tables"
 	"github.com/bazelbuild/buildtools/warn"
+	"google.golang.org/protobuf/encoding/protojson"
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
@@ -41,11 +44,17 @@ var (
 	ErrActionableFindings = errors.New("some *.star files have linter warnings, please fix them")
 )
 
+var folderToConfigMap = FolderToConfigMap{
+	rewritePairMap: map[string]RewriterPair{},
+	m:              sync.Mutex{},
+}
+
 // formattingCategory is linter check to represent `lucicfg fmt` checks.
 //
 // It's not a real buildifier category, we should be careful not to pass it to
 // warn.FileWarnings.
 const formattingCategory = "formatting"
+const configName = ".lucicfgfmtrc"
 
 // Finding is information about one linting or formatting error.
 //
@@ -67,6 +76,15 @@ type Position struct {
 	Offset int `json:"offset"` // absolute offset in bytes
 }
 
+type RewriterPair struct {
+	rewriter, error interface{}
+}
+
+type FolderToConfigMap struct {
+	rewritePairMap map[string]RewriterPair
+	m              sync.Mutex
+}
+
 // Error returns a short summary of the finding.
 func (f *Finding) Error() string {
 	switch {
@@ -77,6 +95,26 @@ func (f *Finding) Error() string {
 	default:
 		return fmt.Sprintf("%s:%d: %s", f.Path, f.Start.Line, f.Category)
 	}
+}
+
+func getRewriter(path string) (*build.Rewriter, error) {
+	folderToConfigMap.m.Lock()
+	if rewriterPair, ok := folderToConfigMap.rewritePairMap[path]; ok {
+		if rewriterPair.error != nil {
+			folderToConfigMap.m.Unlock()
+			return nil, rewriterPair.error.(error)
+		}
+		folderToConfigMap.m.Unlock()
+		return rewriterPair.rewriter.(*build.Rewriter), nil
+	}
+	folderToConfigMap.m.Unlock()
+	return nil, nil
+}
+
+func setRewriter(path string, rewriterPair RewriterPair) {
+	folderToConfigMap.m.Lock()
+	folderToConfigMap.rewritePairMap[path] = rewriterPair
+	folderToConfigMap.m.Unlock()
 }
 
 // Format returns a detailed reported that can be printed to stderr.
@@ -92,7 +130,7 @@ func (f *Finding) Format() string {
 //
 // Returns all findings and a non-nil error (usually a MultiError) if some
 // findings are blocking.
-func Lint(loader interpreter.Loader, paths []string, lintChecks []string) (findings []*Finding, err error) {
+func Lint(loader interpreter.Loader, paths []string, lintChecks []string, absPath string, isLintCheck bool) (findings []*Finding, err error) {
 	checks, err := normalizeLintChecks(lintChecks)
 	if err != nil {
 		return nil, err
@@ -120,7 +158,7 @@ func Lint(loader interpreter.Loader, paths []string, lintChecks []string) (findi
 		return findings, nil
 	}
 
-	errs := Visit(loader, paths, func(path string, body []byte, f *build.File) (merr errors.MultiError) {
+	errs := Visit(loader, paths, absPath, isLintCheck, func(path string, body []byte, f *build.File, rewriter *build.Rewriter) (merr errors.MultiError) {
 		if len(buildifierWarns) != 0 {
 			findings := warn.FileWarnings(f, buildifierWarns, nil, warn.ModeWarn, newFileReader(loader))
 			for _, f := range findings {
@@ -142,7 +180,7 @@ func Lint(loader interpreter.Loader, paths []string, lintChecks []string) (findi
 				})
 			}
 		}
-		if checkFmt && !bytes.Equal(build.Format(f), body) {
+		if checkFmt && !bytes.Equal(build.FormatWithRewriter(rewriter, f), body) {
 			merr = append(merr, &Finding{
 				Path:       path,
 				Category:   formattingCategory,
@@ -182,14 +220,13 @@ func Lint(loader interpreter.Loader, paths []string, lintChecks []string) (findi
 
 // Visitor processes a parsed Starlark file, returning all errors encountered
 // when processing it.
-type Visitor func(path string, body []byte, f *build.File) errors.MultiError
+type Visitor func(path string, body []byte, f *build.File, rewriter *build.Rewriter) errors.MultiError
 
 // Visit parses Starlark files using Buildifier and calls the callback for each
 // parsed file, in parallel.
 //
 // Collects all errors from all callbacks in a single joint multi-error.
-func Visit(loader interpreter.Loader, paths []string, v Visitor) errors.MultiError {
-	initTables()
+func Visit(loader interpreter.Loader, paths []string, root string, isLintCheck bool, v Visitor) errors.MultiError {
 
 	m := sync.Mutex{}
 	perPath := make(map[string]errors.MultiError, len(paths))
@@ -203,7 +240,22 @@ func Visit(loader interpreter.Loader, paths []string, v Visitor) errors.MultiErr
 				case err != nil:
 					errs = []error{err}
 				case f != nil:
-					errs = v(path, body, f)
+					// Use an empty rewriter if we are just doing a lint check
+					if isLintCheck {
+						errs = v(path, body, f, rewriterFromConfig(nil))
+					} else {
+						// If formatting, use the path ingested. If validating, we will need the root + path
+						var fullPath string = path
+						if root != "" {
+							fullPath = filepath.Join(root, path)
+						}
+						rewriter, err := GetRewriterForDir(filepath.Dir(fullPath))
+						if err != nil {
+							errs = []error{err}
+						} else {
+							errs = v(path, body, f, rewriter)
+						}
+					}
 				}
 				m.Lock()
 				perPath[path] = errs
@@ -219,15 +271,6 @@ func Visit(loader interpreter.Loader, paths []string, v Visitor) errors.MultiErr
 		errs = append(errs, perPath[path]...)
 	}
 	return errs
-}
-
-var tablesOnce sync.Once
-
-// initTables tweaks Buildifier to forget as much as possible about Bazel rules.
-func initTables() {
-	tablesOnce.Do(func() {
-		tables.OverrideTables(nil, nil, nil, nil, nil, nil, nil, false, false)
-	})
 }
 
 // parseFile parses a Starlark module using the buildifier parser.
@@ -324,4 +367,74 @@ func defaultChecks() stringset.Set {
 	s.Del("load-on-top")   // order of loads may matter in lucicfg
 	s.Del("uninitialized") // this check doesn't work well with lambdas and inner functions
 	return s
+}
+
+func GetRewriterForDir(path string) (*build.Rewriter, error) {
+	rewriter, getRewriterErr := getRewriter(path)
+	if rewriter != nil || getRewriterErr != nil {
+		return rewriter, getRewriterErr
+	}
+
+	contents, err := os.ReadFile(filepath.Join(path, configName))
+
+	// If the error is the file does not exist, we need to check if we have
+	// reached repo head or we have exhausted our search. If any of those
+	// are true, return nil rewriter.
+	// If those cases aren't true, recurse to parent to find config.
+	if goErrors.Is(err, os.ErrNotExist) {
+		var parent = filepath.Dir(path)
+
+		if _, err := os.Stat(filepath.Join(path, ".git")); (err == nil) || (parent == path) {
+			rewriter := rewriterFromConfig(nil)
+			setRewriter(path, RewriterPair{rewriter, nil})
+			return rewriter, nil
+		} else {
+			return GetRewriterForDir(parent)
+		}
+		// If error is nil, it means we have found the config. Use it
+	} else if err == nil {
+		luci := &LucicfgFmtConfig{}
+
+		if err := protojson.Unmarshal(contents, luci); err != nil {
+			setRewriter(path, RewriterPair{nil, err})
+			return nil, err
+		}
+		rewriter := rewriterFromConfig(luci)
+		setRewriter(path, RewriterPair{rewriter, nil})
+
+		return rewriter, nil
+	}
+	return nil, err
+}
+
+func convertOrderingToTable(nameOrdering []string) map[string]int {
+	count := len(nameOrdering)
+	table := make(map[string]int, count)
+	// This sequentially gives the names a priority value in the range
+	// [-count, 0). This ensures that all names have distinct priority
+	// values that sort them in the specified order. Since all priority
+	// values are less than the default 0, all names present in the
+	// ordering will sort before names that don't appear in the ordering.
+	for i, n := range nameOrdering {
+		table[n] = i - count
+	}
+	return table
+}
+
+func rewriterFromConfig(config *LucicfgFmtConfig) *build.Rewriter {
+	var rewriter = &build.Rewriter{
+		RewriteSet: []string{
+			"listsort",
+			"loadsort",
+			"formatdocstrings",
+			"reorderarguments",
+			"editoctal",
+		},
+	}
+	if config != nil {
+		rewriter.NamePriority =
+			convertOrderingToTable(config.ArgumentNameOrdering)
+		rewriter.RewriteSet = append(rewriter.RewriteSet, "callsort")
+	}
+	return rewriter
 }
