@@ -34,6 +34,24 @@
       "parentUuid": "df77863b_5e92fe03",
       "revId": "a3fc661f4ed729fa91f7532453651e890dcf9713",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a35687_7c4894e0",
+        "filename": "auth_service/internal/configs/srvcfg/config.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-28T22:40:51Z",
+      "side": 1,
+      "message": "Done. See followup CL\u0027s in chain.",
+      "parentUuid": "b61e1f93_cac6fd1f",
+      "revId": "a3fc661f4ed729fa91f7532453651e890dcf9713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
