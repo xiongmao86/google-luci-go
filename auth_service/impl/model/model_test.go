@@ -1096,6 +1096,236 @@ func TestGetAllAuthIPAllowlists(t *testing.T) {
 	})
 }
 
+func TestUpdateAllowlistEntities(t *testing.T) {
+	t.Parallel()
+
+	Convey("Testing UpdateAllowlistEntities", t, func() {
+		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
+			Identity:       "user:someone@example.com",
+			IdentityGroups: []string{AdminGroup},
+		})
+		ctx = clock.Set(ctx, testclock.New(testCreatedTS))
+		ctx = info.SetImageVersion(ctx, "test-version")
+		ctx, _ = tq.TestingContext(txndefer.FilterRDS(ctx), nil)
+
+		So(datastore.Put(ctx,
+			testIPAllowlist(ctx, "test-allowlist-1", nil),
+			testIPAllowlist(ctx, "test-allowlist-2", []string{"0.0.0.0/24", "127.0.0.1/20"}),
+		), ShouldBeNil)
+
+		baseSubnetMap := map[string][]string{
+			"test-allowlist-1": {"127.0.0.1/10", "127.0.0.1/20"},
+			"test-allowlist-2": {"0.0.0.0/24", "127.0.0.0.1/20"},
+		}
+
+		Convey("Create allowlist entity", func() {
+			baseSubnetMap["test-allowlist-3"] = []string{"123.4.5.6"}
+			So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+			allowlists, err := GetAllAuthIPAllowlists(ctx)
+			So(err, ShouldBeNil)
+			So(allowlists, ShouldResemble, []*AuthIPAllowlist{
+				{
+					AuthVersionedEntityMixin: AuthVersionedEntityMixin{
+						ModifiedTS:    testCreatedTS,
+						ModifiedBy:    "user:someone@example.com",
+						AuthDBRev:     1,
+						AuthDBPrevRev: 1337,
+					},
+					Kind:        "AuthIPWhitelist",
+					ID:          "test-allowlist-1",
+					Parent:      RootKey(ctx),
+					Subnets:     []string{"127.0.0.1/10", "127.0.0.1/20"},
+					Description: fmt.Sprintf("This is a test AuthIPAllowlist %q.", "test-allowlist-1"),
+					CreatedTS:   testCreatedTS,
+					CreatedBy:   "user:test-creator@example.com",
+				},
+				{
+					AuthVersionedEntityMixin: AuthVersionedEntityMixin{
+						ModifiedTS:    testCreatedTS,
+						ModifiedBy:    "user:someone@example.com",
+						AuthDBRev:     1,
+						AuthDBPrevRev: 1337,
+					},
+					Kind:        "AuthIPWhitelist",
+					ID:          "test-allowlist-2",
+					Parent:      RootKey(ctx),
+					Subnets:     []string{"0.0.0.0/24", "127.0.0.0.1/20"},
+					Description: fmt.Sprintf("This is a test AuthIPAllowlist %q.", "test-allowlist-2"),
+					CreatedTS:   testCreatedTS,
+					CreatedBy:   "user:test-creator@example.com",
+				},
+				{
+					AuthVersionedEntityMixin: AuthVersionedEntityMixin{
+						ModifiedTS:    testCreatedTS,
+						ModifiedBy:    "user:someone@example.com",
+						AuthDBRev:     1,
+						AuthDBPrevRev: 0,
+					},
+					Kind:        "AuthIPWhitelist",
+					ID:          "test-allowlist-3",
+					Parent:      RootKey(ctx),
+					Subnets:     []string{"123.4.5.6"},
+					Description: "Imported from ip_allowlist.cfg",
+					CreatedTS:   testCreatedTS,
+					CreatedBy:   "user:someone@example.com",
+				},
+			})
+		})
+
+		Convey("Update allowlist entity", func() {
+			baseSubnetMap["test-allowlist-1"] = []string{"122.22.44.66"}
+			So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+			allowlists, err := GetAllAuthIPAllowlists(ctx)
+			So(err, ShouldBeNil)
+			So(allowlists, ShouldResemble, []*AuthIPAllowlist{
+				{
+					AuthVersionedEntityMixin: AuthVersionedEntityMixin{
+						ModifiedTS:    testCreatedTS,
+						ModifiedBy:    "user:someone@example.com",
+						AuthDBRev:     1,
+						AuthDBPrevRev: 1337,
+					},
+					Kind:        "AuthIPWhitelist",
+					ID:          "test-allowlist-1",
+					Parent:      RootKey(ctx),
+					Subnets:     []string{"122.22.44.66"},
+					Description: fmt.Sprintf("This is a test AuthIPAllowlist %q.", "test-allowlist-1"),
+					CreatedTS:   testCreatedTS,
+					CreatedBy:   "user:test-creator@example.com",
+				},
+				{
+					AuthVersionedEntityMixin: AuthVersionedEntityMixin{
+						ModifiedTS:    testCreatedTS,
+						ModifiedBy:    "user:someone@example.com",
+						AuthDBRev:     1,
+						AuthDBPrevRev: 1337,
+					},
+					Kind:        "AuthIPWhitelist",
+					ID:          "test-allowlist-2",
+					Parent:      RootKey(ctx),
+					Subnets:     []string{"0.0.0.0/24", "127.0.0.0.1/20"},
+					Description: fmt.Sprintf("This is a test AuthIPAllowlist %q.", "test-allowlist-2"),
+					CreatedTS:   testCreatedTS,
+					CreatedBy:   "user:test-creator@example.com",
+				},
+			})
+		})
+
+		Convey("Delete allowlist entity", func() {
+			delete(baseSubnetMap, "test-allowlist-1")
+			So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+			allowlists, err := GetAllAuthIPAllowlists(ctx)
+			So(err, ShouldBeNil)
+			So(allowlists, ShouldResemble, []*AuthIPAllowlist{
+				{
+					AuthVersionedEntityMixin: AuthVersionedEntityMixin{
+						ModifiedTS:    testCreatedTS,
+						ModifiedBy:    "user:someone@example.com",
+						AuthDBRev:     1,
+						AuthDBPrevRev: 1337,
+					},
+					Kind:        "AuthIPWhitelist",
+					ID:          "test-allowlist-2",
+					Parent:      RootKey(ctx),
+					Subnets:     []string{"0.0.0.0/24", "127.0.0.0.1/20"},
+					Description: fmt.Sprintf("This is a test AuthIPAllowlist %q.", "test-allowlist-2"),
+					CreatedTS:   testCreatedTS,
+					CreatedBy:   "user:test-creator@example.com",
+				},
+			})
+		})
+
+		Convey("Multiple allowlist entity changes", func() {
+			// Create
+			baseSubnetMap["test-allowlist-3"] = []string{"123.4.5.6"}
+			// Update
+			baseSubnetMap["test-allowlist-1"] = []string{"122.22.44.66"}
+			// Delete
+			delete(baseSubnetMap, "test-allowlist-2")
+			So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+			allowlists, err := GetAllAuthIPAllowlists(ctx)
+			So(err, ShouldBeNil)
+			So(allowlists, ShouldResemble, []*AuthIPAllowlist{
+				{
+					AuthVersionedEntityMixin: AuthVersionedEntityMixin{
+						ModifiedTS:    testCreatedTS,
+						ModifiedBy:    "user:someone@example.com",
+						AuthDBRev:     1,
+						AuthDBPrevRev: 1337,
+					},
+					Kind:        "AuthIPWhitelist",
+					ID:          "test-allowlist-1",
+					Parent:      RootKey(ctx),
+					Subnets:     []string{"122.22.44.66"},
+					Description: fmt.Sprintf("This is a test AuthIPAllowlist %q.", "test-allowlist-1"),
+					CreatedTS:   testCreatedTS,
+					CreatedBy:   "user:test-creator@example.com",
+				},
+				{
+					AuthVersionedEntityMixin: AuthVersionedEntityMixin{
+						ModifiedTS:    testCreatedTS,
+						ModifiedBy:    "user:someone@example.com",
+						AuthDBRev:     1,
+						AuthDBPrevRev: 0,
+					},
+					Kind:        "AuthIPWhitelist",
+					ID:          "test-allowlist-3",
+					Parent:      RootKey(ctx),
+					Subnets:     []string{"123.4.5.6"},
+					Description: "Imported from ip_allowlist.cfg",
+					CreatedTS:   testCreatedTS,
+					CreatedBy:   "user:someone@example.com",
+				},
+			})
+		})
+
+		Convey("Multiple allowlist same entity changes", func() {
+			// Create
+			baseSubnetMap["test-allowlist-3"] = []string{"123.4.5.6"}
+			// Update
+			baseSubnetMap["test-allowlist-1"] = []string{"122.22.44.66"}
+			// Delete
+			delete(baseSubnetMap, "test-allowlist-1")
+			So(UpdateAllowlistEntities(ctx, baseSubnetMap, false), ShouldBeNil)
+			allowlists, err := GetAllAuthIPAllowlists(ctx)
+			So(err, ShouldBeNil)
+			So(allowlists, ShouldResemble, []*AuthIPAllowlist{
+				{
+					AuthVersionedEntityMixin: AuthVersionedEntityMixin{
+						ModifiedTS:    testCreatedTS,
+						ModifiedBy:    "user:someone@example.com",
+						AuthDBRev:     1,
+						AuthDBPrevRev: 1337,
+					},
+					Kind:        "AuthIPWhitelist",
+					ID:          "test-allowlist-2",
+					Parent:      RootKey(ctx),
+					Subnets:     []string{"0.0.0.0/24", "127.0.0.0.1/20"},
+					Description: fmt.Sprintf("This is a test AuthIPAllowlist %q.", "test-allowlist-2"),
+					CreatedTS:   testCreatedTS,
+					CreatedBy:   "user:test-creator@example.com",
+				},
+				{
+					AuthVersionedEntityMixin: AuthVersionedEntityMixin{
+						ModifiedTS:    testCreatedTS,
+						ModifiedBy:    "user:someone@example.com",
+						AuthDBRev:     1,
+						AuthDBPrevRev: 0,
+					},
+					Kind:        "AuthIPWhitelist",
+					ID:          "test-allowlist-3",
+					Parent:      RootKey(ctx),
+					Subnets:     []string{"123.4.5.6"},
+					Description: "Imported from ip_allowlist.cfg",
+					CreatedTS:   testCreatedTS,
+					CreatedBy:   "user:someone@example.com",
+				},
+			})
+		})
+	})
+
+}
+
 func TestGetAuthGlobalConfig(t *testing.T) {
 	t.Parallel()
 
