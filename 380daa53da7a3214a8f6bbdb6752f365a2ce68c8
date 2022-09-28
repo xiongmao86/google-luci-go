@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb1f2d9d_3e5dca75",
+        "filename": "analysis/frontend/ui/src/components/bug_picker/bug_picker.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-28T00:30:10Z",
+      "side": 1,
+      "message": "Changed to just check error (as that implies isError).",
+      "parentUuid": "724ad067_748c859c",
+      "revId": "380daa53da7a3214a8f6bbdb6752f365a2ce68c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b50537c_43a7f74f",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-09-27T03:38:06Z",
       "side": 1,
       "message": "nit: I wanted to change this in the other component `ErrorAlert` as well, can you make the `showError` by default true? this is the intended behaviour in most cases when we are loading stuff.",
+      "revId": "380daa53da7a3214a8f6bbdb6752f365a2ce68c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35a1213_753a8ab3",
+        "filename": "analysis/frontend/ui/src/components/load_error_alert/load_error_alert.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-28T00:30:10Z",
+      "side": 1,
+      "message": "I\u0027ve deleted the property from this component entirely for now as we always set it to true.",
+      "parentUuid": "1b50537c_43a7f74f",
       "revId": "380daa53da7a3214a8f6bbdb6752f365a2ce68c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9abfd0a2_3826e81b",
+        "filename": "analysis/frontend/ui/src/components/reclustering_progress_indicator/reclustering_progress_indicator.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-28T00:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bfd1f55_0ebf8cc3",
+      "revId": "380daa53da7a3214a8f6bbdb6752f365a2ce68c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1be22db4_33c9fc8b",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-09-27T03:38:06Z",
       "side": 1,
       "message": "nit: move this file to using `@/` I missed in when I did my changes. 😊",
+      "revId": "380daa53da7a3214a8f6bbdb6752f365a2ce68c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ffecd77_3cf1377a",
+        "filename": "analysis/frontend/ui/src/components/rule/bug_info/bug_info.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-28T00:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1be22db4_33c9fc8b",
       "revId": "380daa53da7a3214a8f6bbdb6752f365a2ce68c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +171,24 @@
       "writtenOn": "2022-09-27T03:38:06Z",
       "side": 1,
       "message": "this import should be split into 3 lines.",
+      "revId": "380daa53da7a3214a8f6bbdb6752f365a2ce68c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb0f71c_43a83581",
+        "filename": "analysis/frontend/ui/src/views/home/home_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-09-28T00:30:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88d6ba2c_3a33dcb3",
       "revId": "380daa53da7a3214a8f6bbdb6752f365a2ce68c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
