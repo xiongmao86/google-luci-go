@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dc1ce3d_2a24f2fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-09-28T20:14:04Z",
+      "side": 1,
+      "message": "I\u0027ve added changes to both lint and validate because the Visit method is used by both of these calls too. I\u0027ve tested fmt/lint/validate with the latest code changes and they are working as expected",
+      "revId": "7014b29a454f9e76a8c31b5c2d5bc689ea029530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
