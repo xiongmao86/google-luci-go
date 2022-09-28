@@ -15,6 +15,7 @@
 import { useQuery } from 'react-query';
 
 import { getRulesService } from '@/services/rules';
+import { prpcRetrier } from '@/services/shared_models';
 
 const useFetchRule = (ruleId: string | undefined, project: string | undefined) => {
   const rulesService = getRulesService();
@@ -23,7 +24,9 @@ const useFetchRule = (ruleId: string | undefined, project: string | undefined) =
       {
         name: `projects/${project}/rules/${ruleId}`,
       },
-  ));
+  ), {
+    retry: prpcRetrier,
+  });
 };
 
 export default useFetchRule;
