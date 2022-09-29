@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "371f6ee1_97809cf0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/acl.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-29T21:53:26Z",
+      "side": 1,
+      "message": "Will the realms role actually be used? Maybe we should just remove all CQ roles until they are actually needed... I\u0027ve added them as a sketch basically.",
+      "parentUuid": "87f4249d_738e5896",
+      "revId": "3995dbd4fc4157a385514ccbfa03d7445a4d4db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2ea71f0_d6336173",
