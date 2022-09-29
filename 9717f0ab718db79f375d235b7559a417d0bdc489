@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c336cb_b90145d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-29T21:49:07Z",
+      "side": 1,
+      "message": "Please update the version [here](https://chromium.googlesource.com/infra/luci/luci-go/+/e80ccbc8ed60e2410e27e60fa6f5f84da13931c9/lucicfg/version.go#27)",
+      "revId": "9717f0ab718db79f375d235b7559a417d0bdc489",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
