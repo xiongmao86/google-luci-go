@@ -22,6 +22,30 @@
       },
       "revId": "b0343c689755847f2177ff74cfccc00d5245c5bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fcd67db_3f3f2790",
+        "filename": "cv/internal/run/impl/handler/tryjobs_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-29T18:30:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4cb1e3a8_244ad5d4",
+      "range": {
+        "startLine": 350,
+        "startChar": 12,
+        "endLine": 350,
+        "endChar": 60
+      },
+      "revId": "b0343c689755847f2177ff74cfccc00d5245c5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
