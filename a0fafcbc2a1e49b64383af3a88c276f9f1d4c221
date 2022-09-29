@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9521ab18_f3011ad0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-09-29T06:16:06Z",
+      "side": 1,
+      "message": "PTAL.  I think gerrit wants a fresh CR+1 because I added a test file.",
+      "revId": "a0fafcbc2a1e49b64383af3a88c276f9f1d4c221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
