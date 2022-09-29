@@ -38,6 +38,12 @@ var (
 		BuilderPresence         metric.Bool
 		ConsecutiveFailureCount metric.Int
 		MaxAgeScheduled         metric.Float
+		TaskCount               metric.Int
+		TaskCountStarted        metric.Counter
+		TaskCountCompleted      metric.Counter
+		TaskDurationCycle       metric.CumulativeDistribution
+		TaskDurationRun         metric.CumulativeDistribution
+		TaskDurationScheduling  metric.CumulativeDistribution
 	}{
 		BuildCount: metric.NewIntWithTargetType(
 			"buildbucket/v2/builds/count",
@@ -118,6 +124,60 @@ var (
 			(&bbmetrics.BuilderTarget{}).Type(),
 			"Age of the oldest SCHEDULED build",
 			&types.MetricMetadata{Units: types.Seconds},
+		),
+		TaskCount: metric.NewIntWithTargetType(
+			"buildbucket/v2/tasks/count",
+			(&bbmetrics.BuilderTarget{}).Type(),
+			"Number of pending/running prod tasks",
+			nil,
+			field.String("status"),
+		),
+		TaskCountStarted: metric.NewCounterWithTargetType(
+			"buildbucket/v2/tasks/started",
+			(&bbmetrics.BuilderTarget{}).Type(),
+			"task start",
+			nil,
+			field.String("experiments"),
+		),
+		TaskCountCompleted: metric.NewCounterWithTargetType(
+			"buildbucket/v2/tasks/completed",
+			(&bbmetrics.BuilderTarget{}).Type(),
+			"task completion, including success, failure and cancellation",
+			nil,
+			field.String("status"),
+			field.String("experiments"),
+		),
+		TaskDurationCycle: metric.NewCumulativeDistributionWithTargetType(
+			"buildbucket/v2/tasks/cycle_durations",
+			(&bbmetrics.BuilderTarget{}).Type(),
+			"Duration between task creation and completion",
+			&types.MetricMetadata{Units: types.Seconds},
+			// Bucketer for 1s..48h range
+			//
+			// python3 -c "print(((10**0.053)**100) / (60*60))"
+			// 55.42395319358006
+			distribution.GeometricBucketer(math.Pow(10, 0.053), 100),
+			field.String("status"),
+			field.String("experiments"),
+		),
+		TaskDurationRun: metric.NewCumulativeDistributionWithTargetType(
+			"buildbucket/v2/tasks/run_durations",
+			(&bbmetrics.BuilderTarget{}).Type(),
+			"Duration between task start and completion",
+			&types.MetricMetadata{Units: types.Seconds},
+			// Bucketer for 1s..48h range
+			distribution.GeometricBucketer(math.Pow(10, 0.053), 100),
+			field.String("status"),
+			field.String("experiments"),
+		),
+		TaskDurationScheduling: metric.NewCumulativeDistributionWithTargetType(
+			"buildbucket/v2/tasks/scheduling_durations",
+			(&bbmetrics.BuilderTarget{}).Type(),
+			"Duration between task creation and start",
+			&types.MetricMetadata{Units: types.Seconds},
+			// Bucketer for 1s..48h range
+			distribution.GeometricBucketer(math.Pow(10, 0.053), 100),
+			field.String("experiments"),
 		),
 	}
 )

@@ -79,12 +79,7 @@ func TestValidateBuildTask(t *testing.T) {
 			result, err := validateBuildTask(ctx, req, build)
 			expected := &pb.BuildInfra{
 				Backend: &pb.BuildInfra_Backend{
-					Task: &pb.Task{
-						Id: &pb.TaskID{
-							Id:     "1",
-							Target: "swarming",
-						},
-					},
+					Task: &pb.Task{},
 				},
 			}
 			So(err, ShouldBeNil)
@@ -100,12 +95,7 @@ func TestValidateBuildTask(t *testing.T) {
 			So(datastore.Put(ctx, infra), ShouldBeNil)
 			expected := &pb.BuildInfra{
 				Backend: &pb.BuildInfra_Backend{
-					Task: &pb.Task{
-						Id: &pb.TaskID{
-							Id:     "2",
-							Target: "other",
-						},
-					},
+					Task: &pb.Task{},
 				},
 			}
 			req := &pb.UpdateBuildTaskRequest{
@@ -442,6 +432,7 @@ func TestUpdateTaskEntity(t *testing.T) {
 	t.Parallel()
 	Convey("UpdateTaskEntity", t, func() {
 		ctx := memory.Use(context.Background())
+		ctx = metrics.WithServiceInfo(ctx, "svc", "job", "ins")
 		tk, _ := buildtoken.GenerateToken(1, pb.TokenBody_TASK)
 		t0 := testclock.TestRecentTimeUTC
 
@@ -451,10 +442,6 @@ func TestUpdateTaskEntity(t *testing.T) {
 				Id:     "1",
 				Target: "swarming",
 			},
-		}
-		req := &pb.UpdateBuildTaskRequest{
-			BuildId: "1",
-			Task:    taskProto,
 		}
 		infraProto := &pb.BuildInfra{
 			Backend: &pb.BuildInfra_Backend{
@@ -478,6 +465,16 @@ func TestUpdateTaskEntity(t *testing.T) {
 		}
 
 		Convey("normal task save", func() {
+			req := &pb.UpdateBuildTaskRequest{
+				BuildId: "1",
+				Task: &pb.Task{
+					Status: pb.Status_SUCCESS,
+					Id: &pb.TaskID{
+						Id:     "1",
+						Target: "swarming",
+					},
+				},
+			}
 			So(datastore.Put(ctx, buildModel), ShouldBeNil)
 			err := updateTaskEntity(ctx, req, buildProto)
 			So(err, ShouldBeNil)
@@ -490,7 +487,7 @@ func TestUpdateTaskEntity(t *testing.T) {
 			So(resultInfraModel.Proto, ShouldResembleProto, &pb.BuildInfra{
 				Backend: &pb.BuildInfra_Backend{
 					Task: &pb.Task{
-						Status: pb.Status_STARTED,
+						Status: pb.Status_SUCCESS,
 						Id: &pb.TaskID{
 							Id:     "1",
 							Target: "swarming",
@@ -500,7 +497,31 @@ func TestUpdateTaskEntity(t *testing.T) {
 			})
 		})
 		Convey("empty build proto", func() {
-			emptyBuildProto := &pb.Build{}
+			req := &pb.UpdateBuildTaskRequest{
+				BuildId: "1",
+				Task: &pb.Task{
+					Status: pb.Status_SUCCESS,
+					Id: &pb.TaskID{
+						Id:     "1",
+						Target: "swarming",
+					},
+				},
+			}
+			// We can expect at least a status in and backend to
+			// be in the build proto because we are generating
+			// this when validating if a task exists or not in
+			// datastore. if it doesn't exist, an empty backend
+			// and task proto is created in the validateBuildTask function.
+			// This incldudes an Status_STATUS_UNSPECIFIED set.
+			emptyBuildProto := &pb.Build{
+				Infra: &pb.BuildInfra{
+					Backend: &pb.BuildInfra_Backend{
+						Task: &pb.Task{
+							Status: pb.Status_STATUS_UNSPECIFIED,
+						},
+					},
+				},
+			}
 			err := updateTaskEntity(ctx, req, emptyBuildProto)
 			So(err, ShouldBeError)
 		})

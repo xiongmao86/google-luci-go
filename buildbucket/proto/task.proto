@@ -16,7 +16,10 @@ syntax = "proto3";
 
 package buildbucket.v2;
 
+import "google/api/field_behavior.proto";
 import "google/protobuf/struct.proto";
+import "google/protobuf/timestamp.proto";
+import "go.chromium.org/luci/buildbucket/proto/build_field_visibility.proto";
 import "go.chromium.org/luci/buildbucket/proto/common.proto";
 
 
@@ -46,6 +49,22 @@ message Task {
   //
   // This is limited to 10KB (binary PB + gzip(5))
   google.protobuf.Struct details = 6;
+
+  // When the task was created.
+  google.protobuf.Timestamp create_time = 7
+  [ (google.api.field_behavior) = OUTPUT_ONLY,
+    (visible_with) = BUILDS_GET_LIMITED_PERMISSION ];
+  // When the task started.
+  // Required iff status is STARTED, SUCCESS or FAILURE.
+  google.protobuf.Timestamp start_time = 8
+      [ (google.api.field_behavior) = OUTPUT_ONLY,
+        (visible_with) = BUILDS_GET_LIMITED_PERMISSION ];
+  // When the task ended.
+  // Present iff status is terminal.
+  // MUST NOT be before start_time.
+  google.protobuf.Timestamp end_time = 9
+      [ (google.api.field_behavior) = OUTPUT_ONLY,
+        (visible_with) = BUILDS_GET_LIMITED_PERMISSION ];
 }
 
 // A unique identifier for tasks.

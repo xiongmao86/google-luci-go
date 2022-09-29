@@ -22,10 +22,14 @@ import (
 	fieldmaskpb "google.golang.org/protobuf/types/known/fieldmaskpb"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/protowalk"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/appstatus"
 
+	"go.chromium.org/luci/server/auth"
+
+	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
@@ -72,7 +76,7 @@ func validateBuildTask(ctx context.Context, req *pb.UpdateBuildTaskRequest, buil
 	// create a new build mask to read infra
 	mask, _ := model.NewBuildMask("", nil, &pb.BuildMask{
 		Fields: &fieldmaskpb.FieldMask{
-			Paths: []string{"id", "infra"},
+			Paths: []string{"id", "infra", "builder"},
 		},
 	})
 	bld, err := build.ToProto(ctx, mask, nil)
@@ -83,7 +87,9 @@ func validateBuildTask(ctx context.Context, req *pb.UpdateBuildTaskRequest, buil
 		bld.Infra.Backend = &pb.BuildInfra_Backend{}
 	}
 	if bld.Infra.Backend.GetTask() == nil {
-		bld.Infra.Backend.Task = &pb.Task{}
+		bld.Infra.Backend.Task = &pb.Task{
+			Status: pb.Status_STATUS_UNSPECIFIED,
+		}
 	} else if bld.Infra.Backend.Task.Id.GetId() != req.Task.Id.GetId() ||
 		bld.Infra.Backend.Task.Id.GetTarget() != req.Task.Id.GetTarget() {
 		return nil, errors.Reason("task ID in request does not match task ID associated with build").Err()
@@ -91,13 +97,16 @@ func validateBuildTask(ctx context.Context, req *pb.UpdateBuildTaskRequest, buil
 	if protoutil.IsEnded(bld.Infra.Backend.Task.Status) {
 		return nil, appstatus.Errorf(codes.FailedPrecondition, "cannot update an ended task")
 	}
-	bld.Infra.Backend.Task = req.Task
 	return bld, nil
 }
 
 func updateTaskEntity(ctx context.Context, req *pb.UpdateBuildTaskRequest, build *pb.Build) error {
+	var b *model.Build
+	var infra *model.BuildInfra
+	var err error
+	origStatus := build.Infra.Backend.Task.GetStatus()
 	txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-		b, err := getBuild(ctx, build.Id)
+		b, err = getBuild(ctx, build.Id)
 		if err != nil {
 			if _, isAppStatusErr := appstatus.Get(err); isAppStatusErr {
 				return err
@@ -105,7 +114,9 @@ func updateTaskEntity(ctx context.Context, req *pb.UpdateBuildTaskRequest, build
 			return appstatus.Errorf(codes.Internal, "failed to get build %d: %s", build.Id, err)
 		}
 		bk := datastore.KeyForObj(ctx, b)
-		infra := &model.BuildInfra{
+		build.Infra.Backend.Task = req.Task
+		b.Proto = build
+		infra = &model.BuildInfra{
 			Build: bk,
 			Proto: build.Infra,
 		}
@@ -113,8 +124,18 @@ func updateTaskEntity(ctx context.Context, req *pb.UpdateBuildTaskRequest, build
 		return datastore.Put(ctx, toSave)
 	}, nil)
 
+	// send pubsub notifications and update metrics.
+	switch {
+	case origStatus == build.Infra.Backend.Task.GetStatus(): // skip, if no status changed.
+	case protoutil.IsEnded(build.Infra.Backend.Task.Status):
+		logging.Infof(ctx, "Task %q: completed by %q with status %q", build.Infra.Backend.Task.GetId(), auth.CurrentIdentity(ctx), build.Infra.Backend.Task.Status)
+		metrics.TaskCompleted(ctx, b)
+	default:
+		logging.Infof(ctx, "Task %q: started", build.Infra.Backend.Task.GetId())
+		metrics.TaskStarted(ctx, b)
+	}
+
 	return txErr
-	// TODO [randymaldonado@] send pubsub notifications and update metrics.
 }
 
 func (*Builds) UpdateBuildTask(ctx context.Context, req *pb.UpdateBuildTaskRequest) (*pb.Task, error) {
