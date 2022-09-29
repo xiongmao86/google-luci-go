@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d7c4b24_3924af05",
+        "filename": "auth_service/api/configspb/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-29T04:30:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a6fbe8e_c5e4e196",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 8
+      },
+      "revId": "580eaf419823540f51ff083164a398a6181a5814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b09a49c_02eed37a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-28T23:53:36Z",
       "side": 1,
       "message": "Suggest removing all the query param cruft from this URL, and also pinning the commit hash. FYI in code search you can do this by pressing l-r, which gives you:\nhttps://source.chromium.org/chromium/infra/infra/+/main:luci/client/utils/oauth.py;l\u003d419;drc\u003d173496da114efb94dceedb58e588b9c58dabc5e9\n\nor with the shortened domain, https://crsrc.org/i/luci/client/utils/oauth.py;l\u003d419;drc\u003d173496da114efb94dceedb58e588b9c58dabc5e9",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 106
+      },
+      "revId": "580eaf419823540f51ff083164a398a6181a5814",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31782e6a_f2dbfa8b",
+        "filename": "auth_service/api/configspb/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-29T04:30:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b09a49c_02eed37a",
       "range": {
         "startLine": 54,
         "startChar": 0,
