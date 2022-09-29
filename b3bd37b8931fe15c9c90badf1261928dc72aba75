@@ -16,6 +16,24 @@
       "message": "Please take another look, I had to remove the tests that tested for multiple errors in one config since now we return the error when it\u0027s encountered since we don\u0027t pass in the vctx to the function but instead return an error. Another alternative could be to have a multierror that we build and return at the end?",
       "revId": "b3bd37b8931fe15c9c90badf1261928dc72aba75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3bd05da_e12fd91d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-29T20:34:02Z",
+      "side": 1,
+      "message": "LGTM. Yeah, we could use a multi-error, but doesn\u0027t seem worth the effort given how much usage this gets.",
+      "parentUuid": "042e74ea_f0ca2570",
+      "revId": "b3bd37b8931fe15c9c90badf1261928dc72aba75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
