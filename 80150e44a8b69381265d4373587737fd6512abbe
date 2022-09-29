@@ -236,6 +236,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dba5931_3f91e3f0",
+        "filename": "cv/api/listener/settings.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-29T18:16:14Z",
+      "side": 1,
+      "message": "please reopen this if further updates are necessary.",
+      "parentUuid": "7f61698d_52c794ad",
+      "range": {
+        "startLine": 32,
+        "startChar": 11,
+        "endLine": 32,
+        "endChar": 35
+      },
+      "revId": "80150e44a8b69381265d4373587737fd6512abbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "604f0390_38a0cc58",
@@ -314,6 +338,24 @@
       "side": 1,
       "message": "The intent of this map is not only to provide a way to override receive settings, but also list the subscription topics, which is expected to be the gerrit hosts.\n\nIt\u0027s still necessary to list all the subscription topics in this settings. Alternatively, it can wall through the gobmap to gather a list of watched Gerrit hosts. The problem of the approach is that CV has no way to determine whether a given Gerrit host is expected to be watched by the incremental poller or pubsub listener.",
       "parentUuid": "296a7c2f_250fb6b2",
+      "revId": "80150e44a8b69381265d4373587737fd6512abbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a5e810_e0466ba3",
+        "filename": "cv/api/listener/settings.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-29T18:16:14Z",
+      "side": 1,
+      "message": "closing; Had an offline chat to discuss this topic. Please start a new comment for further topics.",
+      "parentUuid": "226dbfa9_5daa0fd6",
       "revId": "80150e44a8b69381265d4373587737fd6512abbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
