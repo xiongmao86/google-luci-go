@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b88284a_0981a51c",
+        "filename": "cv/api/listener/gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-29T23:16:47Z",
+      "side": 1,
+      "message": "\u003e as we remove the migration config relatively soon?\n\nyes.\n\nAlso to be fair, migration-settings is part of public API because it is used by CQDaemon as well.",
+      "parentUuid": "102b9e7e_3a6774d8",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 15,
+        "endChar": 57
+      },
+      "revId": "80150e44a8b69381265d4373587737fd6512abbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5259b4db_a7b07335",
