@@ -119,6 +119,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4328d3e5_87a62f1d",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/acl.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-29T22:29:59Z",
+      "side": 1,
+      "message": "\u003e Will the realms role actually be used?\n\nnot right now. but I intend to tackle it in Q4 but likely the realm name will also be different, it would be something like `cv.run.creator.dry`, `cv.run.creator.full`. \n\nSo maybe we should just leave it as is (i.e. keep cq.commiter and cq.dryRunner, do not add cq.newPatchsetRunTriggere) until we start the realm integration?",
+      "parentUuid": "371f6ee1_97809cf0",
+      "revId": "3995dbd4fc4157a385514ccbfa03d7445a4d4db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2ea71f0_d6336173",
