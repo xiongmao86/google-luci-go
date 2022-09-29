@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a92f71_7a278ecb",
+        "filename": "resultdb/internal/rpcquota/module.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-09-29T06:04:02Z",
+      "side": 1,
+      "message": "Yes, that\u0027s exactly my thinking.  This is the right place for now, but it likely makes sense to make it more widely useful in future.  Possibly by having the LUCI quota library adopt the features natively.",
+      "parentUuid": "04a9874f_120d8370",
+      "revId": "7172ee5fd0caccadd270b86c4485a1a2e02d26ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d091b1aa_326bb083",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-09-27T23:24:40Z",
       "side": 1,
       "message": "Is it feasible to write some tests over the quota logic implemented here?",
+      "revId": "7172ee5fd0caccadd270b86c4485a1a2e02d26ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ff0914_9b8cba78",
+        "filename": "resultdb/internal/rpcquota/rpcquota.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-09-29T06:04:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d091b1aa_326bb083",
       "revId": "7172ee5fd0caccadd270b86c4485a1a2e02d26ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa43d7cd_bf076a91",
+        "filename": "resultdb/internal/rpcquota/rpcquota.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-09-29T06:04:02Z",
+      "side": 1,
+      "message": "Not currently.  I suppose exporting a per-user metric gauge here could work.  Although IIRC we might need to be careful about using identity strings as metric field values, as they might count as PII that shouldn\u0027t be used like that.  Perhaps a simple check that the user email is a chops service account name before exporting it via tsmon metric would be sufficiently cautious?\n\nAnyway, I think this is not critical to this CL, so for this purposes of this CL marking this comment as resolved.",
+      "parentUuid": "fb42b08f_985a2d2c",
+      "revId": "7172ee5fd0caccadd270b86c4485a1a2e02d26ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "583a8f5a_6429f1fb",
@@ -82,6 +136,24 @@
       "writtenOn": "2022-09-27T23:24:40Z",
       "side": 1,
       "message": "If this is set, don\u0027t we want to track quota only, not apply it?",
+      "revId": "7172ee5fd0caccadd270b86c4485a1a2e02d26ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d1ec218_219f7ab8",
+        "filename": "resultdb/internal/rpcquota/rpcquota.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2022-09-29T06:04:02Z",
+      "side": 1,
+      "message": "Oops, yes!  I got this backwards after a refactoring.  Fixed and tested now.",
+      "parentUuid": "583a8f5a_6429f1fb",
       "revId": "7172ee5fd0caccadd270b86c4485a1a2e02d26ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
