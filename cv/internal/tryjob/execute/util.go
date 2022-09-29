@@ -42,37 +42,51 @@ func composeReason(tryjobs []*tryjob.Tryjob) string {
 		tj := tryjobs[0]
 		restricted := tj.Definition.GetResultVisibility() == cfgpb.CommentLevel_COMMENT_LEVEL_RESTRICTED
 		var sb strings.Builder
-		sb.WriteString("Tryjob ")
-		if !restricted {
-			sb.WriteString("`")
+		if restricted {
+			sb.WriteString("[Tryjob](")
+			sb.WriteString(tj.ExternalID.MustURL())
+			sb.WriteString(") has failed")
+		} else {
+			sb.WriteString("Tryjob [")
 			sb.WriteString(getBuilderName(tj.Definition, tj.Result))
-			sb.WriteString("` ")
-		}
-		sb.WriteString("has failed: ")
-		sb.WriteString(tj.ExternalID.MustURL())
-		if sm := tj.Result.GetBuildbucket().GetSummaryMarkdown(); sm != "" && !restricted {
-			for _, line := range strings.Split(sm, "\n") {
-				sb.WriteString("\n\t") // indent.
-				sb.WriteString(line)
+			sb.WriteString("](")
+			sb.WriteString(tj.ExternalID.MustURL())
+			sb.WriteString(") has failed")
+			if sm := tj.Result.GetBuildbucket().GetSummaryMarkdown(); sm != "" {
+				sb.WriteString(" with summary:\n")
+				sb.WriteString("```\n")
+				sb.WriteString(sm)
+				sb.WriteString("\n```")
 			}
 		}
 		return sb.String()
 	default:
 		var sb strings.Builder
 		sb.WriteString("Failed Tryjobs:")
+		// restrict the result visibility if any tryjob has restricted result
+		// visibility
+		var restricted bool
 		for _, tj := range tryjobs {
-			restricted := tj.Definition.GetResultVisibility() == cfgpb.CommentLevel_COMMENT_LEVEL_RESTRICTED
-			sb.WriteString("\n* ")
-			if !restricted {
-				sb.WriteString("`")
-				sb.WriteString(getBuilderName(tj.Definition, tj.Result))
-				sb.WriteString("`: ")
+			if tj.Definition.GetResultVisibility() == cfgpb.CommentLevel_COMMENT_LEVEL_RESTRICTED {
+				restricted = true
+				break
 			}
-			sb.WriteString(tj.ExternalID.MustURL())
-			if sm := tj.Result.GetBuildbucket().GetSummaryMarkdown(); sm != "" && !restricted {
-				for _, line := range strings.Split(sm, "\n") {
-					sb.WriteString("\n\t") // indent.
-					sb.WriteString(line)
+		}
+		for _, tj := range tryjobs {
+			sb.WriteString("\n* ")
+			if restricted {
+				sb.WriteString(tj.ExternalID.MustURL())
+			} else {
+				sb.WriteString("[")
+				sb.WriteString(getBuilderName(tj.Definition, tj.Result))
+				sb.WriteString("](")
+				sb.WriteString(tj.ExternalID.MustURL())
+				sb.WriteString(")")
+				if sm := tj.Result.GetBuildbucket().GetSummaryMarkdown(); sm != "" {
+					sb.WriteString(". Summary:\n")
+					sb.WriteString("```\n")
+					sb.WriteString(sm)
+					sb.WriteString("\n```")
 				}
 			}
 		}
