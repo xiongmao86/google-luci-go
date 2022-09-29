@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29486c40_8774ee8a",
+        "filename": "buildbucket/appengine/internal/metrics/task_events.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-29T03:07:29Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 63
+      },
+      "revId": "d750edb86bb679e78ee874842be5484c2c6c2419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9cf07f1_5d0726e0",
+        "filename": "buildbucket/appengine/internal/metrics/task_events.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-29T03:07:29Z",
+      "side": 1,
+      "message": "unnecessary, as this function doesn\u0027t update both v1 metrics.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 6
+      },
+      "revId": "d750edb86bb679e78ee874842be5484c2c6c2419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2296937_ff35a685",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-29T03:07:29Z",
+      "side": 1,
+      "message": "what do you mean \"prod\" in this context? What if the service was cr-buildbucket-dev?\n\nAlso, can you add this metric in the CL that adds logic to report values into the metric? This CL only implements logic for tasks/{started,completed}. I cannot justify whether the descriptions and field designs are correct w/o looking at the business logic of metric population.",
+      "range": {
+        "startLine": 131,
+        "startChar": 30,
+        "endLine": 131,
+        "endChar": 34
+      },
+      "revId": "d750edb86bb679e78ee874842be5484c2c6c2419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83727ed3_0ffe97c0",
+        "filename": "buildbucket/appengine/internal/metrics/v2.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-29T03:07:29Z",
+      "side": 1,
+      "message": "same. please remove them from this CL, and add them in the CL with the logic of metric population.",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 4
+      },
+      "revId": "d750edb86bb679e78ee874842be5484c2c6c2419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa25833d_25ef8e30",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-29T03:07:29Z",
+      "side": 1,
+      "message": "could you elaborate what \"here\" means in this context?",
+      "range": {
+        "startLine": 73,
+        "startChar": 42,
+        "endLine": 73,
+        "endChar": 46
+      },
+      "revId": "d750edb86bb679e78ee874842be5484c2c6c2419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bdd9650_22cf3510",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-29T03:07:29Z",
+      "side": 1,
+      "message": "unnecessary; STATUS_UNSPECIFIED is defined as 0 intentionally to match, if status was uninitialized.",
+      "range": {
+        "startLine": 91,
+        "startChar": 3,
+        "endLine": 91,
+        "endChar": 40
+      },
+      "revId": "d750edb86bb679e78ee874842be5484c2c6c2419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81981b74_02660a6e",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-29T03:07:29Z",
+      "side": 1,
+      "message": "This transaction is unnecessary\n- The ID(key) of a build never changes, once it is created\n- datastore.KeyForObj() is to extract the key from a given object. It doesn\u0027t matter if the object is the latest snapshot of the build.\n- model.BuildInfra{} just needs the key from the build.\n\nHence, it\u0027s not necessary to call L109 and L124 transactionally. Even for the usage at L132 and L135, it\u0027s not safe to pass b.\n\n1) L132, it\u0027s already out of the transaction. Whether running getBuild() and L124 within the same transaction or not doesn\u0027t make a difference to L135.\n2) model.Build{} sets various fields by parsing the field values of b.Proto in model.Build.Save(). This code doesn\u0027t save b. Hence, the field values of b is out of sync to the field values of b.Proto, when b is passed to L132 and L135.\n\nAs a result, functions shouldn\u0027t use any field values of b other than b.ID and b.Proto. It\u0027s not safe to pass b to other functions. It\u0027s ok for the current implementation, but can be silently broken if, later, the code of the metric function changes.",
+      "range": {
+        "startLine": 108,
+        "startChar": 10,
+        "endLine": 108,
+        "endChar": 36
+      },
+      "revId": "d750edb86bb679e78ee874842be5484c2c6c2419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67df0ec0_71830f17",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-29T03:07:29Z",
+      "side": 1,
+      "message": "I feel like this should have included b. Then, it makes sense to call getBuild() and L124 transactionally, and it\u0027d be safe to pass b to metrics.Task{Started,Completed}().\n\nIf there is a chance that `b.Proto !\u003d build`, then why doesn\u0027t this update b? If this only updates model.BuildInfra{} with build.Infra, then b.Proto will be out of sync to the associated BuildInfra{}.",
+      "range": {
+        "startLine": 123,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 32
+      },
+      "revId": "d750edb86bb679e78ee874842be5484c2c6c2419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9110bc2b_2b79ba45",
+        "filename": "buildbucket/appengine/rpc/update_build_task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-29T03:07:29Z",
+      "side": 1,
+      "message": "This is not safe, because many fields are out of sync to b.Proto. If metrics.Task{Started,Completed} should only use values under b.Proto, this should just pass b.Proto to the functions directly.\n\nb.Experiemnts is a kinda weird field. It\u0027s given at the time of a build creation, and never changes during the life of the build, afaik.",
+      "range": {
+        "startLine": 135,
+        "startChar": 27,
+        "endLine": 135,
+        "endChar": 29
+      },
+      "revId": "d750edb86bb679e78ee874842be5484c2c6c2419",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
