@@ -16,6 +16,144 @@
       "message": "Please take another look. thanks",
       "revId": "54c3bdeac66e402a931155c3a3dc70b993bb051f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e6af5c6_33003809",
+        "filename": "cv/api/listener/gen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-29T18:57:50Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "54c3bdeac66e402a931155c3a3dc70b993bb051f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21796ede_80d42a1f",
+        "filename": "cv/api/listener/gen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-29T18:57:50Z",
+      "side": 1,
+      "message": "very cool!",
+      "range": {
+        "startLine": 18,
+        "startChar": 21,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "54c3bdeac66e402a931155c3a3dc70b993bb051f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a87c75_d398ed09",
+        "filename": "cv/api/listener/settings.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-29T18:57:50Z",
+      "side": 1,
+      "message": "I think we should specify whether fully qualified subscription ID is required or not here i.e. \"projects/$Project/subscriptions/$sub_id\".",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 26
+      },
+      "revId": "54c3bdeac66e402a931155c3a3dc70b993bb051f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2ab125d_d5cfc895",
+        "filename": "cv/api/listener/settings.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-29T18:57:50Z",
+      "side": 1,
+      "message": "the config validation",
+      "range": {
+        "startLine": 61,
+        "startChar": 20,
+        "endLine": 61,
+        "endChar": 39
+      },
+      "revId": "54c3bdeac66e402a931155c3a3dc70b993bb051f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bce72c99_ffe21aab",
+        "filename": "cv/api/listener/settings.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-29T18:57:50Z",
+      "side": 1,
+      "message": "1. rename to `enabled_projects` to emphasize this is the projects that have enabled pubsub.\n2. consider use project_regexps. This will be very useful for milestone projects when they are launched, because in the config you can just specify \"chromium(-m\\d+)?\" so that we don\u0027t need to modify this config everytime a new milestone project launches.",
+      "range": {
+        "startLine": 72,
+        "startChar": 18,
+        "endLine": 72,
+        "endChar": 31
+      },
+      "revId": "54c3bdeac66e402a931155c3a3dc70b993bb051f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381829d9_7a2d1fee",
+        "filename": "cv/internal/configs/validation/service.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-29T18:57:50Z",
+      "side": 1,
+      "message": "add a TODO to load all Project Configs and ensure that for each enabled LUCI Project, all watched Gerrit hosts must be present in gerrit_subscriptions.",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "54c3bdeac66e402a931155c3a3dc70b993bb051f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

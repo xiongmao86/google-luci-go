@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b7b5579_b52be677",
+        "filename": "cv/api/listener/gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-29T18:57:50Z",
+      "side": 1,
+      "message": "Let me step back a bit. Are we expecting our user customer to tune this config or it\u0027s only gonna be us? If it\u0027s the latter, I don\u0027t thinks we want to expose this config in the public api package. The GCE provider example is different because the config is modified by all our customer[1]. I prefer putting it into cv/internal because this setting is internal to CV and we don\u0027t want anyone except for us to tune it. I\u0027m also okay with a separate packages. like `go.chromium.org/cv/settings`\n\n\n[1]: https://chrome-internal.googlesource.com/infradata/config/+/d24c2ec06ca7a4fcf5d0e5309d9b813281a5ca99/configs/gce-provider/vms.cfg",
+      "parentUuid": "068c4e69_f5295ce0",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 15,
+        "endChar": 57
+      },
+      "revId": "80150e44a8b69381265d4373587737fd6512abbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5259b4db_a7b07335",
         "filename": "cv/api/listener/settings.proto",
         "patchSetId": 2
