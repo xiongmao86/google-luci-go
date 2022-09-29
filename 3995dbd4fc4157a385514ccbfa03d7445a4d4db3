@@ -137,6 +137,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1309183e_7f603d77",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/acl.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-29T22:36:33Z",
+      "side": 1,
+      "message": "Yeah. Set `realms_role \u003d None` and change https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/starlark/stdlib/internal/luci/lib/acl.star;l\u003d250?q\u003d_binding_dicts\u0026ss\u003dchromium to skip None:\n\n```\nrole \u003d e.role.realms_role\nif not role:\n  continue\n```",
+      "parentUuid": "4328d3e5_87a62f1d",
+      "revId": "3995dbd4fc4157a385514ccbfa03d7445a4d4db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2ea71f0_d6336173",
