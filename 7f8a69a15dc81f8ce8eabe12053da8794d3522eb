@@ -33,6 +33,24 @@
       "message": "lgtm if it works\nyou can check if the tarball can be built and what ends up inside using:\n\n```\ncd build/gae\ncloudbuildhelper stage luci-bisection -output-tarball out.tar.gz \n```\n\n(see https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/gae/#building-tarballs-locally)\n\nIn particular I\u0027m worried it may have extra frontend stuff that is not actually needed for deployment (like maybe node_modules).",
       "revId": "7f8a69a15dc81f8ce8eabe12053da8794d3522eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b5583e9_63bdf82d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-09-29T01:10:32Z",
+      "side": 1,
+      "message": "When I run `cloudbuildhelper stage luci-bisection.yaml -output-tarball out.tar.gz`, the tarball is built. There is no `node_modules` directory in the resulting tarball; `node_modules` has been specified in `bisection/.gcloudignore`.",
+      "parentUuid": "3c79f1aa_393c1716",
+      "revId": "7f8a69a15dc81f8ce8eabe12053da8794d3522eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
