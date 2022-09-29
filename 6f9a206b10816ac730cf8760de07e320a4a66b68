@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d819475_6523e996",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-29T03:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b996a2bc_fedfe560",
+      "revId": "6f9a206b10816ac730cf8760de07e320a4a66b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f596036_3fcbc3c0",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7d8fd4_ee0cb9c8",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-29T03:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f596036_3fcbc3c0",
+      "revId": "6f9a206b10816ac730cf8760de07e320a4a66b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4867a99_90e63356",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-09-28T23:49:11Z",
       "side": 1,
       "message": "I\u0027d also set up these vars:\n```\ncurrentIdentity :\u003d auth.CurrentIdentity(ctx)\nnow :\u003d clock.Now(ctx).UTC()\n```\n\nand then you can use them in all 3 loops below instead of recalculating each time.",
+      "revId": "6f9a206b10816ac730cf8760de07e320a4a66b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d1995ef_9303028f",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 1004,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-29T03:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4867a99_90e63356",
       "revId": "6f9a206b10816ac730cf8760de07e320a4a66b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +142,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff6fb07b_39b1114c",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-29T03:38:01Z",
+      "side": 1,
+      "message": "Done. I\u0027m unsure about the making multiple changes one, since the deleted list still shows up in the history. For delete I just checked that the task was there and the revision was updated correctly. I\u0027m not sure if I\u0027m being too redundant checking it for all of them except for delete.",
+      "parentUuid": "a3a44d44_b0bb9e0e",
+      "revId": "6f9a206b10816ac730cf8760de07e320a4a66b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9143437d_956d3cef",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 1121,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-29T03:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c370fb46_918b2fcd",
+      "revId": "6f9a206b10816ac730cf8760de07e320a4a66b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11d4ac9c_9bdefdeb",
         "filename": "auth_service/impl/model/model_test.go",
         "patchSetId": 21
@@ -99,6 +189,24 @@
       "writtenOn": "2022-09-28T23:49:11Z",
       "side": 1,
       "message": "this test looks like a subset of the above one (it\u0027s a create + delete while the above is a create + update + delete), I\u0027d just delete this test case",
+      "revId": "6f9a206b10816ac730cf8760de07e320a4a66b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "282b6c42_423e5ea6",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 1282,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-29T03:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11d4ac9c_9bdefdeb",
       "revId": "6f9a206b10816ac730cf8760de07e320a4a66b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -116,6 +224,24 @@
       "writtenOn": "2022-09-28T23:49:11Z",
       "side": 1,
       "message": "nit: you can reorder the rest of these now and remove blank lines",
+      "revId": "6f9a206b10816ac730cf8760de07e320a4a66b68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6daae0f5_08ed1fe2",
+        "filename": "auth_service/services/backend/main.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-09-29T03:38:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5b1ab6d_805d965d",
       "revId": "6f9a206b10816ac730cf8760de07e320a4a66b68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
