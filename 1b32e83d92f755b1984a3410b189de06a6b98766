@@ -69,6 +69,24 @@
       "parentUuid": "6fbfc479_ad72ae75",
       "revId": "1b32e83d92f755b1984a3410b189de06a6b98766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34a04d30_b0ee1c8d",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-29T03:44:15Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "1b9da5b2_ab86bb19",
+      "revId": "1b32e83d92f755b1984a3410b189de06a6b98766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
