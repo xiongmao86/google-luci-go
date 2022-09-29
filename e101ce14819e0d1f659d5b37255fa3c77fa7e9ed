@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c2a4120_6ad8c86b",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-29T23:41:13Z",
+      "side": 0,
+      "message": "This change should be in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3906602",
+      "revId": "e101ce14819e0d1f659d5b37255fa3c77fa7e9ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
