@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e052730d_df5b40ac",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/acl.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-29T21:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74f08996_f69d55c2",
+      "range": {
+        "startLine": 365,
+        "startChar": 6,
+        "endLine": 365,
+        "endChar": 40
+      },
+      "revId": "3995dbd4fc4157a385514ccbfa03d7445a4d4db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f563db5e_0bd2834a",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-09-28T22:20:55Z",
       "side": 1,
       "message": "I believe you will need to register new role [here](https://chromium.googlesource.com/infra/luci/luci-py/+/HEAD/appengine/auth_service/realms/permissions.py#311). @vadimsh@chromium.org Is there anything else needed for this new role?",
+      "revId": "3995dbd4fc4157a385514ccbfa03d7445a4d4db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0482b795_a29beabe",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/acl.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-29T21:16:52Z",
+      "side": 1,
+      "message": "Like [this](https://crrev.com/c/3926018)?",
+      "parentUuid": "f563db5e_0bd2834a",
       "revId": "3995dbd4fc4157a385514ccbfa03d7445a4d4db3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +119,54 @@
       "writtenOn": "2022-09-28T22:20:55Z",
       "side": 1,
       "message": "MODE_NEW_PATCHSET_RUN",
+      "range": {
+        "startLine": 301,
+        "startChar": 12,
+        "endLine": 301,
+        "endChar": 36
+      },
+      "revId": "3995dbd4fc4157a385514ccbfa03d7445a4d4db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec47115_d97cdd57",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-29T21:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2ea71f0_d6336173",
+      "range": {
+        "startLine": 301,
+        "startChar": 37,
+        "endLine": 301,
+        "endChar": 40
+      },
+      "revId": "3995dbd4fc4157a385514ccbfa03d7445a4d4db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea1522e_4fde3749",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-29T21:16:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fa148ef_ca8383c7",
       "range": {
         "startLine": 301,
         "startChar": 12,
