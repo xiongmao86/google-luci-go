@@ -20,6 +20,7 @@ import (
 	"go.chromium.org/luci/config/validation"
 
 	migrationpb "go.chromium.org/luci/cv/api/migration"
+	listenerpb "go.chromium.org/luci/cv/settings/listener"
 )
 
 // validateMigrationSettings validates a migration-settings file.
@@ -50,6 +51,19 @@ func validateMigrationSettings(ctx *validation.Context, configSet, path string, 
 		validateRegexp(ctx, "project_regexp", u.GetProjectRegexp())
 		validateRegexp(ctx, "project_regexp_exclude", u.GetProjectRegexpExclude())
 		ctx.Exit()
+	}
+	return nil
+}
+
+// validateListenerSettings validates a listener-settings file.
+func validateListenerSettings(ctx *validation.Context, configSet, path string, content []byte) error {
+	ctx.SetFile(path)
+	cfg := listenerpb.Settings{}
+	if err := prototext.Unmarshal(content, &cfg); err != nil {
+		ctx.Error(err)
+	} else if err := cfg.Validate(); err != nil {
+		// TODO(crbug.com/1369189): enter context for the proto field path.
+		ctx.Error(err)
 	}
 	return nil
 }
