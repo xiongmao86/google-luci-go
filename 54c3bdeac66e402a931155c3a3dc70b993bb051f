@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ccf81a39_dfd53f09",
+        "filename": "cv/api/listener/gen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-29T22:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e6af5c6_33003809",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "54c3bdeac66e402a931155c3a3dc70b993bb051f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "21796ede_80d42a1f",
         "filename": "cv/api/listener/gen.go",
         "patchSetId": 6
@@ -87,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adf73d7b_c12223fe",
+        "filename": "cv/api/listener/settings.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-29T22:55:53Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "11a87c75_d398ed09",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 26
+      },
+      "revId": "54c3bdeac66e402a931155c3a3dc70b993bb051f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2ab125d_d5cfc895",
@@ -100,6 +148,30 @@
       "writtenOn": "2022-09-29T18:57:50Z",
       "side": 1,
       "message": "the config validation",
+      "range": {
+        "startLine": 61,
+        "startChar": 20,
+        "endLine": 61,
+        "endChar": 39
+      },
+      "revId": "54c3bdeac66e402a931155c3a3dc70b993bb051f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14a2f354_ede34807",
+        "filename": "cv/api/listener/settings.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-29T22:55:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2ab125d_d5cfc895",
       "range": {
         "startLine": 61,
         "startChar": 20,
@@ -133,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66ef77c_efa34f30",
+        "filename": "cv/api/listener/settings.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-29T22:55:53Z",
+      "side": 1,
+      "message": "done with `project_regexps`.",
+      "parentUuid": "bce72c99_ffe21aab",
+      "range": {
+        "startLine": 72,
+        "startChar": 18,
+        "endLine": 72,
+        "endChar": 31
+      },
+      "revId": "54c3bdeac66e402a931155c3a3dc70b993bb051f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "381829d9_7a2d1fee",
@@ -146,6 +242,30 @@
       "writtenOn": "2022-09-29T18:57:50Z",
       "side": 1,
       "message": "add a TODO to load all Project Configs and ensure that for each enabled LUCI Project, all watched Gerrit hosts must be present in gerrit_subscriptions.",
+      "range": {
+        "startLine": 67,
+        "startChar": 1,
+        "endLine": 67,
+        "endChar": 2
+      },
+      "revId": "54c3bdeac66e402a931155c3a3dc70b993bb051f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "974912be_d6c841e0",
+        "filename": "cv/internal/configs/validation/service.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-29T22:55:53Z",
+      "side": 1,
+      "message": "added in validation/project.go",
+      "parentUuid": "381829d9_7a2d1fee",
       "range": {
         "startLine": 67,
         "startChar": 1,
