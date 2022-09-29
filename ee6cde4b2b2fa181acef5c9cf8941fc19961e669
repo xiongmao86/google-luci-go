@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "372afb12_7dbe91b8",
+        "filename": "cv/internal/configs/validation/service.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-29T23:54:21Z",
+      "side": 1,
+      "message": "nit: This is a perfect solution if `validateListenerSettings` is as simple as the current implementation. However, once the TODO later is implemented, I\u0027m a bit afraid that the code might unexpectedly access the `err` variable that will live throughout the lifetime of the function.\n\nI think it\u0027s considered as the best practice to minimize the scope of a variable and I still like you previous solution better.\n\n```\nif err :\u003d prototext.Unmarshal(content, \u0026cfg); err !\u003d nil {\n  ctx.Error(err)\n  return nil\n}\n\nif err :\u003d cfg.Validate(); err !\u003d nil {\n  ctx.Error(err)\n  return nil \n}\n\nvalidate dup subscription\n```\n\nAlternatively, I would do\n\n```\ncapture :\u003d func (e error) error {\n  if e !\u003d nil {\n    ctx.Error(err)\n  }\n  return e\n}\n\nswitch {\ncase capture(prototext.Unmarshal(content, \u0026cfg)) !\u003d nil:\n  return nil\ncase capture(cfg.Validate()) !\u003d nil:\n  return nil\ndefault:\n  //...\n}\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "ee6cde4b2b2fa181acef5c9cf8941fc19961e669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
