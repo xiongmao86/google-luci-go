@@ -138,11 +138,20 @@ func (impl *Impl) onCompletedExecuteTryjobs(ctx context.Context, rs *state.RunSt
 
 	if run.IsEnded(runStatus) {
 		var meta reviewInputMeta
+		var whoms gerrit.Whoms
 		if msg != "" && attentionReason != "" {
+			switch rs.Mode {
+			case run.NewPatchsetRun:
+				whoms = gerrit.Whoms{gerrit.Owner, gerrit.PSUploader}
+			case run.DryRun, run.FullRun, run.QuickDryRun:
+				whoms = gerrit.Whoms{gerrit.Owner, gerrit.CQVoters}
+			default:
+				panic(fmt.Errorf("unsupported run mode: %s", rs.Mode))
+			}
 			meta = reviewInputMeta{
 				message:        msg,
-				notify:         gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
-				addToAttention: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
+				notify:         whoms,
+				addToAttention: whoms,
 				reason:         attentionReason,
 			}
 		}
