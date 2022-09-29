@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "646b8e07_09a8ab8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-29T23:56:26Z",
+      "side": 1,
+      "message": "For the presubmit error, I think the check is quite simple that we can easily validate it in our validation logic to workaround the presubmit error.",
+      "revId": "ee6cde4b2b2fa181acef5c9cf8941fc19961e669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "372afb12_7dbe91b8",
