@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14f6362_67e3ae5f",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-29T22:18:28Z",
+      "side": 1,
+      "message": "nit: use switch instead.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 2
+      },
+      "revId": "dc0c7161f67b51b1d168728f09b9fe6ace848415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
