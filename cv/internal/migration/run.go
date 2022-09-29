@@ -30,11 +30,12 @@ import (
 	migrationpb "go.chromium.org/luci/cv/api/migration"
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	"go.chromium.org/luci/cv/internal/run"
 )
 
-func fetchActiveRuns(ctx context.Context, project string) ([]*migrationpb.ActiveRun, error) {
+func fetchActiveRunsForMigration(ctx context.Context, project string) ([]*migrationpb.ActiveRun, error) {
 	runs, _, err := run.ProjectQueryBuilder{Project: project, Status: run.Status_RUNNING}.LoadRuns(ctx)
 	switch {
 	case err != nil:
@@ -207,6 +208,8 @@ func saveVerifiedCQDRun(ctx context.Context, req *migrationpb.ReportVerifiedRunR
 //  * Run has associated VerifiedCQDRun
 //  * Run has been scheduled to cancel the Run trigger
 //  * Run uses LUCI CV to execute tryjobs
+//  * Run is triggered by the upload of a new patchset (as opposed to based on
+//    a CQ +1/+2 vote).
 //
 // Modifies the Runs slice in place, but also returns it for readability.
 func pruneInactiveRuns(ctx context.Context, in []*run.Run) ([]*run.Run, error) {
@@ -215,6 +218,15 @@ func pruneInactiveRuns(ctx context.Context, in []*run.Run) ([]*run.Run, error) {
 	// filter out Runs using CV to execute tryjob or w/ CancelTrigger long ops,
 	// so that CQD won't process those Runs.
 	for _, r := range in {
+		if r.Mode == run.NewPatchsetRun {
+			// TODO(robertocn): Remove this when a proper testing mechanism is
+			// written for CVTryjobExecutor.
+			//
+			// Currently, tests use CQD logic to simulate completion of NP Runs.
+			if !cvtesting.IsTestingContext(ctx) {
+				continue
+			}
+		}
 		if r.UseCVTryjobExecutor {
 			continue
 		}
