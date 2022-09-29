@@ -476,6 +476,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48ff7d18_b7033fea",
+        "filename": "auth/loginsessionspb/service.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-29T21:29:24Z",
+      "side": 1,
+      "message": "We\u0027ll check Sec-Fetch-Site header on the server side to forbid cross-origin calls (note that pRPC CORS policy is global to the server and may be too permissive, so checking Sec-Fetch-Site is a safer approach).",
+      "parentUuid": "948204c0_01e7cdc9",
+      "range": {
+        "startLine": 28,
+        "startChar": 25,
+        "endLine": 28,
+        "endChar": 43
+      },
+      "revId": "6477cc387446661009619e7940efc1d70f905f33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4450458f_d3c307df",
