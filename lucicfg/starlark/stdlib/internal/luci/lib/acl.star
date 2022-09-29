@@ -361,6 +361,18 @@ acl = struct(
         groups_only = True,
         realms_role = "role/cq.dryRunner",
     ),
+
+    # Having CV automatically run certain tryjobs (e.g. static analyzers) when
+    # a member uploads a new patchset to a CL monitored by CV and the feature
+    # is enabled.
+    #
+    # DocTags:
+    #  cq_role, groups_only.
+    CQ_NEW_PATCHSET_RUN_TRIGGERER = _role(
+        "CQ_NEW_PATCHSET_RUN_TRIGGERER",
+        groups_only = True,
+        realms_role = "role/cq.newPatchsetRunTriggerer",
+    ),
 )
 
 aclimpl = struct(
