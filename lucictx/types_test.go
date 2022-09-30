@@ -60,11 +60,31 @@ func TestPredefinedTypes(t *testing.T) {
 		Convey("swarming", func() {
 			So(GetSwarming(c), ShouldBeNil)
 
-			c = SetSwarming(c, &Swarming{SecretBytes: []byte("foo")})
+			s := &Swarming{
+				SecretBytes: []byte("foo"),
+				Task: &Task{
+					Server: "https://backend.appspot.com",
+					TaskId: "task_id",
+					BotId:  "bot_id",
+					BotDimensions: []string{
+						"k1:v1",
+					},
+				},
+			}
+			c = SetSwarming(c, s)
 			data, _ := getCurrent(c).sections["swarming"]
-			So(string(*data), ShouldEqual, `{"secret_bytes":"Zm9v"}`)
-
-			So(GetSwarming(c), ShouldResembleProto, &Swarming{SecretBytes: []byte("foo")})
+			var v interface{}
+			So(json.Unmarshal(*data, &v), ShouldBeNil)
+			So(v, ShouldResemble, map[string]interface{}{
+				"secret_bytes": "Zm9v",
+				"task": map[string]interface{}{
+					"server":         "https://backend.appspot.com",
+					"task_id":        "task_id",
+					"bot_id":         "bot_id",
+					"bot_dimensions": []interface{}{"k1:v1"},
+				},
+			})
+			So(GetSwarming(c), ShouldResembleProto, s)
 		})
 
 		Convey("resultdb", func() {
