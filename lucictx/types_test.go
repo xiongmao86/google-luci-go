@@ -112,6 +112,14 @@ func TestPredefinedTypes(t *testing.T) {
 			b := &Buildbucket{
 				Hostname:           "hostname",
 				ScheduleBuildToken: "a token",
+				Backend: &Backend{
+					Server: "https://backend.appspot.com",
+					TaskId: "task_id",
+					BotId:  "bot_id",
+					BotDimensions: []string{
+						"k1:v1",
+					},
+				},
 			}
 			c = SetBuildbucket(c, b)
 			data, _ := getCurrent(c).sections["buildbucket"]
@@ -120,6 +128,12 @@ func TestPredefinedTypes(t *testing.T) {
 			So(v, ShouldResemble, map[string]interface{}{
 				"hostname":             "hostname",
 				"schedule_build_token": "a token",
+				"backend": map[string]interface{}{
+					"server":         "https://backend.appspot.com",
+					"task_id":        "task_id",
+					"bot_id":         "bot_id",
+					"bot_dimensions": []interface{}{"k1:v1"},
+				},
 			})
 			So(GetBuildbucket(c), ShouldResembleProto, b)
 		})

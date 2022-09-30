@@ -172,4 +172,26 @@ message Buildbucket {
 
   // Token to use to schedule child builds for this build.
   string schedule_build_token = 2 [json_name = "schedule_build_token"];
+
+  // Information about the backend task running the build.
+  Backend backend = 3 [json_name = "backend"];
 }
+
+// Backend is a struct that contains the information relates to the buildbucket
+// backend task of a build.
+message Backend {
+  // Buildbucket backend server.
+  // E.g. https://chromium-swarm.appspot.com.
+  string server = 1 [json_name = "server"];
+
+  // ID of the Buildbucket backend task.
+  string task_id = 2 [json_name = "task_id"];
+
+  // ID of the bot runs the Buildbucket backend task.
+  string bot_id = 3 [json_name = "bot_id"];
+
+  // Dimensions of the bot runs the Buildbucket backend task.
+  // Each element is a string in the format of "<key>:<value>".
+  repeated string bot_dimensions = 4 [json_name = "bot_dimensions"];
+}
+
