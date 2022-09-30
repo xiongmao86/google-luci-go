@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3716bf20_b0f1ca1c",
+        "filename": "bisection/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-09-30T02:58:22Z",
+      "side": 1,
+      "message": "I\u0027d recommend to use `promote.py` script instead:\n\n```\ncd infradata/gae\n./scripts/promote.py luci-bisection --canary --stable --commit\ngit cl upload\n```\n\nIt would generate commits like this: https://chrome-internal.googlesource.com/infradata/gae/+/ebcf71a3a60378e41ab1c4701ed2257c8d7b4af4",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 30
+      },
+      "revId": "04865c7fbdb05ef166387370404534d7a1ba08c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
