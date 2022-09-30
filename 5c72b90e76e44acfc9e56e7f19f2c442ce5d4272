@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "5c72b90e76e44acfc9e56e7f19f2c442ce5d4272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15f33423_3ebedec0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-30T00:12:19Z",
+      "side": 1,
+      "message": "I\u0027m curious what made you look into the import order in main.go",
+      "revId": "5c72b90e76e44acfc9e56e7f19f2c442ce5d4272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
