@@ -25,7 +25,7 @@
 // Example usage:
 // go run main.go \
 //  -sql='UPDATE TestResults SET <Something> WHERE <Something Else>' \
-//  -project=chops-weetbix-dev -instance=dev -database=chops-weetbix-dev
+//  -project=luci-analysis-dev -instance=dev -database=luci-analysis-dev
 package main
 
 import (
@@ -58,7 +58,7 @@ type flags struct {
 func parseFlags() (*flags, error) {
 	var f flags
 	flag.StringVar(&f.sql, "sql", "", "SQL Statement to run. This must satisfy the requirements of a parititoned DML statement: https://cloud.google.com/spanner/docs/dml-partitioned")
-	flag.StringVar(&f.project, "project", "", "GCP Project, e.g. luci-resultdb or chops-weetbix.")
+	flag.StringVar(&f.project, "project", "", "GCP Project, e.g. luci-resultdb or luci-analysis.")
 	flag.StringVar(&f.instance, "instance", "", "The Spanner instance name, e.g. dev or prod.")
 	flag.StringVar(&f.database, "database", "", "The Spanner database name.")
 	flag.Parse()
