@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "958bc705_b76a1e0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-30T04:56:51Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "2f0cf0809ee82f649c07078358cce43196283b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec969bcf_cb144305",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-30T04:56:51Z",
+      "side": 1,
+      "message": "This is the real fix.",
+      "revId": "2f0cf0809ee82f649c07078358cce43196283b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
