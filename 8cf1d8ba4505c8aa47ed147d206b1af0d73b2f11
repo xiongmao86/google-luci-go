@@ -1,0 +1,172 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c8a933f_6b08064a",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-30T21:19:40Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "cd262cb1_5d732120",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "8cf1d8ba4505c8aa47ed147d206b1af0d73b2f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32b77b91_6cffdc72",
+        "filename": "cv/internal/gerrit/listener/listener_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-30T21:19:40Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "74c4b0c6_13d37d70",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "8cf1d8ba4505c8aa47ed147d206b1af0d73b2f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f56a4383_940e86c3",
+        "filename": "cv/internal/gerrit/listener/listener_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-30T21:19:40Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "b76e1e12_ae9b5763",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "8cf1d8ba4505c8aa47ed147d206b1af0d73b2f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee71832_cca06b1a",
+        "filename": "cv/internal/gerrit/listener/listener_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-30T21:19:40Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "59615784_d809191f",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 0
+      },
+      "revId": "8cf1d8ba4505c8aa47ed147d206b1af0d73b2f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fccba42f_14854b54",
+        "filename": "cv/internal/gerrit/listener/listener_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-30T21:19:40Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "e8d1fdfa_8df48d91",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "8cf1d8ba4505c8aa47ed147d206b1af0d73b2f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d11e046_6b8fe03d",
+        "filename": "cv/internal/gerrit/listener/subscriber_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-30T21:19:40Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "e2b859c5_3f0b8b27",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 0
+      },
+      "revId": "8cf1d8ba4505c8aa47ed147d206b1af0d73b2f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "326ecf57_d8f4f984",
+        "filename": "cv/internal/gerrit/listener/subscriber_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-30T21:19:40Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "a60c875f_bfcec94a",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "8cf1d8ba4505c8aa47ed147d206b1af0d73b2f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
