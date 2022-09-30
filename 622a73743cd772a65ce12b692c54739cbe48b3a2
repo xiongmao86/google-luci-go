@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "622a73743cd772a65ce12b692c54739cbe48b3a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11f5064f_2f29e028",
+        "filename": "lucictx/sections.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-30T22:40:21Z",
+      "side": 1,
+      "message": "I would emphasize that it\u0027s for the current task I think",
+      "range": {
+        "startLine": 56,
+        "startChar": 62,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "622a73743cd772a65ce12b692c54739cbe48b3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e935df7_c8f44f69",
+        "filename": "lucictx/sections.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-30T22:40:21Z",
+      "side": 1,
+      "message": "I guess this needs the https:// to allow for loopback something? Otherwise it could just be the hostname",
+      "range": {
+        "startLine": 59,
+        "startChar": 10,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "622a73743cd772a65ce12b692c54739cbe48b3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af85c268_506d9cfc",
+        "filename": "lucictx/sections.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-09-30T22:40:21Z",
+      "side": 1,
+      "message": "is currently running this task",
+      "range": {
+        "startLine": 68,
+        "startChar": 27,
+        "endLine": 68,
+        "endChar": 31
+      },
+      "revId": "622a73743cd772a65ce12b692c54739cbe48b3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
