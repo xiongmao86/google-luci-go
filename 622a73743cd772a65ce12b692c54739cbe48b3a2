@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a49386e_a49d83e4",
+        "filename": "lucictx/sections.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-30T22:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11f5064f_2f29e028",
+      "range": {
+        "startLine": 56,
+        "startChar": 62,
+        "endLine": 56,
+        "endChar": 63
+      },
+      "revId": "622a73743cd772a65ce12b692c54739cbe48b3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e935df7_c8f44f69",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b651657d_acb8914b",
+        "filename": "lucictx/sections.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-30T22:57:13Z",
+      "side": 1,
+      "message": "This is to replace the SWARMING_SERVER magic env var, which has \"https://\". But I agree it\u0027s not necessary.\n\n(Some code may need to change if we remove it though, like https://source.chromium.org/chromium/chromium/tools/build/+/main:recipes/recipe_modules/flaky_reproducer/api.py;l\u003d478 . But still, it\u0027s not a big deal)",
+      "parentUuid": "1e935df7_c8f44f69",
+      "range": {
+        "startLine": 59,
+        "startChar": 10,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "622a73743cd772a65ce12b692c54739cbe48b3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af85c268_506d9cfc",
@@ -77,6 +125,30 @@
       "writtenOn": "2022-09-30T22:40:21Z",
       "side": 1,
       "message": "is currently running this task",
+      "range": {
+        "startLine": 68,
+        "startChar": 27,
+        "endLine": 68,
+        "endChar": 31
+      },
+      "revId": "622a73743cd772a65ce12b692c54739cbe48b3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a60346a8_c3ba8b04",
+        "filename": "lucictx/sections.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-09-30T22:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af85c268_506d9cfc",
       "range": {
         "startLine": 68,
         "startChar": 27,
