@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "611e6c0c_1c0736f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-30T04:32:54Z",
+      "side": 1,
+      "message": "Maybe update the proto to specify maximum rule length as well?",
+      "revId": "a33296d4bf322cd79f44e4065f10624bbe8bee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c310779_75c0f141",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-09-30T04:32:54Z",
+      "side": 1,
+      "message": "ruleDefinitionTooLongMessage",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 24
+      },
+      "revId": "a33296d4bf322cd79f44e4065f10624bbe8bee58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
