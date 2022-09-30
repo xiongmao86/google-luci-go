@@ -31,8 +31,10 @@ import (
 	"go.chromium.org/luci/server/analytics"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/openid"
+	"go.chromium.org/luci/server/cron"
 	"go.chromium.org/luci/server/encryptedcookies"
 	"go.chromium.org/luci/server/gaeemulation"
+	"go.chromium.org/luci/server/loginsessions"
 	"go.chromium.org/luci/server/mailer"
 	"go.chromium.org/luci/server/module"
 	"go.chromium.org/luci/server/redisconn"
@@ -58,6 +60,8 @@ func main() {
 		secrets.NewModuleFromFlags(),
 		tq.NewModuleFromFlags(),
 		analytics.NewModuleFromFlags(),
+		loginsessions.NewModuleFromFlags(),
+		cron.NewModuleFromFlags(),
 	}
 
 	server.Main(nil, modules, func(srv *server.Server) error {
