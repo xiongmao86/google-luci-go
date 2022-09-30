@@ -22,6 +22,30 @@
       },
       "revId": "dc0c7161f67b51b1d168728f09b9fe6ace848415",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23759502_81b0fe91",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-09-30T18:29:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b14f6362_67e3ae5f",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 2
+      },
+      "revId": "dc0c7161f67b51b1d168728f09b9fe6ace848415",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
