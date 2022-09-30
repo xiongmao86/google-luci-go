@@ -43,6 +43,16 @@ describe('Test AnalysisOverview component', () => {
       );
     });
 
+    // check the timestamp cells are displayed
+    const timestampFields = ['created time', 'end time'];
+    timestampFields.forEach((field) => {
+      const fieldLabel = screen.getByText(new RegExp(`^(${field})$`, 'i'));
+      expect(fieldLabel).toBeInTheDocument();
+      // just check the timestamp cell is not empty; the actual value will
+      // depend on timezone
+      expect(fieldLabel.nextSibling?.textContent).not.toBe('');
+    });
+
     // check the builder is displayed correctly
     expect(mockAnalysis.builder).not.toBe(undefined);
     const fieldLabel = screen.getByText(new RegExp('^(builder)$', 'i'));
