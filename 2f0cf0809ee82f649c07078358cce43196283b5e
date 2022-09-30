@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "14e25abe_a4c025da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-30T16:32:34Z",
+      "side": 1,
+      "message": "Thank you for the quick fix.",
+      "revId": "2f0cf0809ee82f649c07078358cce43196283b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ec969bcf_cb144305",
         "filename": "buildbucket/appengine/rpc/create_build.go",
         "patchSetId": 2
@@ -31,6 +48,24 @@
       "writtenOn": "2022-09-30T04:56:51Z",
       "side": 1,
       "message": "This is the real fix.",
+      "revId": "2f0cf0809ee82f649c07078358cce43196283b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72b565a9_34a6622d",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-09-30T16:32:34Z",
+      "side": 1,
+      "message": "This looks scary :) but luckily I think the worst case is just the build is unexpectedly set to nil instead of assigning the build to the wrong place.",
+      "parentUuid": "ec969bcf_cb144305",
       "revId": "2f0cf0809ee82f649c07078358cce43196283b5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
