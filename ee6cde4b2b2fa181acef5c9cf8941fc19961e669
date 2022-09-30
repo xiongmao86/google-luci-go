@@ -39,6 +39,30 @@
       },
       "revId": "ee6cde4b2b2fa181acef5c9cf8941fc19961e669",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaca6d3d_1cd9dd4a",
+        "filename": "cv/internal/configs/validation/service.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-09-30T00:03:57Z",
+      "side": 1,
+      "message": "great point! I updated with the first one.",
+      "parentUuid": "372afb12_7dbe91b8",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 2
+      },
+      "revId": "ee6cde4b2b2fa181acef5c9cf8941fc19961e669",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
