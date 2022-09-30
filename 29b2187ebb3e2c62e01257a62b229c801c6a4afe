@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0259a832_fde3cd4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-30T21:26:38Z",
+      "side": 1,
+      "message": "Great! do you know if Gerrit\u0027s changes for supporting markdown in comments includes CL-level comments a",
+      "revId": "29b2187ebb3e2c62e01257a62b229c801c6a4afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d613056a_3e864e4c",
+        "filename": "cv/internal/tryjob/execute/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-30T21:26:38Z",
+      "side": 1,
+      "message": "Nit: capitalize and add period.",
+      "range": {
+        "startLine": 66,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 15
+      },
+      "revId": "29b2187ebb3e2c62e01257a62b229c801c6a4afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4fba8b4_5dbb53d4",
+        "filename": "cv/internal/tryjob/execute/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-30T21:26:38Z",
+      "side": 1,
+      "message": "Nit: Perhaps this could be slightly easier to read if we extracted out a little helper here:\n\n\tfunc WriteMDLink(sb strings.Builder, text, url string) {\n\t\tsb.WriteString(\"[\")\n\t\tsb.WriteString(text)\n\t\tsb.WriteString(\"](\")\n\t\tsb.WriteString(url)\n\t\tsb.WriteString(\")\")\n \t}",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 23
+      },
+      "revId": "29b2187ebb3e2c62e01257a62b229c801c6a4afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cee5bd3_11b7cbd6",
+        "filename": "cv/internal/tryjob/execute/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-09-30T21:26:38Z",
+      "side": 1,
+      "message": "I wonder if the SummaryMarkdown might look as good or better without the backticks?\n\nThere is a bug I was looking at before about how summary markdown doesn\u0027t look as good as it could in CQ comments: https://crbug.com/1363075\n\nAFAICT summary markdown can originate in a couple different ways but is always markdown and typically looks something like:\n\n\n```\n1 build failed\n\n- dedede-cq: [build page](https://cr-buildbucket.appspot.com/build/8803079283553537809)\n\n1 vm test failed\n\n- betty-pi-arc-cq.tast_vm.tast_vm_default: [test page](https://cr-buildbucket.appspot.com/build/8803055053118635377)\n```\n\nIf we use backticks then the links will still not be linkified but if we don\u0027t, then maybe at least the links can be rendered like:\n\n1 build failed\n\n\\- dedede-cq: [build page](https://cr-buildbucket.appspot.com/build/8803079283553537809)\n\n1 vm test failed\n\n\\- betty-pi-arc-cq.tast_vm.tast_vm_default: [test page](https://cr-buildbucket.appspot.com/build/8803055053118635377)\n\n\n(If summary markdown is appended with no backticks here then it should also be in the case above with one failed tryjob.)",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 28
+      },
+      "revId": "29b2187ebb3e2c62e01257a62b229c801c6a4afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
