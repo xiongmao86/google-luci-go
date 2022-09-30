@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f1d88df_4dd773c8",
+        "filename": "bisection/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-30T04:30:01Z",
+      "side": 1,
+      "message": "I think perhaps it\u0027s better to do it in a local branch rather than main?",
+      "revId": "8c9f75973195ecce8bed1379fc0e3cc5900d1dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db24d85_be7a5ea7",
+        "filename": "bisection/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-30T04:30:01Z",
+      "side": 1,
+      "message": "I think we don\u0027t need to describe exactly what the script is doing. If in the future, the script changes, we don\u0027t need to remember to update this README file.\n\nMaybe just put a link to an example CL is good enough e.g.: https://chrome-internal-review.googlesource.com/c/infradata/gae/+/5008853",
+      "range": {
+        "startLine": 74,
+        "startChar": 73,
+        "endLine": 74,
+        "endChar": 89
+      },
+      "revId": "8c9f75973195ecce8bed1379fc0e3cc5900d1dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcd8e5d8_4b4a90b5",
+        "filename": "bisection/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-09-30T04:30:01Z",
+      "side": 1,
+      "message": "Perhaps we want to mention that if we want to rollback, just rollback this CL?",
+      "revId": "8c9f75973195ecce8bed1379fc0e3cc5900d1dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
