@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad0b11c_cdd3fd43",
+        "filename": "auth_service/internal/configs/srvcfg/allowlistcfg/config_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-09-30T02:14:54Z",
+      "side": 1,
+      "message": "nit: hm, fix this tab too I guess? (this got converted to spaces in the other config_test.go file)",
+      "revId": "35510a4f03233367037b08a09fa145c4e91391f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
