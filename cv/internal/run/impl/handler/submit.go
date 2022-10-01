@@ -473,10 +473,20 @@ func markSubmitting(ctx context.Context, rs *state.RunState) error {
 func (impl *Impl) cancelNotSubmittedCLTriggers(ctx context.Context, runID common.RunID, submission *run.Submission, sc *eventpb.SubmissionCompleted, cg *prjcfg.ConfigGroup) error {
 	allCLIDs := common.MakeCLIDs(submission.GetCls()...)
 	allRunCLs, err := run.LoadRunCLs(ctx, runID, allCLIDs)
+	var whoms gerrit.Whoms
+	r, err := run.LoadRun(ctx, runID)
+	switch r.Mode {
+	case run.NewPatchsetRun:
+		whoms = gerrit.Whoms{gerrit.Owner, gerrit.PSUploader}
+	case run.DryRun, run.FullRun, run.QuickDryRun:
+		whoms = gerrit.Whoms{gerrit.Owner, gerrit.CQVoters}
+	default:
+		panic(fmt.Errorf("unsupported mode %s", r.Mode))
+	}
 	meta := reviewInputMeta{
-		notify: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
+		notify: whoms,
 		// Add the same set of group/people to the attention set.
-		addToAttention: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
+		addToAttention: whoms,
 		reason:         submissionFailureAttentionReason,
 	}
 	if err != nil {

@@ -70,7 +70,7 @@ func (impl *Impl) OnCQDVerificationCompleted(ctx context.Context, rs *state.RunS
 		var meta reviewInputMeta
 		switch rs.Mode {
 		case run.NewPatchsetRun:
-			// Succeed quitely.
+			// Succeed quietly.
 		default:
 			msg, reason := usertext.OnRunSucceeded(rs.Mode)
 			meta = reviewInputMeta{

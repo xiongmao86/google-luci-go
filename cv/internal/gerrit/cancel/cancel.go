@@ -217,6 +217,8 @@ func Cancel(ctx context.Context, in Input) error {
 		// If the Cancel() call _only_ applies to an NPR trigger, _and_
 		// a message has been specified, then this function needs to post a
 		// message.
+		// Note in this case, only notify the onwer of the CL and the Patchet
+		// Uploader (if different).
 		return makeChange(client, &in, cl).postGerritMsg(
 			leaseCtx, cl.Snapshot.GetGerrit().GetInfo(), in.Message, in.Triggers.NewPatchsetRunTrigger, in.Notify, in.AddToAttentionSet, in.AttentionReason)
 	default:
