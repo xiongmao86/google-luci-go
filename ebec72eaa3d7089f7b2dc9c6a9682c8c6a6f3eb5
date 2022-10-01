@@ -46,6 +46,30 @@
       },
       "revId": "ebec72eaa3d7089f7b2dc9c6a9682c8c6a6f3eb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e516e9e8_5863b554",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-01T00:18:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5698578_859d6178",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 56
+      },
+      "revId": "ebec72eaa3d7089f7b2dc9c6a9682c8c6a6f3eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -16,6 +16,24 @@
       "message": "This change should be in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3906602",
       "revId": "e101ce14819e0d1f659d5b37255fa3c77fa7e9ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4be49f_e5cbcb93",
+        "filename": "cv/internal/gerrit/cancel/cancel_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-01T00:18:46Z",
+      "side": 0,
+      "message": "Broke off in a separate change.",
+      "parentUuid": "5c2a4120_6ad8c86b",
+      "revId": "e101ce14819e0d1f659d5b37255fa3c77fa7e9ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
