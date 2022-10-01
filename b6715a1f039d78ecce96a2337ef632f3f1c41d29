@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cae390df_c31a7d3e",
+        "filename": "lucictx/sections.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-01T01:16:04Z",
+      "side": 1,
+      "message": "Actually bot_id is a part of bot_dimensions. So we don\u0027t need this.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 43
+      },
+      "revId": "b6715a1f039d78ecce96a2337ef632f3f1c41d29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
