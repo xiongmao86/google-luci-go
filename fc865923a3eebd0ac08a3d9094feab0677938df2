@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce86018d_afd4935d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-01T15:46:13Z",
+      "side": 1,
+      "message": "lgtm; You\u0027ll also want to update http://go/LUCI_CONTEXT.md\n\n(maybe we should also move the source of truth for this to luci-go, too....)",
+      "revId": "fc865923a3eebd0ac08a3d9094feab0677938df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
