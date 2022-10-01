@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a534d489_bbaf2b41",
+        "filename": "auth/loginsessionspb/service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-01T00:38:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14d145e6_5c56505e",
+      "revId": "b88b8be8b37d1c8d35f50191f81f353cf7f0117e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "091cf1cd_01ed49c5",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-01T00:22:50Z",
       "side": 1,
       "message": "I don\u0027t see this value used by the client; What\u0027s its intended use?",
+      "range": {
+        "startLine": 214,
+        "startChar": 27,
+        "endLine": 214,
+        "endChar": 51
+      },
+      "revId": "b88b8be8b37d1c8d35f50191f81f353cf7f0117e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f62d99_79a9ad47",
+        "filename": "auth/loginsessionspb/service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-01T00:38:34Z",
+      "side": 1,
+      "message": "It\u0027s the actual hard expiry of the code. It is different from confirmation_code_refresh (10s larger, based on server config). The purpose of two different durations is to avoid a situation where a user sees the code, copies it, and half a second later this code is no longer valid. Now the user has 10 extra seconds to use the code, even after the UI shows another one.\n\nIn previous iteration of the CLI UI, I had it displayed (in a way) together with confirmation_code_refresh. I since removed it from the current UI, but in theory it is still useful information (e.g. if we decide to show it again), so I chose to keep it in the API.",
+      "parentUuid": "091cf1cd_01ed49c5",
       "range": {
         "startLine": 214,
         "startChar": 27,
