@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff39e42d_87e93abd",
+        "filename": "cv/internal/tryjob/execute/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T03:13:29Z",
+      "side": 1,
+      "message": "Good point. Done!",
+      "parentUuid": "f4fba8b4_5dbb53d4",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 23
+      },
+      "revId": "29b2187ebb3e2c62e01257a62b229c801c6a4afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cee5bd3_11b7cbd6",
@@ -77,6 +101,30 @@
       "writtenOn": "2022-09-30T21:26:38Z",
       "side": 1,
       "message": "I wonder if the SummaryMarkdown might look as good or better without the backticks?\n\nThere is a bug I was looking at before about how summary markdown doesn\u0027t look as good as it could in CQ comments: https://crbug.com/1363075\n\nAFAICT summary markdown can originate in a couple different ways but is always markdown and typically looks something like:\n\n\n```\n1 build failed\n\n- dedede-cq: [build page](https://cr-buildbucket.appspot.com/build/8803079283553537809)\n\n1 vm test failed\n\n- betty-pi-arc-cq.tast_vm.tast_vm_default: [test page](https://cr-buildbucket.appspot.com/build/8803055053118635377)\n```\n\nIf we use backticks then the links will still not be linkified but if we don\u0027t, then maybe at least the links can be rendered like:\n\n1 build failed\n\n\\- dedede-cq: [build page](https://cr-buildbucket.appspot.com/build/8803079283553537809)\n\n1 vm test failed\n\n\\- betty-pi-arc-cq.tast_vm.tast_vm_default: [test page](https://cr-buildbucket.appspot.com/build/8803055053118635377)\n\n\n(If summary markdown is appended with no backticks here then it should also be in the case above with one failed tryjob.)",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 28
+      },
+      "revId": "29b2187ebb3e2c62e01257a62b229c801c6a4afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55b9c3b_e8d310d7",
+        "filename": "cv/internal/tryjob/execute/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T03:13:29Z",
+      "side": 1,
+      "message": "I use backtick to create a block separating the message from CV and the summary markdown from the build. Imagine without backticks, for multiple build failure, the message may look like:\n\n\nFailed Tryjobs:\n* [test_proj/test_bucket/test_builder1](https://test.com/build/123456791).Summary:\n\nTest Failure Details\n- FooList\n\n[BarLink](http://link)\nBaz\n\n* [test_proj/test_bucket/test_builder2](https://test.com/build/123456792). Summary:\n\nTest Failure Details\n- FooList\n\n[BarLink](http://link)\nBaz\n\n\n\n\n\nI don\u0027t think that\u0027s readable at all. The existing verison will be slightly better though at the cost that markdown is not honored for the build summary.\n\nFailed Tryjobs:\n* [test_proj/test_bucket/test_builder1](https://test.com/build/123456791).Summary:\n\n```\nTest Failure Details\n- FooList\n\n[BarLink](http://link)\nBaz\n```\n\n* [test_proj/test_bucket/test_builder2](https://test.com/build/123456792). Summary:\n\n```\nTest Failure Details\n- FooList\n\n[BarLink](http://link)\nBaz\n\n```\n\n\nMeanwhile, I just realize I might be able to utilize line break to create visual separation while keep the markdown. Now, in the latest revision, the message will look like.\n\nFailed Tryjobs:\n* [test_proj/test_bucket/test_builder1](https://test.com/build/123456791).Summary:\n\n---\nTest Failure Details\n- FooList\n\n[BarLink](http://link)\nBaz\n\n---\n\n* [test_proj/test_bucket/test_builder2](https://test.com/build/123456792). Summary:\n\n---\nTest Failure Details\n- FooList\n\n[BarLink](http://link)\nBaz\n\n---",
+      "parentUuid": "7cee5bd3_11b7cbd6",
       "range": {
         "startLine": 86,
         "startChar": 0,
