@@ -1,0 +1,291 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07c23ec1_80112580",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T18:16:53Z",
+      "side": 1,
+      "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f3f6f3e_8e5d8601",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T18:16:53Z",
+      "side": 1,
+      "message": "the given settings.",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffaf3d0d_a1a21353",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T18:16:53Z",
+      "side": 1,
+      "message": "clock.After(ctx, reloadInterval)",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63408655_d2cb4282",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T18:16:53Z",
+      "side": 1,
+      "message": "Maybe I miss something, but I think the `chs` brings more complexity to the code then the benefit it brings. iiuc, you are trying to make subscriber.start and subscriber.stop asynchronous and then you can wait for all operations completed here. However, my counter arguments are that\n\n1. for subscriber.start, the channel closes as soon as the worker goroutine start. I think most of the time the goroutine should start instantaneously. So this check is guarding for whatever reason, the goroutine doesn\u0027t start. Even though I don\u0027t think it\u0027s likely to happen, if you do want to check on it, I think it\u0027s probably better to put this check in the start function e.g.:\n\n```\nreceiveStarted :\u003d make(chan struct{})\ngo func(){\n  close(receiveStarted)\n  // receive\n}\nselect {\ncase \u003c-receiveStarted:\n  return nil\ncase \u003c-clock.After(time.Minute):\n  return errors.New(\"receiver doesn\u0027t start after a minute\")\n```\n\n2. for subscriber.cancel, I think the code will be much much simpler, if it just cancels the context and patiently wait for the done channel to be closed. The pubsub client should exit very soon after context is cancelled. I don\u0027t think we  need to optimize the latency for reloading.",
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d1b1ba7_6a4df924",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T18:16:53Z",
+      "side": 1,
+      "message": "it doesn\u0027t look intuitive to me that the existence of cancelFunc will be used to determine whether start has been called multiple times. Consider creating a dedicated field for that.\n\n```\n\ntype subscriber struct {\n  hasStarted int32 // 0 if not started, 1 if started\n  // ...\n\n}\n\nfunc start(ctx context.Context) error{\n  if !atomic.CompareAndSwapInt32(\u0026s.hasStarted, 0 ,1) {\n    return errors.Reason(\"subscriber.start is called multiple times for %s\", s.sub.ID()).Err()}\n  }\n  // ...\n  \n}\n```",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaebcfc8_c7ec4440",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T18:16:53Z",
+      "side": 1,
+      "message": "this is the complication I\u0027m talking about in the other comment that you will need to remember to close the channel if the function exit early due to error which seems very error prone to me.",
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "062eb563_33aee449",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T18:16:53Z",
+      "side": 1,
+      "message": "I think it\u0027s better to return error if it fails to start receiving from subscription and then aggregate at the upper level.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac8394e_0a15c48f",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T18:16:53Z",
+      "side": 1,
+      "message": "Consider add `ctx \u003d logging.SetField(ctx, \"subscriptionID\", sub.ID())` so that the log emit during the receiving will have more context.",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 12
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbe153f9_e9d2acd7",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T18:16:53Z",
+      "side": 1,
+      "message": "I think what you want is to call cancelFunc to release all the resources in case receive doesn\u0027t exit normally. calling stop is weird because it cancels the context and then wait on the same context to be Done.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8f90a24_38fa740c",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T18:16:53Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 35
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca1b8559_1fe93898",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T18:16:53Z",
+      "side": 1,
+      "message": "`defer close(s.done)` at the beginning of the function.",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 15
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6195440d_640b9916",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T18:16:53Z",
+      "side": 1,
+      "message": "per my other comment, I think this can be as simple as\n```\nif s.cancelFunc !\u003d nil {\n  s.cancelFunc()\n  select{\n  case \u003c-s.done:\n  case \u003c-clock.After(ctx, time.Minute):\n    return errors.Reason(....).Err()\n  }\n}\nreturn nil\n```",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 10
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4134713f_e737339e",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T18:16:53Z",
+      "side": 1,
+      "message": "I think it\u0027s more intuitive to check whether done channel is closed rather than checking whether cancelFunc is nil.\n\n```\nif s.done !\u003d nil {\n  select {\n  case \u003c-s.done:\n  default:\n    return false\n  }\n}\nreturn true\n```",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 27
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
