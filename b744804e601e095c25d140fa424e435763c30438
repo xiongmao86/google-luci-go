@@ -1,0 +1,250 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1579851_0eface98",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T19:14:24Z",
+      "side": 1,
+      "message": "nit: move it to a separate block.",
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92be74db_21eb595f",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T19:14:24Z",
+      "side": 1,
+      "message": "Del. This is no-op.",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 41
+      },
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a82b4fba_b8f496c9",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T19:14:24Z",
+      "side": 1,
+      "message": "Is this necessary? wouldn\u0027t the query be executed anyway in the next RunUntil?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 5
+      },
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e489a22f_fd602ccf",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T19:14:24Z",
+      "side": 1,
+      "message": "can you help me understand why we need to manually poke PM?",
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f42c3cab_1fd026d7",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T19:14:24Z",
+      "side": 1,
+      "message": "nit: `gf.Updated(timestamppb.New(ct.Clock.Now()))(c.Info)`",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "881b5ff4_98ad85f0",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T19:14:24Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e781e875_c89284dd",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T19:14:24Z",
+      "side": 1,
+      "message": "I\u0027d also assert the status of original run and the new run.",
+      "range": {
+        "startLine": 132,
+        "startChar": 3,
+        "endLine": 132,
+        "endChar": 5
+      },
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5385b8f6_5df6c032",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T19:14:24Z",
+      "side": 1,
+      "message": "nit: can we assert the clid by doing a look up from external Id to internal ID?",
+      "range": {
+        "startLine": 285,
+        "startChar": 33,
+        "endLine": 285,
+        "endChar": 45
+      },
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ede1ea7_3fd6e6fd",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T19:14:24Z",
+      "side": 1,
+      "message": "Please also assert that no message is posted to the CL.",
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "095e5259_761e1acf",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T19:14:24Z",
+      "side": 1,
+      "message": "same here, try to assert the CLIDs to make the assertion looks more clear.",
+      "range": {
+        "startLine": 387,
+        "startChar": 35,
+        "endLine": 387,
+        "endChar": 47
+      },
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dbdbd11_bf030b6d",
+        "filename": "cv/internal/gerrit/gerritfake/fake.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T19:14:24Z",
+      "side": 1,
+      "message": "why not `PSWithUploader` that does what `PS` does and attach user and creation timestamp.",
+      "range": {
+        "startLine": 396,
+        "startChar": 5,
+        "endLine": 396,
+        "endChar": 15
+      },
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3711828_87692f50",
+        "filename": "cv/internal/migration/run.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T19:14:24Z",
+      "side": 1,
+      "message": "This may increase the package size as now we will bring in all the test dependencies to the runtime. I think we can remove this change because after next week only 2 Projects will be using CQD and the rest of them will move to LUCI CV. So I don\u0027t think we will need this hack any more.",
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
