@@ -1,0 +1,108 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cec6d0b3_6e713439",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T17:06:23Z",
+      "side": 1,
+      "message": "There are still couple of places that should be modified. For example:\n\n1. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/update_config.go;l\u003d150?q\u003daddToAttention\n2. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/start.go;l\u003d136?q\u003daddToAttention\n3.https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/poke.go;l\u003d61-63?q\u003daddToAttention\n\n\nMaybe you can add a panic in the `cancel.go` and [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/common.go;l\u003d164-253;drc\u003d31313e82172bfd34f9071e3e2df51339dd97a718) to catch all the occurrences and then remove them.",
+      "revId": "ee67e7d3cf9784f0c76d371b668fbd76ec3fe071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74c51c11_a8553fb8",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T17:06:23Z",
+      "side": 1,
+      "message": "Del",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 29
+      },
+      "revId": "ee67e7d3cf9784f0c76d371b668fbd76ec3fe071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5464d3d9_4d4f9964",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T17:06:23Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to err\n\nPlease fix.",
+      "parentUuid": "d354d39e_591bd687",
+      "range": {
+        "startLine": 475,
+        "startChar": 0,
+        "endLine": 475,
+        "endChar": 0
+      },
+      "revId": "ee67e7d3cf9784f0c76d371b668fbd76ec3fe071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "194a37ed_c7549bf3",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T17:06:23Z",
+      "side": 1,
+      "message": "I think you can pass the mode in or the entire runState in instead of loading the Run from datastore.",
+      "revId": "ee67e7d3cf9784f0c76d371b668fbd76ec3fe071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02e8cd8_1477ffaa",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-02T17:06:23Z",
+      "side": 1,
+      "message": "consider making a helper function in run package so that you don\u0027t need to duplicate the code in `tryjobs.go`.",
+      "range": {
+        "startLine": 478,
+        "startChar": 1,
+        "endLine": 485,
+        "endChar": 2
+      },
+      "revId": "ee67e7d3cf9784f0c76d371b668fbd76ec3fe071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
