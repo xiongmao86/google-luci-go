@@ -138,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bdc8eb5_c7092b4f",
+        "filename": "lucictx/sections.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-03T21:30:13Z",
+      "side": 1,
+      "message": "It may be relied upon in local integration tests (that run Swarming at http://localhost:...).",
+      "parentUuid": "5a75bc93_5928bff7",
+      "range": {
+        "startLine": 59,
+        "startChar": 10,
+        "endLine": 59,
+        "endChar": 15
+      },
+      "revId": "622a73743cd772a65ce12b692c54739cbe48b3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af85c268_506d9cfc",
         "filename": "lucictx/sections.proto",
         "patchSetId": 3
