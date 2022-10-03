@@ -18,6 +18,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strconv"
 	"sync/atomic"
 	"time"
 
@@ -30,6 +31,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/cv/internal/common"
@@ -149,6 +151,7 @@ func (l *listener) start(ctx context.Context) error {
 	})
 }
 
+// processMsg takes action for the given pubsub build notification message.
 func (l *listener) processMsg(ctx context.Context, msg *pubsub.Message) error {
 	parsed, err := parseData(ctx, msg.Data)
 	if err != nil {
@@ -158,16 +161,37 @@ func (l *listener) processMsg(ctx context.Context, msg *pubsub.Message) error {
 	if err != nil {
 		return err
 	}
-	switch ids, err := tryjob.Resolve(ctx, eid); {
+
+	// If there are ancestor IDs, then Tryjobs may be created and updates
+	// scheduled for ExternalIDs that are not currently tracked.
+	if len(parsed.Build.AncestorIDs) > 0 {
+		if err := l.processAncestors(ctx, parsed, eid); err != nil {
+			return err
+		}
+		return nil
+	}
+
+	switch id, err := resolveID(ctx, eid); {
 	case err != nil:
 		return err
-	case len(ids) != 1:
-		panic(fmt.Errorf("impossible; requested to resolve 1 external ID %s, got %d", eid, len(ids)))
-	case ids[0] != 0:
-		// Build that is tracked by LUCI CV.
-		return l.tjNotifier.ScheduleUpdate(ctx, ids[0], eid)
+	case id != 0:
+		return l.tjNotifier.ScheduleUpdate(ctx, id, eid)
 	}
 	return nil
+}
+
+// resolveID is a helper function to look up only one external ID.
+//
+// Returns 0 (zero) if no such Tryjob was found in Datastore.
+func resolveID(ctx context.Context, eid tryjob.ExternalID) (common.TryjobID, error) {
+	ids, err := tryjob.Resolve(ctx, eid)
+	if err != nil {
+		return 0, err
+	}
+	if len(ids) != 1 {
+		panic(fmt.Errorf("impossible; requested to resolve 1 external ID %s, got %d", eid, len(ids)))
+	}
+	return ids[0], nil
 }
 
 // notificationMessage contains expected data from Buildbucket Pub/Sub.
@@ -199,8 +223,102 @@ func parseData(ctx context.Context, data []byte) (*notificationMessage, error) {
 	return message, nil
 }
 
+// ancestorEIDs returns ExternalIDs for ancestor builds.
+func ancestorEIDs(parsed *notificationMessage) ([]tryjob.ExternalID, error) {
+	if len(parsed.Build.AncestorIDs) == 0 {
+		return nil, nil
+	}
+	ret := make([]tryjob.ExternalID, len(parsed.Build.AncestorIDs))
+	for i, s := range parsed.Build.AncestorIDs {
+		build, err := strconv.ParseInt(s, 10, 64)
+		if err != nil {
+			return nil, errors.Annotate(err, "while parsing ancestor build ID %q", s).Err()
+		}
+		eid, err := tryjob.BuildbucketID(parsed.Hostname, build)
+		if err != nil {
+			return nil, errors.Annotate(err, "while making ancestor EID for build %d", build).Err()
+		}
+		ret[i] = eid
+	}
+	return ret, nil
+}
+
+// processAncestors takes action for ancestor build IDs.
+//
+// Specifically, it may create Tryjob entities and schedule
+// updates for those Tryjobs if they may be relevant to CV.
+func (l *listener) processAncestors(ctx context.Context, parsed *notificationMessage, notified tryjob.ExternalID) error {
+	// In the common case, there are no ancestors.
+	if len(parsed.Build.AncestorIDs) == 0 {
+		return nil
+	}
+
+	eids, err := ancestorEIDs(parsed)
+	if err != nil {
+		return err
+	}
+
+	// These ExternalIDs are ordered by triggering order, e.g.
+	// grandparent, parent, then notified build.
+	eids = append(eids, notified)
+	ids, err := tryjob.Resolve(ctx, eids...)
+	if err != nil {
+		return err
+	}
+	// If the root build ancestor is not a tracked Tryjob, then none of
+	// the descendants can be indirectly-triggered Tryjobs of concern
+	// to CV.
+	if ids[0] == 0 {
+		return nil
+	}
+
+	// If the root is a tracked Tryjob then any of the descendants might be
+	// indirectly-triggered Tryjobs that are of concern to CV, depending on
+	// project config.
+	tjs := []*tryjob.Tryjob{}
+
+	// TO DO:
+	// Make sure CV transactionally updates the ChildrenIDs field for the
+	// parent Tryjobs.
+
+	now := datastore.RoundTime(clock.Now(ctx).UTC())
+	for i, id := range ids {
+		eid := eids[i]
+		if id == 0 {
+			// Create incomplete Tryjob. This would create a Tryjob entity with
+			// ExternalID and a few other fields but not Definition, Status,
+			// LaunchedBy etc., all unset. This entity would be completed if
+			// necessary in a UpdateTryjobTask.
+			tj := &tryjob.Tryjob{
+				ExternalID:       eid,
+				EVersion:         1,
+				EntityCreateTime: now,
+				EntityUpdateTime: now,
+			}
+			tjs = append(tjs, tj)
+		}
+	}
+	if len(tjs) > 0 {
+		if err := datastore.Put(ctx, tjs); err != nil {
+			return err
+		}
+	}
+
+	for i, id := range ids {
+		eid := eids[i]
+		// Schedule an update for each ancestor.
+		// In the common case this may be the parent of the notified Tryjob;
+		// in less common cases it may be the grandparent and parent, etc.
+		if err := l.tjNotifier.ScheduleUpdate(ctx, id, eid); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
 func (l *listener) reportStats(ctx context.Context) {
-	logging.Infof(ctx, "processed %d buildbucket pubsub messages in total. %d of them have transient failure. %d of them have non-transient failure",
+	logging.Infof(ctx, "processed %d Buildbucket Pub/Sub messages in total. %d of them have transient failure. %d of them have non-transient failure.",
 		l.stats.totalProcessedCount,
 		l.stats.transientErrCount,
 		l.stats.permanentErrCount)
