@@ -43,17 +43,19 @@ type scheduler interface {
 // Listener fetches and process messages from the subscriptions configured
 // in the settings.
 type Listener struct {
-	sbers map[string]*subscriber
-	sch   scheduler
-	cli   *pubsub.Client
+	sbers     map[string]*subscriber
+	sch       scheduler
+	cli       *pubsub.Client
+	prjFinder *projectFinder
 }
 
 // NewListener constructs a Listener.
 func NewListener(cli *pubsub.Client, sch scheduler) *Listener {
 	return &Listener{
-		cli:   cli,
-		sbers: make(map[string]*subscriber),
-		sch:   sch,
+		cli:       cli,
+		sbers:     make(map[string]*subscriber),
+		sch:       sch,
+		prjFinder: &projectFinder{},
 	}
 }
 
@@ -65,6 +67,8 @@ func (l *Listener) Run(ctx context.Context) {
 		if err != nil {
 			// log the error and retry it after the interval.
 			logging.Errorf(ctx, "GetListenerConfig: %s", err)
+		} else if err := l.prjFinder.reload(gcfg.GetEnabledProjectRegexps()); err != nil {
+			logging.Errorf(ctx, "Listener.projectFinder.reload: %s", err)
 		} else if err := l.reload(ctx, gcfg.GetGerritSubscriptions()); err != nil {
 			logging.Errorf(ctx, "Listener.reload: %s", err)
 		}
@@ -95,13 +99,13 @@ func (l *Listener) reload(ctx context.Context, settings []*listenerpb.Settings_G
 
 		switch sber, ok := l.sbers[host]; {
 		case !ok:
-			l.sbers[host] = newGerritSubscriber(l.cli, l.sch, setting)
+			l.sbers[host] = newGerritSubscriber(l.cli, l.sch, l.prjFinder, setting)
 			chs = append(chs, l.sbers[host].start(ctx))
 
 		// If the setting changed, stop the existing subscriber and
 		// start a new one.
 		case !sameGerritSubscriberSettings(sber, setting):
-			l.sbers[host] = newGerritSubscriber(l.cli, l.sch, setting)
+			l.sbers[host] = newGerritSubscriber(l.cli, l.sch, l.prjFinder, setting)
 			chs = append(chs, sber.stop(ctx), l.sbers[host].start(ctx))
 
 		// did the subscriber stop or fail to start?
