@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e00772f_9ad4bc7a",
+        "filename": "lucictx/sections.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-03T22:42:06Z",
+      "side": 1,
+      "message": "Hmm, I\u0027ll change it back to task_id then. And I\u0027ll make sure the swarming side uses the task_id as well.",
+      "parentUuid": "c59df309_ea68fdcf",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "f137ba9d0ca18ebbe8271344ce64a333e4a48d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b5b7fb8_f42818ff",
