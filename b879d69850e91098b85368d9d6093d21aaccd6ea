@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57364d81_6e96abc1",
+        "filename": "standalone/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-10-03T21:02:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed3de3f0_9d43c1f4",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "b879d69850e91098b85368d9d6093d21aaccd6ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee75e218_752322dc",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-03T18:46:30Z",
       "side": 1,
       "message": "nit: would recommend 80 col wrap for docstrings",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "b879d69850e91098b85368d9d6093d21aaccd6ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d329da4_97e3bd7c",
+        "filename": "standalone/orchestrator/doc.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1545743
+      },
+      "writtenOn": "2022-10-03T21:02:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee75e218_752322dc",
       "range": {
         "startLine": 16,
         "startChar": 17,
