@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d54ddb_d43a7c08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-03T22:26:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cd35e50_7dba1f1f",
+      "range": {
+        "startLine": 9,
+        "startChar": 70,
+        "endLine": 9,
+        "endChar": 78
+      },
+      "revId": "f137ba9d0ca18ebbe8271344ce64a333e4a48d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c630045_89c05446",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e38f472f_9b15f14f",
+        "filename": "lucictx/sections.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-03T22:26:09Z",
+      "side": 1,
+      "message": "Ah good point. This is actually the run_id.",
+      "parentUuid": "9c630045_89c05446",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "f137ba9d0ca18ebbe8271344ce64a333e4a48d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b5b7fb8_f42818ff",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-03T21:30:13Z",
       "side": 1,
       "message": "Is it worth mentioning that this is a snapshot of dimensions at the time the task was picked up? Because bot dimensions generally are dynamic.",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "f137ba9d0ca18ebbe8271344ce64a333e4a48d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "457c4a06_d46f29be",
+        "filename": "lucictx/sections.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-03T22:26:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b5b7fb8_f42818ff",
       "range": {
         "startLine": 65,
         "startChar": 5,
