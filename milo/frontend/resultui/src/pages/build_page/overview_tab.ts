@@ -406,10 +406,26 @@ export class OverviewTabElement extends MobxLitElement {
               `
             : ''
         }
-        <tr>
-          <td>Recipe:</td>
-          <td><milo-link .link=${this.build!.recipeLink} target="_blank"></milo-link></td>
-        </tr>
+        ${
+          this.build?.recipeLink
+            ? html`
+                <tr>
+                  <td>Recipe:</td>
+                  <td><milo-link .link=${this.build.recipeLink} target="_blank"></milo-link></td>
+                </tr>
+              `
+            : ''
+        }
+        ${
+          this.build?.exePayloadLink
+            ? html`
+                <tr>
+                  <td>Exe Payload:</td>
+                  <td><milo-link .link=${this.build?.exePayloadLink} target="_blank"></milo-link></td>
+                </tr>
+              `
+            : ''
+        }
       </table>
     `;
   }

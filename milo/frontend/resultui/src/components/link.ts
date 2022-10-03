@@ -25,6 +25,12 @@ import commonStyle from '../styles/common_style.css';
  */
 @customElement('milo-link')
 export class LinkElement extends MobxLitElement {
+  static get properties() {
+    return {
+      target: { type: String },
+    };
+  }
+
   @observable.ref link!: Link;
   @observable.ref target?: string;
 
