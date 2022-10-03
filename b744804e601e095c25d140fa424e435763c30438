@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d050666_22150013",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-03T23:35:20Z",
+      "side": 1,
+      "message": "Done. I forgot to look at the imports, I just let VS set them up itself.",
+      "parentUuid": "b1579851_0eface98",
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92be74db_21eb595f",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-02T19:14:24Z",
       "side": 1,
       "message": "Del. This is no-op.",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 41
+      },
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e4f492a_960efbf9",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-03T23:35:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92be74db_21eb595f",
       "range": {
         "startLine": 68,
         "startChar": 4,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65bef77f_73656b58",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-03T23:35:20Z",
+      "side": 1,
+      "message": "Nope, this was an artifact from copying the skeleton from another test. Removed.",
+      "parentUuid": "a82b4fba_b8f496c9",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 5
+      },
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e489a22f_fd602ccf",
@@ -77,6 +143,24 @@
       "writtenOn": "2022-10-02T19:14:24Z",
       "side": 1,
       "message": "can you help me understand why we need to manually poke PM?",
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01045201_be6feb7e",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-03T23:35:20Z",
+      "side": 1,
+      "message": "It is not needed. It was left over from my debugging. Removed",
+      "parentUuid": "e489a22f_fd602ccf",
       "revId": "b744804e601e095c25d140fa424e435763c30438",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +188,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf93f3e_cd0844af",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-03T23:35:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f42c3cab_1fd026d7",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 87,
+        "endChar": 53
+      },
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "881b5ff4_98ad85f0",
@@ -121,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e704894_6ed0030b",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-03T23:35:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "881b5ff4_98ad85f0",
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e781e875_c89284dd",
@@ -134,6 +260,30 @@
       "writtenOn": "2022-10-02T19:14:24Z",
       "side": 1,
       "message": "I\u0027d also assert the status of original run and the new run.",
+      "range": {
+        "startLine": 132,
+        "startChar": 3,
+        "endLine": 132,
+        "endChar": 5
+      },
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46924b8d_e21156c8",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-03T23:35:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e781e875_c89284dd",
       "range": {
         "startLine": 132,
         "startChar": 3,
@@ -167,6 +317,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "babade14_d13b346e",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-03T23:35:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5385b8f6_5df6c032",
+      "range": {
+        "startLine": 285,
+        "startChar": 33,
+        "endLine": 285,
+        "endChar": 45
+      },
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ede1ea7_3fd6e6fd",
@@ -184,6 +358,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ffa7d19_a4aa3389",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-03T23:35:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ede1ea7_3fd6e6fd",
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "095e5259_761e1acf",
@@ -197,6 +389,30 @@
       "writtenOn": "2022-10-02T19:14:24Z",
       "side": 1,
       "message": "same here, try to assert the CLIDs to make the assertion looks more clear.",
+      "range": {
+        "startLine": 387,
+        "startChar": 35,
+        "endLine": 387,
+        "endChar": 47
+      },
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "176cedd9_40152307",
+        "filename": "cv/internal/cvtesting/e2e/new_patchset_run_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-03T23:35:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "095e5259_761e1acf",
       "range": {
         "startLine": 387,
         "startChar": 35,
@@ -230,6 +446,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cb8901_4c8223b9",
+        "filename": "cv/internal/gerrit/gerritfake/fake.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-03T23:35:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dbdbd11_bf030b6d",
+      "range": {
+        "startLine": 396,
+        "startChar": 5,
+        "endLine": 396,
+        "endChar": 15
+      },
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3711828_87692f50",
@@ -243,6 +483,24 @@
       "writtenOn": "2022-10-02T19:14:24Z",
       "side": 1,
       "message": "This may increase the package size as now we will bring in all the test dependencies to the runtime. I think we can remove this change because after next week only 2 Projects will be using CQD and the rest of them will move to LUCI CV. So I don\u0027t think we will need this hack any more.",
+      "revId": "b744804e601e095c25d140fa424e435763c30438",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c7c92f0_95b74a60",
+        "filename": "cv/internal/migration/run.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-03T23:35:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3711828_87692f50",
       "revId": "b744804e601e095c25d140fa424e435763c30438",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
