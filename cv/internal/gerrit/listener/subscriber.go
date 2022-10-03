@@ -1,0 +1,148 @@
+// Copyright 2022 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package listener
+
+import (
+	"context"
+	"sync"
+
+	"cloud.google.com/go/pubsub"
+
+	"go.chromium.org/luci/common/logging"
+	listenerpb "go.chromium.org/luci/cv/settings/listener"
+)
+
+const (
+	defaultNumGoroutines          = 10
+	defaultMaxOutstandingMessages = 1000
+)
+
+type processor interface {
+	// process processes a given pubsub message.
+	process(context.Context, *pubsub.Message)
+}
+
+// subscriber receives and processes messages from a given subscription.
+type subscriber struct {
+	sub *pubsub.Subscription
+	// The message processor
+	proc processor
+
+	// protect cancelFunc and done
+	mu sync.Mutex
+	// nil before start
+	cancelFunc context.CancelFunc
+	// nil before start
+	done chan struct{}
+}
+
+// start starts a goroutine to receive and process messages from
+// the subscription repeatedly.
+//
+// The goroutine stops in any of the following occurrences.
+// - the context, passed to start, is done
+// - stop() is called
+//
+// Returns a channel that is closed if the goroutine starts.
+// Cannot be called while the subscriber is running.
+func (s *subscriber) start(ctx context.Context) chan struct{} {
+	ch := make(chan struct{})
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.cancelFunc != nil {
+		logging.Warningf(ctx, "subscriber.start(%s): called multiple times", s.sub)
+		close(ch)
+		return ch
+	}
+	if ex, err := s.sub.Exists(ctx); !ex {
+		logging.Errorf(ctx, "subscriber.start: Exists %t %s", ex, err)
+		close(ch)
+		return ch
+	}
+
+	cctx, cancel := context.WithCancel(ctx)
+	cctx = logging.SetField(cctx, "subscriptionID", s.sub.ID())
+	s.cancelFunc = cancel
+	s.done = make(chan struct{})
+
+	go func() {
+		// close the channel to indicate the caller that this goroutine
+		// started.
+		close(ch)
+		// cancel the context on exit.
+		defer s.stop(cctx)
+		defer close(s.done)
+
+		err := s.sub.Receive(cctx, func(ctx context.Context, m *pubsub.Message) {
+			s.proc.process(ctx, m)
+		})
+		if err != nil {
+			// cctx may be no longer valid at this moment.
+			// use ctx for logging, instead.
+			logging.Errorf(ctx, "subscriber.start.Receive(%s): %s", s.sub.ID(), err)
+		}
+	}()
+	return ch
+}
+
+func (s *subscriber) stop(ctx context.Context) chan struct{} {
+	ch := make(chan struct{})
+	s.mu.Lock()
+	if s.cancelFunc != nil {
+		s.cancelFunc()
+		s.cancelFunc = nil
+		go func() {
+			select {
+			case <-s.done:
+				close(ch)
+				s.mu.Lock()
+				s.done = nil
+				s.mu.Unlock()
+			case <-ctx.Done():
+			}
+		}()
+	} else {
+		close(ch)
+	}
+	s.mu.Unlock()
+	return ch
+}
+
+// sameReceiveSettings returns true if the current receive settings are the same
+// as given ones.
+func (s *subscriber) sameReceiveSettings(in *listenerpb.Settings_ReceiveSettings) bool {
+	nGoroutines := defaultNumGoroutines
+	maxOutstandingMessages := defaultMaxOutstandingMessages
+
+	if in != nil {
+		nGoroutines = int(in.NumGoroutines)
+		maxOutstandingMessages = int(in.MaxOutstandingMessages)
+	}
+	return (s.sub.ReceiveSettings.NumGoroutines == nGoroutines &&
+		s.sub.ReceiveSettings.MaxOutstandingMessages == maxOutstandingMessages)
+}
+
+func (s *subscriber) isStopped() bool {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	if s.done != nil {
+		select {
+		case <-s.done:
+		default:
+			return false
+		}
+	}
+	return true
+}
