@@ -133,6 +133,30 @@
       },
       "revId": "29b2187ebb3e2c62e01257a62b229c801c6a4afe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b8d9cb_cfedd4b6",
+        "filename": "cv/internal/tryjob/execute/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-03T17:45:11Z",
+      "side": 1,
+      "message": "Another possible tweak:\n\nFailed Tryjobs:\n\n---\n\ntest_proj/test_bucket/test_builder1 failed, summary:\n\nTest Failure Details\n\n- FooList\n\n[BarLink](http://link)\nBaz\n\n---\n\ntest_proj/test_bucket/test_builder2 failed, summary:\n\nTest Failure Details\n\n- FooList\n\n[BarLink](http://link)\nBaz\n\n\nSource of the above:\n\n```\nFailed Tryjobs:\n\n---\n\ntest_proj/test_bucket/test_builder1 failed, summary:\n\nTest Failure Details\n\n- FooList\n\n[BarLink](http://link)\nBaz\n\n---\n\ntest_proj/test_bucket/test_builder2 failed, summary:\n\nTest Failure Details\n\n- FooList\n\n[BarLink](http://link)\nBaz\n```",
+      "parentUuid": "e55b9c3b_e8d310d7",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 28
+      },
+      "revId": "29b2187ebb3e2c62e01257a62b229c801c6a4afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
