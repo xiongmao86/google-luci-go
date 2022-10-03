@@ -18,6 +18,7 @@ import (
 	"context"
 	"testing"
 
+	"cloud.google.com/go/pubsub"
 	"go.chromium.org/luci/cv/internal/changelist"
 	listenerpb "go.chromium.org/luci/cv/settings/listener"
 
@@ -92,6 +93,39 @@ func TestGerrit(t *testing.T) {
 				// same subscription ID, but different host.
 				settings.Host = "example-2.org"
 				So(sameGerritSubscriberSettings(sber, settings), ShouldBeFalse)
+			})
+		})
+
+		Convey("processes", func() {
+			sch := &testScheduler{}
+			sber := newGerritSubscriber(client, sch, &projectFinder{}, settings)
+			msg := &pubsub.Message{}
+
+			Convey("empty", func() {
+				sber.proc.process(ctx, msg)
+				So(sch.tasks, ShouldHaveLength, 0)
+			})
+			Convey("uninteresting", func() {
+				msg.Data = []byte(
+					`
+				{
+					"name": "projects/project/repos/abc/foo",
+					"url": "https://example.org/p/project/r/abc/foo",
+					"eventTime": "2012-34-56T12:34:56.123456Z",
+					"refUpdateEvent": {
+						"email": "someone@example.org",
+						"refUpdates": {
+							"refs/changes/1/123/meta": {
+								"refName": "refs/changes/1/123/meta",
+								"updateType": "UPDATE_FAST_FORWARD",
+								"oldId": "deaf",
+								"newId": "feas"
+							}
+						}
+					}
+				}`)
+				sber.proc.process(ctx, msg)
+				So(sch.tasks, ShouldHaveLength, 0)
 			})
 		})
 	})

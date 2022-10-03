@@ -16,9 +16,17 @@ package listener
 
 import (
 	"context"
+	"encoding/json"
+	"strconv"
+	"strings"
 
 	"cloud.google.com/go/pubsub"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/common/api/gerrit"
+	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/cv/internal/changelist"
 	listenerpb "go.chromium.org/luci/cv/settings/listener"
 )
 
@@ -32,7 +40,73 @@ type gerritProcessor struct {
 // process processes a given Gerrit pubsub message and schedules UpdateCLTask(s)
 // for all the LUCI projects watching the Gerrit repo.
 func (p *gerritProcessor) process(ctx context.Context, m *pubsub.Message) {
-	// TODO: implement me
+	msg := &gerrit.SourceRepoEvent{}
+	if err := json.Unmarshal(m.Data, msg); err != nil {
+		logging.Errorf(ctx, "gerritProcessor.process: json.Unmarshal: %s", err)
+		m.Nack()
+		return
+	}
+
+	// the repo
+	var repo string
+	switch chunks := strings.SplitN(msg.Name, "/", 4); {
+	case len(chunks) != 4, chunks[0] != "projects", chunks[2] != "repos":
+		logging.Errorf(ctx, "gerritProcessor.process: invalid repo name %q", msg.Name)
+		m.Nack()
+		return
+	default:
+		repo = chunks[3]
+	}
+
+	// the external ID
+	var eids stringset.Set
+	if msg.RefUpdateEvent != nil {
+		eids = stringset.New(len(msg.RefUpdateEvent.RefUpdates))
+		for ref := range msg.RefUpdateEvent.RefUpdates {
+			// CV is only interested in repo events for CLs.
+			// It's either of the following
+			// - "refs/changes/<val>/<change_num>"
+			// - "refs/changes/<val>/<change_num>/..."
+			chunks := strings.SplitN(ref, "/", 5)
+			if len(chunks) < 4 || chunks[0] != "refs" || chunks[1] != "changes" {
+				continue
+			}
+			change, err := strconv.ParseInt(chunks[3], 10, 63)
+			if err != nil {
+				// This is very suspicious. Like a bug either in Gerrit or CV.
+				logging.Errorf(ctx, "gerritProcessor.process: invalid change num in %q", ref)
+				m.Ack()
+			}
+			eid, _ := changelist.GobID(p.host, change)
+			eids.Add(string(eid))
+		}
+	}
+	if len(eids) == 0 {
+		m.Ack()
+		return
+	}
+
+	// applicable LUCI project(s)
+	prjs, err := p.prjFinder.lookup(ctx, p.host, repo)
+	if err != nil {
+		logging.Errorf(ctx, "gerritProcessor.process: projectFinder.lookup: %s", err)
+		m.Nack()
+		return
+	}
+	if len(prjs) == 0 {
+		m.Ack()
+		return
+	}
+	for eid := range eids {
+		for _, prj := range prjs {
+			p.sch.Schedule(ctx, &changelist.UpdateCLTask{
+				LuciProject: prj,
+				ExternalId:  eid,
+				Requester:   changelist.UpdateCLTask_PUBSUB_POLL,
+				UpdatedHint: timestamppb.New(msg.EventTime.Time),
+			})
+		}
+	}
 	m.Ack()
 }
 
