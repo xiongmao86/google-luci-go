@@ -123,8 +123,8 @@ func TestListener(t *testing.T) {
 			}
 		}
 
-		Convey("Successful", func() {
-			Convey("Relevant", func() {
+		Convey("Successful cases", func() {
+			Convey("Tryjob is relevant (tracked)", func() {
 				eid := tryjob.MustBuildbucketID(bbHost, 1)
 				eid.MustCreateIfNotExists(ctx)
 				msgID := srv.Publish(topic.String(), toPubsubMessageData(eid), nil)
@@ -138,7 +138,7 @@ func TestListener(t *testing.T) {
 				ensureAcked(msgID)
 			})
 
-			Convey("Irrelevant", func() {
+			Convey("Tryjob is irrelevant (not tracked)", func() {
 				eid := tryjob.MustBuildbucketID(bbHost, 404)
 				msgID := srv.Publish(topic.String(), toPubsubMessageData(eid), nil)
 				select {
@@ -152,7 +152,7 @@ func TestListener(t *testing.T) {
 			})
 		})
 
-		Convey("Transient failure", func() {
+		Convey("Transient failure cases", func() {
 			Convey("Schedule call fails transiently", func() {
 				eid := tryjob.MustBuildbucketID(bbHost, 1)
 				eid.MustCreateIfNotExists(ctx)
@@ -174,8 +174,8 @@ func TestListener(t *testing.T) {
 			})
 		})
 
-		Convey("Permanent failure", func() {
-			Convey("Unparseable", func() {
+		Convey("Permanent failure cases", func() {
+			Convey("Unparseable notification message", func() {
 				msgID := srv.Publish(topic.String(), []byte("Unparseable hot garbage.'}]\""), nil)
 				select {
 				case <-time.After(15 * time.Second):
