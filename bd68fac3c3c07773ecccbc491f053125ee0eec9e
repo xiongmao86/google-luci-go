@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c94f8a0d_05caee47",
+        "filename": "milo/frontend/resultui/src/pages/build_page/overview_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-10-03T00:34:00Z",
+      "side": 1,
+      "message": "@gredelston@google.com @chanli@chromium.org\nCan the recipe link and exe payload both exist at the same time?\nIf yes, is the EXE Payload link useful when recipe exists?",
+      "range": {
+        "startLine": 420,
+        "startChar": 10,
+        "endLine": 420,
+        "endChar": 36
+      },
+      "revId": "bd68fac3c3c07773ecccbc491f053125ee0eec9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b384100e_d1bd9e0f",
+        "filename": "milo/frontend/resultui/src/store/build_state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-10-03T00:34:00Z",
+      "side": 1,
+      "message": "@chanli@chromium.org\nIs it safe to assume there\u0027s at most one entry marked with `PURPOSE_EXE_PAYLOAD`?",
+      "range": {
+        "startLine": 306,
+        "startChar": 6,
+        "endLine": 306,
+        "endChar": 102
+      },
+      "revId": "bd68fac3c3c07773ecccbc491f053125ee0eec9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0cd2991_f4141e28",
+        "filename": "milo/frontend/resultui/src/store/build_state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-10-03T00:34:00Z",
+      "side": 1,
+      "message": "@chanli@chromium.org\nIs it safe to assume there\u0027s always one and only one specs in the CIPD object?",
+      "range": {
+        "startLine": 311,
+        "startChar": 98,
+        "endLine": 311,
+        "endChar": 107
+      },
+      "revId": "bd68fac3c3c07773ecccbc491f053125ee0eec9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
