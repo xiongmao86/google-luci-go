@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a19e686b_e1db0c84",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-03T04:28:27Z",
+      "side": 1,
+      "message": "Thanks for your thoughtful comments! I am happy to discuss further via gvc if necessary. let me know.",
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07c23ec1_80112580",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-10-02T18:16:53Z",
       "side": 1,
       "message": "2022",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcdf1e12_51cc75ce",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-03T04:28:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07c23ec1_80112580",
       "range": {
         "startLine": 1,
         "startChar": 13,
@@ -47,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c381d1f_69b7dc7d",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-03T04:28:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f3f6f3e_8e5d8601",
+      "range": {
+        "startLine": 55,
+        "startChar": 19,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffaf3d0d_a1a21353",
@@ -60,6 +125,30 @@
       "writtenOn": "2022-10-02T18:16:53Z",
       "side": 1,
       "message": "clock.After(ctx, reloadInterval)",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 34
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d08d497_05d29943",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-03T04:28:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffaf3d0d_a1a21353",
       "range": {
         "startLine": 75,
         "startChar": 9,
@@ -89,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7974b876_9fe1e1b8",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-03T04:28:27Z",
+      "side": 1,
+      "message": "\u003e\u003e The pubsub client should exit very soon after context is cancelled\nNot always. Even if the context is cancelled, sub.Receive() will still process all the outstanding messages iteratively with its sub goroutines with acking or nacking them.\n\nListner{} can be overloaded in various ways.\n1) gerritProcessor.proc() is simple now, but can have more complicated logic later (hopefully it will stay simple)\n2) gerritProcessor.proc can spend longer time to process each message due to a bug in CV or outages in TQ, cloud, ds, redisk, etc.\n3) underprovisioned\n\nLet\u0027s say that the handler started spending 100ms to process each message. It can be overloaded and stopping the Receive() goroutine can take at most (100 secs / 10 goroutines), which is 10 secs.\n\nLet\u0027s say that listener{} watches 20 subscriptions. IIUC, you are proposing that start()/stop()-ing 20 subscriptions shouldn\u0027t take longer than 1 minute, even if listener{} start and stop them iteratively one by one. Well, it probably wont take that long during normal operations, but when it gets overloaded, it may not.\n \nIn short, I think being able to issue start and stop asynchronously is necessary. Starting/stopping them can take over a minute. In the case, the listener should wait them to be completed as much as it can, instead of attempting to stop and start them cumulatively w/o checking the completion of the previous operations.\n\nStarting/stopping a Receive() will not be free. They will have to flush the buffer and refill the buffers in again for the new subscribers. Those may not be a big deal during normal operations, but not during unexpected operations. I think the complexity added here seems reasonable.",
+      "parentUuid": "63408655_d2cb4282",
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d1b1ba7_6a4df924",
         "filename": "cv/internal/gerrit/listener/subscriber.go",
         "patchSetId": 7
@@ -100,6 +207,30 @@
       "writtenOn": "2022-10-02T18:16:53Z",
       "side": 1,
       "message": "it doesn\u0027t look intuitive to me that the existence of cancelFunc will be used to determine whether start has been called multiple times. Consider creating a dedicated field for that.\n\n```\n\ntype subscriber struct {\n  hasStarted int32 // 0 if not started, 1 if started\n  // ...\n\n}\n\nfunc start(ctx context.Context) error{\n  if !atomic.CompareAndSwapInt32(\u0026s.hasStarted, 0 ,1) {\n    return errors.Reason(\"subscriber.start is called multiple times for %s\", s.sub.ID()).Err()}\n  }\n  // ...\n  \n}\n```",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea9b205a_f4a0f741",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-03T04:28:27Z",
+      "side": 1,
+      "message": "Good point. \n\nIn most cases, a mix of atomic and mutex is a bad idea. For example, your snippet allows a case where hasStarted \u003d\u003d 1, but cancelContext or s.done \u003d\u003d nil. To prevent it, atomic.CAS() should be called inside the mutex, like below, which seems wrong. The atomic is unnecessary in the below code.\n\n```\n// this will not work as intended.\nfunc (s *subscriber) start(...) error {\n  if atomic.CAS(\u0026hasStarted, ...) {\n    ...\n  }\n  # what if another goroutine calls a function to check hasStarted?\n  # it will get \"yes, it has started\", but cancelFunc() \u003d\u003d nil.\n  s.mu.Lock()\n  ...\n  cctx, s.cancelFunc :\u003d context.WithCancel(..)\n  ...\n}\n\n// atomic is unnecessary, as it\u0027s being executed within the mutex critical section. \nfunc (s *subscriber) start(...) error {\n  s.mu.Lock()\n  defer mu.Unlock()\n  if atmoic.CAS(\u0026s.hasStarted, 0, 1) {\n      ...\n  }\n}\n```\n\nThat said, I agree that use of `cancelFunc` to determine the start status seems like a bad idea due to its name. I think use of s.done to determine the start status is intuitive enough. I will use s.done instead.",
+      "parentUuid": "5d1b1ba7_6a4df924",
       "range": {
         "startLine": 62,
         "startChar": 0,
@@ -127,6 +258,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc6d977_452fb52a",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-03T04:28:27Z",
+      "side": 1,
+      "message": "First of all, enabling listeners to paralleize issuing start/stop subscribers are necessary. As I responded in other comments, it can take many seconds or even longer.\n\nMy argument is that the listener would still have to handle the same complicated cases, if subscriber doesn\u0027t provide convenient tools that listener{} can use.\n\nSecondly, these channels are local to start(). They are not shared status in subscriber{} such that the created channels would have to be managed across multiple calls of start() or with other methods of subscriber{}.\n\nIf we believe that this subscriber.start() will have more error conditions, as its business logic grows, then you are 100% correct. However, we will very unlikely add more business logic to this subscriber. If we ever do it, it\u0027s either listener or gerritProcessor(). Even if buildbucket listener is integrated, it will only need to implement buildbucketProcessor.process, and listener{} to bootstrap a subscriber with it.\n\nIf you don\u0027t like that close(ch) is repeated 3 times, then I can simply remove the check with subscription.Exists() from this logic. subscribe.Receive() should still return an error, and subscriber.start() should work as intended w/ or w/o these checks for subscriptions.Exists().\n\nI updated it to remove one close(ch). PTAL",
+      "parentUuid": "aaebcfc8_c7ec4440",
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "062eb563_33aee449",
@@ -140,6 +289,30 @@
       "writtenOn": "2022-10-02T18:16:53Z",
       "side": 1,
       "message": "I think it\u0027s better to return error if it fails to start receiving from subscription and then aggregate at the upper level.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cdbe63b_df36bc3a",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-03T04:28:27Z",
+      "side": 1,
+      "message": "There is nothing the upper level can do even if it returns an error. Let\u0027s say that the subscription didn\u0027t exist and this function returned an error. Would the upper level retry starting the subscriber? sub.Exist() would very unlikely return true within a minute.\n\nEven if this function returns an error, there is no guarantee that nil will indicate a successful launch of the subscription goroutine. If pubsub service is unavailable or the ACL is not configured properly, L91 can still fail. In other words, whether this function returns err directly or not, the upper level (listener) cannot really figure out if the Receive() is still running or not. It could even that\n- the subscriber successfully received 100 messages, but\n- stopped and failed due to non-retryable failures.\n\nUnless this Start() itself is just a simple blocking function, like below, that \"this function returns an error\", returning an error is barely useful to the upper level.\n\n```\n# even if this Start was to simply call Receive, the upper level\n# would still have to manage the goroutines, and use a channel\n# or a shared state to interact with the per-subscription goroutine\n# to detect and handle retries.\n#\n# If subscriber simply calls sub.Receive(), it just pushes\n# the responsibility of handling goroutines to the listener.\n# Simplifying Start() doesn\u0027t simplify the overall problems that\n# listener{} + subscriber{} need to solve.\nfunc (s* subscriber) Start(ctx ...) error {\n    return s.sub.Receive(ctx, s.proc)\n}\n```\n\nIn short, even if start() returns something to the upper level, there is nothing the upper level can do. If the upper level wants to ensure that it gets immediately notified when Receive() terminates, I can add `Done(ctx_for_timeout)` to subscriber{}, but the current mechanism, which is to reevaluate the settings every interval and enforce the intention at best-effort seems good enough.",
+      "parentUuid": "062eb563_33aee449",
       "range": {
         "startLine": 69,
         "startChar": 0,
@@ -173,6 +346,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "770de507_ee8bb0bd",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-03T04:28:27Z",
+      "side": 1,
+      "message": "👍 Great idea.",
+      "parentUuid": "2ac8394e_0a15c48f",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 12
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbe153f9_e9d2acd7",
@@ -186,6 +383,30 @@
       "writtenOn": "2022-10-02T18:16:53Z",
       "side": 1,
       "message": "I think what you want is to call cancelFunc to release all the resources in case receive doesn\u0027t exit normally. calling stop is weird because it cancels the context and then wait on the same context to be Done.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e688e68e_04c06618",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-03T04:28:27Z",
+      "side": 1,
+      "message": "Could you elaborate on what\u0027s wrong with this? Are you proposing that this should be the following defer instead? subscriber.stop() is written such that it can be called internally or externally.\n\nI can add a restriction to stop() like \"please don\u0027t call this internally.\" but I don\u0027t see any reason. It\u0027s safe to call it internally.\n\n```\ndefer func() {\n   s.mu.Lock()\n   defer s.mu.Unlock()\n   // this still needs to handle the case where Receive() already returned\n   // but another goroutine called Stop() to cancel the context.\n   if s.cancelFunc !\u003d nil {\n      s.cancelFunc()\n      s.cancelFunc \u003d nil\n      s.done \u003d nil\n   }\n}\n```",
+      "parentUuid": "cbe153f9_e9d2acd7",
       "range": {
         "startLine": 88,
         "startChar": 0,
@@ -242,6 +463,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b811c7_cb94fbe6",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-03T04:28:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca1b8559_1fe93898",
+      "range": {
+        "startLine": 99,
+        "startChar": 2,
+        "endLine": 99,
+        "endChar": 15
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6195440d_640b9916",
@@ -267,6 +512,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9da6b651_c83dbd52",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-03T04:28:27Z",
+      "side": 1,
+      "message": "As I answered in other comments, stopping sub.Receive() can take many ten seconds \n Receive() blocks until it processes all the out-standing-messages, which could be 1000 by default, and it can possibly take very long if it was due to a bug in our libraries (or an outage in Cloud) In the case, it\u0027s better to block the current session, other than giving up to wait for the start/stop operations to be done to be completed, and retry by issuing another start/stop operations. It will cause all the messages to be nacked and flushed out, and then then get refilled into the in-memory buffers of each subscription.\n\nIn extreme cases, it can even cause more than one goroutines running for the same subscription within the same process.\n\nIn short, stop() should return the control to the listener so that listener{} can issue start() and stop() operations concurrently, not one by one.",
+      "parentUuid": "6195440d_640b9916",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 10
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4134713f_e737339e",
         "filename": "cv/internal/gerrit/listener/subscriber.go",
         "patchSetId": 7
@@ -278,6 +547,30 @@
       "writtenOn": "2022-10-02T18:16:53Z",
       "side": 1,
       "message": "I think it\u0027s more intuitive to check whether done channel is closed rather than checking whether cancelFunc is nil.\n\n```\nif s.done !\u003d nil {\n  select {\n  case \u003c-s.done:\n  default:\n    return false\n  }\n}\nreturn true\n```",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 27
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "373adb2c_1448f9eb",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-03T04:28:27Z",
+      "side": 1,
+      "message": "Done\n\n`s.done !\u003d nil` still needs to be guarded by mutex or atomic.Load().\nThat said, it\u0027s a great point that s.done seems like a much better choice than s.cancelFunc for intuitivity.",
+      "parentUuid": "4134713f_e737339e",
       "range": {
         "startLine": 140,
         "startChar": 0,
