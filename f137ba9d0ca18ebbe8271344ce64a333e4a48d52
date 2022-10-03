@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59df309_ea68fdcf",
+        "filename": "lucictx/sections.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-03T22:29:59Z",
+      "side": 1,
+      "message": "This now makes this struct more Swarming specific. Is that an issue?",
+      "parentUuid": "e38f472f_9b15f14f",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "f137ba9d0ca18ebbe8271344ce64a333e4a48d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b5b7fb8_f42818ff",
