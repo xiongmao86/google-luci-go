@@ -196,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "796388a0_3b0a20b3",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-04T23:43:54Z",
+      "side": 1,
+      "message": "I agree with your point that stopping the receive may take considerable amount of time if there\u0027re a backlog to process and processing each message takes a long time. However, I don\u0027t see why start() would take that long because even in the current implementation, we declare start succeeds once goroutine has started executing rather than waiting for receiving the first message.\n\n\nGiven that, I agree that we should stop the subscriber asynchronously and the current way you implement works but I think it could be more simplified and efficient. Now, the `subscriber.stop` itself is asynchronous and it requires the caller to play the dance together. Meanwhile, a channel has to be created for each subscriber. However, I\u0027m proposing we change `subscriber.stop` to be synchronous and let the caller decide whether I want to execute it in a asynchronous fashion. This will greatly simplify the implementation of `stop` and give more flexibility to the caller like I mentioned in [this comment](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3929384/comment/6195440d_640b9916/)\n\n\nSo here the code will look like\n\n```\nvar wg sync.WorkGroup\nstartErrs :\u003d errors.NewLazyMultiErrors(len(settings))\n\nfor i, setting :\u003d range settings {\n  i, host :\u003d i, setting.GetHost()\n  if !activeHosts.Add(host) {\n    panic(fmt.Errorf(\"duplicate host %q; there must be a bug in the cfg validation\", host))\n  }\n  switch sber, ok :\u003d l.sbers[host]; {\n  case !ok:\n    sub :\u003d \u003d newGerritSubscriber(l.cli, l.sch, setting)\n    if err :\u003d sub.start(ctx); err !\u003d nil {\n      startErrs.Assign(i, err)\n    }\n    l.sbers[host] \u003d sub\n    // If the setting changed, stop the existing subscriber and\n    // start a new one.\n    case !sameGerritSubscriberSettings(sber, setting):\n    \n    go func() {\n      defer wg.Done()\n      wg.Add(1)\n      sber.stop(ctx) // synchronized  \n      newSub :\u003d newGerritSubscriber(l.cli, l.sch, setting)\n      if err :\u003d l.sbers[host].start(ctx); err !\u003d nil {\n        startErrs.Assign(i, err)\n      }\n    }\n  // did the subscriber stop or fail to start?\n  case !sber.isStopped():\n    logging.Warningf(ctx, \"Subscriber for gerrit host %q was found dead; restarting\", host)\n    if err :\u003d sber.start(ctx); err !\u003d nil {\n      startErrs.Assign(i, err)\n    }\n  }\n}\n\n// stop the Gerrit subscribers for the removed Gerrit hosts.\nfor host, subscriber :\u003d range l.sbers {\n  if !activeHosts.Has(host) {\n    logging.Infof(ctx, \"Gerrit host %q was removed from the settings\", host)\n    delete(l.sbers, host)\n    go func() {\n      defer wg.Done()\n      wg.Add(1)\n      subscriber.stop(ctx) //synchronized\n    }\n\nreturn wg.Done()\n```\n\nThis code also fixed a bug in the existing implementation that if the subscribe settings is changed for a subscription ID (i.e. host). It\u0027s possible that the new subscription starts before the existing one stops which is discouraged in the pub/sub documentation. If you want you can also make start to run inside a goroutine as well or using a workPool.",
+      "parentUuid": "7974b876_9fe1e1b8",
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d1b1ba7_6a4df924",
         "filename": "cv/internal/gerrit/listener/subscriber.go",
         "patchSetId": 7
@@ -231,6 +249,30 @@
       "side": 1,
       "message": "Good point. \n\nIn most cases, a mix of atomic and mutex is a bad idea. For example, your snippet allows a case where hasStarted \u003d\u003d 1, but cancelContext or s.done \u003d\u003d nil. To prevent it, atomic.CAS() should be called inside the mutex, like below, which seems wrong. The atomic is unnecessary in the below code.\n\n```\n// this will not work as intended.\nfunc (s *subscriber) start(...) error {\n  if atomic.CAS(\u0026hasStarted, ...) {\n    ...\n  }\n  # what if another goroutine calls a function to check hasStarted?\n  # it will get \"yes, it has started\", but cancelFunc() \u003d\u003d nil.\n  s.mu.Lock()\n  ...\n  cctx, s.cancelFunc :\u003d context.WithCancel(..)\n  ...\n}\n\n// atomic is unnecessary, as it\u0027s being executed within the mutex critical section. \nfunc (s *subscriber) start(...) error {\n  s.mu.Lock()\n  defer mu.Unlock()\n  if atmoic.CAS(\u0026s.hasStarted, 0, 1) {\n      ...\n  }\n}\n```\n\nThat said, I agree that use of `cancelFunc` to determine the start status seems like a bad idea due to its name. I think use of s.done to determine the start status is intuitive enough. I will use s.done instead.",
       "parentUuid": "5d1b1ba7_6a4df924",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 25
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5249cfb_be01c9d5",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-04T23:43:54Z",
+      "side": 1,
+      "message": "ah I see. the message is kinda misleading. Before, I thought start can only be called once. I think what you really mean is start can only be called on already stopped subscriber. BTW, you latest patchset doesn\u0027t change to s.done. I think you may just want to call isStopped.",
+      "parentUuid": "ea9b205a_f4a0f741",
       "range": {
         "startLine": 62,
         "startChar": 0,
@@ -325,6 +367,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "39e2d45a_05912862",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-04T23:43:54Z",
+      "side": 1,
+      "message": "I\u0027m actually looking at this from API design perspective. If I\u0027m calling start, I would expect the function to tell me whether it has started the goroutine to receive, if yes, then great. If not, tell me why I can\u0027t start this subscriber. It is up to caller to figure out what to do with error. However, right now, the decision is inverted. The function just assumes the caller won\u0027t do anything about the start error so it logs the error and returns. (Note that, I\u0027m talking about the start error here which I want to separate from receive error (i.e. the error where subscriber starts for a while then bails. I\u0027m suggesting to return the error that blocks `start` function to start the goroutine.)\n\nNow, re:\n\u003e there is nothing the upper level can do.\n\nThat is correct, but I think it might be better for the upper level to aggregate all errors happens at the reload and emit one log entry and  provide more context. (For example, I\u0027m trying to reload config from rev x to rev y, here\u0027s the error that happened during the reload, sub X failed to start due to 123, sub Y failed to stop due to 456, sub Z has successfully started). Because, reload config is not a rpc request so you can\u0027t group all logs in a single request so the log will be scattered around. \n\n\nIf you don\u0027t want to aggregate the log at the upper level, that\u0027s also fine. you can log the error and return. But in short from the API usage point of view, I think it\u0027s reasonable to return the error that fails the start operation.",
+      "parentUuid": "5cdbe63b_df36bc3a",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ac8394e_0a15c48f",
         "filename": "cv/internal/gerrit/listener/subscriber.go",
         "patchSetId": 7
@@ -407,6 +473,30 @@
       "side": 1,
       "message": "Could you elaborate on what\u0027s wrong with this? Are you proposing that this should be the following defer instead? subscriber.stop() is written such that it can be called internally or externally.\n\nI can add a restriction to stop() like \"please don\u0027t call this internally.\" but I don\u0027t see any reason. It\u0027s safe to call it internally.\n\n```\ndefer func() {\n   s.mu.Lock()\n   defer s.mu.Unlock()\n   // this still needs to handle the case where Receive() already returned\n   // but another goroutine called Stop() to cancel the context.\n   if s.cancelFunc !\u003d nil {\n      s.cancelFunc()\n      s.cancelFunc \u003d nil\n      s.done \u003d nil\n   }\n}\n```",
       "parentUuid": "cbe153f9_e9d2acd7",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c251bc_35b5926a",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-04T23:43:54Z",
+      "side": 1,
+      "message": "I\u0027m saying in the correct way, L104 actually cancels cctx and then the goroutine on L106 will return immediatly as L113 gets unblocked. so there\u0027s not much point calling `s.stop`. Actually If all you want is to ensure the context is cancelled before returns, then you can just call `defer cancel()` and that\u0027s it? I\u0027m not sure if you need to set `cancelFunc` and `done` to nil here because anyway the next start attempt will reset it.",
+      "parentUuid": "e688e68e_04c06618",
       "range": {
         "startLine": 88,
         "startChar": 0,
