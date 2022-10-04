@@ -33,6 +33,75 @@
       "message": "Not sure what this done",
       "revId": "20ec0050d8775a21956905098e86d3a11c6f861e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1632d77_522a3cf9",
+        "filename": "standalone/dockerfiles/orchestrator/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-04T23:23:36Z",
+      "side": 1,
+      "message": "note that you do have the version file in your built binary, so not sure if you also need the ensure file.",
+      "range": {
+        "startLine": 45,
+        "startChar": 96,
+        "endLine": 45,
+        "endChar": 113
+      },
+      "revId": "20ec0050d8775a21956905098e86d3a11c6f861e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f95305d5_4dc92fec",
+        "filename": "standalone/dockerfiles/orchestrator/Dockerfile",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-04T23:23:36Z",
+      "side": 1,
+      "message": "why link cipd into usr/bin? will orchestrator use it?",
+      "range": {
+        "startLine": 47,
+        "startChar": 48,
+        "endLine": 47,
+        "endChar": 79
+      },
+      "revId": "20ec0050d8775a21956905098e86d3a11c6f861e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec04b1ed_f996d278",
+        "filename": "standalone/dockerfiles/update_bash_containers.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-04T23:23:36Z",
+      "side": 1,
+      "message": "this one feels out of place in luci-go; should it live in infra, or should we use one of the less specific container registries?",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "20ec0050d8775a21956905098e86d3a11c6f861e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
