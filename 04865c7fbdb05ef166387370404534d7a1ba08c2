@@ -22,6 +22,30 @@
       },
       "revId": "04865c7fbdb05ef166387370404534d7a1ba08c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dc29a0d_5db89f39",
+        "filename": "bisection/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-10-04T22:51:18Z",
+      "side": 1,
+      "message": "Thanks for the recommendation! I have updated the README again in another CL for this: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3928534",
+      "parentUuid": "3716bf20_b0f1ca1c",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 30
+      },
+      "revId": "04865c7fbdb05ef166387370404534d7a1ba08c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
