@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b07751_cfab5c6e",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-04T21:01:03Z",
+      "side": 1,
+      "message": "Planning to do this in this CL in the next patchset.",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 25
+      },
+      "revId": "013abba29887854b4df570026c7c61b15a00a066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
