@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a114e330_7087b548",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-04T23:04:14Z",
+      "side": 1,
+      "message": "This bit (createAndFetchTryjobs and updateChildrenIDs) is a little complex.\n\nThis is because I think it requires:\n 1. For Tryjobs that don\u0027t exist, they need to created and put in order to get IDs, so that those IDs can be saved in ChildrenIDs of their parents.\n 2. For Tryjobs that do exist, they need to be fetched before ChildrenIDs can be updated.",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 36
+      },
+      "revId": "25fa876382a7e3d66c7a74f66c2d7c8d449bf4c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
