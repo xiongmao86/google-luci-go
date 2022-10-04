@@ -63,6 +63,30 @@
       },
       "revId": "e67d300fab6b8efec87b0a6022f5b75698f56510",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91f09297_afb4df48",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-04T23:21:02Z",
+      "side": 1,
+      "message": "Chatted offline. My original concern is that users will see more bbagent failures even if they don\u0027t care about bot_dimensions.  But there will be another code to populate swarmingCtx.Task.BotDimensions. So the value is almost guaranteed to be there. then it\u0027s fine to error out.",
+      "parentUuid": "a1613fc1_eecf75a4",
+      "range": {
+        "startLine": 526,
+        "startChar": 10,
+        "endLine": 526,
+        "endChar": 17
+      },
+      "revId": "e67d300fab6b8efec87b0a6022f5b75698f56510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
