@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec7d495_a389f146",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-04T22:24:51Z",
+      "side": 1,
+      "message": "Here\u0027s two CLs you will need to make to roll lucicfg\n1. [depot_tools](https://chromium-review.googlesource.com/c/chromium/tools/depot_tools/+/3722032)\n2. [bb config](https://chrome-internal-review.googlesource.com/c/infradata/config/+/4835184)",
+      "revId": "669969f1903dd887f163d7e08652633e1efc7ae0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
