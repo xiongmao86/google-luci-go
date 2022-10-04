@@ -1,0 +1,6 @@
+$ServiceURL https://chrome-infra-packages.appspot.com/
+
+# This is the CIPD client itself
+infra/tools/cipd/${os}-${arch} latest
+
+infra/luci/standalone/orchestrator/linux-amd64 latest
