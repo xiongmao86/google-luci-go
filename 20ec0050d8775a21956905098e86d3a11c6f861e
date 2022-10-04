@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "97e9643a_2bce5b68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-04T22:31:56Z",
+      "side": 1,
+      "message": "If all you need is to put a compiled Go binary into a docker image, there is simpler options that bypasses CIPD and allows building container images directly on Chrome Infra builders. See e.g. https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/images/deterministic/qscheduler-swarming.yaml\n\nit builds qscheduler-swarming Go binary and then puts it into a Docker image https://chromium.googlesource.com/infra/infra/+/refs/heads/main/go/src/infra/qscheduler/service/docker/Dockerfile\n\nSee https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/images/README.md",
+      "revId": "20ec0050d8775a21956905098e86d3a11c6f861e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d2efb700_130bc039",
         "filename": "standalone/dockerfiles/orchestrator/Dockerfile",
         "patchSetId": 1
