@@ -157,6 +157,30 @@
       },
       "revId": "bd68fac3c3c07773ecccbc491f053125ee0eec9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "830769ba_ed13b1ca",
+        "filename": "milo/frontend/resultui/src/store/build_state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-10-04T23:44:24Z",
+      "side": 1,
+      "message": "Could it be a CAS object when the key is the key we get from L306?\n\nAnd what should we do when the object is a CAS? It doesn\u0027t seem like we can display anything meaningful.",
+      "parentUuid": "0b318c11_214481b6",
+      "range": {
+        "startLine": 311,
+        "startChar": 98,
+        "endLine": 311,
+        "endChar": 107
+      },
+      "revId": "bd68fac3c3c07773ecccbc491f053125ee0eec9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
