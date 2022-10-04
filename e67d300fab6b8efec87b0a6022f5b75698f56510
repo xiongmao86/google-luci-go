@@ -16,6 +16,29 @@
       "message": "PTAL.\n\nI\u0027ll land this after https://chromium-review.googlesource.com/c/infra/luci/luci-py/+/3928146 lands",
       "revId": "e67d300fab6b8efec87b0a6022f5b75698f56510",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7084af97_5cdf5498",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-04T22:27:59Z",
+      "side": 1,
+      "message": "I\u0027m thinking is it worth failing the entire task just because the bot_dimension is missing? It seems not a severe error and the rest task running flow in bbagent doesn\u0027t rely on this info. Also, I\u0027m not sure if how reliable the swarmingCtx is to have this info. If swarmingCtx is not that reliable, we may see tasks fail more frequently.",
+      "range": {
+        "startLine": 526,
+        "startChar": 10,
+        "endLine": 526,
+        "endChar": 17
+      },
+      "revId": "e67d300fab6b8efec87b0a6022f5b75698f56510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
