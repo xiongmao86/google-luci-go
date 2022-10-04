@@ -21,6 +21,7 @@ import (
 	"io/ioutil"
 	"strconv"
 
+	"go.chromium.org/luci/common/sync/parallel"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -218,6 +219,26 @@ func (bo *BuildOutputProperties) Get(c context.Context) error {
 		return nil
 	}
 	return bo.getPropChunks(c)
+}
+
+func GetMultiOutputProperties(c context.Context, props ...*BuildOutputProperties) error {
+	nWorkers := 128
+	if len(props) < nWorkers {
+		nWorkers = len(props)
+	}
+
+	err := parallel.WorkPool(nWorkers, func(work chan<- func() error) {
+		for _, prop := range props {
+			prop := prop
+			if prop == nil || prop.Build == nil {
+				continue
+			}
+			work <- func() error {
+				return prop.Get(c)
+			}
+		}
+	})
+	return err
 }
 
 // Put is wrapper of datastore.Put(ctx, bo) to properly handle large properties.
