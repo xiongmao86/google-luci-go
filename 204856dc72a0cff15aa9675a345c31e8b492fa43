@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cae2d1d0_b4e5c5bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-04T18:45:20Z",
+      "side": 1,
+      "message": "typo: buildbucket",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 11
+      },
+      "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eeff2925_cc2e2a90",
         "filename": "buildbucket/appengine/model/details.go",
         "patchSetId": 2
@@ -14,6 +37,150 @@
       "writtenOn": "2022-10-04T03:26:33Z",
       "side": 1,
       "message": "I think we could use this ID field? So we don\u0027t need PropertyChunk",
+      "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9866503b_e4c8ec7d",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-04T18:45:20Z",
+      "side": 1,
+      "message": "What do you mean?\n\nI would name this field `_id` though, because its actual value doesn\u0027t matter",
+      "parentUuid": "eeff2925_cc2e2a90",
+      "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab00b60_e49011b0",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-04T18:45:20Z",
+      "side": 1,
+      "message": "don\u0027t need this; it\u0027s already hard coded to 1 in the struct\n\nI would actually skip this function and use datastore.KeyForObj directly",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 5
+      },
+      "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1b8f20_d19049ac",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-04T18:45:20Z",
+      "side": 1,
+      "message": "imo this should be an int, and the full key should be\n\n```\n[(Build, 1234568), (BuildOutputProperties, 1), (PropertyChunk, N)]\n```\n\nWhere all the chunks are `N\u003d1...N\u003dBuildOutputProperties.ChunkCount`",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 22
+      },
+      "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f91f0f_c9dbed18",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-04T18:45:20Z",
+      "side": 1,
+      "message": "IMO we should compress them at this point.",
+      "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76b09561_d97d5658",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-04T18:45:20Z",
+      "side": 1,
+      "message": "yeah I don\u0027t think the extra string stuff here adds value",
+      "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aeeb86e_be25125a",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-04T18:45:20Z",
+      "side": 1,
+      "message": "nit: I would preemptively try to fetch up to 8 chunks here.\n\nSmall property case, all of them will not exist, ignore the missing chunks.\nLarge property case, some of them will not exist, ignore the missing chunks, assemble the properties from the chunks which loaded.\nGigantic property case, continue fetching in 8-chunk groups.\n\nThis will minimize the number of RPCs needed in all cases.",
+      "range": {
+        "startLine": 214,
+        "startChar": 28,
+        "endLine": 214,
+        "endChar": 30
+      },
+      "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2607e479_9fc75484",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-04T18:45:20Z",
+      "side": 1,
+      "message": "should we worry about the case where the build had giant properties, but then an update build came with only a few properties?\n\nMaybe when the build is finalized we should scan for any extra chunks and delete them?",
+      "range": {
+        "startLine": 224,
+        "startChar": 10,
+        "endLine": 224,
+        "endChar": 31
+      },
       "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
