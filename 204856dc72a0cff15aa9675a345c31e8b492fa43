@@ -61,6 +61,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6484d8f_ccc77712",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-04T19:00:29Z",
+      "side": 1,
+      "message": "I mean it looks to me that `BuildOutputProperties` was designed with future extension in mind.\n\nRight now because each build only has one BuildOutputProperties entity, so the ID is always be 1. But if we want to save bigger output properties for a build, we could just add another BuildOutputProperties with ID as 2?",
+      "parentUuid": "9866503b_e4c8ec7d",
+      "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ab00b60_e49011b0",
         "filename": "buildbucket/appengine/model/details.go",
         "patchSetId": 2
