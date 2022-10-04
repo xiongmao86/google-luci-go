@@ -79,6 +79,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "456e3809_90b503b3",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-04T20:33:09Z",
+      "side": 1,
+      "message": "Re Chan:\nBut when we set ID as 2, the `BuildOutputProperties.Proto` field won\u0027t be a complete proto. We have to add an extra field to store bytes as well. \n\nRe Robbie:\nwill change it to `_id`",
+      "parentUuid": "a6484d8f_ccc77712",
+      "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5ab00b60_e49011b0",
         "filename": "buildbucket/appengine/model/details.go",
         "patchSetId": 2
@@ -90,6 +108,30 @@
       "writtenOn": "2022-10-04T18:45:20Z",
       "side": 1,
       "message": "don\u0027t need this; it\u0027s already hard coded to 1 in the struct\n\nI would actually skip this function and use datastore.KeyForObj directly",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 5
+      },
+      "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53bf0680_4406f290",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-04T20:33:09Z",
+      "side": 1,
+      "message": "will do",
+      "parentUuid": "5ab00b60_e49011b0",
       "range": {
         "startLine": 124,
         "startChar": 4,
@@ -125,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "090861ef_e1594022",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-04T20:33:09Z",
+      "side": 1,
+      "message": "right, it doesn\u0027t have to be string. Previously, I used `BuildOutputProperties\u003cith_chunk\u003e` in order to distinguish output_properties and input_properties in case we expand to input_prop as well. But the Parent key can distinguish it.",
+      "parentUuid": "bb1b8f20_d19049ac",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 22
+      },
+      "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30f91f0f_c9dbed18",
         "filename": "buildbucket/appengine/model/details.go",
         "patchSetId": 2
@@ -136,6 +202,24 @@
       "writtenOn": "2022-10-04T18:45:20Z",
       "side": 1,
       "message": "IMO we should compress them at this point.",
+      "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d64757c6_ee080b6a",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-04T20:33:09Z",
+      "side": 1,
+      "message": "Yeah, we can compress them for the optimization. Then, most likely, it will only have one chunk. \n\nWill use zstd by hand and then chunking them",
+      "parentUuid": "30f91f0f_c9dbed18",
       "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -182,6 +266,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a36f212e_084b3fe9",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-04T20:33:09Z",
+      "side": 1,
+      "message": "+1 for this idea. will fetch up to 8 chunks which will cover almost all cases.\n\nIf it\u0027s really gigantic, will use `bo.ChunkCount - 8` to decide how many lefts",
+      "parentUuid": "0aeeb86e_be25125a",
+      "range": {
+        "startLine": 214,
+        "startChar": 28,
+        "endLine": 214,
+        "endChar": 30
+      },
+      "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2607e479_9fc75484",
         "filename": "buildbucket/appengine/model/details.go",
         "patchSetId": 2
@@ -193,6 +301,30 @@
       "writtenOn": "2022-10-04T18:45:20Z",
       "side": 1,
       "message": "should we worry about the case where the build had giant properties, but then an update build came with only a few properties?\n\nMaybe when the build is finalized we should scan for any extra chunks and delete them?",
+      "range": {
+        "startLine": 224,
+        "startChar": 10,
+        "endLine": 224,
+        "endChar": 31
+      },
+      "revId": "204856dc72a0cff15aa9675a345c31e8b492fa43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43b10ae3_cc1050c5",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-04T20:33:09Z",
+      "side": 1,
+      "message": "I doubt the build properties size will get shrunk seriously enough to actually reduce the number of chunk in practice. but in theory, it\u0027s possible.  Will proofreading with bo.ChunkCount when doing the above mentioned `8 chunks optimization`  \n\nOther than that, we don\u0027t need to worry much about extra chunks. They don\u0027t impact the correctness of reading/writing. We have a delete_expire_build cron job, we can make a change to delete all properties in that flow.",
+      "parentUuid": "2607e479_9fc75484",
       "range": {
         "startLine": 224,
         "startChar": 10,
