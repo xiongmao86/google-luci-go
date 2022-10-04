@@ -39,6 +39,30 @@
       },
       "revId": "e67d300fab6b8efec87b0a6022f5b75698f56510",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1613fc1_eecf75a4",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-04T22:47:28Z",
+      "side": 1,
+      "message": "I think this is actually a question of should bbagent/buildbucket guarantee that the bot dimensions is filled when start the build.\n\nBy agreeing on working on this bug, I think the answer is yes. Well, at least for chromeos we should guarantee that.\n\nMaybe I can add an experiment or a fixed field to make this controllable?",
+      "parentUuid": "7084af97_5cdf5498",
+      "range": {
+        "startLine": 526,
+        "startChar": 10,
+        "endLine": 526,
+        "endChar": 17
+      },
+      "revId": "e67d300fab6b8efec87b0a6022f5b75698f56510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
