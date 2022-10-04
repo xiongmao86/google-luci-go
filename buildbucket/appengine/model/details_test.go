@@ -16,6 +16,7 @@ package model
 
 import (
 	"context"
+	"strconv"
 	"testing"
 
 	"google.golang.org/protobuf/proto"
@@ -288,6 +289,72 @@ func TestDetails(t *testing.T) {
 					},
 				})
 			})
+		})
+	})
+
+	Convey("BuildOutputProperties", t, func() {
+		ctx := memory.Use(context.Background())
+		datastore.GetTestable(ctx).AutoIndex(true)
+		datastore.GetTestable(ctx).Consistent(true)
+
+		Convey("normal", func() {
+			prop, err := structpb.NewStruct(map[string]interface{}{"key": "value"})
+			So(err, ShouldBeNil)
+			outProp := &BuildOutputProperties{
+				ID:    1,
+				Build: datastore.KeyForObj(ctx, &Build{ID: 123}),
+				Proto: prop,
+			}
+			So(outProp.Put(ctx), ShouldBeNil)
+
+			count, err := datastore.Count(ctx, datastore.NewQuery("PropertyChunk"))
+			So(err, ShouldBeNil)
+			So(count, ShouldEqual, 0)
+
+			outPropInDB := &BuildOutputProperties{
+				ID:    1,
+				Build: datastore.KeyForObj(ctx, &Build{ID: 123}),
+			}
+			So(outPropInDB.Get(ctx), ShouldBeNil)
+			So(outPropInDB.Proto, ShouldResembleProto, prop)
+			So(outPropInDB.ChunkCount, ShouldEqual, 0)
+		})
+
+		Convey("large", func() {
+			largeProps, err := structpb.NewStruct(map[string]interface{}{})
+			So(err, ShouldBeNil)
+			k := "laaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaarge_key"
+			v := "laaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaarge_value"
+			for i := 0; i < 10000; i++ {
+				largeProps.Fields[k+strconv.Itoa(i)] = &structpb.Value{
+					Kind: &structpb.Value_StringValue{
+						StringValue: v,
+					},
+				}
+			}
+			outProp := &BuildOutputProperties{
+				ID:    1,
+				Build: datastore.KeyForObj(ctx, &Build{ID: 123}),
+				Proto: largeProps,
+			}
+			So(outProp.Put(ctx), ShouldBeNil)
+			So(outProp.Proto, ShouldResembleProto, largeProps)
+			So(outProp.ChunkCount, ShouldEqual, 2)
+
+			count, err := datastore.Count(ctx, datastore.NewQuery("PropertyChunk"))
+			So(err, ShouldBeNil)
+			So(count, ShouldEqual, 2)
+
+			outPropInDB := &BuildOutputProperties{
+				ID:    1,
+				Build: datastore.KeyForObj(ctx, &Build{ID: 123}),
+			}
+			So(datastore.Get(ctx, outPropInDB), ShouldBeNil)
+			So(outPropInDB.ChunkCount, ShouldEqual, 2)
+
+			So(outPropInDB.Get(ctx), ShouldBeNil)
+			So(outPropInDB.Proto, ShouldResembleProto, largeProps)
+			So(outPropInDB.ChunkCount, ShouldEqual, 0)
 		})
 	})
 }

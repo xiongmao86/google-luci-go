@@ -19,6 +19,7 @@ import (
 	"compress/zlib"
 	"context"
 	"io/ioutil"
+	"strconv"
 
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
@@ -30,6 +31,12 @@ import (
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
 )
+
+// maxPropertySize is the maximum property size. Any properties larger than it
+// should be chunked into multiple entities to fit the Datastore size limit.
+// This value is smaller than the real Datastore limit (1048487 bytes) in order
+// to give some headroom.
+const maxPropertySize = 1000 * 1000
 
 // defaultStructValues defaults nil or empty values inside the given
 // structpb.Struct. Needed because structpb.Value cannot be marshaled to JSON
@@ -94,6 +101,10 @@ type BuildInputProperties struct {
 
 // BuildOutputProperties is a representation of a build proto's output field's
 // properties field in the datastore.
+//
+// Note: avoid directly access to BuildOutputProperties via datastore.Get and
+// datastore.Put, as it may be chunked if it exceeds maxPropertySize.
+// Please always use *BuildOutputProperties.Get and *BuildOutputProperties.Put.
 type BuildOutputProperties struct {
 	_kind string `gae:"$kind,BuildOutputProperties"`
 	// ID is always 1 because only one such entity exists.
@@ -102,6 +113,132 @@ type BuildOutputProperties struct {
 	Build *datastore.Key `gae:"$parent"`
 	// Proto is the structpb.Struct representation of the properties field.
 	Proto *structpb.Struct `gae:"properties,legacy"`
+
+	// ChunkCount indicates how many chunks this Proto is splitted into.
+	ChunkCount int `gae:"chunk_count,noindex"`
+}
+
+// OutputPropertiesKey returns a datastore key of a BuildOutputProperties.
+func OutputPropertiesKey(ctx context.Context, buildID int64) *datastore.Key {
+	return datastore.KeyForObj(ctx, &BuildOutputProperties{
+		ID:    1,
+		Build: datastore.KeyForObj(ctx, &Build{ID: buildID}),
+	})
+}
+
+// PropertyChunk stores a chunk of serialized BuildOutputProperties.Proto bytes.
+// In the future, it may expand to buildInputProperties.
+type PropertyChunk struct {
+	_kind string `gae:"$kind,PropertyChunk"`
+	// ID derives from BuildOutputProperties.ChunkCount, and follow the format of
+	// "BuildOutputProperties<ith_chunk>"
+	ID string `gae:"$id"`
+	// The BuildOutputProperties entity that this entity belongs to.
+	Parent *datastore.Key `gae:"$parent"`
+
+	// chunked bytes
+	Bytes []byte `gae:"chunk,noindex"`
+}
+
+// putPropChunks splits BuildOutputProperties into chunks and put into datastore
+// if necessary. It will mutate bo.ChunkCount.
+func (bo *BuildOutputProperties) putPropChunks(c context.Context) (bool, error) {
+	if bo == nil || bo.Proto == nil || bo.Build == nil {
+		return false, nil
+	}
+	propBytes, err := proto.Marshal(bo.Proto)
+	if err != nil {
+		return false, errors.Annotate(err, "failed to marshal build output properties").Err()
+	}
+	if len(propBytes) <= maxPropertySize {
+		// No need to split into chunks.
+		return false, nil
+	}
+
+	// to round up the result of integer division.
+	count := (len(propBytes) + maxPropertySize - 1) / maxPropertySize
+	chunks := make([]*PropertyChunk, count)
+	pk := OutputPropertiesKey(c, bo.Build.IntID())
+	for i := 0; i < count; i++ {
+		idxStart := i * maxPropertySize
+		idxEnd := idxStart + maxPropertySize
+		if idxEnd > len(propBytes) {
+			idxEnd = len(propBytes)
+		}
+
+		chunks[i] = &PropertyChunk{
+			ID:     "BuildOutputProperties" + strconv.Itoa(i),
+			Parent: pk,
+			Bytes:  propBytes[idxStart:idxEnd],
+		}
+	}
+	if err := datastore.Put(c, chunks); err != nil {
+		return false, errors.Annotate(err, "failed to put outputProperties' chunks into datastore").Err()
+	}
+	bo.ChunkCount = count
+	return true, nil
+}
+
+// getPropChunks fetch chunks and assemble them into bo.Proto. It will reset
+// bo.ChunkCount to 0.
+func (bo *BuildOutputProperties) getPropChunks(c context.Context) error {
+	chunks := make([]*PropertyChunk, bo.ChunkCount)
+	pk := OutputPropertiesKey(c, bo.Build.IntID())
+	for i := 0; i < bo.ChunkCount; i++ {
+		chunks[i] = &PropertyChunk{
+			ID:     "BuildOutputProperties" + strconv.Itoa(i),
+			Parent: pk,
+		}
+	}
+	if err := datastore.Get(c, chunks); err != nil {
+		return errors.Annotate(err, "failed to fetch outputProperties' chunks from datastore").Err()
+	}
+
+	var propBytes []byte
+	for _, chunk := range chunks {
+		propBytes = append(propBytes, chunk.Bytes...)
+	}
+	bo.Proto = &structpb.Struct{}
+	if err := proto.Unmarshal(propBytes, bo.Proto); err != nil {
+		return errors.Annotate(err, "failed to unmarshal outputProperties' chunks").Err()
+	}
+	bo.ChunkCount = 0
+	return nil
+}
+
+// Get is wrapper of datastore.Get(ctx, bo) to properly handle large properties.
+func (bo *BuildOutputProperties) Get(c context.Context) error {
+	if bo == nil || bo.Build == nil {
+		return nil
+	}
+	if err := datastore.Get(c, bo); err != nil {
+		return err
+	}
+	if bo.ChunkCount == 0 {
+		return nil
+	}
+	return bo.getPropChunks(c)
+}
+
+// Put is wrapper of datastore.Put(ctx, bo) to properly handle large properties.
+func (bo *BuildOutputProperties) Put(c context.Context) error {
+	if bo == nil || bo.Build == nil {
+		return nil
+	}
+
+	isChunked, err := bo.putPropChunks(c)
+	if err != nil {
+		return err
+	}
+	prop := bo.Proto
+	if isChunked {
+		bo.Proto = nil
+	}
+	if err := datastore.Put(c, bo); err != nil {
+		return err
+	}
+	bo.Proto = prop
+	return nil
 }
 
 // BuildStepsMaxBytes is the maximum length of BuildSteps.Bytes. If Bytes
