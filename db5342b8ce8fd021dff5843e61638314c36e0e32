@@ -39,6 +39,30 @@
       },
       "revId": "db5342b8ce8fd021dff5843e61638314c36e0e32",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9644bdd_4bbebb85",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-04T18:56:05Z",
+      "side": 1,
+      "message": "Right now swarming would populate this tag when it gets asked to create a task with parent_run_id. Since the intension of adding this parent_task_id tag is to continue supporting the use case of finding all tasks in a dependency tree, we should keep using the same tag key.",
+      "parentUuid": "7dbd1149_28575932",
+      "range": {
+        "startLine": 916,
+        "startChar": 12,
+        "endLine": 916,
+        "endChar": 26
+      },
+      "revId": "db5342b8ce8fd021dff5843e61638314c36e0e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
