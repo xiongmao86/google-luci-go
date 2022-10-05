@@ -16,6 +16,7 @@ package model
 
 import (
 	"context"
+	"strconv"
 	"testing"
 
 	"google.golang.org/protobuf/proto"
@@ -287,6 +288,153 @@ func TestDetails(t *testing.T) {
 						},
 					},
 				})
+			})
+		})
+	})
+
+	Convey("BuildOutputProperties", t, func() {
+		ctx := memory.Use(context.Background())
+		datastore.GetTestable(ctx).AutoIndex(true)
+		datastore.GetTestable(ctx).Consistent(true)
+
+		Convey("normal", func() {
+			prop, err := structpb.NewStruct(map[string]interface{}{"key": "value"})
+			So(err, ShouldBeNil)
+			outProp := &BuildOutputProperties{
+				Build: datastore.KeyForObj(ctx, &Build{ID: 123}),
+				Proto: prop,
+			}
+			So(outProp.Put(ctx), ShouldBeNil)
+
+			count, err := datastore.Count(ctx, datastore.NewQuery("PropertyChunk"))
+			So(err, ShouldBeNil)
+			So(count, ShouldEqual, 0)
+
+			outPropInDB := &BuildOutputProperties{
+				Build: datastore.KeyForObj(ctx, &Build{ID: 123}),
+			}
+			So(outPropInDB.Get(ctx), ShouldBeNil)
+			So(outPropInDB.Proto, ShouldResembleProtoJSON, `{"key": "value"}`)
+			So(outPropInDB.ChunkCount, ShouldEqual, 0)
+
+			Convey("normal -> larger", func() {
+				larger := proto.Clone(prop).(*structpb.Struct)
+				larger.Fields["new_key"] = &structpb.Value{
+					Kind: &structpb.Value_StringValue{
+						StringValue: "new_value",
+					},
+				}
+
+				outProp.Proto = larger
+				So(outProp.Put(ctx), ShouldBeNil)
+				So(outProp.ChunkCount, ShouldEqual, 0)
+
+				outPropInDB := &BuildOutputProperties{
+					Build: outProp.Build,
+				}
+				So(outPropInDB.Get(ctx), ShouldBeNil)
+				So(outPropInDB.Proto, ShouldResembleProtoJSON, `{"key": "value", "new_key": "new_value"}`)
+			})
+
+			Convey("normal -> extreme large", func() {
+				larger, err := structpb.NewStruct(map[string]interface{}{})
+				So(err, ShouldBeNil)
+				k := "laaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaarge_key"
+				v := "laaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaarge_value"
+				for i := 0; i < 10000; i++ {
+					larger.Fields[k+strconv.Itoa(i)] = &structpb.Value{
+						Kind: &structpb.Value_StringValue{
+							StringValue: v,
+						},
+					}
+				}
+
+				outProp.Proto = larger
+				So(outProp.Put(ctx), ShouldBeNil)
+				So(outProp.ChunkCount, ShouldEqual, 1)
+
+				outPropInDB := &BuildOutputProperties{
+					Build: outProp.Build,
+				}
+				So(outPropInDB.Get(ctx), ShouldBeNil)
+				So(outPropInDB.Proto, ShouldResembleProto, larger)
+			})
+		})
+
+		Convey("large", func() {
+			largeProps, err := structpb.NewStruct(map[string]interface{}{})
+			So(err, ShouldBeNil)
+			k := "laaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaarge_key"
+			v := "laaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaarge_value"
+			for i := 0; i < 10000; i++ {
+				largeProps.Fields[k+strconv.Itoa(i)] = &structpb.Value{
+					Kind: &structpb.Value_StringValue{
+						StringValue: v,
+					},
+				}
+			}
+			outProp := &BuildOutputProperties{
+				Build: datastore.KeyForObj(ctx, &Build{ID: 123}),
+				Proto: largeProps,
+			}
+			So(outProp.Put(ctx), ShouldBeNil)
+			So(outProp.Proto, ShouldResembleProto, largeProps)
+			So(outProp.ChunkCount, ShouldEqual, 1)
+
+			count, err := datastore.Count(ctx, datastore.NewQuery("PropertyChunk"))
+			So(err, ShouldBeNil)
+			So(count, ShouldEqual, 1)
+
+			outPropInDB := &BuildOutputProperties{
+				Build: datastore.KeyForObj(ctx, &Build{ID: 123}),
+			}
+			So(datastore.Get(ctx, outPropInDB), ShouldBeNil)
+			So(outPropInDB.ChunkCount, ShouldEqual, 1)
+
+			So(outPropInDB.Get(ctx), ShouldBeNil)
+			So(outPropInDB.Proto, ShouldResembleProto, largeProps)
+			So(outPropInDB.ChunkCount, ShouldEqual, 0)
+
+			Convey("large -> small", func() {
+				prop, err := structpb.NewStruct(map[string]interface{}{"key": "value"})
+				So(err, ShouldBeNil)
+				// Proto got updated to a smaller one.
+				outProp.Proto = prop
+
+				So(outProp.Put(ctx), ShouldBeNil)
+				So(outProp.ChunkCount, ShouldEqual, 0)
+
+				outPropInDB := &BuildOutputProperties{
+					Build: outProp.Build,
+				}
+				So(outPropInDB.Get(ctx), ShouldBeNil)
+				So(outPropInDB.Proto, ShouldResembleProto, prop)
+				So(outPropInDB.ChunkCount, ShouldEqual, 0)
+			})
+
+			Convey("large -> larger", func() {
+				larger := proto.Clone(largeProps).(*structpb.Struct)
+				curLen := len(larger.Fields)
+				for i := 0; i < 10; i++ {
+					larger.Fields[k+strconv.Itoa(curLen+i)] = &structpb.Value{
+						Kind: &structpb.Value_StringValue{
+							StringValue: v,
+						},
+					}
+				}
+				// Proto got updated to an even larger one.
+				outProp.Proto = larger
+
+				So(outProp.Put(ctx), ShouldBeNil)
+				So(outProp.ChunkCount, ShouldEqual, 1)
+				So(outProp.Proto, ShouldResembleProto, larger)
+
+				outPropInDB := &BuildOutputProperties{
+					Build: outProp.Build,
+				}
+				So(outPropInDB.Get(ctx), ShouldBeNil)
+				So(outPropInDB.Proto, ShouldResembleProto, larger)
+				So(outPropInDB.ChunkCount, ShouldEqual, 0)
 			})
 		})
 	})
