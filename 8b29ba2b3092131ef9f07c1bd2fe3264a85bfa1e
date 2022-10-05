@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c1be75_d5fd175d",
+        "filename": "logdog/appengine/coordinator/auth.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-05T18:13:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ac5523cc_87acde5b",
+      "range": {
+        "startLine": 45,
+        "startChar": 46,
+        "endLine": 45,
+        "endChar": 47
+      },
+      "revId": "8b29ba2b3092131ef9f07c1bd2fe3264a85bfa1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a011a9e5_6898fed4",
@@ -61,6 +85,30 @@
       "writtenOn": "2022-10-05T17:52:43Z",
       "side": 1,
       "message": "I didn\u0027t scan through all the existing codes, but I guess there could be more.",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 48,
+        "endChar": 4
+      },
+      "revId": "8b29ba2b3092131ef9f07c1bd2fe3264a85bfa1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b68c81c4_715b995b",
+        "filename": "logdog/appengine/coordinator/auth.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-05T18:13:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a011a9e5_6898fed4",
       "range": {
         "startLine": 48,
         "startChar": 3,
