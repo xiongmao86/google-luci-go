@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac5523cc_87acde5b",
+        "filename": "logdog/appengine/coordinator/auth.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-05T18:06:48Z",
+      "side": 1,
+      "message": "This will require manually scanning through a ton of code. I don\u0027t think it is a good time investment.",
+      "parentUuid": "5f8851d5_af6c27a2",
+      "range": {
+        "startLine": 45,
+        "startChar": 46,
+        "endLine": 45,
+        "endChar": 47
+      },
+      "revId": "8b29ba2b3092131ef9f07c1bd2fe3264a85bfa1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a011a9e5_6898fed4",
