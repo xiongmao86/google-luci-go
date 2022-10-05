@@ -46,6 +46,30 @@
       },
       "revId": "0bf553840cae8492e73791014f25b6d1e3d5e69c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29598a2f_ed1fa657",
+        "filename": "luciexe/host/buildmerge/agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-05T18:45:31Z",
+      "side": 1,
+      "message": "yeah, but if it wasn\u0027t necessary then there would be no race 😊\n\nswitching from ShallowCopy to Clone won\u0027t actually fix the problem; we should make sure that access to `build` (and sub messages) is already safe by the time we\u0027re here, but right now it\u0027s not.\n\nI suspect that whatever returns build from the various sub streams should, while under lock, scan the steps and look for any indication that the step could be a merge step, and clone it in the build that it returns.",
+      "parentUuid": "38572977_b2ad2aae",
+      "range": {
+        "startLine": 313,
+        "startChar": 17,
+        "endLine": 313,
+        "endChar": 22
+      },
+      "revId": "0bf553840cae8492e73791014f25b6d1e3d5e69c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
