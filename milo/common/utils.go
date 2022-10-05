@@ -27,6 +27,7 @@ import (
 	"strings"
 
 	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/auth/identity"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
@@ -80,7 +81,7 @@ func TagGRPC(c context.Context, err error) error {
 		}
 		return errors.Reason("not logged in").Tag(grpcutil.UnauthenticatedTag).Err()
 	}
-	return grpcutil.ToGRPCErr(err)
+	return status.Error(code, err.Error())
 }
 
 // ParseIntFromForm parses an integer from a form.
