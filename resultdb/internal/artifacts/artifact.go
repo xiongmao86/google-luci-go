@@ -77,6 +77,18 @@ func ParseParentID(parentID string) (testID, resultID string, err error) {
 // code.
 // Does not return artifact content or its location.
 func Read(ctx context.Context, name string) (*pb.Artifact, error) {
+	return read(ctx, name, false)
+}
+
+// Read reads an artifact from Spanner with Gcs Uri location.
+// If it does not exist, the returned error is annotated with NotFound GRPC
+// code.
+// Does not return artifact content.
+func ReadWithGcsUri(ctx context.Context, name string) (*pb.Artifact, error) {
+	return read(ctx, name, true)
+}
+
+func read(ctx context.Context, name string, withGcsUri bool) (*pb.Artifact, error) {
 	invIDStr, testID, resultID, artifactID, err := pbutil.ParseArtifactName(name)
 	if err != nil {
 		return nil, err
@@ -92,10 +104,21 @@ func Read(ctx context.Context, name string) (*pb.Artifact, error) {
 	// Populate fields from Artifacts table.
 	var contentType spanner.NullString
 	var size spanner.NullInt64
-	err = spanutil.ReadRow(ctx, "Artifacts", invID.Key(parentID, artifactID), map[string]interface{}{
-		"ContentType": &contentType,
-		"Size":        &size,
-	})
+	var gcsUri spanner.NullString
+
+	if withGcsUri {
+		err = spanutil.ReadRow(ctx, "Artifacts", invID.Key(parentID, artifactID), map[string]interface{}{
+			"ContentType": &contentType,
+			"Size":        &size,
+			"GcsURI":      &gcsUri,
+		})
+	} else {
+		err = spanutil.ReadRow(ctx, "Artifacts", invID.Key(parentID, artifactID), map[string]interface{}{
+			"ContentType": &contentType,
+			"Size":        &size,
+		})
+	}
+
 	switch {
 	case spanner.ErrCode(err) == codes.NotFound:
 		return nil, appstatus.Attachf(err, codes.NotFound, "%s not found", ret.Name)
@@ -106,6 +129,9 @@ func Read(ctx context.Context, name string) (*pb.Artifact, error) {
 	default:
 		ret.ContentType = contentType.StringVal
 		ret.SizeBytes = size.Int64
+		if withGcsUri {
+			ret.GcsUri = gcsUri.StringVal
+		}
 		return ret, nil
 	}
 }
