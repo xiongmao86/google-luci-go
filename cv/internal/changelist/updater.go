@@ -335,7 +335,7 @@ func (u *Updater) ScheduleDelayed(ctx context.Context, payload *UpdateCLTask, de
 	}
 	if payload.Requester == UpdateCLTask_REQUESTER_CLASS_UNSPECIFIED {
 		// TODO(crbug.com/1358208): make this panic,
-		logging.Warningf(ctx, "crbug/1358208: UpdateCLTask unspecified: %s", payload)
+		panic(errors.Reason("crbug/1358208: UpdateCLTask unspecified: %s", payload).Err())
 	}
 	if datastore.CurrentTransaction(ctx) == nil {
 		task.DeduplicationKey = makeTaskDeduplicationKey(ctx, payload, delay)
@@ -542,7 +542,18 @@ func (u *Updater) trySkippingFetch(ctx context.Context, task *UpdateCLTask, cl *
 	if cl.ID == 0 || cl.Snapshot == nil || cl.Snapshot.GetOutdated() != nil || task.GetUpdatedHint() == nil {
 		return false, UpdateFields{}, nil
 	}
-	if task.GetUpdatedHint().AsTime().After(cl.Snapshot.GetExternalUpdateTime().AsTime()) {
+
+	// If MetaRevId is set, use it to determine if this task indicates a new
+	// change. If not, use UpdatedHint to make the decision.
+	if meta := task.GetMetaRevId(); meta != "" {
+		// If MetaRev is different, it is always a new change.
+		// Even if it was enqueued for a pubsub message delivered out of order,
+		// CV should still fetch it regardless of the UpdatedHint. If it was
+		// from such a message, the DS entity update will be skipped later.
+		if meta != cl.Snapshot.GetGerrit().GetInfo().GetMetaRevId() {
+			return false, UpdateFields{}, nil
+		}
+	} else if task.GetUpdatedHint().AsTime().After(cl.Snapshot.GetExternalUpdateTime().AsTime()) {
 		// There is no confidence that Snapshot is up-to-date, so proceed fetching
 		// anyway.
 
