@@ -181,6 +181,30 @@
       },
       "revId": "bd68fac3c3c07773ecccbc491f053125ee0eec9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca3ad085_8461593c",
+        "filename": "milo/frontend/resultui/src/store/build_state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-05T00:08:34Z",
+      "side": 1,
+      "message": "\u003e Could it be a CAS object when the key is the key we get from L306?\n\u003e \nYeah that\u0027s possible. Each resolvedData is a oneof [1] - it could be either a resolved CIPD package or a CAS. \n\n\u003e And what should we do when the object is a CAS? It doesn\u0027t seem like we can display anything meaningful.\n\nYeah you\u0027re right... the CAS message on the output side doesn\u0027t have anything worth displaying...\n\nI think eventually the correct thing to do for the CAS objects is to use cas info from input (`build.Infra.buildbucket.input.data[exePayloadKey]` to be more specific). So you could generate a link to \"https://cas-viewer.appspot.com/\u003ccas.cas_instance\u003e/blobs/\u003ccas.digest.hash\u003e/tree\"\n\nBut since we don\u0027t have any actual usage on it yet (maybe until next year), it\u0027s also fine to only display for CIPD packages and leave a TODO here.\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/build.proto;l\u003d389;drc\u003da4b4aefa2384baa8bf1495bfc291a13b6635f6ab",
+      "parentUuid": "830769ba_ed13b1ca",
+      "range": {
+        "startLine": 311,
+        "startChar": 98,
+        "endLine": 311,
+        "endChar": 107
+      },
+      "revId": "bd68fac3c3c07773ecccbc491f053125ee0eec9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
