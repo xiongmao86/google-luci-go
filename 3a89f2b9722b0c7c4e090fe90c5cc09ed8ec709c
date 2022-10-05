@@ -230,6 +230,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80cf71c2_a6f76914",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-05T07:07:05Z",
+      "side": 1,
+      "message": "OK. Let me step back. I actually tried your suggestion.\n- subscriber.start is a synchronous call and returns an error if it couldn\u0027t let the sub goroutine call sub.Receive()\n- subscriber.stop is a synchronous call.\n\nI worried that it would make listener.reload() look complicated, but it looks nicer and simpler than I thought. I am sorry that I argued hard. ptal.",
+      "parentUuid": "b12944d9_c841c2a4",
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d1b1ba7_6a4df924",
@@ -407,6 +425,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6274024_aa8558e3",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-05T07:07:05Z",
+      "side": 1,
+      "message": "That\u0027s a good point, and I agree with your suggestions from API design perspective. Done.",
+      "parentUuid": "39e2d45a_05912862",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ac8394e_0a15c48f",
@@ -527,6 +569,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "34bf0118_20c6f4d0",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-05T07:07:05Z",
+      "side": 1,
+      "message": "👍 you are correct that it just needs to cancel the context. done.",
+      "parentUuid": "28c251bc_35b5926a",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f8f90a24_38fa740c",
         "filename": "cv/internal/gerrit/listener/subscriber.go",
         "patchSetId": 7
@@ -632,6 +698,30 @@
       "side": 1,
       "message": "As I answered in other comments, stopping sub.Receive() can take many ten seconds \n Receive() blocks until it processes all the out-standing-messages, which could be 1000 by default, and it can possibly take very long if it was due to a bug in our libraries (or an outage in Cloud) In the case, it\u0027s better to block the current session, other than giving up to wait for the start/stop operations to be done to be completed, and retry by issuing another start/stop operations. It will cause all the messages to be nacked and flushed out, and then then get refilled into the in-memory buffers of each subscription.\n\nIn extreme cases, it can even cause more than one goroutines running for the same subscription within the same process.\n\nIn short, stop() should return the control to the listener so that listener{} can issue start() and stop() operations concurrently, not one by one.",
       "parentUuid": "6195440d_640b9916",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 10
+      },
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7cee60c_24a33326",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-05T07:07:05Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "9da6b651_c83dbd52",
       "range": {
         "startLine": 105,
         "startChar": 0,
