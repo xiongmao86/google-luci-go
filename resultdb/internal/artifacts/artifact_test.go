@@ -99,3 +99,52 @@ func TestRead(t *testing.T) {
 		})
 	})
 }
+
+func TestReadWithGcsUri(t *testing.T) {
+	Convey(`TestReadWithGcsUri`, t, func() {
+		ctx := testutil.SpannerTestContext(t)
+		ctx, cancel := span.ReadOnlyTransaction(ctx)
+		defer cancel()
+
+		testutil.MustApply(ctx, insert.Invocation("inv", pb.Invocation_FINALIZED, nil))
+
+		Convey(`Does not exist`, func() {
+			_, err := ReadWithGcsUri(ctx, "invocations/i/artifacts/b")
+			So(err, ShouldHaveAppStatus, codes.NotFound, "invocations/i/artifacts/b not found")
+		})
+
+		Convey(`Exists`, func() {
+			testutil.MustApply(ctx, insert.Artifact("inv", "tr/t/r", "b", map[string]interface{}{
+				"ContentType": "text/plain",
+				"Size":        "54",
+				"GcsURI":      "gs://test",
+			}))
+			const name = "invocations/inv/tests/t/results/r/artifacts/b"
+			a, err := ReadWithGcsUri(ctx, name)
+			So(err, ShouldBeNil)
+			So(a, ShouldResembleProto, &pb.Artifact{
+				Name:        name,
+				ArtifactId:  "b",
+				ContentType: "text/plain",
+				SizeBytes:   54,
+				GcsUri:      "gs://test",
+			})
+		})
+		Convey(`Exists with no GcsURI`, func() {
+			testutil.MustApply(ctx, insert.Artifact("inv", "tr/t/r", "c", map[string]interface{}{
+				"ContentType": "text/plain",
+				"Size":        "54",
+				"RBECASHash":  "hash",
+			}))
+			const name = "invocations/inv/tests/t/results/r/artifacts/c"
+			a, err := ReadWithGcsUri(ctx, name)
+			So(err, ShouldBeNil)
+			So(a, ShouldResembleProto, &pb.Artifact{
+				Name:        name,
+				ArtifactId:  "c",
+				ContentType: "text/plain",
+				SizeBytes:   54,
+			})
+		})
+	})
+}
