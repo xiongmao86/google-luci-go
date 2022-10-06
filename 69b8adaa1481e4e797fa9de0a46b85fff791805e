@@ -22,6 +22,30 @@
       },
       "revId": "69b8adaa1481e4e797fa9de0a46b85fff791805e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd0860fb_535a4e47",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-06T20:39:06Z",
+      "side": 1,
+      "message": "Fine, but double-close is rarely an issue in practice. I usually use `res !\u003d nil \u0026\u0026 res.Body !\u003d nil` check since it makes it clear that is is safe to use res.Body. If `err \u003d\u003d nil` check, the reader must be aware of semantics of http.Client to know that res.Body is non-nil.",
+      "parentUuid": "665f2db0_3d8bfdff",
+      "range": {
+        "startLine": 464,
+        "startChar": 1,
+        "endLine": 464,
+        "endChar": 35
+      },
+      "revId": "69b8adaa1481e4e797fa9de0a46b85fff791805e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
