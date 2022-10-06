@@ -12,5 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package srvcfg contains code to work with service configs.
-package srvcfg
+// Package loginsessionspb contains protocol buffers for Login Sessions service.
+package loginsessionspb
+
+//go:generate cproto -use-grpc-plugin

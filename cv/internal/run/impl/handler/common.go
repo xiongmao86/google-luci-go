@@ -81,7 +81,13 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status)
 			return impl.PM.NotifyRunFinished(ctx, rs.ID)
 		},
 		func(ctx context.Context) error {
-			return impl.BQExporter.Schedule(ctx, rs.ID)
+			switch rs.Mode {
+			case run.NewPatchsetRun:
+				// Do not export NPRs.
+				return nil
+			default:
+				return impl.BQExporter.Schedule(ctx, rs.ID)
+			}
 		},
 		func(ctx context.Context) error {
 			// If this Run is successfully ended (i.e. saved successfully to
@@ -160,6 +166,7 @@ func (impl *Impl) cancelCLTriggers(ctx context.Context, runID common.RunID, toCa
 	for i, runCL := range toCancel {
 		clids[i] = runCL.ID
 	}
+
 	cls, err := changelist.LoadCLsByIDs(ctx, clids)
 	if err != nil {
 		return err
@@ -169,12 +176,12 @@ func (impl *Impl) cancelCLTriggers(ctx context.Context, runID common.RunID, toCa
 	var forceRefresh []*changelist.CL
 	var lock sync.Mutex
 	err = parallel.WorkPool(min(len(toCancel), 10), func(work chan<- func() error) {
-		for i := range toCancel {
+		for i := range cls {
 			i := i
 			work <- func() error {
 				err := cancel.Cancel(ctx, cancel.Input{
 					CL:                cls[i],
-					Trigger:           toCancel[i].Trigger,
+					Triggers:          (&run.Triggers{}).WithTrigger(toCancel[i].Trigger),
 					LUCIProject:       luciProject,
 					Message:           meta.message,
 					Requester:         "Run Manager",
