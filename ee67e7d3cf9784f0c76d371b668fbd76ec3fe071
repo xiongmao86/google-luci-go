@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2893192d_e7775f01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-06T06:07:51Z",
+      "side": 1,
+      "message": "I had missed this because it\u0027s resolved. I\u0027ve made the changes, ptal.",
+      "parentUuid": "cec6d0b3_6e713439",
+      "revId": "ee67e7d3cf9784f0c76d371b668fbd76ec3fe071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74c51c11_a8553fb8",
