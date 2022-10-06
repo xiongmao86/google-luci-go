@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1afb5f7_f4de97da",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-06T21:37:43Z",
+      "side": 1,
+      "message": "yeah, me stupid",
+      "parentUuid": "85cba3f5_8879be4b",
+      "range": {
+        "startLine": 343,
+        "startChar": 16,
+        "endLine": 343,
+        "endChar": 23
+      },
+      "revId": "eba820e872b2172afec5578dbf458f66403d56fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39e42418_ea597714",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "735e3a78_cfa54293",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-06T21:37:43Z",
+      "side": 1,
+      "message": "Do you mean something like go/stubs-short-deadline? It is strictly speaking requires configuration. I don\u0027t want to deal with it here.\n\nDeadline is transmitted as time.Duration.\n\nI think if the context expires on the server side, then it should *definitely* expire on the client side, assuming clocks are ticking at the same rate (they do, on time scales we are concerned) and the network propagation takes non-negative time (it does). So we\u0027ll get \"prpc: attempt deadline exceeded\" error.",
+      "parentUuid": "39e42418_ea597714",
+      "range": {
+        "startLine": 430,
+        "startChar": 24,
+        "endLine": 430,
+        "endChar": 40
+      },
+      "revId": "eba820e872b2172afec5578dbf458f66403d56fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e52db3cd_cf7a8e0c",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-06T21:01:32Z",
       "side": 1,
       "message": "note that you can make lint go away here with:\n\n```\n_ :\u003d io....\n```",
+      "range": {
+        "startLine": 468,
+        "startChar": 3,
+        "endLine": 468,
+        "endChar": 5
+      },
+      "revId": "eba820e872b2172afec5578dbf458f66403d56fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46900abc_d1e131f5",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-06T21:37:43Z",
+      "side": 1,
+      "message": "I know, I don\u0027t do it on purpose to show my rebellious nature. I will not submit to linter\u0027s whims.",
+      "parentUuid": "e52db3cd_cf7a8e0c",
       "range": {
         "startLine": 468,
         "startChar": 3,
