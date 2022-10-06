@@ -3,6 +3,52 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "845a7a26_c4930c52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T20:56:00Z",
+      "side": 1,
+      "message": "next time, please make 2 changes instead of 1 so that we can land functionalities separately without blocking each other 😊",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 49
+      },
+      "revId": "8ce842dee3abcc042bbd8bf46dc9e034a7e91e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3848bc_2dbc9063",
+        "filename": "common/api/gerrit/json.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T20:56:00Z",
+      "side": 1,
+      "message": "I\u0027m curious if there\u0027s any reason to make a hand crafted go struct instead of [copy the proto over](http://shortn/_HK17ng7hiF) and generate the struct?",
+      "range": {
+        "startLine": 703,
+        "startChar": 0,
+        "endLine": 741,
+        "endChar": 1
+      },
+      "revId": "8ce842dee3abcc042bbd8bf46dc9e034a7e91e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d6a797a4_8d96926f",
         "filename": "common/api/gerrit/rest.go",
         "patchSetId": 2
@@ -19,6 +65,53 @@
         "startChar": 51,
         "endLine": 593,
         "endChar": 69
+      },
+      "revId": "8ce842dee3abcc042bbd8bf46dc9e034a7e91e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "621f5152_a71893ed",
+        "filename": "common/api/gerrit/rest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T20:56:00Z",
+      "side": 1,
+      "message": "\u003e gRPC maps 400 - Bad Request to codes.FailedPrecondition.\n\nDo you mean in general? at least here 400 is mapped to InvalidArgument which sounds right to me.\n\n\nThe duplicate mapping sounds reasonable to me as http as a lot more codes than grpc does. so inevitably there may be duplicate mapping. If we really need to distinguish in the future, we can tag the error if needed.",
+      "parentUuid": "d6a797a4_8d96926f",
+      "range": {
+        "startLine": 593,
+        "startChar": 51,
+        "endLine": 593,
+        "endChar": 69
+      },
+      "revId": "8ce842dee3abcc042bbd8bf46dc9e034a7e91e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15b311bf_dec4a255",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T20:56:00Z",
+      "side": 1,
+      "message": "nit: imo, `known by` is a more accurate description. cache sounds like the Gerrit replica is just a cacheing layer and the true object storage is at somewhere else?",
+      "range": {
+        "startLine": 375,
+        "startChar": 59,
+        "endLine": 375,
+        "endChar": 68
       },
       "revId": "8ce842dee3abcc042bbd8bf46dc9e034a7e91e1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
