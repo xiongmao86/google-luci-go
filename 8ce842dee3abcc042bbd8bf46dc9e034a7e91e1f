@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a797a4_8d96926f",
+        "filename": "common/api/gerrit/rest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-06T17:33:00Z",
+      "side": 1,
+      "message": "gRPC maps `400 - Bad Request` to codes.FailedPrecondition.\ngRPC does NOT map `412 - Precondition Failed` to any gRPC.code.\nGerrit REST APIs return\n- 400 if invalid meta_rev_id is given\n- 412 if the meta_rev_id is not reachable from a given Gerrit replica, which should be resolvable by iterating all the mirrors.\n\nIn the current interface in this library, this should map an HTTP error code to a gRPC code, but all of the existing gRPC code already has a mapping HTTP code, and 412 is `precondition failed`. I think this duplicate mapping is ok, as I described in the comment.",
+      "range": {
+        "startLine": 593,
+        "startChar": 51,
+        "endLine": 593,
+        "endChar": 69
+      },
+      "revId": "8ce842dee3abcc042bbd8bf46dc9e034a7e91e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b7fe1b_54cb6c19",
+        "filename": "common/proto/gerrit/gerrit.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-06T17:33:00Z",
+      "side": 1,
+      "message": "In the GetChange request, this param is called `meta`.\n: https://foo-review.googlesource.com/changes/123?meta\u003dbar\nIn the GetChange response, this is called `meta_rev_id`.\nHence, L493 names the field as `meta_rev_id`.\n\nI decided to honor how the API req/res named the fields, instead of renaming them to be the same. A follow-up CL adds `meta_rev_id` in changelist.UpdateCLTask{} and  changelist.FetchInput{}. There can be arguments for how they should be named in changelist, but I\u0027d like to keep this request field named with the same name of the request param in the API, at least.",
+      "range": {
+        "startLine": 377,
+        "startChar": 9,
+        "endLine": 377,
+        "endChar": 13
+      },
+      "revId": "8ce842dee3abcc042bbd8bf46dc9e034a7e91e1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
