@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665f2db0_3d8bfdff",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-06T19:48:54Z",
+      "side": 1,
+      "message": "Looking at the following documents, I think this should check if err \u003d\u003d nil, instead.\n\n1) If the returned error is nil, the Response will contain a non-nil Body which the user is expected to close\n(https://pkg.go.dev/net/http#Client.Do)\n\n2) A non-nil Response with a non-nil error only occurs when CheckRedirect fails, and even then the returned Response.Body is already closed.\n(https://pkg.go.dev/net/http#Client.Do)\n\n3) The http Client and Transport guarantee that Body is always non-nil, even on responses without a body or responses with a zero-length body.\n(https://pkg.go.dev/net/http#Response)\n\t\n4) The behavior of Close after the first call is undefined. Specific implementations may document their own behavior.\n(https://pkg.go.dev/io#Closer)\n\nIn summary,\n- if err \u003d\u003d nil, body is guaranteed to be close-able, and apps are responsible for closing it\n- if err !\u003d nil, body is not guaranteed to be close-able.\nIt is nil in all the times, except for CheckRedirect failures, but then, the body is already closed.\n- behaviour of calling body.Close() is undefined.\n\nI\u0027m not sure if pRPC clients would ever experience CheckRedirect() failures, but to be precise, I think this should use err \u003d\u003d nil to check if it should close the body or not.",
+      "range": {
+        "startLine": 464,
+        "startChar": 1,
+        "endLine": 464,
+        "endChar": 35
+      },
+      "revId": "69b8adaa1481e4e797fa9de0a46b85fff791805e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
