@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a15d6644_2ebe0d4d",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-06T19:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98d34214_395e28c3",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "9bb80468bbbe06ab792b17a78f1fedae16d5e452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e47c1874_848ce5bb",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2238fa9_53527ad2",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-06T19:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e47c1874_848ce5bb",
+      "range": {
+        "startLine": 478,
+        "startChar": 32,
+        "endLine": 478,
+        "endChar": 39
+      },
+      "revId": "9bb80468bbbe06ab792b17a78f1fedae16d5e452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3888d2bd_86f570c0",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-06T18:59:17Z",
       "side": 1,
       "message": "1. why not use a receiver function `func (m Mode) GerritNotifyTargets() gerrit.Whoms`?\n2. Please add doc.",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 38
+      },
+      "revId": "9bb80468bbbe06ab792b17a78f1fedae16d5e452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25acf1ed_94c64b6a",
+        "filename": "cv/internal/run/mode.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-06T19:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3888d2bd_86f570c0",
       "range": {
         "startLine": 107,
         "startChar": 4,
