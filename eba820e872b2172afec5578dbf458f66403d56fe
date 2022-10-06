@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85cba3f5_8879be4b",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-06T21:01:32Z",
+      "side": 1,
+      "message": "note that Convert is just calling FromError internally...",
+      "range": {
+        "startLine": 343,
+        "startChar": 16,
+        "endLine": 343,
+        "endChar": 23
+      },
+      "revId": "eba820e872b2172afec5578dbf458f66403d56fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e42418_ea597714",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-06T21:01:32Z",
+      "side": 1,
+      "message": "is it worth jitter here? Like if the deadline is \u003c1s away? Server clock may not match ours, and IIUC the transmitted deadline is absolute?",
+      "range": {
+        "startLine": 430,
+        "startChar": 24,
+        "endLine": 430,
+        "endChar": 40
+      },
+      "revId": "eba820e872b2172afec5578dbf458f66403d56fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e52db3cd_cf7a8e0c",
+        "filename": "grpc/prpc/client.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-06T21:01:32Z",
+      "side": 1,
+      "message": "note that you can make lint go away here with:\n\n```\n_ :\u003d io....\n```",
+      "range": {
+        "startLine": 468,
+        "startChar": 3,
+        "endLine": 468,
+        "endChar": 5
+      },
+      "revId": "eba820e872b2172afec5578dbf458f66403d56fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
