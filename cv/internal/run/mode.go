@@ -18,6 +18,7 @@ import (
 	"fmt"
 
 	bqpb "go.chromium.org/luci/cv/api/bigquery/v1"
+	"go.chromium.org/luci/cv/internal/gerrit"
 )
 
 // Mode dictates the behavior of this Run.
@@ -100,5 +101,16 @@ func (m Mode) GerritMessageTag() string {
 		return prefix + "new-patchset-run"
 	default:
 		panic(fmt.Sprintf("unknown RunMode %q", m))
+	}
+}
+
+func WhomsForMode(m Mode) gerrit.Whoms {
+	switch m {
+	case NewPatchsetRun:
+		return gerrit.Whoms{gerrit.Owner, gerrit.PSUploader}
+	case DryRun, FullRun, QuickDryRun:
+		return gerrit.Whoms{gerrit.Owner, gerrit.CQVoters}
+	default:
+		panic(fmt.Errorf("unsupported mode %s", m))
 	}
 }
