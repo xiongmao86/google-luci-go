@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a59ddc8a_d6067c6b",
+        "filename": "analysis/internal/clustering/rules/task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-06T02:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1da4052_30d16ff0",
+      "range": {
+        "startLine": 37,
+        "startChar": 7,
+        "endLine": 37,
+        "endChar": 73
+      },
+      "revId": "f134b16b4e764fcc35d701b415a93cc4093866fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6f5a680_a5403db8",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-06T02:05:50Z",
       "side": 1,
       "message": "Ditto here, add \"AND CreationUser \u003c\u003e \u0027\u0027\"",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 74
+      },
+      "revId": "f134b16b4e764fcc35d701b415a93cc4093866fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5ca29e2_8a9ae329",
+        "filename": "analysis/internal/clustering/rules/task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-06T02:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6f5a680_a5403db8",
       "range": {
         "startLine": 65,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "148b8474_430a6ce1",
+        "filename": "analysis/internal/clustering/rules/task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-06T02:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9f1807e_80d8ff83",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 22
+      },
+      "revId": "f134b16b4e764fcc35d701b415a93cc4093866fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49d0939b_d73d3072",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "136c87bc_1263a52b",
+        "filename": "analysis/internal/clustering/rules/task_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-06T02:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49d0939b_d73d3072",
+      "range": {
+        "startLine": 48,
+        "startChar": 36,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "f134b16b4e764fcc35d701b415a93cc4093866fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e257b10d_a8c070e9",
@@ -123,6 +219,30 @@
       "writtenOn": "2022-10-06T02:05:50Z",
       "side": 1,
       "message": "insert: days",
+      "range": {
+        "startLine": 78,
+        "startChar": 36,
+        "endLine": 78,
+        "endChar": 37
+      },
+      "revId": "f134b16b4e764fcc35d701b415a93cc4093866fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9c952b_5b00604a",
+        "filename": "analysis/internal/clustering/rules/task_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-06T02:49:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e257b10d_a8c070e9",
       "range": {
         "startLine": 78,
         "startChar": 36,
