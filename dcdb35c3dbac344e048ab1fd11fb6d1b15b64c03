@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f34aa5f_1103d154",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-06T20:59:37Z",
+      "side": 1,
+      "message": "Quick CL update, still WIP and not 100% working but OK for initial review.",
+      "revId": "dcdb35c3dbac344e048ab1fd11fb6d1b15b64c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ff9ba4d_a20cb181",
+        "filename": "cv/internal/buildbucket/listener/listener_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-06T20:59:37Z",
+      "side": 1,
+      "message": "Note, I haven\u0027t successfully tested the ChildrenIDs behavior, or verified that Tryjob entities are all put as expected yet.",
+      "revId": "dcdb35c3dbac344e048ab1fd11fb6d1b15b64c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
