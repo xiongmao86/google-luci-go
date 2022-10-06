@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de707c0_37f4a7b2",
+        "filename": "resultdb/internal/artifactcontent/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-10-06T02:22:51Z",
+      "side": 1,
+      "message": "expiration time should be in the future, even if it is ignored. set it +7 days or something.",
+      "range": {
+        "startLine": 263,
+        "startChar": 17,
+        "endLine": 263,
+        "endChar": 28
+      },
+      "revId": "7f2c6e802e58d56ba377a3efa9833a2e12c4bc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3701b90e_ea59a40e",
+        "filename": "resultdb/internal/artifacts/artifact.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-10-06T02:22:51Z",
+      "side": 1,
+      "message": "Is this needed? It won\u0027t affect performance to always return the gcsURI, is there some functional correctness issue I am missing?",
+      "revId": "7f2c6e802e58d56ba377a3efa9833a2e12c4bc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
