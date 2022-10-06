@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c376e98_6987b0c1",
+        "filename": "resultdb/internal/artifactcontent/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-10-06T22:02:05Z",
+      "side": 1,
+      "message": "Set to 7 days. Done.",
+      "parentUuid": "4de707c0_37f4a7b2",
+      "range": {
+        "startLine": 263,
+        "startChar": 17,
+        "endLine": 263,
+        "endChar": 28
+      },
+      "revId": "7f2c6e802e58d56ba377a3efa9833a2e12c4bc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3701b90e_ea59a40e",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-10-06T02:22:51Z",
       "side": 1,
       "message": "Is this needed? It won\u0027t affect performance to always return the gcsURI, is there some functional correctness issue I am missing?",
+      "revId": "7f2c6e802e58d56ba377a3efa9833a2e12c4bc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7392d9d_374d1169",
+        "filename": "resultdb/internal/artifacts/artifact.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-10-06T22:02:05Z",
+      "side": 1,
+      "message": "The current Read seems to not populate the location and content (at least for RBECAS). Is there a concern if the underlying gcsUri is populated in the Read? If there\u0027s no concern then I can remove this and always try to populate the Read with it.",
+      "parentUuid": "3701b90e_ea59a40e",
       "revId": "7f2c6e802e58d56ba377a3efa9833a2e12c4bc99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
