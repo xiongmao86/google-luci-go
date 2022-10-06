@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98d34214_395e28c3",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:59:17Z",
+      "side": 1,
+      "message": "can use the new utility function.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 0
+      },
+      "revId": "9bb80468bbbe06ab792b17a78f1fedae16d5e452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e47c1874_848ce5bb",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:59:17Z",
+      "side": 1,
+      "message": "You don\u0027t need this. Every property for the run will be promoted to `rs` so you can use `rs.ID` to access the run ID and `rs.Mode` to access the run mode.",
+      "range": {
+        "startLine": 478,
+        "startChar": 32,
+        "endLine": 478,
+        "endChar": 39
+      },
+      "revId": "9bb80468bbbe06ab792b17a78f1fedae16d5e452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3888d2bd_86f570c0",
+        "filename": "cv/internal/run/mode.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:59:17Z",
+      "side": 1,
+      "message": "1. why not use a receiver function `func (m Mode) GerritNotifyTargets() gerrit.Whoms`?\n2. Please add doc.",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 38
+      },
+      "revId": "9bb80468bbbe06ab792b17a78f1fedae16d5e452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
