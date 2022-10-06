@@ -32,6 +32,9 @@ const (
 	Reviewers Whom = 2
 	// CQVoters are the users who have voted on CQ label to trigger a CV Run.
 	CQVoters Whom = 3
+	// PSUploader is the user who uploaded the patch that triggered a
+	// "New Patchset" Run.
+	PSUploader Whom = 4
 )
 
 func (w Whom) String() string {
@@ -42,6 +45,8 @@ func (w Whom) String() string {
 		return "reviewers"
 	case CQVoters:
 		return "CQ label voters"
+	case PSUploader:
+		return "patchset uploader"
 	default:
 		return fmt.Sprintf("whom[%d]", w)
 	}
@@ -67,6 +72,8 @@ func (whoms Whoms) ToAccountIDsSorted(ci *gerritpb.ChangeInfo) []int64 {
 					accountSet[vote.GetUser().GetAccountId()] = struct{}{}
 				}
 			}
+		case PSUploader:
+			accountSet[ci.GetRevisions()[ci.GetCurrentRevision()].GetUploader().GetAccountId()] = struct{}{}
 		default:
 			panic(fmt.Sprintf("unknown whom: %s", whom))
 		}
