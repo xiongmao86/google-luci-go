@@ -248,6 +248,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb4d78ff_e0654d9c",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:44:56Z",
+      "side": 1,
+      "message": "\u003e I scanned through https://pkg.go.dev/cloud.google.com/go/pubsub, but couldn\u0027t find it. Can you provide a link? \n\nHere\u0027s the [link](https://screenshot.googleplex.com/XmP6qHoS2tu4TYE). I take that as only one Receive can run at any given time, but I don\u0027t know what the consequence is.\n\nThank you so much for take the action to try my suggestion! I totally get your argument and tbh, I don\u0027t think your previous approach is wrong. I just feel like it\u0027s a little complicated for the use case we are trying to support here hence making my proposal. I\u0027m glad you end up trying it and like it 😊",
+      "parentUuid": "80cf71c2_a6f76914",
+      "revId": "3a89f2b9722b0c7c4e090fe90c5cc09ed8ec709c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d1b1ba7_6a4df924",

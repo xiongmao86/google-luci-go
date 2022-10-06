@@ -1,0 +1,325 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06650f22_f0bb4923",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:44:56Z",
+      "side": 1,
+      "message": "Would it be possible that only one of `NumGoroutines` or `MaxOutstandingMessages` is provided and leave the other to default. You may want to do instead\n```\nsber.sub.ReceiveSettings.NumGoroutines \u003d defaultNumGoroutines\nsber.sub.ReceiveSettings.MaxOutstandingMessages \u003d defaultMaxOutstandingMessages\nif numGoRoutines :\u003d settings.GetReceiveSettings().GetNumGroroutines(); numGoRoutines !\u003d 0 {\n  sber.sub.ReceiveSettings.NumGoroutines \u003d numGoRoutines\n}\nif maxMsgs :\u003d settings.GetReceiveSettings().GetMaxOutstandingMessages(); maxMsgs !\u003d 0 {\n  sber.sub.ReceiveSettings.MaxOutstandingMessages \u003d maxMsgs\n}\n```",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "f01a5c3c91bfc9944a5ef64815bbb7f9319e0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f11c80_1fd6ff6c",
+        "filename": "cv/internal/gerrit/listener/gerrit_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:44:56Z",
+      "side": 1,
+      "message": "nit-nit: shouldn\u0027t we close client first ;). The other way to do this would be make mockPubSub to return close function . i.e.\n```\nclient, srv, closeFn :\u003d mockPubSub(ctx)\ndefer closeFn()\n\nfunc mockPubSub(...) ...{\n  // ...\n  return client, srv, func(){\n    _ \u003d client.Close()\n    _ \u003d srv.Close()\n  }\n}\n```",
+      "revId": "f01a5c3c91bfc9944a5ef64815bbb7f9319e0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfe09d22_706ba0d1",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:44:56Z",
+      "side": 1,
+      "message": "nit-nit: I\u0027d name it client or psClient, as I\u0027m having trouble when reading the code to recall what `cli` stands for in this context.",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 4
+      },
+      "revId": "f01a5c3c91bfc9944a5ef64815bbb7f9319e0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "113971f4_12f805b4",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:44:56Z",
+      "side": 1,
+      "message": "nit: `Infof` or `Warningf`, otherwise there will be an error log everytime instance is shutting down during deployment which doesn\u0027t sounds error to me.",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 17
+      },
+      "revId": "f01a5c3c91bfc9944a5ef64815bbb7f9319e0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3afa42bb_6dc10ee8",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:44:56Z",
+      "side": 1,
+      "message": "nit:\n```\n// - start the subscriber with new setting if the subscription settings has changed.\n// - restart the subscriber if the subscriber is found dead\n```",
+      "revId": "f01a5c3c91bfc9944a5ef64815bbb7f9319e0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28390d1e_8be05720",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:44:56Z",
+      "side": 1,
+      "message": "nit: move to L140 as you don\u0027t need it unless the listener decides to stop the subscriber",
+      "revId": "f01a5c3c91bfc9944a5ef64815bbb7f9319e0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eb2bd94_0ec5aea4",
+        "filename": "cv/internal/gerrit/listener/listener_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:44:56Z",
+      "side": 1,
+      "message": "I think there will be a default value. Do we really need to explicitly set this?",
+      "range": {
+        "startLine": 33,
+        "startChar": 28,
+        "endLine": 35,
+        "endChar": 3
+      },
+      "revId": "f01a5c3c91bfc9944a5ef64815bbb7f9319e0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4764ef1_44cc657c",
+        "filename": "cv/internal/gerrit/listener/listener_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:44:56Z",
+      "side": 1,
+      "message": "Does this test work? I think the test clock need to be manually moved so the context may never gets cancelled. I\u0027ll be surprised if this test doesn\u0027t get stuck.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 4
+      },
+      "revId": "f01a5c3c91bfc9944a5ef64815bbb7f9319e0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f6d449f_f7e54210",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:44:56Z",
+      "side": 1,
+      "message": "nit: continuously",
+      "range": {
+        "startLine": 53,
+        "startChar": 20,
+        "endLine": 53,
+        "endChar": 30
+      },
+      "revId": "f01a5c3c91bfc9944a5ef64815bbb7f9319e0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd88ac8c_dbf05e6d",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:44:56Z",
+      "side": 1,
+      "message": "Please update.",
+      "range": {
+        "startLine": 59,
+        "startChar": 3,
+        "endLine": 59,
+        "endChar": 60
+      },
+      "revId": "f01a5c3c91bfc9944a5ef64815bbb7f9319e0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e06f27_e14148d3",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:44:56Z",
+      "side": 1,
+      "message": "This is a bit misleading, it sounds like if I call start at different time, the call will succeed. I think what you mean is \"subscriber is currently running, can not start again\"",
+      "range": {
+        "startLine": 68,
+        "startChar": 25,
+        "endLine": 68,
+        "endChar": 71
+      },
+      "revId": "f01a5c3c91bfc9944a5ef64815bbb7f9319e0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56302141_f2e800f4",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:44:56Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "f01a5c3c91bfc9944a5ef64815bbb7f9319e0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c61cfa5_92d3640c",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:44:56Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 101,
+        "startChar": 1,
+        "endLine": 101,
+        "endChar": 18
+      },
+      "revId": "f01a5c3c91bfc9944a5ef64815bbb7f9319e0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f71e705a_18a4618d",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:44:56Z",
+      "side": 1,
+      "message": "nit: not sure if this is needed. If the ctx (parent) is Done, then cctx (child) must be cancelled according to [the doc](https://screenshot.googleplex.com/9JVNj4LnQgoB9yE) for context.",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 16
+      },
+      "revId": "f01a5c3c91bfc9944a5ef64815bbb7f9319e0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0411d0e_c6c7535a",
+        "filename": "cv/internal/gerrit/listener/subscriber_test.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-06T18:44:56Z",
+      "side": 1,
+      "message": "nit: \n\n```\nselect {\ncase processed :\u003d \u003c-ch:\n  So(processed, ShouldBeTrue)\ncase \u003c-time.After(10 * time.Second):\n  panic(errors.New(\"subscriber started but didn\u0027t process the message in 10s.\"))\n}\n```\n\nSo that it\u0027s a bit easier for the dev to figure out what\u0027s going on.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 30
+      },
+      "revId": "f01a5c3c91bfc9944a5ef64815bbb7f9319e0852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
