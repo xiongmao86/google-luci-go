@@ -104,6 +104,25 @@ type BuildOutputProperties struct {
 	Proto *structpb.Struct `gae:"properties,legacy"`
 }
 
+var _ datastore.PropertyLoadSaver = (*BuildOutputProperties)(nil)
+
+// Load implements datastore.PropertyLoadSaver in order to avoid errors during
+// releasing where GAE may use old code to load the new chunk_count field.
+// TODO(yuanjunh@): delete it once traffic has fully migrated after the release.
+func (bo *BuildOutputProperties) Load(pm datastore.PropertyMap) error {
+	if pdata, ok := pm["chunk_count"]; ok {
+		if pdata.Slice()[0].Value().(int64) == 0 {
+			delete(pm, "chunk_count")
+		}
+	}
+	return datastore.GetPLS(bo).Load(pm)
+}
+
+// Save implements datastore.PropertyLoadSaver
+func (bo *BuildOutputProperties) Save(withMeta bool) (datastore.PropertyMap, error) {
+	return datastore.GetPLS(bo).Save(withMeta)
+}
+
 // BuildStepsMaxBytes is the maximum length of BuildSteps.Bytes. If Bytes
 // exceeds this maximum, this package will try to compress it, setting IsZipped
 // accordingly, but if this length is still exceeded it's an error to write
