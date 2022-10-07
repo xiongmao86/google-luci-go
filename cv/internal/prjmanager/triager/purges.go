@@ -80,6 +80,10 @@ func purgeETA(info *clInfo, now time.Time, pm pmState) time.Time {
 		// In case of bad config, waiting doesn't help.
 		return now
 	}
+	if info.pcl.GetTriggers().GetCqVoteTrigger() == nil {
+		// If there is no cq vote trigger, there is no stabilization delay.
+		return now
+	}
 	cg := pm.ConfigGroup(info.pcl.GetConfigGroupIndexes()[0])
 	d := cg.Content.GetCombineCls().GetStabilizationDelay()
 	if d == nil {
