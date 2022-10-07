@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a86522_0e8d1f13",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-07T20:18:59Z",
+      "side": 1,
+      "message": "nit: `if cqMode :\u003d purgeTriggers.GetCqVoteTrigger().GetMode(); cqMode !\u003d nil {`",
+      "range": {
+        "startLine": 132,
+        "startChar": 4,
+        "endLine": 132,
+        "endChar": 16
+      },
+      "revId": "8d925711f2a83239e782a9f7d6b42a42e20c72d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05d17ba_4e5991da",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-07T20:18:59Z",
+      "side": 1,
+      "message": "nit: `if nprMode :\u003d purgeTriggers.GetNewPatchsetRunTrigger().GetMode(); nprMode !\u003d nil {`",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 18
+      },
+      "revId": "8d925711f2a83239e782a9f7d6b42a42e20c72d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95de361e_eadbceb8",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-07T20:18:59Z",
+      "side": 1,
+      "message": "consider make this a receiver function for whoms. [Example](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/common/tryjob.go;l\u003d31-53?q\u003dtryjobIDs)",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 154,
+        "endChar": 0
+      },
+      "revId": "8d925711f2a83239e782a9f7d6b42a42e20c72d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
