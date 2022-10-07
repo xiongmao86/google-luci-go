@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a2cbe73c_8ee2ad1c",
+        "filename": "buildbucket/appengine/internal/resultdb/resultdb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-07T22:38:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4316c9d_a1f2ca46",
+      "revId": "6432ea528ee6805997b7fc1b07d46f4f76547f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3e60721a_f77685a1",
         "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
         "patchSetId": 3
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "Do these tests effectively catch the index bug then? (looks like they should)",
       "parentUuid": "3e60721a_f77685a1",
+      "range": {
+        "startLine": 5177,
+        "startChar": 9,
+        "endLine": 5177,
+        "endChar": 23
+      },
+      "revId": "6432ea528ee6805997b7fc1b07d46f4f76547f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9feae85_44f90268",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5177,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-07T22:38:03Z",
+      "side": 1,
+      "message": "Yep, if changing the `origI` back to `i`, the test \"one of builds missing builderCfg\" will fail.",
+      "parentUuid": "5001f90b_e0f10b34",
       "range": {
         "startLine": 5177,
         "startChar": 9,
