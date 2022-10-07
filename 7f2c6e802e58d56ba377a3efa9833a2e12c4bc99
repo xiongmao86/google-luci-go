@@ -99,6 +99,24 @@
       "parentUuid": "d7392d9d_374d1169",
       "revId": "7f2c6e802e58d56ba377a3efa9833a2e12c4bc99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bfcd6f5_6eba7f1f",
+        "filename": "resultdb/internal/artifacts/artifact.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-10-07T01:30:10Z",
+      "side": 1,
+      "message": "Assuming it\u0027ll only be shown to people who actually have access to the artifact (according to the realm of the artifact), that seems fine to me.",
+      "parentUuid": "3135b807_117e5d28",
+      "revId": "7f2c6e802e58d56ba377a3efa9833a2e12c4bc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

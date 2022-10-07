@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27be6c77_8a9fd344",
+        "filename": "resultdb/internal/artifactcontent/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-10-07T01:30:10Z",
+      "side": 1,
+      "message": "for my understanding: what does it mean for a path to belong to a realm?",
+      "revId": "71e5d7977ae56f29c463c40f0f77d2d7e739d5b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
