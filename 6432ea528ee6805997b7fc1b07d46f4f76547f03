@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4316c9d_a1f2ca46",
+        "filename": "buildbucket/appengine/internal/resultdb/resultdb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-07T22:14:44Z",
+      "side": 1,
+      "message": "I would prefer to instead export\n\n```\nSetMockRecorder(ctx, mock) ctx\n```\n\nand keep all context manipulation (and the key) private to this package. Otherwise it can be tricky if the stored type needs to change (e.g. switching between interface and *struct or something) because many packages will be directly setting the value.",
+      "revId": "6432ea528ee6805997b7fc1b07d46f4f76547f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "3e60721a_f77685a1",
@@ -14,6 +31,30 @@
       "writtenOn": "2022-10-07T21:23:57Z",
       "side": 1,
       "message": "I\u0027ve tried best to add as many test coverage as possible for the most out layer `scheduleBuilds` method. It has a complex flow. Most of the involved inner functions have already the test coverage. So the most concern here is the idx mapping in different places. Thus, I added three more test cases which are related to idx mapping part. And other errors in that method are mainly from datastore or taskQueue push which is hard to mock. But considering the code already in Prod for a long time. These should be fine.",
+      "range": {
+        "startLine": 5177,
+        "startChar": 9,
+        "endLine": 5177,
+        "endChar": 23
+      },
+      "revId": "6432ea528ee6805997b7fc1b07d46f4f76547f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5001f90b_e0f10b34",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5177,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-07T22:14:44Z",
+      "side": 1,
+      "message": "Do these tests effectively catch the index bug then? (looks like they should)",
+      "parentUuid": "3e60721a_f77685a1",
       "range": {
         "startLine": 5177,
         "startChar": 9,
