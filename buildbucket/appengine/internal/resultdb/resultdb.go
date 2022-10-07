@@ -36,7 +36,7 @@ import (
 	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
-var mockRecorderClientKey = "used in tests only for setting the mock recorder client"
+var MockRecorderClientKey = "used in tests only for setting the mock recorder client"
 
 // CreateInvocations creates resultdb invocations for each build.
 // build.Proto.Infra.Resultdb must not be nil.
@@ -131,7 +131,7 @@ func CreateInvocations(ctx context.Context, builds []*model.Build, cfgs map[stri
 }
 
 func newRecorderClient(ctx context.Context, host string, project string) (rdbPb.RecorderClient, error) {
-	if mockClient, ok := ctx.Value(&mockRecorderClientKey).(*rdbPb.MockRecorderClient); ok {
+	if mockClient, ok := ctx.Value(&MockRecorderClientKey).(*rdbPb.MockRecorderClient); ok {
 		return mockClient, nil
 	}
 
