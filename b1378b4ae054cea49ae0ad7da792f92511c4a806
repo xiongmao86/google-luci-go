@@ -22,6 +22,30 @@
       },
       "revId": "b1378b4ae054cea49ae0ad7da792f92511c4a806",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32712bdd_7e390d05",
+        "filename": "cv/internal/prjmanager/clpurger/clpurger.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-07T18:44:43Z",
+      "side": 1,
+      "message": "Good point. Done. PTAL",
+      "parentUuid": "2035e25d_037c225e",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 92
+      },
+      "revId": "b1378b4ae054cea49ae0ad7da792f92511c4a806",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
