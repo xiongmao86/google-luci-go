@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fc36e5f_6f6bbe64",
+        "filename": "cv/internal/prjmanager/triager/purges.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-07T23:51:02Z",
+      "side": 1,
+      "message": "This will definitely work, but according to the documentation of this function, I think it\u0027s better to structure the code this way\n\n```\nif !info.IsTriggered() { // isTriggered is a new method that return whether CL has trigger\n  panic(fmt.Errorf(\"CL %d which is not triggered can\u0027t be purged (reasons: %s)\", info.pcl.GetClid(), info.purgeReasons))\n}\nvar eta time.Time\nif nprTrigger {\n  eta \u003d earliest(eta, now)\n}\nif cqTrigger {\n  cg :\u003d pm.ConfigGroup(info.pcl.GetConfigGroupIndexes()[0])\n  d :\u003d cg.Content.GetCombineCls().GetStabilizationDelay()\n  if d \u003d\u003d nil {\n    eta \u003d earliest(eta, now)\n  } else {\n    t :\u003d info.lastCQVoteTriggered()\n    if t.IsZero() {\n      panic(...) // something like impossible; CQ is triggered but triggering time is zero\n    }\n    eta \u003d earliest(eta, t.Add(d.AsDuration()))\n  }\n}\nreturn eta\n\n```",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 29
+      },
+      "revId": "1b839cbf79530a51bfdfad0e600f7511ee0f8c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
