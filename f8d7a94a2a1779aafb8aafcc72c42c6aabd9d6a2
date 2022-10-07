@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a9a134b_00c86ce3",
+        "filename": "auth/auth.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-07T20:50:49Z",
+      "side": 1,
+      "message": "worth noting the possibility of GCE metadata emulation?",
+      "range": {
+        "startLine": 370,
+        "startChar": 60,
+        "endLine": 370,
+        "endChar": 67
+      },
+      "revId": "f8d7a94a2a1779aafb8aafcc72c42c6aabd9d6a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "15fed20e_37b484a0",
