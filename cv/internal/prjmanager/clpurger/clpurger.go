@@ -17,6 +17,7 @@ package clpurger
 import (
 	"context"
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 
@@ -125,13 +126,39 @@ func (p *Purger) purgeWithDeadline(ctx context.Context, task *prjpb.PurgeCLTask)
 		return nil
 	}
 
+	cqMode := purgeTriggers.GetCqVoteTrigger().GetMode()
+	nprMode := purgeTriggers.GetNewPatchsetRunTrigger().GetMode()
+	var whoms gerrit.Whoms
+	if cqMode != "" {
+		whoms = append(whoms, run.Mode(cqMode).GerritNotifyTargets()...)
+	}
+	if nprMode != "" {
+		whoms = append(whoms, run.Mode(nprMode).GerritNotifyTargets()...)
+	}
+	if len(whoms) == 0 {
+		panic(fmt.Errorf("expected the trigger(s) to purge to have a RunMode"))
+	}
+
+	// Dedupe and sort.
+	whomMap := make(map[gerrit.Whom]struct{}, 3)
+	for _, w := range whoms {
+		whomMap[w] = struct{}{}
+	}
+	whoms = whoms[:0]
+	for w := range whomMap {
+		whoms = append(whoms, w)
+	}
+	sort.Slice(whoms, func(i, j int) bool {
+		return whoms[i] < whoms[j]
+	})
+
 	logging.Debugf(ctx, "proceeding to purge CL due to\n%s", msg)
 	err = cancel.Cancel(ctx, cancel.Input{
 		LUCIProject:       task.GetLuciProject(),
 		CL:                cl,
 		LeaseDuration:     time.Minute,
-		Notify:            gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
-		AddToAttentionSet: gerrit.Whoms{gerrit.Owner, gerrit.CQVoters},
+		Notify:            whoms,
+		AddToAttentionSet: whoms,
 		AttentionReason:   "CV can't start a new Run as requested",
 		Requester:         "prjmanager/clpurger",
 		Triggers:          purgeTriggers,
