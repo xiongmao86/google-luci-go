@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62572538_2e582b22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-07T19:13:42Z",
+      "side": 1,
+      "message": "Making just the proto change in this CL, because I think it\u0027s best to review and commit the proto change before running bqschemaupdater, before starting to populate the new field.",
+      "revId": "baa0ba4b7fb4e5bf287c7bca09fd3fa6d3bc0bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
