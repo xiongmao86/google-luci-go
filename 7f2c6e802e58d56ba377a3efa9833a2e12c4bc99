@@ -135,6 +135,24 @@
       "parentUuid": "9bfcd6f5_6eba7f1f",
       "revId": "7f2c6e802e58d56ba377a3efa9833a2e12c4bc99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf3c70fd_ebe87bcf",
+        "filename": "resultdb/internal/artifacts/artifact.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-10-07T01:48:17Z",
+      "side": 1,
+      "message": "Yes, I think each of the RPCs validate permissions for the artifact. Thanks for confirming.\n\nRemoved the ReadWithGcsURI function and populate the GcsURI directly in the Read. Done.",
+      "parentUuid": "9bfcd6f5_6eba7f1f",
+      "revId": "7f2c6e802e58d56ba377a3efa9833a2e12c4bc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
