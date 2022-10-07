@@ -16,6 +16,115 @@
       "message": "Addressed all comments. PTAL, again. Thanks!",
       "revId": "e97072803bf0ece9a66763a037e767ed4d694c94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93779f7a_95ef7b9f",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-07T23:20:54Z",
+      "side": 1,
+      "message": "note that these are compressed?",
+      "range": {
+        "startLine": 148,
+        "startChar": 74,
+        "endLine": 148,
+        "endChar": 79
+      },
+      "revId": "e97072803bf0ece9a66763a037e767ed4d694c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b525d1f1_bbb51786",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-07T23:20:54Z",
+      "side": 1,
+      "message": "what\u0027s this for vs. nil error? `changed`? Please doc (and probably also name this)",
+      "range": {
+        "startLine": 163,
+        "startChar": 67,
+        "endLine": 163,
+        "endChar": 71
+      },
+      "revId": "e97072803bf0ece9a66763a037e767ed4d694c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd7ec14_d868a56b",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-07T23:20:54Z",
+      "side": 1,
+      "message": "I would:\n  * fetch any missing chunks (from bo.ChunkCount)\n  * do a single loop over all the chunks and their error (if any) indicated by ChunkCount\n\nI suspect that would simplify this loop and the one below.",
+      "range": {
+        "startLine": 235,
+        "startChar": 22,
+        "endLine": 235,
+        "endChar": 29
+      },
+      "revId": "e97072803bf0ece9a66763a037e767ed4d694c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc978abb_a0a0ade2",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-07T23:20:54Z",
+      "side": 1,
+      "message": "It seems to me that this should always happen in a transaction?",
+      "revId": "e97072803bf0ece9a66763a037e767ed4d694c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5c88b64_eca4d18b",
+        "filename": "buildbucket/appengine/model/details_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-07T23:20:54Z",
+      "side": 1,
+      "message": "can we artificially change the maximum chunk size for the tests in order to also cover:\n  * \u003e1 \u003c4 chunks\n  * 4 chunks\n  * 5 (or more) chunks?",
+      "range": {
+        "startLine": 354,
+        "startChar": 15,
+        "endLine": 354,
+        "endChar": 25
+      },
+      "revId": "e97072803bf0ece9a66763a037e767ed4d694c94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
