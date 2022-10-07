@@ -33,6 +33,24 @@
       "message": "Ok, just had a chat with gatong@ and vadimsh@ and I\u0027ll try to summarize that here w/ our conclusion on how to proceed (and I apologize about how long it took to actually get to a conclusion here, I know that sucks 😞).\n\nIdeally, we would have a single place to put configuration of this sort. Right now we have \u0027some\u0027 of it in main.star, but because of the way formatting works, we are currently formatting each .star file in this sort of \u0027contextless\u0027 state. One approach vadim and I discussed would be to introduce a `workspace` file of sorts (similar to Bazel and various other sorts of tools) which would, itself, be starlark, but would be composed entirely of global configuration statements (e.g. enabling experiments, setting minimum lucicfg options, formatting directives, etc.)\n\nThe current CL introduces a non-starlark config (proto), but also allows them to live in multiple different folders in and around the starlark code. We anticipate that this will make it extra tricky to migrate to a `workspace` approach in the future.\n\nThat said... we also believe that asking you (Riley) to implement the workspace thing directly will be WAY too much of a rabbit hole... and at the same time we are overloaded and can\u0027t commit to working on this refactor ourselves.... Hence the source of the stall.\n\nAs a compromise, can we instead change this so that there is a SINGLE proto file at the base of the configuration tree, and inside this file it has directives for each subdirectory? It could look something like:\n\n```\nreorder {\n  dir: \"some/dir\"\n  arg: \"arg1\"\n  arg: \"arg2\"\n  ...\n}\n\nreorder {\n  dir: \"other/dir\"\n  arg: \"argA\"\n  arg: \"argB\"\n  ...\n}\n```\n\nWe believe that this state would be easier to migrate to a single workspace approach in the future, but also shouldn\u0027t block this CL on a complicated refactoring.\n\nDoes that seem alright?\n\nThanks (and sorry again for the delay here)\nRobbie",
       "revId": "7014b29a454f9e76a8c31b5c2d5bc689ea029530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a40dbe4_c4fb719e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-07T13:15:41Z",
+      "side": 1,
+      "message": "No worries Robbie! I\u0027m happy we\u0027re all able to agree on a solution together :) \n\nOkay, the solution makes sense I\u0027ll go ahead and implement it. I\u0027m going to refactor some of the code, mainly the way we read in the newly discussed proto file.",
+      "parentUuid": "0c7d6b83_60d4f08d",
+      "revId": "7014b29a454f9e76a8c31b5c2d5bc689ea029530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
