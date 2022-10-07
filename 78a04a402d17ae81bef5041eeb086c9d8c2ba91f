@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afabc581_03699f49",
+        "filename": "cv/internal/gerrit/whom.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-07T21:22:23Z",
+      "side": 1,
+      "message": "nit: len(whoms)",
+      "range": {
+        "startLine": 63,
+        "startChar": 36,
+        "endLine": 63,
+        "endChar": 37
+      },
+      "revId": "78a04a402d17ae81bef5041eeb086c9d8c2ba91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
