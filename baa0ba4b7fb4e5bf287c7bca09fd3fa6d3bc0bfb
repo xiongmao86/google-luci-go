@@ -16,6 +16,29 @@
       "message": "Making just the proto change in this CL, because I think it\u0027s best to review and commit the proto change before running bqschemaupdater, before starting to populate the new field.",
       "revId": "baa0ba4b7fb4e5bf287c7bca09fd3fa6d3bc0bfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84fe969f_060a36f6",
+        "filename": "cv/internal/run/bq/bq.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-07T20:15:20Z",
+      "side": 1,
+      "message": "It should be smth like `cl.Detail.GetGerrit().GetInfo().GetOwner()` rather than cl.Run.Owner",
+      "range": {
+        "startLine": 161,
+        "startChar": 55,
+        "endLine": 161,
+        "endChar": 68
+      },
+      "revId": "baa0ba4b7fb4e5bf287c7bca09fd3fa6d3bc0bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
