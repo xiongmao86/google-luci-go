@@ -81,6 +81,24 @@
       "parentUuid": "3701b90e_ea59a40e",
       "revId": "7f2c6e802e58d56ba377a3efa9833a2e12c4bc99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3135b807_117e5d28",
+        "filename": "resultdb/internal/artifacts/artifact.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-10-07T00:39:08Z",
+      "side": 1,
+      "message": "@jsca@google.com Any concern that reading artifact metadata could expose the underlying GCS Artifact location during get/list/query? This would show the underlying GCS bucket(and path) but the content should still be gated by the bucket permission.",
+      "parentUuid": "d7392d9d_374d1169",
+      "revId": "7f2c6e802e58d56ba377a3efa9833a2e12c4bc99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
