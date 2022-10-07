@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e60721a_f77685a1",
+        "filename": "buildbucket/appengine/rpc/schedule_build_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 5177,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-07T21:23:57Z",
+      "side": 1,
+      "message": "I\u0027ve tried best to add as many test coverage as possible for the most out layer `scheduleBuilds` method. It has a complex flow. Most of the involved inner functions have already the test coverage. So the most concern here is the idx mapping in different places. Thus, I added three more test cases which are related to idx mapping part. And other errors in that method are mainly from datastore or taskQueue push which is hard to mock. But considering the code already in Prod for a long time. These should be fine.",
+      "range": {
+        "startLine": 5177,
+        "startChar": 9,
+        "endLine": 5177,
+        "endChar": 23
+      },
+      "revId": "6432ea528ee6805997b7fc1b07d46f4f76547f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
