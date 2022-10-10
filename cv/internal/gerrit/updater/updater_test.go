@@ -589,6 +589,41 @@ func TestUpdaterBackendFetch(t *testing.T) {
 				So(err, ShouldErrLike, "2nd call failed")
 			})
 		})
+
+		Convey("MetaRevID", func() {
+			expUpdateTime := ct.Clock.Now().Add(-time.Minute)
+			ci := gf.CI(
+				gChange,
+				gf.Project(gRepo),
+				gf.Ref("refs/heads/main"),
+				gf.PS(2),
+				gf.Updated(expUpdateTime),
+				gf.MetaRevID("deadbeef"),
+			)
+			ct.GFake.AddFrom(gf.WithCIs(gHost, gf.ACLPublic(), ci))
+			task.MetaRevId = "deadbeef"
+
+			// If the requested MetaRevID is the same as the rev ID of
+			// the prior CL, no actual fetch should be performed.
+			Convey("calls GetChange() with the RevID", func() {
+				res, err := gu.Fetch(ctx, changelist.NewFetchInput(&newCL, task))
+				So(err, ShouldBeNil)
+				So(res.IsEmpty(), ShouldBeFalse)
+				So(res.Snapshot.GetGerrit().GetInfo().GetMetaRevId(), ShouldEqual, "deadbeef")
+
+				// Next Fetch() with the the same meta rev ID should just return
+				// an empty UpdateFields{}.
+				existingCL := changelist.CL{
+					ID:               123,
+					ExternalID:       newCL.ExternalID,
+					ApplicableConfig: res.ApplicableConfig,
+					Snapshot:         res.Snapshot,
+				}
+				res, err = gu.Fetch(ctx, changelist.NewFetchInput(&existingCL, task))
+				So(err, ShouldBeNil)
+				So(res.IsEmpty(), ShouldBeTrue)
+			})
+		})
 	})
 }
 
