@@ -22,6 +22,30 @@
       },
       "revId": "1b839cbf79530a51bfdfad0e600f7511ee0f8c04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c239c8c1_f384004d",
+        "filename": "cv/internal/prjmanager/triager/purges.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-10T19:37:03Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! Done.",
+      "parentUuid": "9fc36e5f_6f6bbe64",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 29
+      },
+      "revId": "1b839cbf79530a51bfdfad0e600f7511ee0f8c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
