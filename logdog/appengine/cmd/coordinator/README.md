@@ -49,13 +49,17 @@ The [static](static/) service hosts static content, including:
 
 ## Deployment
 
-Similar to other LUCI GAE apps:
+Prefer to use [the deployment automation]. In particular, there's no other easy
+way to deploy `logs` module, since it uses custom Docker image (because the
+latest GAE Flex Go runtime in stuck in the past on go1.15 version).
+
+To deploy other modules from the local checkout, you can use `gae.py` tool.
+E.g. to update all modules other than `logs`:
 
 ```shell
 cd coordinator
-gae.py upload -A luci-logdog-dev
+gae.py upload -A luci-logdog-dev default services static
 gae.py switch -A luci-logdog-dev
-
-# Or if you want to update a single module only, e.g. "logs".
-gae.py upload -A luci-logdog-dev logs
 ```
+
+[the deployment automation]: https://chrome-internal.googlesource.com/infradata/gae
