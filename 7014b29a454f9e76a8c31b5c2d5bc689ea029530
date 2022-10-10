@@ -51,6 +51,24 @@
       "parentUuid": "0c7d6b83_60d4f08d",
       "revId": "7014b29a454f9e76a8c31b5c2d5bc689ea029530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "808c6e02_948202f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-10T16:56:08Z",
+      "side": 1,
+      "message": "I just uploaded the new changes with the logic mentioned above. There\u0027s one more thing I\u0027m trying to figure out which is the directory path has to be the whole entire path in the lucicfg file which gets a little bit weird. For example I would have to have this in the config file - `/usr/local/google/home/rgw/chromium/src/infra/config/subprojects/chromium/ci`.\n\nBut in the mean time while I figure it out, please take a look at the new flow! Let me know if you guys have any questions",
+      "parentUuid": "2a40dbe4_c4fb719e",
+      "revId": "7014b29a454f9e76a8c31b5c2d5bc689ea029530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
