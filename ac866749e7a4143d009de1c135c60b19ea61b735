@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b71d8851_7a063714",
+        "filename": "cv/internal/gerrit/gobmap/map.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-10T21:19:58Z",
+      "side": 1,
+      "message": "missing \"failed to fetch MapParts for %s\"?",
+      "range": {
+        "startLine": 124,
+        "startChar": 35,
+        "endLine": 124,
+        "endChar": 43
+      },
+      "revId": "ac866749e7a4143d009de1c135c60b19ea61b735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3cf072_8b38cec5",
+        "filename": "cv/internal/gerrit/gobmap/map.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-10T21:19:58Z",
+      "side": 1,
+      "message": "why not tagging the error as transient here here?",
+      "range": {
+        "startLine": 124,
+        "startChar": 44,
+        "endLine": 124,
+        "endChar": 45
+      },
+      "revId": "ac866749e7a4143d009de1c135c60b19ea61b735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
