@@ -73,6 +73,7 @@ func (u *updaterBackend) Fetch(ctx context.Context, in *changelist.FetchInput) (
 		change:      gChange,
 		updatedHint: in.UpdatedHint,
 		requester:   in.Requester,
+		metaRevID:   in.MetaRevID,
 	}
 	if in.CL.ID > 0 {
 		f.priorCL = in.CL
