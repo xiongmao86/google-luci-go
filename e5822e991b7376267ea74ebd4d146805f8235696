@@ -16,6 +16,29 @@
       "message": "Thanks for all the review comments! Please take a final look. 😊",
       "revId": "e5822e991b7376267ea74ebd4d146805f8235696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cdf985d_187f9038",
+        "filename": "cv/internal/gerrit/listener/listener_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-10T17:03:43Z",
+      "side": 1,
+      "message": "nit: consider `startC \u003c- sturct{}{}`. because, if handler runs again, then the code will panic due to double close.",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "e5822e991b7376267ea74ebd4d146805f8235696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
