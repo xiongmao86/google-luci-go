@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a428cc_9bf8a778",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-10T21:47:50Z",
+      "side": 1,
+      "message": "Use \"-\" instead according to Robbie\u0027s feedback. PTAL, again. Thanks!",
+      "revId": "370fc495700a3f9556dade5f505011a88d311064",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
