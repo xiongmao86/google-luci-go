@@ -45,6 +45,54 @@
       },
       "revId": "ac866749e7a4143d009de1c135c60b19ea61b735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b5ecd80_3797938c",
+        "filename": "cv/internal/gerrit/gobmap/map.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-10T22:14:39Z",
+      "side": 1,
+      "message": "\u003d\u003d as per \"failed to fetch MapParts\" \u003d\u003d\ndone in Lookup() and LookupProjects().\n\nThis function itself is to fetch MapParts, and that\u0027s the only work it does. The caller should be able to annotate the returned error message with such info by itself. \n\n\u003d\u003d as per \"for %s\" \u003d\u003d\nerrors.Annotate(err, hostRepo) will add equivalent information to \"for %s\"",
+      "parentUuid": "b71d8851_7a063714",
+      "range": {
+        "startLine": 124,
+        "startChar": 35,
+        "endLine": 124,
+        "endChar": 43
+      },
+      "revId": "ac866749e7a4143d009de1c135c60b19ea61b735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "657fbb8c_3e516980",
+        "filename": "cv/internal/gerrit/gobmap/map.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-10T22:14:39Z",
+      "side": 1,
+      "message": "done.",
+      "parentUuid": "df3cf072_8b38cec5",
+      "range": {
+        "startLine": 124,
+        "startChar": 44,
+        "endLine": 124,
+        "endChar": 45
+      },
+      "revId": "ac866749e7a4143d009de1c135c60b19ea61b735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
