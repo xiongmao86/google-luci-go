@@ -39,6 +39,30 @@
       },
       "revId": "e5822e991b7376267ea74ebd4d146805f8235696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc8a40c5_1b5df6d7",
+        "filename": "cv/internal/gerrit/listener/listener_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-10T17:11:19Z",
+      "side": 1,
+      "message": "It should never be processed twice. This specific unit test publishes a message only once, and it\u0027s not expected to retry on the message processing. If the message is called twice, something is wrong, and panic() is better actually.",
+      "parentUuid": "6cdf985d_187f9038",
+      "range": {
+        "startLine": 55,
+        "startChar": 5,
+        "endLine": 55,
+        "endChar": 18
+      },
+      "revId": "e5822e991b7376267ea74ebd4d146805f8235696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
