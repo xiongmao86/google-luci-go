@@ -69,6 +69,24 @@
       "parentUuid": "2a40dbe4_c4fb719e",
       "revId": "7014b29a454f9e76a8c31b5c2d5bc689ea029530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3654a335_ecdd4faf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-10-10T18:01:23Z",
+      "side": 1,
+      "message": "Sorry to come back at this again. I was OOO for the chat.\n\nI don\u0027t know if anyone would want to use different orderings in different directories within a single config, I certainly wasn\u0027t intending for us to do so. The only reason I was going with the file in individual directories approach is because lucicfg fmt can be run from an ancestor directory of the config root and there\u0027s no rock-solid way to determine the root of a config.\n\nUnless someone thinks that it\u0027s important to support different orderings in different directories, the proto could be kept the same as it was and just error it could just error out if it encounters the config file when a config file has already been loaded for an ancestor.",
+      "parentUuid": "808c6e02_948202f2",
+      "revId": "7014b29a454f9e76a8c31b5c2d5bc689ea029530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

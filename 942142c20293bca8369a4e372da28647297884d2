@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceac3bea_3fc610da",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-10-10T18:01:23Z",
+      "side": 1,
+      "message": "Why is interface{} being used here rather than the actual correct types?",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 28
+      },
+      "revId": "942142c20293bca8369a4e372da28647297884d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c368635a_e8d1fce0",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-10-10T18:01:23Z",
+      "side": 1,
+      "message": "If the fields are correctly typed, then this can just be `return rewriterPair.rewriter, rewriterPair.error`",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 53
+      },
+      "revId": "942142c20293bca8369a4e372da28647297884d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "226d1030_ebbe3706",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 27
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-10-10T18:01:23Z",
+      "side": 1,
+      "message": "Instead of calling Unlock in multiple places, after the call to Lock you can do `defer folderToConfigMap.m.Unlock()`. That will ensure that the Unlock call happens before the function exits.",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 29
+      },
+      "revId": "942142c20293bca8369a4e372da28647297884d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
