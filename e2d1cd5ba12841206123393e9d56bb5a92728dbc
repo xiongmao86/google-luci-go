@@ -16,6 +16,24 @@
       "message": "LGTM.\n\nJust mentioned in person: I think it\u0027s a hard call what is most readable, and I think there are some more possible tweaks that might improve it slightly.",
       "revId": "e2d1cd5ba12841206123393e9d56bb5a92728dbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17034113_8f988ff7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-10T21:23:44Z",
+      "side": 1,
+      "message": "Given that multi Tryjob errors would be a rare case, I\u0027d land this change as is and we improve it anytime later.",
+      "parentUuid": "a9634e3b_ca42df01",
+      "revId": "e2d1cd5ba12841206123393e9d56bb5a92728dbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
