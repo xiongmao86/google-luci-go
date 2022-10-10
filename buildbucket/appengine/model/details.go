@@ -95,6 +95,7 @@ type BuildInputProperties struct {
 // BuildOutputProperties is a representation of a build proto's output field's
 // properties field in the datastore.
 type BuildOutputProperties struct {
+	_ datastore.PropertyMap `gae:"-,extra"`
 	_kind string `gae:"$kind,BuildOutputProperties"`
 	// ID is always 1 because only one such entity exists.
 	ID int `gae:"$id,1"`
@@ -102,6 +103,25 @@ type BuildOutputProperties struct {
 	Build *datastore.Key `gae:"$parent"`
 	// Proto is the structpb.Struct representation of the properties field.
 	Proto *structpb.Struct `gae:"properties,legacy"`
+}
+
+var _ datastore.PropertyLoadSaver = (*BuildOutputProperties)(nil)
+
+// Load implements datastore.PropertyLoadSaver in order to avoid errors during
+// releasing where GAE may use old code to load the new chunk_count field.
+// TODO(yuanjunh@): delete it once traffic has fully migrated after the release.
+func (bo *BuildOutputProperties) Load(pm datastore.PropertyMap) error {
+	if pdata, ok := pm["chunk_count"]; ok {
+		if pdata.Slice()[0].Value().(int64) == 0 {
+			delete(pm, "chunk_count")
+		}
+	}
+	return datastore.GetPLS(bo).Load(pm)
+}
+
+// Save implements datastore.PropertyLoadSaver
+func (bo *BuildOutputProperties) Save(withMeta bool) (datastore.PropertyMap, error) {
+	return datastore.GetPLS(bo).Save(withMeta)
 }
 
 // BuildStepsMaxBytes is the maximum length of BuildSteps.Bytes. If Bytes
