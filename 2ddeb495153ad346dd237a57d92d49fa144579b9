@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0086a407_cea35c70",
+        "filename": "cv/internal/gerrit/gobmap/map_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-10T20:16:16Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "15532a38_8ca6a29f",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 0
+      },
+      "revId": "2ddeb495153ad346dd237a57d92d49fa144579b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e2819b_a17fa7ce",
+        "filename": "cv/internal/gerrit/gobmap/map_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-10T20:16:16Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "588a0020_d6c7892e",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 0
+      },
+      "revId": "2ddeb495153ad346dd237a57d92d49fa144579b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

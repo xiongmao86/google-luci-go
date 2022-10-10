@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac3680b_4695a99f",
+        "filename": "cv/internal/gerrit/gobmap/map.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-10T20:16:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a4c554f_e1b2e5bc",
+      "range": {
+        "startLine": 288,
+        "startChar": 61,
+        "endLine": 288,
+        "endChar": 74
+      },
+      "revId": "2b4ef8874381be6eb3fe89459420a1f2552eef84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5110e9ba_3d91363a",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-10T19:50:17Z",
       "side": 1,
       "message": "nit: consider make a helper function to dedupe L259-L266",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 295,
+        "endChar": 2
+      },
+      "revId": "2b4ef8874381be6eb3fe89459420a1f2552eef84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35fc0fda_ff24eda7",
+        "filename": "cv/internal/gerrit/gobmap/map.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-10T20:16:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5110e9ba_3d91363a",
       "range": {
         "startLine": 289,
         "startChar": 0,
@@ -93,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6fa67f0_db06d443",
+        "filename": "cv/internal/gerrit/listener/project_finder_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-10T20:16:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c704580d_610f77a1",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "2b4ef8874381be6eb3fe89459420a1f2552eef84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bd593f2_836ab17e",
@@ -106,6 +178,30 @@
       "writtenOn": "2022-10-10T19:50:17Z",
       "side": 1,
       "message": "nit: why not?\n\n```\nct :\u003d cvtesting.Test{}\nctx, cancel :\u003d ct.SetUp()\ndefer cancel()\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 45
+      },
+      "revId": "2b4ef8874381be6eb3fe89459420a1f2552eef84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e0d7339_3391c0c2",
+        "filename": "cv/internal/gerrit/listener/project_finder_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-10T20:16:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bd593f2_836ab17e",
       "range": {
         "startLine": 60,
         "startChar": 0,
