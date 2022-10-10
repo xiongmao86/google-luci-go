@@ -16,6 +16,29 @@
       "message": "PTAL. Thanks",
       "revId": "f2d2136151740ed675f244bf046689d13a85ff5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fed6b3e_f9a0d339",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-10T23:21:42Z",
+      "side": 1,
+      "message": "I think it\u0027s important to document the behavior when working with `updated_hint`. IMO, both `updated_hint` and `meta_rev_id` are all considered as the hint. Therefore, I\u0027d consider model it as\n\n```\noneof hint {\n  google.protobuf.Timestamp update_time \u003d ?;\n  string meta_rev_id \u003d ?;\n}\n```\n\nSo it\u0027s clear from the message itself that only one of the hint can be provided. WDYT?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "f2d2136151740ed675f244bf046689d13a85ff5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
