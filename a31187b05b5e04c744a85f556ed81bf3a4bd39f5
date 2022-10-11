@@ -63,6 +63,30 @@
       },
       "revId": "a31187b05b5e04c744a85f556ed81bf3a4bd39f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12eeb22c_1ce37ad7",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1209,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-11T18:38:39Z",
+      "side": 1,
+      "message": "changed it to use LoadBuildDetails instead, will it be better?",
+      "parentUuid": "2e79ee42_a4e789a7",
+      "range": {
+        "startLine": 1208,
+        "startChar": 1,
+        "endLine": 1209,
+        "endChar": 51
+      },
+      "revId": "a31187b05b5e04c744a85f556ed81bf3a4bd39f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
