@@ -80,6 +80,30 @@
       },
       "revId": "f2d2136151740ed675f244bf046689d13a85ff5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72aefc1e_57e29767",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-11T16:51:39Z",
+      "side": 1,
+      "message": "Sure. If one_of makes it hard to code, then wdyt making it a message.\n\n```\nmessage hint {\n  google.protobuf.Timestamp update_time \u003d ?;\n  string meta_rev_id \u003d ?;\n}\n```\n\nConceptually, those two should be grouped together because they are both hint originated from different CL update discover mechanism (poll vs pubsub). Right not, the task body become very unclear to me what are the expected behavior as the field meta_rev_id sounds like the task should update the CL to the given meta_rev_id which may or may not be true.",
+      "parentUuid": "ba50601c_ace1bd3f",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "f2d2136151740ed675f244bf046689d13a85ff5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
