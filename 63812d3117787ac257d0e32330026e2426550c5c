@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1e1991_6aa60cea",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-11T18:42:14Z",
+      "side": 1,
+      "message": "note that this docstring is on a private function, so it won\u0027t show; maybe move this to Query itself?",
+      "revId": "63812d3117787ac257d0e32330026e2426550c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37cc629f_998b2ffa",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-11T18:42:14Z",
+      "side": 1,
+      "message": "Maybe `Sets q.err as a side-effect if field is invalid.`",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 77
+      },
+      "revId": "63812d3117787ac257d0e32330026e2426550c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2a65ea7_7418cf6e",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-11T18:42:14Z",
+      "side": 1,
+      "message": "true, ish, except that this check doesn\u0027t happen in this function; I\u0027d drop this bit.",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 56
+      },
+      "revId": "63812d3117787ac257d0e32330026e2426550c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f89233_672e151e",
+        "filename": "gae/service/datastore/query_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-11T18:42:14Z",
+      "side": 1,
+      "message": "nit: newline between cases",
+      "revId": "63812d3117787ac257d0e32330026e2426550c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
