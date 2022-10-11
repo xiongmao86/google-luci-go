@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd25a2be_a57d94d6",
+        "filename": "cv/internal/gerrit/poller/notify.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-11T23:53:46Z",
+      "side": 0,
+      "message": "Please still populate the UpdatedHint in case the receiving instance doesn\u0027t know about the new style.",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 32
+      },
+      "revId": "c1aab7198dac3523dc73369e768da9cba10e733f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1cacb87_b5d858f7",
+        "filename": "cv/internal/gerrit/updater/fetcher.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-11T23:53:46Z",
+      "side": 0,
+      "message": "ditto",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 53
+      },
+      "revId": "c1aab7198dac3523dc73369e768da9cba10e733f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

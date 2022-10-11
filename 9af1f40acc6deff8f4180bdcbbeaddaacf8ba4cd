@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ec2e714_e35357c2",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-11T23:53:46Z",
+      "side": 1,
+      "message": "I\u0027d say `Hint provides various hints to the CL updater that the CL must be updated to the revision either the same or later than what the hint has suggested`",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 64
+      },
+      "revId": "9af1f40acc6deff8f4180bdcbbeaddaacf8ba4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
