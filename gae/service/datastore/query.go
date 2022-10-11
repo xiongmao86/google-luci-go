@@ -314,9 +314,27 @@ func (q *Query) Eq(field string, values ...interface{}) *Query {
 	})
 }
 
+// reserved checks whether a field is reserved.
+//
+// We set the error value on the query to non-nil when the field is reserved.
+// We leave the error value on the query alone when the field is not reserved,
+// since there might be an error elsewhere in the query.
+//
+// Fields like "$id" are technically usable at the datastore level, but using
+// them through the non-raw interface is likely a mistake.
+//
+// For example, instead of using:
+// >  datastore.NewQuery(...).Lte("$id", ...)
+// One should use:
+// >  datastore.NewQuery(...).Lte("__key__", ...)
 func (q *Query) reserved(field string) bool {
 	if field == "__key__" || field == "__scatter__" {
 		return false
+	}
+	if strings.HasPrefix(field, "$") {
+		q.err = fmt.Errorf(
+			`LUCI fields such as "$id" and "$kind" are not real fields: rejecting field %q`, field)
+		return true
 	}
 	if field == "" {
 		q.err = fmt.Errorf(
