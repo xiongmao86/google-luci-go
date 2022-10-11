@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa71dbb_56617a55",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-11T17:55:31Z",
+      "side": 1,
+      "message": "I renamed UpdateTime to ExternalUpdateTime, as UpdateCLTask has fields for Id and ExternalId. open to rename it back. lmk",
+      "revId": "4a89b03dd19ea4b1eacd1e09a570363dc0284610",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
