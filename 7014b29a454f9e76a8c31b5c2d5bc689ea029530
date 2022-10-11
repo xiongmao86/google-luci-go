@@ -105,6 +105,24 @@
       "parentUuid": "3654a335_ecdd4faf",
       "revId": "7014b29a454f9e76a8c31b5c2d5bc689ea029530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "305c4508_f8103490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-10-11T16:32:20Z",
+      "side": 1,
+      "message": "If the config file supports different ordering for different directories, it should definitely interpret the location of the config file as the root against which those directories are specified.",
+      "parentUuid": "dfa9655f_cc30e7c2",
+      "revId": "7014b29a454f9e76a8c31b5c2d5bc689ea029530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
