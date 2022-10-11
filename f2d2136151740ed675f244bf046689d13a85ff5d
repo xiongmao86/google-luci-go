@@ -39,6 +39,30 @@
       },
       "revId": "f2d2136151740ed675f244bf046689d13a85ff5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba50601c_ace1bd3f",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-11T04:18:24Z",
+      "side": 1,
+      "message": "It doesn\u0027t work well with gerrit/updater.\n\nFirst of all, cproto generates a private interface for oneof.\n\n```\ntype UpdateCLTask {\n  ...\n  // Types that are assignable to Hint:\n  // *UpdateCLTask_UpdatedTime\n  // *UpdateCLTask_MetaRevId\n  Hint isUpdateCLTask_Hint `protobuf_oneof:\"hint\"\n  ..\n}\n```\n\nThen, FetchInput{} will have to have a field with the private interface or 2 fields for both.\n\n```\n// FetchInput{} is a public struct, and Hint should be mockable and accessible\n// by other packages, like gerrit/updater.\ntype FetchInput struct {\n  Hint isUpdateCLTask_hint\n}\n```\n\nIt may seem fine, but it has to be unpacked into two separate fields in fetcher{}. Hint is a private interface, and fetcher{} cannot keep it as the interface.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/gerrit/updater/updater.go;l\u003d65-76\n\nEven worse, it has to pack them back into Hint in fetcher.reschedule().\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/gerrit/updater/fetcher.go;l\u003d298\n\nIt will be brittle because fetcher() will have to be updated for unpacking and packing by listing all the oneof fields. I don\u0027t think it\u0027s worth doing it.",
+      "parentUuid": "8fed6b3e_f9a0d339",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "f2d2136151740ed675f244bf046689d13a85ff5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
