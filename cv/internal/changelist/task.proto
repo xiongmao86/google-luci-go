@@ -58,6 +58,8 @@ message UpdateCLTask {
   message Hint {
     // The external update time of the Snapshot to fetch.
     google.protobuf.Timestamp external_update_time = 1;
+    // The meta rev ID of the new snapshot which motivated the UpdateCLTask.
+    string meta_rev_id = 2;
   }
 
   Hint hint = 7;
