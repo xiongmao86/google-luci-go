@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "083126bf_ec32f7ad",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-11T05:17:02Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "d79ff14f_da92a3d8",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "d58e9476b4a0e7eb786a12269769623d64dca967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
