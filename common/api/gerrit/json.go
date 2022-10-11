@@ -20,6 +20,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 
@@ -698,4 +699,43 @@ func (md *metaDiff) ToProto() (*gerritpb.MetaDiff, error) {
 	}
 	resp.NewChangeInfo = ci
 	return &resp, nil
+}
+
+// SourceRepoEvent is the payload for Gerrit pub/sub message.
+type SourceRepoEvent struct {
+	// Name of the repo.
+	//
+	// The value is in the format of `projects/<project>/repos/<repo>`.
+	Name string `json:"name"`
+	URL  string `json:"url"`
+	// EvenTime is the time of the event occurrence.
+	//
+	// Unlike Gerrit REST APIs, Gerrit pub/sub messages format timestamps
+	// in time.RFC3339Nano. Hence, this field should use time.Time instead of
+	// gerrit/time:Timestamp{}.
+	EventTime time.Time `json:"eventTime"`
+
+	// Update on a Gerrit reference.
+	RefUpdateEvent *RefUpdateEvent `json:"refUpdateEvent"`
+}
+
+// RefUpdateEvent indicates an event that changed references.
+type RefUpdateEvent struct {
+	// Email is the user who performed the updates.
+	Email string `json:"email"`
+	// RefUpdates are updates on references, keyed by the reference names.
+	RefUpdates map[string]*RefUpdate `json:"refUpdates"`
+}
+
+// RefUpdate is an update on a reference.
+type RefUpdate struct {
+	// RefName is the name of the reference.
+	//
+	// The value is in the format of `refs/...`, such as `refs/changes/123`.
+	RefName string `json:"refName"`
+
+	// OldID is the ID of the previous object that the ref pointed to.
+	OldID string `json:"oldId"`
+	// NewID is of the new object that the ref points to.
+	NewID string `json:"newId"`
 }
