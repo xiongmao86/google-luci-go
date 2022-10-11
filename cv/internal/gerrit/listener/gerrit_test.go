@@ -18,10 +18,14 @@ import (
 	"context"
 	"testing"
 
+	"cloud.google.com/go/pubsub"
 	"go.chromium.org/luci/cv/internal/changelist"
 	listenerpb "go.chromium.org/luci/cv/settings/listener"
+	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/gae/service/datastore"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 type testScheduler struct {
@@ -40,13 +44,21 @@ func TestGerrit(t *testing.T) {
 		ctx := context.Background()
 		client, closeFn := mockPubSub(ctx)
 		defer closeFn()
+		ctx := memory.Use(context.Background())
+		datastore.GetTestable(ctx).AutoIndex(true)
+		datastore.GetTestable(ctx).Consistent(true)
+		finder := &projectFinder{}
+
+		client, srv := mockPubSub(ctx)
+		defer func() { _ = client.Close() }()
+		defer func() { _ = srv.Close() }()
 		settings := &listenerpb.Settings_GerritSubscription{Host: "example.org"}
 
 		Convey("create a reference to subscription", func() {
-			sber := newGerritSubscriber(client, &testScheduler{}, &projectFinder{}, settings)
+			sber := newGerritSubscriber(client, &testScheduler{}, finder, settings)
 			So(sber.sub.ID(), ShouldEqual, "example.org")
 			settings.SubscriptionId = "my-sub"
-			sber = newGerritSubscriber(client, &testScheduler{}, &projectFinder{}, settings)
+			sber = newGerritSubscriber(client, &testScheduler{}, finder, settings)
 			So(sber.sub.ID(), ShouldEqual, "my-sub")
 
 			Convey("with receive settings", func() {
@@ -54,7 +66,7 @@ func TestGerrit(t *testing.T) {
 					NumGoroutines:          defaultNumGoroutines + 1,
 					MaxOutstandingMessages: defaultMaxOutstandingMessages + 1,
 				}
-				sber = newGerritSubscriber(client, &testScheduler{}, &projectFinder{}, settings)
+				sber = newGerritSubscriber(client, &testScheduler{}, finder, settings)
 				So(sber.sameReceiveSettings(settings.ReceiveSettings), ShouldBeTrue)
 			})
 		})
@@ -64,7 +76,7 @@ func TestGerrit(t *testing.T) {
 				NumGoroutines:          1,
 				MaxOutstandingMessages: 2,
 			}
-			sber := newGerritSubscriber(client, &testScheduler{}, &projectFinder{}, settings)
+			sber := newGerritSubscriber(client, &testScheduler{}, finder, settings)
 			check := func() bool {
 				return sameGerritSubscriberSettings(sber, settings)
 			}
@@ -86,11 +98,57 @@ func TestGerrit(t *testing.T) {
 			Convey("with different host", func() {
 				settings.Host = "example.org"
 				settings.SubscriptionId = "example-sub"
-				sber := newGerritSubscriber(client, &testScheduler{}, &projectFinder{}, settings)
+				sber := newGerritSubscriber(client, &testScheduler{}, finder, settings)
 
 				// same subscription ID, but different host.
 				settings.Host = "example-2.org"
 				So(sameGerritSubscriberSettings(sber, settings), ShouldBeFalse)
+			})
+		})
+
+		Convey("processes", func() {
+			sch := &testScheduler{}
+			sber := newGerritSubscriber(client, sch, finder, settings)
+			msg := &pubsub.Message{}
+			createTestLUCIProject(ctx, "chromium", "https://example.org/", "abc/foo")
+			payload := []byte(`{
+				"name": "projects/project/repos/abc/foo",
+				"url": "https://example.org/p/project/r/abc/foo",
+				"eventTime": "2022-10-03T16:47:53.728031Z",
+				"refUpdateEvent": {
+					"email": "someone@example.org",
+					"refUpdates": {
+						"refs/changes/1/123/meta": {
+							"refName": "refs/changes/1/123/meta",
+							"updateType": "UPDATE_FAST_FORWARD",
+							"oldId": "deaf",
+							"newId": "feas"
+						}
+					}
+				}
+			}`)
+
+			Convey("empty", func() {
+				sber.proc.process(ctx, msg)
+				So(sch.tasks, ShouldHaveLength, 0)
+			})
+			Convey("message from an unwatched repo", func() {
+				msg.Data = payload
+				sber.proc.process(ctx, msg)
+				So(sch.tasks, ShouldHaveLength, 0)
+			})
+			Convey("message from a watched repo", func() {
+				finder.reload([]string{"chromium"})
+				msg.Data = payload
+				sber.proc.process(ctx, msg)
+				So(sch.tasks, ShouldResembleProto, []*changelist.UpdateCLTask{
+					{
+						LuciProject: "chromium",
+						ExternalId:  "gerrit/example.org/123",
+						Requester:   changelist.UpdateCLTask_PUBSUB_POLL,
+						MetaRevId:   "feas",
+					},
+				})
 			})
 		})
 	})
