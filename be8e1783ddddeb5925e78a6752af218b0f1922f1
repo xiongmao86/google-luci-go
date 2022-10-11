@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b4fee6_30ad2026",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-11T19:41:52Z",
+      "side": 1,
+      "message": "I think we might need to do a 3 way migration because during the deployment, if any existing task has old style updated_hint, they will no longer be recognized by the instance with the latest revision or if an instance with old revision recevies a tasks from an instance with new revision, it would be able to recognize the new hint. Therefeore, I would do following\n\n1. in this CL, keep the existing updated_hint in the task body and introduce the new hint. When scheduling, populate both old style and new style hint so they can be recognized by instances with either old or new revision. When processing the tasks, use the new hint if available, if not, check the old `updated_hint` is populated and synthesize the new hint if so, the remaining code could just process the new hint as is.\n2. In a follow up CL, once this CL is deployed, stop populating the old style hint because all instances should be able to process the new hint.\n3. In the last CL, once the previous CLs are deployed and we are confident that none of the tasks in the queue should have old style hint. stop the support for the old style and remove the field.\n\nSorry for the extra hurdle, I really want to make sure we follow the best practice to roll this out safely.",
+      "revId": "be8e1783ddddeb5925e78a6752af218b0f1922f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a3e29f_95ae70f7",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-11T19:41:52Z",
+      "side": 1,
+      "message": "Can you provide some documentation for this field?",
+      "revId": "be8e1783ddddeb5925e78a6752af218b0f1922f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00189067_35006ee4",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-11T19:41:52Z",
+      "side": 1,
+      "message": "`task.GetHint() or makeHint(task.GetUpdatedHint())`",
+      "range": {
+        "startLine": 126,
+        "startChar": 13,
+        "endLine": 126,
+        "endChar": 27
+      },
+      "revId": "be8e1783ddddeb5925e78a6752af218b0f1922f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
