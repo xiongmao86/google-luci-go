@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c5c1c3_5859ff07",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-11T21:01:49Z",
+      "side": 1,
+      "message": "er, I missed this. Thanks for catching. This should be good now. PTAL",
+      "parentUuid": "08b4fee6_30ad2026",
+      "revId": "be8e1783ddddeb5925e78a6752af218b0f1922f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38a3e29f_95ae70f7",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fafb7027_55c647e7",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-11T21:01:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38a3e29f_95ae70f7",
+      "revId": "be8e1783ddddeb5925e78a6752af218b0f1922f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00189067_35006ee4",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-10-11T19:41:52Z",
       "side": 1,
       "message": "`task.GetHint() or makeHint(task.GetUpdatedHint())`",
+      "range": {
+        "startLine": 126,
+        "startChar": 13,
+        "endLine": 126,
+        "endChar": 27
+      },
+      "revId": "be8e1783ddddeb5925e78a6752af218b0f1922f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "526a435e_ebf82133",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-11T21:01:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00189067_35006ee4",
       "range": {
         "startLine": 126,
         "startChar": 13,
