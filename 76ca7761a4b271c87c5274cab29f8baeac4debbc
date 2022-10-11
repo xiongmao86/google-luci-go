@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b774320_87608db4",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-11T21:30:32Z",
+      "side": 1,
+      "message": "I am explicitly exempting \"$err_single\" from the unit test shown below.\n\nHowever, I\u0027m not sure how big of an exemption to carve out (if any).\n\n```\n                Convey(\"errors from raw datastore\", func() {\n                        dq \u003d dq.Eq(\"$err_single\", \"Query fail\").Eq(\"$err_single_idx\", 0)\n                        fq, err :\u003d dq.Finalize()\n                        So(err, ShouldBeNil)\n                        qi :\u003d startQueryIterator(ctx, fq)\n\n                        err \u003d qi.Next()\n                        So(err, ShouldErrLike, \"Query fail\")\n                })\n```",
+      "revId": "76ca7761a4b271c87c5274cab29f8baeac4debbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
