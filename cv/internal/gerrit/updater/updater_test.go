@@ -441,7 +441,7 @@ func TestUpdaterBackendFetch(t *testing.T) {
 					},
 				}
 				_, err := gu.Fetch(ctx, changelist.NewFetchInput(&existingCL, task))
-				So(err, ShouldErrLike, gerrit.ErrStaleData)
+				So(err, ShouldErrLike, nil)
 			})
 		})
 

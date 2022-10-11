@@ -220,7 +220,12 @@ func (f *fetcher) fetchChangeInfo(ctx context.Context, opts ...gerritpb.QueryOpt
 		}, opt)
 		switch grpcutil.Code(err) {
 		case codes.OK:
-			if f.isStale(ctx, ci.GetUpdated()) {
+			// is it stale?
+			hintedTS := f.updatedHint
+			fetchedTS := ci.GetUpdated().AsTime()
+			if !hintedTS.IsZero() && hintedTS.After(fetchedTS) {
+				logging.Debugf(ctx, "Stale GetChange: wanted %s, received %s: %s",
+					hintedTS, fetchedTS, f)
 				return gerrit.ErrStaleData
 			}
 			return nil
@@ -239,12 +244,19 @@ func (f *fetcher) fetchChangeInfo(ctx context.Context, opts ...gerritpb.QueryOpt
 	}
 
 	f.toUpdate.ApplicableConfig, err = gobmap.Lookup(ctx, f.host, ci.GetProject(), ci.GetRef())
-	switch {
+	switch storedTS := f.priorSnapshot().GetExternalUpdateTime(); {
 	case err != nil:
 		return nil, err
 	case !f.toUpdate.ApplicableConfig.HasProject(f.project):
 		logging.Debugf(ctx, "%s is not watched by the %q project", f, f.project)
 		return nil, f.setCertainNoAccess(ctx)
+	case storedTS != nil && storedTS.AsTime().After(ci.GetUpdated().AsTime()):
+		// The fetched snapshot is fresh, but older than the prior snapshot?
+		// It can happen when tasks are retried and race each other.
+		// Or, pubsub messages were delivered out of order.
+		//
+		// Then, skip updating the snapshot.
+		return nil, nil
 	}
 
 	return ci, nil
@@ -596,22 +608,6 @@ func (f *fetcher) depsToExternalIDs() (map[changelist.ExternalID]changelist.DepK
 		eids[eid] = changelist.DepKind_HARD
 	}
 	return eids, nil
-}
-
-// isStale returns true if given Gerrit updated timestamp is older than
-// the updateHint or the existing CL state.
-func (f *fetcher) isStale(ctx context.Context, externalUpdateTime *timestamppb.Timestamp) bool {
-	t := externalUpdateTime.AsTime()
-	storedTS := f.priorSnapshot().GetExternalUpdateTime()
-	switch {
-	case !f.updatedHint.IsZero() && f.updatedHint.After(t):
-		logging.Debugf(ctx, "Fetched last Gerrit update of %s, but %s expected (%s)", t, f.updatedHint, f)
-	case storedTS != nil && storedTS.AsTime().After(t):
-		logging.Debugf(ctx, "Fetched last Gerrit update of %s, but %s was already seen & stored (%s)", t, storedTS.AsTime(), f)
-	default:
-		return false
-	}
-	return true
 }
 
 // Checks whether this LUCI project watches any repo on this Gerrit host.
