@@ -577,5 +577,43 @@ func TestDetails(t *testing.T) {
 				})
 			})
 		})
+
+		Convey("GetMultiOutputProperties", func() {
+			largeProps, err := structpb.NewStruct(map[string]interface{}{})
+			So(err, ShouldBeNil)
+			k := "laaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaarge_key"
+			v := "laaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaarge_value"
+			for i := 0; i < 10000; i++ {
+				largeProps.Fields[k+strconv.Itoa(i)] = &structpb.Value{
+					Kind: &structpb.Value_StringValue{
+						StringValue: v,
+					},
+				}
+			}
+			outProp1 := &BuildOutputProperties{
+				ID:    1,
+				Build: datastore.KeyForObj(ctx, &Build{ID: 123}),
+				Proto: largeProps,
+			}
+			outProp2 := &BuildOutputProperties{
+				ID:    1,
+				Build: datastore.KeyForObj(ctx, &Build{ID: 456}),
+				Proto: largeProps,
+			}
+			So(outProp1.Put(ctx), ShouldBeNil)
+			So(outProp2.Put(ctx), ShouldBeNil)
+
+			outPropInDB1 := &BuildOutputProperties{
+				ID:    1,
+				Build: datastore.KeyForObj(ctx, &Build{ID: 123}),
+			}
+			outPropInDB2 := &BuildOutputProperties{
+				ID:    1,
+				Build: datastore.KeyForObj(ctx, &Build{ID: 456}),
+			}
+			So(GetMultiOutputProperties(ctx, outPropInDB1, outPropInDB2), ShouldBeNil)
+			So(outPropInDB1.Proto, ShouldResembleProto, largeProps)
+			So(outPropInDB2.Proto, ShouldResembleProto, largeProps)
+		})
 	})
 }
