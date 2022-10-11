@@ -76,7 +76,7 @@ type fetcher struct {
 	project                      string
 	host                         string
 	change                       int64
-	updatedHint                  time.Time
+	hint                         changelist.OneOfHints
 	requester                    changelist.UpdateCLTask_Requester
 	externalID                   changelist.ExternalID
 	priorCL                      *changelist.CL // not-nil, if CL already exists in Datastore.
@@ -220,7 +220,13 @@ func (f *fetcher) fetchChangeInfo(ctx context.Context, opts ...gerritpb.QueryOpt
 		}, opt)
 		switch grpcutil.Code(err) {
 		case codes.OK:
-			if f.isStale(ctx, ci.GetUpdated()) {
+			fetchedTS := ci.GetUpdated().AsTime()
+			hintedTS := f.hint.GetExternalUpdateTime()
+
+			// is it stale?
+			if hintedTS != nil && hintedTS.AsTime().After(fetchedTS) {
+				logging.Debugf(ctx, "Stale GetChange: wanted %s, received %s: %s",
+					hintedTS, fetchedTS, f)
 				return gerrit.ErrStaleData
 			}
 			return nil
@@ -230,6 +236,7 @@ func (f *fetcher) fetchChangeInfo(ctx context.Context, opts ...gerritpb.QueryOpt
 			return gerrit.UnhandledError(ctx, err, "failed to fetch %s", f)
 		}
 	})
+
 	switch {
 	case err == errStaleOrNoAccess:
 		// Chances are it's not due to eventual consistency, but be conservative.
@@ -239,12 +246,19 @@ func (f *fetcher) fetchChangeInfo(ctx context.Context, opts ...gerritpb.QueryOpt
 	}
 
 	f.toUpdate.ApplicableConfig, err = gobmap.Lookup(ctx, f.host, ci.GetProject(), ci.GetRef())
-	switch {
+	switch storedTS := f.priorSnapshot().GetExternalUpdateTime(); {
 	case err != nil:
 		return nil, err
 	case !f.toUpdate.ApplicableConfig.HasProject(f.project):
 		logging.Debugf(ctx, "%s is not watched by the %q project", f, f.project)
 		return nil, f.setCertainNoAccess(ctx)
+	case storedTS != nil && storedTS.After(ci.GetUpdated().AsTime()):
+		// The fetched snapshot is fresh, but older than the prior snapshot?
+		// It can happen when tasks are retried and race each other.
+		// Or, pubsub messages were delivered out of order.
+		//
+		// Then, skip updating the snapshot.
+		return nil, nil
 	}
 
 	return ci, nil
@@ -300,7 +314,7 @@ func (f *fetcher) reschedule(ctx context.Context, delay time.Duration) error {
 		LuciProject: f.project,
 		ExternalId:  string(f.externalID),
 		Id:          int64(f.clidIfKnown()),
-		UpdatedHint: common.Time2PBNillable(f.updatedHint),
+		Hint:        f.hint,
 		Requester:   f.requester,
 	}
 	return f.scheduleRefresh(ctx, t, delay)
@@ -601,12 +615,13 @@ func (f *fetcher) depsToExternalIDs() (map[changelist.ExternalID]changelist.DepK
 // isStale returns true if given Gerrit updated timestamp is older than
 // the updateHint or the existing CL state.
 func (f *fetcher) isStale(ctx context.Context, externalUpdateTime *timestamppb.Timestamp) bool {
-	t := externalUpdateTime.AsTime()
+	fetchedTS := externalUpdateTime.AsTime()
+	hintedTS := f.hint.GetExternalUpdateTime()
 	storedTS := f.priorSnapshot().GetExternalUpdateTime()
+
 	switch {
-	case !f.updatedHint.IsZero() && f.updatedHint.After(t):
-		logging.Debugf(ctx, "Fetched last Gerrit update of %s, but %s expected (%s)", t, f.updatedHint, f)
-	case storedTS != nil && storedTS.AsTime().After(t):
+	case hintedTS != nil && hintedTS.AsTime().After(fetchedTS):
+	case storedTS != nil && storedTS.AsTime().After(fetchedTS):
 		logging.Debugf(ctx, "Fetched last Gerrit update of %s, but %s was already seen & stored (%s)", t, storedTS.AsTime(), f)
 	default:
 		return false
