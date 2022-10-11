@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21407717_6b9a313a",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-11T17:51:19Z",
+      "side": 1,
+      "message": "nit: use preFetchedChunkCnt here?",
+      "range": {
+        "startLine": 234,
+        "startChar": 54,
+        "endLine": 234,
+        "endChar": 56
+      },
+      "revId": "881da60dbed5a5ec8a628398bdfbc4d8fcd1ac0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e5ee156_e0f2fb38",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-11T17:51:19Z",
+      "side": 1,
+      "message": "nit: for i :\u003d preFetchedChunkCnt+1; i\u003c\u003dbo.ChunkCount; i++",
+      "range": {
+        "startLine": 246,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 35
+      },
+      "revId": "881da60dbed5a5ec8a628398bdfbc4d8fcd1ac0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6661389_1c840437",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-11T17:51:19Z",
+      "side": 1,
+      "message": "The Get should be in a transaction? Will this ever happen?",
+      "range": {
+        "startLine": 262,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 36
+      },
+      "revId": "881da60dbed5a5ec8a628398bdfbc4d8fcd1ac0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
