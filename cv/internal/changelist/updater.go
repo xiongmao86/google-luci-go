@@ -115,6 +115,8 @@ type FetchInput struct {
 	UpdatedHint time.Time
 	// Requester identifies various scenarios that issued the Fetch invocation.
 	Requester UpdateCLTask_Requester
+	// MetaRevID of the snapshot to fetch, if not empty.
+	MetaRevID string
 }
 
 // NewFetchInput returns FetchInput for a given CL and UpdateCLTask.
@@ -124,6 +126,7 @@ func NewFetchInput(cl *CL, task *UpdateCLTask) *FetchInput {
 		Project:     task.GetLuciProject(),
 		UpdatedHint: common.PB2TimeNillable(task.GetUpdatedHint()),
 		Requester:   task.GetRequester(),
+		MetaRevID:   task.GetMetaRevId(),
 	}
 }
 
@@ -539,10 +542,21 @@ func (u *Updater) handleCLWithBackend(ctx context.Context, task *UpdateCLTask, c
 // NOTE: UpdateFields may be set if fetch can be skipped, meaning CL entity
 // should be updated in Datastore.
 func (u *Updater) trySkippingFetch(ctx context.Context, task *UpdateCLTask, cl *CL, backend UpdaterBackend) (bool, UpdateFields, error) {
-	if cl.ID == 0 || cl.Snapshot == nil || cl.Snapshot.GetOutdated() != nil || task.GetUpdatedHint() == nil {
+	if cl.ID == 0 || cl.Snapshot == nil || cl.Snapshot.GetOutdated() != nil {
 		return false, UpdateFields{}, nil
 	}
-	if task.GetUpdatedHint().AsTime().After(cl.Snapshot.GetExternalUpdateTime().AsTime()) {
+
+	switch {
+	case task.GetMetaRevId() != "":
+		// If MetaRev is different, fetches it always. If it is an older
+		// snapshot than the last known snapshot, then the backend will skip
+		// updating the DS entity.
+		if task.GetMetaRevId() != cl.Snapshot.GetGerrit().GetInfo().GetMetaRevId() {
+			return false, UpdateFields{}, nil
+		}
+	case task.GetUpdatedHint() == nil:
+		return false, UpdateFields{}, nil
+	case task.GetUpdatedHint().AsTime().After(cl.Snapshot.GetExternalUpdateTime().AsTime()):
 		// There is no confidence that Snapshot is up-to-date, so proceed fetching
 		// anyway.
 
@@ -688,6 +702,33 @@ func (u *Updater) backendFor(cl *CL) (UpdaterBackend, error) {
 
 // makeTaskDeduplicationKey returns TQ task deduplication key.
 func makeTaskDeduplicationKey(ctx context.Context, t *UpdateCLTask, delay time.Duration) string {
+	var sb strings.Builder
+	sb.WriteString("v0")
+	sb.WriteRune('\n')
+	sb.WriteString(t.GetLuciProject())
+	sb.WriteRune('\n')
+
+	// Prefer ExternalID if both ID and ExternalID are known, as the most frequent
+	// use-case for update via PubSub/Polling, which specifies ExternalID and may
+	// not resolve it to internal ID just yet.
+	uniqArg := t.GetExternalId()
+	if uniqArg == "" {
+		uniqArg = strconv.FormatInt(t.GetId(), 16)
+	}
+	sb.WriteString(uniqArg)
+
+	// If the meta rev ID is set, dedup with a time window isn't necessary.
+	// 1) Gerrit guarantees one publish for each of CL update events.
+	// 2) # of redelivered messages should be low enough to ignore.
+	// 3) If the same message is redelivered multiple times, the backend
+	// will skip fetching the snapshot after the first message.
+	// 4) If it's concerned that retries can fast burn out Gerrit quota,
+	// pubsub retry config should be tuned, instead.
+	if revID := t.GetMetaRevId(); revID != "" {
+		_, _ = fmt.Fprintf(&sb, "\n%s", revID)
+		return sb.String()
+	}
+
 	// Dedup in the short term to avoid excessive number of refreshes,
 	// but ensure eventually calling Schedule with the same payload results in a
 	// new task. This is done by de-duping only within a single "epoch" window,
@@ -709,22 +750,8 @@ func makeTaskDeduplicationKey(ctx context.Context, t *UpdateCLTask, delay time.D
 	if t.GetUpdatedHint() != nil {
 		interval = knownRefreshInterval
 	}
-	// Prefer ExternalID if both ID and ExternalID are known, as the most frequent
-	// use-case for update via PubSub/Polling, which specifies ExternalID and may
-	// not resolve it to internal ID just yet.
-	uniqArg := t.GetExternalId()
-	if uniqArg == "" {
-		uniqArg = strconv.FormatInt(t.GetId(), 16)
-	}
 	epochOffset := common.DistributeOffset(interval, "update-cl", t.GetLuciProject(), uniqArg)
 	epochTS := clock.Now(ctx).Add(delay).Truncate(interval).Add(interval + epochOffset)
-
-	var sb strings.Builder
-	sb.WriteString("v0")
-	sb.WriteRune('\n')
-	sb.WriteString(t.GetLuciProject())
-	sb.WriteRune('\n')
-	sb.WriteString(uniqArg)
 	_, _ = fmt.Fprintf(&sb, "\n%x", epochTS.UnixNano())
 	if h := t.GetUpdatedHint(); h != nil {
 		_, _ = fmt.Fprintf(&sb, "\n%x", h.AsTime().UnixNano())
@@ -762,9 +789,13 @@ func makeTQTitleForHumans(t *UpdateCLTask) string {
 		}
 		sb.WriteString(eid)
 	}
-	if h := t.GetUpdatedHint(); h != nil {
+	switch {
+	case t.GetUpdatedHint() != nil:
 		sb.WriteString("/u")
-		sb.WriteString(h.AsTime().UTC().Format(time.RFC3339))
+		sb.WriteString(t.GetUpdatedHint().AsTime().UTC().Format(time.RFC3339))
+	case t.GetMetaRevId() != "":
+		sb.WriteString("/")
+		sb.WriteString(t.GetMetaRevId())
 	}
 	return sb.String()
 }

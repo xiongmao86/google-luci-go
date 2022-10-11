@@ -26,6 +26,7 @@ import (
 
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/errors"
+	gerrit "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq"
@@ -716,6 +717,16 @@ func TestUpdaterAvoidsFetchWhenPossible(t *testing.T) {
 				So(cl2.Snapshot, ShouldResembleProto, cl.Snapshot)
 				So(cl2.ApplicableConfig, ShouldResembleProto, b.lookupACfgResult)
 			})
+
+			Convey("meta_rev_id is the same", func() {
+				cl.Snapshot.Kind = &Snapshot_Gerrit{Gerrit: &Gerrit{
+					Info: &gerrit.ChangeInfo{MetaRevId: "deadbeef"},
+				}}
+				So(datastore.Put(ctx, cl), ShouldBeNil)
+				task.MetaRevId = "deadbeef"
+				So(u.handleCL(ctx, task), ShouldBeNil)
+				So(b.wasFetchCalled(), ShouldBeFalse)
+			})
 		})
 
 		Convey("doesn't skip Fetch because ...", func() {
@@ -769,6 +780,15 @@ func TestUpdaterAvoidsFetchWhenPossible(t *testing.T) {
 					},
 				}
 				saveCLAndRun()
+				So(b.wasFetchCalled(), ShouldBeTrue)
+			})
+			Convey("meta_rev_id is different", func() {
+				cl.Snapshot.Kind = &Snapshot_Gerrit{Gerrit: &Gerrit{
+					Info: &gerrit.ChangeInfo{MetaRevId: "deadbeef"},
+				}}
+				So(datastore.Put(ctx, cl), ShouldBeNil)
+				task.MetaRevId = "foo"
+				So(u.handleCL(ctx, task), ShouldBeNil)
 				So(b.wasFetchCalled(), ShouldBeTrue)
 			})
 		})
