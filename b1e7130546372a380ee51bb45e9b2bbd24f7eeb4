@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6057d61_14ab131b",
+        "filename": "server/loginsessions/internal/assets/pages/start.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "It can theoretically be non-google. This is incapsulate by internal.OAuthClient, which currently can be only Google (but can trivially be extended to support other providers). Replaced \"identity provider page\" with {{.OAuthClient.ProviderName}}.",
+      "parentUuid": "ae70d57e_1db8bbeb",
+      "range": {
+        "startLine": 24,
+        "startChar": 51,
+        "endLine": 24,
+        "endChar": 73
+      },
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "079810a9_a3ce7e9f",
@@ -87,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ffde92e_d350f890",
+        "filename": "server/loginsessions/internal/client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "079810a9_a3ce7e9f",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 16
+      },
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e6a1c55_f12c20d7",
@@ -100,6 +148,30 @@
       "writtenOn": "2022-10-07T20:32:00Z",
       "side": 1,
       "message": "important to not use base64 here for some reason?",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3058a60a_48e48546",
+        "filename": "server/loginsessions/internal/crypto.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "For smooth copy-paste experience in terminal. I\u0027m not 100% confident non-alphanum characters are recognized as part of a single world when selecting things in terminals with double click.",
+      "parentUuid": "9e6a1c55_f12c20d7",
       "range": {
         "startLine": 42,
         "startChar": 5,
@@ -156,6 +228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c34811_abb39c1b",
+        "filename": "server/loginsessions/internal/statepb/state.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "As documented, this is a superset of luci.auth.loginsessions.LoginSession and the read should look at luci.auth.loginsessions.LoginSession for all details. I didn\u0027t want to copy-paste detailed comments here, since they may diverge.",
+      "parentUuid": "14fc2df0_6b0a8d9c",
+      "range": {
+        "startLine": 33,
+        "startChar": 14,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff9d2661_0041f415",
@@ -169,6 +265,30 @@
       "writtenOn": "2022-10-07T20:32:00Z",
       "side": 1,
       "message": "Maybe \"If set, this LoginSession is finished and will no longer change state.\"?",
+      "range": {
+        "startLine": 42,
+        "startChar": 60,
+        "endLine": 42,
+        "endChar": 68
+      },
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f62f4cf_129d134f",
+        "filename": "server/loginsessions/internal/statepb/state.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "This field doesn\u0027t signal if the session is finished, there\u0027s `state` field for that. `completed` is a secondary field that is populated only for finished sessions.",
+      "parentUuid": "ff9d2661_0041f415",
       "range": {
         "startLine": 42,
         "startChar": 60,
@@ -202,6 +322,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73f5a59c_6d2de398",
+        "filename": "server/loginsessions/internal/statepb/state.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "It will just complicate code with clunky type switches. I don\u0027t think it is necessary in this case, since we don\u0027t expect other one-of variants.",
+      "parentUuid": "0540953e_c8ab889b",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 16
+      },
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b70ff105_e5db5963",
@@ -215,6 +359,30 @@
       "writtenOn": "2022-10-07T20:32:00Z",
       "side": 1,
       "message": "can we start using `TTL` for this field? I\u0027m hoping we can make it a convention for everything in firestore....",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 8
+      },
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd6c478_c185fdf8",
+        "filename": "server/loginsessions/internal/store.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "You mean to name it TTL? Done. I don\u0027t want to setup actual datastore TTL process, it is too much experimentation for now.",
+      "parentUuid": "b70ff105_e5db5963",
       "range": {
         "startLine": 127,
         "startChar": 1,
@@ -248,6 +416,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "060df7d1_35e4af7e",
+        "filename": "server/loginsessions/internal/store.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fb46fcb_fd851208",
+      "range": {
+        "startLine": 135,
+        "startChar": 67,
+        "endLine": 135,
+        "endChar": 69
+      },
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e78843d8_6de8b639",
@@ -261,6 +453,24 @@
       "writtenOn": "2022-10-07T20:32:00Z",
       "side": 1,
       "message": "no err return from cb?",
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8686a3_78bad49a",
+        "filename": "server/loginsessions/internal/store.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "It wasn\u0027t needed anywhere. This is internal code, I opted to remove code that is not needed. It can be added later if necessary.",
+      "parentUuid": "e78843d8_6de8b639",
       "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -288,6 +498,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e709c77f_764d4381",
+        "filename": "server/loginsessions/module.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "d4a16f65_d7a39810",
+      "range": {
+        "startLine": 188,
+        "startChar": 29,
+        "endLine": 188,
+        "endChar": 38
+      },
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6461f8c1_eae4d254",
@@ -301,6 +535,30 @@
       "writtenOn": "2022-10-07T20:32:00Z",
       "side": 1,
       "message": "since we encode this below, why not RandomAlphaNum?",
+      "range": {
+        "startLine": 219,
+        "startChar": 30,
+        "endLine": 219,
+        "endChar": 40
+      },
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac99ca7_5af5bb08",
+        "filename": "server/loginsessions/module.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6461f8c1_eae4d254",
       "range": {
         "startLine": 219,
         "startChar": 30,
@@ -351,6 +609,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76b6d33_9c2d2b31",
+        "filename": "server/loginsessions/module.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "A new field can be added to CreateLoginSessionRequest (in addition to the existing field `oauth_s256_code_challenge`). We\u0027ll switch clients to generate e.g. `oauth_s512_code_challenge` and at some later time make the server reject sessions without it.",
+      "parentUuid": "19f08992_27a9e093",
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "101ceebf_f17f7188",
@@ -364,6 +640,30 @@
       "writtenOn": "2022-10-07T20:32:00Z",
       "side": 1,
       "message": "aka \"expired\" 😊",
+      "range": {
+        "startLine": 302,
+        "startChar": 44,
+        "endLine": 302,
+        "endChar": 64
+      },
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4a7473e_34968478",
+        "filename": "server/loginsessions/module.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "101ceebf_f17f7188",
       "range": {
         "startLine": 302,
         "startChar": 44,
@@ -391,6 +691,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dfe527d_c4251685",
+        "filename": "server/loginsessions/module.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1a05baa0_19aa44bf",
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10d45f70_9565725e",
@@ -404,6 +722,30 @@
       "writtenOn": "2022-10-07T20:32:00Z",
       "side": 1,
       "message": "firestore TTL? I think this project already converted, right?",
+      "range": {
+        "startLine": 639,
+        "startChar": 47,
+        "endLine": 639,
+        "endChar": 51
+      },
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "801d184f_53fe7587",
+        "filename": "server/loginsessions/module.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 639,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "I don\u0027t want to experiment with TTL feature as part of this project. I\u0027m already doing it as \"unexpected accomplishment\".",
+      "parentUuid": "10d45f70_9565725e",
       "range": {
         "startLine": 639,
         "startChar": 47,
@@ -437,6 +779,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff47c046_b319aaba",
+        "filename": "server/loginsessions/module.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "First, it is not a race, it is just \"passage of time\" and this check is a best effort mechanism against returning expired codes. It is \"best effort\" because the response can still be stuck in the network before the client sees it (at which point the code will be expired).\n\nSecond, needUpdateCodes checks RefreshTime, but this function checks Expiry. They are offset by 10 sec already (confirmationCodeExpiryMax-confirmationCodeExpiryRefresh). I.e. needUpdateCodes will try to refresh the code when it is \u003e\u003d 20s old (\u003e\u003dconfirmationCodeExpiryRefresh), but this function will freak out only when it is \u003e\u003d 25s old (\u003cconfirmationCodeExpiryMin sec until it expires). So we still have 5s to spend between two function calls.",
+      "parentUuid": "ff7ead3b_4f71c0a1",
+      "range": {
+        "startLine": 702,
+        "startChar": 0,
+        "endLine": 702,
+        "endChar": 49
+      },
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5d14f95_d22510ae",
@@ -450,6 +816,24 @@
       "writtenOn": "2022-10-07T20:32:00Z",
       "side": 1,
       "message": "this is why I was thinking that pRPC could explicitly send a sec- header; IIUC these headers are exclusively sendable by the browser itself, thus any browser request could never contain e.g. `sec-luci-cli-client\u003d1`.",
+      "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df30b661_f6e2bf25",
+        "filename": "server/loginsessions/module.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-11T18:52:11Z",
+      "side": 1,
+      "message": "I don\u0027t want to \"pollute\" client side of this protocol with server implementation details (which happens to use pRPC over plain HTTP). There will be only one server but many-many clients. Clients semantically just use gRPC API (and theoretically at some point they will use real gRPC).\n\nThis check is not really that critical for security anyway, it just a measure against potential web-based phishing.",
+      "parentUuid": "c5d14f95_d22510ae",
       "revId": "b1e7130546372a380ee51bb45e9b2bbd24f7eeb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
