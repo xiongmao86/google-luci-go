@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d2ca26_3b03196f",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-11T18:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21407717_6b9a313a",
+      "range": {
+        "startLine": 234,
+        "startChar": 54,
+        "endLine": 234,
+        "endChar": 56
+      },
+      "revId": "881da60dbed5a5ec8a628398bdfbc4d8fcd1ac0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e5ee156_e0f2fb38",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81fe0276_edc67552",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-11T18:59:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e5ee156_e0f2fb38",
+      "range": {
+        "startLine": 246,
+        "startChar": 2,
+        "endLine": 246,
+        "endChar": 35
+      },
+      "revId": "881da60dbed5a5ec8a628398bdfbc4d8fcd1ac0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6661389_1c840437",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-10-11T17:51:19Z",
       "side": 1,
       "message": "The Get should be in a transaction? Will this ever happen?",
+      "range": {
+        "startLine": 262,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 36
+      },
+      "revId": "881da60dbed5a5ec8a628398bdfbc4d8fcd1ac0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16f12265_f3d7ab1e",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-11T18:59:47Z",
+      "side": 1,
+      "message": "Robbie raised this concern in our chat. Although I don\u0027t think outputProperties gets shrunk during the build lifecycle in current use cases, we don\u0027t have the stats to prove. So I added this check just in case.  \n\nGet doesn\u0027t change datastore data. We don\u0027t need it a transaction.",
+      "parentUuid": "b6661389_1c840437",
       "range": {
         "startLine": 262,
         "startChar": 2,
