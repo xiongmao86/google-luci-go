@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d493acaf_e0295348",
+        "filename": "common/proto/gerrit/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-11T06:40:30Z",
+      "side": 1,
+      "message": "Nits: perhaps an if statement will be simpler here",
+      "revId": "1f4cfe3f1fd73d2355dd5b936f72f4d67337888b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
