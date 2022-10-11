@@ -49,6 +49,16 @@ func (r *SetReviewRequest) Validate() error {
 	return nil
 }
 
+// Validate returns an error if r is invalid.
+func (r *RevertChangeRequest) Validate() error {
+	switch {
+	case r.Number <= 0:
+		return errors.New("number must be positive")
+	default:
+		return nil
+	}
+}
+
 // Validate returns an error if n is invalid.
 func (n *NotifyDetails) Validate() error {
 	for _, r := range n.GetRecipients() {
