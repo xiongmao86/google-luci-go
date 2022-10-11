@@ -80,6 +80,7 @@ type fetcher struct {
 	requester                    changelist.UpdateCLTask_Requester
 	externalID                   changelist.ExternalID
 	priorCL                      *changelist.CL // not-nil, if CL already exists in Datastore.
+	metaRevID                    string
 
 	// Result is stored here.
 	toUpdate changelist.UpdateFields
@@ -108,20 +109,33 @@ func (f *fetcher) fetch(ctx context.Context) error {
 		return nil
 	}
 
-	f.toUpdate.Snapshot = &changelist.Snapshot{
-		LuciProject:        f.project,
-		ExternalUpdateTime: ci.GetUpdated(),
-		Metadata: metadata.Extract(
-			ci.GetRevisions()[ci.GetCurrentRevision()].GetCommit().GetMessage(),
-		),
-		Kind: &changelist.Snapshot_Gerrit{
-			Gerrit: &changelist.Gerrit{
-				Host: f.host,
-				Info: ci,
-			},
-		},
-	}
 	f.toUpdate.DelAccess = []string{f.project}
+	switch t := ci.GetUpdated().AsTime(); {
+	case f.priorCL != nil && t.Before(f.priorCL.Snapshot.GetExternalUpdateTime().AsTime()):
+		// skip updating the snapshot if the fetched snapshot is older than
+		// the prior snapshot.
+		//
+		// This can happen, if the meta rev id was set and either of
+		// the following happened.
+		// 1) the pub/sub message was delivered out of order.
+		// 2) retries or transient failures caused an old UpdateCLTask to be
+		// processed later than a newer UpdateCLTask.
+	default:
+		f.toUpdate.Snapshot = &changelist.Snapshot{
+			LuciProject:        f.project,
+			ExternalUpdateTime: ci.GetUpdated(),
+			Metadata: metadata.Extract(
+				ci.GetRevisions()[ci.GetCurrentRevision()].GetCommit().GetMessage(),
+			),
+			Kind: &changelist.Snapshot_Gerrit{
+				Gerrit: &changelist.Gerrit{
+					Host: f.host,
+					Info: ci,
+				},
+			},
+		}
+	}
+
 	if err := f.fetchPostChangeInfo(ctx, ci); err != nil {
 		return err
 	}
@@ -217,15 +231,26 @@ func (f *fetcher) fetchChangeInfo(ctx context.Context, opts ...gerritpb.QueryOpt
 			Number:  f.change,
 			Project: f.gerritProjectIfKnown(),
 			Options: opts,
+			Meta:    f.metaRevID,
 		}, opt)
 		switch grpcutil.Code(err) {
 		case codes.OK:
-			if f.isStale(ctx, ci.GetUpdated()) {
+			// If meta was set, it's always the fresh data of the snapshot.
+			switch {
+			case f.metaRevID != "":
+				return nil
+			case f.isStale(ctx, ci.GetUpdated()):
 				return gerrit.ErrStaleData
 			}
 			return nil
 		case codes.NotFound, codes.PermissionDenied:
 			return errStaleOrNoAccess
+		// GetChange() returns codes.FailedPrecondition if meta is given
+		// but the SHA-1 is not reachable from the serving Gerrit replica.
+		//
+		// Return errStaleData to retry on it.
+		case codes.FailedPrecondition:
+			return gerrit.ErrStaleData
 		default:
 			return gerrit.UnhandledError(ctx, err, "failed to fetch %s", f)
 		}
@@ -302,6 +327,7 @@ func (f *fetcher) reschedule(ctx context.Context, delay time.Duration) error {
 		Id:          int64(f.clidIfKnown()),
 		Hint:        f.hint,
 		Requester:   f.requester,
+		MetaRevId:   f.metaRevID,
 	}
 	return f.scheduleRefresh(ctx, t, delay)
 }
