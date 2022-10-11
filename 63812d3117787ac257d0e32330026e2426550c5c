@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b9d19d_d044f8b2",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-11T21:28:42Z",
+      "side": 1,
+      "message": "Made docstring shorter, moved info to Query object.",
+      "parentUuid": "bf1e1991_6aa60cea",
+      "revId": "63812d3117787ac257d0e32330026e2426550c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37cc629f_998b2ffa",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-11T18:42:14Z",
       "side": 1,
       "message": "Maybe `Sets q.err as a side-effect if field is invalid.`",
+      "range": {
+        "startLine": 319,
+        "startChar": 0,
+        "endLine": 319,
+        "endChar": 77
+      },
+      "revId": "63812d3117787ac257d0e32330026e2426550c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20f32201_fb715556",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-11T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37cc629f_998b2ffa",
       "range": {
         "startLine": 319,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45bf4a05_a50cc428",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-11T21:28:42Z",
+      "side": 1,
+      "message": "Done. Deleted.",
+      "parentUuid": "b2a65ea7_7418cf6e",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 56
+      },
+      "revId": "63812d3117787ac257d0e32330026e2426550c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86f89233_672e151e",
@@ -77,6 +143,24 @@
       "writtenOn": "2022-10-11T18:42:14Z",
       "side": 1,
       "message": "nit: newline between cases",
+      "revId": "63812d3117787ac257d0e32330026e2426550c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "808f0114_3cd9eb78",
+        "filename": "gae/service/datastore/query_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-10-11T21:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86f89233_672e151e",
       "revId": "63812d3117787ac257d0e32330026e2426550c5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
