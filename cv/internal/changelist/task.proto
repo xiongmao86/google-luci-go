@@ -54,6 +54,8 @@ message UpdateCLTask {
   Requester requester = 5;
   // True if the UpdateCLTask was enqueued to resolve a dependency.
   bool is_for_dep = 6;
+  // The meta rev ID of the snapshot for which the UpdateCLTask was created.
+  string meta_rev_id = 7;
 }
 
 // BatchUpdateCLTask is for updating many CLs.
