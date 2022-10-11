@@ -76,6 +76,12 @@ func (u *updaterBackend) Fetch(ctx context.Context, in *changelist.FetchInput) (
 	}
 	if in.CL.ID > 0 {
 		f.priorCL = in.CL
+		// if it's the same meta rev id, return an empty UpdateFields{} to
+		// skip updating.
+		prior := in.CL.Snapshot.GetGerrit().GetInfo().GetMetaRevId()
+		if id := in.Hint.GetMetaRevId(); id != "" && id == prior {
+			return changelist.UpdateFields{}, nil
+		}
 	}
 
 	f.g, err = f.gFactory.MakeClient(ctx, f.host, f.project)

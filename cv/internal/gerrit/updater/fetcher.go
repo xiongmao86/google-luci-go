@@ -108,20 +108,33 @@ func (f *fetcher) fetch(ctx context.Context) error {
 		return nil
 	}
 
-	f.toUpdate.Snapshot = &changelist.Snapshot{
-		LuciProject:        f.project,
-		ExternalUpdateTime: ci.GetUpdated(),
-		Metadata: metadata.Extract(
-			ci.GetRevisions()[ci.GetCurrentRevision()].GetCommit().GetMessage(),
-		),
-		Kind: &changelist.Snapshot_Gerrit{
-			Gerrit: &changelist.Gerrit{
-				Host: f.host,
-				Info: ci,
-			},
-		},
-	}
 	f.toUpdate.DelAccess = []string{f.project}
+	switch t := ci.GetUpdated().AsTime(); {
+	case f.priorCL != nil && t.Before(f.priorCL.Snapshot.GetExternalUpdateTime().AsTime()):
+		// skip updating the snapshot if the fetched snapshot is older than
+		// the prior snapshot.
+		//
+		// This can happen, if the meta rev id was set and either of
+		// the following happened.
+		// 1) the pub/sub message was delivered out of order.
+		// 2) retries or transient failures caused an old UpdateCLTask to be
+		// processed later than a newer UpdateCLTask.
+	default:
+		f.toUpdate.Snapshot = &changelist.Snapshot{
+			LuciProject:        f.project,
+			ExternalUpdateTime: ci.GetUpdated(),
+			Metadata: metadata.Extract(
+				ci.GetRevisions()[ci.GetCurrentRevision()].GetCommit().GetMessage(),
+			),
+			Kind: &changelist.Snapshot_Gerrit{
+				Gerrit: &changelist.Gerrit{
+					Host: f.host,
+					Info: ci,
+				},
+			},
+		}
+	}
+
 	if err := f.fetchPostChangeInfo(ctx, ci); err != nil {
 		return err
 	}
@@ -217,15 +230,29 @@ func (f *fetcher) fetchChangeInfo(ctx context.Context, opts ...gerritpb.QueryOpt
 			Number:  f.change,
 			Project: f.gerritProjectIfKnown(),
 			Options: opts,
+			Meta:    f.hint.GetMetaRevId(),
 		}, opt)
 		switch grpcutil.Code(err) {
 		case codes.OK:
-			if f.isStale(ctx, ci.GetUpdated()) {
+			switch {
+			case f.hint.GetMetaRevId() != "":
+				// If meta was set, it's always the fresh data of the snapshot.
+				//
+				// If it is an older snapshot than the stored snapshot,
+				// the snapshot update will be skipped.
+				return nil
+			case f.isStale(ctx, ci.GetUpdated()):
 				return gerrit.ErrStaleData
 			}
 			return nil
 		case codes.NotFound, codes.PermissionDenied:
 			return errStaleOrNoAccess
+		// GetChange() returns codes.FailedPrecondition if meta is given
+		// but the SHA-1 is not reachable from the serving Gerrit replica.
+		//
+		// Return errStaleData to retry on it.
+		case codes.FailedPrecondition:
+			return gerrit.ErrStaleData
 		default:
 			return gerrit.UnhandledError(ctx, err, "failed to fetch %s", f)
 		}
@@ -239,12 +266,18 @@ func (f *fetcher) fetchChangeInfo(ctx context.Context, opts ...gerritpb.QueryOpt
 	}
 
 	f.toUpdate.ApplicableConfig, err = gobmap.Lookup(ctx, f.host, ci.GetProject(), ci.GetRef())
-	switch {
+	switch storedTS := f.priorSnapshot().GetExternalUpdateTime(); {
 	case err != nil:
 		return nil, err
 	case !f.toUpdate.ApplicableConfig.HasProject(f.project):
 		logging.Debugf(ctx, "%s is not watched by the %q project", f, f.project)
 		return nil, f.setCertainNoAccess(ctx)
+	case storedTS != nil && storedTS.AsTime().After(ci.GetUpdated().AsTime()):
+		// The fetched snapshot is fresh, but older than the prior snapshot.
+		// Then, skip updating the snapshot.
+		//
+		// It can happen pubsub messages were delivered out of order.
+		return nil, nil
 	}
 
 	return ci, nil
