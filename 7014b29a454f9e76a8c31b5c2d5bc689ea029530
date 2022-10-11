@@ -123,6 +123,24 @@
       "parentUuid": "dfa9655f_cc30e7c2",
       "revId": "7014b29a454f9e76a8c31b5c2d5bc689ea029530",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4581f82f_8b4decb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-11T20:05:12Z",
+      "side": 1,
+      "message": "Hello, I made the changes and tested validate + fmt command. \n\nHere is a sample error message if there are multiple config files \n\n```rgw@rgw:~/chromium/infra_internal/infra/go/src/go.chromium.org/luci/lucicfg/cmd/lucicfg$ go run ./main.go fmt /usr/local/google/home/rgw/chromium/src/infra/config/subprojects/chromium/ci/test1\n/usr/local/google/home/rgw/chromium/src/infra/config/subprojects/chromium/ci/test1/depth2/test2.star: formatted\n/usr/local/google/home/rgw/chromium/src/infra/config/subprojects/chromium/ci/test1/depth2/depth3/test3.star: skipped due to parsing error\nError: Found config at /usr/local/google/home/rgw/chromium/src/infra/config/subprojects/chromium/ci/test1/depth2/depth3 when it should be at the root - /usr/local/google/home/rgw/chromium/src/infra/config/subprojects/chromium/ci/test1. \nPlease move it to the root\nError: Some files need formatting\nexit status 1 ```",
+      "parentUuid": "305c4508_f8103490",
+      "revId": "7014b29a454f9e76a8c31b5c2d5bc689ea029530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
