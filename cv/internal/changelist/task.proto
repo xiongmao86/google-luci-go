@@ -32,7 +32,7 @@ message UpdateCLTask {
   int64 id = 2; // internal CLID
   string external_id = 3;
 
-  google.protobuf.Timestamp updated_hint = 4;
+  reserved 4; // updated_hint
 
   enum Requester {
     REQUESTER_CLASS_UNSPECIFIED = 0;
@@ -54,6 +54,13 @@ message UpdateCLTask {
   Requester requester = 5;
   // True if the UpdateCLTask was enqueued to resolve a dependency.
   bool is_for_dep = 6;
+
+  message Hint {
+    // The external update time of the Snapshot to fetch.
+    google.protobuf.Timestamp external_update_time = 1;
+  }
+
+  Hint hint = 7;
 }
 
 // BatchUpdateCLTask is for updating many CLs.
