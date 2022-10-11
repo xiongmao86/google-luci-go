@@ -16,6 +16,24 @@
       "message": "at some point we really need to do science on these...\n\ncan we make it ~8? IIUC each Get is potentially going to be doing a decompress+deserialization, so I\u0027m not sure we want 128 of those.",
       "revId": "2b03fe986f215c1d1724eb330f4ab8a684afca70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a648471_6f827fe9",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-11T02:37:03Z",
+      "side": 1,
+      "message": "My original consideration is that the default page size in Search is 100. Making it 128 can make the \"ToProto\" process only need to run one iteration on outputProperties. But it\u0027s a trade-off.",
+      "parentUuid": "96c8a8a1_504b9f0e",
+      "revId": "2b03fe986f215c1d1724eb330f4ab8a684afca70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
