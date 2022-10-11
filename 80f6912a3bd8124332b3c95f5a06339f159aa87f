@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beca13ea_ec447d19",
+        "filename": "buildbucket/appengine/model/details_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-11T01:20:57Z",
+      "side": 1,
+      "message": "this is just a `rebase from main` thing",
+      "range": {
+        "startLine": 295,
+        "startChar": 4,
+        "endLine": 295,
+        "endChar": 8
+      },
+      "revId": "80f6912a3bd8124332b3c95f5a06339f159aa87f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
