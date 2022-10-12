@@ -13,30 +13,61 @@
 // limitations under the License.
 
 import { MobxLitElement } from '@adobe/lit-mobx';
+import createCache from '@emotion/cache';
+import { CacheProvider, EmotionCache } from '@emotion/react';
 import { customElement } from 'lit-element';
-import { html } from 'lit-html';
 import { makeObservable, observable } from 'mobx';
+import { observer } from 'mobx-react-lite';
+import { createRoot, Root } from 'react-dom/client';
 
 import { Link } from '../models/link';
 import commonStyle from '../styles/common_style.css';
+
+export interface MiloLinkProps {
+  readonly link: Link;
+  readonly target?: string;
+}
+
+export const MiloLink = observer(({ link, target }: MiloLinkProps) => {
+  return (
+    <a href={link.url} aria-label={link.ariaLabel} target={target || ''}>
+      {link.label}
+    </a>
+  );
+});
 
 /**
  * Renders a Link object.
  */
 @customElement('milo-link')
-export class LinkElement extends MobxLitElement {
+export class MiloLinkElement extends MobxLitElement {
   @observable.ref link!: Link;
   @observable.ref target?: string;
+
+  private readonly cache: EmotionCache;
+  private readonly parent: HTMLDivElement;
+  private readonly root: Root;
 
   constructor() {
     super();
     makeObservable(this);
+    this.parent = document.createElement('div');
+    const child = document.createElement('div');
+    this.root = createRoot(child);
+    this.parent.appendChild(child);
+    this.cache = createCache({
+      key: 'milo-link',
+      container: this.parent,
+    });
   }
 
   protected render() {
-    return html`
-      <a href=${this.link.url} aria-label=${this.link.ariaLabel} target=${this.target || ''}>${this.link.label}</a>
-    `;
+    this.root.render(
+      <CacheProvider value={this.cache}>
+        <MiloLink link={this.link} target={this.target} />
+      </CacheProvider>
+    );
+    return this.parent;
   }
 
   static styles = [commonStyle];
