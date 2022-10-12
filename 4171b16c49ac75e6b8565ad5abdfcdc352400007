@@ -16,6 +16,24 @@
       "message": "I think this is ready for review again. PTAL",
       "revId": "4171b16c49ac75e6b8565ad5abdfcdc352400007",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e59a6f_6d4a31ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-12T03:10:11Z",
+      "side": 1,
+      "message": "nvm; fixing a unit test 😞",
+      "parentUuid": "eadfcbd1_2956d968",
+      "revId": "4171b16c49ac75e6b8565ad5abdfcdc352400007",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
