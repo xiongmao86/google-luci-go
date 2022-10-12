@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b62e332_7790341a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-12T21:20:05Z",
+      "side": 1,
+      "message": "I\u0027ll do \"go generate\" CL separately, after protoc bump lands.",
+      "revId": "7fa26b2c46cc8908436084656ef90b1cf2eaabe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
