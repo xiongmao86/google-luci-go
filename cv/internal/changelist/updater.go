@@ -543,11 +543,19 @@ func (u *Updater) handleCLWithBackend(ctx context.Context, task *UpdateCLTask, c
 // NOTE: UpdateFields may be set if fetch can be skipped, meaning CL entity
 // should be updated in Datastore.
 func (u *Updater) trySkippingFetch(ctx context.Context, task *UpdateCLTask, cl *CL, backend UpdaterBackend) (bool, UpdateFields, error) {
-	hintedTS := task.getUpdateTimeHint()
-	if cl.ID == 0 || cl.Snapshot == nil || cl.Snapshot.GetOutdated() != nil || hintedTS == nil {
+	if cl.ID == 0 || cl.Snapshot == nil || cl.Snapshot.GetOutdated() != nil {
 		return false, UpdateFields{}, nil
 	}
-	if hintedTS.AsTime().After(cl.Snapshot.GetExternalUpdateTime().AsTime()) {
+
+	switch hintedTS := task.getUpdateTimeHint(); {
+	case task.GetHint().GetMetaRevId() != "":
+		// If MetaRev is different, fetches it always. If the backend find that
+		// the fetched snapshot is older than the stored snapshot, it will skip
+		// updating the DS entity.
+		if task.GetHint().GetMetaRevId() != cl.Snapshot.GetGerrit().GetInfo().GetMetaRevId() {
+			return false, UpdateFields{}, nil
+		}
+	case hintedTS == nil || hintedTS.AsTime().After(cl.Snapshot.GetExternalUpdateTime().AsTime()):
 		// There is no confidence that Snapshot is up-to-date, so proceed fetching
 		// anyway.
 
@@ -708,6 +716,18 @@ func makeTaskDeduplicationKey(ctx context.Context, t *UpdateCLTask, delay time.D
 	}
 	sb.WriteString(uniqArg)
 
+	// If the meta rev ID is set, dedup with a time window isn't necessary.
+	// 1) Gerrit guarantees one publish for each of CL update events.
+	// 2) # of redelivered messages should be low enough to ignore.
+	// 3) If the same message is redelivered multiple times, the backend
+	// will skip fetching the snapshot after the first message.
+	// 4) If it's concerned that retries can fast burn out Gerrit quota,
+	// pubsub retry config should be tuned, instead.
+	if revID := t.GetHint().GetMetaRevId(); revID != "" {
+		_, _ = fmt.Fprintf(&sb, "\n%s", revID)
+		return sb.String()
+	}
+
 	// Dedup in the short term to avoid excessive number of refreshes,
 	// but ensure eventually calling Schedule with the same payload results in a
 	// new task. This is done by de-duping only within a single "epoch" window,
@@ -768,9 +788,13 @@ func makeTQTitleForHumans(t *UpdateCLTask) string {
 		}
 		sb.WriteString(eid)
 	}
-	if h := t.getUpdateTimeHint(); h != nil {
+	switch hintedTS := t.getUpdateTimeHint(); {
+	case hintedTS != nil:
 		sb.WriteString("/u")
-		sb.WriteString(h.AsTime().UTC().Format(time.RFC3339))
+		sb.WriteString(hintedTS.AsTime().UTC().Format(time.RFC3339))
+	case t.GetHint().GetMetaRevId() != "":
+		sb.WriteString("/")
+		sb.WriteString(t.GetHint().GetMetaRevId())
 	}
 	return sb.String()
 }
