@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae2422a0_12a0f77d",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-12T02:59:09Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "392ce0e9_b3c0b237",
+      "range": {
+        "startLine": 546,
+        "startChar": 0,
+        "endLine": 546,
+        "endChar": 0
+      },
+      "revId": "079a9afbdc7204e43382c70ece31f98616c49681",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
