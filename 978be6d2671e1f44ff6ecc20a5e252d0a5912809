@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df889500_a184204a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-12T22:04:11Z",
+      "side": 1,
+      "message": "PTAL. This should be deployed ~\u003d soon, since Gerrit is already sending 1/5 of the traffic (IIUC) to new frontends that sign tokens differently.",
+      "revId": "978be6d2671e1f44ff6ecc20a5e252d0a5912809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
