@@ -28,6 +28,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/auth_service/api/configspb"
 	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl/info"
 	"go.chromium.org/luci/common/clock"
@@ -388,6 +389,14 @@ func makeAuthIPAllowlist(ctx context.Context, id string) *AuthIPAllowlist {
 		Kind:   "AuthIPWhitelist",
 		ID:     id,
 		Parent: RootKey(ctx),
+	}
+}
+
+// makeAuthGlobalConfig is a convenience function for creating AuthGlobalConfig.
+func makeAuthGlobalConfig(ctx context.Context) *AuthGlobalConfig {
+	return &AuthGlobalConfig{
+		Kind: 	"AuthGlobalConfig",
+		ID: 	"root",
 	}
 }
 
@@ -1072,6 +1081,32 @@ func GetAuthGlobalConfig(ctx context.Context) (*AuthGlobalConfig, error) {
 	default:
 		return nil, errors.Annotate(err, "error getting AuthGlobalConfig").Err()
 	}
+}
+
+// UpdateAuthGlobalConfig updates the AuthGlobalConfig datastore entity.
+//
+// TODO(crbug/1336135): Remove dryrun checks when turning off Python Auth Service.
+func UpdateAuthGlobalConfig(ctx context.Context, cfg *configspb.OAuthConfig, dryRun bool) error {
+	return runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
+		rootAuthGlobalCfg, err := GetAuthGlobalConfig(ctx)
+		if err != nil {
+			return err
+		}
+		newAuthGlobalCfg := makeAuthGlobalConfig(ctx)
+		newAuthGlobalCfg.OAuthClientID = cfg.GetPrimaryClientId()
+		newAuthGlobalCfg.OAuthAdditionalClientIDs = cfg.GetClientIds()
+		newAuthGlobalCfg.OAuthClientSecret = cfg.GetPrimaryClientSecret()
+		newAuthGlobalCfg.TokenServerURL = cfg.GetTokenServerUrl()
+		newAuthGlobalCfg.SecurityConfig = rootAuthGlobalCfg.SecurityConfig
+		if dryRun {
+			logging.Infof(ctx, "updating:\n%+v", newAuthGlobalCfg)
+		} else {
+			if err := commitEntity(newAuthGlobalCfg, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), false); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
 }
 
 // GetAuthDBSnapshot returns the AuthDBSnapshot datastore entity.
