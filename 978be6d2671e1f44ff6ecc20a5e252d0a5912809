@@ -56,6 +56,30 @@
       },
       "revId": "978be6d2671e1f44ff6ecc20a5e252d0a5912809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57b103e6_3246f32c",
+        "filename": "auth/jwt/jwt.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-12T22:32:46Z",
+      "side": 1,
+      "message": "JWTs can have any number of fields. Caller may care not only about `iss`, but some other fields as well. I highlighted only one example when this function is useful.\n\nAlso this package doesn\u0027t really care about the body of JWT. Adding this knowledge now will be messy.",
+      "parentUuid": "0ce640a1_cafb4f03",
+      "range": {
+        "startLine": 42,
+        "startChar": 17,
+        "endLine": 42,
+        "endChar": 47
+      },
+      "revId": "978be6d2671e1f44ff6ecc20a5e252d0a5912809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
