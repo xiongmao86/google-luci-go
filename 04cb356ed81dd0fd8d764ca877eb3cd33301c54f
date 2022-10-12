@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d4fd498_acbc2b19",
+        "filename": "cv/api/bigquery/v1/attempt.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-12T20:26:46Z",
+      "side": 1,
+      "message": "Please regen",
+      "revId": "04cb356ed81dd0fd8d764ca877eb3cd33301c54f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
