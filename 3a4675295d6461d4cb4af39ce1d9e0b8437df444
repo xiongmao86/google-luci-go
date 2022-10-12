@@ -33,6 +33,24 @@
       "message": "backwards?",
       "revId": "3a4675295d6461d4cb4af39ce1d9e0b8437df444",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0c95d2d_57c57b81",
+        "filename": "common/api/internal/gensupport/media.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-12T19:19:56Z",
+      "side": 1,
+      "message": "Yes, it is copied code, it shouldn\u0027t have been updated in the first place.",
+      "parentUuid": "a617fbc7_a1ef471b",
+      "revId": "3a4675295d6461d4cb4af39ce1d9e0b8437df444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
