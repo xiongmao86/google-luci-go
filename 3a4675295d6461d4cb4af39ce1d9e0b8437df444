@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa6ec77_1e2810f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-12T19:10:58Z",
+      "side": 1,
+      "message": "gross",
+      "revId": "3a4675295d6461d4cb4af39ce1d9e0b8437df444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a617fbc7_a1ef471b",
+        "filename": "common/api/internal/gensupport/media.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-12T19:10:58Z",
+      "side": 1,
+      "message": "backwards?",
+      "revId": "3a4675295d6461d4cb4af39ce1d9e0b8437df444",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
