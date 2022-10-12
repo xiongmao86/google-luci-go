@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc39073_756f4d81",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-12T03:37:56Z",
+      "side": 1,
+      "message": "For any other references of which name doesn\u0027t end with \"/meta\", the value of newIs is not a meta-rev-id. For example, if it\u0027s refs/main/deadbeef, newId is the new git revision, which GetChange() will fail, if the git revision is passed as meta-rev-id.\n\nHere is the documented format - http://shortn/_IaumaKu4Jy\n\nIt claims that a ref-update, ending with /meta, are review actions on existing patchsets. I actually sampled several pubsub messages for a new patchset creation. They always come with https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/gerrit/source_repo_event.proto;l\u003d35\n\nI put my finding with additional information in https://paste.googleplex.com/5283075763208192. PTAL",
+      "range": {
+        "startLine": 69,
+        "startChar": 41,
+        "endLine": 69,
+        "endChar": 45
+      },
+      "revId": "964deac105849433a8808eff94744497c97fb88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
