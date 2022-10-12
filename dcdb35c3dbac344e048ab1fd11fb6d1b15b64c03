@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3555e593_f418eb0f",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-12T18:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9fa034c_ceb87fc1",
+      "range": {
+        "startLine": 167,
+        "startChar": 14,
+        "endLine": 167,
+        "endChar": 30
+      },
+      "revId": "dcdb35c3dbac344e048ab1fd11fb6d1b15b64c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55527687_96bef34e",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81808b2_7ea499f6",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-12T18:20:55Z",
+      "side": 1,
+      "message": "I could add an else block, but there\u0027s a return at the end of the above conditional block, so it\u0027s equivalent to being in an else block already.",
+      "parentUuid": "55527687_96bef34e",
+      "revId": "dcdb35c3dbac344e048ab1fd11fb6d1b15b64c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89ae2041_8790c5fe",
@@ -71,6 +113,30 @@
       "writtenOn": "2022-10-07T06:04:06Z",
       "side": 1,
       "message": "This should be in tryjob package, maybe rename the exsiting `Resolve` function to `ResolveIDs`",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 1
+      },
+      "revId": "dcdb35c3dbac344e048ab1fd11fb6d1b15b64c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6feedb_ec73bee5",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-12T18:20:55Z",
+      "side": 1,
+      "message": "Done. To make the change smaller here but keep it consistent, I added it there as ResolveSingle. They could potentially be renamed together in a separate refactoring CL.",
+      "parentUuid": "89ae2041_8790c5fe",
       "range": {
         "startLine": 183,
         "startChar": 0,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "811c67de_d750b1b3",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-12T18:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1474750b_f2cd9961",
+      "range": {
+        "startLine": 202,
+        "startChar": 57,
+        "endLine": 202,
+        "endChar": 63
+      },
+      "revId": "dcdb35c3dbac344e048ab1fd11fb6d1b15b64c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "406f9dfb_02ead62e",
@@ -117,6 +207,30 @@
       "writtenOn": "2022-10-07T06:04:06Z",
       "side": 1,
       "message": "you should resolve the root build first outside of the transaction and resolve the rest of the eids in the transaction if CV is interested in the root build. Because the result might change between here and the transaction starts.",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 2
+      },
+      "revId": "dcdb35c3dbac344e048ab1fd11fb6d1b15b64c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb430808_bb46b525",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-12T18:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "406f9dfb_02ead62e",
       "range": {
         "startLine": 212,
         "startChar": 0,
@@ -150,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "985e672d_5a3f3e4b",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-12T18:20:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4358eefb_9441eaa0",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 244,
+        "endChar": 2
+      },
+      "revId": "dcdb35c3dbac344e048ab1fd11fb6d1b15b64c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3eba6942_ccedc8c5",
@@ -163,6 +301,30 @@
       "writtenOn": "2022-10-07T06:04:06Z",
       "side": 1,
       "message": "I guess the bug is here, when you save a new tryjob, you\u0027d also save a new [tryjobmap](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/tryjob/model.go;l\u003d134;drc\u003d54d4d7a7eb6ce3d602a82936a40c8425401355a9) to ensure one external ID only maps to one internal ID. But currently, they are encapsulated inside the tryjob package and only `tryjob.SaveTryjobs` can help you establish the relationship. Consider refactor your code to following, use helper function if you want.\n\n\n```\ndatastore.RunInTransaction(ctx, func(ctx context.Context) error {\n  tjs, err :\u003d tryjob.ResolveToTryjobs(ctx, eids)\n  if err !\u003d nil {\n    return err\n  }\n  var tryjobsToAllocateIDs []*tryjob.Tryjob\n  for i, tj :\u003d range tjs {\n    if tj \u003d\u003d nil {\n      tj[i] \u003d \u0026tryjob.Tryjob{\n        ExternalID:       eids[i],\n        EVersion:         1,\n        Status:           tryjob.Status_TRIGGERED,\n        EntityCreateTime: now,\n        EntityUpdateTime: now,\n      }\n      tryjobsToAllocateIDs \u003d append(tryjobsToAllocateIDs, tj[i])\n    }\n  }\n  if len(tryjobsToAllocateIDs) \u003e 0 {\n    if err :\u003d datastore.AllocateIDs(ctx, tryjobsToAllocateIDs); err !\u003d nil {\n      return err\n    }\n  }\n  \n  ids :\u003d make(common.TryjobIDs, len(tjs))\n  for i, ids :\u003d range tjs {\n    ids[i] \u003d tjs[i].ID\n  }\n  \n  \n  for i, tj :\u003d range tjs {\n    if i \u003c len(tjs)-1 {\n      tj.ChildrenIDs \u003d append(tj.ChildrenIDs, tjs[i+1].ID)\n      tj.ChildrenIDs.Dedupe() // also sort the childrenID\n    }\n    if i \u003e 0 \u0026\u0026 len(tj.AncestorIDs) \u003d\u003d 0 {\n      tj.AncestorIDs \u003d ids[0:i]\n    }\n  }\n  \n  return tryjob.SaveTryjobs(ctx, tjs, nil)  \n}, nil)\n```\n\nNote that, the code I suggest is not optimal because `tryjob.SaveTryjobs` will also do a resolving to ensure sanity. I intend to have more general interface to create/update tryjobs just like [clmutator](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/changelist/mutator.go;l\u003d55;drc\u003dec0653cf90174791cbd38ed29c91d3fc90d180b7). You can add a TODO and assign it to me to optimize that",
+      "range": {
+        "startLine": 301,
+        "startChar": 0,
+        "endLine": 306,
+        "endChar": 2
+      },
+      "revId": "dcdb35c3dbac344e048ab1fd11fb6d1b15b64c03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d87ce33_3578152b",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-12T18:20:55Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s great!\n\nI didn\u0027t know about datastore.AllocateIDs or tryjob.SaveTryjobs; and I had also forgetten to include updating AncestorIDs.",
+      "parentUuid": "3eba6942_ccedc8c5",
       "range": {
         "startLine": 301,
         "startChar": 0,
