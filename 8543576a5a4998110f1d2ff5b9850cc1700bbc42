@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "132d1057_684ad5df",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-10-12T16:29:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2b75cdc_0ea9fc78",
+      "revId": "8543576a5a4998110f1d2ff5b9850cc1700bbc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9391961d_2f7973ca",
@@ -32,6 +50,30 @@
       "side": 1,
       "message": "\u003e ST1003: var tokenServerUrl should be tokenServerURL\n\nPlease fix.",
       "parentUuid": "ec227b90_cba7a10e",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 125,
+        "endChar": 0
+      },
+      "revId": "8543576a5a4998110f1d2ff5b9850cc1700bbc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58967678_22bd1519",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-10-12T16:29:19Z",
+      "side": 1,
+      "message": "Done. Removed it.",
+      "parentUuid": "9391961d_2f7973ca",
       "range": {
         "startLine": 125,
         "startChar": 0,
