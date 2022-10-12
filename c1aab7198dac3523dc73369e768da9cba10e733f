@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3af4ac_ad103eef",
+        "filename": "cv/internal/gerrit/poller/notify.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-12T01:40:51Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "dd25a2be_a57d94d6",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 32
+      },
+      "revId": "c1aab7198dac3523dc73369e768da9cba10e733f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1cacb87_b5d858f7",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-11T23:53:46Z",
       "side": 0,
       "message": "ditto",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 53
+      },
+      "revId": "c1aab7198dac3523dc73369e768da9cba10e733f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff177fbd_e726540f",
+        "filename": "cv/internal/gerrit/updater/fetcher.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-12T01:40:51Z",
+      "side": 0,
+      "message": "It\u0027s not applicable here. changelist.updater:handleCLBackend() just directly calls and pass the message to fetcher via backend.Fetch(). There is no message passing between. It\u0027s just a function call.",
+      "parentUuid": "f1cacb87_b5d858f7",
       "range": {
         "startLine": 303,
         "startChar": 2,

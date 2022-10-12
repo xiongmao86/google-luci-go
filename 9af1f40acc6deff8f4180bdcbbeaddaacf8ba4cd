@@ -22,6 +22,30 @@
       },
       "revId": "9af1f40acc6deff8f4180bdcbbeaddaacf8ba4cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcee45f8_605c18a7",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-12T01:40:51Z",
+      "side": 1,
+      "message": "\u003e\u003e \"the CL must be updated to the revision either the same or later than what the hint has suggested\"\n\nFirst of all, it\u0027s unnecessary to mention \"CL updater\". Likewise, we don\u0027t document `message UpdateCLTask` with \"CL updater\". It is intuitive enough to mention that this is hint for the snapshot fetch. No need to mention that CL updater is the one who will perform the fetch operation.\n\nSecondly, it\u0027s not necessary to describe details like \"revision either the same or later\" in the doc string of `Hint`. Those are mentioned in the doc string of each field. If meta_rev_id is added, the doc string of the field will mention that it\u0027s the meta_rev_id to fetch the snapshot of.",
+      "parentUuid": "9ec2e714_e35357c2",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 64
+      },
+      "revId": "9af1f40acc6deff8f4180bdcbbeaddaacf8ba4cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
