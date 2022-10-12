@@ -29,13 +29,40 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry/transient"
-	. "go.chromium.org/luci/common/testing/assertions"
 
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	"go.chromium.org/luci/cv/internal/tryjob"
 
 	. "github.com/smartystreets/goconvey/convey"
+	. "go.chromium.org/luci/common/testing/assertions"
+)
+
+type testTryjobNotifier struct {
+	mu sync.Mutex
+
+	response map[tryjob.ExternalID]error
+	notified []tryjob.ExternalID
+}
+
+// ScheduleUpdate mocks tryjob.Schedule, and returns an error based on the host in
+// the given ExternalID.
+func (ttn *testTryjobNotifier) ScheduleUpdate(ctx context.Context, id common.TryjobID, eid tryjob.ExternalID) error {
+	if id == 0 && eid == "" {
+		panic(errors.New("must provide internal Tryjob ID or external ID"))
+	}
+	ttn.mu.Lock()
+	defer ttn.mu.Unlock()
+	if err, ok := ttn.response[eid]; ok {
+		return err
+	}
+	ttn.notified = append(ttn.notified, eid)
+	return nil
+}
+
+var (
+	errTransient error = transient.Tag.Apply(errors.New("transient error"))
+	errPermanent error = errors.New("permanent error")
 )
 
 func TestParseData(t *testing.T) {
@@ -151,6 +178,83 @@ func TestListener(t *testing.T) {
 				So(tjNotifier.notified, ShouldBeEmpty)
 				ensureAcked(msgID)
 			})
+
+			Convey("Tryjob is not tracked but has parent build that is tracked", func() {
+				parentEID := tryjob.MustBuildbucketID(bbHost, 1234)
+				parentEID.MustCreateIfNotExists(ctx)
+				eid := tryjob.MustBuildbucketID(bbHost, 404)
+				msgID := srv.Publish(topic.String(), toPubsubMessageData(eid, "1234"), nil)
+				select {
+				case <-time.After(15 * time.Second):
+					panic("took too long to process message")
+				case processedMsgID := <-l.processedCh:
+					So(processedMsgID, ShouldEqual, msgID)
+				}
+				So(tjNotifier.notified, ShouldResemble, []tryjob.ExternalID{parentEID, eid})
+				ensureAcked(msgID)
+			})
+
+			Convey("Tryjob is not tracked but has grandparent build that is tracked", func() {
+				grandparentEID := tryjob.MustBuildbucketID(bbHost, 1234)
+				grandparentEID.MustCreateIfNotExists(ctx)
+				parentEID := tryjob.MustBuildbucketID(bbHost, 2345)
+				parentEID.MustCreateIfNotExists(ctx)
+				eid := tryjob.MustBuildbucketID(bbHost, 404)
+				msgID := srv.Publish(topic.String(), toPubsubMessageData(eid, "1234", "2345"), nil)
+				select {
+				case <-time.After(15 * time.Second):
+					panic("took too long to process message")
+				case processedMsgID := <-l.processedCh:
+					So(processedMsgID, ShouldEqual, msgID)
+				}
+				So(tjNotifier.notified, ShouldResemble, []tryjob.ExternalID{grandparentEID, parentEID, eid})
+				ensureAcked(msgID)
+
+				Convey("ChildrenIDs and AncestorIDs are updated", func() {
+					// Assert that ChildrenIDs and AncestorIDs were updated.
+					// First, note that all the IDs should have corresponding Tryjob entities.
+					eids := []tryjob.ExternalID{grandparentEID, parentEID, eid}
+					ids, err := tryjob.Resolve(ctx, eids...)
+					So(err, ShouldBeNil)
+					tjs, err := tryjob.ResolveToTryjobs(ctx, eids...)
+					So(err, ShouldBeNil)
+					So(tjs[0].AncestorIDs, ShouldResemble, common.TryjobIDs(nil))
+					So(tjs[1].AncestorIDs, ShouldResemble, common.TryjobIDs{ids[0]})
+					So(tjs[2].AncestorIDs, ShouldResemble, common.TryjobIDs{ids[0], ids[1]})
+					So(tjs[0].ChildrenIDs, ShouldResemble, common.TryjobIDs{ids[1]})
+					So(tjs[1].ChildrenIDs, ShouldResemble, common.TryjobIDs{ids[2]})
+					So(tjs[2].ChildrenIDs, ShouldResemble, common.TryjobIDs(nil))
+				})
+			})
+
+			Convey("Tryjob is not tracked and has a parent build that is not tracked", func() {
+				eid := tryjob.MustBuildbucketID(bbHost, 404)
+				msgID := srv.Publish(topic.String(), toPubsubMessageData(eid, "808"), nil)
+				select {
+				case <-time.After(15 * time.Second):
+					panic("took too long to process message")
+				case processedMsgID := <-l.processedCh:
+					So(processedMsgID, ShouldEqual, msgID)
+				}
+				So(tjNotifier.notified, ShouldBeEmpty)
+				ensureAcked(msgID)
+			})
+
+			Convey("Tryjob is not tracked, grandparent tracked, parent not tracked", func() {
+				grandparentEID := tryjob.MustBuildbucketID(bbHost, 1234)
+				grandparentEID.MustCreateIfNotExists(ctx)
+				parentEID := tryjob.MustBuildbucketID(bbHost, 2345)
+				eid := tryjob.MustBuildbucketID(bbHost, 404)
+				msgID := srv.Publish(topic.String(), toPubsubMessageData(eid, "1234", "2345"), nil)
+				select {
+				case <-time.After(15 * time.Second):
+					panic("took too long to process message")
+				case processedMsgID := <-l.processedCh:
+					So(processedMsgID, ShouldEqual, msgID)
+				}
+				So(tjNotifier.notified, ShouldResemble, []tryjob.ExternalID{grandparentEID, parentEID, eid})
+				ensureAcked(msgID)
+			})
 		})
 
 		Convey("Transient failure", func() {
@@ -212,13 +316,16 @@ func TestListener(t *testing.T) {
 }
 
 // toPubsubMessageData constructs sample message JSON for tests.
-func toPubsubMessageData(eid tryjob.ExternalID) []byte {
+func toPubsubMessageData(eid tryjob.ExternalID, ancestorIDs ...string) []byte {
 	host, id, err := eid.ParseBuildbucketID()
 	if err != nil {
 		panic(err)
 	}
 	json, err := json.Marshal(notificationMessage{
-		Build:    &buildMessage{ID: id},
+		Build: &buildMessage{
+			ID:          id,
+			AncestorIDs: ancestorIDs,
+		},
 		Hostname: host,
 	})
 	if err != nil {
@@ -226,30 +333,3 @@ func toPubsubMessageData(eid tryjob.ExternalID) []byte {
 	}
 	return json
 }
-
-type testTryjobNotifier struct {
-	mu sync.Mutex
-
-	response map[tryjob.ExternalID]error
-	notified []tryjob.ExternalID
-}
-
-// Schedule mocks tryjob.Schedule, and returns an error based on the host in
-// the given ExternalID.
-func (ttn *testTryjobNotifier) ScheduleUpdate(ctx context.Context, id common.TryjobID, eid tryjob.ExternalID) error {
-	if id == 0 {
-		panic(errors.New("must provide internal tryjob id"))
-	}
-	ttn.mu.Lock()
-	defer ttn.mu.Unlock()
-	if err, ok := ttn.response[eid]; ok {
-		return err
-	}
-	ttn.notified = append(ttn.notified, eid)
-	return nil
-}
-
-var (
-	errTransient error = transient.Tag.Apply(errors.New("transient error"))
-	errPermanent error = errors.New("permanent error")
-)

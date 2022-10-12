@@ -216,6 +216,18 @@ func MustResolve(ctx context.Context, eids ...ExternalID) common.TryjobIDs {
 	return tryjobIDs
 }
 
+// ResolveSingle looks up exactly one ExternalID, returning 0 if not found.
+func ResolveSingle(ctx context.Context, eid ExternalID) (common.TryjobID, error) {
+	ids, err := Resolve(ctx, eid)
+	if err != nil {
+		return 0, err
+	}
+	if len(ids) != 1 {
+		panic(fmt.Errorf("impossible; requested to resolve 1 external ID %s, got %d", eid, len(ids)))
+	}
+	return ids[0], nil
+}
+
 // ResolveToTryjobs resolves ExternalIDs to Tryjob entities.
 //
 // If the external id can't be found inside CV, its corresponding Tryjob
