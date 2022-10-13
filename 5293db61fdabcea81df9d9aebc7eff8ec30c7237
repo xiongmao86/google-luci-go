@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39329a62_4506f360",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-13T01:01:41Z",
+      "side": 1,
+      "message": "Demo: https://meiring-dot-luci-analysis-dev.appspot.com/help",
+      "revId": "5293db61fdabcea81df9d9aebc7eff8ec30c7237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b487fb7_17349c63",
+        "filename": "analysis/frontend/ui/src/views/help/image.d.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-13T01:01:41Z",
+      "side": 1,
+      "message": "mdraz@... I had to put this in to get the import \u0027./\u003cfilename\u003e.png\u0027 to type-check.\n\nI am probably doing various things wrong, can you have a look and suggest how we should be doing image imports?",
+      "revId": "5293db61fdabcea81df9d9aebc7eff8ec30c7237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
