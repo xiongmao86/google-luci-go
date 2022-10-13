@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38847982_afe501d1",
+        "filename": "analysis/frontend/ui/src/components/rule_edit_input/rule_edit_input.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-13T05:25:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e46da09e_f9963b73",
+      "revId": "5293db61fdabcea81df9d9aebc7eff8ec30c7237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26c00b10_2d005148",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-10-13T02:44:32Z",
       "side": 1,
       "message": "I am not a big fan with how this looks in the UI, it delivers the information but we can make a lot more readable.\n\n1. Can you please use a [paper](https://mui.com/material-ui/react-paper/) as a backdrop for the entire page content, similar to what we did for the `new_rule` page.\n\n2. Instead of having a list of links to parts of the page, use a [controlled accordion](https://mui.com/material-ui/react-accordion/#controlled-accordion) from MUI, use the title as the question and the expanded panel as the answer.\n\n3. Break this page into multiple sub-components to make the code easier to reason about.",
+      "revId": "5293db61fdabcea81df9d9aebc7eff8ec30c7237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "496bfed1_352aaf8d",
+        "filename": "analysis/frontend/ui/src/views/help/help_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-13T05:25:16Z",
+      "side": 1,
+      "message": "1. I tried it with paper, but now that I am using accordion (2) I think it looks better without. The accordion already seems to add a white background and border.\n2. Done.\n3. As discussed, because the content is static we are skipping this.",
+      "parentUuid": "26c00b10_2d005148",
       "revId": "5293db61fdabcea81df9d9aebc7eff8ec30c7237",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -83,6 +119,24 @@
       "side": 1,
       "message": "no that would be the correct way to add imports for TS, TS doesn\u0027t understand how to handle images so you have to tell it that those are modules",
       "parentUuid": "4b487fb7_17349c63",
+      "revId": "5293db61fdabcea81df9d9aebc7eff8ec30c7237",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4d54f89_29866d86",
+        "filename": "analysis/frontend/ui/src/views/help/image.d.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-13T05:25:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "714c9891_8106402a",
       "revId": "5293db61fdabcea81df9d9aebc7eff8ec30c7237",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
