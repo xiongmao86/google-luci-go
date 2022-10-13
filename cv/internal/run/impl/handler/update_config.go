@@ -106,7 +106,10 @@ func (impl *Impl) UpdateConfig(ctx context.Context, rs *state.RunState, hash str
 			cgid := cgids[0]
 			tr := trigger.Find(&trigger.FindInput{
 				ChangeInfo:  cl.Detail.GetGerrit().GetInfo(),
-				ConfigGroup: cgsMap[cgid.Name()].Content})
+				ConfigGroup: cgsMap[cgid.Name()].Content,
+				// No need to inhibit trigger.Find from getting new patchset run
+				// triggers that have already been purged.
+			})
 			if whatChanged := run.HasTriggerChanged(cl.Trigger, tr, cl.ExternalID.MustURL()); whatChanged != "" {
 				diffTrigger = append(diffTrigger, cl)
 			} else {
