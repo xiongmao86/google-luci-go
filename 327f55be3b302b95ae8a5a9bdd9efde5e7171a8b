@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "417e5fdf_7dbc3e4d",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-10-13T21:45:50Z",
+      "side": 1,
+      "message": "should also verify that the created history objects look correct",
+      "revId": "327f55be3b302b95ae8a5a9bdd9efde5e7171a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
