@@ -16,6 +16,40 @@
       "message": "Demo: https://12175-784ede3-tainted-weiweilin-new-top-bar-dot-luci-milo-dev.appspot.com/ui/p/chromium/builders/ci/linux-rel-swarming/28312/overview",
       "revId": "ae7ece401259be7a95d98c7198b37dd284e8b49c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cd7c603_36792581",
+        "filename": "milo/frontend/resultui/src/components/signin.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-13T02:51:00Z",
+      "side": 1,
+      "message": "using the `Link` component would also be good here, the `sx` prop translates your styles to classes so they are preserved between renders.",
+      "revId": "ae7ece401259be7a95d98c7198b37dd284e8b49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c63b9fa_c7fc032b",
+        "filename": "milo/frontend/resultui/src/components/top_bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-13T02:51:00Z",
+      "side": 1,
+      "message": "why not use the `Link` component from MUI and give it an sx property? you can even use the `styled` engine to do it.",
+      "revId": "ae7ece401259be7a95d98c7198b37dd284e8b49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
