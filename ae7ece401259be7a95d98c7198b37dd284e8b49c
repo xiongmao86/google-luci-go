@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "839c1b9f_ac7f3998",
+        "filename": "milo/frontend/resultui/src/components/signin.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-10-13T04:30:51Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "1cd7c603_36792581",
+      "revId": "ae7ece401259be7a95d98c7198b37dd284e8b49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c63b9fa_c7fc032b",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-10-13T02:51:00Z",
       "side": 1,
       "message": "why not use the `Link` component from MUI and give it an sx property? you can even use the `styled` engine to do it.",
+      "revId": "ae7ece401259be7a95d98c7198b37dd284e8b49c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e28bdd3_9c88ddde",
+        "filename": "milo/frontend/resultui/src/components/top_bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-10-13T04:30:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c63b9fa_c7fc032b",
       "revId": "ae7ece401259be7a95d98c7198b37dd284e8b49c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
