@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a04338b8_17381aec",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-13T19:50:47Z",
+      "side": 1,
+      "message": "trim chunks to ChunkCount size here?",
+      "revId": "4d7413e518a76f4a5bf86aa1dfa3961bc53872fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eda99678_2d594ae1",
+        "filename": "buildbucket/appengine/model/details.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-13T19:50:47Z",
+      "side": 1,
+      "message": "then this and the comment goes away",
+      "revId": "4d7413e518a76f4a5bf86aa1dfa3961bc53872fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
