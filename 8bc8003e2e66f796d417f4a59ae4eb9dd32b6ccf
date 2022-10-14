@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0ac81b6_eebbd58a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-10-14T02:38:43Z",
+      "side": 1,
+      "message": "We don\u0027t have tests for loading spec in luci-go. There are some basic tests in infra (https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tools/vpython/main_test.go)",
+      "parentUuid": "7eeb64e7_cc6a9871",
+      "revId": "8bc8003e2e66f796d417f4a59ae4eb9dd32b6ccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0debc2c_22f19679",
         "filename": "vpython/options.go",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2022-10-14T02:22:36Z",
       "side": 1,
       "message": "Update comment... \"reading a script from stdin or command-line, or loading a module.\"",
+      "revId": "8bc8003e2e66f796d417f4a59ae4eb9dd32b6ccf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6832e40_dc683359",
+        "filename": "vpython/options.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2022-10-14T02:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0debc2c_22f19679",
       "revId": "8bc8003e2e66f796d417f4a59ae4eb9dd32b6ccf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
