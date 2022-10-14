@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "959f7f9b_f7f97da0",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-14T21:49:08Z",
+      "side": 1,
+      "message": "This still does dedup. What the comment claims is that dedup with a time window isn\u0027t necessary. For example, there is no reason to allow rev-id-11:00:00 and rev-id-12:00:00. Hence, it should be enough to generate a dedup key with the revID only.",
+      "parentUuid": "0318387f_bd541481",
+      "range": {
+        "startLine": 720,
+        "startChar": 0,
+        "endLine": 726,
+        "endChar": 49
+      },
+      "revId": "a2315831f055f5b3a1ce49a5b060c710ef35a55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b3428cb_ec454b34",
         "filename": "cv/internal/changelist/updater.go",
         "patchSetId": 16
@@ -129,6 +153,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f327015_82951e8d",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-14T21:49:08Z",
+      "side": 1,
+      "message": "\u003e\u003e Your code are able to take both hints, so we should include both hints in the title imo\n\nCan you elaborate more on it? The proto is not one-of. Hence, the proto allows both hints to be set. However, the code examines the hint message, and pick/choose only one of the hints.\n\nFor example, the dedup key generation logic begins with a common prefix between L705 and L718, and then adds either of the following, a given hint-specific suffix. \n- L720 - L730, if MetaRevID is set\n- L732 - L759, if UpdatedTime is set (or with default interval, if unset)",
+      "parentUuid": "5a64e32c_a8149fa8",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 799,
+        "endChar": 2
+      },
+      "revId": "a2315831f055f5b3a1ce49a5b060c710ef35a55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b2946d7_31227047",
         "filename": "cv/internal/gerrit/updater/fetcher.go",
         "patchSetId": 16
@@ -163,6 +211,24 @@
       "writtenOn": "2022-10-14T17:03:59Z",
       "side": 1,
       "message": "I think we make this check before gobmap lookup i.e. at L257",
+      "revId": "a2315831f055f5b3a1ce49a5b060c710ef35a55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597e2673_53ddcda2",
+        "filename": "cv/internal/gerrit/updater/fetcher.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-14T21:49:08Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it still check first if the CL is watched by the project config or not? That\u0027s why this was put after L263.",
+      "parentUuid": "dd089e6a_9973555c",
       "revId": "a2315831f055f5b3a1ce49a5b060c710ef35a55d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
