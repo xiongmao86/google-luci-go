@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d303a9e_8dce9def",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-14T18:07:17Z",
+      "side": 1,
+      "message": "Instead of doing error logging and ack/nack in multiple places within this function. WDYT of not doing them at all and return error in this function instead?\n\nThe error should also indicate whether it is an transient error or not (i.e. should the pubsub message be redelivered to retry). At the call site, you can log the error, ack and nack the message based on the transiency of the error and emit metric for transient and non-transient processing failure so that we can set up alert on that.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 8
+      },
+      "revId": "964deac105849433a8808eff94744497c97fb88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b8f7b57_fc7de1cb",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-14T18:07:17Z",
+      "side": 1,
+      "message": "nit: `var eidToMetaRevID map[changelist.ExternalID]string`",
+      "revId": "964deac105849433a8808eff94744497c97fb88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7cc39073_756f4d81",
@@ -19,6 +59,76 @@
         "startChar": 41,
         "endLine": 69,
         "endChar": 45
+      },
+      "revId": "964deac105849433a8808eff94744497c97fb88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a76efd9_49f2f2c0",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-14T18:07:17Z",
+      "side": 1,
+      "message": "Thank you for the investigation. I\u0027m still a bit concerned about whether new patchset creation will be reflected in the event that ends with \"/meta\". Even though by sampling a few message, we are able to see such behavior. But the [GErrit Doc](https://g3doc.corp.google.com/company/teams/gerritcodereview/users/cloud-pubsub.md#gerrit-change-events) doesn\u0027t suggest that. I\u0027d recommend open a bug to Gerrit to clarify this behavior.",
+      "parentUuid": "7cc39073_756f4d81",
+      "range": {
+        "startLine": 69,
+        "startChar": 41,
+        "endLine": 69,
+        "endChar": 45
+      },
+      "revId": "964deac105849433a8808eff94744497c97fb88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e2248e7_8cf814ab",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-14T18:07:17Z",
+      "side": 1,
+      "message": "why err is omitted here?",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 9
+      },
+      "revId": "964deac105849433a8808eff94744497c97fb88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2843bc0f_e0b5963c",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-14T18:07:17Z",
+      "side": 1,
+      "message": "you don\u0027t need to check len(prjs) if you switch the order to \n\n```\nfor _, prj :\u003d range prjs {\n  for eid, meta :\u003d range eids {\n```",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 28
       },
       "revId": "964deac105849433a8808eff94744497c97fb88e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
