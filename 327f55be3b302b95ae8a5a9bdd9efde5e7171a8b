@@ -16,6 +16,24 @@
       "message": "should also verify that the created history objects look correct",
       "revId": "327f55be3b302b95ae8a5a9bdd9efde5e7171a8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36f0613a_104fd1a4",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-10-14T19:13:10Z",
+      "side": 1,
+      "message": "Done. PTAL, I added helper functions for working with byte and []byte props.",
+      "parentUuid": "417e5fdf_7dbc3e4d",
+      "revId": "327f55be3b302b95ae8a5a9bdd9efde5e7171a8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
