@@ -16,6 +16,24 @@
       "message": "In this CL, I have added validators for LUCI Bisection Config, and imported the LUCI Config module.\n\nI have defined the Config proto in this previous CL: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3945529\n\n@vadimsh@google.com: are there any additional changes that should be made in luci/bisection before I can add a config file for LUCI Bisection to the LUCI Config service?",
       "revId": "3ab7aea8a640abefbef780e0784027fa3df63a7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25bfb029_92246bb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-17T22:16:40Z",
+      "side": 1,
+      "message": "Add `-config-service-host luci-config.appspot.com` (or equivalent) to https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/bisection/app.yaml#44\n\nIt will tell what LUCI Config instance to use and to trust.\n\nThen validation rules needs to be registered in the library. Something like this https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/auth_service/internal/configs/validation/rules.go;l\u003d22?q\u003d%22services%2F$%7Bappid%7D%22\u0026ss\u003dchromium It tells what validators to use for what matching config sets and files.",
+      "parentUuid": "8502c022_8a8317b8",
+      "revId": "3ab7aea8a640abefbef780e0784027fa3df63a7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
