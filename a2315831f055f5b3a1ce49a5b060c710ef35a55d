@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44f2848e_320711bd",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-17T20:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "712a3a31_31c2a93e",
+      "range": {
+        "startLine": 129,
+        "startChar": 28,
+        "endLine": 129,
+        "endChar": 32
+      },
+      "revId": "a2315831f055f5b3a1ce49a5b060c710ef35a55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e6c0324_7df10ce9",
@@ -54,6 +78,24 @@
       "writtenOn": "2022-10-14T17:03:59Z",
       "side": 1,
       "message": "nit: I would organize the code this way to make the condition checking clearer\n\n```\nhintedTS :\u003d task.getUpdateTimeHint()\nhintedRevID :\u003d task.GetHint().GetMetaRevId()\nswitch {\ncase hintedTS \u003d\u003d nil \u0026\u0026 hintedRevID \u003d\u003d \"\":\n  return false, ... // always update if there\u0027s no hint available\ncase hintedRevID !\u003d \"\" \u0026\u0026 hintedRevID !\u003d  cl.Snapshot.GetGerrit().GetInfo().GetMetaRevId():\n  return false..\ncase hintedTS !\u003d nil \u0026\u0026 hintedTS.AsTime().After(cl.Snapshot.GetExternalUpdateTime().AsTime()):\n  return false ..\n}\n```",
+      "revId": "a2315831f055f5b3a1ce49a5b060c710ef35a55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78807a3c_36d57e62",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-17T20:52:47Z",
+      "side": 1,
+      "message": "👍 done",
+      "parentUuid": "4e6c0324_7df10ce9",
       "revId": "a2315831f055f5b3a1ce49a5b060c710ef35a55d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -152,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d1f27e_da71124d",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-17T20:52:47Z",
+      "side": 1,
+      "message": "n/a",
+      "parentUuid": "8b3428cb_ec454b34",
+      "range": {
+        "startLine": 750,
+        "startChar": 6,
+        "endLine": 750,
+        "endChar": 23
+      },
+      "revId": "a2315831f055f5b3a1ce49a5b060c710ef35a55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a64e32c_a8149fa8",
@@ -223,6 +289,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19499c9_29804410",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-17T20:52:47Z",
+      "side": 1,
+      "message": "great point; done",
+      "parentUuid": "37d27e0c_15adc419",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 799,
+        "endChar": 2
+      },
+      "revId": "a2315831f055f5b3a1ce49a5b060c710ef35a55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b2946d7_31227047",
@@ -236,6 +326,30 @@
       "writtenOn": "2022-10-14T17:03:59Z",
       "side": 1,
       "message": "consider add this to the beginning of the isStale function.",
+      "range": {
+        "startLine": 229,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 14
+      },
+      "revId": "a2315831f055f5b3a1ce49a5b060c710ef35a55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5bb9fb5_68aa0305",
+        "filename": "cv/internal/gerrit/updater/fetcher.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-17T20:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b2946d7_31227047",
       "range": {
         "startLine": 229,
         "startChar": 0,
@@ -312,6 +426,30 @@
       "writtenOn": "2022-10-14T17:03:59Z",
       "side": 1,
       "message": "I don\u0027t think this change is needed. I think Fetch should do what it is told to do which is fetching the CL from the backend *unconditionally*. If fetch can be skipped, it should either be done at the caller side (the current way) or all the conditions should be listed here and documentation should be updated. Since you\u0027ve already updated `trySkippingFetch` at the caller, I don\u0027t see why we should make the change here.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "a2315831f055f5b3a1ce49a5b060c710ef35a55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0e2b38a_d96a32d9",
+        "filename": "cv/internal/gerrit/updater/updater.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-17T20:52:47Z",
+      "side": 1,
+      "message": "👍 I actually found a bug while resolving this comment; even if the stored entity is really old, it should skip the fetch if the given-rev-id \u003d\u003d stored-rev-id.\n\nPTAL",
+      "parentUuid": "5662365a_e9657721",
       "range": {
         "startLine": 79,
         "startChar": 0,
