@@ -111,8 +111,10 @@ func (fr *fmtRun) run(ctx context.Context, inputs []string) (*fmtResult, error) 
 		l.Unlock()
 	}
 
-	errs := buildifier.Visit(base.PathLoader, files, func(path string, body []byte, f *build.File) errors.MultiError {
-		formatted := build.Format(f)
+	// The visit method will track down all the wanted files within the directory
+	errs := buildifier.Visit(base.PathLoader, files, "", false, func(path string, body []byte, f *build.File, rewriter *build.Rewriter) errors.MultiError {
+		formatted := build.FormatWithRewriter(rewriter, f)
+
 		if bytes.Equal(body, formatted) {
 			outcome(path, outcomeGood, nil)
 			return nil

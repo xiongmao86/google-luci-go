@@ -21,14 +21,17 @@ package buildifier
 
 import (
 	"bytes"
+	goErrors "errors"
 	"fmt"
+	"os"
+	"path/filepath"
 	"runtime"
 	"strings"
 	"sync"
 
 	"github.com/bazelbuild/buildtools/build"
-	"github.com/bazelbuild/buildtools/tables"
 	"github.com/bazelbuild/buildtools/warn"
+	"google.golang.org/protobuf/encoding/protojson"
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
@@ -41,11 +44,18 @@ var (
 	ErrActionableFindings = errors.New("some *.star files have linter warnings, please fix them")
 )
 
+var starlarkConfig = StarlarkConfig{
+	rewritePair: RewriterPair{},
+	path:        "",
+	m:           sync.Mutex{},
+}
+
 // formattingCategory is linter check to represent `lucicfg fmt` checks.
 //
 // It's not a real buildifier category, we should be careful not to pass it to
 // warn.FileWarnings.
 const formattingCategory = "formatting"
+const configName = ".lucicfgfmtrc"
 
 // Finding is information about one linting or formatting error.
 //
@@ -65,6 +75,17 @@ type Position struct {
 	Line   int `json:"line"`   // starting from 1
 	Column int `json:"column"` // in runes, starting from 1
 	Offset int `json:"offset"` // absolute offset in bytes
+}
+
+type RewriterPair struct {
+	rewriter *build.Rewriter
+	error    error
+}
+
+type StarlarkConfig struct {
+	rewritePair RewriterPair
+	path        string
+	m           sync.Mutex
 }
 
 // Error returns a short summary of the finding.
@@ -92,7 +113,7 @@ func (f *Finding) Format() string {
 //
 // Returns all findings and a non-nil error (usually a MultiError) if some
 // findings are blocking.
-func Lint(loader interpreter.Loader, paths []string, lintChecks []string) (findings []*Finding, err error) {
+func Lint(loader interpreter.Loader, paths []string, lintChecks []string, absPath string, isLintCheck bool) (findings []*Finding, err error) {
 	checks, err := normalizeLintChecks(lintChecks)
 	if err != nil {
 		return nil, err
@@ -120,7 +141,7 @@ func Lint(loader interpreter.Loader, paths []string, lintChecks []string) (findi
 		return findings, nil
 	}
 
-	errs := Visit(loader, paths, func(path string, body []byte, f *build.File) (merr errors.MultiError) {
+	errs := Visit(loader, paths, absPath, isLintCheck, func(path string, body []byte, f *build.File, rewriter *build.Rewriter) (merr errors.MultiError) {
 		if len(buildifierWarns) != 0 {
 			findings := warn.FileWarnings(f, buildifierWarns, nil, warn.ModeWarn, newFileReader(loader))
 			for _, f := range findings {
@@ -142,7 +163,7 @@ func Lint(loader interpreter.Loader, paths []string, lintChecks []string) (findi
 				})
 			}
 		}
-		if checkFmt && !bytes.Equal(build.Format(f), body) {
+		if checkFmt && !bytes.Equal(build.FormatWithRewriter(rewriter, f), body) {
 			merr = append(merr, &Finding{
 				Path:       path,
 				Category:   formattingCategory,
@@ -182,14 +203,13 @@ func Lint(loader interpreter.Loader, paths []string, lintChecks []string) (findi
 
 // Visitor processes a parsed Starlark file, returning all errors encountered
 // when processing it.
-type Visitor func(path string, body []byte, f *build.File) errors.MultiError
+type Visitor func(path string, body []byte, f *build.File, rewriter *build.Rewriter) errors.MultiError
 
 // Visit parses Starlark files using Buildifier and calls the callback for each
 // parsed file, in parallel.
 //
 // Collects all errors from all callbacks in a single joint multi-error.
-func Visit(loader interpreter.Loader, paths []string, v Visitor) errors.MultiError {
-	initTables()
+func Visit(loader interpreter.Loader, paths []string, root string, isLintCheck bool, v Visitor) errors.MultiError {
 
 	m := sync.Mutex{}
 	perPath := make(map[string]errors.MultiError, len(paths))
@@ -203,7 +223,25 @@ func Visit(loader interpreter.Loader, paths []string, v Visitor) errors.MultiErr
 				case err != nil:
 					errs = []error{err}
 				case f != nil:
-					errs = v(path, body, f)
+					// Use an empty rewriter if we are just doing a lint check
+					if isLintCheck {
+						errs = v(path, body, f, rewriterFromConfig(nil))
+					} else {
+						// If formatting, use the path ingested. If validating, we will need the root + path
+						var fullPath = path
+						if root != "" {
+							fullPath = filepath.Join(root, path)
+						}
+						starlarkConfig.m.Lock()
+						rewriterPair := getRewriterPair(filepath.Dir(fullPath))
+						starlarkConfig.m.Unlock()
+
+						if rewriterPair.error != nil {
+							errs = []error{rewriterPair.error}
+						} else {
+							errs = v(path, body, f, rewriterPair.rewriter)
+						}
+					}
 				}
 				m.Lock()
 				perPath[path] = errs
@@ -219,15 +257,6 @@ func Visit(loader interpreter.Loader, paths []string, v Visitor) errors.MultiErr
 		errs = append(errs, perPath[path]...)
 	}
 	return errs
-}
-
-var tablesOnce sync.Once
-
-// initTables tweaks Buildifier to forget as much as possible about Bazel rules.
-func initTables() {
-	tablesOnce.Do(func() {
-		tables.OverrideTables(nil, nil, nil, nil, nil, nil, nil, false, false)
-	})
 }
 
 // parseFile parses a Starlark module using the buildifier parser.
@@ -324,4 +353,83 @@ func defaultChecks() stringset.Set {
 	s.Del("load-on-top")   // order of loads may matter in lucicfg
 	s.Del("uninitialized") // this check doesn't work well with lambdas and inner functions
 	return s
+}
+
+func convertOrderingToTable(nameOrdering []string) map[string]int {
+	count := len(nameOrdering)
+	table := make(map[string]int, count)
+	// This sequentially gives the names a priority value in the range
+	// [-count, 0). This ensures that all names have distinct priority
+	// values that sort them in the specified order. Since all priority
+	// values are less than the default 0, all names present in the
+	// ordering will sort before names that don't appear in the ordering.
+	for i, n := range nameOrdering {
+		table[n] = i - count
+	}
+	return table
+}
+
+func rewriterFromConfig(nameOrdering map[string]int) *build.Rewriter {
+	var rewriter = &build.Rewriter{
+		RewriteSet: []string{
+			"listsort",
+			"loadsort",
+			"formatdocstrings",
+			"reorderarguments",
+			"editoctal",
+		},
+	}
+	if nameOrdering != nil {
+		rewriter.NamePriority = nameOrdering
+		rewriter.RewriteSet = append(rewriter.RewriteSet, "callsort")
+	}
+	return rewriter
+}
+
+func getRewriterPair(path string) RewriterPair {
+	// see if config file exists in said directory
+	contents, err := os.ReadFile(filepath.Join(path, configName))
+
+	//If it doesn't exist, keep looking unless we've hit stop conditions
+	if goErrors.Is(err, os.ErrNotExist) {
+		var parent = filepath.Dir(path)
+		if _, err := os.Stat(filepath.Join(path, ".git")); (err == nil) || (parent == path) {
+			return RewriterPair{rewriterFromConfig(nil), nil}
+		} else {
+			return getRewriterPair(parent)
+		}
+		// If err is nil it means we found the config
+	} else if err == nil {
+		// check if the path are the same, if not throw error
+		if starlarkConfig.path != "" && path != starlarkConfig.path {
+			return RewriterPair{rewriterFromConfig(nil),
+				errors.New(
+					fmt.Sprintf("Found config at %s when it should be at the root - %s. \nPlease move it to the root",
+						path, starlarkConfig.path,
+					))}
+		}
+
+		// if we already have the config already, return it
+		if starlarkConfig.path != "" {
+			return starlarkConfig.rewritePair
+		}
+
+		// Initialize and return
+		luci := &LucicfgFmtConfig{}
+
+		if err := protojson.Unmarshal(contents, luci); err != nil {
+			starlarkConfig.path = path
+			starlarkConfig.rewritePair = RewriterPair{rewriterFromConfig(nil), err}
+			return starlarkConfig.rewritePair
+		}
+
+		starlarkConfig.path = path
+		starlarkConfig.rewritePair = RewriterPair{
+			rewriterFromConfig(convertOrderingToTable(luci.ArgumentNameOrdering)), nil,
+		}
+
+		return starlarkConfig.rewritePair
+	}
+	// Shouldn't really ever get here
+	return RewriterPair{}
 }
