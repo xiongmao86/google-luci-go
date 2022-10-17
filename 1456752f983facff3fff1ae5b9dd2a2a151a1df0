@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ec2e94_85beee6d",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-10-17T17:19:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dd6a052_ce930a59",
+      "range": {
+        "startLine": 242,
+        "startChar": 0,
+        "endLine": 242,
+        "endChar": 0
+      },
+      "revId": "1456752f983facff3fff1ae5b9dd2a2a151a1df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "649d0ae1_46e47f33",
@@ -38,6 +62,30 @@
       "writtenOn": "2022-10-17T01:57:23Z",
       "side": 1,
       "message": "can you just replace this whole function with the below code?\n```\nreturn getProp(pm, key).([]byte)\n```\n\nI don\u0027t think byte[] is represented in Datastore as a repeated property, so you shouldn\u0027t need to call Slice() on it at all.",
+      "range": {
+        "startLine": 263,
+        "startChar": 0,
+        "endLine": 272,
+        "endChar": 12
+      },
+      "revId": "1456752f983facff3fff1ae5b9dd2a2a151a1df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce83c56_e3cc9b09",
+        "filename": "auth_service/impl/model/model_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-10-17T17:19:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "649d0ae1_46e47f33",
       "range": {
         "startLine": 263,
         "startChar": 0,
