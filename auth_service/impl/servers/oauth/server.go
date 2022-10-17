@@ -1,0 +1,66 @@
+// Copyright 2022 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// Package oauth contains oauth server implementation.
+package oauth
+
+import (
+	"encoding/json"
+
+	"go.chromium.org/luci/auth_service/impl/model"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/router"
+)
+
+func HandleLegacyOAuthEndpoint(ctx *router.Context) error {
+	c, w := ctx.Context, ctx.Writer
+	var globalCfgEntity *model.AuthGlobalConfig
+	var replicationStateEntity *model.AuthReplicationState
+	var err error
+
+	switch globalCfgEntity, err = model.GetAuthGlobalConfig(c); {
+	case err == datastore.ErrNoSuchEntity:
+		// RETURN ERROR
+	case err != nil:
+		// RETURN ERROR
+
+	}
+	switch replicationStateEntity, err = model.GetReplicationState(c); {
+	case err == datastore.ErrNoSuchEntity:
+		// RETURN ERROR
+	case err != nil:
+		// RETURN ERROR
+
+	}
+
+	blob, err := json.Marshal(map[string]interface{}{
+		"token_server_url":      globalCfgEntity.TokenServerURL,
+		"client_not_so_secret":  globalCfgEntity.OAuthClientSecret,
+		"additional_client_ids": globalCfgEntity.OAuthAdditionalClientIDs,
+		"client_id":             globalCfgEntity.OAuthClientID,
+		"primary_url":           replicationStateEntity.PrimaryURL,
+	})
+
+	if err != nil {
+		// RETURN ERROR
+		return nil
+	}
+
+	if _, err := w.Write(blob); err != nil {
+		// RETURN ERROR
+		return nil
+	}
+
+	return nil
+}
