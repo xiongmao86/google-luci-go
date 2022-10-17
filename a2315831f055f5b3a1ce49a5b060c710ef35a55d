@@ -105,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b8df86d_a0e33ab9",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-17T04:50:05Z",
+      "side": 1,
+      "message": "yep. You are absolutely right.",
+      "parentUuid": "959f7f9b_f7f97da0",
+      "range": {
+        "startLine": 720,
+        "startChar": 0,
+        "endLine": 726,
+        "endChar": 49
+      },
+      "revId": "a2315831f055f5b3a1ce49a5b060c710ef35a55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b3428cb_ec454b34",
@@ -177,6 +201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37d27e0c_15adc419",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-17T04:50:05Z",
+      "side": 1,
+      "message": "My thinking is since the proto doesn\u0027t restrict the case where both type of hints are provided, when we stringify/encode the task message, we should just encode any data available without assuming that only one type of hint would be provided (and metaRevId takes precedence). Of course, the task scheduling and handling code can make the assumption the only one type of hint will be honored. But the task title is mainly for debugging and human reading purpose, therefore, I think we should just present whatever data is there in the hint in case there maybe something unexpected happening.",
+      "parentUuid": "3f327015_82951e8d",
+      "range": {
+        "startLine": 792,
+        "startChar": 0,
+        "endLine": 799,
+        "endChar": 2
+      },
+      "revId": "a2315831f055f5b3a1ce49a5b060c710ef35a55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6b2946d7_31227047",
         "filename": "cv/internal/gerrit/updater/fetcher.go",
         "patchSetId": 16
@@ -229,6 +277,24 @@
       "side": 1,
       "message": "Shouldn\u0027t it still check first if the CL is watched by the project config or not? That\u0027s why this was put after L263.",
       "parentUuid": "dd089e6a_9973555c",
+      "revId": "a2315831f055f5b3a1ce49a5b060c710ef35a55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e099238_f8d2946e",
+        "filename": "cv/internal/gerrit/updater/fetcher.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-17T04:50:05Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "597e2673_53ddcda2",
       "revId": "a2315831f055f5b3a1ce49a5b060c710ef35a55d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
