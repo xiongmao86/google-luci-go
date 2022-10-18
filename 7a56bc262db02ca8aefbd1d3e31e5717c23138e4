@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ecf1e64_7a86be2c",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-18T16:06:28Z",
+      "side": 1,
+      "message": "nit: If you are really into using reflection, I don\u0027t think we need every processor to implement a moduleName method at all. We could just get the type name in subscriber.start via reflection and use it locally.",
+      "range": {
+        "startLine": 33,
+        "startChar": 26,
+        "endLine": 33,
+        "endChar": 66
+      },
+      "revId": "7a56bc262db02ca8aefbd1d3e31e5717c23138e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d7ca7900_f5d83576",
@@ -24,6 +47,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "eafb1cf2_3fe10235",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-18T16:06:28Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we should do something like\n```\nswitch err :\u003d s.proc.process(ctx, m) {\ncase err \u003d\u003d nil:\n  m.Ack()\ncase transient.Tag.In(err):\n  m.Nack()\n  logging.Warningf(ctx, \"encounter transient error when calling %s.process: %s\", s.proc.moduleName(), err)\ndefault:\n  m.Ack()\n  logging.Errorf(ctx, \"encounter permanent error when calling %s.process: %s\", s.proc.moduleName(), err)\n}\n```\n\nThe reason is that even if you nack a permanent error, there\u0027s nothing a retry would help, so it might be better for CV to ack the error instead of retrying failed task again and again. During that period, we could rely on the full poll to keep CV up-to-date with the CL. We should later setup an alert for permanent error.",
+      "revId": "7a56bc262db02ca8aefbd1d3e31e5717c23138e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9eb67945_fff4d765",
@@ -37,6 +77,30 @@
       "writtenOn": "2022-10-18T02:46:11Z",
       "side": 1,
       "message": "I wanted to add unit tests that verify that subscribers acks()/nacks(), depending on the returned error. The mocked server provides a function to examine the processed messages. However, it\u0027s marked as acked after this handler returns. https://pkg.go.dev/cloud.google.com/go/pubsub/pstest#Server.Message\n\nTherefore, waiting for this channel close didn\u0027t wait enough until the message to be marked as acked/nacked. Closing the server and client didn\u0027t make a difference either. Hence, I decided to skip unit tests for the changes in this CL. Adding 1s delay after the channel closure actually worked well in my workstation, though.\n\n```\n// wait for the message to be processed.\nswitch {\ncase \u003c-ch:\n...\n}\n\n// sleep for 1s so that the server will mark the message as ack()/nack()-ed.\ntime.Sleep(time.Second)\n```\n\nI think the logic is simple enough to skip the tests. Let\u0027s revisit later if necessary.",
+      "range": {
+        "startLine": 79,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 6
+      },
+      "revId": "7a56bc262db02ca8aefbd1d3e31e5717c23138e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c368f28_195d3c55",
+        "filename": "cv/internal/gerrit/listener/subscriber_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-18T16:06:28Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9eb67945_fff4d765",
       "range": {
         "startLine": 79,
         "startChar": 3,
