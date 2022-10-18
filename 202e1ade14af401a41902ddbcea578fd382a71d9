@@ -16,6 +16,29 @@
       "message": "Note: I had had discussed possibly making lucicfg emit an error if the project is v8 or quickoffice and they try to use location_filters; it looks like there\u0027s not a trivial way to do this in cq_tryjob_verifier since the project name is not available directly in that rule; you had noted that v8 and quickoffice are unlikely to change their configs to use location_filters without consulting us, so it\u0027s probably not necessary to actually check for this.\n\n(In any case, if v8 or quickoffice configs were changed to use location_filters before full migration to CV, then the consequence wouldn\u0027t be a major breakage, it would just mean that location_regexp filtering wwould stop working the way they might expect.)",
       "revId": "202e1ade14af401a41902ddbcea578fd382a71d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66532f48_d47ee9eb",
+        "filename": "lucicfg/testdata/cq/location_filter_direct.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-18T17:32:46Z",
+      "side": 1,
+      "message": "This comment looks wrong.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 10
+      },
+      "revId": "202e1ade14af401a41902ddbcea578fd382a71d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
