@@ -39,6 +39,30 @@
       },
       "revId": "202e1ade14af401a41902ddbcea578fd382a71d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4323459_1255596d",
+        "filename": "lucicfg/testdata/cq/location_filter_direct.star",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-18T18:17:11Z",
+      "side": 1,
+      "message": "Thanks (this was accidental copy-paste without modification). Fixed.",
+      "parentUuid": "66532f48_d47ee9eb",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 10
+      },
+      "revId": "202e1ade14af401a41902ddbcea578fd382a71d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
