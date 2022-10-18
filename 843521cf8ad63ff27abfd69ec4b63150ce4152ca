@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997095f2_0d04557e",
+        "filename": "cv/appengine/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-18T18:55:21Z",
+      "side": 1,
+      "message": "nit: listener-config or listener-service-config, I think the intention is to refresh all the service configs available, it might be more than listener settings.",
+      "range": {
+        "startLine": 23,
+        "startChar": 30,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "843521cf8ad63ff27abfd69ec4b63150ce4152ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd4173cb_fb7f34ba",
+        "filename": "cv/appengine/listener/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-18T18:55:21Z",
+      "side": 1,
+      "message": "Note that, this interval is counted from the completion of the previous task to the start of new task instead of from the start of prev task to the start of new task. Therefore, the timeout here has nothing to do with the cron job interval, but 1 min still sounds like a reasonable number.",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "843521cf8ad63ff27abfd69ec4b63150ce4152ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
