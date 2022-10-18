@@ -19,6 +19,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 
 	"google.golang.org/grpc/codes"
@@ -29,13 +30,16 @@ import (
 	"go.chromium.org/luci/auth_service/api/rpcpb"
 	"go.chromium.org/luci/auth_service/impl"
 	"go.chromium.org/luci/auth_service/impl/info"
+	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/auth_service/impl/servers/accounts"
 	"go.chromium.org/luci/auth_service/impl/servers/allowlists"
 	"go.chromium.org/luci/auth_service/impl/servers/authdb"
 	"go.chromium.org/luci/auth_service/impl/servers/changelogs"
 	"go.chromium.org/luci/auth_service/impl/servers/groups"
 	"go.chromium.org/luci/auth_service/impl/servers/internals"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server"
 	"go.chromium.org/luci/server/auth"
@@ -132,6 +136,7 @@ func main() {
 		// Legacy authdbrevision serving.
 		// TODO(cjacomet): Add smoke test for this endpoint
 		srv.Routes.GET("/auth_service/api/v1/authdb/revisions/:revID", mw, adaptGrpcErr(authdbServer.HandleLegacyAuthDBServing))
+		srv.Routes.GET("/auth/api/v1/server/oauth_config", mw, adaptGrpcErr(handleLegacyOAuthEndpoint))
 		return nil
 	})
 }
@@ -237,4 +242,50 @@ func adaptGrpcErr(h func(*router.Context) error) router.Handler {
 			http.Error(ctx.Writer, status.Convert(err).Message(), grpcutil.CodeStatus(code))
 		}
 	}
+}
+
+// handleLegacyOAuthEndpoint returns client_id and client_secret to support
+// legacy services that depend on the legacy oauth endpoint for OAuth2 login on a client.
+// Returns client_id and client_secret to use for OAuth2 login on a client.
+func handleLegacyOAuthEndpoint(ctx *router.Context) error {
+	c, w := ctx.Context, ctx.Writer
+	var globalCfgEntity *model.AuthGlobalConfig
+	var replicationStateEntity *model.AuthReplicationState
+	var err error
+
+	switch globalCfgEntity, err = model.GetAuthGlobalConfig(c); {
+	case err == datastore.ErrNoSuchEntity:
+		errors.Log(c, err)
+		return status.Errorf(codes.Internal, "no Global Config entity found in datastore.")
+	case err != nil:
+		errors.Log(c, err)
+		return status.Errorf(codes.Internal, "something went wrong... see logs")
+	}
+
+	switch replicationStateEntity, err = model.GetReplicationState(c); {
+	case err == datastore.ErrNoSuchEntity:
+		errors.Log(c, err)
+		return status.Errorf(codes.Internal, "no Replication State entity found in datastore.")
+	case err != nil:
+		errors.Log(c, err)
+		return status.Errorf(codes.Internal, "something went wrong... see logs")
+	}
+
+	blob, err := json.Marshal(map[string]interface{}{
+		"token_server_url":      globalCfgEntity.TokenServerURL,
+		"client_not_so_secret":  globalCfgEntity.OAuthClientSecret,
+		"additional_client_ids": globalCfgEntity.OAuthAdditionalClientIDs,
+		"client_id":             globalCfgEntity.OAuthClientID,
+		"primary_url":           replicationStateEntity.PrimaryURL,
+	})
+
+	if err != nil {
+		return err
+	}
+
+	if _, err := w.Write(blob); err != nil {
+		return err
+	}
+
+	return nil
 }
