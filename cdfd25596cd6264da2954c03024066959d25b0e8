@@ -16,6 +16,24 @@
       "message": "nit: This case is probably unnecessary, NewRule() already sets this to true and I am not sure this is an additional case worth explicitly testing",
       "revId": "cdfd25596cd6264da2954c03024066959d25b0e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2751b32_5955b04f",
+        "filename": "analysis/internal/clustering/rules/span_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-18T22:58:12Z",
+      "side": 1,
+      "message": "yeah perhaps not.",
+      "parentUuid": "889d1f87_a8c3a1e8",
+      "revId": "cdfd25596cd6264da2954c03024066959d25b0e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
