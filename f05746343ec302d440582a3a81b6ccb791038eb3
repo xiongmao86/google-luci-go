@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b939a656_f73327db",
+        "filename": "cv/appengine/cron.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-18T19:11:42Z",
+      "side": 1,
+      "message": "nit: `config for listener service`.",
+      "range": {
+        "startLine": 21,
+        "startChar": 35,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "f05746343ec302d440582a3a81b6ccb791038eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
