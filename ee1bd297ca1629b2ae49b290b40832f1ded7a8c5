@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "550b5fe4_3f04a99e",
+        "filename": "bisection/internal/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-18T05:31:54Z",
+      "side": 1,
+      "message": "It feels a bit weird to me when we already have a config for the daily limit and another \"config limit\" here to check that config. Why do you think we need to impose another limit here?",
+      "revId": "ee1bd297ca1629b2ae49b290b40832f1ded7a8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
