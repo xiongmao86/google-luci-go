@@ -16,6 +16,24 @@
       "message": "many missing changes 😞",
       "revId": "1da3af33540ecde35325e71a290e6f6a707c3fbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51cb074a_8fee1b36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-18T20:38:18Z",
+      "side": 1,
+      "message": "That\u0027s okay. But I think we definitely need to figure out a way to get notified by the error as this service doesn\u0027t work as traditional request and reply model😄",
+      "parentUuid": "e28cb09c_6faba4df",
+      "revId": "1da3af33540ecde35325e71a290e6f6a707c3fbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
