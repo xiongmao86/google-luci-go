@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9d03663_ae780b9e",
+        "filename": "lucicfg/testdata/cq/location_filter_conflict.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-18T18:22:58Z",
+      "side": 1,
+      "message": "Note, also fixing this comment",
+      "revId": "8e5aedbb8db8882beeddee1898c782ab6ca4da6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
