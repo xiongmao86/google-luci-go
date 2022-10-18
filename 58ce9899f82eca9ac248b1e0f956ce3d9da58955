@@ -33,6 +33,24 @@
       "message": "Context: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/components/components/auth/ui/rest_api.py#1426",
       "revId": "58ce9899f82eca9ac248b1e0f956ce3d9da58955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18567a89_b882d96c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-10-18T20:27:32Z",
+      "side": 1,
+      "message": "Any reason not to follow the pattern used by HandleLegacyAuthDBServing? (i.e. put it in server.go, then you can have a test for it in server_test.go)",
+      "parentUuid": "7e38a0e2_965d473d",
+      "revId": "58ce9899f82eca9ac248b1e0f956ce3d9da58955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
