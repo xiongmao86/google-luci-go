@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cb91ee9_8e7088dd",
+        "filename": "cv/appengine/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-18T19:02:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997095f2_0d04557e",
+      "range": {
+        "startLine": 23,
+        "startChar": 30,
+        "endLine": 24,
+        "endChar": 27
+      },
+      "revId": "843521cf8ad63ff27abfd69ec4b63150ce4152ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd4173cb_fb7f34ba",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-18T18:55:21Z",
       "side": 1,
       "message": "Note that, this interval is counted from the completion of the previous task to the start of new task instead of from the start of prev task to the start of new task. Therefore, the timeout here has nothing to do with the cron job interval, but 1 min still sounds like a reasonable number.",
+      "range": {
+        "startLine": 65,
+        "startChar": 4,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "843521cf8ad63ff27abfd69ec4b63150ce4152ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "609d46fe_66dc33a3",
+        "filename": "cv/appengine/listener/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-18T19:02:50Z",
+      "side": 1,
+      "message": "👍 comment removed.",
+      "parentUuid": "dd4173cb_fb7f34ba",
       "range": {
         "startLine": 65,
         "startChar": 4,
