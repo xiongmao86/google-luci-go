@@ -69,6 +69,30 @@
       },
       "revId": "24821dbef447d54eb803e018d5f1acdcbb45c79b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59214094_d3f663bc",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-18T02:41:39Z",
+      "side": 1,
+      "message": "As mentioned IRL, the `DEFAULT` expression does backfill the rows. (it does that asynchronously). \n\nWe can shortly afterwards make this value NOT NULL, although I don\u0027t think it would have a lot of impact? I mean the only operation to make it null if it has a default value would be to set it to NULL manually.",
+      "parentUuid": "9de0765e_cb7f78c5",
+      "range": {
+        "startLine": 208,
+        "startChar": 35,
+        "endLine": 208,
+        "endChar": 48
+      },
+      "revId": "24821dbef447d54eb803e018d5f1acdcbb45c79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
