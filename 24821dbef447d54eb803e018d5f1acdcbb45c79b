@@ -22,6 +22,29 @@
       },
       "revId": "24821dbef447d54eb803e018d5f1acdcbb45c79b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad9ad46f_818f548e",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-18T02:15:28Z",
+      "side": 1,
+      "message": "IIUC, this would have the effect that newly added rules not using the new version of LUCI Analysis (which will populate this column) would have this column set to True. But this does not do any backfill of the column, which we will need to do anyway.\n\nWYDT about dropping this and just doing the backfill?\n\nAlso, can you clarify in the comment what your intended scheme is to represent false? (NULL or false)?\nIf false, I assume we will be landing another CL changing this to BOOL NOT NULL a few days after the backfill is done?",
+      "range": {
+        "startLine": 208,
+        "startChar": 35,
+        "endLine": 208,
+        "endChar": 48
+      },
+      "revId": "24821dbef447d54eb803e018d5f1acdcbb45c79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
