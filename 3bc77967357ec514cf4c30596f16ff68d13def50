@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6deaaa3_0c0e9a82",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-18T16:21:16Z",
+      "side": 1,
+      "message": "nit: move it after L52, you don\u0027t need this variable if `len(m.Data) \u003d\u003d 0`",
+      "revId": "3bc77967357ec514cf4c30596f16ff68d13def50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e76209e_02bb34db",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-18T16:21:16Z",
+      "side": 1,
+      "message": "Del, it\u0027s handled at outer layer now.",
+      "range": {
+        "startLine": 61,
+        "startChar": 40,
+        "endLine": 62,
+        "endChar": 40
+      },
+      "revId": "3bc77967357ec514cf4c30596f16ff68d13def50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1292a464_ccb55a63",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-18T16:21:16Z",
+      "side": 1,
+      "message": "I\u0027d say `invalid SourceRepoEvent name: %q` because it\u0027s is not the repo name that is invalid",
+      "range": {
+        "startLine": 63,
+        "startChar": 32,
+        "endLine": 63,
+        "endChar": 36
+      },
+      "revId": "3bc77967357ec514cf4c30596f16ff68d13def50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9299dc6_9c833ab3",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-18T16:21:16Z",
+      "side": 1,
+      "message": "One thing I\u0027ve learned after these years interacting with Gerrit is trying to avoid making assumption and panic on it. I think our code should be resilient enough that if we do see duplicate update for the same CL. if the new ID for both of the update are the same, then the code should happily proceed (probably leave a warning message to file a ticket to Gerrit). If the new IDs don\u0027t agree, I\u0027d just return an error rather than panicing because I suspect panicing might halt the entire listener as we don\u0027t have code to catch the panic at the outer layers. If you want to be more resilient, schedule the CL update task for all new ids with maybe 2 second interval and let the CLUpdater figure out which one is the latest.",
+      "revId": "3bc77967357ec514cf4c30596f16ff68d13def50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d76c4176_714c60b7",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-18T16:21:16Z",
+      "side": 1,
+      "message": "tag as transient?",
+      "revId": "3bc77967357ec514cf4c30596f16ff68d13def50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
