@@ -106,6 +106,9 @@ type FailureAssociationRule struct {
 	// of the associated bug based on the impact of the cluster defined
 	// by this rule.
 	IsManagingBug bool `json:"isManagingBug"`
+	// Whether the bug priority should be updated based on the cluster's impact.
+	// This flag is effective only if the IsManagingBug is true.
+	IsManagingBugPriorityUpdates bool `json:"isManagingBugPriorityUpdate"`
 	// The suggested cluster this rule was created from (if any).
 	// Until re-clustering is complete and has reduced the residual impact
 	// of the source cluster, this cluster ID tells bug filing to ignore
