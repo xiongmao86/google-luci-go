@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b5e707f_881d1ffd",
+        "filename": "analysis/internal/clustering/rules/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-18T02:08:08Z",
+      "side": 1,
+      "message": "readWhere, Create, Update should be updated to read/write this column as well.\nAnd then the tests...",
+      "range": {
+        "startLine": 111,
+        "startChar": 1,
+        "endLine": 111,
+        "endChar": 29
+      },
+      "revId": "24821dbef447d54eb803e018d5f1acdcbb45c79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
