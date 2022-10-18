@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4d2d85c_2445491c",
+        "filename": "cv/internal/buildbucket/fake/client_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-18T00:16:44Z",
+      "side": 1,
+      "message": "Do we also want to test that in the case of no permission we get RPCNotFound too?",
+      "range": {
+        "startLine": 689,
+        "startChar": 2,
+        "endLine": 697,
+        "endChar": 4
+      },
+      "revId": "97090f778e5bd23fcc0553b0febdce2de2ad5ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
