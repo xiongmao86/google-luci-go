@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a69b5af5_c7a023e8",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-18T02:48:02Z",
+      "side": 1,
+      "message": "great point; done.",
+      "parentUuid": "5d303a9e_8dce9def",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 8
+      },
+      "revId": "964deac105849433a8808eff94744497c97fb88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b8f7b57_fc7de1cb",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-10-14T18:07:17Z",
       "side": 1,
       "message": "nit: `var eidToMetaRevID map[changelist.ExternalID]string`",
+      "revId": "964deac105849433a8808eff94744497c97fb88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0724017_7571c25d",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-18T02:48:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b8f7b57_fc7de1cb",
       "revId": "964deac105849433a8808eff94744497c97fb88e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e02409_d6babe10",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-18T02:48:02Z",
+      "side": 1,
+      "message": "It\u0027s kinda documented, under \"Using Cloud Pub/Sub payload\" - https://screenshot.googleplex.com/9EBJfRFkSkWNesk\n\nI wish the doc was written in a clearer way though. I will file a bug.",
+      "parentUuid": "8a76efd9_49f2f2c0",
+      "range": {
+        "startLine": 69,
+        "startChar": 41,
+        "endLine": 69,
+        "endChar": 45
+      },
+      "revId": "964deac105849433a8808eff94744497c97fb88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e2248e7_8cf814ab",
@@ -111,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec830b3b_ff4680b2",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-18T02:48:02Z",
+      "side": 1,
+      "message": "is checked now.",
+      "parentUuid": "8e2248e7_8cf814ab",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 9
+      },
+      "revId": "964deac105849433a8808eff94744497c97fb88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2843bc0f_e0b5963c",
@@ -124,6 +214,30 @@
       "writtenOn": "2022-10-14T18:07:17Z",
       "side": 1,
       "message": "you don\u0027t need to check len(prjs) if you switch the order to \n\n```\nfor _, prj :\u003d range prjs {\n  for eid, meta :\u003d range eids {\n```",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 28
+      },
+      "revId": "964deac105849433a8808eff94744497c97fb88e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "834fa138_77e4e563",
+        "filename": "cv/internal/gerrit/listener/gerrit.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-18T02:48:02Z",
+      "side": 1,
+      "message": "moved to top.",
+      "parentUuid": "2843bc0f_e0b5963c",
       "range": {
         "startLine": 100,
         "startChar": 0,
