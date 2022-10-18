@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc396d14_f4c34444",
+        "filename": "buildbucket/appengine/tasks/bq.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-18T22:53:54Z",
+      "side": 1,
+      "message": "Done.  I read the BQ code. The message -\u003e req conversion is pretty simple. So leaving a 5kb buffer room should suffice.",
+      "parentUuid": "4406ad54_b52c3490",
+      "range": {
+        "startLine": 41,
+        "startChar": 23,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "1c509d01b0eee377cc734073b707ac0f54f5ccbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97e73085_58de44a1",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-18T22:25:58Z",
       "side": 1,
       "message": "output properties is stripped because it is too large?\n\nI\u0027m not sure about the \"(\u003e10MB)\" part though, since it\u0027ll confuse users (10MB is the limit for the whole build, not output properties only).",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 39
+      },
+      "revId": "1c509d01b0eee377cc734073b707ac0f54f5ccbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "115b3352_dbf24d80",
+        "filename": "buildbucket/appengine/tasks/bq.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-18T22:53:54Z",
+      "side": 1,
+      "message": "added a clear explanation.",
+      "parentUuid": "97e73085_58de44a1",
       "range": {
         "startLine": 73,
         "startChar": 5,
