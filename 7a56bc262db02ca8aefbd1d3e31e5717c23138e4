@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ca7900_f5d83576",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-18T02:46:11Z",
+      "side": 1,
+      "message": "added an interface function for bb listener later",
+      "range": {
+        "startLine": 37,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 40
+      },
+      "revId": "7a56bc262db02ca8aefbd1d3e31e5717c23138e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eb67945_fff4d765",
+        "filename": "cv/internal/gerrit/listener/subscriber_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-18T02:46:11Z",
+      "side": 1,
+      "message": "I wanted to add unit tests that verify that subscribers acks()/nacks(), depending on the returned error. The mocked server provides a function to examine the processed messages. However, it\u0027s marked as acked after this handler returns. https://pkg.go.dev/cloud.google.com/go/pubsub/pstest#Server.Message\n\nTherefore, waiting for this channel close didn\u0027t wait enough until the message to be marked as acked/nacked. Closing the server and client didn\u0027t make a difference either. Hence, I decided to skip unit tests for the changes in this CL. Adding 1s delay after the channel closure actually worked well in my workstation, though.\n\n```\n// wait for the message to be processed.\nswitch {\ncase \u003c-ch:\n...\n}\n\n// sleep for 1s so that the server will mark the message as ack()/nack()-ed.\ntime.Sleep(time.Second)\n```\n\nI think the logic is simple enough to skip the tests. Let\u0027s revisit later if necessary.",
+      "range": {
+        "startLine": 79,
+        "startChar": 3,
+        "endLine": 82,
+        "endChar": 6
+      },
+      "revId": "7a56bc262db02ca8aefbd1d3e31e5717c23138e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
