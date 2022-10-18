@@ -93,6 +93,30 @@
       },
       "revId": "24821dbef447d54eb803e018d5f1acdcbb45c79b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c43923e_4e07720c",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-18T03:57:56Z",
+      "side": 1,
+      "message": "Sounds good. Can we make it NOT NULL immediately? (even if you need to do two DDL steps to get the column NOT NULL, I believe it will not break backward compatibility?)\n\nI would prefer it to be NOT NULL if we are not using NULLs to represent false as I think it makes it clearer to future developers how data is being stored, and makes it safe to read the value into a bool (instead of a NullBool).",
+      "parentUuid": "59214094_d3f663bc",
+      "range": {
+        "startLine": 208,
+        "startChar": 35,
+        "endLine": 208,
+        "endChar": 48
+      },
+      "revId": "24821dbef447d54eb803e018d5f1acdcbb45c79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
