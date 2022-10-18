@@ -92,6 +92,7 @@ func TestSpan(t *testing.T) {
 					WithProject("testproject2").
 					WithBug(bugID).
 					WithBugManaged(false).
+					WithBugPriorityManaged(false).
 					Build()
 				expectedRules := []*FailureAssociationRule{expectedRule, expectedRule2}
 				err := SetRulesForTesting(ctx, expectedRules)
@@ -326,6 +327,18 @@ func TestSpan(t *testing.T) {
 					expectedRule.LastUpdated = commitTime
 					expectedRule.PredicateLastUpdated = commitTime
 					expectedRule.CreationTime = commitTime
+					testExists(expectedRule)
+				})
+				Convey(`With IsManagingBugPriority`, func() {
+					r.IsManagingBugPriority = true
+					commitTime, err := testCreate(r, LUCIAnalysisSystem)
+					So(err, ShouldBeNil)
+
+					expectedRule := *r
+					expectedRule.LastUpdated = commitTime
+					expectedRule.PredicateLastUpdated = commitTime
+					expectedRule.CreationTime = commitTime
+					expectedRule.IsManagingBugPriority = true
 					testExists(expectedRule)
 				})
 			})
