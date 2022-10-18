@@ -32,7 +32,13 @@ const (
 
 type processor interface {
 	// process processes a given pubsub message.
-	process(context.Context, *pubsub.Message)
+	process(context.Context, *pubsub.Message) error
+
+	// moduleName returns the name of the module implementing this interface.
+	//
+	// Primarily used for logging.
+	// Must not be used for business logic.
+	moduleName() string
 }
 
 // subscriber receives and processes messages from a given subscription.
@@ -86,7 +92,12 @@ func (s *subscriber) start(ctx context.Context) error {
 		defer cancel()
 		defer close(s.done)
 		err := s.sub.Receive(cctx, func(ctx context.Context, m *pubsub.Message) {
-			s.proc.process(ctx, m)
+			if err := s.proc.process(ctx, m); err != nil {
+				logging.Errorf(cctx, "%s.process: %s", s.proc.moduleName(), err)
+				m.Nack()
+				return
+			}
+			m.Ack()
 		})
 		if err != nil {
 			// cctx may be no longer valid at this moment.
