@@ -16,6 +16,24 @@
       "message": "It feels a bit weird to me when we already have a config for the daily limit and another \"config limit\" here to check that config. Why do you think we need to impose another limit here?",
       "revId": "ee1bd297ca1629b2ae49b290b40832f1ded7a8c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c087476d_a09facc2",
+        "filename": "bisection/internal/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-10-18T22:03:26Z",
+      "side": 1,
+      "message": "This was a way to automatically check the daily limit values, as their purpose is to reduce the possibility of mass revert. So if they are set to 300  for example, that is not really meeting the purpose.\n\nOn the other hand, the CL to update the daily limit to such a large number will have reviewers so maybe we don\u0027t need this",
+      "parentUuid": "550b5fe4_3f04a99e",
+      "revId": "ee1bd297ca1629b2ae49b290b40832f1ded7a8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
