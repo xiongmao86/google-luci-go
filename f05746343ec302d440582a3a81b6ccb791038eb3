@@ -22,6 +22,30 @@
       },
       "revId": "f05746343ec302d440582a3a81b6ccb791038eb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a85a51_3d16d467",
+        "filename": "cv/appengine/cron.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-18T19:21:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b939a656_f73327db",
+      "range": {
+        "startLine": 21,
+        "startChar": 35,
+        "endLine": 21,
+        "endChar": 50
+      },
+      "revId": "f05746343ec302d440582a3a81b6ccb791038eb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
