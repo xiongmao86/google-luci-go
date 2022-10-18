@@ -16,6 +16,46 @@
       "message": "BTW, the bq job still failing and keeps retrying that large cros build. I\u0027d like to land and release this change to stop the bleeding.",
       "revId": "9f72d2cdee3b0caf3047b1158274896cfb0578f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c1fb5a_7351ca34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-18T23:56:04Z",
+      "side": 1,
+      "message": "lgtm w/ a comment",
+      "revId": "9f72d2cdee3b0caf3047b1158274896cfb0578f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8659ac53_51fb265f",
+        "filename": "buildbucket/appengine/tasks/bq.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-18T23:56:04Z",
+      "side": 1,
+      "message": "Just a nit, but maybe make this like\n\nFields: map[string]*structpb.Value{\n  \"strip_reason\": {\n    Kind: \u0026structpb.Value_StringValue{\n      StringValue: \"output properties is stripped because it\u0027s too large which makes the whole build larger than BQ limit(10MB)\",\n    },\n  },\n}",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 39
+      },
+      "revId": "9f72d2cdee3b0caf3047b1158274896cfb0578f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
