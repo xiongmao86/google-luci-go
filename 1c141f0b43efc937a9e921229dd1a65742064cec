@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d2c4dd3_0057f83b",
+        "filename": "bisection/internal/config/rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-10-19T01:55:51Z",
+      "side": 1,
+      "message": "This implements Func from luci/config/validation (https://pkg.go.dev/go.chromium.org/luci/config/validation#Func) which is supposed to return error, though I\u0027ve not seen an implementation that doesn\u0027t just return nil",
+      "parentUuid": "42c2e9ee_ffa1dade",
+      "range": {
+        "startLine": 35,
+        "startChar": 92,
+        "endLine": 35,
+        "endChar": 97
+      },
+      "revId": "1c141f0b43efc937a9e921229dd1a65742064cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3df9253e_eb0e9324",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-10-19T00:58:10Z",
       "side": 1,
       "message": "Just double check if you want to return nil (instead of err) here?",
+      "revId": "1c141f0b43efc937a9e921229dd1a65742064cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e99d0031_20b58d35",
+        "filename": "bisection/internal/config/rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-10-19T01:55:51Z",
+      "side": 1,
+      "message": "We return err as nil as it\u0027s part of the validation, the result is stored in the context. Returning err will instruct the config service to retry; see https://pkg.go.dev/go.chromium.org/luci/config/validation#Func",
+      "parentUuid": "3df9253e_eb0e9324",
       "revId": "1c141f0b43efc937a9e921229dd1a65742064cec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
