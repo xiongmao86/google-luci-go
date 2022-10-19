@@ -145,8 +145,9 @@ func (*rulesServer) Create(ctx context.Context, req *pb.CreateRuleRequest) (*pb.
 			System: req.Rule.Bug.GetSystem(),
 			ID:     req.Rule.Bug.GetId(),
 		},
-		IsActive:      req.Rule.GetIsActive(),
-		IsManagingBug: req.Rule.GetIsManagingBug(),
+		IsActive:              req.Rule.GetIsActive(),
+		IsManagingBug:         req.Rule.GetIsManagingBug(),
+		IsManagingBugPriority: req.Rule.GetIsManagingBugPriority(),
 		SourceCluster: clustering.ClusterID{
 			Algorithm: req.Rule.SourceCluster.GetAlgorithm(),
 			ID:        req.Rule.SourceCluster.GetId(),
@@ -171,6 +172,7 @@ func (*rulesServer) Create(ctx context.Context, req *pb.CreateRuleRequest) (*pb.
 				// of rules in projects other than those the user may have
 				// access to.
 				r.IsManagingBug = false
+				r.IsManagingBugPriority = false
 			}
 			if otherRule.Project == r.Project {
 				return invalidArgumentError(fmt.Errorf("bug already used by a rule in the same project (%s/%s)", otherRule.Project, otherRule.RuleID))
@@ -271,6 +273,12 @@ func (*rulesServer) Update(ctx context.Context, req *pb.UpdateRuleRequest) (*pb.
 			case "is_managing_bug":
 				updatingManaged = true // Triggers validation.
 				rule.IsManagingBug = req.Rule.IsManagingBug
+				// If managing the bug is disabled, we need to disabling managing the priority.
+				if !rule.IsManagingBug {
+					rule.IsManagingBugPriority = false
+				}
+			case "is_managing_bug_priority":
+				rule.IsManagingBugPriority = req.Rule.IsManagingBugPriority
 			default:
 				return invalidArgumentError(fmt.Errorf("unsupported field mask: %s", path))
 			}
@@ -305,6 +313,8 @@ func (*rulesServer) Update(ctx context.Context, req *pb.UpdateRuleRequest) (*pb.
 					// of rules in projects other than those the user may have
 					// access to.
 					rule.IsManagingBug = false
+					// Bug priority is disable if we are not managing the bug.
+					rule.IsManagingBugPriority = false
 				}
 			}
 		}
@@ -343,9 +353,11 @@ func formatRule(r *rules.FailureAssociationRule) string {
 		"\tBugID: %q,\n"+
 		"\tIsActive: %v,\n"+
 		"\tIsManagingBug: %v,\n"+
+		"\tIsManagingBugPriority: %v,\n"+
 		"\tSourceCluster: %q\n"+
 		"\tLastUpdated: %q\n"+
-		"}", r.RuleDefinition, r.BugID, r.IsActive, r.IsManagingBug, r.SourceCluster, r.LastUpdated.Format(time.RFC3339Nano))
+		"}", r.RuleDefinition, r.BugID, r.IsActive, r.IsManagingBug,
+		r.IsManagingBugPriority, r.SourceCluster, r.LastUpdated.Format(time.RFC3339Nano))
 }
 
 // LookupBug looks up the rule associated with the given bug.
@@ -383,13 +395,14 @@ func createRulePB(r *rules.FailureAssociationRule, cfg *configpb.ProjectConfig, 
 		definition = r.RuleDefinition
 	}
 	return &pb.Rule{
-		Name:           ruleName(r.Project, r.RuleID),
-		Project:        r.Project,
-		RuleId:         r.RuleID,
-		RuleDefinition: definition,
-		Bug:            createAssociatedBugPB(r.BugID, cfg),
-		IsActive:       r.IsActive,
-		IsManagingBug:  r.IsManagingBug,
+		Name:                  ruleName(r.Project, r.RuleID),
+		Project:               r.Project,
+		RuleId:                r.RuleID,
+		RuleDefinition:        definition,
+		Bug:                   createAssociatedBugPB(r.BugID, cfg),
+		IsActive:              r.IsActive,
+		IsManagingBug:         r.IsManagingBug,
+		IsManagingBugPriority: r.IsManagingBugPriority,
 		SourceCluster: &pb.ClusterId{
 			Algorithm: r.SourceCluster.Algorithm,
 			Id:        r.SourceCluster.ID,
