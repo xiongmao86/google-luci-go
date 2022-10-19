@@ -16,6 +16,24 @@
       "message": "update this comment to briefly explain what the two tasks do? something like:\n\n\"Enqueue two backend tasks, one to generate the changelog and one to replicate the updated AuthDB to clients.\"",
       "revId": "258c6729124d3cd1f4590910461d685318a7d836",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5f309d_f89dfd29",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-10-19T21:52:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6108c68_52820bb6",
+      "revId": "258c6729124d3cd1f4590910461d685318a7d836",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
