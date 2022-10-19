@@ -52,6 +52,24 @@
       "parentUuid": "c087476d_a09facc2",
       "revId": "ee1bd297ca1629b2ae49b290b40832f1ded7a8c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41bdffd6_d5be5b3f",
+        "filename": "bisection/internal/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-10-19T00:49:09Z",
+      "side": 1,
+      "message": "No worries, I have removed the max values and validating of the daily limits.",
+      "parentUuid": "262aeabc_ff84d3d1",
+      "revId": "ee1bd297ca1629b2ae49b290b40832f1ded7a8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
