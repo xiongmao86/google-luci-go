@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0499f0cc_5f97f4e8",
+        "filename": "cv/internal/changelist/updater.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-19T16:28:18Z",
+      "side": 1,
+      "message": "should this be something like `delay - fetchDuration`?",
+      "range": {
+        "startLine": 536,
+        "startChar": 8,
+        "endLine": 536,
+        "endChar": 31
+      },
+      "revId": "3598d00439f747d32683747655d1514a29342988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1214e381_3f350526",
+        "filename": "cv/internal/metrics/internal.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-19T16:28:18Z",
+      "side": 1,
+      "message": "I don\u0027t think this is adjusted. I\u0027d just call it `ingestion_latency_without_fetch` .",
+      "range": {
+        "startLine": 91,
+        "startChar": 26,
+        "endLine": 91,
+        "endChar": 52
+      },
+      "revId": "3598d00439f747d32683747655d1514a29342988",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
