@@ -39,6 +39,30 @@
       },
       "revId": "5c68e60993124786e758f3cad5451ac226522eb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de03e2ac_adccbcf1",
+        "filename": "analysis/proto/v1/rules.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-19T05:13:07Z",
+      "side": 1,
+      "message": "I saw in the Google3 protos that you should add it at the end of the message.",
+      "parentUuid": "e064e1db_9ea7b473",
+      "range": {
+        "startLine": 132,
+        "startChar": 13,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "5c68e60993124786e758f3cad5451ac226522eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

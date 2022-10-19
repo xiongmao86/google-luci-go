@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd92ef6e_2302a608",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-19T05:13:07Z",
+      "side": 1,
+      "message": "it is back, this is an older patch 😊",
+      "parentUuid": "bf60d5f0_d047f4d1",
+      "range": {
+        "startLine": 212,
+        "startChar": 33,
+        "endLine": 212,
+        "endChar": 41
+      },
+      "revId": "b1be7ace86ca52d9db421066604ca077a10d20bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f23c5ec_a84d2d91",
         "filename": "analysis/rpc/rules.go",
         "patchSetId": 8
@@ -37,6 +61,24 @@
       "writtenOn": "2022-10-19T04:45:19Z",
       "side": 1,
       "message": "Instead of applying this here, should we rule.IsManagingBug \u0026\u0026 rule.IsManagingPriority when determining if we should update the priority?\n\nCurrently, if we toggle bug updates off and then back on the UI, this will leave priority updates off, rather than the last value it was set to.\n\nminor: Avoiding dependent field updates would avoid artifacts where if we send a rule update with:\n```\nIsManagingBug \u003d false\nIsManagingBugPriority \u003d true\n```\nand end up saving\nIsManagingBug \u003d false, IsManagingBugPriority \u003d false OR\nIsManagingBug \u003d false, IsManagingBugPriority \u003d true\n\ndepending on the order that fields are listed in the mask, which is not intuitive for the caller / looks like non-determinism.",
+      "revId": "b1be7ace86ca52d9db421066604ca077a10d20bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "391f3710_087d8d3d",
+        "filename": "analysis/rpc/rules.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-19T05:13:07Z",
+      "side": 1,
+      "message": "yeah we can do that, we will perhaps just need to be careful, my intention was to make it so that if a bug is disabled that we should disable priority updates as well.",
+      "parentUuid": "4f23c5ec_a84d2d91",
       "revId": "b1be7ace86ca52d9db421066604ca077a10d20bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
