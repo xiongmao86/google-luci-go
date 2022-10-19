@@ -16,6 +16,24 @@
       "message": "are there any special authorization checks we need to do for this endpoint? or is it just the same ACL as the UI (i.e. Googlers?)",
       "revId": "fe72895eb147505f6646d024e89e5c42d4478aa3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7d772c2_d4632506",
+        "filename": "auth_service/impl/servers/oauth/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-10-19T15:56:56Z",
+      "side": 1,
+      "message": "This is just Googlers. https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/components/components/auth/ui/rest_api.py#1425",
+      "parentUuid": "5ebab5f8_9f402061",
+      "revId": "fe72895eb147505f6646d024e89e5c42d4478aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
