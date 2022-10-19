@@ -189,6 +189,30 @@
       },
       "revId": "24821dbef447d54eb803e018d5f1acdcbb45c79b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ab47c1b_f33d5900",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-19T00:14:10Z",
+      "side": 1,
+      "message": "Resolving this. Feel free to reach out via chat if there is a problem.\n\nI don\u0027t think this will cause downtime, Spanner does not accept schema changes which it cannot apply without downtime.",
+      "parentUuid": "b3a98199_d19ca215",
+      "range": {
+        "startLine": 208,
+        "startChar": 35,
+        "endLine": 208,
+        "endChar": 48
+      },
+      "revId": "24821dbef447d54eb803e018d5f1acdcbb45c79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
