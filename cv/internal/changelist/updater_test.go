@@ -314,6 +314,10 @@ func TestUpdaterHappyPath(t *testing.T) {
 			UpdateCLTask_PUBSUB_POLL.String(), true, false, "luci-project"), ShouldEqual, 1)
 		So(ct.TSMonSentDistr(ctx, metrics.Internal.CLIngestionLatency,
 			UpdateCLTask_PUBSUB_POLL.String(), false, "luci-project").Sum(), ShouldAlmostEqual, 1)
+		// the data point should exist but the value should be 0, as it's
+		// the total time taken - the fetch duration, which is 1 in this test.
+		So(ct.TSMonSentDistr(ctx, metrics.Internal.CLIngestionLatencyAdjusted,
+			UpdateCLTask_PUBSUB_POLL.String(), false, "luci-project").Sum(), ShouldAlmostEqual, 0)
 
 		// Ensure CL is created with correct data.
 		cl, err := ExternalID("fake/123").Load(ctx)
@@ -451,6 +455,8 @@ func TestUpdaterFetchedNoNewData(t *testing.T) {
 			So(ct.TSMonSentValue(ctx, metrics.Internal.CLIngestionAttempted,
 				UpdateCLTask_PUBSUB_POLL.String(), false, false, "luci-project"), ShouldEqual, 1)
 			So(ct.TSMonSentDistr(ctx, metrics.Internal.CLIngestionLatency,
+				UpdateCLTask_PUBSUB_POLL.String(), false, "luci-project"), ShouldBeNil)
+			So(ct.TSMonSentDistr(ctx, metrics.Internal.CLIngestionLatencyAdjusted,
 				UpdateCLTask_PUBSUB_POLL.String(), false, "luci-project"), ShouldBeNil)
 		}
 

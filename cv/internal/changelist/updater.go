@@ -467,10 +467,12 @@ func (u *Updater) handleCLWithBackend(ctx context.Context, task *UpdateCLTask, c
 	// Save ID and ExternalID before giving CL to backend to avoid accidental corruption.
 	id, eid := cl.ID, cl.ExternalID
 	skip, updateFields, err := u.trySkippingFetch(ctx, task, cl, backend)
+	var fetchDuration time.Duration
 	switch {
 	case err != nil:
 		return err
 	case !skip:
+		now := clock.Now(ctx)
 		updateFields, err = backend.Fetch(ctx, NewFetchInput(cl, task))
 		switch {
 		case err != nil && errors.Unwrap(err) == gerrit.ErrOutOfQuota && task.GetLuciProject() == "chromeos":
@@ -484,6 +486,7 @@ func (u *Updater) handleCLWithBackend(ctx context.Context, task *UpdateCLTask, c
 		case err != nil:
 			return errors.Annotate(err, "%T.Fetch failed", backend).Err()
 		}
+		fetchDuration = clock.Since(ctx, now)
 	}
 
 	if updateFields.IsEmpty() {
@@ -529,6 +532,9 @@ func (u *Updater) handleCLWithBackend(ctx context.Context, task *UpdateCLTask, c
 		metrics.Internal.CLIngestionLatency.Add(
 			ctx, delay, task.GetRequester().String(), task.GetIsForDep(),
 			task.GetLuciProject())
+		metrics.Internal.CLIngestionLatencyAdjusted.Add(
+			ctx, fetchDuration.Seconds(), task.GetRequester().String(),
+			task.GetIsForDep(), task.GetLuciProject())
 		fallthrough
 	default:
 		metrics.Internal.CLIngestionAttempted.Add(
