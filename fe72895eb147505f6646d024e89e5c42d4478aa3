@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ebab5f8_9f402061",
+        "filename": "auth_service/impl/servers/oauth/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2022-10-19T01:24:13Z",
+      "side": 1,
+      "message": "are there any special authorization checks we need to do for this endpoint? or is it just the same ACL as the UI (i.e. Googlers?)",
+      "revId": "fe72895eb147505f6646d024e89e5c42d4478aa3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
