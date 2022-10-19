@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15c1acb_45071b45",
+        "filename": "analysis/proto/v1/rules.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-19T05:05:39Z",
+      "side": 1,
+      "message": "Can you add a comment?",
+      "revId": "5c68e60993124786e758f3cad5451ac226522eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e064e1db_9ea7b473",
+        "filename": "analysis/proto/v1/rules.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-19T05:05:39Z",
+      "side": 1,
+      "message": "16? Also, this comment should be on `message Rule`",
+      "range": {
+        "startLine": 132,
+        "startChar": 13,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "5c68e60993124786e758f3cad5451ac226522eb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
