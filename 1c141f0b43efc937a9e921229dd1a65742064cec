@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42c2e9ee_ffa1dade",
+        "filename": "bisection/internal/config/rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-19T00:58:10Z",
+      "side": 1,
+      "message": "Is it required to return error here? (Seems we always return nil)",
+      "range": {
+        "startLine": 35,
+        "startChar": 92,
+        "endLine": 35,
+        "endChar": 97
+      },
+      "revId": "1c141f0b43efc937a9e921229dd1a65742064cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df9253e_eb0e9324",
+        "filename": "bisection/internal/config/rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-19T00:58:10Z",
+      "side": 1,
+      "message": "Just double check if you want to return nil (instead of err) here?",
+      "revId": "1c141f0b43efc937a9e921229dd1a65742064cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
