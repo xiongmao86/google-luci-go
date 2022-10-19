@@ -34,6 +34,24 @@
       "parentUuid": "550b5fe4_3f04a99e",
       "revId": "ee1bd297ca1629b2ae49b290b40832f1ded7a8c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262aeabc_ff84d3d1",
+        "filename": "bisection/internal/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-19T00:41:42Z",
+      "side": 1,
+      "message": "Yes, I think the fact that we have reviewers for config CL means it will be hard to make such erroneous change.\n\nIf we really really need to impose the maximum limit, I think we should do it from the config side - but I doubt it is necessary.",
+      "parentUuid": "c087476d_a09facc2",
+      "revId": "ee1bd297ca1629b2ae49b290b40832f1ded7a8c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
