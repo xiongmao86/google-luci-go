@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53fbb894_f3f97616",
+        "filename": "buildbucket/appengine/tasks/bq.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-19T17:16:24Z",
+      "side": 1,
+      "message": "Note that structpb library has a helper for this https://pkg.go.dev/google.golang.org/protobuf/types/known/structpb#NewStruct\n\n```\nstructpb.NewStruct(map[string]interface{}{\n  \"strip_reason\": \"...\",\n})\n```",
+      "range": {
+        "startLine": 84,
+        "startChar": 25,
+        "endLine": 84,
+        "endChar": 33
+      },
+      "revId": "19c0b70cd0cf99613dd4f08b35c0b9e7f4a3e91f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
