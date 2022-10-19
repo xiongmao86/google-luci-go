@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "daeb8fc6_5c055c26",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-19T23:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd92ef6e_2302a608",
+      "range": {
+        "startLine": 212,
+        "startChar": 33,
+        "endLine": 212,
+        "endChar": 41
+      },
+      "revId": "b1be7ace86ca52d9db421066604ca077a10d20bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f23c5ec_a84d2d91",
@@ -83,6 +107,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "507811d9_dc087506",
+        "filename": "analysis/rpc/rules.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-19T23:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "391f3710_087d8d3d",
+      "revId": "b1be7ace86ca52d9db421066604ca077a10d20bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3189435c_9d0b720d",
@@ -96,6 +138,24 @@
       "writtenOn": "2022-10-19T04:45:19Z",
       "side": 1,
       "message": "Ditto here, think this can be deleted",
+      "revId": "b1be7ace86ca52d9db421066604ca077a10d20bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20a49de_df8811d8",
+        "filename": "analysis/rpc/rules.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-19T23:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3189435c_9d0b720d",
       "revId": "b1be7ace86ca52d9db421066604ca077a10d20bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
