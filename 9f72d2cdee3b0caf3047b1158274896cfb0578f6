@@ -56,6 +56,30 @@
       },
       "revId": "9f72d2cdee3b0caf3047b1158274896cfb0578f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88949998_3d1f63cb",
+        "filename": "buildbucket/appengine/tasks/bq.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-19T00:04:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8659ac53_51fb265f",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 39
+      },
+      "revId": "9f72d2cdee3b0caf3047b1158274896cfb0578f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
