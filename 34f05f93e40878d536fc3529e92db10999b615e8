@@ -16,6 +16,24 @@
       "message": "nit: put these constants above the \"utility functions\" header? could optionally have a \"Constants\" comment header too",
       "revId": "34f05f93e40878d536fc3529e92db10999b615e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac80c7c8_85e8d0bc",
+        "filename": "auth_service/services/frontend/static/js/groups.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-10-19T16:10:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d91fb150_b830205f",
+      "revId": "34f05f93e40878d536fc3529e92db10999b615e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
