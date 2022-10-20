@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dda3f29c_780cd32b",
+        "filename": "cv/internal/gerrit/poller/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-20T22:45:17Z",
+      "side": 1,
+      "message": "👍 done",
+      "parentUuid": "6dfc1673_fb78f5cd",
+      "range": {
+        "startLine": 93,
+        "startChar": 23,
+        "endLine": 93,
+        "endChar": 34
+      },
+      "revId": "a463237471e2d570d7db0dfa26e36f427e5bb24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4c17b7c_28bc58a4",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-10-20T20:40:26Z",
       "side": 1,
       "message": "I think this should be encapsulated under gerrit/listener package as it will have very similar logic there.",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 1
+      },
+      "revId": "a463237471e2d570d7db0dfa26e36f427e5bb24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fdbc711_c05a2b2d",
+        "filename": "cv/internal/gerrit/poller/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-20T22:45:17Z",
+      "side": 1,
+      "message": "I would rather keep them separate.\n\nFirst of all, gerrit/listener needs the listener config for not only enabled_project_regexps, but also for subscription configs. Thus, only the for loop between L290 and 299 can be shared.\n\nSecondly, gerrit/listener compiles the regexes at config refresh time, and uses the regexes at pubsub message processing time. As a result, if a config was screwed up somehow, listener refuses refreshing the config, but continue processing requests with the previous config revision. To share this behaviour, it\u0027d need to create additional wrappers, like below, but I don\u0027t see it\u0027s necessary, as the amount of the original code to share is too simple. It\u0027s a simple loop over a config field.\n\n```\nfunc isAnyMatches(input string, regexes []*regexp) bool {\n   ...\n}\n\nfunc isPubsubEnabled(prj string, enabledProjectRegexps[]string) (bool, error) {\n  // compile all the regexes\n  // and then call\n  // return isAnyMatches(prj, regexps)\n}\n\nfunc (p *projectFinder) lookup(..) {\n   // All the code are same as existing, but now it uses isAnyMatches()\n   // instead.\n\n   // Hence, this refactoring is to create and share isAnyMatches(), but\n   // I don\u0027t think it\u0027s worth.\n}\n```",
+      "parentUuid": "d4c17b7c_28bc58a4",
       "range": {
         "startLine": 285,
         "startChar": 0,
