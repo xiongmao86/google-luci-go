@@ -94,6 +94,30 @@
       },
       "revId": "57d26f1977d87495aa1cca60c1bf1e29ec8620af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "053e0d89_f90865ab",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-20T23:05:37Z",
+      "side": 1,
+      "message": "done. PTAL",
+      "parentUuid": "de42d904_5e1e0ca9",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 3
+      },
+      "revId": "57d26f1977d87495aa1cca60c1bf1e29ec8620af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
