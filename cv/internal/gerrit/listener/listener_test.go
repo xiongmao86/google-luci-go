@@ -57,16 +57,16 @@ func TestListener(t *testing.T) {
 				l.Run(ctx)
 				close(endC)
 			}()
-			var sbers []*subscriber
+			var sber *subscriber
 			for i := 0; i < 100; i++ {
-				sbers = l.getSubscribers("a.example.org")
-				if len(sbers) > 0 && !sbers[0].isStopped() {
+				sber = l.getSubscriber("a.example.org")
+				if sber != nil && !sber.isStopped() {
 					break
 				}
 				time.Sleep(100 * time.Millisecond)
 			}
-			So(sbers, ShouldHaveLength, 1)
-			So(sbers[0].isStopped(), ShouldBeFalse)
+			So(sber, ShouldNotBeNil)
+			So(sber.isStopped(), ShouldBeFalse)
 
 			// cancel the context and wait until it terminates.
 			cancel()
@@ -85,10 +85,11 @@ func TestListener(t *testing.T) {
 			}
 			So(l.sbers, ShouldHaveLength, 0)
 			So(l.reload(ctx, gSettings), ShouldBeNil)
-			sbers := l.getSubscribers("a.example.org", "b.example.org")
-			So(sbers, ShouldHaveLength, 2)
-			So(sbers[0].sub.ID(), ShouldEqual, "a.example.org")
-			So(sbers[1].sub.ID(), ShouldEqual, "b.example.org")
+			aSub, bSub := l.getSubscriber("a.example.org"), l.getSubscriber("b.example.org")
+			So(aSub, ShouldNotBeNil)
+			So(aSub.sub.ID(), ShouldEqual, "a.example.org")
+			So(bSub, ShouldNotBeNil)
+			So(bSub.sub.ID(), ShouldEqual, "b.example.org")
 
 			Convey("adds subscribers for new subscriptions", func() {
 				mockTopicSub(ctx, client, "c.example.org", "c.example.org")
@@ -97,14 +98,14 @@ func TestListener(t *testing.T) {
 				})
 				So(l.reload(ctx, gSettings), ShouldBeNil)
 				So(l.sbers, ShouldHaveLength, 3)
-				So(l.getSubscribers("c.example.org")[0].sub.ID(), ShouldEqual, "c.example.org")
+				So(l.getSubscriber("c.example.org").sub.ID(), ShouldEqual, "c.example.org")
 			})
 
 			Convey("removes subscribers for removed subscriptions", func() {
 				gSettings = gSettings[0 : len(gSettings)-1]
 				So(l.reload(ctx, gSettings), ShouldBeNil)
 				So(l.sbers, ShouldHaveLength, 1)
-				So(l.getSubscribers("b.example.org"), ShouldBeEmpty)
+				So(l.getSubscriber("b.example.org"), ShouldBeNil)
 			})
 
 			Convey("reload subscribers with new settings", func() {
@@ -113,9 +114,9 @@ func TestListener(t *testing.T) {
 					NumGoroutines: uint64(want),
 				}
 				So(l.reload(ctx, gSettings), ShouldBeNil)
-				sbers := l.getSubscribers("b.example.org")
-				So(sbers, ShouldHaveLength, 1)
-				So(sbers[0].sub.ReceiveSettings.NumGoroutines, ShouldEqual, want)
+				bSub := l.getSubscriber("b.example.org")
+				So(bSub, ShouldNotBeNil)
+				So(bSub.sub.ReceiveSettings.NumGoroutines, ShouldEqual, want)
 			})
 		})
 

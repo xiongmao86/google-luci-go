@@ -17,6 +17,7 @@ package poller
 import (
 	"context"
 	"fmt"
+	"regexp"
 	"strings"
 	"time"
 
@@ -33,6 +34,7 @@ import (
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/configs/srvcfg"
 	"go.chromium.org/luci/cv/internal/gerrit"
 )
 
@@ -85,14 +87,22 @@ func (p *Poller) doOneQuery(ctx context.Context, luciProject string, qs *QuerySt
 	if q.client, err = p.gFactory.MakeClient(ctx, qs.GetHost(), luciProject); err != nil {
 		return err
 	}
-	if qs.GetLastFullTime() == nil {
+
+	// Time to trigger a full-poll?
+	now, lastFull := clock.Now(ctx), qs.GetLastFullTime()
+	if lastFull == nil || now.After(lastFull.AsTime().Add(fullPollInterval)) {
 		return p.doFullQuery(ctx, q)
 	}
-	nextFullAt := qs.GetLastFullTime().AsTime().Add(fullPollInterval)
-	if clock.Now(ctx).Before(nextFullAt) {
-		return p.doIncrementalQuery(ctx, q)
+
+	// If pub/sub is enabled for the project, skip incremental-poll.
+	switch yes, err := isPubsubEnabled(ctx, luciProject); {
+	case err != nil:
+		return errors.Annotate(err, "isPubsubEnabled").Err()
+	case yes:
+		return nil
 	}
-	return p.doFullQuery(ctx, q)
+
+	return p.doIncrementalQuery(ctx, q)
 }
 
 func (p *Poller) doFullQuery(ctx context.Context, q singleQuery) error {
@@ -270,4 +280,21 @@ func min(i, j int) int {
 		return i
 	}
 	return j
+}
+
+func isPubsubEnabled(ctx context.Context, prj string) (bool, error) {
+	cfg, err := srvcfg.GetListenerConfig(ctx)
+	if err != nil {
+		return false, transient.Tag.Apply(err)
+	}
+	for _, re := range cfg.GetEnabledProjectRegexps() {
+		switch yes, err := regexp.Match("^"+re+"$", []byte(prj)); {
+		case err != nil:
+			// The config validation shouldn't allow this to happen.
+			return false, errors.Annotate(err, "invalid regexp %q", re).Err()
+		case yes:
+			return true, nil
+		}
+	}
+	return false, nil
 }

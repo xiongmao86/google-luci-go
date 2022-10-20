@@ -156,18 +156,11 @@ func (l *Listener) reload(ctx context.Context, settings []*listenerpb.Settings_G
 	return startErrs.Get()
 }
 
-// getSubscribers returns the subscriber instances for given hosts.
+// getSubscriber returns the subscriber for a given host.
 //
 // Returns nil if there isn't any.
-// Items are ordered in the same order as input.
-func (l *Listener) getSubscribers(hosts ...string) []*subscriber {
+func (l *Listener) getSubscriber(host string) *subscriber {
 	l.mu.Lock()
 	defer l.mu.Unlock()
-	var sbers []*subscriber
-	for _, host := range hosts {
-		if sber, exist := l.sbers[host]; exist {
-			sbers = append(sbers, sber)
-		}
-	}
-	return sbers
+	return l.sbers[host]
 }
