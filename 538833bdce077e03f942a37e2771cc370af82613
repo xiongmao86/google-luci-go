@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ead88f_b2597b97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-20T17:21:15Z",
+      "side": 1,
+      "message": "This will break downstream consumers of go.chromium.org/luci module. \"replace\" directive works only for main modules. When modules are used as a dependency, \"replace\" directives are ignored. It means Go will try to find module \"google.golang.org/google/devtools/issuetracker\" in the module registry and fail. This will at least break infra.git and Skia repos.\n\nI think the least painful solution would be just to rename imports: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3967576\n\nI was hoping \"vendor\" can be used, but looks like it suffers the same problem as \"replace\" and also partial vendoring is not supported https://github.com/golang/go/issues/52604 (i.e. we won\u0027t be able to vendor only google.golang.org/google/devtools/issuetracker).",
+      "revId": "538833bdce077e03f942a37e2771cc370af82613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "777661c4_19b5be3f",
