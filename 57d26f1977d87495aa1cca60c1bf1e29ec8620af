@@ -46,6 +46,30 @@
       },
       "revId": "57d26f1977d87495aa1cca60c1bf1e29ec8620af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f6cc325_df629aea",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-20T22:47:34Z",
+      "side": 1,
+      "message": "tbh, I think supporting var arg is already a bit of over engineering. What\u0027s wrong with just simple singular get?",
+      "parentUuid": "f6b632fe_72b752cb",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 3
+      },
+      "revId": "57d26f1977d87495aa1cca60c1bf1e29ec8620af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
