@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b34f17_5a7a3f49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-20T19:54:41Z",
+      "side": 1,
+      "message": "LGTM. I saw how it\u0027s used with the removal of AddBuild, and I like it.",
+      "revId": "e37590b4139a99b5e6b660a55133bbe4cbae58ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
