@@ -134,6 +134,30 @@
       },
       "revId": "a463237471e2d570d7db0dfa26e36f427e5bb24c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e71c9bd_944a546f",
+        "filename": "cv/internal/gerrit/poller/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-20T23:07:55Z",
+      "side": 1,
+      "message": "that\u0027s a good point. I will work on it.",
+      "parentUuid": "9a22b7b7_25d352c9",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 1
+      },
+      "revId": "a463237471e2d570d7db0dfa26e36f427e5bb24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
