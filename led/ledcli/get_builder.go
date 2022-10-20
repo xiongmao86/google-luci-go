@@ -22,6 +22,7 @@ import (
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/flag/stringlistflag"
 	"go.chromium.org/luci/led/job"
@@ -30,7 +31,7 @@ import (
 
 func getBuilderCmd(opts cmdBaseOptions) *subcommands.Command {
 	return &subcommands.Command{
-		UsageLine: "get-builder bucket_name:builder_name",
+		UsageLine: "get-builder bucket_name:builder_name or project/bucket/builder",
 		ShortDesc: "obtain a JobDefinition from a buildbucket builder",
 		LongDesc:  `Obtains the builder definition from buildbucket and produces a JobDefinition.`,
 
@@ -49,7 +50,9 @@ type cmdGetBuilder struct {
 	bbHost       string
 	canary       bool
 	priorityDiff int
+	realBuild    bool
 
+	project string
 	bucket  string
 	builder string
 }
@@ -63,6 +66,8 @@ func (c *cmdGetBuilder) initFlags(opts cmdBaseOptions) {
 		"Get a 'canary' build, rather than a 'prod' build.")
 	c.Flags.IntVar(&c.priorityDiff, "adjust-priority", 10,
 		"Increase or decrease the priority of the generated job. Note: priority works like Unix 'niceness'; Higher values indicate lower priority.")
+	c.Flags.BoolVar(&c.realBuild, "real-build", false,
+		"Get a synthesized build for the builder, which will become a real buildbucket build if launched.")
 	c.cmdBase.initFlags(opts)
 }
 
@@ -72,6 +77,18 @@ func (c *cmdGetBuilder) positionalRange() (min, max int) { return 1, 1 }
 func (c *cmdGetBuilder) validateFlags(ctx context.Context, positionals []string, env subcommands.Env) (err error) {
 	if err := pingHost(c.bbHost); err != nil {
 		return errors.Annotate(err, "buildbucket host").Err()
+	}
+
+	if c.realBuild {
+
+		builderID, err := protoutil.ParseBuilderID(positionals[0])
+		if err != nil {
+			return errors.Annotate(err, "cannot parse project/bucket/builder: %q", positionals[0]).Err()
+		}
+		c.project = builderID.Project
+		c.bucket = builderID.Bucket
+		c.builder = builderID.Builder
+		return nil
 	}
 
 	toks := strings.SplitN(positionals[0], ":", 2)
@@ -93,6 +110,7 @@ func (c *cmdGetBuilder) validateFlags(ctx context.Context, positionals []string,
 func (c *cmdGetBuilder) execute(ctx context.Context, authClient *http.Client, _ auth.Options, inJob *job.Definition) (out interface{}, err error) {
 	return ledcmd.GetBuilder(ctx, authClient, ledcmd.GetBuildersOpts{
 		BuildbucketHost: c.bbHost,
+		Project:         c.project,
 		Bucket:          c.bucket,
 		Builder:         c.builder,
 		Canary:          c.canary,
@@ -100,6 +118,7 @@ func (c *cmdGetBuilder) execute(ctx context.Context, authClient *http.Client, _ 
 		PriorityDiff:    c.priorityDiff,
 
 		KitchenSupport: c.kitchenSupport,
+		RealBuild:      c.realBuild,
 	})
 }
 
