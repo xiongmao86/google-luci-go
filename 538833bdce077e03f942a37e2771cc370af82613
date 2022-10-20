@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95e852d7_8e56378c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-10-20T05:17:47Z",
+      "side": 1,
+      "message": "Does this pass CQ?",
+      "revId": "538833bdce077e03f942a37e2771cc370af82613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "777661c4_19b5be3f",
         "filename": "go.mod",
         "patchSetId": 1
@@ -66,6 +83,24 @@
       "side": 1,
       "message": "Those modules are not published by the Buganizer team (yet?). Although they do share the same directory structure and domain with other public packages, it is not published.\n\nBasically they generate the protos and we check the code in manually, i.e. not fetched from github.",
       "parentUuid": "777661c4_19b5be3f",
+      "revId": "538833bdce077e03f942a37e2771cc370af82613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ee76567_e97fadba",
+        "filename": "go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-10-20T05:17:47Z",
+      "side": 1,
+      "message": "I have some questions then,\n* Did you get approval to publish these proto?\n* Did you ask buganizer team to publish these protos?\n* Is it fine to use LUCI copyright for those protos?\n\nAnd it might be better to have those in third_party dir with more explanation what is that for and how it is imported.",
+      "parentUuid": "2aeff37e_6ab89ca5",
       "revId": "538833bdce077e03f942a37e2771cc370af82613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
