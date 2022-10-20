@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "2570f6df3d1cc803d71bf24f9fbaeed7a135db3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d94c03a2_65cd9873",
+        "filename": "cv/internal/buildbucket/fake/client_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-20T19:47:35Z",
+      "side": 1,
+      "message": "nit-nit: Since we are no longer creating the builds with specific ids, IIUC this id will be non-existent because the fake schedules builds with monotonically decreasing ids starting from MaxInt64-1. Is that right? If so, I\u0027d be nice if this was a constant with a comment explaining why the id will not exist. (not a big deal, and can commit as-is though)",
+      "range": {
+        "startLine": 750,
+        "startChar": 8,
+        "endLine": 750,
+        "endChar": 43
+      },
+      "revId": "2570f6df3d1cc803d71bf24f9fbaeed7a135db3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
