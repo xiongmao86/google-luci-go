@@ -22,6 +22,30 @@
       },
       "revId": "57d26f1977d87495aa1cca60c1bf1e29ec8620af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b632fe_72b752cb",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-20T22:44:44Z",
+      "side": 1,
+      "message": "I\u0027d say it\u0027s over-engineering. This is not a public API. There is no reason to make it easy to parse the returned slice in such a way.",
+      "parentUuid": "46dbbcc4_65667429",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 3
+      },
+      "revId": "57d26f1977d87495aa1cca60c1bf1e29ec8620af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
