@@ -103,6 +103,24 @@
       "parentUuid": "2aeff37e_6ab89ca5",
       "revId": "538833bdce077e03f942a37e2771cc370af82613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "165488a2_9b8f4f0f",
+        "filename": "go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-20T05:29:12Z",
+      "side": 1,
+      "message": "* Yes we do have their approval for that, please see go/luci-analysis-buganizer-protos.\n\n* Yes we did ask them to do this but they do not want to own the generated protos (at least for the time being), that might change in the future. Additionally, we couldn\u0027t host them in the Github repo as that would cause confusion because that repo hosts protos for publicy accessible Google APIs.\n\n* Yes, as those protos have been generated specifically for us anyway, the generation tool is not very customizable, but we own the protos.",
+      "parentUuid": "1ee76567_e97fadba",
+      "revId": "538833bdce077e03f942a37e2771cc370af82613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
