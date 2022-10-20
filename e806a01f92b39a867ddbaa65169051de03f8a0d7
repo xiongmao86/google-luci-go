@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0b0d7a20_4168a444",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-20T19:45:38Z",
+      "side": 1,
+      "message": "ping",
+      "revId": "e806a01f92b39a867ddbaa65169051de03f8a0d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bc1e9789_8e5f45ae",
         "filename": "cv/internal/gerrit/listener/listener_test.go",
         "patchSetId": 5
