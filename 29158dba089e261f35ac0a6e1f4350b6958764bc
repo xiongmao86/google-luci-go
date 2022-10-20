@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a48ce9_62dbfbbd",
+        "filename": "analysis/frontend/ui/src/components/cl_list/cl_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-20T02:52:15Z",
+      "side": 1,
+      "message": "The model implementation for a clickable tooltip has it set:\nhttps://mui.com/material-ui/react-tooltip/#triggers --\u003e see \"Click\"",
+      "parentUuid": "1cbe8835_a2b082b8",
+      "revId": "29158dba089e261f35ac0a6e1f4350b6958764bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51229a4b_9f75cc76",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabc4d9e_c44251e2",
+        "filename": "analysis/frontend/ui/src/components/cl_list/cl_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-20T02:52:15Z",
+      "side": 1,
+      "message": "Done. The shorthand version does not seem to support the key attribute. However, I have updated the Fragment tag a few lines up.",
+      "parentUuid": "51229a4b_9f75cc76",
+      "revId": "29158dba089e261f35ac0a6e1f4350b6958764bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66eab35f_61307fda",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-10-20T02:38:15Z",
       "side": 1,
       "message": "you can achieve the same functionality without the \u0026nbsp which is usually cleaner;\n{`${cl.change} #${cl.patchset}`}",
+      "revId": "29158dba089e261f35ac0a6e1f4350b6958764bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44a7666d_a565fb42",
+        "filename": "analysis/frontend/ui/src/components/cl_list/cl_list.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-20T02:52:15Z",
+      "side": 1,
+      "message": "This results in the insertion of a regular space instead of a non-breaking space, which does not ensure the change and patchset number are kept together instead of awkwardly line-wrapped.",
+      "parentUuid": "66eab35f_61307fda",
       "revId": "29158dba089e261f35ac0a6e1f4350b6958764bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
