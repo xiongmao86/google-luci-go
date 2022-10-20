@@ -2,6 +2,11 @@ module go.chromium.org/luci
 
 go 1.17
 
+replace (
+	google.golang.org/genproto/googleapis/devtools/issuetracker => ./google.golang.org/genproto/googleapis/devtools/issuetracker
+	google.golang.org/google/devtools/issuetracker => ./google.golang.org/google/devtools/issuetracker
+)
+
 require (
 	cloud.google.com/go/bigquery v1.42.0
 	cloud.google.com/go/bigtable v1.16.0
@@ -64,6 +69,8 @@ require (
 	google.golang.org/api v0.99.0
 	google.golang.org/appengine v1.6.8-0.20220805212354-d981f2f002d3
 	google.golang.org/genproto v0.0.0-20221018160656-63c7b68cfc55
+	google.golang.org/genproto/googleapis/devtools/issuetracker v0.0.0
+	google.golang.org/google/devtools/issuetracker v0.0.0
 	google.golang.org/grpc v1.50.1
 	google.golang.org/grpc/cmd/protoc-gen-go-grpc v1.2.0
 	google.golang.org/protobuf v1.28.1
@@ -113,4 +120,5 @@ require (
 	golang.org/x/term v0.0.0-20220526004731-065cf7ba2467 // indirect
 	golang.org/x/text v0.3.7 // indirect
 	golang.org/x/xerrors v0.0.0-20220907171357-04be3eba64a2 // indirect
+	gopkg.in/yaml.v3 v3.0.0-20210107192922-496545a6307b // indirect
 )
