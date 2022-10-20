@@ -16,6 +16,52 @@
       "message": "this, too 😊",
       "revId": "a463237471e2d570d7db0dfa26e36f427e5bb24c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dfc1673_fb78f5cd",
+        "filename": "cv/internal/gerrit/poller/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-20T20:40:26Z",
+      "side": 1,
+      "message": "nit: `now.After` reads better, I don\u0027t think we care too much about now \u003d\u003d lastFull + interval as it would rarely happen",
+      "range": {
+        "startLine": 93,
+        "startChar": 23,
+        "endLine": 93,
+        "endChar": 34
+      },
+      "revId": "a463237471e2d570d7db0dfa26e36f427e5bb24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4c17b7c_28bc58a4",
+        "filename": "cv/internal/gerrit/poller/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-20T20:40:26Z",
+      "side": 1,
+      "message": "I think this should be encapsulated under gerrit/listener package as it will have very similar logic there.",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 1
+      },
+      "revId": "a463237471e2d570d7db0dfa26e36f427e5bb24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
