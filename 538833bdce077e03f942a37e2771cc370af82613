@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c9263bb_49a56fa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-20T23:23:15Z",
+      "side": 1,
+      "message": "oh, there is no way to make replace work for dependency inclusion?\n\nBy rename the imports you mean use the long imports?",
+      "parentUuid": "a4ead88f_b2597b97",
+      "revId": "538833bdce077e03f942a37e2771cc370af82613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "777661c4_19b5be3f",
