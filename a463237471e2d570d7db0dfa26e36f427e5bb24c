@@ -110,6 +110,30 @@
       },
       "revId": "a463237471e2d570d7db0dfa26e36f427e5bb24c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a22b7b7_25d352c9",
+        "filename": "cv/internal/gerrit/poller/query.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-20T22:59:38Z",
+      "side": 1,
+      "message": "sure, I agree that there might not be much code to reuse. But I still think it\u0027s a better idea to expose this method in the listener package because of the code coherence (in other word, why would the poller pakcage need to know how to evaluate the listener config and figure out whether the project has pub/sub enabled, all poller needs to know is a yes or no question). I would move the function to some file in listener package as is and add some documentation that the result is purely calculated from the latest listener config instead of consulting with the real time status of listener.",
+      "parentUuid": "0fdbc711_c05a2b2d",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 300,
+        "endChar": 1
+      },
+      "revId": "a463237471e2d570d7db0dfa26e36f427e5bb24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
