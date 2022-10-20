@@ -20,7 +20,7 @@ import (
 	"testing"
 	"time"
 
-	"cloud.google.com/go/pubsub"
+	"go.chromium.org/luci/cv/internal/configs/srvcfg"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	listenerpb "go.chromium.org/luci/cv/settings/listener"
 
@@ -36,7 +36,7 @@ func TestListener(t *testing.T) {
 		defer cancel()
 		client, closeFn := mockPubSub(ctx)
 		defer closeFn()
-		topic := mockTopicSub(ctx, client, "a.example.org", "a.example.org")
+		_ = mockTopicSub(ctx, client, "a.example.org", "a.example.org")
 		_ = mockTopicSub(ctx, client, "b.example.org", "b.example.org")
 		sch := &testScheduler{}
 		l := NewListener(client, sch)
@@ -44,31 +44,30 @@ func TestListener(t *testing.T) {
 		Convey("Run stops if context cancelled", func() {
 			ctx, cancel = context.WithCancel(ctx)
 			defer cancel()
-			gSettings := []*listenerpb.Settings_GerritSubscription{{Host: "a.example.org"}}
-			So(l.reload(ctx, gSettings), ShouldBeNil)
-
-			// override the proc with a custom handler to ensure that
-			// the listener is fully loaded and functioning.
-			startC := make(chan struct{})
-			l.sbers["a.example.org"].proc = &testProcessor{
-				handler: func(_ context.Context, m *pubsub.Message) error {
-					close(startC)
-					return nil
+			settings := &listenerpb.Settings{
+				GerritSubscriptions: []*listenerpb.Settings_GerritSubscription{
+					{Host: "a.example.org"},
 				},
 			}
-			// let it run and wait until it serves the first pubsub msg.
+			So(srvcfg.SetTestListenerConfig(ctx, settings), ShouldBeNil)
+
+			// launch and wait until the subscriber is up.
 			endC := make(chan struct{})
 			go func() {
 				l.Run(ctx)
 				close(endC)
 			}()
-			_, err := topic.Publish(ctx, &pubsub.Message{}).Get(ctx)
-			So(err, ShouldBeNil)
-			select {
-			case <-startC:
-			case <-time.After(10 * time.Second):
-				panic(errors.New("listener didn't start in 10s"))
+			for i := 0; i < 100; i++ {
+				l.mu.Lock()
+				sber, ok := l.sbers["a.example.org"]
+				l.mu.Unlock()
+				if ok && !sber.isStopped() {
+					break
+				}
+				time.Sleep(100 * time.Millisecond)
 			}
+			So(l.sbers["a.example.org"].isStopped(), ShouldBeFalse)
+
 			// cancel the context and wait until it terminates.
 			cancel()
 			select {
