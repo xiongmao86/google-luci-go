@@ -139,6 +139,24 @@
       "parentUuid": "165488a2_9b8f4f0f",
       "revId": "538833bdce077e03f942a37e2771cc370af82613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ef7c4c_d0bfe071",
+        "filename": "go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-10-20T06:39:04Z",
+      "side": 1,
+      "message": "I think we use third_party dir even if that is owned by google but imported from other place.",
+      "parentUuid": "62b8ec43_f7e7c2a0",
+      "revId": "538833bdce077e03f942a37e2771cc370af82613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
