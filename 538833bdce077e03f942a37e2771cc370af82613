@@ -121,6 +121,24 @@
       "parentUuid": "1ee76567_e97fadba",
       "revId": "538833bdce077e03f942a37e2771cc370af82613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62b8ec43_f7e7c2a0",
+        "filename": "go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-20T05:50:54Z",
+      "side": 1,
+      "message": "Do we consider those to be `third_party`, considering that we own them?",
+      "parentUuid": "165488a2_9b8f4f0f",
+      "revId": "538833bdce077e03f942a37e2771cc370af82613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
