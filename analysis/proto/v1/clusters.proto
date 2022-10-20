@@ -444,6 +444,10 @@ message DistinctClusterFailure {
     
         // The mode of the presubmit run. E.g. DRY_RUN, FULL_RUN, QUICK_DRY_RUN.
         luci.analysis.v1.PresubmitRunMode mode = 3;
+
+        // The status of the presubmit run. E.g. PRESUBMIT_RUN_STATUS_SUCCEEDED,
+        // PRESUBMIT_RUN_STATUS_FAILED.
+        luci.analysis.v1.PresubmitRunStatus status = 4;
     }
 
     // The identity of the test.
