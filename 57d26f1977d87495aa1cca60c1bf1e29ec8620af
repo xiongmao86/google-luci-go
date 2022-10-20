@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46dbbcc4_65667429",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-20T22:22:15Z",
+      "side": 1,
+      "message": "Should we add\n\n```\n} else {\n  sbers \u003d append(sbers, nil)\n}\n\n```\n\nnormally, if your input is a slice, the output slice should have the same length as the input one. Alternatively, you can make the code shorter by\n\n\n```\nsbers :\u003d make([]*subscriber, len(hosts))\nfor i, host :\u003d range hosts {\n  if sber, exist :\u003d l.sbers[host]; exist {\n    sbers[i] \u003d sber\n  }\n}\nreturn sbers\n```",
+      "range": {
+        "startLine": 170,
+        "startChar": 2,
+        "endLine": 170,
+        "endChar": 3
+      },
+      "revId": "57d26f1977d87495aa1cca60c1bf1e29ec8620af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
