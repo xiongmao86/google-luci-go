@@ -138,7 +138,7 @@ func NewBugUpdater(project string, mgrs map[string]BugManager, ac AnalysisClient
 	}
 }
 
-// Run updates files/updates bugs to match high-impact clusters as
+// Run files/updates bugs to match high-impact clusters as
 // identified by analysis. Each bug has a corresponding failure association
 // rule.
 // The passed progress should reflect the progress of re-clustering as captured
