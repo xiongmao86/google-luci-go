@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "05cd2f130c1e375e8ae65462a05310a5837d2a24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f87e28aa_32adf836",
+        "filename": "led/ledcli/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-21T00:49:19Z",
+      "side": 1,
+      "message": "The `new led real build` flow doesn\u0027t support kitchen, right? We don\u0027t have kitchen builders any more. We can clean up the related stuff in led (I mean in future, not necessarily in this cl).",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 97,
+        "endChar": 19
+      },
+      "revId": "05cd2f130c1e375e8ae65462a05310a5837d2a24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
