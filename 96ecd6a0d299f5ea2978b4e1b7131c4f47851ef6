@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "270cc7c4_74c02b6a",
+        "filename": "cv/internal/prjmanager/prjpb/tasks.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-21T22:14:34Z",
+      "side": 0,
+      "message": "👍 the new protoc warns that they are unused.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 60
+      },
+      "revId": "96ecd6a0d299f5ea2978b4e1b7131c4f47851ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
