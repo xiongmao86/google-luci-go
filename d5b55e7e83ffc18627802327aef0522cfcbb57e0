@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42d2712a_748db655",
+        "filename": "analysis/frontend/ui/src/components/test_variants_table/test_variants_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-21T00:59:56Z",
+      "side": 1,
+      "message": "This table should probably be called \"Exonerated Tests / Exonerated Test Variants\" instead of \"Test Variants\"",
+      "revId": "d5b55e7e83ffc18627802327aef0522cfcbb57e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7432ee3_91143222",
+        "filename": "analysis/frontend/ui/src/components/test_variants_table/test_variants_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-21T00:59:56Z",
+      "side": 1,
+      "message": "The way this is currently querying data is a hack for the prototype. I think this should be replaced with a fit-for-purpose RPC on the backend that returns the Test Variants in a cluster that were most recently exonerated, which we can then pass to QueryFailureRate.\n\nIdeally we would of course obtain the test variants in the cluster which are actually being exonerated but our current data layer cannot provide this for us, so querying whether the 100 most recently exonerated test variants are still being exonerated is our best bet.",
+      "revId": "d5b55e7e83ffc18627802327aef0522cfcbb57e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d109afa0_20541ffd",
+        "filename": "analysis/frontend/ui/src/components/test_variants_table/test_variants_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-21T00:59:56Z",
+      "side": 1,
+      "message": "FYI - This has a limit of 100 test variants for performance reasons.",
+      "revId": "d5b55e7e83ffc18627802327aef0522cfcbb57e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb7b368_d5e22702",
+        "filename": "analysis/frontend/ui/src/components/test_variants_table/test_variants_table_row/test_variants_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-21T00:59:56Z",
+      "side": 1,
+      "message": "fyi... various copy-paste issues still to be cleaned up",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 41,
+        "endChar": 35
+      },
+      "revId": "d5b55e7e83ffc18627802327aef0522cfcbb57e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62cfc725_a38cb989",
+        "filename": "analysis/frontend/ui/src/components/test_variants_table/test_variants_table_row/test_variants_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-21T00:59:56Z",
+      "side": 1,
+      "message": "I think this is showing more than should be shown right now.\n\nI think the row should be:\n\n- TestId\n- Variant\n- Is being exonerated? [Yes/No, but close to/No] with a tooltip or \"Why?\" button that opens popup that explains when test variants are exonerated, the current statistics, and links off to the runFlakyVerdict examples / recentVerdictsWithUnexpectedRuns examples.",
+      "revId": "d5b55e7e83ffc18627802327aef0522cfcbb57e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ee61c5_8ab2662b",
+        "filename": "analysis/frontend/ui/src/views/rule/rule.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-21T00:59:56Z",
+      "side": 1,
+      "message": "This section should appear on the cluster page as well, but should be conditional on the project being \u0027chromium\u0027 or \u0027chrome\u0027.",
+      "revId": "d5b55e7e83ffc18627802327aef0522cfcbb57e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
