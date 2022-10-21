@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c2a8d4_102c4364",
+        "filename": "cv/internal/gerrit/listener/project_finder.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-21T00:00:59Z",
+      "side": 1,
+      "message": "It was because I forgot to add a file. done now",
+      "parentUuid": "956b335b_992a6701",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "3387f59075ef2fb7b46ee0e5f9642bda305701f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
