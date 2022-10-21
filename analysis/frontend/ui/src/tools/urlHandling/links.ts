@@ -17,8 +17,10 @@ import {
   PresubmitRunId,
 } from '@/services/cluster';
 import {
-  ClusterId,
   Changelist,
+  ClusterId,
+  Variant,
+  variantAsPairs,
 } from '@/services/shared_models';
 
 export const linkToCluster = (project: string, c: ClusterId): string => {
@@ -59,7 +61,10 @@ export const presubmitRunLink = (runId: PresubmitRunId): string => {
   return `https://luci-change-verifier.appspot.com/ui/run/${runId.id}`;
 };
 
-export const testHistoryLink = (project: string, testId: string, query: string): string => {
+export const testHistoryLink = (project: string, testId: string, partialVariant?: Variant): string => {
+  const query = variantAsPairs(partialVariant).map((vp) => {
+    return 'V:' + encodeURIComponent(vp.key || '') + '=' + encodeURIComponent(vp.value);
+  }).join(' ');
   return `https://ci.chromium.org/ui/test/${encodeURIComponent(project)}/${encodeURIComponent(testId)}?q=${encodeURIComponent(query)}`;
 };
 
@@ -69,7 +74,7 @@ export const loginLink = (redirectTarget: string): string => {
   return window.loginUrl + '?r=' + encodeURIComponent(redirectTarget);
 };
 
-// loginLink constructs a URL to logout from LUCI Analysis, with a redirect to
+// logoutLink constructs a URL to logout from LUCI Analysis, with a redirect to
 // the given absolute URL (which should start with "/").
 export const logoutLink = (redirectTarget: string): string => {
   return window.logoutUrl + '?r=' + encodeURIComponent(redirectTarget);

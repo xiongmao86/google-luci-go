@@ -16,8 +16,9 @@ import { AuthorizedPrpcClient } from '@/clients/authorized_client';
 
 import {
   AssociatedBug,
-  ClusterId,
   Changelist,
+  ClusterId,
+  Variant,
 } from './shared_models';
 
 export const getClustersService = () => {
@@ -46,6 +47,7 @@ export class ClustersService {
   async queryClusterSummaries(request: QueryClusterSummariesRequest): Promise<QueryClusterSummariesResponse> {
     return this.client.call(ClustersService.SERVICE, 'QueryClusterSummaries', request);
   }
+
 
   async queryClusterFailures(request: QueryClusterFailuresRequest): Promise<QueryClusterFailuresResponse> {
     return this.client.call(ClustersService.SERVICE, 'QueryClusterFailures', request);
@@ -78,13 +80,13 @@ export interface Cluster {
   // Only populated for suggested clusters where has_example = true.
   title?: string;
   // The total number of user changelists which failed presubmit.
-  userClsFailedPresubmit: MetricValues;
+  userClsFailedPresubmit: ImpactValues;
   // The total number of failures in the cluster that occurred on tryjobs
   // that were critical (presubmit-blocking) and were exonerated for a
   // reason other than NOT_CRITICAL or UNEXPECTED_PASS.
-  criticalFailuresExonerated: MetricValues;
+  criticalFailuresExonerated: ImpactValues;
   // The total number of failures in the cluster.
-  failures: MetricValues;
+  failures: ImpactValues;
   // The failure association rule equivalent to the cluster. Populated only
   // for suggested clusters where has_example = true; for rule-based
   // clusters, lookup the rule instead. Used to facilitate creating a new
@@ -92,7 +94,7 @@ export interface Cluster {
   equivalentFailureAssociationRule: string | undefined;
 }
 
-export interface MetricValues {
+export interface ImpactValues {
   // The impact for the last day.
   oneDay: Counts;
   // The impact for the last three days.
@@ -239,20 +241,6 @@ export type BuildStatus =
 export interface Exoneration {
   // The machine-readable reason for the exoneration.
   reason: ExonerationReason;
-}
-
-// Key/Value Variant pair that describes (part of) a way to run a test.
-export interface VariantPair {
-  key?: string;
-  value?: string;
-}
-
-export interface VariantDef {
-  [key: string]: string | undefined;
-}
-
-export interface Variant {
-  def: VariantDef;
 }
 
 // Identity of a presubmit run.

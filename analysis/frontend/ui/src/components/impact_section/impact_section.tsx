@@ -12,8 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { useParams } from 'react-router-dom';
-
 import CircularProgress from '@mui/material/CircularProgress';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
@@ -23,18 +21,23 @@ import LoadErrorAlert from '@/components/load_error_alert/load_error_alert';
 import ImpactTable from '@/components/impact_table/impact_table';
 import useFetchCluster from '@/hooks/use_fetch_cluster';
 
-const ImpactSection = () => {
-  const { project, algorithm, id } = useParams();
-  let currentAlgorithm = algorithm;
-  if (!currentAlgorithm) {
-    currentAlgorithm = 'rules';
-  }
+interface Props {
+  project: string;
+  clusterAlgorithm: string;
+  clusterId: string;
+}
+
+const ImpactSection = ({
+  project,
+  clusterAlgorithm,
+  clusterId,
+}: Props) => {
   const {
     isLoading,
     isSuccess,
     data: cluster,
     error,
-  } = useFetchCluster(project, currentAlgorithm, id);
+  } = useFetchCluster(project, clusterAlgorithm, clusterId);
   return (
     <Paper elevation={3} sx={{ pt: 1, pb: 4 }}>
       <Container maxWidth={false}>

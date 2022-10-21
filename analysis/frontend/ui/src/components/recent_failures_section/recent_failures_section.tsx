@@ -12,32 +12,30 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { useParams } from 'react-router-dom';
-
 import Container from '@mui/material/Container';
 import Paper from '@mui/material/Paper';
 
 import FailuresTable from '@/components/failures_table/failures_table';
 
-const RecentFailuresSection = () => {
-  const { project, algorithm, id } = useParams();
-  let currentAlgorithm = algorithm;
-  if (!currentAlgorithm) {
-    currentAlgorithm = 'rules-v2';
-  }
+interface Props {
+  project: string;
+  clusterAlgorithm: string;
+  clusterId: string;
+}
 
+const RecentFailuresSection = ({
+  project,
+  clusterAlgorithm,
+  clusterId,
+}: Props) => {
   return (
     <Paper elevation={3} sx={{ pt: 1, pb: 4 }}>
       <Container maxWidth={false}>
         <h2>Recent Failures</h2>
-        {
-          (id && project) && (
-            <FailuresTable
-              clusterAlgorithm={currentAlgorithm}
-              clusterId={id}
-              project={project}/>
-          )
-        }
+        <FailuresTable
+          project={project}
+          clusterAlgorithm={clusterAlgorithm}
+          clusterId={clusterId}/>
       </Container>
     </Paper>
   );

@@ -46,7 +46,9 @@ import {
   testHistoryLink,
   presubmitRunLink,
 } from '@/tools/urlHandling/links';
+
 import CLList from '@/components/cl_list/cl_list';
+import { Variant } from '@/services/shared_models';
 
 interface Props {
   project: string;
@@ -96,9 +98,16 @@ const FailuresTableRows = ({
     return unselectedVariantPairs.filter((vp) => vp != null).map((vp) => vp!);
   };
 
-  const query = parentKeys.filter((v) => v.type == 'variant').map((v) => {
-    return 'V:' + encodeURIComponent(v.key || '') + '=' + encodeURIComponent(v.value);
-  }).join(' ');
+  const partialVariant = (): Variant => {
+    // Returns the parent grouping keys as a partial variant.
+    const result: Variant = { def: {} };
+    parentKeys.forEach((v) => {
+      if (v.type == 'variant' && v.key) {
+        result.def[v.key] = v.value;
+      }
+    });
+    return result;
+  };
 
   const presubmitRunIcon = (run: PresubmitRun) => {
     if (run.status == 'PRESUBMIT_RUN_STATUS_SUCCEEDED') {
@@ -257,7 +266,7 @@ const FailuresTableRows = ({
                   <Link
                     sx={{ display: 'inline-flex' }}
                     aria-label='Test history link'
-                    href={testHistoryLink(project, group.key.value, query)}
+                    href={testHistoryLink(project, group.key.value, partialVariant())}
                     target="_blank">
                       History
                   </Link>

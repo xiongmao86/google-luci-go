@@ -18,7 +18,7 @@ import fetchMock from 'fetch-mock-jest';
 
 import { screen } from '@testing-library/react';
 
-import { renderWithRouterAndClient } from '@/testing_tools/libs/mock_router';
+import { renderWithClient } from '@/testing_tools/libs/mock_rquery';
 import { mockFetchAuthState } from '@/testing_tools/mocks/authstate_mock';
 import {
   getMockCluster,
@@ -44,10 +44,8 @@ describe('test ClusterInfo component', () => {
 
     mockBatchGetCluster(project, algorithm, id, mockCluster);
 
-    renderWithRouterAndClient(
-        <ClusterInfo />,
-        `/p/${project}/clusters/${algorithm}/${id}`,
-        '/p/:project/clusters/:algorithm/:id',
+    renderWithClient(
+        <ClusterInfo project={project} clusterAlgorithm={algorithm} clusterId={id} />,
     );
 
     await screen.findByText('Failure reason cluster');
@@ -64,10 +62,8 @@ describe('test ClusterInfo component', () => {
 
     mockBatchGetCluster(project, algorithm, id, mockCluster);
 
-    renderWithRouterAndClient(
-        <ClusterInfo />,
-        `/p/${project}/clusters/${algorithm}/${id}`,
-        '/p/:project/clusters/:algorithm/:id',
+    renderWithClient(
+        <ClusterInfo project={project} clusterAlgorithm={algorithm} clusterId={id} />,
     );
 
     await screen.findByText('Test name cluster');

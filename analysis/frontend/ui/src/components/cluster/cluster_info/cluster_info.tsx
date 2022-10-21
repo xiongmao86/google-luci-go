@@ -14,7 +14,6 @@
 
 import {
   Link,
-  useParams,
 } from 'react-router-dom';
 
 import Box from '@mui/material/Box';
@@ -85,17 +84,25 @@ const ClusterDetails = ({
   );
 };
 
-const ClusterInfo = () => {
-  const { project, algorithm, id } = useParams();
+interface Props {
+  project: string;
+  clusterAlgorithm: string;
+  clusterId: string;
+}
 
+const ClusterInfo = ({
+  project,
+  clusterAlgorithm,
+  clusterId,
+}: Props) => {
   const {
     isLoading,
     isSuccess,
     data: cluster,
     error,
-  } = useFetchCluster(project, algorithm, id);
+  } = useFetchCluster(project, clusterAlgorithm, clusterId);
 
-  if (!algorithm) {
+  if (!clusterAlgorithm) {
     return (
       <ErrorAlert
         errorTitle="Clustering algorithm not specified"
@@ -105,9 +112,9 @@ const ClusterInfo = () => {
   }
 
   let criteriaName = '';
-  if (algorithm.startsWith('testname-')) {
+  if (clusterAlgorithm.startsWith('testname-')) {
     criteriaName = 'Test name cluster';
-  } else if (algorithm.startsWith('reason-')) {
+  } else if (clusterAlgorithm.startsWith('reason-')) {
     criteriaName = 'Failure reason cluster';
   }
 
@@ -120,7 +127,7 @@ const ClusterInfo = () => {
     );
   }
 
-  if (!id) {
+  if (!clusterId) {
     return (
       <ErrorAlert
         errorTitle="ClusterID not specified"
@@ -153,8 +160,8 @@ const ClusterInfo = () => {
               project={project}
               cluster={cluster}
               criteriaName={criteriaName}
-              clusterAlgorithm={algorithm}
-              clusterId={id}
+              clusterAlgorithm={clusterAlgorithm}
+              clusterId={clusterId}
             />
           )
         }

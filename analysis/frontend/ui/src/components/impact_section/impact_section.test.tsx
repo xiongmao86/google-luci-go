@@ -17,7 +17,7 @@ import fetchMock from 'fetch-mock-jest';
 
 import { screen } from '@testing-library/react';
 
-import { renderWithRouterAndClient } from '@/testing_tools/libs/mock_router';
+import { renderWithClient } from '@/testing_tools/libs/mock_rquery';
 import { mockFetchAuthState } from '@/testing_tools/mocks/authstate_mock';
 import {
   getMockCluster,
@@ -39,29 +39,10 @@ describe('test ImpactSection component', () => {
   it('given an algorithm, should fetch cluster for that algorithm', async () => {
     const cluster = getMockCluster('123456');
 
-    mockBatchGetCluster('chrome', 'rules-v2', '123456', cluster);
-
-    renderWithRouterAndClient(
-        <ImpactSection />,
-        '/p/chrome/clusters/rules-v2/123456',
-        '/p/:project/clusters/:algorithm/:id',
-    );
-
-    
-    await screen.findByText('Impact');
-
-    expect(screen.getByTestId('impact-table')).toBeInTheDocument();
-  });
-
-  it('given no algorithm, should default to `rule`', async () => {
-    const cluster = getMockCluster('123456');
-
     mockBatchGetCluster('chrome', 'rules', '123456', cluster);
 
-    renderWithRouterAndClient(
-        <ImpactSection />,
-        '/p/chrome/rules/123456',
-        '/p/:project/rules/:id',
+    renderWithClient(
+        <ImpactSection project='chrome' clusterAlgorithm='rules' clusterId='123456' />,
     );
 
     await screen.findByText('Impact');

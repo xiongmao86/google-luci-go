@@ -12,25 +12,39 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { useParams } from 'react-router-dom';
+
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
 
 import ClusterTopPanel from '@/components/cluster/cluster_top_panel/cluster_top_panel';
 import ImpactSection from '@/components/impact_section/impact_section';
 import RecentFailuresSection from '@/components/recent_failures_section/recent_failures_section';
+import ErrorAlert from '@/components/error_alert/error_alert';
 
 const ClusterPage = () => {
+  const { project, algorithm, id } = useParams();
+
+  if (!project || !algorithm || !id) {
+    return (
+      <ErrorAlert
+        errorTitle="Project or Cluster ID is not specified"
+        errorText="Project or Cluster ID not specified in the URL, please make sure you have the correct URL and try again."
+        showError/>
+    );
+  }
+
   return (
     <Container className='mt-1' maxWidth={false}>
       <Grid sx={{ mt: 1 }} container spacing={2}>
         <Grid item xs={12}>
-          <ClusterTopPanel />
+          <ClusterTopPanel project={project} clusterAlgorithm={algorithm} clusterId={id} />
         </Grid>
         <Grid item xs={12}>
-          <ImpactSection />
+          <ImpactSection project={project} clusterAlgorithm={algorithm} clusterId={id} />
         </Grid>
         <Grid item xs={12}>
-          <RecentFailuresSection />
+          <RecentFailuresSection project={project} clusterAlgorithm={algorithm} clusterId={id} />
         </Grid>
       </Grid>
     </Container>
