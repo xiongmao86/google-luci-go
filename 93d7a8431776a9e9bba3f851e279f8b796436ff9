@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b0e7664_8695121e",
+        "filename": "cv/internal/gerrit/listener/util.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-21T00:58:59Z",
+      "side": 1,
+      "message": "I think this is normally called `anchorRegexps`",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "93d7a8431776a9e9bba3f851e279f8b796436ff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
