@@ -69,3 +69,17 @@ func BucketKey(ctx context.Context, project, bucket string) *datastore.Key {
 		Parent: ProjectKey(ctx, project),
 	})
 }
+
+var _ datastore.PropertyLoadSaver = (*Bucket)(nil)
+
+// Load implements datastore.PropertyLoadSaver
+func (b *Bucket) Load(p datastore.PropertyMap) error {
+	return datastore.GetPLS(b).Load(p)
+}
+
+// Save implements datastore.PropertyLoadSaver. It mutates this bucket entity
+// by always copying its ID value into the bucket_name field.
+func (b *Bucket) Save(withMeta bool) (datastore.PropertyMap, error) {
+	b.Bucket = b.ID
+	return datastore.GetPLS(b).Save(withMeta)
+}
