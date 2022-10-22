@@ -491,12 +491,15 @@ func (u *Updater) handleCLWithBackend(ctx context.Context, task *UpdateCLTask, c
 
 	// Transactionally update the CL.
 	var changed bool
+	var changedSnapshot bool
 	transClbk := func(latest *CL) error {
+		changedSnapshot = updateFields.shouldUpdateSnapshot(latest, backend)
 		if changed = updateFields.Apply(latest, backend); !changed {
 			// Someone, possibly even us in case of Datastore transaction retry, has
 			// already updated this CL.
 			return ErrStopMutation
 		}
+		changedSnapshot = changed && changedSnapshot
 		return nil
 	}
 	if cl.ID == 0 {
@@ -526,15 +529,15 @@ func (u *Updater) handleCLWithBackend(ctx context.Context, task *UpdateCLTask, c
 		}
 		metrics.Internal.CLIngestionLatency.Add(
 			ctx, delay.Seconds(), task.GetRequester().String(), task.GetIsForDep(),
-			task.GetLuciProject())
+			task.GetLuciProject(), changedSnapshot)
 		metrics.Internal.CLIngestionLatencyWithoutFetch.Add(
 			ctx, (delay - fetchDuration).Seconds(), task.GetRequester().String(),
-			task.GetIsForDep(), task.GetLuciProject())
+			task.GetIsForDep(), task.GetLuciProject(), changedSnapshot)
 		fallthrough
 	default:
 		metrics.Internal.CLIngestionAttempted.Add(
 			ctx, 1, task.GetRequester().String(), changed, task.GetIsForDep(),
-			task.GetLuciProject())
+			task.GetLuciProject(), changedSnapshot)
 	}
 	return nil
 }
