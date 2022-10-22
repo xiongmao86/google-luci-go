@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c22191da_b430f9e7",
+        "filename": "buildbucket/appengine/model/bucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-22T05:39:48Z",
+      "side": 1,
+      "message": "update docstring too (i.e. this field is \"computed\" and exists because v1 apis are allowed to search without a luci project context)?",
+      "revId": "756775aeb764dbbc5b9f18355375c399a88dccca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
