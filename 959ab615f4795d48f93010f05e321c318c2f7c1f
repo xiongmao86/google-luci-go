@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "704281f1_a47ff92a",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-10-23T23:22:46Z",
+      "side": 1,
+      "message": "please annotate the error here",
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "566089e8_2721f23d",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-10-23T23:22:46Z",
+      "side": 1,
+      "message": "Are there ever going to be multiple runs for a commit?",
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cd21400_a9446636",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-10-23T23:22:46Z",
+      "side": 1,
+      "message": "I assume you are skipping the \u003e check because the blamelist is in reverse sorted order?  You may want to add a comment here to make that explicit.",
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab4eb210_32846d36",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-10-23T23:22:46Z",
+      "side": 1,
+      "message": "Please add context on why it is invalid, eg. last passed is after first failed",
+      "range": {
+        "startLine": 97,
+        "startChar": 27,
+        "endLine": 97,
+        "endChar": 51
+      },
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa0d6c50_dbdd9148",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-10-23T23:22:46Z",
+      "side": 1,
+      "message": "you are discarding the error here, which will make debugging failures difficult.  Do you have to do this?",
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55394fcf_28b75e2a",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-10-23T23:22:46Z",
+      "side": 1,
+      "message": "How deep does the recursion go?  Should you place a limit of 50 levels or something to prevent stack overflow?",
+      "range": {
+        "startLine": 206,
+        "startChar": 30,
+        "endLine": 206,
+        "endChar": 38
+      },
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce731535_8f98e651",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-10-23T23:22:46Z",
+      "side": 1,
+      "message": "Maybe I am misunderstanding, but shouldn\u0027t this be []int{2,5,7}?  You aer giving 3 dividers right?",
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
