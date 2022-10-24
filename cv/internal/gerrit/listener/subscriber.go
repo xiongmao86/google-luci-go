@@ -95,8 +95,14 @@ func (s *subscriber) start(ctx context.Context) error {
 		// cancel the context on exit.
 		defer cancel()
 		defer close(s.done)
-		err := s.sub.Receive(cctx, func(ctx context.Context, m *pubsub.Message) {
-			switch err := s.proc.process(ctx, m); {
+		err := s.sub.Receive(cctx, func(pctx context.Context, m *pubsub.Message) {
+			if pctx.Err() != nil {
+				logging.Warningf(cctx, "subscriber.process: %s", pctx.Err())
+				m.Nack()
+				return
+			}
+
+			switch err := s.proc.process(pctx, m); {
 			case err == nil:
 				m.Ack()
 			case transient.Tag.In(err):
