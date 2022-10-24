@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89314a31_2d6e60cd",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-24T23:07:15Z",
+      "side": 1,
+      "message": "`cctx` for consistency.",
+      "range": {
+        "startLine": 100,
+        "startChar": 21,
+        "endLine": 100,
+        "endChar": 24
+      },
+      "revId": "d0a1237587ecd300af091e45745809afdd6194d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24e271d4_cd71bb45",
+        "filename": "cv/internal/gerrit/listener/subscriber.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-24T23:07:15Z",
+      "side": 1,
+      "message": "I\u0027d add the same thing after this line as well. The first check fixes the issue when callback is invoked with cancelled context and the second check fixes the rare issue that context is cancelled while the gerrit processor is still processing (though it is blazingly fast today).",
+      "revId": "d0a1237587ecd300af091e45745809afdd6194d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
