@@ -96,6 +96,12 @@ func (s *subscriber) start(ctx context.Context) error {
 		defer cancel()
 		defer close(s.done)
 		err := s.sub.Receive(cctx, func(ctx context.Context, m *pubsub.Message) {
+			if ctx.Err() != nil {
+				logging.Warningf(ctx, "subscriber.process: %s", ctx.Err())
+				m.Nack()
+				return
+			}
+
 			switch err := s.proc.process(ctx, m); {
 			case err == nil:
 				m.Ack()
