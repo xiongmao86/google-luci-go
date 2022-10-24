@@ -22,6 +22,30 @@
       },
       "revId": "a91f7eb65134010f88d047762648247b05cfb3e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60958bb0_42f4d054",
+        "filename": "cv/api/bigquery/v1/attempt.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-24T16:45:08Z",
+      "side": 1,
+      "message": "I believe so. For example, if you look at cv/internal/run/storage.pb.go, it contains the same pattern of changes even though this CL doesn\u0027t have a change for the .proto.",
+      "parentUuid": "58df0834_f439c55c",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 17
+      },
+      "revId": "a91f7eb65134010f88d047762648247b05cfb3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
