@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58df0834_f439c55c",
+        "filename": "cv/api/bigquery/v1/attempt.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-24T16:30:18Z",
+      "side": 1,
+      "message": "would those type of changes stick? If we don\u0027t change the original proto file. The next regen would just bring the \u0027*\u0027 style list back.",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 17
+      },
+      "revId": "a91f7eb65134010f88d047762648247b05cfb3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
