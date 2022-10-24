@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d19e7647_9c04ed3a",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-24T18:32:49Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this?\n\nI think in the new work flow, this task only needs to create Backend Task by calling backend.RunTask RPC.\n\nIt doesn\u0027t need to sync with backend task, because either the backend will call UpdateBuildTask itself or bbagent will call UpdateBuild to do the updates.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "bf20a9e762829d0708a2a12eb185bcf3cfdbf053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
