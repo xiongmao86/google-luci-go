@@ -39,6 +39,24 @@
       "message": "I think you need to run `gclient runhooks` to update your protoc version.",
       "revId": "c558454b94e9ffdd9a10c48c6d44e1b5a14c1371",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f54ee2_a6102cbf",
+        "filename": "buildbucket/proto/build_field_visibility.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-10-24T22:00:39Z",
+      "side": 1,
+      "message": "I ran it and `go generate` still changes everything to `v3.17.3`. What version should I be seeing?",
+      "parentUuid": "3cac6d98_e653de5b",
+      "revId": "c558454b94e9ffdd9a10c48c6d44e1b5a14c1371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
