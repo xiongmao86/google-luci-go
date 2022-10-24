@@ -46,6 +46,30 @@
       },
       "revId": "a91f7eb65134010f88d047762648247b05cfb3e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eeaa4d1_30a27e52",
+        "filename": "cv/api/bigquery/v1/attempt.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-24T17:12:49Z",
+      "side": 1,
+      "message": "I see. So this is the output of `go generate ./...`. I thought your IDE did the formatting or you\u0027ve run `gofmt`. LGTM",
+      "parentUuid": "60958bb0_42f4d054",
+      "range": {
+        "startLine": 412,
+        "startChar": 0,
+        "endLine": 420,
+        "endChar": 17
+      },
+      "revId": "a91f7eb65134010f88d047762648247b05cfb3e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
