@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c0d4a73_d3bf2dd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-25T21:24:43Z",
+      "side": 1,
+      "message": "\u003e however for adding additional SANs entries is anchored at root of trust.\n\nHow does it look?",
+      "parentUuid": "821e3f63_8c9a5e40",
+      "revId": "5cab73bf2681aef3b2eebfe0cab6adc5f19d0311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2014d131_df3c382f",
