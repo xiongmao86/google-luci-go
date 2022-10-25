@@ -19,6 +19,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"path/filepath"
 	"sort"
 	"strings"
 
@@ -148,7 +149,7 @@ func (vr *validateRun) validateExisting(ctx context.Context, dir string) (*valid
 		Output:        configSet.AsOutput("."),
 		Meta:          vr.Meta,
 		ConfigService: vr.ConfigService,
-	})
+	}, nil)
 	return &validateResult{Validation: res}, err
 }
 
@@ -213,6 +214,35 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 		}
 	}
 
+	var fullPaths = make([]string, len(state.Visited))
+	copy(fullPaths, state.Visited)
+
+	for index, _ := range fullPaths {
+		fullPaths[index] = filepath.Join(state.Inputs.Path, fullPaths[index])
+	}
+
+	path, errGetConfigFile := base.GuessConfigFilePath(fullPaths, true, true)
+
+	if errGetConfigFile != nil {
+		return nil, errGetConfigFile
+	}
+
+	// Initialize and return
+	rewriter, loadRewriterErr := base.LoadRewriterFromConfig(path)
+
+	if loadRewriterErr != nil {
+		return nil, loadRewriterErr
+	}
+
+	// Warn users that the config file is not correctly placed at room
+	// We need to strip the last backslash character of the state.Inputs.Path
+	if (path != "") && (path != state.Inputs.Path[:len(state.Inputs.Path)-1]) {
+		fmt.Printf(
+			"Config file found at %s, but please note it should be at where <entry_point>.star is - %s\n",
+			path, state.Inputs.Path,
+		)
+	}
+
 	// Apply local linters and validate outputs via LUCI Config RPC. This silently
 	// skips configs not belonging to any config sets.
 	result.LinterFindings, result.Validation, err = base.Validate(ctx, base.ValidateParams{
@@ -221,6 +251,6 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 		Output:        output,
 		Meta:          meta,
 		ConfigService: vr.ConfigService,
-	})
+	}, rewriter)
 	return result, err
 }
