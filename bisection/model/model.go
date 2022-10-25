@@ -147,6 +147,8 @@ type CompileRerunBuild struct {
 	Type RerunBuildType `gae:"rerun_type"`
 	// Key to the Suspect, if this is for culprit verification
 	Suspect *datastore.Key `gae:"suspect"`
+	// Key to NthSectionAnalysis, if this is for nthsection
+	NthSectionAnalysis *datastore.Key `gae:"nthsection_analysis"`
 	// LUCI build data
 	LuciBuild
 }

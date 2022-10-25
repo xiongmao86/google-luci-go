@@ -105,17 +105,14 @@ func (snapshot *NthSectionSnapshot) GetCurrentRegressionRange() (int, int, error
 // The first return value will be true iff there is a result
 // Second value will be the index of the culprit in the blamelist
 func (snapshot *NthSectionSnapshot) GetCulprit() (bool, int, error) {
-	// GetCurrentRegressionRange returns the range that contain the culprit
-	start, end, err := snapshot.GetCurrentRegressionRange()
+	ff, lp, err := snapshot.GetCurrentRegressionRange()
 	if err != nil {
 		return false, 0, err
 	}
-	// We haven't found the culprit yet
-	if start != end {
+	if ff != lp {
 		return false, 0, nil
 	}
-	// The regression range only has 1 element: it is the culprit
-	return true, start, nil
+	return true, ff, nil
 }
 
 type NthSectionSnapshotChunk struct {
@@ -152,10 +149,24 @@ func (snapshot *NthSectionSnapshot) FindNextIndicesToRun(n int) ([]int, error) {
 	return result, nil
 }
 
+// FindNextCommitsToRun is similar to FindNextIndicesToRun,
+// but it returns the commit hashes instead of indice
+func (snapshot *NthSectionSnapshot) FindNextCommitsToRun(n int) ([]string, error) {
+	indices, err := snapshot.FindNextIndicesToRun(n)
+	if err != nil {
+		return nil, err
+	}
+	commits := make([]string, len(indices))
+	for i, index := range indices {
+		commits[i] = snapshot.BlameList.Commits[index].Commit
+	}
+	return commits, nil
+}
+
 // findRegressionChunks finds the regression range and breaks it into chunks
 // the result will be sorted (biggest chunk will come first)
 func (snapshot *NthSectionSnapshot) findRegressionChunks() ([]*NthSectionSnapshotChunk, error) {
-	start, end, err := snapshot.GetCurrentRegressionRange()
+	ff, lp, err := snapshot.GetCurrentRegressionRange()
 	if err != nil {
 		return nil, err
 	}
@@ -163,6 +174,8 @@ func (snapshot *NthSectionSnapshot) findRegressionChunks() ([]*NthSectionSnapsho
 	// Find the indices of running builds in the regression range
 	// We should not run again for those builds, but instead, we should
 	// use those builds to break the range into smaller chunks
+	start := ff
+	end := lp
 	chunks := []*NthSectionSnapshotChunk{}
 	for _, run := range snapshot.Runs {
 		if run.Index >= start && run.Index <= end && run.Status == lbpb.RerunStatus_IN_PROGRESS {

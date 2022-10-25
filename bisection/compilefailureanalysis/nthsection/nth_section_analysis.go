@@ -22,15 +22,16 @@ import (
 	lbpb "go.chromium.org/luci/bisection/proto"
 	"go.chromium.org/luci/bisection/util/changelogutil"
 
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 )
 
 func Analyze(
 	c context.Context,
-	cfa *lbm.CompileFailureAnalysis,
-	rr *lbpb.RegressionRange) (*lbm.CompileNthSectionAnalysis, error) {
+	cfa *lbm.CompileFailureAnalysis) (*lbm.CompileNthSectionAnalysis, error) {
 	// Create a new CompileNthSectionAnalysis Entity
 	nthSectionAnalysis := &lbm.CompileNthSectionAnalysis{
 		ParentAnalysis: datastore.KeyForObj(c, cfa),
@@ -38,7 +39,7 @@ func Analyze(
 		Status:         lbpb.AnalysisStatus_CREATED,
 	}
 
-	changeLogs, err := changelogutil.GetChangeLogs(c, rr)
+	changeLogs, err := changelogutil.GetChangeLogs(c, cfa.InitialRegressionRange)
 	if err != nil {
 		logging.Infof(c, "Cannot fetch changelog for analysis %d", cfa.Id)
 	}
@@ -48,25 +49,46 @@ func Analyze(
 		return nil, err
 	}
 
-	err = startAnalysis(c, nthSectionAnalysis)
+	err = startAnalysis(c, nthSectionAnalysis, cfa)
 	if err != nil {
-		return nil, err
+		return nil, errors.Annotate(err, "couldn't start analysis %d", cfa.Id).Err()
 	}
 	return nthSectionAnalysis, nil
 }
 
 // startAnalysis will based on find next commit(s) for rerun and schedule them
-func startAnalysis(c context.Context, nthSectionAnalysis *lbm.CompileNthSectionAnalysis) error {
-	_, err := CreateSnapshot(c, nthSectionAnalysis)
+func startAnalysis(c context.Context, nthSectionAnalysis *lbm.CompileNthSectionAnalysis, cfa *lbm.CompileFailureAnalysis) error {
+	snapshot, err := CreateSnapshot(c, nthSectionAnalysis)
 	if err != nil {
 		return err
 	}
 
-	// TODO (nqmtuan): find the commits to run and schedule the run
-	// maxRerun = 1 // bisection
-	// snapshot.FindNextIndicesToRun(3)
+	// maxRerun controls how many rerun we can run at a time
+	// Its value depends on the importance of the analysis, availability of bots etc...
+	// For now, hard-code it to run bisection
+	maxRerun := 1 // bisection
+	commits, err := snapshot.FindNextCommitsToRun(maxRerun)
+	if err != nil {
+		return errors.Annotate(err, "couldn't find commits to run").Err()
+	}
+
+	for _, commit := range commits {
+		gitilesCommit := &buildbucketpb.GitilesCommit{
+			Host:    cfa.InitialRegressionRange.FirstFailed.Host,
+			Project: cfa.InitialRegressionRange.FirstFailed.Project,
+			Ref:     cfa.InitialRegressionRange.FirstFailed.Ref,
+			Id:      commit,
+		}
+		// As commit is only a string, we need to get the gitiles commit information
+		// including  host, project, etc
+
+	}
 
 	return nil
+}
+
+func rerunCommit(c context.Context, nthSectionAnalysis *lbm.CompileNthSectionAnalysis, commit *buildbucketpb.GitilesCommit) error {
+
 }
 
 func updateBlameList(c context.Context, nthSectionAnalysis *lbm.CompileNthSectionAnalysis, changeLogs []*lbm.ChangeLog) error {
