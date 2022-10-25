@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "821e3f63_8c9a5e40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-10-25T21:21:49Z",
+      "side": 1,
+      "message": "CF sets SANs as FQDN by itself (using something similar to hostname -f itself), however for adding additional SANs entries is anchored at root of trust.\n\nCurrently additional SANs are only restricted to few hosts (only Puppet servers) due to lack of authenticity.",
+      "parentUuid": "ddc60113_e66af0dd",
+      "revId": "5cab73bf2681aef3b2eebfe0cab6adc5f19d0311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2014d131_df3c382f",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-10-25T20:37:38Z",
       "side": 1,
       "message": "nit: this check is not necessary now",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "5cab73bf2681aef3b2eebfe0cab6adc5f19d0311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eef3d069_eec628fc",
+        "filename": "tokenserver/appengine/impl/machinetoken/machinetoken.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-10-25T21:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2014d131_df3c382f",
       "range": {
         "startLine": 84,
         "startChar": 1,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bafeb8c_5f4d5ebf",
+        "filename": "tokenserver/appengine/impl/machinetoken/machinetoken.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-10-25T21:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8060fa5_6cbc0b28",
+      "range": {
+        "startLine": 86,
+        "startChar": 40,
+        "endLine": 86,
+        "endChar": 68
+      },
+      "revId": "5cab73bf2681aef3b2eebfe0cab6adc5f19d0311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3189dfd9_bc115231",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-10-25T20:37:38Z",
       "side": 1,
       "message": "nit: \"return name\"? Or picking the last matching SAN is intentional decision?",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "5cab73bf2681aef3b2eebfe0cab6adc5f19d0311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83c7b74b_db874ae7",
+        "filename": "tokenserver/appengine/impl/machinetoken/machinetoken.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-10-25T21:21:49Z",
+      "side": 1,
+      "message": "I think returning makes sense, there\u0027s no way of telling which is a better match w/o adding complex fqdn checker.\n\nDone.",
+      "parentUuid": "3189dfd9_bc115231",
       "range": {
         "startLine": 87,
         "startChar": 3,
