@@ -33,6 +33,24 @@
       "message": "This can be a local variable in L621",
       "revId": "362789f6380770b19179bbd2b0d1a599c1862f64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4159ef28_3aa7b2cc",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-10-25T18:31:33Z",
+      "side": 1,
+      "message": "Done. I got confused because there\u0027s another compFail variable later in the func, but I just realized it\u0027s local to the switch inside the worker goroutine.",
+      "parentUuid": "28326f24_7ac06332",
+      "revId": "362789f6380770b19179bbd2b0d1a599c1862f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
