@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "657e7acf_cabeae89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-10-25T21:30:06Z",
+      "side": 1,
+      "message": "Since it\u0027s only allowed for Puppet servers, which are golo only, the trust here is humans.\n\nBefore we can enable putting alternate names in certs, we will have to remove relying on this trust, which is something Cam is working on.",
+      "parentUuid": "6c0d4a73_d3bf2dd2",
+      "revId": "5cab73bf2681aef3b2eebfe0cab6adc5f19d0311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2014d131_df3c382f",
