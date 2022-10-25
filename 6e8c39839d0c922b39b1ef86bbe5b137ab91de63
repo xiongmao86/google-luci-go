@@ -16,6 +16,23 @@
       "message": "I updated `led get-builder` to accept input in both \"luci.project.bucket:builder\" format and \"project/bucket/builder\" format. PTAL",
       "revId": "6e8c39839d0c922b39b1ef86bbe5b137ab91de63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a93f8046_b51f04c3",
+        "filename": "led/ledcli/launch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-25T17:14:58Z",
+      "side": 1,
+      "message": "why not just have `-real` on launch? Then you could take the same input and run it both ways?",
+      "revId": "6e8c39839d0c922b39b1ef86bbe5b137ab91de63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
