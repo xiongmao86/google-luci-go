@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "683ea4c6_900ba14f",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-25T03:58:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "704281f1_a47ff92a",
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "566089e8_2721f23d",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3f38472_9358eafc",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-25T03:58:42Z",
+      "side": 1,
+      "message": "I think not now, but it maybe possible in the future, when we want to cancel a rerun (e.g. for saving resource/prioritisation), and run again, when we have resource to run. For such cases, I think we can capture the result of the latest rerun here (by modifying the datastore query).",
+      "parentUuid": "566089e8_2721f23d",
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cd21400_a9446636",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-10-23T23:22:46Z",
       "side": 1,
       "message": "I assume you are skipping the \u003e check because the blamelist is in reverse sorted order?  You may want to add a comment here to make that explicit.",
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a43cd92_42a28b4b",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-25T03:58:42Z",
+      "side": 1,
+      "message": "Yes, that\u0027s correct. It was because the runs are sorted ascendingly based on index. I added a comment to make it clear.",
+      "parentUuid": "5cd21400_a9446636",
       "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d56a0d8_7598239b",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-25T03:58:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab4eb210_32846d36",
+      "range": {
+        "startLine": 97,
+        "startChar": 27,
+        "endLine": 97,
+        "endChar": 51
+      },
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa0d6c50_dbdd9148",
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f16edc_1cb481e3",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-25T03:58:42Z",
+      "side": 1,
+      "message": "I added err return to retain the error",
+      "parentUuid": "fa0d6c50_dbdd9148",
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d34b27c2_ee95ab98",
@@ -105,6 +201,24 @@
       "writtenOn": "2022-10-25T02:23:04Z",
       "side": 1,
       "message": "nit: there is a mix of `nDivider` vs `nDividers` throughout this file - would be better to be consistent.",
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59262b07_0311a99c",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-25T03:58:42Z",
+      "side": 1,
+      "message": "Changed nDividers -\u003e nDivider",
+      "parentUuid": "d34b27c2_ee95ab98",
       "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -132,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "224300c2_fc642538",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-25T03:58:42Z",
+      "side": 1,
+      "message": "For each level of recursion, nDivider is reduced by at least 1 (The recursive call is (nDivider - k) where k is \u003e 0). And nDivider is the value of (nthsection - 1), which I think in reality will not be higher than 8.\n\nAlso, the depth is being limited by the length of initial chunks (which are the number of RUNNING runs within the regression range, this number should be a few at most)\n\nSo the depth of the recursion is actually being controlled. I will put a comment to make it clear.",
+      "parentUuid": "55394fcf_28b75e2a",
+      "range": {
+        "startLine": 206,
+        "startChar": 30,
+        "endLine": 206,
+        "endChar": 38
+      },
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "614e7b31_f522afc4",
@@ -149,6 +287,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df2fc852_cdfbe726",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-25T03:58:42Z",
+      "side": 1,
+      "message": "Added unittest",
+      "parentUuid": "614e7b31_f522afc4",
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce731535_8f98e651",
@@ -162,6 +318,24 @@
       "writtenOn": "2022-10-23T23:22:46Z",
       "side": 1,
       "message": "Maybe I am misunderstanding, but shouldn\u0027t this be []int{2,5,7}?  You aer giving 3 dividers right?",
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "096450aa_3bfc3bda",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-25T03:58:42Z",
+      "side": 1,
+      "message": "No, the \"chunking\" function returns the \"allocation\". In this case, we have only one chunk [0-9], so the 3 \"dividers\" are getting allocated to that only chunk.\n\n\"FindNextIndicesToRun\", on the other hand, should return []int{2,5,7}, or something similar.",
+      "parentUuid": "ce731535_8f98e651",
       "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
