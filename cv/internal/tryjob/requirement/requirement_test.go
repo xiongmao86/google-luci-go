@@ -370,7 +370,16 @@ func TestCompute(t *testing.T) {
 				builderConfigGenerator{Name: "test-proj/test.bucket/builder2", IncludableOnly: true}.generate(),
 			})
 
-			Convey("skips by default", func() {
+			Convey("skips builder", func() {
+				// Allow builder1 on NPR mode.
+				in.ConfigGroup.Verifiers.Tryjob.Builders[0].ModeAllowlist = []string{string(run.DryRun), string(run.NewPatchsetRun)}
+				Convey("if included but in NPR mode", func() {
+					in.RunMode = run.NewPatchsetRun
+					in.RunOptions.IncludedTryjobs = append(in.RunOptions.IncludedTryjobs, "test-proj/test.bucket:builder2")
+				})
+				Convey("if not included, regardless of mode", func() {
+					in.RunMode = run.DryRun
+				})
 				res, err := Compute(ctx, *in)
 				So(err, ShouldBeNil)
 				So(res.ComputationFailure, ShouldBeNil)
