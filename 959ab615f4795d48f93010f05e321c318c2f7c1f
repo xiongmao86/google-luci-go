@@ -94,6 +94,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d34b27c2_ee95ab98",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-10-25T02:23:04Z",
+      "side": 1,
+      "message": "nit: there is a mix of `nDivider` vs `nDividers` throughout this file - would be better to be consistent.",
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55394fcf_28b75e2a",
         "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
         "patchSetId": 4
@@ -111,6 +128,23 @@
         "endLine": 206,
         "endChar": 38
       },
+      "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "614e7b31_f522afc4",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-10-25T02:23:04Z",
+      "side": 1,
+      "message": "Are there unit tests for this function?\n\nAnd nit: maybe rename to `calculateChunkSize` or `getChunkSize`?",
       "revId": "959ab615f4795d48f93010f05e321c318c2f7c1f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
