@@ -118,11 +118,11 @@ def _cq_tryjob_verifier(
         luci.cq_tryjob_verifier(
             location_filters = [
                 cq.location_filter(
-                    gerrit_host_regexp = 'example.com,
+                    gerrit_host_regexp = 'example.com',
                     gerrit_project_regexp = 'repo',
                     path_regexp = '.+'),
                 cq.location_filter(
-                    gerrit_host_regexp = 'example.com,
+                    gerrit_host_regexp = 'example.com',
                     gerrit_project_regexp = 'repo',
                     path_regexp = 'all/one.txt',
                     exclude = True),
@@ -130,13 +130,12 @@ def _cq_tryjob_verifier(
         )
 
     Match a CL which touches at least one file other than `one.txt` in any
-    repository **or** belongs to any other Gerrit server. Note, in this case
-    `location_regexp` defaults to `.*`:
+    repository **or** belongs to any other Gerrit server.
 
         luci.cq_tryjob_verifier(
             location_filters = [
                 cq.location_filter(
-                    gerrit_host_regexp = 'example.com,
+                    gerrit_host_regexp = 'example.com',
                     gerrit_project_regexp = 'repo',
                     path_regexp = 'all/one.txt',
                     exclude = True),
