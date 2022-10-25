@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd9e002_d739ce6d",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-25T23:48:06Z",
+      "side": 1,
+      "message": "I actually don\u0027t follow this part very well. I think you intend to say in any repository and Gerrit hosts?",
+      "range": {
+        "startLine": 133,
+        "startChar": 15,
+        "endLine": 133,
+        "endChar": 56
+      },
+      "revId": "9a812fde68cfdb3c57e294f5e97a5a4aeb29b313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00721898_3d1c14c0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-25T23:48:06Z",
+      "side": 1,
+      "message": "should those two lines be deleted? Otherwise, how would it match a CL in any repo or belongs to any Gerrit server?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 51
+      },
+      "revId": "9a812fde68cfdb3c57e294f5e97a5a4aeb29b313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
