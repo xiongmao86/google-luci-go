@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc60113_e66af0dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-25T20:37:38Z",
+      "side": 1,
+      "message": "How does cert-factory populate SAN DNS in certificates? Does it authenticate it in any way? Can a machine request a certificate with \"CN: machine1, SAN: [machine1.example.com, something-else.example.com]\"? What about \"SAN: [machine1.example.com, machine1.another.com]\"?",
+      "revId": "5cab73bf2681aef3b2eebfe0cab6adc5f19d0311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2014d131_df3c382f",
+        "filename": "tokenserver/appengine/impl/machinetoken/machinetoken.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-25T20:37:38Z",
+      "side": 1,
+      "message": "nit: this check is not necessary now",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "5cab73bf2681aef3b2eebfe0cab6adc5f19d0311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8060fa5_6cbc0b28",
+        "filename": "tokenserver/appengine/impl/machinetoken/machinetoken.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-25T20:37:38Z",
+      "side": 1,
+      "message": "`strings.HasPrefix(name, cn+\".\")`\n\nCN \"abc\" doesn\u0027t match SAN \"abcdef.example.com\"",
+      "range": {
+        "startLine": 86,
+        "startChar": 40,
+        "endLine": 86,
+        "endChar": 68
+      },
+      "revId": "5cab73bf2681aef3b2eebfe0cab6adc5f19d0311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3189dfd9_bc115231",
+        "filename": "tokenserver/appengine/impl/machinetoken/machinetoken.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-25T20:37:38Z",
+      "side": 1,
+      "message": "nit: \"return name\"? Or picking the last matching SAN is intentional decision?",
+      "range": {
+        "startLine": 87,
+        "startChar": 3,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "5cab73bf2681aef3b2eebfe0cab6adc5f19d0311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
