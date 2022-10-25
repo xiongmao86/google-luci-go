@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "464b1a50_e0812fcb",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-10-25T06:04:17Z",
+      "side": 1,
+      "message": "Does `NthSectionSnapshot` really need a `BlameList`? It seems the `NthSectionSnapshot.BlameList` is only used when initializing the `lastPassedIdx` on line 86.\n\nWould `BlameListLength int` be sufficient? Then, this could be set on line 55 with `BlameListLength: len(nthSectionAnalysis.BlameList.Commits),`.",
+      "revId": "15db6f6c339df92690b96e63a56c62cec027ddc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63998187_996e5167",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-10-25T06:04:17Z",
+      "side": 1,
+      "message": "nit: Maybe this could be `newest, oldest, err`? I read it as `ff \u003d first failed`, `lp \u003d last passed` so then I was confused why they should be equal if the culprit has been found.",
+      "revId": "15db6f6c339df92690b96e63a56c62cec027ddc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "082b2ee7_038c994c",
+        "filename": "bisection/compilefailureanalysis/nthsection/nth_section_snapshot.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-10-25T06:04:17Z",
+      "side": 1,
+      "message": "Is there a reason to have `ff` and `lp` instead of just initializing `start` and `end` here?",
+      "revId": "15db6f6c339df92690b96e63a56c62cec027ddc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
