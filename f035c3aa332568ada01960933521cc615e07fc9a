@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc3d1f0_2fb2a029",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-25T17:59:48Z",
+      "side": 1,
+      "message": "Just an idea, why not make this a map[int]map[string]*model.Builder to keep the builders to update in batches here?\n\nIt\u0027ll make nonTransacUpdate easier.",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 84
+      },
+      "revId": "f035c3aa332568ada01960933521cc615e07fc9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "20690f02_3a2a1753",
