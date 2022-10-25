@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21c3fda6_5149a6d1",
+        "filename": "buildbucket/proto/backend.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-10-25T15:11:21Z",
+      "side": 1,
+      "message": "removed!",
+      "parentUuid": "620ea774_b4c3c271",
+      "range": {
+        "startLine": 7,
+        "startChar": 44,
+        "endLine": 10,
+        "endChar": 67
+      },
+      "revId": "c558454b94e9ffdd9a10c48c6d44e1b5a14c1371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cac6d98_e653de5b",
@@ -73,6 +97,24 @@
       "side": 1,
       "message": "I think 3.21.7 should be the current version.\n\nNot sure why `gclient runhooks` doesn\u0027t work for you though...",
       "parentUuid": "75f54ee2_a6102cbf",
+      "revId": "c558454b94e9ffdd9a10c48c6d44e1b5a14c1371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcddcc5c_930c0c72",
+        "filename": "buildbucket/proto/build_field_visibility.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-10-25T15:11:21Z",
+      "side": 1,
+      "message": "fixed it!",
+      "parentUuid": "6b76b8f9_e43dce66",
       "revId": "c558454b94e9ffdd9a10c48c6d44e1b5a14c1371",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
