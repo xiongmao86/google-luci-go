@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "abfe50a1_7895a9d4",
+        "filename": "swarming/internal/remoteworkers/bots.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-25T20:28:21Z",
+      "side": 1,
+      "message": "The original doesn\u0027t have a copyright. It felt wrong to slap our own of it. But I don\u0027t know... I hope the RBE team won\u0027t sue us :) I\u0027ve got their verbal permission to copy these protos.",
+      "parentUuid": "ba86896e_bafb6a31",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 18
+      },
+      "revId": "a75fe94a52259f1227f9bd6107b3d75399b47777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "03e24052_ab338b59",
         "filename": "swarming/internal/remoteworkers/bots.proto",
         "patchSetId": 1
@@ -71,6 +95,30 @@
       "writtenOn": "2022-10-25T19:14:27Z",
       "side": 1,
       "message": "Seems like this option is duplicated below",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 64
+      },
+      "revId": "a75fe94a52259f1227f9bd6107b3d75399b47777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55fdda2d_862428d5",
+        "filename": "swarming/internal/remoteworkers/bots.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-25T20:28:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "03e24052_ab338b59",
       "range": {
         "startLine": 55,
         "startChar": 4,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4604e8e_9fab9278",
+        "filename": "swarming/internal/remoteworkers/bots.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-25T20:28:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0a035f26_f93b0248",
+      "range": {
+        "startLine": 57,
+        "startChar": 18,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "a75fe94a52259f1227f9bd6107b3d75399b47777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c188ad9_fb57b28f",
@@ -117,6 +189,30 @@
       "writtenOn": "2022-10-25T19:14:27Z",
       "side": 1,
       "message": "do we need to include these ? I am assuming we\u0027re not generating java clients?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 58
+      },
+      "revId": "a75fe94a52259f1227f9bd6107b3d75399b47777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be7e6a7b_116bcb75",
+        "filename": "swarming/internal/remoteworkers/reservations.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-10-25T20:28:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4c188ad9_fb57b28f",
       "range": {
         "startLine": 17,
         "startChar": 0,
