@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78a355a_6c70ed7c",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-25T21:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55e1eb53_006e79fb",
+      "range": {
+        "startLine": 188,
+        "startChar": 3,
+        "endLine": 188,
+        "endChar": 17
+      },
+      "revId": "6183c0a15d717d82a2644024f4d4fefdc9f36a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bc40989_82ce64e8",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-10-25T21:11:37Z",
       "side": 1,
       "message": "Nit: make this a var (i.e. currentBatchIndex or something) to make the readability better?",
+      "range": {
+        "startLine": 215,
+        "startChar": 68,
+        "endLine": 215,
+        "endChar": 88
+      },
+      "revId": "6183c0a15d717d82a2644024f4d4fefdc9f36a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73fdccc4_e6cd242a",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-25T21:21:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bc40989_82ce64e8",
       "range": {
         "startLine": 215,
         "startChar": 68,
