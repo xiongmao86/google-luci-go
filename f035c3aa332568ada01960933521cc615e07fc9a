@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c5ba77a_9d3763bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-25T04:35:06Z",
+      "side": 1,
+      "message": "PTAL, thanks!",
+      "revId": "f035c3aa332568ada01960933521cc615e07fc9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20690f02_3a2a1753",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-25T04:35:06Z",
+      "side": 1,
+      "message": "will actually delete these logs after this CL change got verified.",
+      "range": {
+        "startLine": 248,
+        "startChar": 6,
+        "endLine": 248,
+        "endChar": 76
+      },
+      "revId": "f035c3aa332568ada01960933521cc615e07fc9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
