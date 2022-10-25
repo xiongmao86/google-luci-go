@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06a2b1b0_b8c70527",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-25T19:41:12Z",
+      "side": 1,
+      "message": "I think ideally it should be AT LEAST a rewriter with the most basic formatters but we can add that in case. It also errors our with a nil pointer exception anyways?",
+      "parentUuid": "5405c8ef_33565326",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48cc3204_5730997e",
         "filename": "lucicfg/buildifier/buildifier.go",
         "patchSetId": 30
@@ -82,6 +100,24 @@
       "writtenOn": "2022-10-25T17:29:25Z",
       "side": 1,
       "message": "interesting; Will this change the ordering for existing .star files? Or does this lexicographic ordering only takes effect if this config file exists?",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96741587_ccbc3261",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 30
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-25T19:41:12Z",
+      "side": 1,
+      "message": "It will change existing .star files if it\u0027s picked up by the visit method. If a star file doesn\u0027t have a config file, it would exit the entire program for an all or nothing approach, telling the user about the file that doesn\u0027t have a config. \n\nIf there are no config files present anywhere, then it will do normal formatting the way fmt used to work before we add in the ordering",
+      "parentUuid": "9aba41dd_73e25b2a",
       "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
