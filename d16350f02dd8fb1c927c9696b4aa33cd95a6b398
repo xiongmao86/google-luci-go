@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24820c31_25d30864",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-25T19:45:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48cc3204_5730997e",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beda6b85_09d74102",
@@ -83,6 +101,24 @@
       "writtenOn": "2022-10-25T17:29:25Z",
       "side": 1,
       "message": "nit: extra space at col 2",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a88b1cc6_75b9bdf7",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 30
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-25T19:45:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beda6b85_09d74102",
       "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -210,6 +246,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "114eb5a3_08cfe24a",
+        "filename": "lucicfg/cli/cmds/generate/generate.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-25T19:45:56Z",
+      "side": 1,
+      "message": "Is generate still being used? It didn\u0027t trigger this code for me when I ran lucicfg fmt/validate/lint and it seems like the comment above says that it\u0027s turned off",
+      "parentUuid": "0c2f2cae_29bc4bad",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "263aaf24_1f59d0d7",
         "filename": "lucicfg/cli/cmds/validate/validate.go",
         "patchSetId": 30
@@ -221,6 +275,30 @@
       "writtenOn": "2022-10-25T17:29:25Z",
       "side": 1,
       "message": "I don\u0027t think we need to guess here; `path` I think is already the path to the entrypoint, so we just need to load the config file that\u0027s right next to it, if any, and then error out if we find any OTHER config file.\n\nI would prefer this to be a simpler set of functions (load file at fixed path + os.Walk to see if there is another file with a bad name) since this would be the logic we keep after fixing lint/fmt, and should be substantially simpler than the guessing code.",
+      "range": {
+        "startLine": 224,
+        "startChar": 32,
+        "endLine": 224,
+        "endChar": 51
+      },
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c819d8_0df36340",
+        "filename": "lucicfg/cli/cmds/validate/validate.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-25T19:45:56Z",
+      "side": 1,
+      "message": "Hmmmmm. \n\nSo I\u0027m adding to look for it because we are okay with the config file being found else where. If it is elsewhere and it is the only one, we will show the user a message saying that there was something found, but to put it in the right location. \n\nThat is why I ended up using the same code because most of the logic is the same?\nWhat do you mean by bad name?",
+      "parentUuid": "263aaf24_1f59d0d7",
       "range": {
         "startLine": 224,
         "startChar": 32,
