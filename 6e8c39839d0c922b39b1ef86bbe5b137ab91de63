@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6fffaf6_f95edfc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-25T00:53:47Z",
+      "side": 1,
+      "message": "I updated `led get-builder` to accept input in both \"luci.project.bucket:builder\" format and \"project/bucket/builder\" format. PTAL",
+      "revId": "6e8c39839d0c922b39b1ef86bbe5b137ab91de63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
