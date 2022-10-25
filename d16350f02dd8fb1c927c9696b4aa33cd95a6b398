@@ -1,6 +1,91 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eefb37f4_56002155",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-25T17:29:25Z",
+      "side": 1,
+      "message": "Getting a lot closer!",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5405c8ef_33565326",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-25T17:29:25Z",
+      "side": 1,
+      "message": "do we need to explicitly assert that rewriter !\u003d nil here (and return error if so)?",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48cc3204_5730997e",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-25T17:29:25Z",
+      "side": 1,
+      "message": "this doesn\u0027t look right to me; the case above would already catch this?",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beda6b85_09d74102",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 30
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-25T17:29:25Z",
+      "side": 1,
+      "message": "nit: extra space at col 2",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aba41dd_73e25b2a",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 30
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-25T17:29:25Z",
+      "side": 1,
+      "message": "interesting; Will this change the ordering for existing .star files? Or does this lexicographic ordering only takes effect if this config file exists?",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3153192_eb4cd8cd",
@@ -14,6 +99,98 @@
       "writtenOn": "2022-10-25T00:47:43Z",
       "side": 1,
       "message": "I\u0027m adding the option to traverse upwards and downwards(inclusive of dir) to find the config file. It was made like this because for validate we initially only wanted to check the sub directories of where the root was. But some files already started in the subdirectory so to look for a config file, we would need to look upwards as well.",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4c9e9d4_2b846926",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-25T17:29:25Z",
+      "side": 1,
+      "message": "Makes sense 😊\n\nI would consider a \n\n```\ntype GuessDirection int\n\nconst (\n  GuessUpwards GuessDirection \u003d 1\n  GuessDownwards GuessDirection \u003d 2\n  GuessBoth GuessDirection \u003d GuessUpwards|GuessDownwards\n)\n```\n\nAnd then you can have `direction GuessDirection` as the parameter, and check `if (direction\u0026GuessUpwards) !\u003d 0` to see if up is enabled, and `if (direction\u0026GuessDownwards) !\u003d 0` to see if down is enabled.",
+      "parentUuid": "d3153192_eb4cd8cd",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e42af5f_8bedaa15",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-25T17:29:25Z",
+      "side": 1,
+      "message": "docstring will be good for future code spelunkers to summarize the situation.",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c5b6ae_48d0e473",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-25T17:29:25Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it work to find a single common ancestor first, and then look up once? Right now if you give this `[]string{\"a.star\", \"b.star\"}` it\u0027s going to look up and down for each path, which is wasteful. Finding the common ancestor would give you \".\", and then you would look for:\n\n  * ./\u003cconfig\u003e\n  * ./../\u003cconfig\u003e\n  * ./../../\u003cconfig\u003e\n  * etc. until you find one.\n\nYou would then look at the whole tree starting at . and if you find any other config files, return an error.\n\nBut then every file is assessed at most once.",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c2f2cae_29bc4bad",
+        "filename": "lucicfg/cli/cmds/generate/generate.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-25T17:29:25Z",
+      "side": 1,
+      "message": "note that generate should always generate the correctly formatted files; there shouldn\u0027t need to be an extra run of fmt.",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "263aaf24_1f59d0d7",
+        "filename": "lucicfg/cli/cmds/validate/validate.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-25T17:29:25Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to guess here; `path` I think is already the path to the entrypoint, so we just need to load the config file that\u0027s right next to it, if any, and then error out if we find any OTHER config file.\n\nI would prefer this to be a simpler set of functions (load file at fixed path + os.Walk to see if there is another file with a bad name) since this would be the logic we keep after fixing lint/fmt, and should be substantially simpler than the guessing code.",
+      "range": {
+        "startLine": 224,
+        "startChar": 32,
+        "endLine": 224,
+        "endChar": 51
+      },
       "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
