@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7fb6d5_52ffc5ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-25T23:52:27Z",
+      "side": 1,
+      "message": "curious, what are you trying to collect with this instrumentation?",
+      "revId": "3badf448beabd3d13e8940cba08f2040a31cf10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
