@@ -16,6 +16,24 @@
       "message": "I suspect both of these will go away with a rebase?",
       "revId": "41c9cd50dfbbfb236cb53c278253a8e2a802f8a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e65eddd_1c5300e5",
+        "filename": "go.sum",
+        "patchSetId": 28
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-25T00:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56166bf8_d2ea0609",
+      "revId": "41c9cd50dfbbfb236cb53c278253a8e2a802f8a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

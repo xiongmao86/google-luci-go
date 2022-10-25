@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "755dcf29_6fb7648e",
+        "filename": "lucicfg/buildifier/LucicfgFmtConfig.proto",
+        "patchSetId": 29
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-25T00:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd43b34_b46c5a53",
+      "revId": "d38c29a6d1211860d296838cbf8fec3d8c5c9af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1697ac99_23fa171c",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-10-18T19:10:59Z",
       "side": 1,
       "message": "having Lint take `isLintCheck` is confusing.. I\u0027m also not sure what `absPath` is supposed to be vs `paths`.\n\nI suspect that the flow should go like:\n\n```\ntype Workspace struct {\n  Root string\n  Loader interpreter.Loader\n\n}\n\nfunc (o *Options) Lint(...) ...\nfunc (o *Options) Visit(...) ...\n```",
+      "range": {
+        "startLine": 116,
+        "startChar": 90,
+        "endLine": 116,
+        "endChar": 101
+      },
+      "revId": "d38c29a6d1211860d296838cbf8fec3d8c5c9af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a94595ba_3124273a",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-25T00:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1697ac99_23fa171c",
       "range": {
         "startLine": 116,
         "startChar": 90,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4d73d43_29696094",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-25T00:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06366634_2c5bd817",
+      "revId": "d38c29a6d1211860d296838cbf8fec3d8c5c9af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74bad3ab_9534a584",
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62255a13_82fefd11",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-25T00:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74bad3ab_9534a584",
+      "range": {
+        "startLine": 212,
+        "startChar": 67,
+        "endLine": 212,
+        "endChar": 78
+      },
+      "revId": "d38c29a6d1211860d296838cbf8fec3d8c5c9af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69ff6e7f_3c39b8a7",
@@ -111,6 +195,24 @@
       "writtenOn": "2022-10-18T19:10:59Z",
       "side": 1,
       "message": "need docstring",
+      "revId": "d38c29a6d1211860d296838cbf8fec3d8c5c9af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caff1ddc_f7c783b6",
+        "filename": "lucicfg/cli/base/validate.go",
+        "patchSetId": 29
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-25T00:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69ff6e7f_3c39b8a7",
       "revId": "d38c29a6d1211860d296838cbf8fec3d8c5c9af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
