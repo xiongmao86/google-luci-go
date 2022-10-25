@@ -21,19 +21,27 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"io/fs"
 	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/maruel/subcommands"
+	"google.golang.org/protobuf/encoding/protojson"
 
+	"github.com/bazelbuild/buildtools/build"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	config "go.chromium.org/luci/common/api/luci_config/config/v1"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/flag/stringmapflag"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/lucicfg/buildifier"
 
 	"go.chromium.org/luci/lucicfg"
 )
+
+const configName = ".lucicfgfmtrc"
 
 // CommandLineError is used to tag errors related to command line arguments.
 //
@@ -272,4 +280,159 @@ func (c *Subcommand) writeJSONOutput(result interface{}, err error) error {
 		}
 	}
 	return err
+}
+
+func GuessConfigFilePath(paths []string, shouldTraverseUp bool, shouldTraverseDown bool) (string, error) {
+	var finalPath = ""
+
+	for _, path := range paths {
+		foundPath, err := FindConfigPathFromFilePath(path, shouldTraverseUp, shouldTraverseDown)
+		// Return an error saying that there was no config found. We will do a regular fmt, with no special fmts
+		// But we will notify the user that there was no configs
+		if err != nil {
+			return "", err
+			// We want to error out if we have found a config file and then a file without a config file.
+			// It is okay if none of the files have a config file
+		} else if foundPath == "" && finalPath != "" {
+			return "", errors.New(
+				fmt.Sprintf("Could not find config for %s\n did you mean to use this config at path - %s", path, finalPath),
+			)
+		} else if finalPath == "" {
+			finalPath = foundPath
+		} else if finalPath != foundPath {
+			return "", errors.New(
+				fmt.Sprintf("Found two config at %s and %s. \nPlease remove one of them", foundPath, finalPath),
+			)
+		}
+	}
+
+	return finalPath, nil
+}
+
+// Return empty string if no config is found.
+func FindConfigPathFromFilePath(path string, shouldTraverseUp bool, shouldTraverseDown bool) (string, error) {
+	var downwardsPath = ""
+
+	if shouldTraverseDown {
+		//Traverse downwards
+		err := filepath.WalkDir(filepath.Dir(path), func(path string, d fs.DirEntry, err error) error {
+			if err != nil {
+				return err
+			}
+			if d.IsDir() {
+				_, err := os.ReadFile(filepath.Join(path, configName))
+				if err != nil && !errors.Is(err, os.ErrNotExist) {
+					return err
+				}
+				if err == nil {
+					if downwardsPath == "" {
+						downwardsPath = path
+					} else if downwardsPath != path {
+						return errors.New(
+							fmt.Sprintf("Found two configs at \n%s\n%s \nPlease remove one of them", downwardsPath, path),
+						)
+					}
+
+				}
+			}
+			return nil
+		})
+		if err != nil {
+			return "", err
+		}
+	}
+	var upwardsPath = ""
+
+	if shouldTraverseUp {
+		// We want to traverse upwards too to see if we can find another config file there.
+		// To do this we will use a helper function that has stopping cases
+		// Skip current directory because we have already searched it
+		path, upwardsPathErr := findConfigPathUpwards(filepath.Dir(filepath.Dir(path)))
+
+		if upwardsPathErr != nil {
+			return "", upwardsPathErr
+		}
+		upwardsPath = path
+	}
+
+	// If we found two configs there must be a mistake
+	if upwardsPath != "" && downwardsPath != "" {
+		return "", errors.New(
+			fmt.Sprintf("Found two configs at \n%s \n%s \nPlease remove one of them",
+				upwardsPath, downwardsPath,
+			))
+	}
+
+	if upwardsPath != "" {
+		return upwardsPath, nil
+	} else {
+		return downwardsPath, nil
+	}
+}
+
+func findConfigPathUpwards(path string) (string, error) {
+	var parent = filepath.Dir(path)
+	_, err := os.ReadFile(filepath.Join(path, configName))
+	// Doesn't exist
+	if errors.Is(err, os.ErrNotExist) {
+		// If we reached the top stop searching
+		if _, err := os.Stat(filepath.Join(path, ".git")); (err == nil) || (parent == path) {
+			return "", nil
+		}
+		return findConfigPathUpwards(parent)
+		// No error, found the config we want so return the path
+	} else if err == nil {
+		return path, nil
+	}
+	// Last condition is that there was an error with ReadFile
+	return "", err
+}
+
+func convertOrderingToTable(nameOrdering []string) map[string]int {
+	count := len(nameOrdering)
+	table := make(map[string]int, count)
+	// This sequentially gives the names a priority value in the range
+	// [-count, 0). This ensures that all names have distinct priority
+	// values that sort them in the specified order. Since all priority
+	// values are less than the default 0, all names present in the
+	// ordering will sort before names that don't appear in the ordering.
+	for i, n := range nameOrdering {
+		table[n] = i - count
+	}
+	return table
+}
+
+func rewriterFromConfig(nameOrdering map[string]int) *build.Rewriter {
+	var rewriter = &build.Rewriter{
+		RewriteSet: []string{
+			"listsort",
+			"loadsort",
+			"formatdocstrings",
+			"reorderarguments",
+			"editoctal",
+		},
+	}
+	if nameOrdering != nil {
+		rewriter.NamePriority = nameOrdering
+		rewriter.RewriteSet = append(rewriter.RewriteSet, "callsort")
+	}
+	return rewriter
+}
+
+func LoadRewriterFromConfig(path string) (*build.Rewriter, error) {
+	var rewriter = rewriterFromConfig(nil)
+	if path != "" {
+		contents, err := os.ReadFile(filepath.Join(path, configName))
+		if err != nil {
+			fmt.Printf("Failed on reading file - %s", path)
+			return nil, err
+		}
+		luci := &buildifier.LucicfgFmtConfig{}
+		if err := protojson.Unmarshal(contents, luci); err != nil {
+			return nil, err
+		} else {
+			rewriter = rewriterFromConfig(convertOrderingToTable(luci.ArgumentNameOrdering))
+		}
+	}
+	return rewriter, nil
 }
