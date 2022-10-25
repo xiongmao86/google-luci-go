@@ -22,6 +22,30 @@
       },
       "revId": "3928dd397b835eff40749b17ff51677495629dda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8216a843_b40019c0",
+        "filename": "cv/api/migration/migration.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-25T23:50:21Z",
+      "side": 1,
+      "message": "No. The entire proto will be deleted after migration. Not just this rpc.",
+      "parentUuid": "d8e6a330_f9b692d4",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 14
+      },
+      "revId": "3928dd397b835eff40749b17ff51677495629dda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
