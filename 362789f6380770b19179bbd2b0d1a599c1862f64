@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab86b85_f8d1d2c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-25T16:18:32Z",
+      "side": 1,
+      "message": "Can you please add some test for the new case?",
+      "revId": "362789f6380770b19179bbd2b0d1a599c1862f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28326f24_7ac06332",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-25T16:18:32Z",
+      "side": 1,
+      "message": "This can be a local variable in L621",
+      "revId": "362789f6380770b19179bbd2b0d1a599c1862f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
