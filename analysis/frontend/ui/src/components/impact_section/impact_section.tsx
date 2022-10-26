@@ -12,55 +12,61 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { useParams } from 'react-router-dom';
+import {
+  Link as RouterLink,
+} from 'react-router-dom';
 
 import CircularProgress from '@mui/material/CircularProgress';
-import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
-import Paper from '@mui/material/Paper';
+import Link from '@mui/material/Link';
+import Typography from '@mui/material/Typography';
 
 import LoadErrorAlert from '@/components/load_error_alert/load_error_alert';
 import ImpactTable from '@/components/impact_table/impact_table';
 import useFetchCluster from '@/hooks/use_fetch_cluster';
 
-const ImpactSection = () => {
-  const { project, algorithm, id } = useParams();
-  let currentAlgorithm = algorithm;
-  if (!currentAlgorithm) {
-    currentAlgorithm = 'rules';
-  }
+interface Props {
+  project: string;
+  clusterAlgorithm: string;
+  clusterId: string;
+}
+
+const ImpactSection = ({
+  project,
+  clusterAlgorithm,
+  clusterId,
+}: Props) => {
   const {
     isLoading,
     isSuccess,
     data: cluster,
     error,
-  } = useFetchCluster(project, currentAlgorithm, id);
+  } = useFetchCluster(project, clusterAlgorithm, clusterId);
   return (
-    <Paper elevation={3} sx={{ pt: 1, pb: 4 }}>
-      <Container maxWidth={false}>
-        <h2>Impact</h2>
-        {
-          isLoading && (
-            <Grid container item alignItems="center" justifyContent="center">
-              <CircularProgress />
-            </Grid>
-          )
-        }
-        {
-          error && (
-            <LoadErrorAlert
-              entityName="cluster impact"
-              error={error}
-            />
-          )
-        }
-        {
-          isSuccess && cluster && (
-            <ImpactTable cluster={cluster}></ImpactTable>
-          )
-        }
-      </Container>
-    </Paper>
+    <>
+      <Typography variant="h6">Impact</Typography>
+      {
+        isLoading && (
+          <Grid container item alignItems="center" justifyContent="center">
+            <CircularProgress />
+          </Grid>
+        )
+      }
+      {
+        error && (
+          <LoadErrorAlert
+            entityName="cluster impact"
+            error={error}
+          />
+        )
+      }
+      {
+        isSuccess && cluster && (
+          <ImpactTable cluster={cluster}></ImpactTable>
+        )
+      }
+      <Typography paddingTop='2rem'>To see examples of failures in this cluster, view <Link component={RouterLink} to='#recent-failures'>Recent Failures</Link>.</Typography>
+    </>
   );
 };
 
