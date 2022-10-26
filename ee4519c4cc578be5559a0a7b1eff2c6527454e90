@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398fcb50_2720c5b3",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-26T23:28:28Z",
+      "side": 1,
+      "message": "Nits: Perhaps putting a comment for the purpose of this function",
+      "revId": "ee4519c4cc578be5559a0a7b1eff2c6527454e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a65bde1_a49cef06",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-26T23:28:28Z",
+      "side": 1,
+      "message": "Nits: Are we getting the change info or the review? I think the word \"review\" is a bit misleading.",
+      "range": {
+        "startLine": 84,
+        "startChar": 37,
+        "endLine": 84,
+        "endChar": 43
+      },
+      "revId": "ee4519c4cc578be5559a0a7b1eff2c6527454e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470232fa_f8b84c10",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-26T23:28:28Z",
+      "side": 1,
+      "message": "Is there any cases that you expect it may happen, or it is just a safeguard?",
+      "revId": "ee4519c4cc578be5559a0a7b1eff2c6527454e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c10fd2f0_f1f72e17",
+        "filename": "bisection/internal/gerrit/gerrit_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-26T23:28:28Z",
+      "side": 1,
+      "message": "Do you want to assert the value of changeInfo too?",
+      "revId": "ee4519c4cc578be5559a0a7b1eff2c6527454e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
