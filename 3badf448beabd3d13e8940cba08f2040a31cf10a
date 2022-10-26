@@ -16,6 +16,24 @@
       "message": "curious, what are you trying to collect with this instrumentation?",
       "revId": "3badf448beabd3d13e8940cba08f2040a31cf10a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "639fd326_e5f69b73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-26T15:41:21Z",
+      "side": 1,
+      "message": "nothing specific at this moment. I think it\u0027s still reasonable to enable monitoring for all outgoing rpc traffic.",
+      "parentUuid": "3d7fb6d5_52ffc5ab",
+      "revId": "3badf448beabd3d13e8940cba08f2040a31cf10a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
