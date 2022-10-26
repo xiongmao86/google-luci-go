@@ -20,10 +20,14 @@ import { useQuery } from 'react-query';
 import { useUpdateEffect } from 'react-use';
 
 import CircularProgress from '@mui/material/CircularProgress';
+import ChevronRightIcon from '@mui/icons-material/ChevronRight';
 import Grid from '@mui/material/Grid';
 import { SelectChangeEvent } from '@mui/material/Select';
 import Table from '@mui/material/Table';
 import TableBody from '@mui/material/TableBody';
+import TableCell from '@mui/material/TableCell';
+import TableRow from '@mui/material/TableRow';
+import Typography from '@mui/material/Typography';
 
 import LoadErrorAlert from '@/components/load_error_alert/load_error_alert';
 import { getClustersService } from '@/services/cluster';
@@ -164,6 +168,7 @@ const FailuresTable = ({
 
   return (
     <Grid container columnGap={2} rowGap={2}>
+      <Typography paddingBottom='1rem' color='GrayText'>To view failures, click the <ChevronRightIcon /> next to the test name or group.</Typography>
       <FailuresTableFilter
         failureFilter={failureFilter}
         onFailureFilterChanged={onFailureFilterChanged}
@@ -188,6 +193,13 @@ const FailuresTable = ({
                   group={group}
                   variantGroups={variantGroups}/>
               ))
+            }
+            {
+              groups.length == 0 && (
+                <TableRow>
+                  <TableCell colSpan={10}>Hooray! There were no failures in this cluster in the last week.</TableCell>
+                </TableRow>
+              )
             }
           </TableBody>
         </Table>

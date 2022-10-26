@@ -45,9 +45,7 @@ describe('test ClusterInfo component', () => {
     mockBatchGetCluster(project, algorithm, id, mockCluster);
 
     renderWithRouterAndClient(
-        <ClusterInfo />,
-        `/p/${project}/clusters/${algorithm}/${id}`,
-        '/p/:project/clusters/:algorithm/:id',
+        <ClusterInfo project={project} clusterAlgorithm={algorithm} clusterId={id} />,
     );
 
     await screen.findByText('Failure reason cluster');
@@ -65,9 +63,7 @@ describe('test ClusterInfo component', () => {
     mockBatchGetCluster(project, algorithm, id, mockCluster);
 
     renderWithRouterAndClient(
-        <ClusterInfo />,
-        `/p/${project}/clusters/${algorithm}/${id}`,
-        '/p/:project/clusters/:algorithm/:id',
+        <ClusterInfo project={project} clusterAlgorithm={algorithm} clusterId={id} />,
     );
 
     await screen.findByText('Test name cluster');

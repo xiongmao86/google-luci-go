@@ -56,7 +56,7 @@ const FailuresTableFilter = ({
             <InputLabel id="failure_filter_label">Failure filter</InputLabel>
             <Select
               labelId="failure_filter_label"
-              id="impact_filter"
+              id="failure_filter"
               value={failureFilter}
               label="Failure filter"
               onChange={onFailureFilterChanged}

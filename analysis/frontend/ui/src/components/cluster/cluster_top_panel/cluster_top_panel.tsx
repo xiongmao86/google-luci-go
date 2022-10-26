@@ -12,24 +12,22 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { useParams } from 'react-router-dom';
-
 import Grid from '@mui/material/Grid';
 
 import ClusterInfo from '@/components/cluster/cluster_info/cluster_info';
-import ErrorAlert from '@/components/error_alert/error_alert';
 import ReclusteringProgressIndicator from '@/components/reclustering_progress_indicator/reclustering_progress_indicator';
 
-const ClusterTopPanel = () => {
-  const { project } = useParams();
-  if (!project) {
-    return (
-      <ErrorAlert
-        errorTitle="Project is not specified"
-        errorText="Project not specified in the URL, please make sure you have the correct URL and try again."
-        showError/>
-    );
-  }
+interface Props {
+  project: string;
+  clusterAlgorithm: string;
+  clusterId: string;
+}
+
+const ClusterTopPanel = ({
+  project,
+  clusterAlgorithm,
+  clusterId,
+}: Props) => {
   return (
     <Grid container columnSpacing={2}>
       <Grid item xs={12}>
@@ -38,7 +36,7 @@ const ClusterTopPanel = () => {
           project={project}/>
       </Grid>
       <Grid item xs={12}>
-        <ClusterInfo />
+        <ClusterInfo project={project} clusterAlgorithm={clusterAlgorithm} clusterId={clusterId} />
       </Grid>
     </Grid>
   );

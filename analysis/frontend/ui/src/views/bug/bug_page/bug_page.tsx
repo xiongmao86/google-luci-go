@@ -83,7 +83,10 @@ const BugPage = () => {
     data.rules.length === 1) {
     const ruleKey = parseRuleName(data.rules[0]);
     const link = linkToRule(ruleKey.project, ruleKey.ruleId);
-    navigate(link);
+    // For automatic redirects, replace the history entry in the browser
+    // so that if the user clicks 'back', they are not redirected forward
+    // again.
+    navigate(link, { replace: true });
   }
 
   return (
