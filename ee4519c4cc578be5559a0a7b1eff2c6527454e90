@@ -60,6 +60,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5e7b416_33fbc83d",
+        "filename": "bisection/internal/gerrit/gerrit_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-26T23:29:39Z",
+      "side": 1,
+      "message": "Do you really need this? I think we only use it for datastore test",
+      "revId": "ee4519c4cc578be5559a0a7b1eff2c6527454e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c10fd2f0_f1f72e17",
         "filename": "bisection/internal/gerrit/gerrit_test.go",
         "patchSetId": 3
