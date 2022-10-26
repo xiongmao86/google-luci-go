@@ -93,6 +93,30 @@
       },
       "revId": "9a812fde68cfdb3c57e294f5e97a5a4aeb29b313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11e4cac5_1c93adb1",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-26T19:20:39Z",
+      "side": 1,
+      "message": "I see what you mean here, thanks for the clarification. My next followup question is should we provide an example that demonstrate wildcard match like omitting the host and gerrit project part?",
+      "parentUuid": "a62e3241_24b3f28d",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 51
+      },
+      "revId": "9a812fde68cfdb3c57e294f5e97a5a4aeb29b313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

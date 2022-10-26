@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f22db9_4339470f",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-26T19:20:39Z",
+      "side": 1,
+      "message": "nit: only for",
+      "range": {
+        "startLine": 103,
+        "startChar": 24,
+        "endLine": 103,
+        "endChar": 31
+      },
+      "revId": "04103445bf8e8a2f87fa0918e7bd16f137ae86aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca0af96_b801d7cf",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-26T19:20:39Z",
+      "side": 1,
+      "message": "what does this mean?",
+      "range": {
+        "startLine": 104,
+        "startChar": 42,
+        "endLine": 104,
+        "endChar": 70
+      },
+      "revId": "04103445bf8e8a2f87fa0918e7bd16f137ae86aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a45b58_2b779ee2",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-26T19:20:39Z",
+      "side": 1,
+      "message": "This should be `all/.+` according to the descritpion.",
+      "range": {
+        "startLine": 123,
+        "startChar": 35,
+        "endLine": 123,
+        "endChar": 37
+      },
+      "revId": "04103445bf8e8a2f87fa0918e7bd16f137ae86aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5b00a3_c58b56f7",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-26T19:20:39Z",
+      "side": 1,
+      "message": "If so, I would move this example to L114 because exlcude filter is already used at L128 before you even try to explain. Also, consider following explanation\n\n\nDisable the verifier for CLs that *only* touches `all/one.txt` file in `repo` of `example.com`. If the CL touches anything else in the same host + repo or touches any file in a different repo and/or host, the verifier will be enabled.",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 9
+      },
+      "revId": "04103445bf8e8a2f87fa0918e7bd16f137ae86aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
