@@ -29,6 +29,7 @@ import TabContext, {
 import TabList from '@mui/lab/TabList';
 import { TabPanelProps } from '@mui/lab/TabPanel';
 
+import ExonerationsTable from '@/components/exonerations_table/exonerations_table';
 import FailuresTable from '@/components/failures_table/failures_table';
 import ImpactSection from '@/components/impact_section/impact_section';
 
@@ -86,12 +87,14 @@ const ClusterAnalysisSection = ({
     navigate({ hash: '#' + newValue }, { replace: true });
   };
 
+  const exonerationsAvailable = project == 'chromium' || project == 'chrome';
+
   let value = location.hash;
   if (value.length > 0) {
     // Cut off the leading '#'.
     value = value.slice(1);
   }
-  if (value != 'overview' && value != 'recent-failures') {
+  if (value != 'overview' && value != 'recent-failures' && (!exonerationsAvailable || value != 'exonerations')) {
     // Default to a tab we know.
     value = 'overview';
   }
@@ -104,6 +107,9 @@ const ClusterAnalysisSection = ({
             <TabList value={value} onChange={handleChange}>
               <Tab label='Overview' value='overview' />
               <Tab label='Recent Failures' value='recent-failures' />
+              {
+                exonerationsAvailable && (<Tab label='Exonerations' value='exonerations' />)
+              }
             </TabList>
           </Box>
           <TabPanel value='overview'>
@@ -115,6 +121,16 @@ const ClusterAnalysisSection = ({
               clusterAlgorithm={clusterAlgorithm}
               clusterId={clusterId}/>
           </TabPanel>
+          {
+            exonerationsAvailable && (
+              <TabPanel value='exonerations'>
+                <ExonerationsTable
+                  clusterAlgorithm={clusterAlgorithm}
+                  clusterId={clusterId}
+                  project={project}/>
+              </TabPanel>
+            )
+          }
         </TabContext>
       </Container>
     </Paper>
