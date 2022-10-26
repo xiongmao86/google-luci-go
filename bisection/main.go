@@ -225,6 +225,7 @@ func main() {
 				logging.Errorf(c.Context, "Got error when analyse failure: %v", e)
 				return
 			}
+
 			c.Writer.Write([]byte("Testing"))
 		})
 
