@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e3e754_ba16e848",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-26T17:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06a2b1b0_b8c70527",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48cc3204_5730997e",
@@ -210,6 +228,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3526268d_1356d754",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-26T17:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4c9e9d4_2b846926",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e34e9c_a010c2ad",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-26T17:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e42af5f_8bedaa15",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26c5b6ae_48d0e473",
@@ -223,6 +277,24 @@
       "writtenOn": "2022-10-25T17:29:25Z",
       "side": 1,
       "message": "Wouldn\u0027t it work to find a single common ancestor first, and then look up once? Right now if you give this `[]string{\"a.star\", \"b.star\"}` it\u0027s going to look up and down for each path, which is wasteful. Finding the common ancestor would give you \".\", and then you would look for:\n\n  * ./\u003cconfig\u003e\n  * ./../\u003cconfig\u003e\n  * ./../../\u003cconfig\u003e\n  * etc. until you find one.\n\nYou would then look at the whole tree starting at . and if you find any other config files, return an error.\n\nBut then every file is assessed at most once.",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4ae03c6_92d7874b",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-26T17:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26c5b6ae_48d0e473",
       "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -258,6 +330,24 @@
       "side": 1,
       "message": "Is generate still being used? It didn\u0027t trigger this code for me when I ran lucicfg fmt/validate/lint and it seems like the comment above says that it\u0027s turned off",
       "parentUuid": "0c2f2cae_29bc4bad",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5435c20_466088cd",
+        "filename": "lucicfg/cli/cmds/generate/generate.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-26T17:29:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "114eb5a3_08cfe24a",
       "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -299,6 +389,30 @@
       "side": 1,
       "message": "Hmmmmm. \n\nSo I\u0027m adding to look for it because we are okay with the config file being found else where. If it is elsewhere and it is the only one, we will show the user a message saying that there was something found, but to put it in the right location. \n\nThat is why I ended up using the same code because most of the logic is the same?\nWhat do you mean by bad name?",
       "parentUuid": "263aaf24_1f59d0d7",
+      "range": {
+        "startLine": 224,
+        "startChar": 32,
+        "endLine": 224,
+        "endChar": 51
+      },
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2766182_bd6cf70f",
+        "filename": "lucicfg/cli/cmds/validate/validate.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-26T17:29:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85c819d8_0df36340",
       "range": {
         "startLine": 224,
         "startChar": 32,
