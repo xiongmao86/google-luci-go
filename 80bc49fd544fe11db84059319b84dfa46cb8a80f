@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0d13110_ba06a47c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-26T19:19:43Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "80bc49fd544fe11db84059319b84dfa46cb8a80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "638db8f5_f5dc3931",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-26T19:19:43Z",
+      "side": 1,
+      "message": "This is mostly a refactor: I copied the downloadCipdPackages function from cipd.go here.",
+      "revId": "80bc49fd544fe11db84059319b84dfa46cb8a80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5481cbf0_bae8bafc",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-26T19:19:43Z",
+      "side": 1,
+      "message": "This is the real change - to re-enable cas download.",
+      "range": {
+        "startLine": 327,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 50
+      },
+      "revId": "80bc49fd544fe11db84059319b84dfa46cb8a80f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
