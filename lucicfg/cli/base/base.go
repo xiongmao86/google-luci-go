@@ -21,19 +21,27 @@ import (
 	"encoding/json"
 	"flag"
 	"fmt"
+	"io/fs"
 	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/maruel/subcommands"
+	"google.golang.org/protobuf/encoding/protojson"
 
+	"github.com/bazelbuild/buildtools/build"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	config "go.chromium.org/luci/common/api/luci_config/config/v1"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/flag/stringmapflag"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/lucicfg/buildifier"
 
 	"go.chromium.org/luci/lucicfg"
 )
+
+const configName = ".lucicfgfmtrc"
 
 // CommandLineError is used to tag errors related to command line arguments.
 //
@@ -76,6 +84,15 @@ type Subcommand struct {
 	authFlags  authcli.Flags  // for -service-account-json, used by ConfigService
 	jsonOutput string         // for -json-output, used by Done
 }
+
+type GuessDirection int
+
+// This is used for path traversals
+const (
+	GuessUpwards   GuessDirection = 1
+	GuessDownwards GuessDirection = 2
+	GuessBoth      GuessDirection = GuessUpwards | GuessDownwards
+)
 
 // ModifyContext implements cli.ContextModificator.
 func (c *Subcommand) ModifyContext(ctx context.Context) context.Context {
@@ -272,4 +289,185 @@ func (c *Subcommand) writeJSONOutput(result interface{}, err error) error {
 		}
 	}
 	return err
+}
+
+func GuessConfigFilePath(paths []string, direction GuessDirection) (string, error) {
+
+	// Find the common ancestor
+	commonAncestorPath, commonAncestorPathError := getCommonAncestor(paths)
+
+	if commonAncestorPathError != nil {
+		return "", commonAncestorPathError
+	}
+
+	foundPath, err := FindConfigPathFromFilePath(commonAncestorPath, direction)
+
+	if err != nil {
+		return "", err
+	}
+
+	// It is okay to find no configs, we will just notify the user and proceed
+	if foundPath == "" {
+		fmt.Println("There were no configs found, we will attempt regular formatting")
+	}
+
+	return foundPath, nil
+}
+
+// Return empty string if no config is found.
+func FindConfigPathFromFilePath(path string, direction GuessDirection) (string, error) {
+	var downwardsPath = ""
+
+	if direction&GuessBoth != 0 {
+		//Traverse downwards
+		err := filepath.WalkDir(path, func(path string, d fs.DirEntry, err error) error {
+			if err != nil {
+				return err
+			}
+			if d.IsDir() {
+				_, err := os.ReadFile(filepath.Join(path, configName))
+				if err != nil && !errors.Is(err, os.ErrNotExist) {
+					return err
+				}
+				if err == nil {
+					if downwardsPath == "" {
+						downwardsPath = path
+					} else if downwardsPath != path {
+						return errors.New(
+							fmt.Sprintf("Found two configs at \n%s\n%s \nPlease remove one of them", downwardsPath, path),
+						)
+					}
+
+				}
+			}
+			return nil
+		})
+		if err != nil {
+			return "", err
+		}
+	}
+	var upwardsPath = ""
+
+	if direction&GuessBoth != 0 {
+		// We want to traverse upwards too to see if we can find another config file there.
+		// To do this we will use a helper function that has stopping cases
+		// Skip current directory because we have already searched it
+		path, upwardsPathErr := findConfigPathUpwards(filepath.Dir(filepath.Dir(path)))
+
+		if upwardsPathErr != nil {
+			return "", upwardsPathErr
+		}
+		upwardsPath = path
+	}
+
+	// If we found two configs there must be a mistake
+	if upwardsPath != "" && downwardsPath != "" {
+		return "", errors.New(
+			fmt.Sprintf("Found two configs at \n%s \n%s \nPlease remove one of them",
+				upwardsPath, downwardsPath,
+			))
+	}
+
+	if upwardsPath != "" {
+		return upwardsPath, nil
+	} else {
+		return downwardsPath, nil
+	}
+}
+
+func findConfigPathUpwards(path string) (string, error) {
+	var parent = filepath.Dir(path)
+	_, err := os.ReadFile(filepath.Join(path, configName))
+	// Doesn't exist
+	if errors.Is(err, os.ErrNotExist) {
+		// If we reached the top stop searching
+		if _, err := os.Stat(filepath.Join(path, ".git")); (err == nil) || (parent == path) {
+			return "", nil
+		}
+		return findConfigPathUpwards(parent)
+		// No error, found the config we want so return the path
+	} else if err == nil {
+		return path, nil
+	}
+	// Last condition is that there was an error with ReadFile
+	return "", err
+}
+
+func convertOrderingToTable(nameOrdering []string) map[string]int {
+	count := len(nameOrdering)
+	table := make(map[string]int, count)
+	// This sequentially gives the names a priority value in the range
+	// [-count, 0). This ensures that all names have distinct priority
+	// values that sort them in the specified order. Since all priority
+	// values are less than the default 0, all names present in the
+	// ordering will sort before names that don't appear in the ordering.
+	for i, n := range nameOrdering {
+		table[n] = i - count
+	}
+	return table
+}
+
+func rewriterFromConfig(nameOrdering map[string]int) *build.Rewriter {
+	var rewriter = &build.Rewriter{
+		RewriteSet: []string{
+			"listsort",
+			"loadsort",
+			"formatdocstrings",
+			"reorderarguments",
+			"editoctal",
+		},
+	}
+	if nameOrdering != nil {
+		rewriter.NamePriority = nameOrdering
+		rewriter.RewriteSet = append(rewriter.RewriteSet, "callsort")
+	}
+	return rewriter
+}
+
+func LoadRewriterFromConfig(path string) (*build.Rewriter, error) {
+	var rewriter = rewriterFromConfig(nil)
+	if path != "" {
+		contents, err := os.ReadFile(filepath.Join(path, configName))
+		if err != nil {
+			fmt.Printf("Failed on reading file - %s", path)
+			return nil, err
+		}
+		luci := &buildifier.LucicfgFmtConfig{}
+		if err := protojson.Unmarshal(contents, luci); err != nil {
+			return nil, err
+		} else {
+			rewriter = rewriterFromConfig(convertOrderingToTable(luci.ArgumentNameOrdering))
+		}
+	}
+	return rewriter, nil
+}
+
+func getCommonAncestor(paths []string) (string, error) {
+	longestCommonAncestor := strings.Split(paths[0], "/")
+
+	// -1 on the iterator because we dont need the file name
+	// We also stop at i > 1 because we don't need to check empty string as common ancestor
+	for i := len(longestCommonAncestor) - 1; i > 1; i-- {
+		currentLongest := strings.Join(longestCommonAncestor[0:i], "/")
+		if isCommonAncestor(paths, currentLongest) {
+			return currentLongest, nil
+		}
+
+		// Stopping case is if we are at git repo and couldnt find it
+		if _, err := os.Stat(filepath.Join(currentLongest, ".git")); err == nil {
+			return "", errors.New(fmt.Sprintf("There is no common ancestor for the files. Please fix"))
+		}
+	}
+
+	// Means we reached the top/no git repo eith and we couldn't find a common ancestor, throw an error
+	return "", errors.New(fmt.Sprintf("There is no common ancestor for the files. Please fix"))
+}
+
+func isCommonAncestor(paths []string, commonAncestor string) bool {
+	for _, path := range paths {
+		if !strings.Contains(path, commonAncestor) {
+			return false
+		}
+	}
+	return true
 }
