@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04125ad2_04cda70d",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-26T18:30:46Z",
+      "side": 1,
+      "message": "Right, Gerrit host. The intent is to say that if ANY of the parts don\u0027t match the rule, then the rule doesn\u0027t match and doesn\u0027t apply.\n\ne.g. if host \u003d \"example.com\", repo \u003d \"other\", path \u003d \"all/one.txt\", then the rule doesn\u0027t match so the builder isn\u0027t excluded. If host \u003d \"other.com\", repo \u003d \"repo\", path \u003d \"all/one.txt\", then the rule also doesn\u0027t match, so the builder isn\u0027t excluded.\n\nI\u0027ll rephrase it.",
+      "parentUuid": "ddd9e002_d739ce6d",
+      "range": {
+        "startLine": 133,
+        "startChar": 15,
+        "endLine": 133,
+        "endChar": 56
+      },
+      "revId": "9a812fde68cfdb3c57e294f5e97a5a4aeb29b313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00721898_3d1c14c0",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-10-25T23:48:06Z",
       "side": 1,
       "message": "should those two lines be deleted? Otherwise, how would it match a CL in any repo or belongs to any Gerrit server?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 51
+      },
+      "revId": "9a812fde68cfdb3c57e294f5e97a5a4aeb29b313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a62e3241_24b3f28d",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-26T18:30:46Z",
+      "side": 1,
+      "message": "What is meant is just that if repo is anything other than \"repo\" OR host is anything other than \"example.com\", then the exclude rule doesn\u0027t apply.",
+      "parentUuid": "00721898_3d1c14c0",
       "range": {
         "startLine": 138,
         "startChar": 0,
