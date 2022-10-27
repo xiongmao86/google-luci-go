@@ -16,6 +16,29 @@
       "message": "@qyearsley@chromium.org I haven\u0027t modified the ANALYZER_RUN validation logic to work with location_filters. Can you fix it once you come back?",
       "revId": "17153a4bf7c3b3f46a391bbcc88b0eb46ed98839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4adc3607_d1d21471",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-27T18:29:12Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it validate if at least one of the sub fields is set?",
+      "range": {
+        "startLine": 634,
+        "startChar": 7,
+        "endLine": 634,
+        "endChar": 32
+      },
+      "revId": "17153a4bf7c3b3f46a391bbcc88b0eb46ed98839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
