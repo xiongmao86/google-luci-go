@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f7ff9cb_682991e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-27T21:36:15Z",
+      "side": 1,
+      "message": "Turns out some CIPD pacakges don\u0027t have \"/${platform}\" suffix: https://screenshot.googleplex.com/B5LhzSFyKZU23AN Only validate the suffix if need to",
+      "revId": "3fe4a256844ce34f2e864088ad1420c253bdfd96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
