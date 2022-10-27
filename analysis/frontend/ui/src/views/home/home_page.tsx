@@ -19,6 +19,7 @@ import {
 
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
+import Typography from '@mui/material/Typography';
 import { styled } from '@mui/material/styles';
 
 import {
@@ -53,7 +54,9 @@ const HomePage = () => {
   const { error, isLoading, data: projects } = useFetchProjects();
   return (
     <Container maxWidth="xl">
-      <h1>Projects</h1>
+      <Typography component='h1' variant='h5' marginTop='1rem' marginBottom='1rem'>
+        Projects
+      </Typography>
       {
         window.isAnonymous && (
           <Alert

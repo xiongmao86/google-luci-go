@@ -20,6 +20,7 @@ import {
 import Button from '@mui/material/Button';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
+import Typography from '@mui/material/Typography';
 
 import HelpTooltip from '@/components/help_tooltip/help_tooltip';
 import RulesTable from '@/components/rules_table/rules_table';
@@ -34,7 +35,9 @@ const RulesPage = () => {
     <Container maxWidth={false}>
       <Grid container>
         <Grid item xs={8}>
-          <h2>Rules in project {project}<HelpTooltip text={rulesDescription}></HelpTooltip></h2>
+          <Typography component='h1' variant='h5' marginTop='1rem' marginBottom='1rem'>
+            Rules in project {project}<HelpTooltip text={rulesDescription}></HelpTooltip>
+          </Typography>
         </Grid>
         <Grid item xs={4} sx={{ textAlign: 'right' }}>
           <Button component={Link} variant='contained' to='new' sx={{ marginBlockStart: '20px' }}>New Rule</Button>

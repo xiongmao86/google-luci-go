@@ -61,7 +61,9 @@ const HelpPage = () => {
 
   return (
     <Container maxWidth="xl">
-      <h1>Help</h1>
+      <Typography component='h1' variant='h5' marginTop='1rem' marginBottom='1rem'>
+        Help
+      </Typography>
       <Accordion expanded={location.hash === '#rules'} onChange={handleChange('rules')}>
         <AccordionSummary>
           <AccordionHeading>
