@@ -16,17 +16,19 @@ package datastoreutil
 
 import (
 	"context"
+	"fmt"
 
-	gfim "go.chromium.org/luci/bisection/model"
+	lbm "go.chromium.org/luci/bisection/model"
 
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 )
 
 // GetBuild returns the failed build in the datastore with the given Buildbucket ID
 // Note: if the build is not found, this will return (nil, nil)
-func GetBuild(c context.Context, bbid int64) (*gfim.LuciFailedBuild, error) {
-	build := &gfim.LuciFailedBuild{Id: bbid}
+func GetBuild(c context.Context, bbid int64) (*lbm.LuciFailedBuild, error) {
+	build := &lbm.LuciFailedBuild{Id: bbid}
 	switch err := datastore.Get(c, build); {
 	case err == datastore.ErrNoSuchEntity:
 		return nil, nil
@@ -39,13 +41,13 @@ func GetBuild(c context.Context, bbid int64) (*gfim.LuciFailedBuild, error) {
 
 // GetAnalysisForBuild returns the failure analysis associated with the given Buildbucket ID
 // Note: if the build or its analysis is not found, this will return (nil, nil)
-func GetAnalysisForBuild(c context.Context, bbid int64) (*gfim.CompileFailureAnalysis, error) {
+func GetAnalysisForBuild(c context.Context, bbid int64) (*lbm.CompileFailureAnalysis, error) {
 	buildModel, err := GetBuild(c, bbid)
 	if (err != nil) || (buildModel == nil) {
 		return nil, err
 	}
 
-	cfModel := &gfim.CompileFailure{
+	cfModel := &lbm.CompileFailure{
 		Id:    bbid,
 		Build: datastore.KeyForObj(c, buildModel),
 	}
@@ -67,7 +69,7 @@ func GetAnalysisForBuild(c context.Context, bbid int64) (*gfim.CompileFailureAna
 
 	// Get the analysis for the compile failure
 	q := datastore.NewQuery("CompileFailureAnalysis").Eq("compile_failure", cfKey)
-	analyses := []*gfim.CompileFailureAnalysis{}
+	analyses := []*lbm.CompileFailureAnalysis{}
 	err = datastore.GetAll(c, q, &analyses)
 	if err != nil {
 		return nil, err
@@ -82,10 +84,10 @@ func GetAnalysisForBuild(c context.Context, bbid int64) (*gfim.CompileFailureAna
 }
 
 // GetHeuristicAnalysis returns the heuristic analysis associated with the given failure analysis
-func GetHeuristicAnalysis(c context.Context, analysis *gfim.CompileFailureAnalysis) (*gfim.CompileHeuristicAnalysis, error) {
+func GetHeuristicAnalysis(c context.Context, analysis *lbm.CompileFailureAnalysis) (*lbm.CompileHeuristicAnalysis, error) {
 	// Gets heuristic analysis results.
 	q := datastore.NewQuery("CompileHeuristicAnalysis").Ancestor(datastore.KeyForObj(c, analysis))
-	heuristicAnalyses := []*gfim.CompileHeuristicAnalysis{}
+	heuristicAnalyses := []*lbm.CompileHeuristicAnalysis{}
 	err := datastore.GetAll(c, q, &heuristicAnalyses)
 
 	if err != nil {
@@ -106,9 +108,9 @@ func GetHeuristicAnalysis(c context.Context, analysis *gfim.CompileFailureAnalys
 }
 
 // GetSuspects returns the heuristic suspects identified by the given heuristic analysis
-func GetSuspects(c context.Context, heuristicAnalysis *gfim.CompileHeuristicAnalysis) ([]*gfim.Suspect, error) {
+func GetSuspects(c context.Context, heuristicAnalysis *lbm.CompileHeuristicAnalysis) ([]*lbm.Suspect, error) {
 	// Getting the suspects for heuristic analysis
-	suspects := []*gfim.Suspect{}
+	suspects := []*lbm.Suspect{}
 	q := datastore.NewQuery("Suspect").Ancestor(datastore.KeyForObj(c, heuristicAnalysis)).Order("-score")
 	err := datastore.GetAll(c, q, &suspects)
 	if err != nil {
@@ -119,8 +121,8 @@ func GetSuspects(c context.Context, heuristicAnalysis *gfim.CompileHeuristicAnal
 }
 
 // GetCompileFailureForAnalysis gets CompileFailure for analysisID.
-func GetCompileFailureForAnalysis(c context.Context, analysisID int64) (*gfim.CompileFailure, error) {
-	analysis := &gfim.CompileFailureAnalysis{
+func GetCompileFailureForAnalysis(c context.Context, analysisID int64) (*lbm.CompileFailure, error) {
+	analysis := &lbm.CompileFailureAnalysis{
 		Id: analysisID,
 	}
 	err := datastore.Get(c, analysis)
@@ -128,7 +130,7 @@ func GetCompileFailureForAnalysis(c context.Context, analysisID int64) (*gfim.Co
 		logging.Errorf(c, "Error getting analysis %d: %s", analysisID, err)
 		return nil, err
 	}
-	compileFailure := &gfim.CompileFailure{
+	compileFailure := &lbm.CompileFailure{
 		Id: analysis.CompileFailure.IntID(),
 		// We need to specify the parent here because this is a multi-part key.
 		Build: analysis.CompileFailure.Parent(),
@@ -139,4 +141,24 @@ func GetCompileFailureForAnalysis(c context.Context, analysisID int64) (*gfim.Co
 		return nil, err
 	}
 	return compileFailure, nil
+}
+
+// GetRerunsForRerunBuild returns all SingleRerun for a rerunBuild
+func GetRerunsForRerunBuild(c context.Context, rerunBuild *lbm.CompileRerunBuild) ([]*lbm.SingleRerun, error) {
+	q := datastore.NewQuery("SingleRerun").Eq("rerun_build", datastore.KeyForObj(c, rerunBuild)).Order("start_time")
+	singleReruns := []*lbm.SingleRerun{}
+	err := datastore.GetAll(c, q, &singleReruns)
+	return singleReruns, errors.Annotate(err, "get reruns for rerun build %d", rerunBuild.Id).Err()
+}
+
+// GetLastForRerunBuild returns the last SingleRerun for a rerunBuild (based on start_time)
+func GetLastRerunForRerunBuild(c context.Context, rerunBuild *lbm.CompileRerunBuild) (*lbm.SingleRerun, error) {
+	reruns, err := GetRerunsForRerunBuild(c, rerunBuild)
+	if err != nil {
+		return nil, err
+	}
+	if len(reruns) == 0 {
+		return nil, fmt.Errorf("got no SingleRerun for build %d", rerunBuild.Id)
+	}
+	return reruns[0], nil
 }
