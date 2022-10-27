@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dea074b9_011e3eae",
+        "filename": "analysis/frontend/ui/src/components/exonerations_table/exoneration_explanation_section/exoneration_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-27T00:39:39Z",
+      "side": 1,
+      "message": "Can you please split this component into multiple components?",
+      "revId": "68c9411d7dd1a4557cd7f6638961fdd3b3360f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
