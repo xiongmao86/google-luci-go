@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f96340_45915d0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-27T21:01:47Z",
+      "side": 1,
+      "message": "PTAL\n\nA sample led job: https://chromium-swarm-dev.appspot.com/task?d\u003dtrue\u0026id\u003d5e340e013171a310",
+      "revId": "001f4f32794757a61818ff1ef0d321c02370cc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
