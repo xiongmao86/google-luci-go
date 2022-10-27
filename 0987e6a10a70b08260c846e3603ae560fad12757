@@ -16,6 +16,24 @@
       "message": "nit: you don\u0027t need the wrapping `\u003c\u003e`",
       "revId": "0987e6a10a70b08260c846e3603ae560fad12757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "682ccfed_f5df362f",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_tab/exoneration_explanation_section/exoneration_explanation_section.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-27T05:20:46Z",
+      "side": 1,
+      "message": "I do... there are two Accordion elements nested inside.",
+      "parentUuid": "86f369ef_839d7d5b",
+      "revId": "0987e6a10a70b08260c846e3603ae560fad12757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
