@@ -18,7 +18,9 @@ import (
 	"github.com/golang/protobuf/jsonpb"
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/buildbucket"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
 	swarmingpb "go.chromium.org/luci/swarming/proto/api"
@@ -39,6 +41,10 @@ func (b bbInfo) TaskName() string {
 }
 
 func (b bbInfo) CurrentIsolated() (*swarmingpb.CASReference, error) {
+	if stringset.NewFromSlice(b.GetBbagentArgs().GetBuild().GetInput().GetExperiments()...).Has(buildbucket.ExperimentBBAgentDownloadCipd) {
+		return nil, nil
+	}
+
 	agent := b.GetBbagentArgs().GetBuild().GetInfra().GetBuildbucket().GetAgent()
 	if agent == nil {
 		return nil, nil
