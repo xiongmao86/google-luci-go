@@ -22,8 +22,8 @@ import (
 
 	"go.chromium.org/luci/bisection/compilefailureanalysis"
 	"go.chromium.org/luci/bisection/internal/buildbucket"
-	"go.chromium.org/luci/bisection/model"
-	gfipb "go.chromium.org/luci/bisection/proto"
+	lbm "go.chromium.org/luci/bisection/model"
+	lbpb "go.chromium.org/luci/bisection/proto"
 	tpb "go.chromium.org/luci/bisection/task/proto"
 	"go.chromium.org/luci/bisection/util"
 
@@ -192,7 +192,7 @@ func getLastPassedFirstFailedBuilds(c context.Context, refBuild *buildbucketpb.B
 // Returns true if a new analysis should be triggered, returns false otherwise.
 // Also return the compileFailure model associated with the failure for convenience.
 // Note that this function also create/update the associated CompileFailureModel
-func analysisExists(c context.Context, refFailedBuild *buildbucketpb.Build, firstFailedBuild *buildbucketpb.Build) (bool, *model.CompileFailure, error) {
+func analysisExists(c context.Context, refFailedBuild *buildbucketpb.Build, firstFailedBuild *buildbucketpb.Build) (bool, *lbm.CompileFailure, error) {
 	logging.Infof(c, "check analysisExists for firstFailedBuild %d", firstFailedBuild.Id)
 
 	// Create a CompileFailure record in datastore if necessary
@@ -212,7 +212,7 @@ func analysisExists(c context.Context, refFailedBuild *buildbucketpb.Build, firs
 	if analysis != nil {
 		compileFailureId := analysis.CompileFailure.IntID()
 		logging.Infof(c, "An analysis already existed for compile failure with ID %d", compileFailureId)
-		cf := &model.CompileFailure{
+		cf := &lbm.CompileFailure{
 			Id:    compileFailureId,
 			Build: analysis.CompileFailure.Parent(),
 		}
@@ -245,19 +245,19 @@ func analysisExists(c context.Context, refFailedBuild *buildbucketpb.Build, firs
 	return true, compileFailure, nil
 }
 
-func createCompileFailureModel(c context.Context, failedBuild *buildbucketpb.Build) (*model.CompileFailure, error) {
+func createCompileFailureModel(c context.Context, failedBuild *buildbucketpb.Build) (*lbm.CompileFailure, error) {
 	// As we are using build ID as ID here, the entities will be created if not exist.
 	// If it exists, we just update the entities.
-	var compileFailure *model.CompileFailure
+	var compileFailure *lbm.CompileFailure
 	err := datastore.RunInTransaction(c, func(c context.Context) error {
 		var gitilesCommit buildbucketpb.GitilesCommit
 		input := failedBuild.GetInput()
 		if input != nil && input.GitilesCommit != nil {
 			gitilesCommit = *(input.GitilesCommit)
 		}
-		buildModel := &model.LuciFailedBuild{
+		buildModel := &lbm.LuciFailedBuild{
 			Id: failedBuild.Id,
-			LuciBuild: model.LuciBuild{
+			LuciBuild: lbm.LuciBuild{
 				BuildId:       failedBuild.Id,
 				Project:       failedBuild.GetBuilder().Project,
 				Bucket:        failedBuild.GetBuilder().Bucket,
@@ -269,13 +269,13 @@ func createCompileFailureModel(c context.Context, failedBuild *buildbucketpb.Bui
 				CreateTime:    failedBuild.CreateTime.AsTime(),
 				GitilesCommit: gitilesCommit,
 			},
-			BuildFailureType: gfipb.BuildFailureType_COMPILE,
+			BuildFailureType: lbpb.BuildFailureType_COMPILE,
 		}
 		e := datastore.Put(c, buildModel)
 		if e != nil {
 			return e
 		}
-		compileFailure = &model.CompileFailure{
+		compileFailure = &lbm.CompileFailure{
 			Id:    failedBuild.Id,
 			Build: datastore.KeyForObj(c, buildModel),
 		}
@@ -289,9 +289,9 @@ func createCompileFailureModel(c context.Context, failedBuild *buildbucketpb.Bui
 	return compileFailure, nil
 }
 
-func searchAnalysis(c context.Context, firstFailedBuildId int64) (*model.CompileFailureAnalysis, error) {
+func searchAnalysis(c context.Context, firstFailedBuildId int64) (*lbm.CompileFailureAnalysis, error) {
 	q := datastore.NewQuery("CompileFailureAnalysis").Eq("first_failed_build_id", firstFailedBuildId)
-	analyses := []*model.CompileFailureAnalysis{}
+	analyses := []*lbm.CompileFailureAnalysis{}
 	err := datastore.GetAll(c, q, &analyses)
 	if err != nil {
 		logging.Errorf(c, "Error querying datastore for analysis for first_failed_build_id %d: %s", firstFailedBuildId, err)

@@ -23,7 +23,7 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 
-	gfim "go.chromium.org/luci/bisection/model"
+	lbm "go.chromium.org/luci/bisection/model"
 )
 
 func TestSaveResultsToDatastore(t *testing.T) {
@@ -31,23 +31,23 @@ func TestSaveResultsToDatastore(t *testing.T) {
 	c := memory.Use(context.Background())
 
 	Convey("SaveResultsToDatastore", t, func() {
-		heuristicAnalysis := &gfim.CompileHeuristicAnalysis{}
+		heuristicAnalysis := &lbm.CompileHeuristicAnalysis{}
 		err := datastore.Put(c, heuristicAnalysis)
 		So(err, ShouldBeNil)
 		datastore.GetTestable(c).CatchupIndexes()
 
-		result := &gfim.HeuristicAnalysisResult{
-			Items: []*gfim.HeuristicAnalysisResultItem{
+		result := &lbm.HeuristicAnalysisResult{
+			Items: []*lbm.HeuristicAnalysisResultItem{
 				{
 					Commit:      "12345",
 					ReviewUrl:   "this/is/review/url",
 					ReviewTitle: "title",
-					Justification: &gfim.SuspectJustification{
-						Items: []*gfim.SuspectJustificationItem{
+					Justification: &lbm.SuspectJustification{
+						Items: []*lbm.SuspectJustificationItem{
 							{
 								Score:  10,
 								Reason: "failure reason",
-								Type:   gfim.JustificationType_FAILURELOG,
+								Type:   lbm.JustificationType_FAILURELOG,
 							},
 						},
 					},
@@ -59,12 +59,12 @@ func TestSaveResultsToDatastore(t *testing.T) {
 		So(err, ShouldBeNil)
 		datastore.GetTestable(c).CatchupIndexes()
 
-		suspects := []*gfim.Suspect{}
+		suspects := []*lbm.Suspect{}
 		q := datastore.NewQuery("Suspect")
 		err = datastore.GetAll(c, q, &suspects)
 		So(err, ShouldBeNil)
 		So(len(suspects), ShouldEqual, 1)
-		So(suspects[0], ShouldResemble, &gfim.Suspect{
+		So(suspects[0], ShouldResemble, &lbm.Suspect{
 			ParentAnalysis: datastore.KeyForObj(c, heuristicAnalysis),
 			Id:             suspects[0].Id,
 			ReviewUrl:      "this/is/review/url",
@@ -77,7 +77,7 @@ func TestSaveResultsToDatastore(t *testing.T) {
 				Ref:     "ref",
 				Id:      "12345",
 			},
-			VerificationStatus: gfim.SuspectVerificationStatus_Unverified,
+			VerificationStatus: lbm.SuspectVerificationStatus_Unverified,
 		})
 	})
 }

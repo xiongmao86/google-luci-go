@@ -23,7 +23,7 @@ import (
 
 	"go.chromium.org/luci/bisection/compilefailuredetection"
 	"go.chromium.org/luci/bisection/frontend/handlers"
-	gfipb "go.chromium.org/luci/bisection/proto"
+	lbpb "go.chromium.org/luci/bisection/proto"
 	"go.chromium.org/luci/bisection/pubsub"
 	gfis "go.chromium.org/luci/bisection/server"
 
@@ -170,13 +170,13 @@ func main() {
 		})
 
 		// Installs PRPC service.
-		gfipb.RegisterGoFinditServiceServer(srv.PRPC, &gfipb.DecoratedGoFinditService{
+		lbpb.RegisterGoFinditServiceServer(srv.PRPC, &lbpb.DecoratedGoFinditService{
 			Service: &gfis.GoFinditServer{},
 			Prelude: checkAPIAccess,
 		})
 
 		// Installs PRPC service to communicate with recipes
-		gfipb.RegisterGoFinditBotServiceServer(srv.PRPC, &gfipb.DecoratedGoFinditBotService{
+		lbpb.RegisterGoFinditBotServiceServer(srv.PRPC, &lbpb.DecoratedGoFinditBotService{
 			Service: &gfis.GoFinditBotServer{},
 			Prelude: checkBotAPIAccess,
 		})

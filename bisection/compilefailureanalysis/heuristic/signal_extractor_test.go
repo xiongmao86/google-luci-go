@@ -18,7 +18,7 @@ import (
 	"context"
 	"testing"
 
-	"go.chromium.org/luci/bisection/model"
+	lbm "go.chromium.org/luci/bisection/model"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -28,14 +28,14 @@ func TestExtractSignal(t *testing.T) {
 	c := context.Background()
 	Convey("Extract Ninja Log", t, func() {
 		Convey("No Log Should throw error", func() {
-			failureLog := &model.CompileLogs{}
+			failureLog := &lbm.CompileLogs{}
 			_, e := ExtractSignals(c, failureLog)
 			So(e, ShouldNotBeNil)
 		})
 		Convey("No output", func() {
-			failureLog := &model.CompileLogs{
-				NinjaLog: &model.NinjaLog{
-					Failures: []*model.NinjaLogFailure{
+			failureLog := &lbm.CompileLogs{
+				NinjaLog: &lbm.NinjaLog{
+					Failures: []*lbm.NinjaLogFailure{
 						{
 							Rule:         "CXX",
 							OutputNodes:  []string{"n1", "n2"},
@@ -51,9 +51,9 @@ func TestExtractSignal(t *testing.T) {
 			}
 			signal, e := ExtractSignals(c, failureLog)
 			So(e, ShouldBeNil)
-			So(signal, ShouldResemble, &model.CompileFailureSignal{
+			So(signal, ShouldResemble, &lbm.CompileFailureSignal{
 				Nodes: []string{"n1", "n2", "n3", "n4"},
-				Edges: []*model.CompileFailureEdge{
+				Edges: []*lbm.CompileFailureEdge{
 					{
 						Rule:         "CXX",
 						OutputNodes:  []string{"n1", "n2"},
@@ -67,9 +67,9 @@ func TestExtractSignal(t *testing.T) {
 				},
 			})
 			Convey("Python patterns", func() {
-				failureLog := &model.CompileLogs{
-					NinjaLog: &model.NinjaLog{
-						Failures: []*model.NinjaLogFailure{
+				failureLog := &lbm.CompileLogs{
+					NinjaLog: &lbm.NinjaLog{
+						Failures: []*lbm.NinjaLogFailure{
 							{
 								Rule:         "CXX",
 								OutputNodes:  []string{"n1", "n2"},
@@ -96,9 +96,9 @@ blabalError: blabla...`,
 				}
 				signal, e := ExtractSignals(c, failureLog)
 				So(e, ShouldBeNil)
-				So(signal, ShouldResemble, &model.CompileFailureSignal{
+				So(signal, ShouldResemble, &lbm.CompileFailureSignal{
 					Nodes: []string{"n1", "n2"},
-					Edges: []*model.CompileFailureEdge{
+					Edges: []*lbm.CompileFailureEdge{
 						{
 							Rule:         "CXX",
 							OutputNodes:  []string{"n1", "n2"},
@@ -114,9 +114,9 @@ blabalError: blabla...`,
 			})
 
 			Convey("NonPython patterns", func() {
-				failureLog := &model.CompileLogs{
-					NinjaLog: &model.NinjaLog{
-						Failures: []*model.NinjaLogFailure{
+				failureLog := &lbm.CompileLogs{
+					NinjaLog: &lbm.NinjaLog{
+						Failures: []*lbm.NinjaLogFailure{
 							{
 								Rule:         "CXX",
 								OutputNodes:  []string{"obj/a/b/test.c.o"},
@@ -137,9 +137,9 @@ D:\\x\\y.cc[line 456]
 				}
 				signal, e := ExtractSignals(c, failureLog)
 				So(e, ShouldBeNil)
-				So(signal, ShouldResemble, &model.CompileFailureSignal{
+				So(signal, ShouldResemble, &lbm.CompileFailureSignal{
 					Nodes: []string{"obj/a/b/test.c.o"},
-					Edges: []*model.CompileFailureEdge{
+					Edges: []*lbm.CompileFailureEdge{
 						{
 							Rule:         "CXX",
 							OutputNodes:  []string{"obj/a/b/test.c.o"},
@@ -160,7 +160,7 @@ D:\\x\\y.cc[line 456]
 
 	Convey("Extract Stdout Log", t, func() {
 		Convey("Stdout", func() {
-			failureLog := &model.CompileLogs{
+			failureLog := &lbm.CompileLogs{
 				NinjaLog: nil,
 				StdOutLog: `
 [1832/2467 | 117.498] CXX obj/a/b/test.file.o
@@ -187,7 +187,7 @@ blabla...
 			}
 			signal, e := ExtractSignals(c, failureLog)
 			So(e, ShouldBeNil)
-			So(signal, ShouldResemble, &model.CompileFailureSignal{
+			So(signal, ShouldResemble, &lbm.CompileFailureSignal{
 				Files: map[string][]int{
 					"a/b/c.cc":         {307},
 					"a/b/d.cc":         {123},

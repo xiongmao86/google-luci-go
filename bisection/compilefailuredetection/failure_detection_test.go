@@ -19,8 +19,8 @@ import (
 	"testing"
 
 	"go.chromium.org/luci/bisection/internal/buildbucket"
-	"go.chromium.org/luci/bisection/model"
-	gfipb "go.chromium.org/luci/bisection/proto"
+	lbm "go.chromium.org/luci/bisection/model"
+	lbpb "go.chromium.org/luci/bisection/proto"
 
 	"github.com/golang/mock/gomock"
 	. "github.com/smartystreets/goconvey/convey"
@@ -326,24 +326,24 @@ func TestFailureDetection(t *testing.T) {
 		})
 
 		Convey("There is existing analysis", func() {
-			failed_build := &model.LuciFailedBuild{
+			failed_build := &lbm.LuciFailedBuild{
 				Id: 8001,
-				LuciBuild: model.LuciBuild{
+				LuciBuild: lbm.LuciBuild{
 					BuildId: 8001,
 				},
-				BuildFailureType: gfipb.BuildFailureType_COMPILE,
+				BuildFailureType: lbpb.BuildFailureType_COMPILE,
 			}
 			So(datastore.Put(c, failed_build), ShouldBeNil)
 			datastore.GetTestable(c).CatchupIndexes()
 
-			compile_failure := &model.CompileFailure{
+			compile_failure := &lbm.CompileFailure{
 				Id:    8001,
 				Build: datastore.KeyForObj(c, failed_build),
 			}
 			So(datastore.Put(c, compile_failure), ShouldBeNil)
 			datastore.GetTestable(c).CatchupIndexes()
 
-			compile_failure_analysis := &model.CompileFailureAnalysis{
+			compile_failure_analysis := &lbm.CompileFailureAnalysis{
 				CompileFailure:     datastore.KeyForObj(c, compile_failure),
 				FirstFailedBuildId: 8001,
 				LastPassedBuildId:  8000,
@@ -391,13 +391,13 @@ func TestFailureDetection(t *testing.T) {
 
 		Convey("Can create LuciFailedBuild with same info", func() {
 			// Get the record from datastore
-			failedBuild := &model.LuciFailedBuild{Id: 8003}
+			failedBuild := &lbm.LuciFailedBuild{Id: 8003}
 			err := datastore.Get(c, failedBuild)
 			So(err, ShouldBeNil)
 			// Check that the build information matches
-			So(failedBuild, ShouldResemble, &model.LuciFailedBuild{
+			So(failedBuild, ShouldResemble, &lbm.LuciFailedBuild{
 				Id: 8003,
-				LuciBuild: model.LuciBuild{
+				LuciBuild: lbm.LuciBuild{
 					BuildId:     8003,
 					Project:     "chromium",
 					Bucket:      "ci",
@@ -414,7 +414,7 @@ func TestFailureDetection(t *testing.T) {
 					StartTime:  (&timestamppb.Timestamp{Seconds: 100}).AsTime(),
 					Status:     buildbucketpb.Status_FAILURE,
 				},
-				BuildFailureType: gfipb.BuildFailureType_COMPILE,
+				BuildFailureType: lbpb.BuildFailureType_COMPILE,
 			})
 		})
 	})
