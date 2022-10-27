@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8e1234_c5a65ddf",
+        "filename": "analysis/frontend/ui/src/components/cluster_analysis_section/cluster_analysis_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-27T02:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e44fa1e_bf32018f",
+      "revId": "4d8ccbad2f526e40d00e3783646be96d008cf37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d2e434b_206ae0f7",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f114f9dd_0f845ebe",
+        "filename": "analysis/frontend/ui/src/components/cluster_analysis_section/cluster_analysis_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-27T02:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d2e434b_206ae0f7",
+      "revId": "4d8ccbad2f526e40d00e3783646be96d008cf37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68d4d143_d916281d",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-10-27T00:10:14Z",
       "side": 1,
       "message": "nit: You can simply `return a - b;`  for ascending order.",
+      "revId": "4d8ccbad2f526e40d00e3783646be96d008cf37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85a9f8a_c1fbb3f2",
+        "filename": "analysis/frontend/ui/src/services/shared_models.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-27T02:56:27Z",
+      "side": 1,
+      "message": "The keys are strings.\nChanged to a.key.localeCompare(b.key, \u0027en\u0027).",
+      "parentUuid": "68d4d143_d916281d",
       "revId": "4d8ccbad2f526e40d00e3783646be96d008cf37b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
