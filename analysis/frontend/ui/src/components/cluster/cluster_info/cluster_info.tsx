@@ -36,12 +36,10 @@ import { ClusterContext } from '../cluster_context';
 
 interface ClusterDetailsProps {
   cluster: Cluster;
-  criteriaName: string;
 }
 
 const ClusterDetails = ({
   cluster,
-  criteriaName,
 }: ClusterDetailsProps) => {
   const {
     project,
@@ -58,13 +56,6 @@ const ClusterDetails = ({
 
   return (
     <>
-      <Typography sx={{
-        fontWeight: 600,
-        fontSize: 20,
-        mb: 2,
-      }}>
-        {criteriaName}
-      </Typography>
       <Grid
         container
         item
@@ -112,6 +103,9 @@ const ClusterInfo = () => {
   return (
     <Paper data-cy="cluster-info" elevation={3} sx={{ pt: 2, pb: 2, mt: 1 }} >
       <Container maxWidth={false}>
+        <Typography component='h1' variant='h6' gutterBottom>
+          {criteriaName}
+        </Typography>
         {
           isLoading && (
             <Grid container item alignItems="center" justifyContent="center">
@@ -131,7 +125,6 @@ const ClusterInfo = () => {
           isSuccess && cluster && (
             <ClusterDetails
               cluster={cluster}
-              criteriaName={criteriaName}
             />
           )
         }

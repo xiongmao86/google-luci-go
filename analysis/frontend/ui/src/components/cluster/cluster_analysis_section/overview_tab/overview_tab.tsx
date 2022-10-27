@@ -46,7 +46,7 @@ const OverviewTab = ({
   } = useFetchCluster(clusterId.project, clusterId.algorithm, clusterId.id);
   return (
     <TabPanel value={value}>
-      <Typography variant="h6">Impact</Typography>
+      <Typography component='h1' variant='h6'>Impact</Typography>
       {
         isLoading && (
           <Grid container item alignItems="center" justifyContent="center">
