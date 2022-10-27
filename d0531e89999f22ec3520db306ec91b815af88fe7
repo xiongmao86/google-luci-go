@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34cef465_6c4e0742",
+        "filename": "bisection/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-10-27T03:04:55Z",
+      "side": 1,
+      "message": "Should this be renamed too, `gfis` to `lbs`?",
+      "revId": "d0531e89999f22ec3520db306ec91b815af88fe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
