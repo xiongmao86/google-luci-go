@@ -39,6 +39,30 @@
       },
       "revId": "17153a4bf7c3b3f46a391bbcc88b0eb46ed98839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2836b0ca_248d092d",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-10-27T18:39:31Z",
+      "side": 1,
+      "message": "Do you mean\n  1. at least one filter should be provided? or\n  2. for each provided filter, at least one field should be provided?\n  \nNone of them are necessary,\n  for 1, this function will only be called if len(b.LocationFilters) \u003e 0\n  for 2, CV will use wildcard match if regexp is not provided, so if none of the fields is provided in a filter, the filter still has a meaning (i.e. include everything).",
+      "parentUuid": "4adc3607_d1d21471",
+      "range": {
+        "startLine": 634,
+        "startChar": 7,
+        "endLine": 634,
+        "endChar": 32
+      },
+      "revId": "17153a4bf7c3b3f46a391bbcc88b0eb46ed98839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
