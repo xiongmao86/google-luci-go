@@ -63,6 +63,30 @@
       },
       "revId": "17153a4bf7c3b3f46a391bbcc88b0eb46ed98839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5186c02a_f54fdd1d",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-27T18:41:00Z",
+      "side": 1,
+      "message": "acked. I was meaning (2).",
+      "parentUuid": "2836b0ca_248d092d",
+      "range": {
+        "startLine": 634,
+        "startChar": 7,
+        "endLine": 634,
+        "endChar": 32
+      },
+      "revId": "17153a4bf7c3b3f46a391bbcc88b0eb46ed98839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
