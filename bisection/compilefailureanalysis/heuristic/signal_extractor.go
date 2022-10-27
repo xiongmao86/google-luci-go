@@ -22,8 +22,7 @@ import (
 	"strconv"
 	"strings"
 
-	"go.chromium.org/luci/bisection/model"
-	gfim "go.chromium.org/luci/bisection/model"
+	lbm "go.chromium.org/luci/bisection/model"
 	"go.chromium.org/luci/bisection/util"
 )
 
@@ -62,7 +61,7 @@ const (
 )
 
 // ExtractSignals extracts necessary signals for heuristic analysis from logs
-func ExtractSignals(c context.Context, compileLogs *gfim.CompileLogs) (*model.CompileFailureSignal, error) {
+func ExtractSignals(c context.Context, compileLogs *lbm.CompileLogs) (*lbm.CompileFailureSignal, error) {
 	if compileLogs.NinjaLog == nil && compileLogs.StdOutLog == "" {
 		return nil, fmt.Errorf("Unable to extract signals from empty logs.")
 	}
@@ -74,10 +73,10 @@ func ExtractSignals(c context.Context, compileLogs *gfim.CompileLogs) (*model.Co
 }
 
 // ExtractSignalsFromNinjaLog extracts necessary signals for heuristic analysis from ninja log
-func ExtractSignalsFromNinjaLog(c context.Context, ninjaLog *model.NinjaLog) (*model.CompileFailureSignal, error) {
-	signal := &model.CompileFailureSignal{}
+func ExtractSignalsFromNinjaLog(c context.Context, ninjaLog *lbm.NinjaLog) (*lbm.CompileFailureSignal, error) {
+	signal := &lbm.CompileFailureSignal{}
 	for _, failure := range ninjaLog.Failures {
-		edge := &model.CompileFailureEdge{
+		edge := &lbm.CompileFailureEdge{
 			Rule:         failure.Rule,
 			OutputNodes:  failure.OutputNodes,
 			Dependencies: normalizeDependencies(failure.Dependencies),
@@ -92,7 +91,7 @@ func ExtractSignalsFromNinjaLog(c context.Context, ninjaLog *model.NinjaLog) (*m
 	return signal, nil
 }
 
-func extractFiles(signal *model.CompileFailureSignal, output string) error {
+func extractFiles(signal *lbm.CompileFailureSignal, output string) error {
 	pythonPatterns := []*regexp.Regexp{
 		regexp.MustCompile(PYTHON_STACK_TRACE_FRAME_PATTERN_1),
 		regexp.MustCompile(PYTHON_STACK_TRACE_FRAME_PATTERN_2),
@@ -145,7 +144,7 @@ func extractFiles(signal *model.CompileFailureSignal, output string) error {
 	return nil
 }
 
-func extractFilesFromLine(signal *model.CompileFailureSignal, line string) error {
+func extractFilesFromLine(signal *lbm.CompileFailureSignal, line string) error {
 	pythonPatterns := []*regexp.Regexp{
 		regexp.MustCompile(PYTHON_STACK_TRACE_FRAME_PATTERN_1),
 		regexp.MustCompile(PYTHON_STACK_TRACE_FRAME_PATTERN_2),
@@ -200,8 +199,8 @@ func normalizeDependencies(dependencies []string) []string {
 }
 
 // ExtractSignalsFromStdoutLog extracts necessary signals for heuristic analysis from stdout log
-func ExtractSignalsFromStdoutLog(c context.Context, stdoutLog string) (*model.CompileFailureSignal, error) {
-	signal := &model.CompileFailureSignal{}
+func ExtractSignalsFromStdoutLog(c context.Context, stdoutLog string) (*lbm.CompileFailureSignal, error) {
+	signal := &lbm.CompileFailureSignal{}
 	lines := strings.Split(stdoutLog, "\n")
 	failureSectionEndPattern1 := regexp.MustCompile(FAILURE_SECTION_END_PATTERN_1)
 	failureSectionEndPattern2 := regexp.MustCompile(FAILURE_SECTION_END_PATTERN_2)

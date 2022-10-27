@@ -23,7 +23,7 @@ import (
 	"strings"
 	"time"
 
-	"go.chromium.org/luci/bisection/model"
+	lbm "go.chromium.org/luci/bisection/model"
 	"go.chromium.org/luci/bisection/util"
 
 	"go.chromium.org/luci/common/logging"
@@ -35,8 +35,8 @@ var MockedGitilesClientKey = "mocked gitiles client"
 
 // GetChangeLogs gets a list of ChangeLogs in revision range by batch.
 // The changelogs contain revisions in (startRevision, endRevision]
-func GetChangeLogs(c context.Context, repoUrl string, startRevision string, endRevision string) ([]*model.ChangeLog, error) {
-	changeLogs := []*model.ChangeLog{}
+func GetChangeLogs(c context.Context, repoUrl string, startRevision string, endRevision string) ([]*lbm.ChangeLog, error) {
+	changeLogs := []*lbm.ChangeLog{}
 	gitilesClient := GetClient(c)
 	for {
 		url := getChangeLogsUrl(repoUrl, startRevision, endRevision)
@@ -55,7 +55,7 @@ func GetChangeLogs(c context.Context, repoUrl string, startRevision string, endR
 		prefix := ")]}'\n"
 		data = strings.TrimPrefix(data, prefix)
 
-		resp := &model.ChangeLogResponse{}
+		resp := &lbm.ChangeLogResponse{}
 		if err = json.Unmarshal([]byte(data), resp); err != nil {
 			return nil, fmt.Errorf("Failed to unmarshal data %w. Data: %s", err, data)
 		}
@@ -70,7 +70,7 @@ func GetChangeLogs(c context.Context, repoUrl string, startRevision string, endR
 }
 
 // GetChangeLogsForSingleRevision returns the change log for a single revision
-func GetChangeLogsForSingleRevision(c context.Context, repoURL string, revision string) (*model.ChangeLog, error) {
+func GetChangeLogsForSingleRevision(c context.Context, repoURL string, revision string) (*lbm.ChangeLog, error) {
 	startRevision := fmt.Sprintf("%s^", revision)
 	changeLogs, err := GetChangeLogs(c, repoURL, startRevision, revision)
 	if err != nil {

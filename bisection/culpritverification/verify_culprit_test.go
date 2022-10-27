@@ -29,7 +29,7 @@ import (
 
 	"go.chromium.org/luci/bisection/internal/buildbucket"
 	"go.chromium.org/luci/bisection/internal/gitiles"
-	"go.chromium.org/luci/bisection/model"
+	lbm "go.chromium.org/luci/bisection/model"
 )
 
 func TestVerifySuspect(t *testing.T) {
@@ -85,8 +85,8 @@ func TestVerifySuspect(t *testing.T) {
 	mc.Client.EXPECT().GetBuild(gomock.Any(), gomock.Any(), gomock.Any()).Return(&bbpb.Build{}, nil).AnyTimes()
 
 	Convey("Verify Suspect", t, func() {
-		gitilesResponse := model.ChangeLogResponse{
-			Log: []*model.ChangeLog{
+		gitilesResponse := lbm.ChangeLogResponse{
+			Log: []*lbm.ChangeLog{
 				{
 					Commit: "3424",
 				},
@@ -97,27 +97,27 @@ func TestVerifySuspect(t *testing.T) {
 			"https://chromium.googlesource.com/chromium/src/+log/3425~2..3425^": string(gitilesResponseStr),
 		})
 
-		compileFailure := &model.CompileFailure{
+		compileFailure := &lbm.CompileFailure{
 			Id:            111,
 			OutputTargets: []string{"target1"},
 		}
 		So(datastore.Put(c, compileFailure), ShouldBeNil)
 		datastore.GetTestable(c).CatchupIndexes()
 
-		analysis := &model.CompileFailureAnalysis{
+		analysis := &lbm.CompileFailureAnalysis{
 			Id:             444,
 			CompileFailure: datastore.KeyForObj(c, compileFailure),
 		}
 		So(datastore.Put(c, analysis), ShouldBeNil)
 		datastore.GetTestable(c).CatchupIndexes()
 
-		heuristicAnalysis := &model.CompileHeuristicAnalysis{
+		heuristicAnalysis := &lbm.CompileHeuristicAnalysis{
 			ParentAnalysis: datastore.KeyForObj(c, analysis),
 		}
 		So(datastore.Put(c, heuristicAnalysis), ShouldBeNil)
 		datastore.GetTestable(c).CatchupIndexes()
 
-		suspect := &model.Suspect{
+		suspect := &lbm.Suspect{
 			Score:          10,
 			ParentAnalysis: datastore.KeyForObj(c, heuristicAnalysis),
 			GitilesCommit: bbpb.GitilesCommit{
@@ -131,20 +131,20 @@ func TestVerifySuspect(t *testing.T) {
 
 		err := VerifySuspect(c, suspect, 8000, 444)
 		So(err, ShouldBeNil)
-		So(suspect.VerificationStatus, ShouldEqual, model.SuspectVerificationStatus_UnderVerification)
+		So(suspect.VerificationStatus, ShouldEqual, lbm.SuspectVerificationStatus_UnderVerification)
 		datastore.GetTestable(c).CatchupIndexes()
 
 		// Check that 2 rerun builds were created, and linked to suspect
-		rerun1 := &model.CompileRerunBuild{
+		rerun1 := &lbm.CompileRerunBuild{
 			Id: suspect.SuspectRerunBuild.IntID(),
 		}
 		err = datastore.Get(c, rerun1)
 		So(err, ShouldBeNil)
-		So(rerun1, ShouldResemble, &model.CompileRerunBuild{
+		So(rerun1, ShouldResemble, &lbm.CompileRerunBuild{
 			Id:      123,
-			Type:    model.RerunBuildType_CulpritVerification,
+			Type:    lbm.RerunBuildType_CulpritVerification,
 			Suspect: datastore.KeyForObj(c, suspect),
-			LuciBuild: model.LuciBuild{
+			LuciBuild: lbm.LuciBuild{
 				BuildId:       123,
 				Project:       "chromium",
 				Bucket:        "findit",
@@ -156,16 +156,16 @@ func TestVerifySuspect(t *testing.T) {
 			},
 		})
 
-		rerun2 := &model.CompileRerunBuild{
+		rerun2 := &lbm.CompileRerunBuild{
 			Id: suspect.ParentRerunBuild.IntID(),
 		}
 		err = datastore.Get(c, rerun2)
 		So(err, ShouldBeNil)
-		So(rerun2, ShouldResemble, &model.CompileRerunBuild{
+		So(rerun2, ShouldResemble, &lbm.CompileRerunBuild{
 			Id:      456,
-			Type:    model.RerunBuildType_CulpritVerification,
+			Type:    lbm.RerunBuildType_CulpritVerification,
 			Suspect: datastore.KeyForObj(c, suspect),
-			LuciBuild: model.LuciBuild{
+			LuciBuild: lbm.LuciBuild{
 				BuildId:       456,
 				Project:       "chromium",
 				Bucket:        "findit",
@@ -179,13 +179,13 @@ func TestVerifySuspect(t *testing.T) {
 
 		// Check that 2 SingleRerun model was created
 		q := datastore.NewQuery("SingleRerun").Eq("rerun_build", datastore.KeyForObj(c, rerun1))
-		singleReruns := []*model.SingleRerun{}
+		singleReruns := []*lbm.SingleRerun{}
 		err = datastore.GetAll(c, q, &singleReruns)
 		So(err, ShouldBeNil)
 		So(len(singleReruns), ShouldEqual, 1)
 
 		q = datastore.NewQuery("SingleRerun").Eq("rerun_build", datastore.KeyForObj(c, rerun2))
-		singleReruns = []*model.SingleRerun{}
+		singleReruns = []*lbm.SingleRerun{}
 		err = datastore.GetAll(c, q, &singleReruns)
 		So(err, ShouldBeNil)
 		So(len(singleReruns), ShouldEqual, 1)
@@ -193,22 +193,22 @@ func TestVerifySuspect(t *testing.T) {
 }
 
 func TestHasNewTargets(t *testing.T) {
-	cls := &model.ChangeLog{
-		ChangeLogDiffs: []model.ChangeLogDiff{
+	cls := &lbm.ChangeLog{
+		ChangeLogDiffs: []lbm.ChangeLogDiff{
 			{
-				Type:    model.ChangeType_ADD,
+				Type:    lbm.ChangeType_ADD,
 				NewPath: "src/device/bluetooth/floss/bluetooth_gatt_service_floss.h",
 			},
 			{
-				Type:    model.ChangeType_RENAME,
+				Type:    lbm.ChangeType_RENAME,
 				NewPath: "src/device/bluetooth/floss/bluetooth_gatt_service_floss_1.h",
 			},
 			{
-				Type:    model.ChangeType_COPY,
+				Type:    lbm.ChangeType_COPY,
 				NewPath: "src/device/bluetooth/floss/bluetooth_gatt_service_floss_2.h",
 			},
 			{
-				Type:    model.ChangeType_MODIFY,
+				Type:    lbm.ChangeType_MODIFY,
 				NewPath: "src/device/bluetooth/floss/bluetooth_gatt_service_floss_3.h",
 			},
 		},

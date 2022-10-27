@@ -32,8 +32,8 @@ import (
 	"go.chromium.org/luci/bisection/internal/buildbucket"
 	"go.chromium.org/luci/bisection/internal/gitiles"
 	"go.chromium.org/luci/bisection/internal/logdog"
-	"go.chromium.org/luci/bisection/model"
-	gofindit "go.chromium.org/luci/bisection/proto"
+	lbm "go.chromium.org/luci/bisection/model"
+	lbpb "go.chromium.org/luci/bisection/proto"
 )
 
 func TestAnalyzeFailure(t *testing.T) {
@@ -92,9 +92,9 @@ func TestAnalyzeFailure(t *testing.T) {
 	})
 
 	Convey("AnalyzeFailure analysis is created", t, func() {
-		failed_build := &model.LuciFailedBuild{
+		failed_build := &lbm.LuciFailedBuild{
 			Id: 88128398584903,
-			LuciBuild: model.LuciBuild{
+			LuciBuild: lbm.LuciBuild{
 				BuildId:     88128398584903,
 				Project:     "chromium",
 				Bucket:      "ci",
@@ -104,11 +104,11 @@ func TestAnalyzeFailure(t *testing.T) {
 				EndTime:     cl.Now(),
 				CreateTime:  cl.Now(),
 			},
-			BuildFailureType: gofindit.BuildFailureType_COMPILE,
+			BuildFailureType: lbpb.BuildFailureType_COMPILE,
 		}
 		So(datastore.Put(c, failed_build), ShouldBeNil)
 
-		compile_failure := &model.CompileFailure{
+		compile_failure := &lbm.CompileFailure{
 			Build: datastore.KeyForObj(c, failed_build),
 		}
 		So(datastore.Put(c, compile_failure), ShouldBeNil)
@@ -123,19 +123,19 @@ func TestAnalyzeFailure(t *testing.T) {
 
 		// Make sure that the analysis is created
 		q := datastore.NewQuery("CompileFailureAnalysis").Eq("compile_failure", datastore.KeyForObj(c, compile_failure))
-		analyses := []*model.CompileFailureAnalysis{}
+		analyses := []*lbm.CompileFailureAnalysis{}
 		datastore.GetAll(c, q, &analyses)
 		So(len(analyses), ShouldEqual, 1)
 
 		// Make sure the heuristic analysis and nthsection analysis are run
 		q = datastore.NewQuery("CompileHeuristicAnalysis").Ancestor(datastore.KeyForObj(c, compile_failure_analysis))
-		heuristic_analyses := []*model.CompileHeuristicAnalysis{}
+		heuristic_analyses := []*lbm.CompileHeuristicAnalysis{}
 		datastore.GetAll(c, q, &heuristic_analyses)
 		So(len(heuristic_analyses), ShouldEqual, 1)
 
 		// TODO (nqmtuan): Enable n-th section analysis when it is ready
 		// q = datastore.NewQuery("CompileNthSectionAnalysis").Ancestor(datastore.KeyForObj(c, compile_failure_analysis))
-		// nthsection_analyses := []*model.CompileNthSectionAnalysis{}
+		// nthsection_analyses := []*lbm.CompileNthSectionAnalysis{}
 		// datastore.GetAll(c, q, &nthsection_analyses)
 		// So(len(nthsection_analyses), ShouldEqual, 1)
 	})
@@ -213,25 +213,25 @@ func TestVerifyCulprit(t *testing.T) {
 	datastore.GetTestable(c).AutoIndex(true)
 
 	Convey("getHeuristicSuspectsToVerify", t, func() {
-		heuristicAnalysis := &model.CompileHeuristicAnalysis{
-			Status: gofindit.AnalysisStatus_SUSPECTFOUND,
+		heuristicAnalysis := &lbm.CompileHeuristicAnalysis{
+			Status: lbpb.AnalysisStatus_SUSPECTFOUND,
 		}
 
 		So(datastore.Put(c, heuristicAnalysis), ShouldBeNil)
 
-		suspect1 := &model.Suspect{
+		suspect1 := &lbm.Suspect{
 			ParentAnalysis: datastore.KeyForObj(c, heuristicAnalysis),
 			Score:          1,
 		}
-		suspect2 := &model.Suspect{
+		suspect2 := &lbm.Suspect{
 			ParentAnalysis: datastore.KeyForObj(c, heuristicAnalysis),
 			Score:          3,
 		}
-		suspect3 := &model.Suspect{
+		suspect3 := &lbm.Suspect{
 			ParentAnalysis: datastore.KeyForObj(c, heuristicAnalysis),
 			Score:          4,
 		}
-		suspect4 := &model.Suspect{
+		suspect4 := &lbm.Suspect{
 			ParentAnalysis: datastore.KeyForObj(c, heuristicAnalysis),
 			Score:          2,
 		}
