@@ -16,6 +16,24 @@
       "message": "Can you please split this component into multiple components?",
       "revId": "68c9411d7dd1a4557cd7f6638961fdd3b3360f4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521d0f26_feb9c4c3",
+        "filename": "analysis/frontend/ui/src/components/exonerations_table/exoneration_explanation_section/exoneration_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-10-27T03:47:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dea074b9_011e3eae",
+      "revId": "68c9411d7dd1a4557cd7f6638961fdd3b3360f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
