@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641159ae_16116950",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-27T23:12:58Z",
+      "side": 1,
+      "message": "I may be naive here, but we only need to check if sw.BotDimensions is empty or not here? Do we really need to compare old and new dimension by dimension?",
+      "revId": "3c996b1c73120558170d0b8ec239f0e03449aad5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
