@@ -19,12 +19,13 @@ import (
 	"context"
 	"fmt"
 
-	"go.chromium.org/luci/bisection/model"
-	gfim "go.chromium.org/luci/bisection/model"
+	lbm "go.chromium.org/luci/bisection/model"
 	gfipb "go.chromium.org/luci/bisection/proto"
+	"go.chromium.org/luci/bisection/util/datastoreutil"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"google.golang.org/grpc/codes"
@@ -44,57 +45,85 @@ func (server *GoFinditBotServer) UpdateAnalysisProgress(c context.Context, req *
 	logging.Infof(c, "Update analysis with rerun_build_id = %d analysis_id = %d gitiles_commit=%v ", req.Bbid, req.AnalysisId, req.GitilesCommit)
 
 	// Get rerun model
-	rerunModel := &gfim.CompileRerunBuild{
+	rerunModel := &lbm.CompileRerunBuild{
 		Id: req.Bbid,
 	}
 	switch err := datastore.Get(c, rerunModel); {
 	case err == datastore.ErrNoSuchEntity:
 		return nil, status.Errorf(codes.NotFound, "could not find rerun build with id %d", req.Bbid)
 	case err != nil:
-		return nil, status.Errorf(codes.Internal, "error finding rerun build %s", err)
+		return nil, status.Errorf(codes.Internal, "error finding rerun build")
 	default:
 		//continue
 	}
 
-	// We only support analysis progress for culprit verification now
-	// TODO (nqmtuan): remove this when we support updating progress for nth-section
-	if rerunModel.Type != gfim.RerunBuildType_CulpritVerification {
-		return nil, status.Errorf(codes.Unimplemented, "only CulpritVerification is supported at the moment")
+	lastRerun, err := datastoreutil.GetLastRerunForRerunBuild(c, rerunModel)
+	if err != nil {
+		err = errors.Annotate(err, "failed getting last rerun for build %d. Analysis ID: %d", rerunModel.Id, req.AnalysisId).Err()
+		errors.Log(c, err)
+		return nil, status.Errorf(codes.Internal, "error getting last rerun build")
 	}
 
 	// Update rerun model
-	err = updateRerun(c, req, rerunModel)
+	err = updateRerun(c, req, lastRerun)
 	if err != nil {
-		logging.Errorf(c, "Error updating rerun build %d: %s", req.Bbid, err)
-		return nil, status.Errorf(codes.Internal, "error updating rerun build %s", err)
+		err = errors.Annotate(err, "failed updating rerun for build %d. Analysis ID: %d", rerunModel.Id, req.AnalysisId).Err()
+		errors.Log(c, err)
+		return nil, status.Errorf(codes.Internal, "error updating rerun build")
 	}
 
-	// Get the suspect for the rerun build
-	suspect := &gfim.Suspect{
-		Id:             rerunModel.Suspect.IntID(),
-		ParentAnalysis: rerunModel.Suspect.Parent(),
+	// Safeguard, we really don't expect any other type
+	if lastRerun.Type != lbm.RerunBuildType_CulpritVerification && lastRerun.Type != lbm.RerunBuildType_NthSection {
+		logging.Errorf(c, "Invalid type %v for analysis %d", lastRerun.Type, req.AnalysisId)
+		return nil, status.Errorf(codes.Internal, "Invalid type %v", lastRerun.Type)
 	}
-	err = datastore.Get(c, suspect)
+
+	// Culprit verification
+	if lastRerun.Type == lbm.RerunBuildType_CulpritVerification {
+		err := updateSuspectWithRerunData(c, lastRerun)
+		if err != nil {
+			err = errors.Annotate(err, "updateSuspectWithRerunData for build id %d. Analysis ID: %d", rerunModel.Id, req.AnalysisId).Err()
+			errors.Log(c, err)
+			return nil, status.Errorf(codes.Internal, "error updating suspect")
+		}
+		return &gfipb.UpdateAnalysisProgressResponse{}, nil
+	}
+
+	// Nth section
+	if lastRerun.Type == lbm.RerunBuildType_NthSection {
+
+	}
+
+	return nil, status.Errorf(codes.Internal, "unknown error")
+}
+
+func updateSuspectWithRerunData(c context.Context, rerun *lbm.SingleRerun) error {
+	// Get the suspect for the rerun build
+	if rerun.Suspect == nil {
+		return fmt.Errorf("no suspect for rerun %d", rerun.Id)
+	}
+
+	suspect := &lbm.Suspect{
+		Id:             rerun.Suspect.IntID(),
+		ParentAnalysis: rerun.Suspect.Parent(),
+	}
+	err := datastore.Get(c, suspect)
 	if err != nil {
-		logging.Errorf(c, "Cannot find suspect for rerun build %d: %s", req.Bbid, err)
-		return nil, status.Errorf(codes.Internal, "cannot find suspect for rerun build %s", err)
+		return errors.Annotate(err, "couldn't find suspect for rerun %d", rerun.Id).Err()
 	}
 
 	err = updateSuspect(c, suspect)
 	if err != nil {
-		logging.Errorf(c, "Error updating suspect for rerun build %d: %s", req.Bbid, err)
-		return nil, status.Errorf(codes.Internal, "error updating suspect %s", err)
+		return errors.Annotate(err, "error updating suspect for rerun %d", rerun.Id).Err()
 	}
 
-	if suspect.VerificationStatus == gfim.SuspectVerificationStatus_ConfirmedCulprit {
+	if suspect.VerificationStatus == lbm.SuspectVerificationStatus_ConfirmedCulprit {
 		err = updateSuspectAsConfirmedCulprit(c, suspect)
 		if err != nil {
-			logging.Errorf(c, "Error updating suspect as confirmed culprit for rerun build %d: %s", req.Bbid, err)
-			return nil, status.Errorf(codes.Internal, "error updating suspect as confirmed culprit %s", err)
+			return errors.Annotate(err, "error updateSuspectAsConfirmedCulprit for rerun %d", rerun.Id).Err()
 		}
 	}
-
-	return &gfipb.UpdateAnalysisProgressResponse{}, nil
+	return nil
 }
 
 func verifyUpdateAnalysisProgressRequest(c context.Context, req *gfipb.UpdateAnalysisProgressRequest) error {
@@ -114,7 +143,7 @@ func verifyUpdateAnalysisProgressRequest(c context.Context, req *gfipb.UpdateAna
 }
 
 // updateSuspect looks at rerun and set the suspect status
-func updateSuspect(c context.Context, suspect *gfim.Suspect) error {
+func updateSuspect(c context.Context, suspect *lbm.Suspect) error {
 	rerunStatus, err := getSingleRerunStatus(c, suspect.SuspectRerunBuild.IntID())
 	if err != nil {
 		return err
@@ -131,9 +160,9 @@ func updateSuspect(c context.Context, suspect *gfim.Suspect) error {
 }
 
 // updateSuspectAsConfirmedCulprit update the suspect as the confirmed culprit of analysis
-func updateSuspectAsConfirmedCulprit(c context.Context, suspect *gfim.Suspect) error {
+func updateSuspectAsConfirmedCulprit(c context.Context, suspect *lbm.Suspect) error {
 	analysisKey := suspect.ParentAnalysis.Parent()
-	analysis := &gfim.CompileFailureAnalysis{
+	analysis := &lbm.CompileFailureAnalysis{
 		Id: analysisKey.IntID(),
 	}
 	err := datastore.Get(c, analysis)
@@ -152,61 +181,44 @@ func updateSuspectAsConfirmedCulprit(c context.Context, suspect *gfim.Suspect) e
 	return datastore.Put(c, analysis)
 }
 
-func getSuspectStatus(c context.Context, rerunStatus gfipb.RerunStatus, parentRerunStatus gfipb.RerunStatus) gfim.SuspectVerificationStatus {
+func getSuspectStatus(c context.Context, rerunStatus gfipb.RerunStatus, parentRerunStatus gfipb.RerunStatus) lbm.SuspectVerificationStatus {
 	if rerunStatus == gfipb.RerunStatus_FAILED && parentRerunStatus == gfipb.RerunStatus_PASSED {
-		return gfim.SuspectVerificationStatus_ConfirmedCulprit
+		return lbm.SuspectVerificationStatus_ConfirmedCulprit
 	}
 	if rerunStatus == gfipb.RerunStatus_PASSED || parentRerunStatus == gfipb.RerunStatus_FAILED {
-		return gfim.SuspectVerificationStatus_Vindicated
+		return lbm.SuspectVerificationStatus_Vindicated
 	}
 	if rerunStatus == gfipb.RerunStatus_INFRA_FAILED || parentRerunStatus == gfipb.RerunStatus_INFRA_FAILED {
-		return gfim.SuspectVerificationStatus_VerificationError
+		return lbm.SuspectVerificationStatus_VerificationError
 	}
 	if rerunStatus == gfipb.RerunStatus_RERUN_STATUS_UNSPECIFIED || parentRerunStatus == gfipb.RerunStatus_RERUN_STATUS_UNSPECIFIED {
-		return gfim.SuspectVerificationStatus_Unverified
+		return lbm.SuspectVerificationStatus_Unverified
 	}
-	return gfim.SuspectVerificationStatus_UnderVerification
+	return lbm.SuspectVerificationStatus_UnderVerification
 }
 
-func updateRerun(c context.Context, req *gfipb.UpdateAnalysisProgressRequest, rerunModel *gfim.CompileRerunBuild) error {
-	// Find the last SingleRerun
-	reruns, err := getRerunsForRerunBuild(c, rerunModel)
-	if err != nil {
-		return err
-	}
-	if len(reruns) == 0 {
-		logging.Errorf(c, "No SingleRerun has been created for rerun build %d", req.Bbid)
-		return fmt.Errorf("SingleRerun not found for build %d", req.Bbid)
-	}
-
-	lastRerun := reruns[len(reruns)-1]
-
+// updateRerun updates the last SingleRerun for rerunModel with the information from req.
+// Returns the last SingleRerun and error (if it occur).
+func updateRerun(c context.Context, req *gfipb.UpdateAnalysisProgressRequest, rerun *lbm.SingleRerun) error {
 	// Verify the gitiles commit, making sure it was the right rerun we are updating
-	if !sameGitilesCommit(req.GitilesCommit, &lastRerun.GitilesCommit) {
+	if !sameGitilesCommit(req.GitilesCommit, &rerun.GitilesCommit) {
 		logging.Errorf(c, "Got different Gitles commit for rerun build %d", req.Bbid)
 		return fmt.Errorf("different gitiles commit for rerun")
 	}
 
-	lastRerun.EndTime = clock.Now(c)
-	lastRerun.Status = req.RerunResult.RerunStatus
+	rerun.EndTime = clock.Now(c)
+	rerun.Status = req.RerunResult.RerunStatus
 
-	err = datastore.Put(c, lastRerun)
+	err := datastore.Put(c, rerun)
 	if err != nil {
-		logging.Errorf(c, "Error updating SingleRerun for build %d: %s", req.Bbid, err)
-		return fmt.Errorf("error saving SingleRerun %s", err)
+		logging.Errorf(c, "Error updating SingleRerun for build %d: %s", req.Bbid, rerun)
+		return errors.Annotate(err, "saving SingleRerun").Err()
 	}
 	return nil
 }
 
-func getRerunsForRerunBuild(c context.Context, rerunBuild *gfim.CompileRerunBuild) ([]*gfim.SingleRerun, error) {
-	q := datastore.NewQuery("SingleRerun").Eq("rerun_build", datastore.KeyForObj(c, rerunBuild)).Order("start_time")
-	singleReruns := []*model.SingleRerun{}
-	err := datastore.GetAll(c, q, &singleReruns)
-	return singleReruns, err
-}
-
 func getSingleRerunStatus(c context.Context, rerunId int64) (gfipb.RerunStatus, error) {
-	rerunBuild := &gfim.CompileRerunBuild{
+	rerunBuild := &lbm.CompileRerunBuild{
 		Id: rerunId,
 	}
 	err := datastore.Get(c, rerunBuild)
@@ -215,15 +227,12 @@ func getSingleRerunStatus(c context.Context, rerunId int64) (gfipb.RerunStatus, 
 	}
 
 	// Get SingleRerun
-	singleReruns, err := getRerunsForRerunBuild(c, rerunBuild)
+	singleRerun, err := datastoreutil.GetLastRerunForRerunBuild(c, rerunBuild)
 	if err != nil {
 		return gfipb.RerunStatus_RERUN_STATUS_UNSPECIFIED, err
 	}
-	if len(singleReruns) != 1 {
-		return gfipb.RerunStatus_RERUN_STATUS_UNSPECIFIED, fmt.Errorf("expect 1 single rerun for build %d, got %d", rerunBuild.Id, len(singleReruns))
-	}
 
-	return singleReruns[0].Status, nil
+	return singleRerun.Status, nil
 }
 
 func sameGitilesCommit(g1 *bbpb.GitilesCommit, g2 *bbpb.GitilesCommit) bool {
