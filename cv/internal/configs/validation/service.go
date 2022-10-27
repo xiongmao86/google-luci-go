@@ -71,6 +71,7 @@ func validateListenerSettings(ctx *validation.Context, configSet, path string, c
 		ctx.Error(err)
 		return nil
 	}
+
 	hosts := stringset.New(0)
 	for i, sub := range cfg.GetGerritSubscriptions() {
 		ctx.Enter("gerrit_subscriptions #%d", i+1)
@@ -90,6 +91,14 @@ func validateListenerSettings(ctx *validation.Context, configSet, path string, c
 		}
 		ctx.Exit()
 	}
+	for i, r := range cfg.GetDisabledProjectRegexps() {
+		ctx.Enter("disabled_project_regexps #%d", i+1)
+		if _, err := regexp.Compile(r); err != nil {
+			ctx.Errorf(err.Error())
+		}
+		ctx.Exit()
+	}
+
 	// TODO(crbug.com/1358208): check if listener-settings.cfg has
 	// a subscription for all the Gerrit hosts, if the LUCI project is
 	// enabled in the pubsub listener.

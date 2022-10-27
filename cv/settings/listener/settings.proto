@@ -69,5 +69,6 @@ message Settings {
   //
   // If not, CV will use the incremental poller to find changes in the Gerrit
   // hosts.
-  repeated string enabled_project_regexps = 2;
+  repeated string enabled_project_regexps = 2 [deprecated=true];
+  repeated string disabled_project_regexps = 3;
 }
