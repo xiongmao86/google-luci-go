@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "223c4b49_4582dc21",
+        "filename": "cv/internal/configs/validation/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-27T21:02:09Z",
+      "side": 1,
+      "message": "acked.",
+      "parentUuid": "141c153b_45d98a1d",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "acfeaf414cc7bf020ff941d56187c5aad2369e7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
