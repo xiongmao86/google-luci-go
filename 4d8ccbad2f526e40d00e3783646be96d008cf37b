@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4cceb74_2c2b5eaa",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_info/cluster_info.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-27T00:10:14Z",
+      "side": 1,
+      "message": "I see that we have now moved to prop-drilling the `project`, `clusterAlgorithm`, and `clusterId`. Instead we can use a `Context` for those props and only fetch them from the Context where we need them.",
+      "revId": "4d8ccbad2f526e40d00e3783646be96d008cf37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e44fa1e_bf32018f",
+        "filename": "analysis/frontend/ui/src/components/cluster_analysis_section/cluster_analysis_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-27T00:10:14Z",
+      "side": 1,
+      "message": "I think lazy rendering is still good as eager rendering increase the LCP time, but you can eager load the data, to do this you can load the data in the parent and pass them down to the tab. It will load the data but keep the rendering lazy.",
+      "revId": "4d8ccbad2f526e40d00e3783646be96d008cf37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d2e434b_206ae0f7",
+        "filename": "analysis/frontend/ui/src/components/cluster_analysis_section/cluster_analysis_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-27T00:10:14Z",
+      "side": 1,
+      "message": "nit: rename to `handleTabChange()`",
+      "revId": "4d8ccbad2f526e40d00e3783646be96d008cf37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d4d143_d916281d",
+        "filename": "analysis/frontend/ui/src/services/shared_models.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-10-27T00:10:14Z",
+      "side": 1,
+      "message": "nit: You can simply `return a - b;`  for ascending order.",
+      "revId": "4d8ccbad2f526e40d00e3783646be96d008cf37b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
