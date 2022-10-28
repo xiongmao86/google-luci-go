@@ -289,22 +289,19 @@ var cloudRegionFromGAERegion = map[string]string{
 // Main initializes the server and runs its serving loop until SIGTERM.
 //
 // Registers all options in the default flag set and uses `flag.Parse` to parse
-// them. If 'opts' is nil, the default options will be used. Only flags are
-// allowed in the command line (no positional arguments).
+// them.
 //
 // Additionally recognizes GAE_* env vars as an indicator that the server is
 // running on GAE. This slightly tweaks its behavior to match what GAE expects
 // from servers.
 //
 // On errors, logs them and aborts the process with non-zero exit code.
-func Main(opts *Options, mods []module.Module, init func(srv *Server) error) {
+func Main(mods []module.Module, init func(srv *Server) error) {
 	mathrand.SeedRandomly()
-	if opts == nil {
-		opts = &Options{
-			ClientAuth: chromeinfra.SetDefaultAuthOptions(clientauth.Options{
-				Scopes: auth.CloudOAuthScopes, // matters only when using UserCredentialsMethod
-			}),
-		}
+	opts := &Options{
+		ClientAuth: chromeinfra.SetDefaultAuthOptions(clientauth.Options{
+			Scopes: auth.CloudOAuthScopes, // matters only when using UserCredentialsMethod
+		}),
 	}
 
 	opts.Register(flag.CommandLine)
