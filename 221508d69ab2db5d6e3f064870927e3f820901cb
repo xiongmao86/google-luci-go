@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "684843d3_a2fe2cd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-28T23:29:26Z",
+      "side": 1,
+      "message": "The account switch works: https://chromium-swarm-dev.appspot.com/task?id\u003d5e39b9fe72344e10\n\nLet\u0027s remove the log",
+      "revId": "221508d69ab2db5d6e3f064870927e3f820901cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
