@@ -117,6 +117,30 @@
       },
       "revId": "9a812fde68cfdb3c57e294f5e97a5a4aeb29b313",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b8bf20_a9dfbecc",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-10-28T20:20:56Z",
+      "side": 1,
+      "message": "Sounds reasonable, the most common type of filter is just a path filter, so I\u0027ll add one example like that.",
+      "parentUuid": "11e4cac5_1c93adb1",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 51
+      },
+      "revId": "9a812fde68cfdb3c57e294f5e97a5a4aeb29b313",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
