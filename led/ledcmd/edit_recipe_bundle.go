@@ -152,9 +152,13 @@ func EditRecipeBundle(ctx context.Context, authOpts auth.Options, jd *job.Defini
 	} else {
 		if err := EditIsolated(ctx, authOpts, jd, func(ctx context.Context, dir string) error {
 			bundlePath := filepath.Join(dir, RecipeDirectory)
+			toDirectory := dir
+			if !jd.GetBuildbucket().BbagentDownloadCIPDPkgs() {
+				toDirectory = bundlePath
+			}
 			// Remove existing bundled recipes, if any. Ignore the error.
 			os.RemoveAll(bundlePath)
-			if err := opts.prepBundle(ctx, opts.RepoDir, recipesPy, bundlePath); err != nil {
+			if err := opts.prepBundle(ctx, opts.RepoDir, recipesPy, toDirectory); err != nil {
 				return err
 			}
 			logging.Infof(ctx, "isolating recipes")
