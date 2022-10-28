@@ -13,7 +13,6 @@ require (
 	cloud.google.com/go/kms v1.4.0
 	cloud.google.com/go/logging v1.5.0
 	cloud.google.com/go/profiler v0.3.0
-	cloud.google.com/go/pubsub v1.25.1
 	cloud.google.com/go/secretmanager v1.7.0
 	cloud.google.com/go/spanner v1.39.0
 	cloud.google.com/go/storage v1.27.0
@@ -22,6 +21,7 @@ require (
 	github.com/alecthomas/participle/v2 v2.0.0-alpha7
 	github.com/alicebob/miniredis/v2 v2.23.0
 	github.com/bazelbuild/buildtools v0.0.0-20220510163207-df8cabe96863
+	cloud.google.com/go/pubsub v1.25.1
 	github.com/bazelbuild/remote-apis v0.0.0-20220510175640-3b4b64021035
 	github.com/bazelbuild/remote-apis-sdks v0.0.0-20220518145948-4b34b65cbf91
 	github.com/danjacques/gofslock v0.0.0-20220131014315-6e321f4509c8
