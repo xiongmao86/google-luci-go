@@ -297,14 +297,17 @@ var cloudRegionFromGAERegion = map[string]string{
 // from servers.
 //
 // On errors, logs them and aborts the process with non-zero exit code.
+//
+// The opts field is DEPRECATED and must be set to nil.
 func Main(opts *Options, mods []module.Module, init func(srv *Server) error) {
 	mathrand.SeedRandomly()
-	if opts == nil {
-		opts = &Options{
-			ClientAuth: chromeinfra.SetDefaultAuthOptions(clientauth.Options{
-				Scopes: auth.CloudOAuthScopes, // matters only when using UserCredentialsMethod
-			}),
-		}
+	if opts != nil {
+		return errors.Reason("opts parameter is deprecated and must be nil").Err()
+	}
+	opts = &Options{
+		ClientAuth: chromeinfra.SetDefaultAuthOptions(clientauth.Options{
+			Scopes: auth.CloudOAuthScopes, // matters only when using UserCredentialsMethod
+		}),
 	}
 
 	opts.Register(flag.CommandLine)
