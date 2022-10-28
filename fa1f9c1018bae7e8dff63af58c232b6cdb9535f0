@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd0fc6eb_c7103684",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-28T19:04:08Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "fa1f9c1018bae7e8dff63af58c232b6cdb9535f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01376ec_8e8f806e",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-10-28T19:04:08Z",
+      "side": 1,
+      "message": "This is the only behaviour change in this CL. I\u0027m not sure if SIGTERM was ever sent while listener was examining all the workers and settings, but just in case. The parent call will log this error, if this returns ctx.Err()",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 19
+      },
+      "revId": "fa1f9c1018bae7e8dff63af58c232b6cdb9535f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
