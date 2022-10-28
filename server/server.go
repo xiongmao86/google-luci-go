@@ -286,6 +286,11 @@ var cloudRegionFromGAERegion = map[string]string{
 	"s": "us-central1",
 }
 
+// Main2 initializes the server and runts its serving loop until SIGTERM.
+func Main2(mods []module.Module, init func(srv *Server) error) {
+	Main(nil, mods, init)
+}
+
 // Main initializes the server and runs its serving loop until SIGTERM.
 //
 // Registers all options in the default flag set and uses `flag.Parse` to parse
