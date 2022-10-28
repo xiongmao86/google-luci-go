@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db6fcfef_188b4019",
+        "filename": "bisection/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-28T04:02:24Z",
+      "side": 1,
+      "message": "Will the cron.yaml also be deployed with automatic deployment?",
+      "revId": "0a9bbcb7621ec9aa802b80a8cc7e4c0ed4ad1fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b26e23e2_fd2fc84f",
+        "filename": "bisection/internal/config/testutils.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-10-28T04:02:24Z",
+      "side": 1,
+      "message": "unmarshaling?",
+      "range": {
+        "startLine": 51,
+        "startChar": 36,
+        "endLine": 51,
+        "endChar": 46
+      },
+      "revId": "0a9bbcb7621ec9aa802b80a8cc7e4c0ed4ad1fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
