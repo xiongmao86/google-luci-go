@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31265cd2_4106bb34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-28T21:32:56Z",
+      "side": 1,
+      "message": "a minor fix for yesterday\u0027s CL https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3988855",
+      "revId": "b6358d58f71387e41540db3e871278ab959c3b64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
