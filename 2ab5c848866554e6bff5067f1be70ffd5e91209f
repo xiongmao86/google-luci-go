@@ -39,6 +39,30 @@
       },
       "revId": "2ab5c848866554e6bff5067f1be70ffd5e91209f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b34ce59_2ade1fbc",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-29T00:17:11Z",
+      "side": 1,
+      "message": "\u003e The `preBundle` is to run `recipes.py bundle` command to produce the bundles to a *local* path. Does it matter if a local path contain the `dir/kitchen-checkout` or not? IIUC, even if it contains, the bbagent can still download that cas inputs into a correct path, right?\n\u003e \nThis is the problem I\u0027m trying to fix here. bbagent downloads the cas inputs to {TASK_ROOT}/kitchen-checkout. So luciexe will be actually at {TASK_ROOT}/kitchen-checkout/kitchen-checkout/luciexe, while bbagent looks for luciexe from {TASK_ROOT}/kitchen-checkout/luciexe\n\n\u003e Besides, the old code will clean up all stuff first in `bundlePath`(L160) and then put recipe bundles into it to ensure there are no dups. The new logic seems not to do so.\n\nwhat do you mean? L160 is still there.",
+      "parentUuid": "3459d557_48e85085",
+      "range": {
+        "startLine": 161,
+        "startChar": 59,
+        "endLine": 161,
+        "endChar": 70
+      },
+      "revId": "2ab5c848866554e6bff5067f1be70ffd5e91209f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
