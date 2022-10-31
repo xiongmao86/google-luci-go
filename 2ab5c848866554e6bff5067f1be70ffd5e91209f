@@ -63,6 +63,30 @@
       },
       "revId": "2ab5c848866554e6bff5067f1be70ffd5e91209f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef316db_61a1ae84",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-31T18:37:45Z",
+      "side": 1,
+      "message": "\u003e {TASK_ROOT}/kitchen-checkout\nmake sense\n\n\u003e what do you mean? L160 is still there.\nI mean that line is for `Remove existing bundled recipes`. Sine the logic is changed, we should remove existing bundled recipes in `toDirectory` instead of in `bundlePath`.",
+      "parentUuid": "7b34ce59_2ade1fbc",
+      "range": {
+        "startLine": 161,
+        "startChar": 59,
+        "endLine": 161,
+        "endChar": 70
+      },
+      "revId": "2ab5c848866554e6bff5067f1be70ffd5e91209f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
