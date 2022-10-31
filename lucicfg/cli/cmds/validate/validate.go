@@ -19,12 +19,14 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"path/filepath"
 	"sort"
 	"strings"
 
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/errors"
 
 	"go.chromium.org/luci/lucicfg"
 	"go.chromium.org/luci/lucicfg/buildifier"
@@ -148,7 +150,7 @@ func (vr *validateRun) validateExisting(ctx context.Context, dir string) (*valid
 		Output:        configSet.AsOutput("."),
 		Meta:          vr.Meta,
 		ConfigService: vr.ConfigService,
-	})
+	}, nil)
 	return &validateResult{Validation: res}, err
 }
 
@@ -213,6 +215,35 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 		}
 	}
 
+	var fullPaths = make([]string, len(state.Visited))
+	copy(fullPaths, state.Visited)
+
+	for index, _ := range fullPaths {
+		fullPaths[index] = filepath.Join(state.Inputs.Path, fullPaths[index])
+	}
+
+	path, errGetConfigFile := base.GuessConfigFilePath(fullPaths, base.GuessBoth)
+
+	if errGetConfigFile != nil {
+		return nil, errGetConfigFile
+	}
+
+	// Initialize and return
+	rewriter, loadRewriterErr := base.LoadRewriterFromConfig(path)
+
+	if loadRewriterErr != nil {
+		return nil, loadRewriterErr
+	}
+
+	// Error out and tell users that the config file is not correctly placed at entry point
+	// We need to strip the last backslash character of the state.Inputs.Path
+	if (path != "") && (path != state.Inputs.Path[:len(state.Inputs.Path)-1]) {
+		return nil, errors.New(
+			fmt.Sprintf("Config file found at %s, but please note it should be at where <entry_point>.star is - %s\n",
+				path, state.Inputs.Path),
+		)
+	}
+
 	// Apply local linters and validate outputs via LUCI Config RPC. This silently
 	// skips configs not belonging to any config sets.
 	result.LinterFindings, result.Validation, err = base.Validate(ctx, base.ValidateParams{
@@ -221,6 +252,6 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 		Output:        output,
 		Meta:          meta,
 		ConfigService: vr.ConfigService,
-	})
+	}, rewriter)
 	return result, err
 }
