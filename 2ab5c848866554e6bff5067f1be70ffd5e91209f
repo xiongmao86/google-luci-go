@@ -230,6 +230,30 @@
       },
       "revId": "2ab5c848866554e6bff5067f1be70ffd5e91209f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a87f91_ef38374d",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-31T23:52:44Z",
+      "side": 1,
+      "message": "I don\u0027t see how are these concerns related to this CL?",
+      "parentUuid": "5d2ccd63_8fca50c8",
+      "range": {
+        "startLine": 161,
+        "startChar": 59,
+        "endLine": 161,
+        "endChar": 70
+      },
+      "revId": "2ab5c848866554e6bff5067f1be70ffd5e91209f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
