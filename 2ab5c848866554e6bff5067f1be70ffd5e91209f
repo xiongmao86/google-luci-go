@@ -158,6 +158,30 @@
       },
       "revId": "2ab5c848866554e6bff5067f1be70ffd5e91209f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb39647_7bd1280b",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-31T19:18:45Z",
+      "side": 1,
+      "message": "If `toDirectory` is non-empty, it will fail. Inside the `prepBundle` function, it actually run `recipes.py bundle --destination toDirectory`. If you try it locally, it will fail if it\u0027s non-empty",
+      "parentUuid": "768045fe_721d31c4",
+      "range": {
+        "startLine": 161,
+        "startChar": 59,
+        "endLine": 161,
+        "endChar": 70
+      },
+      "revId": "2ab5c848866554e6bff5067f1be70ffd5e91209f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
