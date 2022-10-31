@@ -39,6 +39,30 @@
       },
       "revId": "04d3bb5cd51d4205ea2a24fa9a578634d833ca5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8249a20_118b5ed2",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-31T19:08:47Z",
+      "side": 1,
+      "message": "The only one I know would be https://docs.google.com/document/d/15Xr-tWunCFOylQFzHXByR2c2ppkTlHR3mATeGLGDvhI/edit#heading\u003dh.l5i1jel9y3v2. Although in that doc the original suggestion was to add a bool field `dynamic_builders` and another `builder_defaults` fields - Hmm I should probably rename `builder_template` to `builder_defaults`...\n\n @iannucci@chromium.org WDYT?",
+      "parentUuid": "743c321e_2b47ffe3",
+      "range": {
+        "startLine": 497,
+        "startChar": 10,
+        "endLine": 497,
+        "endChar": 25
+      },
+      "revId": "04d3bb5cd51d4205ea2a24fa9a578634d833ca5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
