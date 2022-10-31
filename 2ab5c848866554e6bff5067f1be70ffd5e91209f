@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9a0111_190a7e28",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-31T18:45:44Z",
+      "side": 1,
+      "message": "See my reply to the other comment.",
+      "parentUuid": "fcbacaf6_f8c06f17",
+      "range": {
+        "startLine": 107,
+        "startChar": 65,
+        "endLine": 108,
+        "endChar": 57
+      },
+      "revId": "2ab5c848866554e6bff5067f1be70ffd5e91209f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3459d557_48e85085",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "\u003e {TASK_ROOT}/kitchen-checkout\nmake sense\n\n\u003e what do you mean? L160 is still there.\nI mean that line is for `Remove existing bundled recipes`. Sine the logic is changed, we should remove existing bundled recipes in `toDirectory` instead of in `bundlePath`.",
       "parentUuid": "7b34ce59_2ade1fbc",
+      "range": {
+        "startLine": 161,
+        "startChar": 59,
+        "endLine": 161,
+        "endChar": 70
+      },
+      "revId": "2ab5c848866554e6bff5067f1be70ffd5e91209f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "768045fe_721d31c4",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-31T18:45:44Z",
+      "side": 1,
+      "message": "For bbagent downloads CAS input case, `toDirectory` is the root, and we should definitely not wipe everything from root. So only files in bundlePath are removed in both cases.",
+      "parentUuid": "5ef316db_61a1ae84",
       "range": {
         "startLine": 161,
         "startChar": 59,
