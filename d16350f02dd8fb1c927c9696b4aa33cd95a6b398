@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "df77997c_ce4f86a7",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-10-31T18:52:13Z",
+      "side": 1,
+      "message": "Yeah, but usually nil pointer panics can be hard to diagnose; if rewriter \u0027should\u0027 always be non-nil (even for zero config file cases) then it should be OK to panic though.",
+      "parentUuid": "06a2b1b0_b8c70527",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48cc3204_5730997e",
         "filename": "lucicfg/buildifier/buildifier.go",
         "patchSetId": 30
