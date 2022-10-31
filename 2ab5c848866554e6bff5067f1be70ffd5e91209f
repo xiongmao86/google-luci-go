@@ -206,6 +206,30 @@
       },
       "revId": "2ab5c848866554e6bff5067f1be70ffd5e91209f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2ccd63_8fca50c8",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-10-31T23:43:19Z",
+      "side": 1,
+      "message": "I\u0027m seeing two potential issues with the new change. But these can be fixed by other ways. \n\n1) As we removed the `job.cas_user_payload` field, there is no way to test a local bbagent change in `led` job. Previously, the workflow is `led get-build xxx | led edit-isolated`, then it would output something like this : \n```\n[I 2022-10-31 16:02:42] Edit files as you wish in:\n[I 2022-10-31 16:02:42] \t/var/folders/w6/tr09g7yx1zz4knrfslh7gx_m00q9qn/T/led-edit-isolated3198572553\n[I 2022-10-31 16:02:42] When finished, press \u003center\u003e here to isolate it.\n```\n\nThen you could put local bbagent binary into that tmp folder. After the generated job.json, deleted the related bbagent info And then `led launch`. The led will pick up the uploaded bbagent. \nIn the new change, there is no way to do it, as `job.cas_user_payload` is deleted and the filed putted into that tmp folder will always be download to `{TASK_ROOT}/kitchen-out` instead of `{TASK_ROOT}`\n\nTo solve it, we can add another command. \n\n2)The previous `led edit-isolated` give users the impression that anything uploaded to the tmp folder will be downloaded as they are into `{TASK_ROOT}/` during running.  One of use cases that could be broken is this [1]. That\u0027s for builders which use led. I\u0027m not sure how developers use them locally. \n\n(I admit big changes about `led` inner mechanism are risky. It may (or will) break somethings that we don\u0027t even notice before.)\n\n[1] https://source.corp.google.com/fuchsia-infra/fuchsia/infra/scripts/led-edit-recipe-bootstrap.py;l\u003d72",
+      "parentUuid": "70858289_6eb46c6f",
+      "range": {
+        "startLine": 161,
+        "startChar": 59,
+        "endLine": 161,
+        "endChar": 70
+      },
+      "revId": "2ab5c848866554e6bff5067f1be70ffd5e91209f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
