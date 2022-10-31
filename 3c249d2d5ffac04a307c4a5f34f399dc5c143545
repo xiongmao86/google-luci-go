@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf371f7_e77c3b37",
+        "filename": "resultdb/internal/tasks/finalization_notify.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-10-31T06:23:44Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "a1855f61_2fd75c3d",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "3c249d2d5ffac04a307c4a5f34f399dc5c143545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73b86314_273d2438",
+        "filename": "resultdb/internal/tasks/finalization_notify.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-10-31T06:23:44Z",
+      "side": 1,
+      "message": "\u003e ST1020: comment on exported function NotifyInvocationFinalized should be of the form \"NotifyInvocationFinalized ...\"\n\nPlease fix.",
+      "parentUuid": "71fbc7a6_3066c102",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 0
+      },
+      "revId": "3c249d2d5ffac04a307c4a5f34f399dc5c143545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
