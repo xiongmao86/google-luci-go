@@ -39,6 +39,30 @@
       },
       "revId": "e6f0f62c95ca6514c4c7dbe7845ae38209ee95df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "984e3e8e_2cf492e9",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-31T19:09:37Z",
+      "side": 1,
+      "message": "Yes. Some (or even most of) shadow buckets should be dynamic.",
+      "parentUuid": "0c05e376_4c07e215",
+      "range": {
+        "startLine": 459,
+        "startChar": 1,
+        "endLine": 459,
+        "endChar": 15
+      },
+      "revId": "e6f0f62c95ca6514c4c7dbe7845ae38209ee95df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
