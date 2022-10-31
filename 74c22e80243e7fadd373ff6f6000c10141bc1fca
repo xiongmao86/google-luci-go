@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc25318_c671ae66",
+        "filename": "bisection/server/gofindit_bot_server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-10-31T06:44:02Z",
+      "side": 1,
+      "message": "Just for my understanding - this is because the bot has completed a run, and we want to return what commit should be run next by that bot, right?\n\nCurrently we have `maxRerun :\u003d 1` in `compilefailureanalysis/nthsection/nth_section_analysis.go:73`, which makes it a bisection; that value is the one that should be changed for different `n`th section. But this `1` here should always be `1`, as that\u0027s the limit for the bot, not the `n`th section being executed, yes?",
+      "revId": "74c22e80243e7fadd373ff6f6000c10141bc1fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5888cdff_f90ade74",
+        "filename": "bisection/util/datastoreutil/analysis_result_queries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-10-31T06:44:02Z",
+      "side": 1,
+      "message": "We could replace the next few lines with the newly added `GetCompileFailureAnalysis`.",
+      "revId": "74c22e80243e7fadd373ff6f6000c10141bc1fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
