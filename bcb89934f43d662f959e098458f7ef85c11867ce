@@ -153,6 +153,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38db6dc3_c9612f9e",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T21:33:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b9421db_b947eaa5",
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14cb5aa8_1befc6bb",
@@ -320,6 +338,30 @@
       "side": 1,
       "message": "Yup, good catch! I meant to do downwards. \n\nThis is the intended behavior we agreed upon. If we find any config we can use whether upwards or downwards for fmt, we will use it as the source of truth. This is because we expect to have one config file wherever the location when calling fmt. \n\nI didn\u0027t make this into its own method because I was able to do this in a loop and I moved upwards out because it was recursive. I can move it into it\u0027s own method if you\u0027d like",
       "parentUuid": "ed9ae1b2_fe439751",
+      "range": {
+        "startLine": 321,
+        "startChar": 14,
+        "endLine": 321,
+        "endChar": 23
+      },
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be02645a_cff84829",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T21:33:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d213ad2_602bfb4e",
       "range": {
         "startLine": 321,
         "startChar": 14,
