@@ -182,6 +182,30 @@
       },
       "revId": "2ab5c848866554e6bff5067f1be70ffd5e91209f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70858289_6eb46c6f",
+        "filename": "led/ledcmd/edit_recipe_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-10-31T22:08:15Z",
+      "side": 1,
+      "message": "Discussed offline, I was wrong about dir being the swarming task root, turns out it\u0027s a temp dir for the recipe bundle specifically. So wipe out everything from it is OK.",
+      "parentUuid": "7fb39647_7bd1280b",
+      "range": {
+        "startLine": 161,
+        "startChar": 59,
+        "endLine": 161,
+        "endChar": 70
+      },
+      "revId": "2ab5c848866554e6bff5067f1be70ffd5e91209f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
