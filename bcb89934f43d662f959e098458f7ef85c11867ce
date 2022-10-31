@@ -529,6 +529,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd2808f_98645362",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:49:54Z",
+      "side": 1,
+      "message": "There was no sep method, the closet thing I found was filepath.SplitList which doesn\u0027t give us the needed use here.",
+      "parentUuid": "01d00568_c9a10a0a",
+      "range": {
+        "startLine": 446,
+        "startChar": 52,
+        "endLine": 446,
+        "endChar": 53
+      },
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07696959_d20dc7c6",
@@ -732,6 +756,30 @@
       "writtenOn": "2022-10-31T18:52:13Z",
       "side": 1,
       "message": "If there is a config file at the wrong place, it should be a hard error.",
+      "range": {
+        "startLine": 237,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 59
+      },
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a41a3d_789b27f6",
+        "filename": "lucicfg/cli/cmds/validate/validate.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:49:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c78ddbe_f7e44aae",
       "range": {
         "startLine": 237,
         "startChar": 4,
