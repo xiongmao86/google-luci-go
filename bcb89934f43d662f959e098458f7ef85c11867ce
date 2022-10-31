@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "997f546f_a0b628b8",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fb83bc6_8fa22e7f",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 88,
+        "endChar": 19
+      },
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f4794e0_e492e1f2",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e049d3b6_96d55392",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f4794e0_e492e1f2",
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d68b59da_b878b346",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-10-31T18:52:13Z",
       "side": 1,
       "message": "explicit docstring for each of these (what does \u0027upward\u0027 and \u0027downward\u0027 mean, etc.)",
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21dc3642_0e1a4ed6",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d68b59da_b878b346",
       "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b9421db_b947eaa5",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "Do you mean moving all the changes within base.go into a new file?",
+      "parentUuid": "28ef68bb_c1b8306e",
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14cb5aa8_1befc6bb",
         "filename": "lucicfg/cli/base/base.go",
         "patchSetId": 32
@@ -88,6 +166,24 @@
       "writtenOn": "2022-10-31T18:52:13Z",
       "side": 1,
       "message": "docstring\n\nNeeds to have a short description of how `paths` is used, direction, error conditions.",
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c7e1fb_a0050b8f",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14cb5aa8_1befc6bb",
       "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +211,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2984b5c5_d14011d6",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ece3596d_31aaee4e",
+      "range": {
+        "startLine": 311,
+        "startChar": 6,
+        "endLine": 311,
+        "endChar": 13
+      },
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "949d0c19_cd662412",
@@ -129,6 +249,30 @@
       "side": 1,
       "message": "\u003e ST1020: comment on exported function FindConfigPathFromFilePath should be of the form \"FindConfigPathFromFilePath ...\"\n\nPlease fix.",
       "parentUuid": "d10f7ecc_da687b04",
+      "range": {
+        "startLine": 317,
+        "startChar": 0,
+        "endLine": 317,
+        "endChar": 0
+      },
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89e6fa87_a9c4ceba",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "949d0c19_cd662412",
       "range": {
         "startLine": 317,
         "startChar": 0,
@@ -164,6 +308,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d213ad2_602bfb4e",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "Yup, good catch! I meant to do downwards. \n\nThis is the intended behavior we agreed upon. If we find any config we can use whether upwards or downwards for fmt, we will use it as the source of truth. This is because we expect to have one config file wherever the location when calling fmt. \n\nI didn\u0027t make this into its own method because I was able to do this in a loop and I moved upwards out because it was recursive. I can move it into it\u0027s own method if you\u0027d like",
+      "parentUuid": "ed9ae1b2_fe439751",
+      "range": {
+        "startLine": 321,
+        "startChar": 14,
+        "endLine": 321,
+        "endChar": 23
+      },
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ee44fcb_f64f4c9c",
         "filename": "lucicfg/cli/base/base.go",
         "patchSetId": 32
@@ -175,6 +343,30 @@
       "writtenOn": "2022-10-31T18:52:13Z",
       "side": 1,
       "message": "why ReadFile? It just needs to Stat, right?",
+      "range": {
+        "startLine": 328,
+        "startChar": 17,
+        "endLine": 328,
+        "endChar": 25
+      },
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5633ff1e_fcc71196",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "Good catch",
+      "parentUuid": "2ee44fcb_f64f4c9c",
       "range": {
         "startLine": 328,
         "startChar": 17,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "956df8f8_06662491",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f37df4b_ccc4f752",
+      "range": {
+        "startLine": 351,
+        "startChar": 14,
+        "endLine": 351,
+        "endChar": 23
+      },
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf5bfd6d_f3e9b185",
@@ -231,6 +447,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b79b421_a4006fc4",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf5bfd6d_f3e9b185",
+      "range": {
+        "startLine": 427,
+        "startChar": 5,
+        "endLine": 427,
+        "endChar": 27
+      },
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "939aa238_512d5e86",
@@ -244,6 +484,24 @@
       "writtenOn": "2022-10-31T18:52:13Z",
       "side": 1,
       "message": "docstring to describe algorithm, i.e.\n\n```\nTake the longest path, and walk up until:\n  * One of the parent directories is common to all `paths` OR\n  * We hit a .git repo boundary\n  * We hit the top of the filesystem.\n```",
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af37f57a_f4f08f98",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "939aa238_512d5e86",
       "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -294,6 +552,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da309139_6292a001",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "Cant use the filepath.Join method because longestCommonAncestor[0:i] will return an array of strings that must be joined rather than one string",
+      "parentUuid": "07696959_d20dc7c6",
+      "range": {
+        "startLine": 451,
+        "startChar": 20,
+        "endLine": 451,
+        "endChar": 27
+      },
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9476ef4_6af7cda2",
@@ -308,6 +590,30 @@
       "side": 1,
       "message": "\u003e S1039: unnecessary use of fmt.Sprintf\n\nPlease fix.",
       "parentUuid": "a31a251e_caade982",
+      "range": {
+        "startLine": 458,
+        "startChar": 0,
+        "endLine": 458,
+        "endChar": 0
+      },
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb35ae0_9a3074dd",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9476ef4_6af7cda2",
       "range": {
         "startLine": 458,
         "startChar": 0,
@@ -342,6 +648,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e62df34_1a79cf40",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d483380_73898eea",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 0
+      },
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b85e945_f5e61921",
@@ -355,6 +685,30 @@
       "writtenOn": "2022-10-31T18:52:13Z",
       "side": 1,
       "message": "HasPrefix?",
+      "range": {
+        "startLine": 468,
+        "startChar": 14,
+        "endLine": 468,
+        "endChar": 22
+      },
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa54bc1_b7401a27",
+        "filename": "lucicfg/cli/base/base.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "This is a more suitable method, thanks",
+      "parentUuid": "5b85e945_f5e61921",
       "range": {
         "startLine": 468,
         "startChar": 14,

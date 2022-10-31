@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6789ecfa_3af900db",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-10-31T19:46:57Z",
+      "side": 1,
+      "message": "Yup, it is going to be \"non-nil\" for zero config file cases such that it will have the normal formatting without the ordering.",
+      "parentUuid": "df77997c_ce4f86a7",
+      "revId": "d16350f02dd8fb1c927c9696b4aa33cd95a6b398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48cc3204_5730997e",
