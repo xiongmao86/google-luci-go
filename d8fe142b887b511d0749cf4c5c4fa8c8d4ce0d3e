@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0264a5bf_2f32fa37",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-01T05:42:41Z",
+      "side": 1,
+      "message": "N.B. I am preparing to delete this column.",
+      "revId": "d8fe142b887b511d0749cf4c5c4fa8c8d4ce0d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad5d4dc_490c56db",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-01T05:42:41Z",
+      "side": 1,
+      "message": "N.B. I am preparing to delete this column.",
+      "revId": "d8fe142b887b511d0749cf4c5c4fa8c8d4ce0d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4664f0f0_5e8e917a",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-01T05:42:41Z",
+      "side": 1,
+      "message": "N.B. I am preparing to delete this index.",
+      "revId": "d8fe142b887b511d0749cf4c5c4fa8c8d4ce0d3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
