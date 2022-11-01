@@ -16,6 +16,24 @@
       "message": "lgtm, but now all server.Main calls in luci-go.git needs to be updated in this CL as well",
       "revId": "215890162f7a172a79218550c1d8cf88161944b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41cdbf52_586400b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-01T20:19:45Z",
+      "side": 1,
+      "message": "I spoke too soon. I audited the infra tree but did not realize how many services there are in luci-go.\n\nThe auth-service uses some non-trivial options. I\u0027m no longer convinced this change is a good idea.\n\nhttps://github.com/luci/luci-go/blob/f9689edddb9671675db85f80edb0b9c146a5601a/auth_service/impl/service.go#L33",
+      "parentUuid": "aaef61c8_28f545f5",
+      "revId": "215890162f7a172a79218550c1d8cf88161944b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
