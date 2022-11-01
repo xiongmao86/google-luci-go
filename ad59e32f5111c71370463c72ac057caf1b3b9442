@@ -22,6 +22,30 @@
       },
       "revId": "ad59e32f5111c71370463c72ac057caf1b3b9442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0afaab_b3f50814",
+        "filename": "analysis/internal/ingestion/control/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-01T22:49:45Z",
+      "side": 0,
+      "message": "It is not required for performance anymore, so I\u0027m planning to delete the index (this deletion is in a follow-up CL).",
+      "parentUuid": "7e18657a_fdecf718",
+      "range": {
+        "startLine": 250,
+        "startChar": 18,
+        "endLine": 250,
+        "endChar": 118
+      },
+      "revId": "ad59e32f5111c71370463c72ac057caf1b3b9442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
