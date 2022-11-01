@@ -118,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b5f14d2_f48bdfd4",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-01T22:32:12Z",
+      "side": 1,
+      "message": "Well when they use an entrypoint, we won\u0027t need this function any more 😊",
+      "parentUuid": "f302fabe_ef7149ec",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 85
+      },
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "545e42a8_70069dda",
@@ -308,6 +332,30 @@
       "side": 1,
       "message": "\u003e ST1020: comment on exported function CheckForBogusConfig should be of the form \"CheckForBogusConfig ...\"\n\nPlease fix.",
       "parentUuid": "6754909f_ee90e8f9",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1876281_d6a9edec",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-01T22:32:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30f43e7f_ddb29cff",
       "range": {
         "startLine": 84,
         "startChar": 0,
