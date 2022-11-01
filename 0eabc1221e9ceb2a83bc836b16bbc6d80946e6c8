@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b1c968_4c6791a3",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-01T23:34:09Z",
+      "side": 1,
+      "message": "nit: be safe. Use `len(b.LocationRegexp) + len(b.LocationRegexpExclude) \u003e 0`.",
+      "range": {
+        "startLine": 472,
+        "startChar": 6,
+        "endLine": 472,
+        "endChar": 31
+      },
+      "revId": "0eabc1221e9ceb2a83bc836b16bbc6d80946e6c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
