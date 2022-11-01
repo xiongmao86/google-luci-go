@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a496670c_9c2e21aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-01T23:28:52Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "8e575378_87d22573",
+      "revId": "8526b4d8bfde54a7ebed4b9ddc52901c79f1042f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "198c7274_2935a599",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-11-01T23:12:50Z",
       "side": 1,
       "message": "nit: you can add `trace` kwarg, and the error stack trace will point to the bucket definition instead of internal guts:\n\n```\n  error(\"....\", trace \u003d bucket.trace)\n```",
+      "range": {
+        "startLine": 322,
+        "startChar": 12,
+        "endLine": 322,
+        "endChar": 97
+      },
+      "revId": "8526b4d8bfde54a7ebed4b9ddc52901c79f1042f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd6b80a6_5dbf3e92",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-01T23:28:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "198c7274_2935a599",
       "range": {
         "startLine": 322,
         "startChar": 12,
