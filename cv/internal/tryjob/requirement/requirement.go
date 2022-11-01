@@ -28,7 +28,6 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/data/stringset"
-	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/hardcoded/chromeinfra"
 	"go.chromium.org/luci/server/auth"
@@ -492,49 +491,6 @@ func shouldInclude(ctx context.Context, in Input, dm *definitionMaker, experimen
 		}
 	}
 	switch {
-	case locationRegexpSpecified && locationFilterSpecified:
-		if locationRegexpMatched != locationFilterMatched {
-			// If the result using LocationRegexp is not the same as LocationFilter,
-			// we want to know about it because this means that locationFilterMatch
-			// is not correct.
-			var sb strings.Builder
-			var filterResult, regexpResult = "skip", "include"
-			if locationFilterMatched {
-				filterResult, regexpResult = "include", "skip"
-			}
-			fmt.Fprintf(&sb, "FIXME(crbug/1171945): disagreed location outputs: Filter(%s) Regexp(%s)", filterResult, regexpResult)
-			sb.WriteString("\n\n")
-			sb.WriteString("location_filters:")
-			for _, lf := range b.GetLocationFilters() {
-				var inclusiveness = "include"
-				if lf.Exclude {
-					inclusiveness = "exclude"
-				}
-				fmt.Fprintf(&sb, "\n  * %s host: %q; project: %q; path: %q", inclusiveness, lf.GetGerritHostRegexp(), lf.GetGerritProjectRegexp(), lf.GetPathRegexp())
-			}
-
-			sb.WriteString("\n\n")
-			sb.WriteString("location_regexp:")
-			for _, lr := range b.GetLocationRegexp() {
-				fmt.Fprintf(&sb, "\n  * %q", lr)
-			}
-			sb.WriteString("\n")
-			sb.WriteString("location_regexp_exclude:")
-			for _, lre := range b.GetLocationRegexpExclude() {
-				fmt.Fprintf(&sb, "\n  * %q", lre)
-			}
-
-			sb.WriteString("\n")
-			fmt.Fprintf(&sb, "\nbuilder name: %s", b.GetName())
-			fmt.Fprintf(&sb, "\nconfig group name: %s", in.ConfigGroup.GetName())
-			sb.WriteString("\ncls:")
-			for _, cl := range in.CLs {
-				fmt.Fprintf(&sb, "\n  * %s", cl.ExternalID.MustURL())
-			}
-
-			logging.Errorf(ctx, "%s", sb.String())
-		}
-		fallthrough
 	case locationRegexpSpecified:
 		// If LocationRegexp was specified, use it as the source of truth.
 		if !locationRegexpMatched {
