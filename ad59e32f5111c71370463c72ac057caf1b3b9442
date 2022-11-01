@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e18657a_fdecf718",
+        "filename": "analysis/internal/ingestion/control/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-01T09:09:41Z",
+      "side": 0,
+      "message": "Is this now unnecessary?",
+      "range": {
+        "startLine": 250,
+        "startChar": 18,
+        "endLine": 250,
+        "endChar": 118
+      },
+      "revId": "ad59e32f5111c71370463c72ac057caf1b3b9442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
