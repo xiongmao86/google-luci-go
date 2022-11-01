@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72719036_7e3f17c6",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T21:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d2b2ff3_d85f4260",
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4de3ba95_d2cf242a",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90efd5f_0bd79d9a",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T21:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4de3ba95_d2cf242a",
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad6db4c8_b73a2a4e",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-11-01T21:08:00Z",
       "side": 1,
       "message": "`paths` is the list of all the files which are being processed by the current command (usually `fmt` or `lint`).\n\n\n(is there any requirement that these be absolute or relative? should there be such a requirement?)",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 85
+      },
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f302fabe_ef7149ec",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T21:41:05Z",
+      "side": 1,
+      "message": "They\u0027re absolute right now but in the future they will be relative (when fmt/lint both use an entry point like main.star)",
+      "parentUuid": "ad6db4c8_b73a2a4e",
       "range": {
         "startLine": 34,
         "startChar": 9,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6310e363_2f73efbf",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T21:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "545e42a8_70069dda",
+      "range": {
+        "startLine": 37,
+        "startChar": 81,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "564f0b41_a09f6846",
@@ -94,6 +178,24 @@
       "writtenOn": "2022-11-01T21:08:00Z",
       "side": 1,
       "message": "nit: rm extra newline at the top",
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "291a6a22_ebd74ca0",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T21:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "564f0b41_a09f6846",
       "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75692711_1283d869",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T21:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad077c9a_22b36f0a",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e11b7fa3_670c0f78",
@@ -134,6 +260,30 @@
       "writtenOn": "2022-11-01T21:08:00Z",
       "side": 1,
       "message": "why do we have both Guess and Find?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 77
+      },
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe0ec98_7adc47f8",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T21:41:05Z",
+      "side": 1,
+      "message": "Removed FindConfigPathFromFilePAth",
+      "parentUuid": "e11b7fa3_670c0f78",
       "range": {
         "startLine": 62,
         "startChar": 0,
@@ -191,6 +341,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "427fa24f_2a08b4ca",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T21:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d4659c0_546f07e4",
+      "range": {
+        "startLine": 85,
+        "startChar": 18,
+        "endLine": 85,
+        "endChar": 19
+      },
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c0f48dd_86613d7d",
@@ -204,6 +378,30 @@
       "writtenOn": "2022-11-01T21:08:00Z",
       "side": 1,
       "message": "you don\u0027t need this check, because you already checked `err \u003d\u003d nil` above.",
+      "range": {
+        "startLine": 123,
+        "startChar": 40,
+        "endLine": 123,
+        "endChar": 50
+      },
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3818904b_82b982e7",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T21:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c0f48dd_86613d7d",
       "range": {
         "startLine": 123,
         "startChar": 40,
@@ -237,6 +435,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc3a8419_80088088",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T21:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a445348_f6ef3d25",
+      "range": {
+        "startLine": 129,
+        "startChar": 5,
+        "endLine": 129,
+        "endChar": 11
+      },
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9013a976_e1fb94c6",
@@ -250,6 +472,30 @@
       "writtenOn": "2022-11-01T21:08:00Z",
       "side": 1,
       "message": "I think it returns a Rewriter?",
+      "range": {
+        "startLine": 170,
+        "startChar": 40,
+        "endLine": 170,
+        "endChar": 51
+      },
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5d39b4b_ef2ee777",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T21:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9013a976_e1fb94c6",
       "range": {
         "startLine": 170,
         "startChar": 40,
@@ -283,6 +529,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a012e57_06deeee4",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T21:41:05Z",
+      "side": 1,
+      "message": "It\u0027s never supposed to have a malformed path or a path that doesn\u0027t actually contain a config file. It\u0027s either supposed to be an empty string or a real path.",
+      "parentUuid": "26c370a5_c8065b16",
+      "range": {
+        "startLine": 172,
+        "startChar": 28,
+        "endLine": 172,
+        "endChar": 82
+      },
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a5f56de_8e62649a",
@@ -296,6 +566,30 @@
       "writtenOn": "2022-11-01T21:08:00Z",
       "side": 1,
       "message": "why does this need to be exported? It looks like it has a big overlap in functionality with findConfigPathUpwards in terms of walking up a path, stopping at .git",
+      "range": {
+        "startLine": 192,
+        "startChar": 3,
+        "endLine": 192,
+        "endChar": 20
+      },
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "499682e7_5566f0cd",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T21:41:05Z",
+      "side": 1,
+      "message": "Doesn\u0027t need to be exported anymore as we don\u0027t need to use this method in validate. It shares the similar logic but this one cross checks it with all the different paths, so there\u0027s extra work.",
+      "parentUuid": "2a5f56de_8e62649a",
       "range": {
         "startLine": 192,
         "startChar": 3,
@@ -323,6 +617,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "246c444e_577af48c",
+        "filename": "lucicfg/cli/cmds/lint/lint.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T21:41:05Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3fdf94f9_3de6bf61",
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ce7ae56_128653e8",
@@ -346,6 +658,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "432b79de_52776f8c",
+        "filename": "lucicfg/cli/cmds/lint/lint.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T21:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ce7ae56_128653e8",
+      "range": {
+        "startLine": 79,
+        "startChar": 11,
+        "endLine": 79,
+        "endChar": 26
+      },
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f787195_48e83bef",
@@ -359,6 +695,30 @@
       "writtenOn": "2022-11-01T21:08:00Z",
       "side": 1,
       "message": "you don\u0027t need this; validate is run specifically with a single file in the root directory. That\u0027s your starting point.",
+      "range": {
+        "startLine": 225,
+        "startChar": 1,
+        "endLine": 225,
+        "endChar": 15
+      },
+      "revId": "05f41868263e4c1bd145232547b59be2a9b4a1d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff6c3717_c38a487a",
+        "filename": "lucicfg/cli/cmds/validate/validate.go",
+        "patchSetId": 38
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T21:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f787195_48e83bef",
       "range": {
         "startLine": 225,
         "startChar": 1,
