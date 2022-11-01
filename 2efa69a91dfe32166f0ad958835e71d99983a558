@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df5a01a_048407bc",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-01T17:56:03Z",
+      "side": 1,
+      "message": "if we are not doing diffing, there\u0027s no need to compute both location regexp and location filter. I think the logic should be something like:\n\n```\nswitch {\ncase (len(b.LocationRegexp) + len(b.LocationRegexpExclude)) \u003e 0:\n  // evalute regexp\ncase len(b.LocationFilters) \u003e 0:\n  // evaluate location filter\n}\n```",
+      "range": {
+        "startLine": 472,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 2
+      },
+      "revId": "2efa69a91dfe32166f0ad958835e71d99983a558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
