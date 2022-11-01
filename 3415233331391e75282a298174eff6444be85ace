@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3019c167_652d473c",
+        "filename": "analysis/frontend/ui/src/views/clusters/clusters_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-01T03:27:55Z",
+      "side": 1,
+      "message": "nit: self closing `HelpTooltip`",
+      "revId": "3415233331391e75282a298174eff6444be85ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
