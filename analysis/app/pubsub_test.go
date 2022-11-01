@@ -23,7 +23,7 @@ import (
 	_ "go.chromium.org/luci/analysis/internal/services/resultingester"
 )
 
-func makeReq(blob []byte) io.ReadCloser {
+func makeReq(blob []byte, attributes map[string]interface{}) io.ReadCloser {
 	msg := struct {
 		Message struct {
 			Data []byte
