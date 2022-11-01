@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "100441d3_29980668",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T20:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcecc50a_20c6e3e9",
+      "revId": "1a974d546941f242233a87a742a333d55c6996d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "494d9598_d5330e66",
@@ -64,6 +82,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d561d4_0de205e1",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T20:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b16391f8_a46d252e",
+      "range": {
+        "startLine": 46,
+        "startChar": 78,
+        "endLine": 46,
+        "endChar": 83
+      },
+      "revId": "1a974d546941f242233a87a742a333d55c6996d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f42a28_f69806ca",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T20:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "494d9598_d5330e66",
+      "range": {
+        "startLine": 46,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 46
+      },
+      "revId": "1a974d546941f242233a87a742a333d55c6996d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14183574_4b0e2f33",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-11-01T19:24:17Z",
       "side": 1,
       "message": "So in the current state of the CL:\n  * fmt and lint will look UP to find a common config, and look DOWN to find a bad extra config file.\n  * validate will directly look for the correct config file, and then look DOWN to find a bad extra config file.\n\nRight?\n\nSo ma",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 84
+      },
+      "revId": "1a974d546941f242233a87a742a333d55c6996d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d4b888f_1b716cf2",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T20:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14183574_4b0e2f33",
       "range": {
         "startLine": 47,
         "startChar": 3,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ef6a81a_9190ce74",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T20:40:26Z",
+      "side": 1,
+      "message": "Changed to stat",
+      "parentUuid": "6d7055d1_bc0cc839",
+      "range": {
+        "startLine": 121,
+        "startChar": 14,
+        "endLine": 121,
+        "endChar": 22
+      },
+      "revId": "1a974d546941f242233a87a742a333d55c6996d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b86dbeb_8dde6561",
@@ -123,6 +237,24 @@
       "writtenOn": "2022-11-01T19:24:17Z",
       "side": 1,
       "message": "nit: parens aren\u0027t needed",
+      "revId": "1a974d546941f242233a87a742a333d55c6996d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d707d2b7_53e28dbd",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T20:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b86dbeb_8dde6561",
       "revId": "1a974d546941f242233a87a742a333d55c6996d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab23c75e_75c9eb8d",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T20:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bd0c592_1925c4a1",
+      "range": {
+        "startLine": 128,
+        "startChar": 9,
+        "endLine": 128,
+        "endChar": 30
+      },
+      "revId": "1a974d546941f242233a87a742a333d55c6996d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f72dd92e_f2d34f1e",
@@ -163,6 +319,30 @@
       "writtenOn": "2022-11-01T19:24:17Z",
       "side": 1,
       "message": "`errors.Reason(fmtString, args...).Err()` is the more common spelling",
+      "range": {
+        "startLine": 241,
+        "startChar": 21,
+        "endLine": 241,
+        "endChar": 24
+      },
+      "revId": "1a974d546941f242233a87a742a333d55c6996d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c676c197_3dc3768d",
+        "filename": "lucicfg/cli/cmds/validate/validate.go",
+        "patchSetId": 37
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T20:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f72dd92e_f2d34f1e",
       "range": {
         "startLine": 241,
         "startChar": 21,
