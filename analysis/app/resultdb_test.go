@@ -71,9 +71,7 @@ func TestHandleInvocationFinalization(t *testing.T) {
 		Convey(`With non-presubmit build ingested previously`, func() {
 			So(ingestBuild(ctx, build), ShouldBeNil)
 
-			// TODO(b/255850466): Stop expecting join to complete
-			// at this point once join condition updated.
-			assertTasksExpected()
+			So(len(skdr.Tasks().Payloads()), ShouldEqual, 0)
 
 			So(ingestFinalization(ctx, build.buildID), ShouldBeNil)
 
@@ -105,9 +103,7 @@ func TestHandleInvocationFinalization(t *testing.T) {
 					CreationTime: timestamppb.New(cvCreateTime),
 				}
 
-				// TODO(b/255850466): Stop expecting join to complete
-				// at this point once join condition updated.
-				assertTasksExpected()
+				So(len(skdr.Tasks().Payloads()), ShouldEqual, 0)
 
 				So(ingestFinalization(ctx, build.buildID), ShouldBeNil)
 

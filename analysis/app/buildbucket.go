@@ -23,7 +23,6 @@ import (
 
 	bbv1 "go.chromium.org/luci/common/api/buildbucket/buildbucket/v1"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/resultdb/pbutil"
@@ -151,7 +150,10 @@ func processBBMessage(ctx context.Context, message *buildBucketMessage) (process
 	if invocation != nil {
 		wantInvocation := pbutil.InvocationName(fmt.Sprintf("build-%v", message.Build.Id))
 		if invocation.Invocation != wantInvocation {
-			logging.Warningf(ctx, "Build %v has unexpected ResultDB invocation (got %v, want %v)", id, invocation.Invocation, wantInvocation)
+			// If a build does not have an invocation of this form, it will never
+			// be successfully joined by our implementation. It is better to
+			// fail now in an obvious manner than fail later silently.
+			return false, errors.Reason("build %v had unexpected ResultDB invocation (got %v, want %v)", id, invocation.Invocation, wantInvocation).Err()
 		}
 	}
 
