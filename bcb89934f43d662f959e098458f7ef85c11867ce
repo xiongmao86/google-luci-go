@@ -857,6 +857,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "669e78ba_2472502c",
+        "filename": "lucicfg/cli/cmds/validate/validate.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-01T20:55:54Z",
+      "side": 1,
+      "message": "Ahhh I see, thank you",
+      "parentUuid": "50f28c52_cffa8de3",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 0
+      },
+      "revId": "bcb89934f43d662f959e098458f7ef85c11867ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c78ddbe_f7e44aae",
