@@ -63,6 +63,30 @@
       },
       "revId": "04d3bb5cd51d4205ea2a24fa9a578634d833ca5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c42723f_b5d68fea",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-01T18:38:59Z",
+      "side": 1,
+      "message": "For some reason I thought there was already a builder defaults that was deprecated as part of the lucicfg-everywhere push. I\u0027m surprised it\u0027s not listed as `reserved` in this proto.\n\nI\u0027m fine with either name though. Maybe `dynamic_builder_template` would be clearer?",
+      "parentUuid": "a8249a20_118b5ed2",
+      "range": {
+        "startLine": 497,
+        "startChar": 10,
+        "endLine": 497,
+        "endChar": 25
+      },
+      "revId": "04d3bb5cd51d4205ea2a24fa9a578634d833ca5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
