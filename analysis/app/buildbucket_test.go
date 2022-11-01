@@ -17,18 +17,15 @@ package app
 import (
 	"encoding/json"
 	"io"
-	"net/http"
 	"testing"
 	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
 	bbv1 "go.chromium.org/luci/common/api/buildbucket/buildbucket/v1"
 	. "go.chromium.org/luci/common/testing/assertions"
-	cvv0 "go.chromium.org/luci/cv/api/v0"
 	"go.chromium.org/luci/server/tq"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.chromium.org/luci/analysis/internal/cv"
 	controlpb "go.chromium.org/luci/analysis/internal/ingestion/control/proto"
 	_ "go.chromium.org/luci/analysis/internal/services/resultingester" // Needed to ensure task class is registered.
 	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
@@ -37,142 +34,104 @@ import (
 )
 
 func TestHandleBuild(t *testing.T) {
-	Convey(`With Spanner Test Database`, t, func() {
+	Convey(`Test BuildbucketPubSubHandler`, t, func() {
 		ctx := testutil.SpannerTestContext(t)
 		ctx, skdr := tq.TestingContext(ctx, nil)
 
-		Convey(`Test BuildbucketPubSubHandler`, func() {
-			Convey(`CI build is processed`, func() {
-				// Buildbucket timestamps are only in microsecond precision.
-				t := time.Now().Truncate(time.Nanosecond * 1000)
+		// Buildbucket timestamps are only in microsecond precision.
+		t := time.Now().Truncate(time.Nanosecond * 1000)
 
-				buildExp := bbv1.LegacyApiCommonBuildMessage{
-					Project:   "buildproject",
-					Bucket:    "luci.buildproject.bucket",
-					Id:        87654321,
-					Status:    bbv1.StatusCompleted,
-					CreatedTs: bbv1.FormatTimestamp(t),
-				}
+		build := newBuildBuilder(14141414).
+			WithCreateTime(t)
 
-				test := func() {
-					r := &http.Request{Body: makeBBReq(buildExp, "bb-hostname")}
-					project, processed, err := bbPubSubHandlerImpl(ctx, r)
-					So(err, ShouldBeNil)
-					So(processed, ShouldBeTrue)
-					So(project, ShouldEqual, "buildproject")
+		expectedTask := &taskspb.IngestTestResults{
+			PartitionTime: timestamppb.New(t),
+			Build: &controlpb.BuildResult{
+				Host:         bbHost,
+				Id:           14141414,
+				CreationTime: timestamppb.New(t),
+				Project:      "buildproject",
+			},
+		}
 
-					So(len(skdr.Tasks().Payloads()), ShouldEqual, 1)
-					resultsTask := skdr.Tasks().Payloads()[0].(*taskspb.IngestTestResults)
-					So(resultsTask, ShouldResembleProto, &taskspb.IngestTestResults{
-						PartitionTime: timestamppb.New(t),
-						Build: &controlpb.BuildResult{
-							Host:         "bb-hostname",
-							Id:           87654321,
-							CreationTime: timestamppb.New(t),
-							Project:      "buildproject",
-						},
-					})
-				}
-				Convey(`Standard CI Build`, func() {
-					test()
+		assertTasksExpected := func() {
+			So(len(skdr.Tasks().Payloads()), ShouldEqual, 1)
+			resultsTask := skdr.Tasks().Payloads()[0].(*taskspb.IngestTestResults)
+			So(resultsTask, ShouldResembleProto, expectedTask)
+		}
 
-					// Test repeated processing does not lead to further
-					// ingestion tasks.
-					test()
-				})
-				Convey(`Unusual CI Build`, func() {
-					// v8 project had some buildbucket-triggered builds
-					// with both the user_agent:cq and user_agent:recipe tags.
-					// These should be treated as CI builds.
-					buildExp.Tags = []string{"user_agent:cq", "user_agent:recipe"}
-					test()
-				})
+		Convey(`With vanilla build`, func() {
+			Convey(`Vanilla CI Build`, func() {
+				// Process build.
+				So(ingestBuild(ctx, build), ShouldBeNil)
+
+				assertTasksExpected()
+
+				// Test repeated processing does not lead to further
+				// ingestion tasks.
+				So(ingestBuild(ctx, build), ShouldBeNil)
+
+				assertTasksExpected()
 			})
+			Convey(`Unusual CI Build`, func() {
+				// v8 project had some buildbucket-triggered builds
+				// with both the user_agent:cq and user_agent:recipe tags.
+				// These should be treated as CI builds.
+				build = build.WithTags([]string{"user_agent:cq", "user_agent:recipe"})
 
-			Convey(`Try build is processed`, func() {
-				t := time.Date(2025, time.April, 1, 2, 3, 4, 0, time.UTC)
+				// Process build.
+				So(ingestBuild(ctx, build), ShouldBeNil)
+				assertTasksExpected()
+			})
+		})
+		Convey(`With build that is part of a LUCI CV run`, func() {
+			build := build.WithTags([]string{"user_agent:cq"})
 
-				buildExp := bbv1.LegacyApiCommonBuildMessage{
-					Project:   "buildproject",
-					Bucket:    "luci.buildproject.bucket",
-					Id:        14141414,
-					Status:    bbv1.StatusCompleted,
-					CreatedTs: bbv1.FormatTimestamp(t),
-					Tags:      []string{"user_agent:cq"},
+			Convey(`Without LUCI CV run processed previously`, func() {
+				So(ingestBuild(ctx, build), ShouldBeNil)
+
+				So(len(skdr.Tasks().Payloads()), ShouldEqual, 0)
+			})
+			Convey(`With LUCI CV run processed previously`, func() {
+				So(ingestCVRun(ctx, []int64{11111171, build.buildID}), ShouldBeNil)
+
+				So(len(skdr.Tasks().Payloads()), ShouldEqual, 0)
+
+				So(ingestBuild(ctx, build), ShouldBeNil)
+
+				expectedTask.PartitionTime = timestamppb.New(cvCreateTime)
+				expectedTask.PresubmitRun = &controlpb.PresubmitResult{
+					PresubmitRunId: &pb.PresubmitRunId{
+						System: "luci-cv",
+						Id:     "cvproject/123e4567-e89b-12d3-a456-426614174000",
+					},
+					Status:       pb.PresubmitRunStatus_PRESUBMIT_RUN_STATUS_FAILED,
+					Owner:        "automation",
+					Mode:         pb.PresubmitRunMode_FULL_RUN,
+					CreationTime: timestamppb.New(cvCreateTime),
+					Critical:     true,
 				}
+				assertTasksExpected()
+			})
+		})
+		Convey(`With build that has a ResultDB invocation`, func() {
+			build := build.WithInvocation()
 
-				Convey(`With presubmit run processed previously`, func() {
-					partitionTime := time.Now()
-					run := &cvv0.Run{
-						Id:         "projects/cvproject/runs/123e4567-e89b-12d3-a456-426614174000",
-						Mode:       "FULL_RUN",
-						Status:     cvv0.Run_FAILED,
-						Owner:      "chromium-autoroll@skia-public.iam.gserviceaccount.com",
-						CreateTime: timestamppb.New(partitionTime),
-						Tryjobs: []*cvv0.Tryjob{
-							tryjob(2),
-							tryjob(14141414),
-						},
-						Cls: []*cvv0.GerritChange{
-							{
-								Host:     "chromium-review.googlesource.com",
-								Change:   12345,
-								Patchset: 1,
-							},
-						},
-					}
-					runs := map[string]*cvv0.Run{
-						run.Id: run,
-					}
-					ctx = cv.UseFakeClient(ctx, runs)
+			Convey(`Without invocation finalization acknowledged previously`, func() {
+				So(ingestBuild(ctx, build), ShouldBeNil)
 
-					// Process presubmit run.
-					r := &http.Request{Body: makeCVChromiumRunReq(run.Id)}
-					project, processed, err := cvPubSubHandlerImpl(ctx, r)
-					So(err, ShouldBeNil)
-					So(processed, ShouldBeTrue)
-					So(project, ShouldEqual, "cvproject")
+				// TODO(b/255850466): Stop expecting join to complete
+				// at this point once join condition updated.
+				assertTasksExpected()
+			})
+			Convey(`With invocation finalization acknowledged previously`, func() {
+				So(ingestFinalization(ctx, build.buildID), ShouldBeNil)
 
-					So(len(skdr.Tasks().Payloads()), ShouldEqual, 0)
+				So(len(skdr.Tasks().Payloads()), ShouldEqual, 0)
 
-					// Process build.
-					r = &http.Request{Body: makeBBReq(buildExp, bbHost)}
-					project, processed, err = bbPubSubHandlerImpl(ctx, r)
-					So(err, ShouldBeNil)
-					So(processed, ShouldBeTrue)
-					So(project, ShouldEqual, "buildproject")
+				So(ingestBuild(ctx, build), ShouldBeNil)
 
-					So(len(skdr.Tasks().Payloads()), ShouldEqual, 1)
-					task := skdr.Tasks().Payloads()[0].(*taskspb.IngestTestResults)
-					So(task, ShouldResembleProto, &taskspb.IngestTestResults{
-						PartitionTime: timestamppb.New(partitionTime),
-						Build: &controlpb.BuildResult{
-							Host:         bbHost,
-							Id:           14141414,
-							CreationTime: timestamppb.New(t),
-							Project:      "buildproject",
-						},
-						PresubmitRun: &controlpb.PresubmitResult{
-							PresubmitRunId: &pb.PresubmitRunId{
-								System: "luci-cv",
-								Id:     "cvproject/123e4567-e89b-12d3-a456-426614174000",
-							},
-							Status:       pb.PresubmitRunStatus_PRESUBMIT_RUN_STATUS_FAILED,
-							Owner:        "automation",
-							Mode:         pb.PresubmitRunMode_FULL_RUN,
-							CreationTime: timestamppb.New(partitionTime),
-							Critical:     true,
-						},
-					})
-				})
-				Convey(`Without presubmit run processed previously`, func() {
-					r := &http.Request{Body: makeBBReq(buildExp, bbHost)}
-					project, processed, err := bbPubSubHandlerImpl(ctx, r)
-					So(err, ShouldBeNil)
-					So(processed, ShouldBeTrue)
-					So(project, ShouldEqual, "buildproject")
-					So(len(skdr.Tasks().Payloads()), ShouldEqual, 0)
-				})
+				assertTasksExpected()
 			})
 		})
 	})
@@ -184,5 +143,6 @@ func makeBBReq(build bbv1.LegacyApiCommonBuildMessage, hostname string) io.ReadC
 		Hostname string                           `json:"hostname"`
 	}{build, hostname}
 	bm, _ := json.Marshal(bmsg)
-	return makeReq(bm)
+	attributes := map[string]interface{}{}
+	return makeReq(bm, attributes)
 }
