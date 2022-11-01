@@ -34,6 +34,23 @@
       "parentUuid": "aaef61c8_28f545f5",
       "revId": "215890162f7a172a79218550c1d8cf88161944b0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "968a9f46_aae03c29",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-01T20:39:42Z",
+      "side": 1,
+      "message": "Here\u0027s an alternative that would have helped with the original issue https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/3997001",
+      "revId": "215890162f7a172a79218550c1d8cf88161944b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
