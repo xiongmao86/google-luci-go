@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "553ae104_8fb15ec2",
+        "filename": "bisection/server/gofindit_bot_server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-01T00:06:57Z",
+      "side": 1,
+      "message": "Yes, that\u0027s correct. Actually I think we can think about the \"n\" in nthsection as \"If I have n available bots right now, what is the optimal way to proceed\".\n\nThe \"1\" was passed in here because at this point in time, we only have 1 available \"slot\" to run, so we tried to make the best decision at this point. Another option we can take here is to delay to wait for other running build to complete before taking that decision, but there is no guarantee that it will be faster.",
+      "parentUuid": "4fc25318_c671ae66",
+      "revId": "74c22e80243e7fadd373ff6f6000c10141bc1fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5888cdff_f90ade74",
         "filename": "bisection/util/datastoreutil/analysis_result_queries.go",
         "patchSetId": 2
@@ -31,6 +49,24 @@
       "writtenOn": "2022-10-31T06:44:02Z",
       "side": 1,
       "message": "We could replace the next few lines with the newly added `GetCompileFailureAnalysis`.",
+      "revId": "74c22e80243e7fadd373ff6f6000c10141bc1fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7758c293_9c21712f",
+        "filename": "bisection/util/datastoreutil/analysis_result_queries.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-01T00:06:57Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "5888cdff_f90ade74",
       "revId": "74c22e80243e7fadd373ff6f6000c10141bc1fca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
