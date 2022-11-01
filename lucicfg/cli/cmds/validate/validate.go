@@ -19,12 +19,14 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"path/filepath"
 	"sort"
 	"strings"
 
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/errors"
 
 	"go.chromium.org/luci/lucicfg"
 	"go.chromium.org/luci/lucicfg/buildifier"
@@ -148,7 +150,7 @@ func (vr *validateRun) validateExisting(ctx context.Context, dir string) (*valid
 		Output:        configSet.AsOutput("."),
 		Meta:          vr.Meta,
 		ConfigService: vr.ConfigService,
-	})
+	}, nil)
 	return &validateResult{Validation: res}, err
 }
 
@@ -213,6 +215,47 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 		}
 	}
 
+	var fullPaths = make([]string, len(state.Visited))
+	copy(fullPaths, state.Visited)
+
+	for index, _ := range fullPaths {
+		fullPaths[index] = filepath.Join(state.Inputs.Path, fullPaths[index])
+	}
+
+	commonAncestor, getCommonAncestorErr := base.GetCommonAncestor(fullPaths)
+
+	if getCommonAncestorErr != nil {
+		return nil, getCommonAncestorErr
+	}
+
+	checkForBogusconfigErr := base.CheckForBogusConfig(commonAncestor)
+
+	if checkForBogusconfigErr != nil {
+		return nil, checkForBogusconfigErr
+	}
+
+	// Check if commonAncestorDir has a config file
+	_, configExistsCheckErr := os.Stat(filepath.Join(commonAncestor, base.ConfigName))
+
+	if configExistsCheckErr != nil && !errors.Is(configExistsCheckErr, os.ErrNotExist) {
+		return nil, configExistsCheckErr
+	}
+	// If config does not exist at common ancestor, set commonAncestor as emptry string
+	if errors.Is(configExistsCheckErr, os.ErrNotExist) {
+		commonAncestor = ""
+	}
+
+	if commonAncestor != "" {
+		fmt.Printf("\nFound config at %s\n", commonAncestor)
+	}
+
+	// Initialize and return
+	rewriter, loadRewriterErr := base.LoadRewriterFromConfig(commonAncestor)
+
+	if loadRewriterErr != nil {
+		return nil, loadRewriterErr
+	}
+
 	// Apply local linters and validate outputs via LUCI Config RPC. This silently
 	// skips configs not belonging to any config sets.
 	result.LinterFindings, result.Validation, err = base.Validate(ctx, base.ValidateParams{
@@ -221,6 +264,6 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 		Output:        output,
 		Meta:          meta,
 		ConfigService: vr.ConfigService,
-	})
+	}, rewriter)
 	return result, err
 }
