@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ce578b_1ff0935c",
+        "filename": "milo/frontend/resultui/patches/html-webpack-plugin+5.5.0.patch",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-02T05:04:33Z",
+      "side": 1,
+      "message": "out of curiosity, why do include a patch in the repo?",
+      "revId": "d583602cb1d4a72311647e267d3c1fcb23af62eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
