@@ -46,6 +46,30 @@
       },
       "revId": "648464904c6a2ff69beaddeef40552baf5a6d03b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e6d586_98c4a06d",
+        "filename": "cv/settings/listener/settings.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-02T22:40:34Z",
+      "side": 1,
+      "message": "Done;\n\nh, good catch. I\u0027m surprised that the proto validation parser is smart enough to understand it and generate the following error message\n```\n   reason: \"value must not be in list [0]\",\n```\n\n(and `go generate` didn\u0027t make any change in the generated validation func even after I changed 0 to [0])",
+      "parentUuid": "576964fc_6bf6caa7",
+      "range": {
+        "startLine": 67,
+        "startChar": 14,
+        "endLine": 67,
+        "endChar": 15
+      },
+      "revId": "648464904c6a2ff69beaddeef40552baf5a6d03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
