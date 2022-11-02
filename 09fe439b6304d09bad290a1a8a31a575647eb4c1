@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15cc2934_0c3e0587",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-02T19:08:28Z",
+      "side": 1,
+      "message": "good call out. I think with this logic then tags can only be added, but not modified.",
+      "parentUuid": "04635669_c86d5962",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 43
+      },
+      "revId": "09fe439b6304d09bad290a1a8a31a575647eb4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c302efb_80ed9b31",
         "filename": "luciexe/build/step_view.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-02T19:02:21Z",
       "side": 1,
       "message": "I don\u0027t think this is correct?",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 35
+      },
+      "revId": "09fe439b6304d09bad290a1a8a31a575647eb4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc2c4b6b_bd503e35",
+        "filename": "luciexe/build/step_view.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-02T19:08:28Z",
+      "side": 1,
+      "message": "`tags` is the deep copy of the original tags coming from `s.stepPb.Tags`. When `cb(\u0026newView)` is applied, from the `SetTags` function (L90-L99), the function takes the view and sets the `view.Tags` to be the new tag added. Thus, `newView` has been modified. So if their lengths aren\u0027t the same, then there must have been a modification.",
+      "parentUuid": "1c302efb_80ed9b31",
       "range": {
         "startLine": 67,
         "startChar": 2,
