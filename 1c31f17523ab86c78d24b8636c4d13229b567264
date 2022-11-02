@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e5cc49a_ca4b9f09",
+        "filename": "milo/frontend/resultui/src/services/buildbucket.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-02T00:39:30Z",
+      "side": 1,
+      "message": "Should cipdVersion be optional too?",
+      "range": {
+        "startLine": 301,
+        "startChar": 11,
+        "endLine": 301,
+        "endChar": 22
+      },
+      "revId": "1c31f17523ab86c78d24b8636c4d13229b567264",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
