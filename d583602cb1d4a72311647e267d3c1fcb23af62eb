@@ -16,6 +16,24 @@
       "message": "out of curiosity, why do include a patch in the repo?",
       "revId": "d583602cb1d4a72311647e267d3c1fcb23af62eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd162e5_cf38a9bd",
+        "filename": "milo/frontend/resultui/patches/html-webpack-plugin+5.5.0.patch",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-02T05:06:37Z",
+      "side": 1,
+      "message": "Because fundamentally, the issue is that html-webpack-plugin incorrectly encodes the chunk filename.\nThis issue can only be fixed in the upstream unless we use a patch.",
+      "parentUuid": "89ce578b_1ff0935c",
+      "revId": "d583602cb1d4a72311647e267d3c1fcb23af62eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
