@@ -93,5 +93,10 @@ luci.builder(
 # }
 # realms {
 #   name: "ci.shadow"
+#   bindings {
+#     role: "role/buildbucket.builderServiceAccount"
+#     principals: "user:ci-sa@chops-service-accounts.iam.gserviceaccount.com"
+#     principals: "user:shadow-sa@chops-service-account.com"
+#   }
 # }
 # ===
