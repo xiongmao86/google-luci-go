@@ -46,6 +46,30 @@
       },
       "revId": "1be149ff854c3c14aaae5b81ff6d6fb2fb83c8f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b61e64_a79b64e7",
+        "filename": "cv/internal/gerrit/listener/gerrit_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-11-02T23:36:11Z",
+      "side": 1,
+      "message": "I see, this seems a bit too clever. As this is testing two things:\n - That there are no unknown enums, and\n - That process() panics in case there\u0027s an unknown enum\n\nIf it is necessary to keep as is, I\u0027d suggest adding a longer comment or error message explaining what needs to be done. (i.e. update the business logic, etc)",
+      "parentUuid": "616d735d_0d36d0d2",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "1be149ff854c3c14aaae5b81ff6d6fb2fb83c8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
