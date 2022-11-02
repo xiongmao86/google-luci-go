@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3d2845_6af5f0cd",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-02T22:59:48Z",
+      "side": 1,
+      "message": "don\u0027t need the Join any more",
+      "range": {
+        "startLine": 167,
+        "startChar": 40,
+        "endLine": 167,
+        "endChar": 44
+      },
+      "revId": "2ae65d3c673127ee0b4d4644c24499b4ae99442f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29cce711_474c00ed",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-02T22:59:48Z",
+      "side": 1,
+      "message": "on the note re: path; this one should return the config file path (not the config file directory path)",
+      "range": {
+        "startLine": 115,
+        "startChar": 19,
+        "endLine": 115,
+        "endChar": 38
+      },
+      "revId": "2ae65d3c673127ee0b4d4644c24499b4ae99442f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b1f423_2ebf8cab",
+        "filename": "lucicfg/cli/cmds/validate/validate.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-02T22:59:48Z",
+      "side": 1,
+      "message": "all of these should be `err`",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 24
+      },
+      "revId": "2ae65d3c673127ee0b4d4644c24499b4ae99442f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a3551f0_d97002dd",
+        "filename": "lucicfg/cli/cmds/validate/validate.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-02T22:59:48Z",
+      "side": 1,
+      "message": "nit: empty",
+      "range": {
+        "startLine": 230,
+        "startChar": 71,
+        "endLine": 230,
+        "endChar": 77
+      },
+      "revId": "2ae65d3c673127ee0b4d4644c24499b4ae99442f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

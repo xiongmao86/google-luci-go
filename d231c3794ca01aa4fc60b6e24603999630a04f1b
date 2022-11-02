@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6db8b2e_4c6b0ba7",
+        "filename": "lucicfg/cli/cmds/validate/validate.go",
+        "patchSetId": 40
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-02T22:59:48Z",
+      "side": 1,
+      "message": "IIUC, LoadRewriterFromConfig will either:\n  * load a well formed config, which exists\n  * return an empty rewriter, if config does not exist (maybe this is the missing part?)\n  * return all other errors\n\nThis clause is just checking the \u0027all other errors\u0027 part, which we don\u0027t need to do here.",
+      "parentUuid": "dff74f66_986b69c8",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 2
+      },
+      "revId": "d231c3794ca01aa4fc60b6e24603999630a04f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "81421e95_1fbdf45c",
         "filename": "lucicfg/cli/cmds/validate/validate.go",
         "patchSetId": 40
