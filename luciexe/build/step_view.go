@@ -15,6 +15,7 @@
 package build
 
 import (
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/logging"
 )
 
@@ -23,6 +24,7 @@ import (
 // You can obtain/manipulate this with the Step.Modify method.
 type StepView struct {
 	SummaryMarkdown string
+	Tags            []*pb.StringPair
 }
 
 // Start will change the status of this Step from SCHEDULED to STARTED and
@@ -48,7 +50,7 @@ func (s *Step) Start() {
 func (s *Step) Modify(cb func(*StepView)) {
 	logSM := ""
 	s.mutate(func() bool {
-		oldView := StepView{s.stepPb.SummaryMarkdown}
+		oldView := StepView{s.stepPb.SummaryMarkdown, s.stepPb.Tags}
 		newView := oldView // shallow copy
 		cb(&newView)
 		if oldView.SummaryMarkdown != newView.SummaryMarkdown {
@@ -67,5 +69,17 @@ func (s *Step) Modify(cb func(*StepView)) {
 func (s *Step) SetSummaryMarkdown(summaryMarkdown string) {
 	s.Modify(func(v *StepView) {
 		v.SummaryMarkdown = summaryMarkdown
+	})
+}
+
+// SetTags sets the step's tag field by appending the new tag to the existing list.
+func (s *Step) SetTags(k, v string) {
+	m := s.stepPb.Tags
+	m = append(m, &pb.StringPair{
+		Key:   k,
+		Value: v,
+	})
+	s.Modify(func(v *StepView) {
+		v.Tags = m
 	})
 }
