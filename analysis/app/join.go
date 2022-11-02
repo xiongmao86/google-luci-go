@@ -150,13 +150,13 @@ func JoinBuildResult(ctx context.Context, buildID, buildProject string, isPresub
 		saved = true
 		isTaskCreated := createTasksIfNeeded(ctx, entry)
 		if isTaskCreated {
+			taskCreated = newTaskDetails(entry)
 			entry.TaskCount = 1
 		}
 
 		if err := control.InsertOrUpdate(ctx, entry); err != nil {
 			return err
 		}
-		taskCreated = newTaskDetails(entry)
 		return nil
 	}
 	if _, err := span.ReadWriteTransaction(ctx, f); err != nil {
@@ -307,13 +307,13 @@ func JoinInvocationResult(ctx context.Context, buildID, invocationProject string
 		saved = true
 		isTaskCreated := createTasksIfNeeded(ctx, entry)
 		if isTaskCreated {
+			taskCreated = newTaskDetails(entry)
 			entry.TaskCount = 1
 		}
 
 		if err := control.InsertOrUpdate(ctx, entry); err != nil {
 			return err
 		}
-		taskCreated = newTaskDetails(entry)
 		return nil
 	}
 	if _, err := span.ReadWriteTransaction(ctx, f); err != nil {
