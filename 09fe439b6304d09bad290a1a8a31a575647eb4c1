@@ -117,6 +117,30 @@
       },
       "revId": "09fe439b6304d09bad290a1a8a31a575647eb4c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "276c5c32_e223980f",
+        "filename": "luciexe/build/step_view.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-02T19:56:12Z",
+      "side": 1,
+      "message": "oh i see. yeah you\u0027re right. Robbie had recomened I use the `map[string][]string`, but then there is the issue that `len(map[string][]string)` is just the number of keys (i think?) and `len([]*pb.StringPair)` will have all entries. I think then that we should use `tags :\u003d []*pb.StringPair{}` here and just do something like \n```\ntags :\u003d []*pb.StringPair{}\nfor _, pair :\u003d range s.stepPb.Tags {\n    tags \u003d append(tags, pair)\n}\n```\n\nThat would solve the length issue (and actually it could be a direct comparison now since they\u0027re the same type).",
+      "parentUuid": "bc11272c_9000ac57",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 35
+      },
+      "revId": "09fe439b6304d09bad290a1a8a31a575647eb4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
