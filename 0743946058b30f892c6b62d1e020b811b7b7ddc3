@@ -22,6 +22,30 @@
       },
       "revId": "0743946058b30f892c6b62d1e020b811b7b7ddc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d43bf757_ef2fcfb0",
+        "filename": "cv/settings/listener/settings.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-02T06:20:32Z",
+      "side": 1,
+      "message": "Disagreed.\n\n(1) SchemaType and SchemaEncoding\nIn GCP pub/sub terms, it\u0027s not necessarily proto_binary. cloud.google.com/go/pubsub defines two enum sets.\n- https://pkg.go.dev/cloud.google.com/go/pubsub#SchemaType\n- https://pkg.go.dev/cloud.google.com/go/pubsub#SchemaEncoding\n\nIf the schema type is SchemaProtocolBuffer, it\u0027s a proto message encoded in json or binary. If the schema type if SchemaAvro, it\u0027s a Avro message encoded in json or binary.\n\nI don\u0027t think protobuf will ever support any other encoding other than json and binary. It\u0027s possible that Gerrit suddenly supports encoding messages in xml, for example, but I\u0027d say YAGNI.\n\n(2) This field is in GerritSubscription.\nIn order for the enum to be reasonable, there should be possibilities that this GerritSubscription can encode the payload other than proto.\ne.g., Arvo, or anything \n\nI\u0027d say YAGNI. It\u0027s possible that, one day, Google will introduce a completely new data format (not proto4) and Cloud and Gerrit starts to encode the published messages in the new format. I\u0027d still YAGNI. They will probably continue supporting proto.",
+      "parentUuid": "cfb27bc4_1ce77b00",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 39
+      },
+      "revId": "0743946058b30f892c6b62d1e020b811b7b7ddc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
