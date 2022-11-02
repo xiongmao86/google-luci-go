@@ -19,6 +19,11 @@ import (
 	"testing"
 
 	"cloud.google.com/go/pubsub"
+	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/proto"
+
+	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	listenerpb "go.chromium.org/luci/cv/settings/listener"
@@ -102,7 +107,6 @@ func TestGerrit(t *testing.T) {
 
 		Convey("processes", func() {
 			sch := &testScheduler{}
-			sber := newGerritSubscriber(client, sch, finder, settings)
 			msg := &pubsub.Message{}
 			createTestLUCIProject(ctx, "chromium", "https://example.org/", "abc/foo")
 			payload := []byte(`{
@@ -121,20 +125,36 @@ func TestGerrit(t *testing.T) {
 					}
 				}
 			}`)
+			process := func() *subscriber {
+				sber := newGerritSubscriber(client, sch, finder, settings)
+				So(sber.proc.process(ctx, msg), ShouldBeNil)
+				return sber
+			}
 
 			Convey("empty", func() {
-				So(sber.proc.process(ctx, msg), ShouldBeNil)
+				process()
 				So(sch.tasks, ShouldHaveLength, 0)
 			})
 			Convey("message from an unwatched repo", func() {
 				msg.Data = payload
-				So(sber.proc.process(ctx, msg), ShouldBeNil)
+				process()
 				So(sch.tasks, ShouldHaveLength, 0)
 			})
 			Convey("message from a watched repo", func() {
 				So(finder.reload([]string{"chromium"}), ShouldBeNil)
-				msg.Data = payload
-				So(sber.proc.process(ctx, msg), ShouldBeNil)
+
+				Convey("in json", func() {
+					msg.Data = payload
+				})
+				Convey("in binary", func() {
+					event := &gerritpb.SourceRepoEvent{}
+					So(protojson.Unmarshal(payload, event), ShouldBeNil)
+					bin, err := proto.Marshal(event)
+					So(err, ShouldBeNil)
+					msg.Data = bin
+					settings.IsMessageBinaryEncoded = true
+				})
+				process()
 				So(sch.tasks, ShouldResembleProto, []*changelist.UpdateCLTask{
 					{
 						LuciProject: "chromium",

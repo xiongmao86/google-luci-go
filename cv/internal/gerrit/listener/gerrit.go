@@ -21,6 +21,7 @@ import (
 
 	"cloud.google.com/go/pubsub"
 	"google.golang.org/protobuf/encoding/protojson"
+	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -33,9 +34,10 @@ import (
 
 // gerritProcessor implements processor interface for Gerrit subscription.
 type gerritProcessor struct {
-	sch       scheduler
-	host      string
-	prjFinder *projectFinder
+	sch         scheduler
+	host        string
+	prjFinder   *projectFinder
+	isMsgBinary bool
 }
 
 // process processes a given Gerrit pubsub message and schedules UpdateCLTask(s)
@@ -45,8 +47,15 @@ func (p *gerritProcessor) process(ctx context.Context, m *pubsub.Message) error 
 		return nil
 	}
 	msg := &gerritpb.SourceRepoEvent{}
-	if err := protojson.Unmarshal(m.Data, msg); err != nil {
-		return errors.Annotate(err, "json.Unmarshal").Err()
+	switch p.isMsgBinary {
+	case true:
+		if err := proto.Unmarshal(m.Data, msg); err != nil {
+			return errors.Annotate(err, "proto.Unmarshal").Err()
+		}
+	default:
+		if err := protojson.Unmarshal(m.Data, msg); err != nil {
+			return errors.Annotate(err, "protojson.Unmarshal").Err()
+		}
 	}
 
 	var repo string
@@ -137,9 +146,10 @@ func newGerritSubscriber(c *pubsub.Client, sch scheduler, prjFinder *projectFind
 	sber := &subscriber{
 		sub: c.Subscription(subID),
 		proc: &gerritProcessor{
-			sch:       sch,
-			host:      settings.GetHost(),
-			prjFinder: prjFinder,
+			sch:         sch,
+			host:        settings.GetHost(),
+			prjFinder:   prjFinder,
+			isMsgBinary: settings.GetIsMessageBinaryEncoded(),
 		},
 	}
 	sber.sub.ReceiveSettings.NumGoroutines = defaultNumGoroutines

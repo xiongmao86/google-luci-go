@@ -56,6 +56,9 @@ message Settings {
 
     // Configuration for the pubsub receive function.
     ReceiveSettings receive_settings = 3;
+
+    // True if the message payload is encoded in binary. False, otherwise.
+    bool is_message_binary_encoded = 4;
   }
 
   // Subscriptions for the Gerrit hosts that have enabled Gerrit Pub/Sub.
