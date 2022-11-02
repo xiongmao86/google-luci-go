@@ -26,6 +26,9 @@ def _bucket_constraints(
         service_accounts = None):
     """Adds constraints to a bucket.
 
+    `service_accounts` added as the bucket's constraints will also be granted
+    `role/buildbucket.builderServiceAccount` role.
+
     Used inline in luci.bucket(...) declarations to provide `pools` and
     `service_accounts` constraints for a bucket. `bucket` argument can be
     omitted in this case:
@@ -87,7 +90,8 @@ def _bucket_constraints(
     }
     graph.add_node(key, props = props)
     if bucket != None:
-        graph.add_edge(parent = keys.bucket(bucket), child = key)
+        bucket_key = keys.bucket(bucket)
+        graph.add_edge(parent = bucket_key, child = key)
 
     # This is used to detect bucket_constraints nodes that aren't connected to any
     # bucket. Such orphan nodes aren't allowed.

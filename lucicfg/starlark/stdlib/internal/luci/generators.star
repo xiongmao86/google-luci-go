@@ -315,19 +315,26 @@ def gen_buildbucket_cfg(ctx):
     set_config(ctx, buildbucket.cfg_file, cfg)
     _buildbucket_check_connections()
 
+    project = get_project()
+    curr_realms_cfg = ctx.output[output_path(realms_cfg(project))]
     for bucket in buckets:
         swarming = _buildbucket_builders(bucket)
         dynamic_builder_template = {} if bucket.props.dynamic else None
         if dynamic_builder_template != None and swarming != None:
             error("dynamic bucket \"%s\" must not have pre-defined builders" % bucket.props.name, trace = bucket.trace)
+
+        constraints = _buildbucket_constraints(bucket)
         cfg.buckets.append(buildbucket_pb.Bucket(
             name = bucket.props.name,
             acls = _buildbucket_acls(get_bucket_acls(bucket)),
             swarming = swarming,
             shadow = _buildbucket_shadow(bucket),
-            constraints = _buildbucket_constraints(bucket),
+            constraints = constraints,
             dynamic_builder_template = dynamic_builder_template,
         ))
+
+        if constraints and len(constraints.service_accounts) > 0:
+            _gen_additional_bucket_bindings(curr_realms_cfg, bucket, constraints.service_accounts)
 
 def _buildbucket_check_connections():
     """Ensures all luci.bucket_constraints(...) are connected to one and only one luci.bucket(...)."""
@@ -511,6 +518,32 @@ def _buildbucket_constraints(bucket):
     if len(pools) == 0 and len(service_accounts) == 0:
         return None
     return buildbucket_pb.Bucket.Constraints(pools = pools, service_accounts = service_accounts)
+
+def _gen_additional_bucket_bindings(realms_cfg, bucket, service_accounts):
+    """Mutates realms.cfg by adding `role/buildbucket.builderServiceAccount` bindings for service accounts.
+
+    Args:
+      realms_cfg: realms_pb.RealmsCfg to mutate.
+      bucket: luci.bucket(...) node.
+      service_accounts: a list of service_accounts.
+    """
+    role = "role/buildbucket.builderServiceAccount"
+    new_builder_service_accounts = ["user:" + account for account in service_accounts]
+
+    realm = bucket.props.name
+    existing_builder_service_accounts = []
+    for r in realms_cfg.realms:
+        if r.name == realm:
+            for b in r.bindings:
+                if b.role == role:
+                    existing_builder_service_accounts.extend(b.principals)
+
+    updated_builder_service_accounts = set(new_builder_service_accounts) ^ set(existing_builder_service_accounts)
+    if len(updated_builder_service_accounts) > 0:
+        realms.append_binding_pb(realms_cfg, realm, realms_pb.Binding(
+            role = role,
+            principals = updated_builder_service_accounts,
+        ))
 
 ################################################################################
 ## scheduler.cfg.
