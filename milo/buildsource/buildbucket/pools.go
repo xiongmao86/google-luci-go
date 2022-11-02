@@ -60,7 +60,7 @@ func getPool(c context.Context, bid *buildbucketpb.BuilderID) (*ui.MachinePool, 
 	case err != nil:
 		return nil, err
 	}
-	return ui.NewMachinePool(c, botPool), nil
+	return ui.NewMachinePool(botPool), nil
 }
 
 // stripDimensionExpiration removes dimension expiration if it exists.
