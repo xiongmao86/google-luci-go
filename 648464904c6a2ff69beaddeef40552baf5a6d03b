@@ -22,6 +22,30 @@
       },
       "revId": "648464904c6a2ff69beaddeef40552baf5a6d03b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "576964fc_6bf6caa7",
+        "filename": "cv/settings/listener/settings.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-11-02T22:33:59Z",
+      "side": 1,
+      "message": "Ack. Shouldn\u0027t it be `not_in: [0]` ?",
+      "parentUuid": "977a9cb0_0778c9b7",
+      "range": {
+        "startLine": 67,
+        "startChar": 14,
+        "endLine": 67,
+        "endChar": 15
+      },
+      "revId": "648464904c6a2ff69beaddeef40552baf5a6d03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
