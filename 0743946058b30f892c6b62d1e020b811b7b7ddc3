@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfb27bc4_1ce77b00",
+        "filename": "cv/settings/listener/settings.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-02T00:30:09Z",
+      "side": 1,
+      "message": "I would create a enum instead of using a boolean.\n\n```\nenum MessageFormat {\n  FORMAT_UNSPECIFIED \u003d 1;\n  PROTO_BINARY \u003d 2;\n  JSON \u003d 3;\n}\n\nMessageFormat message_format \u003d 4;\n```\n\nThis way, it\u0027s much more easier to extend in the future if new encoding is introduced.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 39
+      },
+      "revId": "0743946058b30f892c6b62d1e020b811b7b7ddc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
