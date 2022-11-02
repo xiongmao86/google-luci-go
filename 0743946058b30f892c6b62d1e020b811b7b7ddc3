@@ -118,6 +118,30 @@
       },
       "revId": "0743946058b30f892c6b62d1e020b811b7b7ddc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0af76db3_467795e4",
+        "filename": "cv/settings/listener/settings.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-02T23:16:31Z",
+      "side": 1,
+      "message": "Updated as planned.",
+      "parentUuid": "fd503ba2_0b916920",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 39
+      },
+      "revId": "0743946058b30f892c6b62d1e020b811b7b7ddc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
