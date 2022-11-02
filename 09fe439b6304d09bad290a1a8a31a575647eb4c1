@@ -93,6 +93,30 @@
       },
       "revId": "09fe439b6304d09bad290a1a8a31a575647eb4c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc11272c_9000ac57",
+        "filename": "luciexe/build/step_view.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-02T19:14:18Z",
+      "side": 1,
+      "message": "But tags(map[string][]string) and newView.Tags([]*pb.StringPair) have different type?",
+      "parentUuid": "bc2c4b6b_bd503e35",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 35
+      },
+      "revId": "09fe439b6304d09bad290a1a8a31a575647eb4c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
