@@ -16,6 +16,23 @@
       "message": "non-owner LGTM\n\nI think simple english is best for a large international project like this.",
       "revId": "6df3acc6327da66239ce03e12ac2d13e212f5ad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4015dfd_5843276b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-02T23:59:45Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6df3acc6327da66239ce03e12ac2d13e212f5ad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
