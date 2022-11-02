@@ -20,15 +20,39 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/buildbucket/appengine/model"
+	pb "go.chromium.org/luci/buildbucket/proto"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 func TestBackendTask(t *testing.T) {
 	ctx := context.Background()
-	build := &model.Build{}
+	bldProto := &pb.Build{
+		Builder: &pb.BuilderID{
+			Builder: "builder",
+			Bucket:  "bucket",
+			Project: "project",
+		},
+		Id: 1,
+		Infra: &pb.BuildInfra{
+			Backend: &pb.BuildInfra_Backend{
+				Task: &pb.Task{
+					Id: &pb.TaskID{
+						Id:     "1",
+						Target: "swarming://mytarget",
+					},
+				},
+			},
+			Buildbucket: &pb.BuildInfra_Buildbucket{
+				Hostname: "some unique host name",
+			},
+		},
+	}
+	build := &model.Build{
+		Proto: bldProto,
+	}
 
 	Convey("assert createBackendTask", t, func() {
-		err := createBackendTask(ctx, build)
+		err := CreateBackendTask(ctx, build, nil)
 		So(err, ShouldErrLike, "Method not implemented")
 	})
 }
