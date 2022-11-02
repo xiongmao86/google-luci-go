@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe658b24_fe9008c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-02T03:56:51Z",
+      "side": 1,
+      "message": "Schema change for this CL will be deferred. Tracking bug: b/256960934.",
+      "revId": "ea26e1c656d01c1f68dcb9109ee3f39490fa0109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
