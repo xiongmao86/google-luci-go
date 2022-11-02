@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2539df6d_b655a586",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-02T23:44:28Z",
+      "side": 1,
+      "message": "Looking at https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1380867#c3, the bot is still showing as busy a few hours after, so will this CL fix the problem?",
+      "revId": "c4434fa6e1016c11e7ca9ca76ec28877110bb39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7205c8b3_54439f7e",
+        "filename": "milo/frontend/ui/builder.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-02T23:44:28Z",
+      "side": 1,
+      "message": "Maybe remove this line?",
+      "revId": "c4434fa6e1016c11e7ca9ca76ec28877110bb39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
