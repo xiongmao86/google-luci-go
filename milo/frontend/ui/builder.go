@@ -15,12 +15,9 @@
 package ui
 
 import (
-	"context"
 	"net/url"
-	"time"
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/milo/common/model"
 	"go.chromium.org/luci/milo/common/model/milostatus"
 )
@@ -58,7 +55,6 @@ func (bp *BuilderPage) HasChanges() bool {
 // Bot wraps a model.Bot to provide a UI specific statuses.
 type Bot struct {
 	model.Bot
-	Status milostatus.BotStatus
 }
 
 func (b *Bot) Label() *Link {
@@ -97,8 +93,7 @@ func (mp *MachinePool) SwarmingURL() string {
 
 // NewMachinePool calculates stats from a model.Bot and generates a MachinePool.
 // This requires a context because setting the UI Status field requires the current time.
-func NewMachinePool(c context.Context, botPool *model.BotPool) *MachinePool {
-	fiveMinAgo := clock.Now(c).Add(-time.Minute * 5)
+func NewMachinePool(botPool *model.BotPool) *MachinePool {
 	result := &MachinePool{
 		Total:        len(botPool.Bots),
 		Bots:         make([]Bot, len(botPool.Bots)),
@@ -106,11 +101,7 @@ func NewMachinePool(c context.Context, botPool *model.BotPool) *MachinePool {
 		SwarmingHost: botPool.Descriptor.Host(),
 	}
 	for i, bot := range botPool.Bots {
-		uiBot := Bot{bot, bot.Status} // Wrap the model.Bot
-		if bot.Status == milostatus.Offline && bot.LastSeen.After(fiveMinAgo) {
-			// If the bot has been offline for less than 5 minutes, mark it as busy.
-			uiBot.Status = milostatus.Busy
-		}
+		uiBot := Bot{bot} // Wrap the model.Bot
 		switch bot.Status {
 		case milostatus.Idle:
 			result.Idle++
