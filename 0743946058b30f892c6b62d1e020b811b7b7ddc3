@@ -46,6 +46,30 @@
       },
       "revId": "0743946058b30f892c6b62d1e020b811b7b7ddc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8647d8d9_f56152bb",
+        "filename": "cv/settings/listener/settings.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-02T15:35:34Z",
+      "side": 1,
+      "message": "I don\u0027t think I\u0027m suggesting to coupling it with Pub/Sub encoding concept. And TBH, I\u0027m not sure if Gerrit Pub/Sub is utilizing the schema type feature. My educated the guess schema is not used and the payload is already serialized to the defined format before sending to Pub/Sub topic. \n\nMy thinking process is we should maintain a list of supported values defined [here](http://google3/devtools/gerritcodereview/gobctl/commands/hosts.go;l\u003d277-287;rcl\u003d482645008) because that will be what ends up in the host config (if you do `gob-ctl show \u003chosts\u003e`). Essentially, CV supports all possible encodings that Gerrit may be able to specify. Therefore, when a new message format value is available in Gerrit tomorrow, we just need to add one more enum value and add support in our subscription. It\u0027s possible that host A use json, host B use protobuf and host C use brand new format like text proto .",
+      "parentUuid": "d43bf757_ef2fcfb0",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 39
+      },
+      "revId": "0743946058b30f892c6b62d1e020b811b7b7ddc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
