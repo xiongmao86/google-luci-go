@@ -22,6 +22,30 @@
       },
       "revId": "1be149ff854c3c14aaae5b81ff6d6fb2fb83c8f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616d735d_0d36d0d2",
+        "filename": "cv/internal/gerrit/listener/gerrit_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-02T23:23:15Z",
+      "side": 1,
+      "message": "Yes, it is to detect that an enum was added but the business logic was not updated to handle the new enum.",
+      "parentUuid": "9bc00c6a_a984a279",
+      "range": {
+        "startLine": 172,
+        "startChar": 2,
+        "endLine": 188,
+        "endChar": 5
+      },
+      "revId": "1be149ff854c3c14aaae5b81ff6d6fb2fb83c8f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
