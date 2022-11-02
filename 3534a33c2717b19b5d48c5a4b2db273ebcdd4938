@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4f1492f_38821ac4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-02T22:25:15Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "3534a33c2717b19b5d48c5a4b2db273ebcdd4938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d078b782_595e0f90",
+        "filename": "led/ledcli/launch.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-02T22:25:15Z",
+      "side": 1,
+      "message": "\u003e ST1003: struct field BuildId should be BuildID\n\nPlease fix.",
+      "parentUuid": "2de87f99_5c0c3648",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 0
+      },
+      "revId": "3534a33c2717b19b5d48c5a4b2db273ebcdd4938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
