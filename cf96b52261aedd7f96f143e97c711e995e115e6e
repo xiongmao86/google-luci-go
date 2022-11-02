@@ -56,6 +56,30 @@
       },
       "revId": "cf96b52261aedd7f96f143e97c711e995e115e6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6bdd3ce_c3aff8c2",
+        "filename": "lucicfg/testdata/misc/bucket_constraints.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-02T23:35:34Z",
+      "side": 1,
+      "message": "This one is here because of L20. I\u0027ll use another account to avoid this confusion.",
+      "parentUuid": "2fa02d44_9e3a2990",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 77
+      },
+      "revId": "cf96b52261aedd7f96f143e97c711e995e115e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
