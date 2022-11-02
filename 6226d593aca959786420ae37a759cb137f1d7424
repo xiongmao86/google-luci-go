@@ -16,6 +16,24 @@
       "message": "I think you need to deep copy the tags; I would personally copy them to a `map[string][]string` since you have to copy them anyway",
       "revId": "6226d593aca959786420ae37a759cb137f1d7424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86269048_891f340a",
+        "filename": "luciexe/build/step_view.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-02T18:41:46Z",
+      "side": 1,
+      "message": "SGTM. I changed in latest patch.",
+      "parentUuid": "58368c51_088d1874",
+      "revId": "6226d593aca959786420ae37a759cb137f1d7424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
