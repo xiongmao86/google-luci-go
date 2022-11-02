@@ -322,7 +322,7 @@ func bbagentArgsFromBuild(bld *bbpb.Build) *bbpb.BBAgentArgs {
 }
 
 // FromBuild generates a new job.Definition using the provided Build.
-func FromBuild(build *bbpb.Build, name string, priorityDiff int, extraTags []string) *job.Definition {
+func FromBuild(build *bbpb.Build, hostname, name string, priorityDiff int, extraTags []string) *job.Definition {
 	ret := &job.Definition{}
 
 	setPriority(build, priorityDiff)
@@ -350,6 +350,7 @@ func FromBuild(build *bbpb.Build, name string, priorityDiff int, extraTags []str
 				Build: build,
 			},
 			RealBuild: true,
+			Hostname:  hostname,
 		},
 	}
 
