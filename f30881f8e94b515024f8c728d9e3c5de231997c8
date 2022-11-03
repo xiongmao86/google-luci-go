@@ -39,6 +39,30 @@
       },
       "revId": "f30881f8e94b515024f8c728d9e3c5de231997c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3e5da8a_48b46d79",
+        "filename": "lucicfg/testdata/misc/bucket_constraints.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-03T18:11:32Z",
+      "side": 1,
+      "message": "This is not an example, this is test case for various edge cases. It is non-sensical. Renamed accounts to be unique.",
+      "parentUuid": "09ae195c_32bffa4a",
+      "range": {
+        "startLine": 128,
+        "startChar": 19,
+        "endLine": 128,
+        "endChar": 31
+      },
+      "revId": "f30881f8e94b515024f8c728d9e3c5de231997c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
