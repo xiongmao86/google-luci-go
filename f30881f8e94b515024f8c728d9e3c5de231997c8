@@ -16,6 +16,29 @@
       "message": "Thanks for the quick change!",
       "revId": "f30881f8e94b515024f8c728d9e3c5de231997c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ae195c_32bffa4a",
+        "filename": "lucicfg/testdata/misc/bucket_constraints.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-03T17:05:34Z",
+      "side": 1,
+      "message": "ah, I was more asking \"why do we want the example here to share a service account between the real bucket and the shadow bucket\". Maybe just a comment in the star bit above which clarifies that this is POSSIBLE, but you need to think carefully before doing this.\n\nThough just adding that to the real docs is probably better...",
+      "range": {
+        "startLine": 128,
+        "startChar": 19,
+        "endLine": 128,
+        "endChar": 31
+      },
+      "revId": "f30881f8e94b515024f8c728d9e3c5de231997c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
