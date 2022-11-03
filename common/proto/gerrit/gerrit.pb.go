@@ -86,11 +86,11 @@ const (
 	// the caller is not authenticated.
 	QueryOption_CHANGE_ACTIONS QueryOption = 4096
 	// Include the reviewed field if all of the following are true:
-	// - the change is open
-	// - the caller is authenticated
-	// - the caller has commented on the change more recently than the last update
-	//   from the change owner, i.e. this change would show up in the results of
-	//   reviewedby:self.
+	//   - the change is open
+	//   - the caller is authenticated
+	//   - the caller has commented on the change more recently than the last update
+	//     from the change owner, i.e. this change would show up in the results of
+	//     reviewedby:self.
 	QueryOption_REVIEWED QueryOption = 8192
 	// Skip the mergeable field in ChangeInfo. For fast moving projects, this
 	// field must be recomputed often, which is slow for projects with big trees.
@@ -3331,10 +3331,11 @@ type SetReviewRequest struct {
 	// Message to be added to the change along with this review.
 	Message string `protobuf:"bytes,4,opt,name=message,proto3" json:"message,omitempty"`
 	// labels to add, e.g.:
-	//   {
-	//     "Code-Review": -1,
-	//     "Verified": 1,
-	//   }
+	//
+	//	{
+	//	  "Code-Review": -1,
+	//	  "Verified": 1,
+	//	}
 	Labels map[string]int32 `protobuf:"bytes,5,rep,name=labels,proto3" json:"labels,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"varint,2,opt,name=value,proto3"`
 	// Tag to be applied to the review comment message, votes, and inline
 	// comments.
