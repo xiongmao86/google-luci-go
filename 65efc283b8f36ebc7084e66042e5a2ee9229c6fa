@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a715d7dd_ca42ab9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-03T02:14:16Z",
+      "side": 1,
+      "message": "PTAL.\n\nThe key feature used here is that objects returned by rules (like luci.bucket_constraints) are actually graph.keyset(...) thingies which are internally maps {Kind \u003d\u003e actual key}. LUCI rules generally add a bunch of nodes to the graph, and then other rules can pick nodes they are particularly interested in from the returned key sets.\n\nThis CL makes luci.bucket_constraints(...) add two nodes: the actual luci.bucket_constraints node and optionally luci.binding node with service account bindings. Then luci.bucket(...) links both nodes to appropriate roots.\n\nIn other words, esoteric shit. But should work faster then post-processing protobuf in linear time, and also reuses existing logic for generating and dedupping binding protos.",
+      "revId": "65efc283b8f36ebc7084e66042e5a2ee9229c6fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
