@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c52f61_be1c8fdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-03T22:56:11Z",
+      "side": 1,
+      "message": "Update the proto a bit. Should be ready to review. Thanks.",
+      "revId": "a8a1256c845d8c05c70ec283a551857039d34ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
