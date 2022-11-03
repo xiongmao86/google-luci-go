@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c608818_459902e5",
+        "filename": "cv/internal/configs/validation/service_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-03T16:54:23Z",
+      "side": 1,
+      "message": "nit: list [0] reads very vague to me. I think it\u0027s probably better to manually check and return error message \"message format must be specified\"",
+      "range": {
+        "startLine": 170,
+        "startChar": 57,
+        "endLine": 170,
+        "endChar": 86
+      },
+      "revId": "f707c5daecd258dda7779b89e082b59d9e56ec8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
