@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e34880e_899e41a2",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-03T12:46:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d3d2845_6af5f0cd",
+      "range": {
+        "startLine": 167,
+        "startChar": 40,
+        "endLine": 167,
+        "endChar": 44
+      },
+      "revId": "2ae65d3c673127ee0b4d4644c24499b4ae99442f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29cce711_474c00ed",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-02T22:59:48Z",
       "side": 1,
       "message": "on the note re: path; this one should return the config file path (not the config file directory path)",
+      "range": {
+        "startLine": 115,
+        "startChar": 19,
+        "endLine": 115,
+        "endChar": 38
+      },
+      "revId": "2ae65d3c673127ee0b4d4644c24499b4ae99442f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20b94aa_3d248d0e",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-03T12:46:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29cce711_474c00ed",
       "range": {
         "startLine": 115,
         "startChar": 19,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d46b328_3e60c372",
+        "filename": "lucicfg/cli/cmds/validate/validate.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-03T12:46:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00b1f423_2ebf8cab",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 24
+      },
+      "revId": "2ae65d3c673127ee0b4d4644c24499b4ae99442f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a3551f0_d97002dd",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-02T22:59:48Z",
       "side": 1,
       "message": "nit: empty",
+      "range": {
+        "startLine": 230,
+        "startChar": 71,
+        "endLine": 230,
+        "endChar": 77
+      },
+      "revId": "2ae65d3c673127ee0b4d4644c24499b4ae99442f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6824a3_ffa61ab7",
+        "filename": "lucicfg/cli/cmds/validate/validate.go",
+        "patchSetId": 41
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-03T12:46:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a3551f0_d97002dd",
       "range": {
         "startLine": 230,
         "startChar": 71,

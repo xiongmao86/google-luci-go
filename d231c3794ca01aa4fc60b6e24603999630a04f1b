@@ -213,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d1628d9_9b304b36",
+        "filename": "lucicfg/cli/cmds/validate/validate.go",
+        "patchSetId": 40
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-03T12:46:45Z",
+      "side": 1,
+      "message": "I see what you\u0027re saying. I added return empty if config does not exist to LoadRewriterFromConfig",
+      "parentUuid": "d6db8b2e_4c6b0ba7",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 2
+      },
+      "revId": "d231c3794ca01aa4fc60b6e24603999630a04f1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81421e95_1fbdf45c",
