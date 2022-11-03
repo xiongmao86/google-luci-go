@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3f71b56_7f52fc1e",
+        "filename": "server/secrets/gsm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-03T00:40:44Z",
+      "side": 1,
+      "message": "This is just body of readAndTrackSecret. I inlined it because there\u0027s no reason for readAndTrackSecret to be a separate function anymore.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 1
+      },
+      "revId": "e711eb1c34e16df9924b9f17faad610efbf19e4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
