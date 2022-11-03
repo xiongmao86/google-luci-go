@@ -108,23 +108,23 @@ func TestSecretManagerSource(t *testing.T) {
 		})
 
 		Convey("readSecret devsecret", func() {
-			s, err := sm.readSecret(ctx, "devsecret://YWJj", false)
+			s, err := sm.readSecret(ctx, "devsecret://YWJj")
 			So(err, ShouldBeNil)
 			So(s, ShouldResemble, &trackedSecret{
 				name: "devsecret://YWJj",
 				value: Secret{
-					Current: []byte("abc"),
+					Active: []byte("abc"),
 				},
 			})
 		})
 
 		Convey("readSecret devsecret-text", func() {
-			s, err := sm.readSecret(ctx, "devsecret-text://abc", false)
+			s, err := sm.readSecret(ctx, "devsecret-text://abc")
 			So(err, ShouldBeNil)
 			So(s, ShouldResemble, &trackedSecret{
 				name: "devsecret-text://abc",
 				value: Secret{
-					Current: []byte("abc"),
+					Active: []byte("abc"),
 				},
 			})
 		})
@@ -132,10 +132,10 @@ func TestSecretManagerSource(t *testing.T) {
 		Convey("readSecret sm://<project>/<secret>", func() {
 			gsm.createVersion("project", "secret", "zzz")
 
-			s, err := sm.readSecret(ctx, "sm://project/secret", false)
+			s, err := sm.readSecret(ctx, "sm://project/secret")
 			So(err, ShouldBeNil)
 			So(s.name, ShouldEqual, "sm://project/secret")
-			So(s.value, ShouldResemble, Secret{Current: []byte("zzz")})
+			So(s.value, ShouldResemble, Secret{Active: []byte("zzz")})
 			So(s.versions, ShouldEqual, [2]int64{1, 0})
 			So(s.nextReload.IsZero(), ShouldBeFalse)
 		})
@@ -144,11 +144,11 @@ func TestSecretManagerSource(t *testing.T) {
 			gsm.createVersion("project", "secret", "old")
 			gsm.createVersion("project", "secret", "new")
 
-			s, err := sm.readSecret(ctx, "sm://project/secret", true)
+			s, err := sm.readSecret(ctx, "sm://project/secret")
 			So(err, ShouldBeNil)
 			So(s.value, ShouldResemble, Secret{
-				Current: []byte("new"),
-				Previous: [][]byte{
+				Active: []byte("new"),
+				Passive: [][]byte{
 					[]byte("old"),
 				},
 			})
@@ -160,9 +160,9 @@ func TestSecretManagerSource(t *testing.T) {
 			gsm.createVersion("project", "secret", "new")
 			gsm.disableVersion(ref)
 
-			s, err := sm.readSecret(ctx, "sm://project/secret", true)
+			s, err := sm.readSecret(ctx, "sm://project/secret")
 			So(err, ShouldBeNil)
-			So(s.value, ShouldResemble, Secret{Current: []byte("new")})
+			So(s.value, ShouldResemble, Secret{Active: []byte("new")})
 			So(s.versions, ShouldEqual, [2]int64{2, 0})
 		})
 
@@ -171,9 +171,9 @@ func TestSecretManagerSource(t *testing.T) {
 			gsm.createVersion("project", "secret", "new")
 			gsm.deleteVersion(ref)
 
-			s, err := sm.readSecret(ctx, "sm://project/secret", true)
+			s, err := sm.readSecret(ctx, "sm://project/secret")
 			So(err, ShouldBeNil)
-			So(s.value, ShouldResemble, Secret{Current: []byte("new")})
+			So(s.value, ShouldResemble, Secret{Active: []byte("new")})
 			So(s.versions, ShouldEqual, [2]int64{2, 0})
 		})
 
@@ -191,7 +191,7 @@ func TestSecretManagerSource(t *testing.T) {
 
 			s1, err := sm.RandomSecret(ctx, "name")
 			So(err, ShouldBeNil)
-			So(s1, ShouldResemble, Secret{Current: ver1})
+			So(s1, ShouldResemble, Secret{Active: ver1})
 
 			rotated := make(chan struct{})
 			sm.AddRotationHandler(ctx, "sm://project/secret", func(_ context.Context, s Secret) {
@@ -208,8 +208,8 @@ func TestSecretManagerSource(t *testing.T) {
 			s2, err := sm.RandomSecret(ctx, "name")
 			So(err, ShouldBeNil)
 			So(s2, ShouldResemble, Secret{
-				Current:  ver2,
-				Previous: [][]byte{ver1},
+				Active:  ver2,
+				Passive: [][]byte{ver1},
 			})
 		})
 
@@ -224,7 +224,7 @@ func TestSecretManagerSource(t *testing.T) {
 			expectSleeping()
 			s, err := sm.StoredSecret(ctx, "sm://project/secret")
 			So(err, ShouldBeNil)
-			So(s, ShouldResemble, Secret{Current: []byte("v1")})
+			So(s, ShouldResemble, Secret{Active: []byte("v1")})
 			expectWoken(false)
 
 			// Rotate the secret and make sure the change is picked up when expected.
@@ -234,7 +234,12 @@ func TestSecretManagerSource(t *testing.T) {
 
 			s, err = sm.StoredSecret(ctx, "sm://project/secret")
 			So(err, ShouldBeNil)
-			So(s, ShouldResemble, Secret{Current: []byte("v2")})
+			So(s, ShouldResemble, Secret{
+				Active: []byte("v2"),
+				Passive: [][]byte{
+					[]byte("v1"),
+				},
+			})
 
 			<-rotated // doesn't hang
 		})
@@ -245,7 +250,7 @@ func TestSecretManagerSource(t *testing.T) {
 			expectSleeping()
 			s, err := sm.StoredSecret(ctx, "sm://project/secret")
 			So(err, ShouldBeNil)
-			So(s, ShouldResemble, Secret{Current: []byte("v1")})
+			So(s, ShouldResemble, Secret{Active: []byte("v1")})
 			expectWoken(false)
 
 			// Rotate the secret and "break" the backend.

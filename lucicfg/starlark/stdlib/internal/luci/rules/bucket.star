@@ -30,7 +30,8 @@ def _bucket(
         extends = None,
         bindings = None,
         shadows = None,
-        constraints = None):
+        constraints = None,
+        dynamic = False):
     """Defines a bucket: a container for LUCI builds.
 
     This rule also implicitly defines the realm to use for the builds in this
@@ -55,6 +56,12 @@ def _bucket(
         at the moment.
         TODO(crbug.com/1114804): update the docstring when we start to use shadow.
       constraints: a luci.bucket_constraints(...) to add to the bucket.
+      dynamic: a flag for if the bucket is a dynamic bucket.
+        A dynamic bucket must not have pre-defined builders.
+         Note that this is a part of the new led process (WIP) so it's not in use
+        at the moment.
+        TODO(crbug.com/1114804): update the docstring when we start to use the
+        new feature.
     """
     name = validate.string("name", name)
     if name.startswith("luci."):
@@ -64,6 +71,7 @@ def _bucket(
     graph.add_node(key, props = {
         "name": name,
         "acls": aclimpl.validate_acls(acls, project_level = False),
+        "dynamic": dynamic,
     })
     graph.add_edge(keys.project(), key)
 
@@ -91,19 +99,21 @@ def _bucket(
             # Use an edge to make sure that `shadows` bucket is actually defined.
             graph.add_edge(key, keys.shadowed_bucket(shadowed), title = "shadows")
 
-    # Add bucket constraints.
-    if constraints != None:
-        graph.add_edge(key, constraints.get(kinds.BUCKET_CONSTRAINTS))
-
-    # Define the realm and grab its keyset.
-    realm_ref = realm(
+    # Define the realm and grab its key.
+    realm_key = realm(
         name = name,
         extends = extends,
         bindings = bindings,
-    )
+    ).get(kinds.REALM)
+
+    # Add bucket constraints, including the associated binding.
+    if constraints != None:
+        graph.add_edge(key, constraints.get(kinds.BUCKET_CONSTRAINTS))
+        if constraints.has(kinds.BINDING):
+            graph.add_edge(realm_key, constraints.get(kinds.BINDING))
 
     # Return both the bucket and the realm keys, so callers can pick the one
     # they need based on its kind.
-    return graph.keyset(key, realm_ref.get(kinds.REALM))
+    return graph.keyset(key, realm_key)
 
 bucket = lucicfg.rule(impl = _bucket)
