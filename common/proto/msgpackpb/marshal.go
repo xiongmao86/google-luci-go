@@ -1,0 +1,275 @@
+// Copyright 2022 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package msgpackpb
+
+import (
+	"bytes"
+	"io"
+	"reflect"
+	"sort"
+
+	"github.com/vmihailenco/msgpack/v5"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/proto/reflectutil"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protoreflect"
+)
+
+// internal type for marshalMessage
+type fieldVal struct {
+	n int32 // includes negation for fields with message values
+
+	// for known fields
+	fd protoreflect.FieldDescriptor
+	v  protoreflect.Value
+
+	// for unknown fields
+	raw msgpack.RawMessage
+}
+
+func (o *options) marshalValue(enc *msgpack.Encoder, kind protoreflect.Kind, val protoreflect.Value) error {
+	switch kind {
+	case protoreflect.BoolKind:
+		// note: this should only ever encode `true`, because proto range should
+		// skip it if it's false.
+		return enc.EncodeBool(val.Bool())
+
+	case protoreflect.Int32Kind, protoreflect.Int64Kind:
+		return enc.EncodeInt(val.Int())
+
+	case protoreflect.EnumKind:
+		return enc.EncodeInt(int64(val.Enum()))
+
+	case protoreflect.Uint32Kind, protoreflect.Uint64Kind:
+		return enc.EncodeUint(val.Uint())
+
+	case protoreflect.FloatKind:
+		return enc.EncodeFloat32(float32(val.Float()))
+
+	case protoreflect.DoubleKind:
+		return enc.EncodeFloat64(val.Float())
+
+	case protoreflect.StringKind:
+		return enc.EncodeString(val.String())
+
+	case protoreflect.MessageKind:
+		return o.marshalMessage(enc, val.Message())
+	}
+	return errors.Reason("marshalValue: invalid kind %q", kind).Err()
+}
+
+func (o *options) appendRawMsgpackMsg(raw []byte, to *[]fieldVal, tf takenFields) error {
+	dec := msgpack.GetDecoder()
+	defer func() {
+		if dec != nil {
+			msgpack.PutDecoder(dec)
+		}
+	}()
+
+	dec.Reset(bytes.NewReader(raw))
+	dec.SetMapDecoder((*msgpack.Decoder).DecodeTypedMap)
+
+	msgItemLen, nextKey, err := getMapLen(dec)
+	if err != nil {
+		return errors.Annotate(err, "expected message length").Err()
+	}
+
+	for i := 0; i < msgItemLen; i++ {
+		tag, err := getNextMsgTag(dec, nextKey)
+		if err != nil {
+			return errors.Annotate(err, "reading message %d'th tag", i).Err()
+		}
+		if err = tf.add(tag); err != nil {
+			return errors.Annotate(err, "reading message %d'th tag", i).Err()
+		}
+
+		var rawVal msgpack.RawMessage
+		if o.deterministic {
+			var valI interface{}
+			valI, err = dec.DecodeInterfaceLoose()
+			if err == nil {
+				rawVal, err = msgpackpbDeterministicEncode(reflect.ValueOf(valI))
+			}
+		} else {
+			rawVal, err = dec.DecodeRaw()
+		}
+		if err != nil {
+			return errors.Annotate(err, "reading message %d't field", i).Err()
+		}
+
+		*to = append(*to, fieldVal{
+			n:   tag,
+			raw: rawVal,
+		})
+	}
+
+	return nil
+}
+
+type takenFields map[int32]struct{}
+
+func (t takenFields) add(tag int32) error {
+	if tag == 0 {
+		return errors.New("invalid tag 0")
+	}
+
+	if _, ok := t[tag]; ok {
+		return errors.Reason("duplicate tag %d", tag).Err()
+	}
+	t[tag] = struct{}{}
+
+	return nil
+}
+
+func (o *options) marshalMessage(enc *msgpack.Encoder, msg protoreflect.Message) (err error) {
+	tf := takenFields{}
+	populatedFields := make([]fieldVal, 0, msg.Descriptor().Fields().Len())
+	msg.Range(func(fd protoreflect.FieldDescriptor, v protoreflect.Value) bool {
+		fv := fieldVal{fd: fd, v: v}
+		fv.n = int32(fd.Number())
+		if err := tf.add(fv.n); err != nil {
+			panic(errors.Annotate(err, "impossible").Err())
+		}
+		populatedFields = append(populatedFields, fv)
+		return true
+	})
+
+	unknownFieldsRaw := msg.GetUnknown()
+	if len(unknownFieldsRaw) > 0 {
+		if o.unknownFieldBehavior == disallowUnknownFields {
+			return errors.Reason("message has unknown fields").Err()
+		}
+
+		var uf UnknownFields
+		if err := proto.Unmarshal(unknownFieldsRaw, &uf); err != nil {
+			return errors.Reason("unmarshaling unknown msgpack fields").Err()
+		}
+		if len(uf.ProtoReflect().GetUnknown()) > 0 {
+			return errors.Reason("unknown non-msgpack fields unsupported").Err()
+		}
+
+		if o.unknownFieldBehavior == preserveUnknownFields {
+			if err := o.appendRawMsgpackMsg(uf.MsgpackpbData, &populatedFields, tf); err != nil {
+				return errors.Reason("parsing unknown fields").Err()
+			}
+		}
+	}
+
+	encodeLen := func() {
+		enc.EncodeMapLen(len(populatedFields))
+	}
+	encodeKey := func(fv *fieldVal) {
+		enc.EncodeInt(int64(fv.n))
+	}
+
+	if o.deterministic {
+		sort.Slice(populatedFields, func(i, j int) bool { return populatedFields[i].n < populatedFields[j].n })
+		count := int32(len(populatedFields))
+		if count > 0 && populatedFields[0].n == 1 && populatedFields[len(populatedFields)-1].n == count {
+			encodeLen = func() {
+				enc.EncodeArrayLen(int(count))
+			}
+			encodeKey = func(fv *fieldVal) {}
+		}
+	}
+
+	encodeLen()
+	for _, fv := range populatedFields {
+		encodeKey(&fv)
+
+		if len(fv.raw) > 0 {
+			enc.Encode(fv.raw)
+			continue
+		}
+
+		fd := fv.fd
+		name := fd.Name()
+
+		// list[*]
+		if fd.IsList() {
+			lst := fv.v.List()
+			enc.EncodeArrayLen(lst.Len())
+			for i := 0; i < lst.Len(); i++ {
+				if err := o.marshalValue(enc, fd.Kind(), lst.Get(i)); err != nil {
+					return errors.Annotate(err, "%s[%d]", name, i).Err()
+				}
+			}
+			continue
+		}
+
+		// map[simple]*
+		if fd.IsMap() {
+			m := fv.v.Map()
+			enc.EncodeMapLen(m.Len())
+			rangeFn := m.Range
+			if o.deterministic {
+				rangeFn = func(f func(protoreflect.MapKey, protoreflect.Value) bool) {
+					reflectutil.MapRangeSorted(m, fd.MapKey().Kind(), f)
+				}
+			}
+			rangeFn(func(mk protoreflect.MapKey, v protoreflect.Value) bool {
+				enc.Encode(mk.Interface())
+				err = errors.Annotate(o.marshalValue(enc, fd.MapValue().Kind(), v), "%s[%s]", name, mk).Err()
+				return err == nil
+			})
+			if err != nil {
+				return err
+			}
+			continue
+		}
+
+		if err := o.marshalValue(enc, fd.Kind(), fv.v); err != nil {
+			return errors.Annotate(err, "%s", name).Err()
+		}
+	}
+
+	return
+}
+
+// MarshalStream is like Marshal but outputs to an io.Writer instead of
+// returning a string.
+func MarshalStream(writer io.Writer, msg proto.Message, opts ...Option) error {
+	o := &options{}
+	for _, fn := range opts {
+		fn(o)
+	}
+
+	enc := msgpack.GetEncoder()
+	defer msgpack.PutEncoder(enc)
+
+	enc.Reset(writer)
+	enc.UseCompactInts(true)
+	enc.UseCompactFloats(true)
+	err := o.marshalMessage(enc, msg.ProtoReflect())
+
+	return err
+}
+
+// Marshal encodes all the known fields in msg to a msgpack string.
+//
+// By default, this will emit any unknown msgpack fields (generated by the
+// Unmarshal method in this package) back to the serialized message. Pass
+// IgnoreUnknownFields or DisallowUnknownFields to affect this behavior.
+//
+// This can also produce a deterministic encoding if Deterministic is passed as
+// an option. Otherwise this will do a faster non-determnistic encoding without
+// trying to sort field tags or map keys.
+//
+// Returns an error if `msg` contains unknown fields.
+func Marshal(msg proto.Message, opts ...Option) (msgpack.RawMessage, error) {
+	ret := bytes.Buffer{}
+	err := MarshalStream(&ret, msg, opts...)
+	return ret.Bytes(), err
+}
