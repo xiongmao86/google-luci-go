@@ -1105,7 +1105,7 @@ message ReviewerInput {
 
   // Subset of reviewer states. See the "state" entry at
   // https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#reviewer-input
-  enum State {
+  enum ReviewerInputState {
     REVIEWER_INPUT_STATE_UNSPECIFIED = 0;
     REVIEWER_INPUT_STATE_REVIEWER = 1;
     REVIEWER_INPUT_STATE_CC = 2;
@@ -1115,7 +1115,7 @@ message ReviewerInput {
   //
   // Possible reviewer states are REVIEWER and CC. If not given,
   // Gerrit defaults to REVIEWER.
-  State state = 2;
+  ReviewerInputState state = 2;
 }
 
 // Information returned by a SetReview RPC.

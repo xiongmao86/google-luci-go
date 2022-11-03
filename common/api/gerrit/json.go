@@ -595,7 +595,7 @@ func toReviewerInputs(in []*gerritpb.ReviewerInput) []*reviewerInput {
 	for i, x := range in {
 		out[i] = &reviewerInput{
 			Reviewer: x.Reviewer,
-			State:    enumToString(int32(x.State.Number()), gerritpb.ReviewerInput_State_name),
+			State:    enumToString(int32(x.State.Number()), gerritpb.ReviewerInput_ReviewerInputState_name),
 		}
 	}
 	return out
