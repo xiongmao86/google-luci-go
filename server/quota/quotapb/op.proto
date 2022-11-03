@@ -1,0 +1,72 @@
+// Copyright 2022 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+import "validate/validate.proto";
+
+import "go.chromium.org/luci/server/quota/quotapb/ids.proto";
+
+option go_package = "go.chromium.org/luci/server/quota/quotapb";
+
+package go.chromium.org.luci.server.quota;
+
+message Op {
+  // The Account to adjust the value for.
+  AccountID account = 1 [(validate.rules).message.required = true];
+
+  // The policy under which to adjust the account balance.
+  //
+  // If the policy is not specified, this will use the Policy already set on the
+  // Account.
+  //
+  // If the Account doesn't already exist, this Op will fail with
+  // FAIL_MISSING_ACCOUNT.
+  PolicyID policy = 2;
+
+  // Delta is the number of units to add (or subtract) from the given Account.
+  //
+  // If adding this to the current Account balance would bring the balance
+  // outside of [0, Policy.limit], this operation will FAIL (unless
+  // ignorePolicyBounds is set).
+  int64 delta = 3 [(validate.rules).int64 = {
+    gte: -9007199254740
+    lte:  9007199254740
+  }];
+
+  enum RelativeTo {
+    CURRENT_BALANCE = 0;
+    ZERO = 1;
+
+    // Default will be the `default` field of the existing policy, if `policy`
+    // is omitted, otherwise it's the `default` field of the new policy.
+    DEFAULT = 2;
+
+    // Limit will be the `limit` field of the existing policy, if `policy`
+    // is omitted, otherwise it's the `limit` field of the new policy.
+    LIMIT = 3;
+  }
+  // The value that `delta` is relative to, when calculating the new balance.
+  RelativeTo relative_to = 4;
+
+  // Options is a bit-field.
+  enum Options {
+    NO_OPTIONS = 0;
+
+    // If set, this Op can bring the account balance out of bounds; A positive
+    // Delta will be allowed to bring the account balance above the
+    // Policy.limit, and a negative Delta will be allowed to bring the account
+    // balance below zero.
+    //
+    // NOTE: Regardless of this setting, Refill will never cause an Account to
+    // go out of [0, Policy.limit], or cause an Account already in such a state
+    // to go MORE out of bounds. These modes only affect the behavior of
+    // `delta`.
+    IGNORE_POLICY_BOUNDS = 1;
+
+    // next entries will be 2, 4, 8, etc.
+  }
+  // Bitwise-OR of Options values.
+  int32 options = 5;
+}

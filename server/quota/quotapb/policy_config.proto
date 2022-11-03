@@ -1,0 +1,36 @@
+// Copyright 2022 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+import "validate/validate.proto";
+
+import "go.chromium.org/luci/server/quota/quotapb/ids.proto";
+import "go.chromium.org/luci/server/quota/quotapb/policy.proto";
+
+option go_package = "go.chromium.org/luci/server/quota/quotapb";
+
+package go.chromium.org.luci.server.quota;
+
+
+// A PolicyConfig encapsulates a set of quota policies.
+message PolicyConfig {
+  message PolicyPair {
+    PolicyKey key = 1 [
+      (validate.rules).message.required = true
+    ];
+
+    Policy policy = 2[
+      (validate.rules).message.required = true
+    ];
+  }
+
+  // A listing of keyed policies.
+  //
+  // Note that these will be sorted when deriving a content-addressed key for
+  // this PolicyConfig.
+  //
+  // It is an error for two policies in this list to contain duplicate keys.
+  repeated PolicyPair policies = 2;
+}
