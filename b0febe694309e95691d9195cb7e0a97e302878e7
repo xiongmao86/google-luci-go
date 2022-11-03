@@ -34,6 +34,24 @@
       "parentUuid": "877a06e7_70b4cd5c",
       "revId": "b0febe694309e95691d9195cb7e0a97e302878e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "307788a1_03cb0811",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-03T02:05:24Z",
+      "side": 1,
+      "message": "I realized what you used as the inspiration (generated binding for LUCI Scheduler jobs). I don\u0027t like how they work now. They have same issues I mentioned in this CL. Unfortunately changing them to use graph mombo-jumbo is hard because some decisions about job IDs are made only very late, when the config is almost generated. \n\nThe graph mombo-jumbo is generally the preferred way, since it is usually faster (it forces to use maps essentially) and parallelizible (because the graph is either write-only or read-only) and allows reusing existing generator when done correctly.\n\nbucket_constraints issue is relatively straightforward in comparison to LUCI Scheduler bindings: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4000888 (but still probably looks like gibberish if you are not familiar with internals of lucicfg).",
+      "parentUuid": "9263425b_55c31a77",
+      "revId": "b0febe694309e95691d9195cb7e0a97e302878e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
