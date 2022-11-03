@@ -506,6 +506,7 @@ func (bc *buildCreator) createBuilds(ctx context.Context) ([]*model.Build, error
 
 	validBlds, idxMapValidBlds := getValidBlds(bc.blds, bc.merr, bc.idxMapBldToReq)
 	err := parallel.FanOutIn(func(work chan<- func() error) {
+		work <- func() error { return model.PutDynamicBuilders(ctx, validBlds) }
 		work <- func() error { return model.UpdateBuilderStat(ctx, validBlds, now) }
 		if rdbHost := bc.globalCfg.GetResultdb().GetHostname(); rdbHost != "" {
 			work <- func() error { return resultdb.CreateInvocations(ctx, validBlds, bc.cfgs, rdbHost) }
