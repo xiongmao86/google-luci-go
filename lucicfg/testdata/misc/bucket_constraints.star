@@ -17,7 +17,7 @@ luci.bucket(
 
 luci.bucket_constraints(
     bucket = "ci.shadow",
-    service_accounts = ["ci-sa@chops-service-accounts.iam.gserviceaccount.com"],
+    service_accounts = ["another-sa@chops-service-accounts.iam.gserviceaccount.com"],
 )
 luci.bucket_constraints(
     bucket = "ci.shadow",
@@ -40,9 +40,20 @@ luci.builder(
     },
 )
 
+luci.bucket_constraints(
+    bucket = luci.bucket(name = "another"),
+    service_accounts = ["another-sa@chops-service-accounts.iam.gserviceaccount.com"],
+)
+
 # Expect configs:
 #
 # === cr-buildbucket.cfg
+# buckets {
+#   name: "another"
+#   constraints {
+#     service_accounts: "another-sa@chops-service-accounts.iam.gserviceaccount.com"
+#   }
+# }
 # buckets {
 #   name: "ci"
 #   swarming {
@@ -70,7 +81,7 @@ luci.builder(
 #   constraints {
 #     pools: "luci.chromium.ci"
 #     pools: "luci.project.shadow"
-#     service_accounts: "ci-sa@chops-service-accounts.iam.gserviceaccount.com"
+#     service_accounts: "another-sa@chops-service-accounts.iam.gserviceaccount.com"
 #     service_accounts: "shadow-sa@chops-service-account.com"
 #   }
 # }
@@ -85,6 +96,13 @@ luci.builder(
 #   name: "@root"
 # }
 # realms {
+#   name: "another"
+#   bindings {
+#     role: "role/buildbucket.builderServiceAccount"
+#     principals: "user:another-sa@chops-service-accounts.iam.gserviceaccount.com"
+#   }
+# }
+# realms {
 #   name: "ci"
 #   bindings {
 #     role: "role/buildbucket.builderServiceAccount"
@@ -93,5 +111,10 @@ luci.builder(
 # }
 # realms {
 #   name: "ci.shadow"
+#   bindings {
+#     role: "role/buildbucket.builderServiceAccount"
+#     principals: "user:another-sa@chops-service-accounts.iam.gserviceaccount.com"
+#     principals: "user:shadow-sa@chops-service-account.com"
+#   }
 # }
 # ===
