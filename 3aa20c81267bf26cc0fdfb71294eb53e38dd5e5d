@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eef2571_6a9e816f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-03T20:41:07Z",
+      "side": 1,
+      "message": "PTAL. It is kind of ugly, but better ugly than nothing at all.",
+      "revId": "3aa20c81267bf26cc0fdfb71294eb53e38dd5e5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
