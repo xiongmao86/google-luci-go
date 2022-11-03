@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7d54323_fa7290d9",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-03T23:24:14Z",
+      "side": 1,
+      "message": "Adding a TODO here for now",
+      "parentUuid": "2edd7546_93487e60",
+      "revId": "ef1718e051abe2e810037eff090c1247b24e5548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77f4ff1f_dd0562d6",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-11-03T11:26:35Z",
       "side": 1,
       "message": "Nits: Perhaps we should log the changeID here too",
+      "revId": "ef1718e051abe2e810037eff090c1247b24e5548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1770698f_ec3b9958",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-03T23:24:14Z",
+      "side": 1,
+      "message": "`setReview` annotates the error with the project and changeID, so the resulting error should look like `\"error committing: failed to set review on Gerrit host \u003chost\u003e for change \u003cproject\u003e~\u003cchangeID\u003e\"`",
+      "parentUuid": "77f4ff1f_dd0562d6",
       "revId": "ef1718e051abe2e810037eff090c1247b24e5548",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c6511e_adc2dfd1",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-03T23:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c996e3a3_9b720eb4",
+      "revId": "ef1718e051abe2e810037eff090c1247b24e5548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfd1a1a8_8dba76c4",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70f560f5_988262cc",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-03T23:24:14Z",
+      "side": 1,
+      "message": "Yes, that\u0027s the tag field. Initially I thought we could use it to find LUCI Bisection reverts, but we can just search using the LUCI Bisection service account. I\u0027ve removed it now.",
+      "parentUuid": "dfd1a1a8_8dba76c4",
+      "revId": "ef1718e051abe2e810037eff090c1247b24e5548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e701cb9d_42354c72",
@@ -82,6 +154,30 @@
       "writtenOn": "2022-11-03T11:26:35Z",
       "side": 1,
       "message": "Nits: you can return errors.Annotate(...).Err() directly here",
+      "range": {
+        "startLine": 232,
+        "startChar": 14,
+        "endLine": 232,
+        "endChar": 17
+      },
+      "revId": "ef1718e051abe2e810037eff090c1247b24e5548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34bf1a55_3e614fa4",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-03T23:24:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e701cb9d_42354c72",
       "range": {
         "startLine": 232,
         "startChar": 14,
