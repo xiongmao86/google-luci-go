@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2edd7546_93487e60",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-03T11:26:35Z",
+      "side": 1,
+      "message": "Do we have an option to specify the timeout here? I think Josip suggested that we should use 120 secs timeout.\n\nIf not,perhaps we should consider putting a TODO here",
+      "revId": "ef1718e051abe2e810037eff090c1247b24e5548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f4ff1f_dd0562d6",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-03T11:26:35Z",
+      "side": 1,
+      "message": "Nits: Perhaps we should log the changeID here too",
+      "revId": "ef1718e051abe2e810037eff090c1247b24e5548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c996e3a3_9b720eb4",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-03T11:26:35Z",
+      "side": 1,
+      "message": "Nits: I think the standard format for comments for function is like \"\u003cfunction_name\u003e...\", so it should be \"createSetReviewRequest is a helper to create a basic SetReviewRequest\"",
+      "revId": "ef1718e051abe2e810037eff090c1247b24e5548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd1a1a8_8dba76c4",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-03T11:26:35Z",
+      "side": 1,
+      "message": "Is tag something like this https://screenshot.googleplex.com/4SNyDFYsYTibS6E?\n\nWhat do you think we should use the tag for?",
+      "revId": "ef1718e051abe2e810037eff090c1247b24e5548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e701cb9d_42354c72",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-03T11:26:35Z",
+      "side": 1,
+      "message": "Nits: you can return errors.Annotate(...).Err() directly here",
+      "range": {
+        "startLine": 232,
+        "startChar": 14,
+        "endLine": 232,
+        "endChar": 17
+      },
+      "revId": "ef1718e051abe2e810037eff090c1247b24e5548",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
