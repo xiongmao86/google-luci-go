@@ -16,6 +16,57 @@
       "message": "Update the proto a bit. Should be ready to review. Thanks.",
       "revId": "a8a1256c845d8c05c70ec283a551857039d34ce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "615887f9_c407a177",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-03T23:34:24Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "a8a1256c845d8c05c70ec283a551857039d34ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0345834_209e9a60",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-03T23:34:24Z",
+      "side": 1,
+      "message": "nit: put",
+      "revId": "a8a1256c845d8c05c70ec283a551857039d34ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe6845a_21bf256e",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-03T23:34:24Z",
+      "side": 1,
+      "message": "nit: add newline",
+      "revId": "a8a1256c845d8c05c70ec283a551857039d34ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
