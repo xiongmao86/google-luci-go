@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55cc38af_9a7766c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-03T21:55:40Z",
+      "side": 1,
+      "message": "Yuanjun reminded me that this change itself is not enough because in current logic the builders created in this way will be deleted during config ingestion.\n\nSo I\u0027m taking a different angle and ask Weiwei why milo calls `GetBuilder` when rendering a Build page. If milo can render the build without `GetBuilder`, then I\u0027ll abandon this change.",
+      "revId": "aec17d2c898d443015e0bf8fab20f6dcdfab7246",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
