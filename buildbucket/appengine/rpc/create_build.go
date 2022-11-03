@@ -486,7 +486,9 @@ func (bc *buildCreator) createBuilds(ctx context.Context) ([]*model.Build, error
 		bc.blds[i].Proto.CreatedBy = string(user)
 		bc.blds[i].Proto.CreateTime = timestamppb.New(now)
 		bc.blds[i].Proto.Id = ids[i]
-		bc.blds[i].Proto.Infra.Buildbucket.Hostname = fmt.Sprintf("%s.appspot.com", appID)
+		if bc.blds[i].Proto.Infra.Buildbucket.Hostname == "" {
+			bc.blds[i].Proto.Infra.Buildbucket.Hostname = fmt.Sprintf("%s.appspot.com", appID)
+		}
 		bc.blds[i].Proto.Infra.Logdog.Prefix = fmt.Sprintf("buildbucket/%s/%d", appID, bc.blds[i].Proto.Id)
 		protoutil.SetStatus(now, bc.blds[i].Proto, pb.Status_SCHEDULED)
 
@@ -506,6 +508,7 @@ func (bc *buildCreator) createBuilds(ctx context.Context) ([]*model.Build, error
 
 	validBlds, idxMapValidBlds := getValidBlds(bc.blds, bc.merr, bc.idxMapBldToReq)
 	err := parallel.FanOutIn(func(work chan<- func() error) {
+		work <- func() error { return model.PutDynamicBuilders(ctx, validBlds) }
 		work <- func() error { return model.UpdateBuilderStat(ctx, validBlds, now) }
 		if rdbHost := bc.globalCfg.GetResultdb().GetHostname(); rdbHost != "" {
 			work <- func() error { return resultdb.CreateInvocations(ctx, validBlds, bc.cfgs, rdbHost) }

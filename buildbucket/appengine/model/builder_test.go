@@ -102,4 +102,88 @@ func TestBuilderStat(t *testing.T) {
 			So(func() { UpdateBuilderStat(ctx, builds, t) }, ShouldPanic)
 		})
 	})
+
+	Convey("PutDynamicBuilders", t, func() {
+		ctx := memory.Use(context.Background())
+		datastore.GetTestable(ctx).AutoIndex(true)
+		datastore.GetTestable(ctx).Consistent(true)
+		So(datastore.Put(ctx, &Bucket{
+			Parent: ProjectKey(ctx, "project"),
+			ID:     "bucket",
+		}), ShouldBeNil)
+
+		Convey("all exist", func() {
+			So(datastore.Put(ctx, &Builder{
+				Parent: BucketKey(ctx, "project", "bucket"),
+				ID:     "builder1",
+			}), ShouldBeNil)
+
+			b := &Build{
+				Proto: &pb.Build{
+					Id: 1,
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder1",
+					},
+				},
+			}
+			So(PutDynamicBuilders(ctx, []*Build{b}), ShouldBeNil)
+		})
+		Convey("none exist", func() {
+			b := &Build{
+				Proto: &pb.Build{
+					Id: 2,
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder2",
+					},
+				},
+			}
+			So(PutDynamicBuilders(ctx, []*Build{b}), ShouldBeNil)
+
+			bldr := &Builder{
+				Parent: BucketKey(ctx, "project", "bucket"),
+				ID:     "builder2",
+			}
+			So(datastore.Get(ctx, bldr), ShouldBeNil)
+		})
+
+		Convey("partial exist", func() {
+			So(datastore.Put(ctx, &Builder{
+				Parent: BucketKey(ctx, "project", "bucket"),
+				ID:     "builder3",
+			}), ShouldBeNil)
+			builds := []*Build{
+				{
+					Proto: &pb.Build{
+						Id: 3,
+						Builder: &pb.BuilderID{
+							Project: "project",
+							Bucket:  "bucket",
+							Builder: "builder3",
+						},
+					},
+				},
+				{
+					Proto: &pb.Build{
+						Id: 4,
+						Builder: &pb.BuilderID{
+							Project: "project",
+							Bucket:  "bucket",
+							Builder: "builder4",
+						},
+					},
+				},
+			}
+			So(PutDynamicBuilders(ctx, builds), ShouldBeNil)
+
+			bldr := &Builder{
+				Parent: BucketKey(ctx, "project", "bucket"),
+				ID:     "builder4",
+			}
+			So(datastore.Get(ctx, bldr), ShouldBeNil)
+		})
+	})
 }

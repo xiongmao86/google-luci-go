@@ -25,6 +25,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
 // BuilderKind is the kind of the Builder entity.
@@ -50,7 +51,7 @@ type Builder struct {
 	// Parent is the key of the parent Bucket.
 	Parent *datastore.Key `gae:"$parent"`
 
-	// Config is the builder configuration feched from luci-config.
+	// Config is the builder configuration fetched from luci-config.
 	Config *pb.BuilderConfig `gae:"config,legacy"`
 
 	// ConfigHash is used for fast deduplication of configs.
@@ -91,6 +92,7 @@ type BuilderStat struct {
 func UpdateBuilderStat(ctx context.Context, builds []*Build, scheduledTime time.Time) error {
 	seen := stringset.New(len(builds))
 	builderStats := make([]*BuilderStat, 0, len(builds))
+
 	for _, b := range builds {
 		if b.Proto.Builder == nil {
 			panic("Build.Proto.Builder isn't initialized")
@@ -128,6 +130,57 @@ func UpdateBuilderStat(ctx context.Context, builds []*Build, scheduledTime time.
 	}
 	if err := datastore.Put(ctx, toPut); err != nil {
 		return errors.Annotate(err, "error putting BuilderStat").Err()
+	}
+	return nil
+}
+
+// PutDynamicBuilders saves the dynamic builders to datastore.
+func PutDynamicBuilders(ctx context.Context, builds []*Build) error {
+	all := stringset.New(len(builds))
+	builders := make([]*Builder, 0, len(builds))
+	for _, b := range builds {
+		if b.Proto.Builder == nil {
+			panic("Build.Proto.Builder isn't initialized")
+		}
+		id := protoutil.FormatBuilderID(b.Proto.Builder)
+		if all.Add(id) {
+			builders = append(builders, &Builder{
+				Parent: BucketKey(ctx, b.Proto.Builder.Project, b.Proto.Builder.Bucket),
+				ID:     b.Proto.Builder.Builder,
+			})
+		}
+	}
+
+	got, err := datastore.Exists(ctx, builders)
+	if err != nil {
+		return errors.Annotate(err, "error fetching Builder").Err()
+	}
+
+	existed := stringset.New(len(builders))
+	for i, bldr := range builders {
+		if got.Get(0, i) {
+			existed.Add(fmt.Sprintf("%s/%s/%s", bldr.Parent.Parent().StringID(), bldr.Parent.StringID(), bldr.ID))
+		}
+	}
+
+	unsaved := all.Difference(existed)
+	if len(unsaved) == 0 {
+		return nil
+	}
+
+	toPut := make([]*Builder, 0, len(unsaved))
+	for bldrID := range unsaved {
+		bldr, err := protoutil.ParseBuilderID(bldrID)
+		if err != nil {
+			return errors.Annotate(err, "error preparing Builders to put").Err()
+		}
+		toPut = append(toPut, &Builder{
+			Parent: BucketKey(ctx, bldr.Project, bldr.Bucket),
+			ID:     bldr.Builder,
+		})
+	}
+	if err := datastore.Put(ctx, toPut); err != nil {
+		return errors.Annotate(err, "error putting Builders").Err()
 	}
 	return nil
 }
