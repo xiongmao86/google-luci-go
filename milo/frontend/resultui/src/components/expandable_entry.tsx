@@ -1,4 +1,4 @@
-// Copyright 2020 The LUCI Authors.
+// Copyright 2022 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,17 +12,83 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import '@material/mwc-icon';
 import { MobxLitElement } from '@adobe/lit-mobx';
+import { ChevronRight, ExpandMore } from '@mui/icons-material';
+import { Box } from '@mui/material';
 import { css, customElement, html } from 'lit-element';
 import { styleMap } from 'lit-html/directives/style-map';
 import { makeObservable, observable } from 'mobx';
 
+export interface ExpandableEntryProps {
+  readonly expanded: boolean;
+  readonly onToggle: (expand: boolean) => void;
+  /**
+   * Configure whether the content ruler should be rendered.
+   * * visible: the default option. Renders the content ruler.
+   * * invisible: hide the content ruler but keep the indentation.
+   * * none: hide the content ruler and don't keep the indentation.
+   */
+  readonly contentRuler?: 'visible' | 'invisible' | 'none';
+  readonly header: JSX.Element;
+  readonly content: JSX.Element;
+}
+
 /**
  * Renders an expandable entry.
  */
+export function ExpandableEntry({ expanded, onToggle, contentRuler, header, content }: ExpandableEntryProps) {
+  contentRuler = contentRuler || 'visible';
+
+  return (
+    <Box onClick={() => onToggle(!expanded)}>
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: '24px 1fr',
+          gridTemplateRows: '24px',
+          gridGap: '5px',
+          cursor: 'pointer',
+          lineHeight: '24px',
+          overflow: 'hidden',
+          whiteSpace: 'nowrap',
+        }}
+      >
+        {expanded ? <ExpandMore /> : <ChevronRight />}
+        {header}
+      </Box>
+      <Box
+        id="body"
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: contentRuler === 'none' ? '1fr' : '24px 1fr',
+          gridGap: '5px',
+        }}
+      >
+        <Box
+          id="content-ruler"
+          sx={{
+            display: contentRuler === 'none' ? 'none' : '',
+            visibility: contentRuler === 'invisible' ? 'hidden' : '',
+            borderLeft: '1px solid var(--divider-color)',
+            width: '0px',
+            marginLeft: '11.5px',
+          }}
+        ></Box>
+        {expanded ? content : <></>}
+      </Box>
+    </Box>
+  );
+}
+
+/**
+ * Renders an expandable entry.
+ */
+// Keep a separate implementation instead of wrapping the React component so
+// 1. we can catch events originated from shadow-dom, and
+// 2. the rendering performance is as good as possible (there could be > 10,000
+// entries rendered on the screen).
 @customElement('milo-expandable-entry')
-export class ExpandableEntry extends MobxLitElement {
+export class ExpandableEntryElement extends MobxLitElement {
   /**
    * Configure whether the content ruler should be rendered.
    * * visible: the default option. Renders the content ruler.
