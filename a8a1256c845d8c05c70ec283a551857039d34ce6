@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0605fe_1811451c",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-04T00:17:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0345834_209e9a60",
+      "revId": "a8a1256c845d8c05c70ec283a551857039d34ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fe6845a_21bf256e",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-11-03T23:34:24Z",
       "side": 1,
       "message": "nit: add newline",
+      "revId": "a8a1256c845d8c05c70ec283a551857039d34ce6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "085f8ee2_b9d7fc3f",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-04T00:17:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fe6845a_21bf256e",
       "revId": "a8a1256c845d8c05c70ec283a551857039d34ce6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
