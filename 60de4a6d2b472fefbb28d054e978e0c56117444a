@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72b4a12c_c44492dc",
+        "filename": "analysis/frontend/ui/src/views/help/help_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-04T04:15:03Z",
+      "side": 1,
+      "message": "Can you link this to\nhttps://chromium.googlesource.com/infra/infra/+/HEAD/go/src/infra/tools/dirmd/README.md",
+      "range": {
+        "startLine": 299,
+        "startChar": 94,
+        "endLine": 299,
+        "endChar": 106
+      },
+      "revId": "60de4a6d2b472fefbb28d054e978e0c56117444a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3e19f6_1744dd2d",
+        "filename": "analysis/frontend/ui/src/views/help/help_page.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-04T04:15:03Z",
+      "side": 1,
+      "message": "Maybe delete, I think this duplicates the above",
+      "range": {
+        "startLine": 309,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 23
+      },
+      "revId": "60de4a6d2b472fefbb28d054e978e0c56117444a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
