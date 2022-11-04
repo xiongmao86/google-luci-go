@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6dec9e7_2583cb82",
+        "filename": "analysis/frontend/ui/src/views/help/help_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-04T03:42:49Z",
+      "side": 1,
+      "message": "maybe: How does LUCI Analysis determine which component(s) to assign to an auto-filed bug?",
+      "range": {
+        "startLine": 290,
+        "startChar": 12,
+        "endLine": 290,
+        "endChar": 73
+      },
+      "revId": "14415feacc3f4f20e9f05bf0899382b36efd9474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2615562b_3225b4a9",
+        "filename": "analysis/frontend/ui/src/views/help/help_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-04T03:42:49Z",
+      "side": 1,
+      "message": "Maybe replace with:\n\nWhen LUCI Analysis auto-files a bug for a cluster, it assigns it to all components which contribute at least 30% of the cluster\u0027s test failures.\n\nIn chromium projects, the component associated with a test failure is controlled by DIR_METADATA files in the directory hierarchy of the test. The component associated with a specific test failure can be validated by viewing the failure in MILO (ci.chromium.org), and looking for the monorail_component tag.\n\n\u003cInsert screenshot [1]\u003e\n\nIf a failure does not have this tag, it means the test result uploader is not providing component information for the test.\n\nIn most cases, bugs being assigned to the wrong component can be fixed by updating the DIR_METADATA for the test.\n\n[1] https://screenshot.googleplex.com/63aNGFUcX2s54fL.png",
+      "range": {
+        "startLine": 295,
+        "startChar": 12,
+        "endLine": 295,
+        "endChar": 25
+      },
+      "revId": "14415feacc3f4f20e9f05bf0899382b36efd9474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fbdb4d5_63fba966",
+        "filename": "analysis/frontend/ui/src/views/help/help_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-04T03:42:49Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 308,
+        "startChar": 19,
+        "endLine": 308,
+        "endChar": 25
+      },
+      "revId": "14415feacc3f4f20e9f05bf0899382b36efd9474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10bacfa7_80da3a8c",
+        "filename": "analysis/internal/bugs/monorail/definition.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-04T03:42:49Z",
+      "side": 1,
+      "message": "why the extra space here?",
+      "range": {
+        "startLine": 625,
+        "startChar": 4,
+        "endLine": 625,
+        "endChar": 5
+      },
+      "revId": "14415feacc3f4f20e9f05bf0899382b36efd9474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
