@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9d39260_0da27413",
+        "filename": "analysis/frontend/ui/src/views/help/help_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-04T04:26:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2615562b_3225b4a9",
+      "range": {
+        "startLine": 295,
+        "startChar": 12,
+        "endLine": 295,
+        "endChar": 25
+      },
+      "revId": "14415feacc3f4f20e9f05bf0899382b36efd9474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e6a0863_f22fba93",
@@ -64,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "651a6d99_6afd7014",
+        "filename": "analysis/frontend/ui/src/views/help/help_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-04T04:26:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e6a0863_f22fba93",
+      "revId": "14415feacc3f4f20e9f05bf0899382b36efd9474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fbdb4d5_63fba966",
@@ -77,6 +119,30 @@
       "writtenOn": "2022-11-04T03:42:49Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 308,
+        "startChar": 19,
+        "endLine": 308,
+        "endChar": 25
+      },
+      "revId": "14415feacc3f4f20e9f05bf0899382b36efd9474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf13466_db115019",
+        "filename": "analysis/frontend/ui/src/views/help/help_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-04T04:26:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fbdb4d5_63fba966",
       "range": {
         "startLine": 308,
         "startChar": 19,
@@ -110,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b8a500d_308ecbbd",
+        "filename": "analysis/internal/bugs/monorail/definition.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-04T04:26:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13f5df03_32be6d27",
+      "range": {
+        "startLine": 180,
+        "startChar": 23,
+        "endLine": 180,
+        "endChar": 73
+      },
+      "revId": "14415feacc3f4f20e9f05bf0899382b36efd9474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10bacfa7_80da3a8c",
@@ -123,6 +213,30 @@
       "writtenOn": "2022-11-04T03:42:49Z",
       "side": 1,
       "message": "why the extra space here?",
+      "range": {
+        "startLine": 625,
+        "startChar": 4,
+        "endLine": 625,
+        "endChar": 5
+      },
+      "revId": "14415feacc3f4f20e9f05bf0899382b36efd9474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fc830f2_1dd825cb",
+        "filename": "analysis/internal/bugs/monorail/definition.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-04T04:26:40Z",
+      "side": 1,
+      "message": "For some reason the new go styling thing does that",
+      "parentUuid": "10bacfa7_80da3a8c",
       "range": {
         "startLine": 625,
         "startChar": 4,
