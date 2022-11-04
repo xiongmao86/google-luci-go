@@ -39,6 +39,30 @@
       },
       "revId": "4ff20389eef939d233a7d05cac428c01ada38c41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16b03b2c_62594957",
+        "filename": "cv/internal/buildbucket/fake/client_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-04T20:15:08Z",
+      "side": 1,
+      "message": "This is mostly a one off thing. In the future, I\u0027ll encapsulate all these inside cvtesting/util.go. Since Buildbucket fake is a dependency of cvtesting so I won\u0027t be able to call the method from cvtesting here. Also, I\u0027m not sure (as of now) if I want to expose `MustPubsub` method for the fake as I don\u0027t think we need this flexibility.",
+      "parentUuid": "c1727c08_d6e7a3f2",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 41
+      },
+      "revId": "4ff20389eef939d233a7d05cac428c01ada38c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
