@@ -284,7 +284,32 @@ const HelpPage = () => {
           </Typography>
         </AccordionDetails>
       </Accordion>
-
+      <Accordion expanded={location.hash === '#component-selection'} onChange={handleChange('component-selection')}>
+        <AccordionSummary>
+          <AccordionHeading>
+            How does LUCI Analysis identify the bug components to assign?
+          </AccordionHeading>
+        </AccordionSummary>
+        <AccordionDetails>
+          <Typography paragraph>
+            LUCI Analysis assigns a component to a bug based on 2 criteria:
+            <ul>
+              <li>
+                At least 30% of the tests fall under said component.
+              </li>
+              <li>
+                The component is in the tests <code>DIR_METADATA</code> file. (
+                <Link target="_blank" href='https://source.chromium.org/chromium/chromium/src/+/main:v8/DIR_METADATA'>
+                  an example file
+                </Link>
+                )
+              </li>
+            </ul>
+            If you belive that a component has been mistakenly assigned to a bug then consider updating the <code>DIR_METADATA</code>
+            &nbsp;that this component is assigned to.
+          </Typography>
+        </AccordionDetails>
+      </Accordion>
       <Accordion expanded={location.hash === '#setup'} onChange={handleChange('setup')}>
         <AccordionSummary>
           <AccordionHeading>
