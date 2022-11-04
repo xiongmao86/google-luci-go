@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e04b8ac_16d3c3a7",
+        "filename": "milo/frontend/resultui/src/libs/sanitize_html.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-04T04:18:03Z",
+      "side": 1,
+      "message": "Just checking we are protecting against cross-site scripting issues here?",
+      "revId": "eb7105bee629df08baa633c605e53a9367b27df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
