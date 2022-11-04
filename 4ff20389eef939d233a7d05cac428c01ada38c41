@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "4ff20389eef939d233a7d05cac428c01ada38c41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1727c08_d6e7a3f2",
+        "filename": "cv/internal/buildbucket/fake/client_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-11-04T19:12:04Z",
+      "side": 1,
+      "message": "I like this, though I wish we could hide this inside the a method of the fake itself.\n\nsort of like\n```\nfake :\u003d \u0026Fake{}\nclient :\u003d fake.MustNewClient(ctx, bbHost, lProject)\npsSrv, psClient, psClose :\u003d fake.MustPubsub()\ndefer psClose()\n```\n\nTo be clear, it\u0027s okay by me to land this as is, I am just thinking lazily as a user of the fake.",
+      "range": {
+        "startLine": 338,
+        "startChar": 0,
+        "endLine": 349,
+        "endChar": 41
+      },
+      "revId": "4ff20389eef939d233a7d05cac428c01ada38c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
