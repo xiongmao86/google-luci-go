@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e30862_bd9425d2",
+        "filename": "analysis/frontend/ui/src/views/help/help_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-04T04:29:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6dec9e7_2583cb82",
+      "range": {
+        "startLine": 290,
+        "startChar": 12,
+        "endLine": 290,
+        "endChar": 73
+      },
+      "revId": "14415feacc3f4f20e9f05bf0899382b36efd9474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2615562b_3225b4a9",
