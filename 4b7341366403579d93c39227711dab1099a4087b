@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "312d725f_a106828c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-07T21:06:12Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "4b7341366403579d93c39227711dab1099a4087b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78db624_64992c37",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-07T21:06:12Z",
+      "side": 1,
+      "message": "lucicfg formatting",
+      "range": {
+        "startLine": 31,
+        "startChar": 60,
+        "endLine": 31,
+        "endChar": 68
+      },
+      "revId": "4b7341366403579d93c39227711dab1099a4087b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9fb8c9e_41a820be",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-07T21:06:12Z",
+      "side": 1,
+      "message": "Function returns a rewriter, so should be renamed. This docstring is also a bit nonsense at this point.\n\n```\nGuessRewriterConfig walks up the filesystem from the common ancestor of `paths` to find a .lucicfgfmtrc file, parses it and returns a Rewriter from it.\n\nIf no config file exists, this returns a default Rewriter.\n\nThis function also calls CheckBogusConfig and will return an error if one is found.\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 84
+      },
+      "revId": "4b7341366403579d93c39227711dab1099a4087b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcaf5efd_3527b997",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-07T21:06:12Z",
+      "side": 1,
+      "message": "still don\u0027t need extra variables for these errors (this comment applies generally to all code in the CL)\n\nif err :\u003d CheckForBogusConfig(...); err !\u003d nil {\n  ...\n}",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "4b7341366403579d93c39227711dab1099a4087b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c76a74_e9d65e37",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 42
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-07T21:06:12Z",
+      "side": 1,
+      "message": "imo this should find the config path (i.e. path to the config file), or be renamed `findConfigFileHavingDirPathUpwards`... or something like that (this is a bit of a joke; it should return a path to the file 😊).",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 35
+      },
+      "revId": "4b7341366403579d93c39227711dab1099a4087b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
