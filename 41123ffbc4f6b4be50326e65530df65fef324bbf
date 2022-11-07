@@ -22,6 +22,30 @@
       },
       "revId": "41123ffbc4f6b4be50326e65530df65fef324bbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bd0fe46_424df83d",
+        "filename": "luciexe/build/step_view.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-07T19:58:37Z",
+      "side": 1,
+      "message": "you are correct. I just fixed in patchset 7.",
+      "parentUuid": "2b28924b_a3805f82",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 39
+      },
+      "revId": "41123ffbc4f6b4be50326e65530df65fef324bbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
