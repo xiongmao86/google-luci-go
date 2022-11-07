@@ -5,6 +5,8 @@ indexes:
   properties:
   - name: score
     direction: desc
+  - name: revert_create_time
+  - name: revert_commit_time
 
 - kind: SingleRerun
   properties:
