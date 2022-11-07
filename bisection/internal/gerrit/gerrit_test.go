@@ -98,6 +98,84 @@ func TestGetChange(t *testing.T) {
 	})
 }
 
+func TestGetRevertOf(t *testing.T) {
+	t.Parallel()
+
+	Convey("GetRevertOf", t, func() {
+		ctx := context.Background()
+
+		// Set up mock Gerrit client
+		ctl := gomock.NewController(t)
+		defer ctl.Finish()
+		mockClient := NewMockedClient(ctx, ctl)
+		ctx = mockClient.Ctx
+
+		// Set up Gerrit client
+		client, err := NewClient(ctx, testGerritHost, testGerritProject)
+		So(err, ShouldBeNil)
+		So(client, ShouldNotBeNil)
+
+		Convey("No change found", func() {
+			// Set up mock response
+			res := &gerritpb.ListChangesResponse{}
+			mockClient.Client.EXPECT().ListChanges(gomock.Any(), gomock.Any()).Return(res, nil).Times(1)
+
+			changeInfo := &gerritpb.ChangeInfo{
+				Number:  123456,
+				Project: testGerritProject,
+			}
+			revertInfo, err := client.GetRevertOf(ctx, changeInfo)
+			So(err, ShouldErrLike, "no change found")
+			So(revertInfo, ShouldBeNil)
+		})
+
+		Convey("More than 1 change found", func() {
+			// Set up mock response
+			res := &gerritpb.ListChangesResponse{
+				Changes: []*gerritpb.ChangeInfo{
+					{
+						Number:  234567,
+						Project: testGerritProject,
+					},
+					{
+						Number:  345678,
+						Project: testGerritProject,
+					},
+				},
+			}
+			mockClient.Client.EXPECT().ListChanges(gomock.Any(), gomock.Any()).Return(res, nil).Times(1)
+
+			changeInfo := &gerritpb.ChangeInfo{
+				Number:  123456,
+				Project: testGerritProject,
+			}
+			revertInfo, err := client.GetRevertOf(ctx, changeInfo)
+			So(err, ShouldErrLike, "multiple changes found")
+			So(revertInfo, ShouldBeNil)
+		})
+
+		Convey("Exactly 1 change found", func() {
+			// Set up mock response
+			expectedChange := &gerritpb.ChangeInfo{
+				Number:  234567,
+				Project: testGerritProject,
+			}
+			res := &gerritpb.ListChangesResponse{
+				Changes: []*gerritpb.ChangeInfo{expectedChange},
+			}
+			mockClient.Client.EXPECT().ListChanges(gomock.Any(), gomock.Any()).Return(res, nil).Times(1)
+
+			changeInfo := &gerritpb.ChangeInfo{
+				Number:  123456,
+				Project: testGerritProject,
+			}
+			revertInfo, err := client.GetRevertOf(ctx, changeInfo)
+			So(err, ShouldBeNil)
+			So(revertInfo, ShouldResemble, expectedChange)
+		})
+	})
+}
+
 func TestCreateRevert(t *testing.T) {
 	t.Parallel()
 
