@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb16dd1_21887049",
+        "filename": "bisection/index.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-07T23:47:49Z",
+      "side": 1,
+      "message": "Should we add a separate index instead of modifying an existing one?",
+      "revId": "3a1856db9882aee0f75442a718786ded6a975bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1ef61e0_c74d225c",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-07T23:47:49Z",
+      "side": 1,
+      "message": "Do you want to add a field to indicate if a suspect was created? Or should we rely on the create time here?",
+      "revId": "3a1856db9882aee0f75442a718786ded6a975bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09abee2e_d97f5736",
+        "filename": "bisection/util/datastoreutil/suspect_queries.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-07T23:47:49Z",
+      "side": 1,
+      "message": "I am a bit confused here. Should \"hours\" be int instead of time.Duration? Alternatively, you can pass \"duration\" instead of hours.\n\nIn your unittest, it seems to be an int.",
+      "range": {
+        "startLine": 28,
+        "startChar": 50,
+        "endLine": 28,
+        "endChar": 69
+      },
+      "revId": "3a1856db9882aee0f75442a718786ded6a975bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
