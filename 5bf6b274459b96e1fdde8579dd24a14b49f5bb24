@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf6ccc06_a2417c7a",
+        "filename": "milo/frontend/resultui/src/components/tags_entry.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-07T03:34:42Z",
+      "side": 1,
+      "message": "Have you tried component composition for this instead of prop components? for example:\n```\n\u003cExpandableEntry\u003e\n  \u003cExpandableEntryHead\u003e\n  ...\n  \u003c/ExpandableEntryHead\u003e\n  \u003cExpandableEntryBody\u003e\n  ...\n  \u003c/ExpandableEntryBody\u003e\n\u003c/ExpandableEntry\u003e\n```\nThis has a couple of benefits over components props in terms of readability and performance, as compositions reduces re-renders of child components.",
+      "revId": "5bf6b274459b96e1fdde8579dd24a14b49f5bb24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
