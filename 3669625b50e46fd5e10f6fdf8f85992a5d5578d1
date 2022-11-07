@@ -34,6 +34,24 @@
       "parentUuid": "2b89924a_a26064f4",
       "revId": "3669625b50e46fd5e10f6fdf8f85992a5d5578d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2140ab_66f03041",
+        "filename": "milo/frontend/resultui/src/components/expandable_entry.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-07T22:18:53Z",
+      "side": 1,
+      "message": "That looks nice. But the expandable entry needs to render \u003cHeader /\u003e and \u003cContent /\u003e to different places.\nThere doesn\u0027t seem to be a way to enforce type check on the children and extract different components from it.\nWe can maybe achieve the later by comparing the child node against the class constructors but that seems like an ugly hack.",
+      "parentUuid": "d9629388_3ac1924b",
+      "revId": "3669625b50e46fd5e10f6fdf8f85992a5d5578d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
