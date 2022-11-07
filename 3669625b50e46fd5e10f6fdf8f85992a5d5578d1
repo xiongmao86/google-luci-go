@@ -16,6 +16,24 @@
       "message": "I left a comment in another CL for this, you can make this portion a composable component rather than a component prop.\nso this portion would be it\u0027s own component and you can call it `\u003cExpandableEntryHead\u003e` or something similar.\nthis will reduce the needs of the parten component to re-render and also improves the code readability and extendability.",
       "revId": "3669625b50e46fd5e10f6fdf8f85992a5d5578d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9629388_3ac1924b",
+        "filename": "milo/frontend/resultui/src/components/expandable_entry.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-07T22:15:17Z",
+      "side": 1,
+      "message": "Copy your comments in the other CL to here so we can continue the discussion here.\n\n\u003e Have you tried component composition for this instead of prop components? for example:\n\u003e \n\u003e \u003cExpandableEntry\u003e\n\u003e   \u003cExpandableEntryHead\u003e\n\u003e   ...\n\u003e   \u003c/ExpandableEntryHead\u003e\n\u003e   \u003cExpandableEntryBody\u003e\n\u003e   ...\n\u003e   \u003c/ExpandableEntryBody\u003e\n\u003e \u003c/ExpandableEntry\u003e\n\u003e This has a couple of benefits over components props in terms of readability and performance, as compositions reduces re-renders of child components.",
+      "parentUuid": "2b89924a_a26064f4",
+      "revId": "3669625b50e46fd5e10f6fdf8f85992a5d5578d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
