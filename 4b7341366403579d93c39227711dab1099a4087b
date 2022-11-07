@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ead8cd_0ee1ce9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-07T21:13:18Z",
+      "side": 1,
+      "message": "Please bump https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/version.go#27 to 1.33.7 before landing.",
+      "revId": "4b7341366403579d93c39227711dab1099a4087b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d78db624_64992c37",
