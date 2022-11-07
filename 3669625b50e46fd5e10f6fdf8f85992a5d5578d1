@@ -70,6 +70,24 @@
       "parentUuid": "0e2140ab_66f03041",
       "revId": "3669625b50e46fd5e10f6fdf8f85992a5d5578d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c836846_9ada2fc0",
+        "filename": "milo/frontend/resultui/src/components/expandable_entry.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-07T23:42:09Z",
+      "side": 1,
+      "message": "Hmm. Sorry I don\u0027t understand how to achieve that.\nThe first child and the second child behave differently.\nThey render in different places. And one would be hidden when the entry collapses and the other will always be rendered.",
+      "parentUuid": "abdae31e_0bd9b7c5",
+      "revId": "3669625b50e46fd5e10f6fdf8f85992a5d5578d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
