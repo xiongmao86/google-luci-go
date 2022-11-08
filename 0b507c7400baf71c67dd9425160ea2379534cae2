@@ -22,6 +22,30 @@
       },
       "revId": "0b507c7400baf71c67dd9425160ea2379534cae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caafcbcf_405c0cc5",
+        "filename": "server/secrets/gsm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-08T19:10:05Z",
+      "side": 1,
+      "message": "The full name of the metric will be \"/chrome/infra/secrets/version\".\n\ndo you have alternative proposals?",
+      "parentUuid": "a8d29a88_28fa76c5",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 9
+      },
+      "revId": "0b507c7400baf71c67dd9425160ea2379534cae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
