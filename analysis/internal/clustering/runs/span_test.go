@@ -186,13 +186,19 @@ func TestSpan(t *testing.T) {
 				So(progress.IsReclusteringToNewConfig(), ShouldBeFalse)
 			})
 		})
-		Convey(`Reporting Progress`, func() {
+		Convey(`UpdateProgress`, func() {
 			reference := time.Date(2020, time.January, 1, 1, 0, 0, 0, time.UTC)
 			assertProgress := func(shardsReported, progress int64) {
 				run, err := Read(span.Single(ctx), testProject, reference)
 				So(err, ShouldBeNil)
 				So(run.ShardsReported, ShouldEqual, shardsReported)
 				So(run.Progress, ShouldEqual, progress)
+			}
+			updateProgress := func(shardsReported, progress int64) error {
+				_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+					return UpdateProgress(ctx, testProject, reference, shardsReported, progress)
+				})
+				return err
 			}
 
 			runs := []*ReclusteringRun{
@@ -201,53 +207,13 @@ func TestSpan(t *testing.T) {
 			err := SetRunsForTesting(ctx, runs)
 			So(err, ShouldBeNil)
 
-			Convey(`Concurrent`, func() {
-				token1 := NewProgressToken(testProject, reference, &ProgressState{})
-				token2 := NewProgressToken(testProject, reference, &ProgressState{})
-				assertProgress(0, 0)
+			err = updateProgress(0, 0)
+			So(err, ShouldBeNil)
+			assertProgress(0, 0)
 
-				So(token1.ReportProgress(ctx, 0), ShouldBeNil)
-				assertProgress(1, 0)
-
-				So(token1.ReportProgress(ctx, 150), ShouldBeNil)
-				assertProgress(1, 150)
-
-				So(token2.ReportProgress(ctx, 200), ShouldBeNil)
-				assertProgress(2, 350)
-
-				So(token1.ReportProgress(ctx, 200), ShouldBeNil)
-				assertProgress(2, 400)
-
-				So(token2.ReportProgress(ctx, 1000), ShouldBeNil)
-				assertProgress(2, 1200)
-
-				So(token1.ReportProgress(ctx, 1000), ShouldBeNil)
-				assertProgress(2, 2000)
-			})
-			Convey(`Export State`, func() {
-				token := NewProgressToken(testProject, reference, &ProgressState{})
-				assertProgress(0, 0)
-
-				state, err := token.ExportState()
-				So(err, ShouldBeNil)
-				So(state, ShouldResemble, &ProgressState{ReportedOnce: false, LastReportedProgress: 0})
-
-				token = NewProgressToken(testProject, reference, state)
-				So(token.ReportProgress(ctx, 150), ShouldBeNil)
-				assertProgress(1, 150)
-
-				state, err = token.ExportState()
-				So(err, ShouldBeNil)
-				So(state, ShouldResemble, &ProgressState{ReportedOnce: true, LastReportedProgress: 150})
-
-				token = NewProgressToken(testProject, reference, state)
-				So(token.ReportProgress(ctx, 1000), ShouldBeNil)
-				assertProgress(1, 1000)
-
-				state, err = token.ExportState()
-				So(err, ShouldBeNil)
-				So(state, ShouldResemble, &ProgressState{ReportedOnce: true, LastReportedProgress: 1000})
-			})
+			err = updateProgress(2, 2000)
+			So(err, ShouldBeNil)
+			assertProgress(2, 2000)
 		})
 		Convey(`Create`, func() {
 			testCreate := func(bc *ReclusteringRun) error {
