@@ -203,6 +203,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e24c08f6_8e14ad59",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-08T22:51:17Z",
+      "side": 1,
+      "message": "Actually, even the previous Py service still did this way when all code was on Py. \n\nMy understanding is that the main purpose is to have it done `async` to not block the main flow. (e.g. this notifyPubsub gets called at many places - update,swarming backend and cancel builds flows.) Because this conversion process takes some time (e.g fetching the build/buildInfra/output entities from Datastore store and then compress). If it\u0027s just purely a `tq.AddTask`, we can do it synchronously. \nWDYT?",
+      "parentUuid": "f7b41f46_37b812ff",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 35
+      },
+      "revId": "e65f79f40949a854ac853c6640955e763f73ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fc1d59b_9f3b87e4",
         "filename": "buildbucket/appengine/tasks/tasks.go",
         "patchSetId": 3
