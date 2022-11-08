@@ -86,10 +86,14 @@ func validateListenerSettings(ctx *validation.Context, configSet, path string, c
 		}
 		ctx.Exit()
 	}
+	// TODO(crbug.com/1358208): deprecate enabled_project_regexps, and
+	// enable all projects by default.
 	validateRegexp(ctx, "enabled_project_regexps", cfg.GetEnabledProjectRegexps())
 	validateRegexp(ctx, "disabled_project_regexps", cfg.GetDisabledProjectRegexps())
-	// TODO(crbug.com/1358208): check if listener-settings.cfg has
-	// a subscription for all the Gerrit hosts, if the LUCI project is
-	// enabled in the pubsub listener.
+
+	// Unless a given LUCI project matches with one of disabled_project_regexps,
+	// all the Gerrit hosts that the project is watching must have
+	// a gerrit_subscription config.
+
 	return nil
 }
