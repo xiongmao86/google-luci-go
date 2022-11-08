@@ -22,7 +22,7 @@ import { createRoot, Root } from 'react-dom/client';
 
 import { StringPair } from '../services/common';
 import commonStyle from '../styles/common_style.css';
-import { ExpandableEntry, ExpandableEntryBody, ExpandableEntryHeader } from './expandable_entry';
+import { ExpandableEntry } from './expandable_entry';
 
 export interface TagsEntryProps {
   readonly tags: readonly StringPair[];
@@ -32,8 +32,11 @@ export function TagsEntry({ tags }: TagsEntryProps) {
   const [expanded, setExpanded] = useState(false);
 
   return (
-    <ExpandableEntry expanded={expanded} onToggle={setExpanded}>
-      <ExpandableEntryHeader>
+    <ExpandableEntry
+      expanded={expanded}
+      onToggle={setExpanded}
+      contentRuler="invisible"
+      header={
         <span css={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
           Tags:
           {!expanded && (
@@ -47,8 +50,8 @@ export function TagsEntry({ tags }: TagsEntryProps) {
             </span>
           )}
         </span>
-      </ExpandableEntryHeader>
-      <ExpandableEntryBody ruler="invisible">
+      }
+      content={
         <table css={{ width: 'fit-content', overflow: 'hidden' }}>
           <tbody>
             {tags.map((tag, i) => (
@@ -67,8 +70,8 @@ export function TagsEntry({ tags }: TagsEntryProps) {
             ))}
           </tbody>
         </table>
-      </ExpandableEntryBody>
-    </ExpandableEntry>
+      }
+    ></ExpandableEntry>
   );
 }
 
