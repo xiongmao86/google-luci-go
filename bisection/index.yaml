@@ -6,6 +6,11 @@ indexes:
   - name: score
     direction: desc
 
+- kind: Suspect
+  properties:
+  - name: is_revert_committed
+  - name: revert_commit_time
+
 - kind: SingleRerun
   properties:
   - name: rerun_build
