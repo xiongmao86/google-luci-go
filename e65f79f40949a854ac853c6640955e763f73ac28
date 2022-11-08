@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afe337b7_cb6884a0",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-08T00:14:16Z",
+      "side": 1,
+      "message": "nit:  converts and publishes?",
+      "range": {
+        "startLine": 68,
+        "startChar": 29,
+        "endLine": 68,
+        "endChar": 48
+      },
+      "revId": "e65f79f40949a854ac853c6640955e763f73ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bb0d940_b03b2a65",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-08T00:14:16Z",
+      "side": 1,
+      "message": "Is this needed? If you only plan to keep it for a short time, add a TODO for removing it?",
+      "revId": "e65f79f40949a854ac853c6640955e763f73ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f90ae3a_eefa06e6",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-08T00:14:16Z",
+      "side": 1,
+      "message": "Nit: I vaguely remember annotation should start with non capital letter.",
+      "range": {
+        "startLine": 82,
+        "startChar": 31,
+        "endLine": 82,
+        "endChar": 58
+      },
+      "revId": "e65f79f40949a854ac853c6640955e763f73ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f85ef4_bbe005b8",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-08T00:14:16Z",
+      "side": 1,
+      "message": "Why do we need two tasks (a Transactional one first then a NonTransactional one) to notify a build update?",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 35
+      },
+      "revId": "e65f79f40949a854ac853c6640955e763f73ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc1d59b_9f3b87e4",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-08T00:14:16Z",
+      "side": 1,
+      "message": "I don\u0027t think this ID is clear enough. How about \"builds_v2_pubsub\" or something?",
+      "range": {
+        "startLine": 182,
+        "startChar": 14,
+        "endLine": 182,
+        "endChar": 23
+      },
+      "revId": "e65f79f40949a854ac853c6640955e763f73ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
