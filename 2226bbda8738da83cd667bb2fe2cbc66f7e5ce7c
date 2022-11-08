@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7806f286_440d0b9c",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-08T04:30:10Z",
+      "side": 1,
+      "message": "Done, moved to `GetChange`",
+      "parentUuid": "cbd81899_62215d4c",
+      "range": {
+        "startLine": 73,
+        "startChar": 3,
+        "endLine": 74,
+        "endChar": 12
+      },
+      "revId": "2226bbda8738da83cd667bb2fe2cbc66f7e5ce7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cf3f56d_a273c0b0",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "387e84bb_2e917e69",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-08T04:30:10Z",
+      "side": 1,
+      "message": "Done, renamed to `queryChanges` to allow for multiple changes to be returned.",
+      "parentUuid": "6cf3f56d_a273c0b0",
+      "range": {
+        "startLine": 75,
+        "startChar": 17,
+        "endLine": 75,
+        "endChar": 26
+      },
+      "revId": "2226bbda8738da83cd667bb2fe2cbc66f7e5ce7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90918ab2_0d14e11e",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-08T00:06:06Z",
       "side": 1,
       "message": "In theory, there are cases that multiple reverts for the same CL (I\u0027ve seen some myself).",
+      "range": {
+        "startLine": 117,
+        "startChar": 17,
+        "endLine": 118,
+        "endChar": 12
+      },
+      "revId": "2226bbda8738da83cd667bb2fe2cbc66f7e5ce7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce9059d_04b3cbfa",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-08T04:30:10Z",
+      "side": 1,
+      "message": "Updated to `GetReverts` and will return a list of reverts, which won\u0027t error depending on the number of changes returned.",
+      "parentUuid": "90918ab2_0d14e11e",
       "range": {
         "startLine": 117,
         "startChar": 17,
