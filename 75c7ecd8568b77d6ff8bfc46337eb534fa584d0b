@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d697c3a_13f1b427",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-08T15:43:10Z",
+      "side": 1,
+      "message": "yes. I chose these based on how createSwarmingTask was created (and based on what fields seemed essential to the backend). I think that once we turn everything on in dev we\u0027ll begin to see if fields are missing? Also we discussed the token + secrets fields in chat (link is here for those curious https://chat.google.com/room/AAAAo8j1x7g/XYL6rYITDrE)",
+      "parentUuid": "44e75d3d_8145c2a3",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "75c7ecd8568b77d6ff8bfc46337eb534fa584d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7584e582_d56f5e1f",
@@ -70,6 +94,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e72a6841_4bb32315",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-08T15:43:10Z",
+      "side": 1,
+      "message": "fixed!",
+      "parentUuid": "7584e582_d56f5e1f",
+      "range": {
+        "startLine": 59,
+        "startChar": 44,
+        "endLine": 59,
+        "endChar": 63
+      },
+      "revId": "75c7ecd8568b77d6ff8bfc46337eb534fa584d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf6e74f0_fa7a701e",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-08T15:43:10Z",
+      "side": 1,
+      "message": "I thought I needed it to call RunTask, but I will be using the client created from proto `backendClient :\u003d pb.NewTaskBackendClient()`",
+      "parentUuid": "8e351215_cab90134",
+      "range": {
+        "startLine": 59,
+        "startChar": 64,
+        "endLine": 59,
+        "endChar": 92
+      },
+      "revId": "75c7ecd8568b77d6ff8bfc46337eb534fa584d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f8841ce_d463529a",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-02T20:42:24Z",
       "side": 1,
       "message": "remove?",
+      "range": {
+        "startLine": 60,
+        "startChar": 1,
+        "endLine": 60,
+        "endChar": 46
+      },
+      "revId": "75c7ecd8568b77d6ff8bfc46337eb534fa584d0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bcef568_f035beac",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-08T15:43:10Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "2f8841ce_d463529a",
       "range": {
         "startLine": 60,
         "startChar": 1,
