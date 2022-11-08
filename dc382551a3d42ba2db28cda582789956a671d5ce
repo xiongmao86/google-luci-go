@@ -87,6 +87,30 @@
       },
       "revId": "dc382551a3d42ba2db28cda582789956a671d5ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9024bb6_206967a5",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-08T00:52:04Z",
+      "side": 1,
+      "message": "I\u0027m fine if the hostname is been populated ahead. But at least, we should modify the related comment saying this field is subject to change/override at the creation time.",
+      "parentUuid": "c81f02f1_924f350d",
+      "range": {
+        "startLine": 766,
+        "startChar": 3,
+        "endLine": 766,
+        "endChar": 11
+      },
+      "revId": "dc382551a3d42ba2db28cda582789956a671d5ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
