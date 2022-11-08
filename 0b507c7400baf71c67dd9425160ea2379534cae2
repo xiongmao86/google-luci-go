@@ -46,6 +46,30 @@
       },
       "revId": "0b507c7400baf71c67dd9425160ea2379534cae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a06d838_6d21b8b3",
+        "filename": "server/secrets/gsm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-08T19:12:03Z",
+      "side": 1,
+      "message": "I was just meaning that it seems specific to luci/server\u0027s use of gsm... probably it\u0027s ok. naming is hard.",
+      "parentUuid": "caafcbcf_405c0cc5",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 9
+      },
+      "revId": "0b507c7400baf71c67dd9425160ea2379534cae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
