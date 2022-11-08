@@ -39,6 +39,30 @@
       },
       "revId": "dc382551a3d42ba2db28cda582789956a671d5ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19f573d7_095e8692",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-08T00:00:53Z",
+      "side": 1,
+      "message": "Maybe you have more background knowledge than me. I don\u0027t really get the reason of only setting bb hostname at creation in the first place.",
+      "parentUuid": "11fa97f6_edff4cc0",
+      "range": {
+        "startLine": 766,
+        "startChar": 3,
+        "endLine": 766,
+        "endChar": 11
+      },
+      "revId": "dc382551a3d42ba2db28cda582789956a671d5ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
