@@ -70,6 +70,30 @@
       },
       "revId": "0b507c7400baf71c67dd9425160ea2379534cae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28dad85_ff978e7c",
+        "filename": "server/secrets/gsm.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1003293
+      },
+      "writtenOn": "2022-11-08T19:19:53Z",
+      "side": 1,
+      "message": "I\u0027ll name it \"secrets/gsm/version\" then, assuming we can have other secret providers in parallel universes",
+      "parentUuid": "6a06d838_6d21b8b3",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 9
+      },
+      "revId": "0b507c7400baf71c67dd9425160ea2379534cae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
