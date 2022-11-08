@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0414fef4_03dd548e",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-08T06:14:47Z",
+      "side": 1,
+      "message": "Do we want to include the revert URL here too? I think if this is the case, we may want to use the revertURL instead of IsRevertCreated (because if a revert has an URL, it implies it has been created)\n\nAlso, you may consider create the a separate struct for revert, such as\n\n```\ntype RevertData struct {\n  RevertURL string `gae:\"revert_url\"`\n  RevertCreateTime time.Time `gae:\"revert_create_time\"`\n  ...\n}\n```\n\nand compose in Suspect\n\n```\ntype Suspect struct {\n  ...\n  RevertData\n}\n\n```\n\nThe same way as LuciFailedBuild composes LuciBuild.\n\nBut I don\u0027t have a strong opinion on this, so it\u0027s up to you 😊",
+      "revId": "f5722abf94f3cf6beed5d02782d47a134aa47500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
