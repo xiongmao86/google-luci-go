@@ -8,7 +8,7 @@ import "google/protobuf/duration.proto";
 
 option go_package = "go.chromium.org/luci/common/proto/msgpackpb";
 
-package go.chromium.org.luci.commom.proto.msgpackpb;
+package go.chromium.org.luci.common.proto.msgpackpb;
 
 enum VALUE {
   ZERO = 0;

@@ -15,3 +15,4 @@
 package msgpackpb
 
 //go:generate cproto
+//go:generate go run thinggen.go proto.lua

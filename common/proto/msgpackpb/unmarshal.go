@@ -74,7 +74,7 @@ func (o *options) unmarshalScalar(dec *msgpack.Decoder, fd protoreflect.FieldDes
 			return protoreflect.ValueOfEnum(protoreflect.EnumNumber(x)), nil
 		}
 
-	case protoreflect.Int32Kind, protoreflect.Int64Kind:
+	case protoreflect.Int32Kind, protoreflect.Int64Kind, protoreflect.Sint32Kind, protoreflect.Sint64Kind, protoreflect.Sfixed32Kind, protoreflect.Sfixed64Kind:
 		switch x := val.(type) {
 		case bool:
 			if x {
@@ -87,7 +87,7 @@ func (o *options) unmarshalScalar(dec *msgpack.Decoder, fd protoreflect.FieldDes
 			return protoreflect.ValueOfInt64(x), nil
 		}
 
-	case protoreflect.Uint32Kind, protoreflect.Uint64Kind:
+	case protoreflect.Uint32Kind, protoreflect.Uint64Kind, protoreflect.Fixed32Kind, protoreflect.Fixed64Kind:
 		switch x := val.(type) {
 		case bool:
 			if x {
@@ -101,7 +101,13 @@ func (o *options) unmarshalScalar(dec *msgpack.Decoder, fd protoreflect.FieldDes
 		}
 
 	case protoreflect.FloatKind, protoreflect.DoubleKind:
-		switch val.(type) {
+		switch x := val.(type) {
+		case uint64:
+			// allowed, because lua will encode non-floatlike numbers as integers.
+			return protoreflect.ValueOfFloat64(float64(x)), nil
+		case int64:
+			// allowed, because lua will encode non-floatlike negative numbers as integers.
+			return protoreflect.ValueOfFloat64(float64(x)), nil
 		case float32, float64:
 			return protoreflect.ValueOf(val), nil
 		}

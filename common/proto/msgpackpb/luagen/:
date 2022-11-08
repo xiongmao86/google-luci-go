@@ -1,0 +1,160 @@
+// Copyright 2022 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+// Package luagen implements a lua code generator for proto code.
+//
+// This is NOT a protoc-gen plugin, because it's output format is intentionally
+// quite different. Instead of generating a 1:1 proto:lua output, where you run
+// the generator for all required protos, then import all the generated lua,
+// instead this is intended to be used to generate a single, wholly standalone,
+// lua file which includes all serialization logic for a set of specific,
+// provided proto messages, and internally containing codecs for included proto
+// files (i.e. if you import some other proto file and embed it as a field, the
+// generated lua will have an unexported table for that other proto's messages).
+//
+// Use it by adding a file e.g. `luagen.go` which looks like:
+//
+//		//go:build luagen
+//
+//		package main
+//
+//		import (
+//			yours "your/package/with/protos"
+//			"go.chromium.org/luci/common/proto/msgpackpb/luagen"
+//	   "google.golang.org/protobuf/proto"
+//		)
+//
+//		func main() {
+//			luagen.Main(
+//				&yours.YourMessage{},
+//			  yours.ENUM_TYPE(0),
+//			)
+//		}
+//
+// You can then generate code for it in a go:generate comment like:
+//
+//	//go:generate go run luagen.go output.lua
+//
+// Note that the `//go:build luagen` directive in the file allows it to exist as
+// a `packge main` in the same directory as other .go files. You can of course
+// opt to instead put the generator snippet in a different directory, if you
+// choose.
+package luagen
+
+import (
+	"log"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protoreflect"
+)
+
+// Main will parse the program args for a write a single output lua module path,
+// and generate its contents, then exit.
+//
+// This function accepts a list of proto.Message instances as well as proto
+// typed Enum values (i.e. which conform to the protoreflect.Enum interface).
+// Order of these arguments does not matter.
+//
+// # Generated File Contents
+//
+// A non exported `msg_codecs` table, which maps from the proto package to the
+// message name to an codec table. So "google.protobuf.spam" => "Spam.Subspam"
+// => codec table.
+//
+// An exported `M` table, which maps from the supplied msgs name to a codec
+// table. So M.MyMessage => codec table.
+//
+// An exported `E` table, which contains tables for supplied enums. The tables
+// encode both value-to-name and name-to-value. The tables look like:
+//
+//	{
+//	  ["Path.To.Enum"] = {
+//	    ["ENUM_VALUE_NAME"] = 10,
+//	    [10] = "ENUM_VALUE_NAME",
+//	  }
+//	}
+//
+// An exported `unmarshal(codec, string) => object` function. The returned
+// `object` is a table with keys corresponding to the protobuf field names.
+// Fields which were absent from the encoded string will be populated with the
+// proto3 default (zero) value. This object also contains an `$encode_table`,
+// and may also contain unknown fields in the `$unknown` field.
+//
+// An exported `marshal(object) => string` function. The returned string is
+// a msgpack value suitable for passing to `unmarshal`. The generated lua code
+// does NOT support deterministic encoding (because it relies on cmsgpack for
+// performance reasons, which doesn't support this).
+//
+// # Codec tables
+//
+// Codec tables look like the following:
+//
+//	{
+//	  ["marshal"]   = encodeFn,
+//	  ["unmarshal"] = decodeFn,
+//	}
+//
+// Where these functions will directly embed per-field bounds checking/decoding
+// for the specific message, and will refer back to msg_codecs when handling
+// fields which are message types.
+//
+// If other fields are added to the object which aren't in the codec, they are
+// ignored. If a field covered by the codec has the wrong type (i.e. float value
+// number vs. an integer field). Additionally, this implementation will raise an
+// error if an integer number would overflow a field, even though this is
+// TECHNICALLY allowed in the wire format. This should hopefully prevent silent
+// data loss (and the remedy would be to use e.g. int64 instead of a narrower
+// int type).
+func Main(objects ...interface{}) {
+	if len(objects) == 0 {
+		log.Fatal("luagen.Main: No proto messages or enums provided.")
+	}
+
+	if len(os.Args) < 2 {
+		log.Fatal("luagen.Main: Expected output file as first argument.")
+	}
+	outFile := os.Args[1]
+	if !strings.HasSuffix(outFile, ".lua") {
+		log.Fatalf("luagen.Main: Output file does not end with `.lua`: %q", outFile)
+	}
+	outFile, err := filepath.Abs(outFile)
+	if err != nil {
+		log.Fatalf("luagen.Main: failed to calculate absolute path to outfile: %s", err)
+	}
+
+	var msgs []protoreflect.MessageDescriptor
+	var enums []protoreflect.EnumDescriptor
+
+	for _, obj := range objects {
+		switch x := obj.(type) {
+		case proto.Message:
+			msgs = append(msgs, x.ProtoReflect().Descriptor())
+		case protoreflect.MessageDescriptor:
+			msgs = append(msgs, x)
+		case protoreflect.Enum:
+			enums = append(enums, x.Descriptor())
+		case protoreflect.EnumType:
+			enums = append(enums, x.Descriptor())
+		case protoreflect.EnumDescriptor:
+			enums = append(enums, x)
+		default:
+			log.Fatalf("luagen.Main: unknown object type %T", obj)
+		}
+	}
+
+	generate(outFile, msgs, enums)
+}

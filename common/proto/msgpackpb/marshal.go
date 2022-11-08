@@ -17,6 +17,7 @@ package msgpackpb
 import (
 	"bytes"
 	"io"
+	"math"
 	"reflect"
 	"sort"
 
@@ -56,10 +57,23 @@ func (o *options) marshalValue(enc *msgpack.Encoder, kind protoreflect.Kind, val
 		return enc.EncodeUint(val.Uint())
 
 	case protoreflect.FloatKind:
-		return enc.EncodeFloat32(float32(val.Float()))
+		// this mimics lua's handling of floats-containing-integers
+
+		// convert to float32 here is potentially lossy, so we do it before
+		// math.Floor. Conversion from float32 to float64 is NOT lossy.
+		f := float32(val.Float())
+		if math.Floor(float64(f)) == float64(f) {
+			return enc.EncodeInt(int64(f))
+		}
+		return enc.EncodeFloat32(f)
 
 	case protoreflect.DoubleKind:
-		return enc.EncodeFloat64(val.Float())
+		// this mimics lua's handling of floats-containing-integers
+		f := val.Float()
+		if math.Floor(f) == f {
+			return enc.EncodeInt(int64(f))
+		}
+		return enc.EncodeFloat64(f)
 
 	case protoreflect.StringKind:
 		return enc.EncodeString(val.String())
