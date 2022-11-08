@@ -179,6 +179,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7b41f46_37b812ff",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-08T22:28:09Z",
+      "side": 1,
+      "message": "I\u0027d assume that\u0027s because the pubsub notification is still in py, so we had to add a task in go to trigger it.\n\nSince v2 pubsub is entirely in go, I think we don\u0027t need to have 2 tasks anymore. \n\nAlso see an example: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/tasks/finalization_notify.go",
+      "parentUuid": "795e4127_ecece435",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 35
+      },
+      "revId": "e65f79f40949a854ac853c6640955e763f73ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fc1d59b_9f3b87e4",
         "filename": "buildbucket/appengine/tasks/tasks.go",
         "patchSetId": 3
