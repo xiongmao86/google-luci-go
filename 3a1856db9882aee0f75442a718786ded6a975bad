@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "891c4bbc_60418beb",
+        "filename": "bisection/index.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-08T05:58:03Z",
+      "side": 1,
+      "message": "Good point. Added two new indexes for `Suspect`.",
+      "parentUuid": "9bb16dd1_21887049",
+      "revId": "3a1856db9882aee0f75442a718786ded6a975bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1ef61e0_c74d225c",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca7f604_af3c63ba",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-08T05:58:03Z",
+      "side": 1,
+      "message": "Originally I was going to rely on the `create` and `commit` times, but I think it would be better not to rely on it, as the default value for `time.Time` is arbitrarily set.\n\nI\u0027ve added `IsRevertCreated` and `IsRevertCommitted` to the `Suspect` model.",
+      "parentUuid": "a1ef61e0_c74d225c",
+      "revId": "3a1856db9882aee0f75442a718786ded6a975bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09abee2e_d97f5736",
@@ -48,6 +84,30 @@
       "writtenOn": "2022-11-07T23:47:49Z",
       "side": 1,
       "message": "I am a bit confused here. Should \"hours\" be int instead of time.Duration? Alternatively, you can pass \"duration\" instead of hours.\n\nIn your unittest, it seems to be an int.",
+      "range": {
+        "startLine": 28,
+        "startChar": 50,
+        "endLine": 28,
+        "endChar": 69
+      },
+      "revId": "3a1856db9882aee0f75442a718786ded6a975bad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4abd98_5e6fcf38",
+        "filename": "bisection/util/datastoreutil/suspect_queries.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-08T05:58:03Z",
+      "side": 1,
+      "message": "Done, changed to `int64` here, which can be easily cast to `time.Duration` then multiplied with `time.Hour`.",
+      "parentUuid": "09abee2e_d97f5736",
       "range": {
         "startLine": 28,
         "startChar": 50,
