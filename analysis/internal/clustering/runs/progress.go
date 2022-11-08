@@ -18,6 +18,7 @@ import (
 	"context"
 	"time"
 
+	"go.chromium.org/luci/analysis/internal/clustering/shards"
 	"go.chromium.org/luci/server/span"
 )
 
@@ -77,11 +78,25 @@ func ReadReclusteringProgress(ctx context.Context, project string) (*Reclusterin
 		AlgorithmsVersion: last.AlgorithmsVersion,
 	}
 
-	if last.RulesVersion.Equal(lastWithProgress.RulesVersion) &&
-		last.AlgorithmsVersion == lastWithProgress.AlgorithmsVersion &&
-		last.ConfigVersion.Equal(lastWithProgress.ConfigVersion) {
+	// For the run that is currently in progress, read live progress
+	// from the reclustering shards table.
+	liveProgress, err := shards.ReadProgress(txn, project, last.AttemptTimestamp)
+	if err != nil {
+		return nil, err
+	}
+	// Use live progress if it is available.
+	if liveProgress.ShardCount > 0 && liveProgress.ShardCount == liveProgress.ShardsReported {
 		// Scale run progress to being from 0 to 1000.
-		runProgress = int(lastWithProgress.Progress / lastWithProgress.ShardCount)
+		runProgress = int(liveProgress.Progress / liveProgress.ShardCount)
+	} else {
+		// If the last reclustering run row with progress has the same
+		// reclustering objective as the current run, use its progress.
+		if last.RulesVersion.Equal(lastWithProgress.RulesVersion) &&
+			last.AlgorithmsVersion == lastWithProgress.AlgorithmsVersion &&
+			last.ConfigVersion.Equal(lastWithProgress.ConfigVersion) {
+			// Scale run progress to being from 0 to 1000.
+			runProgress = int(lastWithProgress.Progress / lastWithProgress.ShardCount)
+		}
 	}
 
 	return &ReclusteringProgress{
