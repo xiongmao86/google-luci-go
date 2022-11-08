@@ -88,6 +88,24 @@
       "parentUuid": "abdae31e_0bd9b7c5",
       "revId": "3669625b50e46fd5e10f6fdf8f85992a5d5578d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2df439a_c3616293",
+        "filename": "milo/frontend/resultui/src/components/expandable_entry.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-08T05:57:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c836846_9ada2fc0",
+      "revId": "3669625b50e46fd5e10f6fdf8f85992a5d5578d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
