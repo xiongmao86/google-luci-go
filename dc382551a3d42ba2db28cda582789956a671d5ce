@@ -63,6 +63,30 @@
       },
       "revId": "dc382551a3d42ba2db28cda582789956a671d5ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81f02f1_924f350d",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-08T00:48:29Z",
+      "side": 1,
+      "message": "I didn\u0027t write that piece of code. But for me, it\u0027s reasonable to have hostname populated when it\u0027s actually created. A build doesn\u0027t know which bbHost it runs on until it\u0027s actually been created. In other words, creation flow controls what these relevant fields are (e.g.`Infra.Buildbucket.Hostname`, `Infra.Logdog.Prefix`, `CreatedBy` , etc) and store them into *Datastore*. Even if these fields are populated before, they should still be overridden.",
+      "parentUuid": "19f573d7_095e8692",
+      "range": {
+        "startLine": 766,
+        "startChar": 3,
+        "endLine": 766,
+        "endChar": 11
+      },
+      "revId": "dc382551a3d42ba2db28cda582789956a671d5ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
