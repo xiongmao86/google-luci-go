@@ -26,9 +26,6 @@ export interface ExpandableEntryHeaderProps {
   readonly children: JSX.Element;
 }
 
-/**
- * Renders the header of an <ExpandableEntry />.
- */
 export function ExpandableEntryHeader({ children }: ExpandableEntryHeaderProps) {
   const expanded = useContext(ExpandedContext);
 
@@ -62,10 +59,6 @@ export interface ExpandableEntryBodyProps {
   readonly children: JSX.Element;
 }
 
-/**
- * Renders the body of an <ExpandableEntry />.
- * The content is hidden when the entry is collapsed.
- */
 export function ExpandableEntryBody({ ruler, children }: ExpandableEntryBodyProps) {
   const expanded = useContext(ExpandedContext);
   ruler = ruler || 'visible';
@@ -95,10 +88,6 @@ export function ExpandableEntryBody({ ruler, children }: ExpandableEntryBodyProp
 export interface ExpandableEntryProps {
   readonly expanded: boolean;
   readonly onToggle: (expand: boolean) => void;
-  /**
-   * The first child should be an <ExpandableEntryHeader />.
-   * The second child should be an <ExpandableEntryBody />.
-   */
   readonly children: [JSX.Element, JSX.Element];
 }
 
