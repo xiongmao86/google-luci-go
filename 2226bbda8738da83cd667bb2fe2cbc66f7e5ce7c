@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd81899_62215d4c",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-08T00:06:06Z",
+      "side": 1,
+      "message": "As this function is for querying change, I think we can move the check \"len(res.Changes)\" to the callsite (GetChange function) instead.",
+      "range": {
+        "startLine": 73,
+        "startChar": 3,
+        "endLine": 74,
+        "endChar": 12
+      },
+      "revId": "2226bbda8738da83cd667bb2fe2cbc66f7e5ce7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf3f56d_a273c0b0",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-08T00:06:06Z",
+      "side": 1,
+      "message": "Probably change this to queryChange?",
+      "range": {
+        "startLine": 75,
+        "startChar": 17,
+        "endLine": 75,
+        "endChar": 26
+      },
+      "revId": "2226bbda8738da83cd667bb2fe2cbc66f7e5ce7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90918ab2_0d14e11e",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-08T00:06:06Z",
+      "side": 1,
+      "message": "In theory, there are cases that multiple reverts for the same CL (I\u0027ve seen some myself).",
+      "range": {
+        "startLine": 117,
+        "startChar": 17,
+        "endLine": 118,
+        "endChar": 12
+      },
+      "revId": "2226bbda8738da83cd667bb2fe2cbc66f7e5ce7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
