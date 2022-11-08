@@ -31,6 +31,7 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/flag/stringmapflag"
 	"go.chromium.org/luci/common/logging"
 	job "go.chromium.org/luci/led/job"
 )
@@ -177,4 +178,15 @@ func pingHost(host string) error {
 		return errors.Reason("%q: bad status %d", host, rsp.StatusCode).Err()
 	}
 	return nil
+}
+
+func processExperiments(experiments stringmapflag.Value) (map[string]bool, error) {
+	processed := make(map[string]bool, len(experiments))
+	for k, v := range experiments {
+		if v != "true" && v != "false" {
+			return nil, errors.Reason("bad -experiment %s=...: the value should be `true` or `false`, got %q", k, v).Err()
+		}
+		processed[k] = v == "true"
+	}
+	return processed, nil
 }
