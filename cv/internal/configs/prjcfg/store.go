@@ -19,12 +19,14 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
+	"net/url"
 	"sort"
 	"strings"
 	"time"
 
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -33,6 +35,7 @@ import (
 )
 
 const projectConfigKind string = "ProjectConfig"
+const projectConfigGroupKind string = "ProjectConfigGroup"
 
 // schemaVersion is the current DS schema version.
 //
@@ -270,4 +273,36 @@ func putConfigGroups(ctx context.Context, cfg *cfgpb.Config, project, hash strin
 		return errors.Annotate(err, "failed to put ConfigGroups").Tag(transient.Tag).Err()
 	}
 	return nil
+}
+
+// GetAllGerritHosts returns a map of the Gerrit hosts watched
+// by each LUCI project.
+func GetAllGerritHosts(ctx context.Context) (map[string]stringset.Set, error) {
+	cgs := []*ConfigGroup{}
+	if err := datastore.GetAll(ctx, datastore.NewQuery(projectConfigGroupKind), &cgs); err != nil {
+		return nil, transient.Tag.Apply(err)
+	}
+	ret := make(map[string]stringset.Set, len(cgs))
+	for _, cg := range cgs {
+		for _, repo := range cg.Content.GetGerrit() {
+			rawURL := repo.GetUrl()
+			u, err := url.Parse(rawURL)
+			if err != nil {
+				return nil, errors.Annotate(err, "failed to parse GerritURL %q in %q",
+					rawURL, cg.ID.Name()).Err()
+			}
+			if u.Host == "" {
+				return nil, errors.Reason("empty host in GerritURL %q in %q",
+					rawURL, cg.ID.Name()).Err()
+			}
+
+			hosts, ok := ret[cg.Project.StringID()]
+			if !ok {
+				hosts = stringset.New(2)
+				ret[cg.Project.StringID()] = hosts
+			}
+			hosts.Add(u.Host)
+		}
+	}
+	return ret, nil
 }

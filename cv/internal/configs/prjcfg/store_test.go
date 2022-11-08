@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	"go.chromium.org/luci/cv/internal/cvtesting"
 
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/common/logging"
@@ -168,5 +169,40 @@ func TestPutConfigGroups(t *testing.T) {
 				So(stored.SchemaVersion, ShouldEqual, schemaVersion)
 			})
 		})
+	})
+}
+
+func TestGetAllGerritHosts(t *testing.T) {
+	t.Parallel()
+
+	create := func(ctx context.Context, lPrj string, hosts ...string) error {
+		cgs := []*cfgpb.ConfigGroup{{Name: "group_main"}}
+		for _, host := range hosts {
+			cgs[0].Gerrit = append(cgs[0].Gerrit, &cfgpb.ConfigGroup_Gerrit{
+				Url: "https://" + host,
+				Projects: []*cfgpb.ConfigGroup_Gerrit_Project{
+					{Name: "cr/src1"},
+					{Name: "Cr/src2"},
+				},
+			})
+		}
+		testCfg := &cfgpb.Config{ConfigGroups: cgs}
+		return putConfigGroups(ctx, testCfg, lPrj, computeHash(testCfg))
+	}
+
+	Convey("GetAllHosts works", t, func() {
+		ct := cvtesting.Test{}
+		ctx, cancel := ct.SetUp()
+		defer cancel()
+
+		So(create(ctx, "chromium", "example.com", "example.org"), ShouldBeNil)
+		So(create(ctx, "chrome", "example.net", "example.edu"), ShouldBeNil)
+		hostsByPrj, err := GetAllGerritHosts(ctx)
+		So(err, ShouldBeNil)
+		So(hostsByPrj, ShouldHaveLength, 2)
+		So(hostsByPrj["chromium"].ToSortedSlice(), ShouldResemble,
+			[]string{"example.com", "example.org"})
+		So(hostsByPrj["chrome"].ToSortedSlice(), ShouldResemble,
+			[]string{"example.edu", "example.net"})
 	})
 }
