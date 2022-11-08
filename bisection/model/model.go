@@ -222,6 +222,18 @@ type Suspect struct {
 
 	// Key to the CompileRerunBuild of the parent commit of the suspect, for culprit verification purpose.
 	ParentRerunBuild *datastore.Key `gae:"parent_rerun_build"`
+
+	// Whether LUCI Bisection has created a revert for this suspect
+	IsRevertCreated bool `gae:"is_revert_created"`
+
+	// Time when the revert for the suspect was created
+	RevertCreateTime time.Time `gae:"revert_create_time"`
+
+	// Whether LUCI Bisection has committed a revert for this suspect
+	IsRevertCommitted bool `gae:"is_revert_committed"`
+
+	// Time when the revert for the suspect was bot-committed
+	RevertCommitTime time.Time `gae:"revert_commit_time"`
 }
 
 // CompileHeuristicAnalysis is heuristic analysis for compile failures.
