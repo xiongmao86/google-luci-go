@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc964874_6efbbadd",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-08T21:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afe337b7_cb6884a0",
+      "range": {
+        "startLine": 68,
+        "startChar": 29,
+        "endLine": 68,
+        "endChar": 48
+      },
+      "revId": "e65f79f40949a854ac853c6640955e763f73ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bb0d940_b03b2a65",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc62b67a_5f0ddf24",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-08T21:57:15Z",
+      "side": 1,
+      "message": "ah. removed.\n\nAdded for testing purpose locally. Not a real Prod code.",
+      "parentUuid": "7bb0d940_b03b2a65",
+      "revId": "e65f79f40949a854ac853c6640955e763f73ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f90ae3a_eefa06e6",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-11-08T00:14:16Z",
       "side": 1,
       "message": "Nit: I vaguely remember annotation should start with non capital letter.",
+      "range": {
+        "startLine": 82,
+        "startChar": 31,
+        "endLine": 82,
+        "endChar": 58
+      },
+      "revId": "e65f79f40949a854ac853c6640955e763f73ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e839d89f_4d95fff6",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-08T21:57:15Z",
+      "side": 1,
+      "message": "changed",
+      "parentUuid": "4f90ae3a_eefa06e6",
       "range": {
         "startLine": 82,
         "startChar": 31,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "795e4127_ecece435",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-08T21:57:15Z",
+      "side": 1,
+      "message": "Do you mean why we need `builds_v2` and \"notify-pubsub-go\"? \n\n\"notify-pubsub-go\" is a taskqueue and `builds_v2` is a pubsub topic.\n\nThe old flow is when a build status changes, BB enqueue a task in `notify-pubsub` in Go. On Py side, there is a `notify-pubsub` taskqueue handler where it does some conversion and put a msg into \"builds\" topic. \n\nIn our new flow, \"notify-pubsub-go\" is corresponding to the `notify-pubsub`. And the handler is `PublishBuildsV2Notification` which does the convrsion and put the msg into \"builds_v2\" topic.",
+      "parentUuid": "71f85ef4_bbe005b8",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 35
+      },
+      "revId": "e65f79f40949a854ac853c6640955e763f73ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fc1d59b_9f3b87e4",
         "filename": "buildbucket/appengine/tasks/tasks.go",
         "patchSetId": 3
@@ -100,6 +190,30 @@
       "writtenOn": "2022-11-08T00:14:16Z",
       "side": 1,
       "message": "I don\u0027t think this ID is clear enough. How about \"builds_v2_pubsub\" or something?",
+      "range": {
+        "startLine": 182,
+        "startChar": 14,
+        "endLine": 182,
+        "endChar": 23
+      },
+      "revId": "e65f79f40949a854ac853c6640955e763f73ac28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51000b0d_e91b020b",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-08T21:57:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fc1d59b_9f3b87e4",
       "range": {
         "startLine": 182,
         "startChar": 14,
