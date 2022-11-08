@@ -111,6 +111,30 @@
       },
       "revId": "dc382551a3d42ba2db28cda582789956a671d5ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fc6bb60_15a21c91",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-08T19:31:14Z",
+      "side": 1,
+      "message": "I have a validation in CreateBuild which will reject a CreateBuild request if it has a buildbucket host which is different from the server. And I think that\u0027s enough.\n\nI mean in ScheduleBuild case build generation and creation happen together so I don\u0027t see why we\u0027d get different hostnames?",
+      "parentUuid": "f9024bb6_206967a5",
+      "range": {
+        "startLine": 766,
+        "startChar": 3,
+        "endLine": 766,
+        "endChar": 11
+      },
+      "revId": "dc382551a3d42ba2db28cda582789956a671d5ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
