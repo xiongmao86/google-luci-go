@@ -74,7 +74,7 @@ func Generate(ctx context.Context, in Inputs) (*State, error) {
 	predeclared := starlark.StringDict{
 		// Part of public API of the generator.
 		"fail":       builtins.Fail,
-		"proto":      starlarkproto.ProtoLib()["proto"],
+		"proto":      starlarkproto.ProtoLib(contextProtoCache{})["proto"],
 		"stacktrace": builtins.Stacktrace,
 		"struct":     builtins.Struct,
 		"json":       json.Module,

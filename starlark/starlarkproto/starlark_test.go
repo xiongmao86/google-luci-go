@@ -38,7 +38,7 @@ func TestAllStarlark(t *testing.T) {
 	starlarktest.RunTests(t, starlarktest.Options{
 		TestsDir: "testdata",
 		Predeclared: starlark.StringDict{
-			"proto":  ProtoLib()["proto"],
+			"proto":  ProtoLib(nil)["proto"],
 			"struct": builtins.Struct,
 			"read": starlark.NewBuiltin("read", func(_ *starlark.Thread, fn *starlark.Builtin, args starlark.Tuple, kwargs []starlark.Tuple) (starlark.Value, error) {
 				var path string
