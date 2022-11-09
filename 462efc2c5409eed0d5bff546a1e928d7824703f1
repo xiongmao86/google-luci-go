@@ -16,6 +16,24 @@
       "message": "should the `any` be `unknown`?",
       "revId": "462efc2c5409eed0d5bff546a1e928d7824703f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d292a1b5_bc309ae0",
+        "filename": "milo/frontend/resultui/src/libs/test_utils/sinon.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-09T03:23:48Z",
+      "side": 1,
+      "message": "`unknown` will break type inference.\nI think this is a very legit use case of `any`.\n`T extends (...args: any) \u003d\u003e any` means that `T` needs to be stricter than (or at least as strict as) `(...args: any) \u003d\u003e any`.\nSo\n1. `any` is the only valid choice here. As anything else will limit the potential use case of this function, and\n2. in practice, we don\u0027t need to interact with `any` at all when using this function.",
+      "parentUuid": "89d09740_8e969e26",
+      "revId": "462efc2c5409eed0d5bff546a1e928d7824703f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
