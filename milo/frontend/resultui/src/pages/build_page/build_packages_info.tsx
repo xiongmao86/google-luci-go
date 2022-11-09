@@ -105,7 +105,7 @@ export function BuildPackagesInfo({ build }: BuildPackagesInfoProps) {
           <table css={{ borderSpacing: '10px 0' }}>
             <tbody>
               {Object.entries(data).map(([dir, ref]) => {
-                if (!ref.cipd.specs.length) {
+                if (!ref.cipd?.specs.length) {
                   return <Fragment key={dir}></Fragment>;
                 }
                 return (

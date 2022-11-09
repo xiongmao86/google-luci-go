@@ -263,7 +263,7 @@ export class OverviewTabElement extends MobxLitElement {
       <table>
         <tr>
           <td>Buildbucket ID:</td>
-          <td><milo-link .link=${getBuildbucketLink(CONFIGS.BUILDBUCKET.HOST, build.id)} target="_blank"></td>
+          <td><milo-link .link=${getBuildbucketLink(CONFIGS.BUILDBUCKET.HOST, build.id)} .target="_blank"></td>
         </tr>
         ${
           build.infra?.swarming
@@ -282,7 +282,7 @@ export class OverviewTabElement extends MobxLitElement {
                 </tr>
                 <tr>
                   <td>Bot:</td>
-                  <td>${botLink ? html`<milo-link .link=${botLink} target="_blank"></milo-link>` : 'N/A'}</td>
+                  <td>${botLink ? html`<milo-link .link=${botLink} .target="_blank"></milo-link>` : 'N/A'}</td>
                 </tr>
                 <tr>
                   <td>Service Account:</td>
@@ -299,10 +299,26 @@ export class OverviewTabElement extends MobxLitElement {
               `
             : ''
         }
-        <tr>
-          <td>Recipe:</td>
-          <td><milo-link .link=${this.build!.recipeLink} target="_blank"></milo-link></td>
-        </tr>
+        ${
+          this.build?.recipeLink
+            ? html`
+                <tr>
+                  <td>Recipe:</td>
+                  <td><milo-link .link=${this.build.recipeLink} .target="_blank"></milo-link></td>
+                </tr>
+              `
+            : ''
+        }
+        ${
+          this.build?.exePayloadLink
+            ? html`
+                <tr>
+                  <td>Exe Payload:</td>
+                  <td><milo-link .link=${this.build?.exePayloadLink} .target="_blank"></milo-link></td>
+                </tr>
+              `
+            : ''
+        }
       </table>
     `;
   }

@@ -21,7 +21,7 @@ import { Instance, SnapshotIn, SnapshotOut, types } from 'mobx-state-tree';
 import { renderMarkdown } from '../libs/markdown_utils';
 import { keepAliveComputed } from '../libs/milo_mobx_utils';
 import { parseProtoDuration } from '../libs/time_utils';
-import { BLAMELIST_PIN_KEY, Build, BuildStatus, GitilesCommit, Log, Step } from '../services/buildbucket';
+import { BLAMELIST_PIN_KEY, Build, BuildStatus, GitilesCommit, Log, Purpose, Step } from '../services/buildbucket';
 import { StringPair } from '../services/common';
 import { Timestamp, TimestampInstance } from './timestamp';
 import { UserConfig, UserConfigInstance } from './user_config';
@@ -307,7 +307,29 @@ export const BuildState = types
       }
       return blamelistPins;
     },
+    get exePayloadLink() {
+      const purposes = self.data.infra?.buildbucket?.agent?.purposes || {};
+      const exePayloadKey = Object.entries(purposes).find(([_, v]) => v === Purpose.EXE_PAYLOAD)?.[0];
+      if (!exePayloadKey) {
+        return null;
+      }
+
+      const exePkg = self.data.infra?.buildbucket?.agent?.output?.resolvedData[exePayloadKey].cipd?.specs[0];
+      if (!exePkg) {
+        return null;
+      }
+
+      return {
+        label: exePkg.package,
+        url: `https://chrome-infra-packages.appspot.com/p/${exePkg.package}/+/${exePkg.version}`,
+      };
+    },
     get recipeLink() {
+      const recipeName = self.data.input?.properties?.['recipe'];
+      if (recipeName === undefined) {
+        return null;
+      }
+
       let csHost = 'source.chromium.org';
       if (self.data.exe.cipdPackage?.includes('internal')) {
         csHost = 'source.corp.google.com';
@@ -317,7 +339,7 @@ export const BuildState = types
       if (self.data.builder.project === 'flutter') {
         csHost = 'cs.opensource.google';
       }
-      const recipeName = self.data.input?.properties?.['recipe'] as string;
+
       return {
         label: recipeName,
         url: `https://${csHost}/search/?${new URLSearchParams([['q', `file:recipes/${recipeName}.py`]]).toString()}`,

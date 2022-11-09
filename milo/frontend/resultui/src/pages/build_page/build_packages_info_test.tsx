@@ -17,6 +17,7 @@ import { expect } from 'chai';
 
 import {
   Build,
+  BuildAgent,
   BuildAgentInputDataRef,
   BuildAgentOutput,
   BuildAgentResolvedDataRef,
@@ -39,9 +40,9 @@ describe('BuildPackagesInfo', () => {
                 } as BuildAgentInputDataRef,
               },
             },
-          },
-        } as Partial<BuildInfraBuildbucket> as BuildInfraBuildbucket,
-      } as Partial<BuildInfra> as BuildInfra,
+          } as Partial<BuildAgent>,
+        } as Partial<BuildInfraBuildbucket>,
+      } as Partial<BuildInfra>,
     } as Partial<Build> as Build;
 
     render(<BuildPackagesInfo build={buildWithoutOutput} />);
@@ -84,10 +85,10 @@ describe('BuildPackagesInfo', () => {
                   cipd: { specs: [{ package: 'output-pkg', version: 'output-ver' }] },
                 } as BuildAgentResolvedDataRef,
               },
-            } as Partial<BuildAgentOutput> as BuildAgentOutput,
-          },
-        } as Partial<BuildInfraBuildbucket> as BuildInfraBuildbucket,
-      } as Partial<BuildInfra> as BuildInfra,
+            } as Partial<BuildAgentOutput>,
+          } as Partial<BuildAgent>,
+        } as Partial<BuildInfraBuildbucket>,
+      } as Partial<BuildInfra>,
     } as Partial<Build> as Build;
 
     render(<BuildPackagesInfo build={buildWithoutOutput} />);
