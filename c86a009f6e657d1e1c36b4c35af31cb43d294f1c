@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "159dcef8_f7573ee4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-09T06:50:43Z",
+      "side": 1,
+      "message": "sorry, haven\u0027t finished yet, will continue tomorrow",
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12bb40d_c890997a",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-09T06:50:43Z",
+      "side": 1,
+      "message": "nit: ]\n\nAnd should it be an open or closed interval?",
+      "range": {
+        "startLine": 190,
+        "startChar": 26,
+        "endLine": 190,
+        "endChar": 27
+      },
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aac1104b_43dd38e9",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-09T06:50:43Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 249,
+        "startChar": 22,
+        "endLine": 249,
+        "endChar": 27
+      },
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71a1a58f_d47e7e02",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-09T06:50:43Z",
+      "side": 1,
+      "message": "nit: should it be progresses?  Is that even a word?",
+      "range": {
+        "startLine": 321,
+        "startChar": 1,
+        "endLine": 321,
+        "endChar": 9
+      },
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

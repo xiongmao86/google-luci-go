@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0599a78_eae758d4",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-09T06:50:43Z",
+      "side": 0,
+      "message": "yay for less config 😊",
+      "revId": "7eae4f0cf197b6384cfcfcd26e24f7749758a6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
