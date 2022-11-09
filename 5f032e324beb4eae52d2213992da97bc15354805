@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85c5550e_3fa436c5",
+        "filename": "bisection/internal/gerrit/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-09T05:02:26Z",
+      "side": 1,
+      "message": "I thought we have the GetReverts function to check if there is a revert has been created for a CL. In which case should we use this function vs the other one?",
+      "revId": "5f032e324beb4eae52d2213992da97bc15354805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9876e2b9_06a86cd7",
+        "filename": "bisection/internal/gerrit/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-09T05:02:26Z",
+      "side": 1,
+      "message": "Just to double check: Should we check both conditions (the tag and the message), or either condition is enough to confirm a revert?",
+      "revId": "5f032e324beb4eae52d2213992da97bc15354805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3152185b_9efe9442",
+        "filename": "bisection/internal/gerrit/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-09T05:02:26Z",
+      "side": 1,
+      "message": "Should we need this? I think this is handled as the default return in line 84? (Except when we cannot get the service account, but do we really expect it to happen?)",
+      "revId": "5f032e324beb4eae52d2213992da97bc15354805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bffc6430_43456dc7",
+        "filename": "bisection/internal/gerrit/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-09T05:02:26Z",
+      "side": 1,
+      "message": "I wonder perhaps we should make a helper function for this. I know we are using the GAE service account to authenticate with Gerrit, but possibly in the future we could switch to use other account (like the project-scope account)... and we don\u0027t want to change in many places.",
+      "revId": "5f032e324beb4eae52d2213992da97bc15354805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb887729_b7ef8bf5",
+        "filename": "bisection/internal/gerrit/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-09T05:02:26Z",
+      "side": 1,
+      "message": "Just double check: In this case should we return (false, err) or (false, nil)? As a change without owner is technically not owned by LUCI Bisection - do we actually care about the error if a change has no owner?",
+      "revId": "5f032e324beb4eae52d2213992da97bc15354805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55a10056_4ce27823",
+        "filename": "bisection/internal/gerrit/utils_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-09T05:02:26Z",
+      "side": 1,
+      "message": "I don\u0027t think we need the \"memory.Use\" part. Same as the one below.",
+      "revId": "5f032e324beb4eae52d2213992da97bc15354805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
