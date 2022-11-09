@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3a9221c_67dc0b55",
+        "filename": "bisection/internal/gerrit/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-09T06:28:24Z",
+      "side": 1,
+      "message": "I think it makes sense to only use `GetReverts`, because after `HasRevert` we still need to call `GetReverts` anyway, so `HasRevert` is not really helpful here.\n\n\u003e  I think the comment might still be there, but then no revert would exist\n\nI such cases, I think the revert still exists, but its status will be set to \"Abandoned\", such as https://chromium-review.googlesource.com/c/chromium/src/+/3998391",
+      "parentUuid": "4c8f192f_d21a4eab",
+      "revId": "5f032e324beb4eae52d2213992da97bc15354805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9876e2b9_06a86cd7",
         "filename": "bisection/internal/gerrit/utils.go",
         "patchSetId": 1
