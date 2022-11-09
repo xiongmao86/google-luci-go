@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba399c49_5de3e431",
+        "filename": "bisection/server/gofindit_bot_server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-09T00:52:48Z",
+      "side": 1,
+      "message": "Maybe this could be renamed to `saveResultToDatastore` or similar? The current name doesn\u0027t sound like the nth section analysis is done.",
+      "range": {
+        "startLine": 172,
+        "startChar": 5,
+        "endLine": 172,
+        "endChar": 28
+      },
+      "revId": "d638f32bbd54412121f4621c945d33f2548a4345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
