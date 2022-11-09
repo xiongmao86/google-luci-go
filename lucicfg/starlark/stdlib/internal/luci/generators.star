@@ -317,7 +317,9 @@ def gen_buildbucket_cfg(ctx):
 
     for bucket in buckets:
         swarming = _buildbucket_builders(bucket)
-        dynamic_builder_template = {} if bucket.props.dynamic else None
+        if swarming == None:
+            print("swarming is generated: %r bucket: %s" % (swarming == None, bucket.props.name))
+        dynamic_builder_template = buildbucket_pb.Bucket.DynamicBuilderTemplate() if bucket.props.dynamic else None
         if dynamic_builder_template != None and swarming != None:
             error("dynamic bucket \"%s\" must not have pre-defined builders" % bucket.props.name, trace = bucket.trace)
         cfg.buckets.append(buildbucket_pb.Bucket(
@@ -328,6 +330,9 @@ def gen_buildbucket_cfg(ctx):
             constraints = _buildbucket_constraints(bucket),
             dynamic_builder_template = dynamic_builder_template,
         ))
+
+    for b in cfg.buckets:
+        print("aftergeneration: %r %r %r %r %r bucket: %s" % (b.constraints == None, b.swarming == None, b.swarming == buildbucket_pb.Swarming(), b.dynamic_builder_template == None, b.dynamic_builder_template == buildbucket_pb.Bucket.DynamicBuilderTemplate(), b.name))
 
 def _buildbucket_check_connections():
     """Ensures all luci.bucket_constraints(...) are connected to one and only one luci.bucket(...)."""
