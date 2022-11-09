@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "5923b1b6cf293b0409437952a82e14b10c3956a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aef9bd0a_17fe5c5f",
+        "filename": "led/ledcli/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-09T01:42:29Z",
+      "side": 1,
+      "message": "use `strings.ToLower(v)` in case users have the habit of using \"True\"?",
+      "range": {
+        "startLine": 186,
+        "startChar": 5,
+        "endLine": 186,
+        "endChar": 6
+      },
+      "revId": "5923b1b6cf293b0409437952a82e14b10c3956a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
