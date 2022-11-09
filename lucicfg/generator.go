@@ -135,6 +135,7 @@ func Generate(ctx context.Context, in Inputs) (*State, error) {
 
 		ThreadModifier: func(th *starlark.Thread) {
 			starlarkproto.SetDefaultLoader(th, ploader)
+			starlarkproto.SetMessageCache(th, &state.protos)
 			if !in.testDisableFailureCollector {
 				failures.Install(th)
 			}
