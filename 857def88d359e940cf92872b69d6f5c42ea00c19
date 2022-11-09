@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e346ed0b_ca4a2d6e",
+        "filename": "examples/reactjs/example_app/src/services/example_service_rtkquery.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-09T05:37:09Z",
+      "side": 0,
+      "message": "what is the rationale for . vs @/store?\n\nI saw other imports which were left in the ./ style (but never ../ style)",
+      "range": {
+        "startLine": 6,
+        "startChar": 30,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "857def88d359e940cf92872b69d6f5c42ea00c19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
