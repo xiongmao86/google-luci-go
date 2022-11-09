@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1af63b7a_8885ea9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2022-11-09T01:05:41Z",
+      "side": 1,
+      "message": "Nit: In the future, to make CLS easier to review, it might be nice to have the license header updates in a separate CL",
+      "revId": "c4ab97b0970b7d8c6b190377957c8572651b911e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
