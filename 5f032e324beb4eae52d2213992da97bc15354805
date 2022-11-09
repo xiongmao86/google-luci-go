@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "915fe0ff_528bafcc",
+        "filename": "bisection/internal/gerrit/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-09T22:29:24Z",
+      "side": 1,
+      "message": "`HasRevert` has been removed.",
+      "parentUuid": "d3a9221c_67dc0b55",
+      "revId": "5f032e324beb4eae52d2213992da97bc15354805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9876e2b9_06a86cd7",
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "I was checking either, but maybe the tag alone would be sufficient. Moot if this function is removed and we just use `GetReverts`.",
       "parentUuid": "9876e2b9_06a86cd7",
+      "revId": "5f032e324beb4eae52d2213992da97bc15354805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547226c5_729be90e",
+        "filename": "bisection/internal/gerrit/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-09T22:29:24Z",
+      "side": 1,
+      "message": "`HasRevert` has been removed.",
+      "parentUuid": "c787e748_6da2f6f7",
       "revId": "5f032e324beb4eae52d2213992da97bc15354805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
