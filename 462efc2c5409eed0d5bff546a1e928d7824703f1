@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89d09740_8e969e26",
+        "filename": "milo/frontend/resultui/src/libs/test_utils/sinon.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-09T02:53:56Z",
+      "side": 1,
+      "message": "should the `any` be `unknown`?",
+      "revId": "462efc2c5409eed0d5bff546a1e928d7824703f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
