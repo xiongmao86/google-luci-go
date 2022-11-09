@@ -21,9 +21,11 @@ import (
 	"path/filepath"
 	"runtime"
 	"sort"
+	"strings"
 	"syscall"
 	"time"
 
+	"go.chromium.org/luci/common/data/sortby"
 	"go.chromium.org/luci/common/errors"
 )
 
@@ -46,6 +48,17 @@ func AbsPath(base *string) error {
 	if err != nil {
 		return errors.Annotate(err, "unable to resolve absolute path").
 			InternalReason("base(%q)", *base).Err()
+	}
+	*base = v
+	return nil
+}
+
+// EvalSymlinks is a convenience wrapper around filepath.EvalSymlinks that
+// accepts a string pointer, base, and updates it on successful resolution.
+func EvalSymlinks(base *string) error {
+	v, err := filepath.EvalSymlinks(*base)
+	if err != nil {
+		return errors.Annotate(err, "unable to resolve symlinks for %q", *base).Err()
 	}
 	*base = v
 	return nil
@@ -446,4 +459,82 @@ func IsDir(path string) (bool, error) {
 // reserved to the root user.
 func GetFreeSpace(path string) (uint64, error) {
 	return getFreeSpace(path)
+}
+
+// GetCommonAncestor returns the smallest lexically-valid path which is the
+// ancestor of all provided paths.
+//
+// All paths here are converted to absolute paths without symlinks before
+// calculating the ancestor, and the returned path will also be an absolute
+// path. Note that this relies on EvalSymlinks to 'canonicalize' the path on
+// Windows... but this is effectively an undocumented side-effect. There is
+// actually no proper way to do this on Windows, given the way that drive
+// mapping can work, but this should be good-enough for almost all use cases.
+//
+// If a given path points to a file, it's containing directory will be
+// considered instead (i.e. GetCommonAncestor("a/b.ext") will return the
+// absolute path of "a").
+//
+// `rootSentinels` is a list of sub paths to look for to stop walking up the
+// directory hierarchy. A typical value would be something like
+// []string{".git"}.
+//
+// Returns an error if one of the provided paths does not exist.
+func GetCommonAncestor(paths []string, rootSentinels []string) (string, error) {
+	cleanPaths := make([]string, len(paths))
+
+	for i, path := range paths {
+		if err := AbsPath(&path); err != nil {
+			return "", err
+		}
+		if err := EvalSymlinks(&path); err != nil {
+			return "", err
+		}
+		fi, err := os.Stat(path)
+		if err != nil {
+			return "", err
+		}
+		if !fi.IsDir() {
+			path = filepath.Dir(path)
+			fi2, err := os.Stat(path)
+			if err != nil {
+				return "", err
+			}
+			if !fi2.IsDir() {
+				return "", errors.Annotate(err, "path %q could not be resolved to parent dir", path).Err()
+			}
+		}
+		// appending PathSeparator should allow substring prefix matching to be
+		// accurate when dealing with e.g. ("a/b", "a/baboon")
+		cleanPaths[i] = path + string(os.PathSeparator)
+	}
+
+	// sort by length and then alphabetically
+	sort.Slice(cleanPaths, sortby.Chain{
+		func(i, j int) bool { return len(cleanPaths[i]) < len(cleanPaths[j]) },
+		func(i, j int) bool { return cleanPaths[i] < cleanPaths[j] },
+	}.Use)
+
+	candidate := cleanPaths[0]
+outer:
+	for {
+		for _, otherPath := range cleanPaths[1:] {
+			if !strings.HasPrefix(otherPath, candidate) {
+				newCandidate := filepath.Dir(candidate)
+				if candidate == newCandidate {
+					return "", errors.Reason("hit filesystem root").Err()
+				}
+				for _, sentinel := range rootSentinels {
+					if _, err := os.Stat(filepath.Join(newCandidate, sentinel)); err == nil {
+						return "", errors.Reason("hit root sentinel %q", sentinel).Err()
+					} else if !os.IsNotExist(err) {
+						return "", errors.Annotate(err, "root sentinel %q", sentinel).Err()
+					}
+				}
+				candidate = newCandidate
+				continue outer
+			}
+		}
+		return candidate, nil
+	}
 }
