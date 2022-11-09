@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67a62851_72d8da04",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-09T07:02:35Z",
+      "side": 1,
+      "message": "I guess it wasn\u0027t clear, but with the \u0027[\u0027 I meant the interval is exclusive of the upper bound.",
+      "parentUuid": "d12bb40d_c890997a",
+      "range": {
+        "startLine": 190,
+        "startChar": 26,
+        "endLine": 190,
+        "endChar": 27
+      },
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aac1104b_43dd38e9",
         "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
         "patchSetId": 6
