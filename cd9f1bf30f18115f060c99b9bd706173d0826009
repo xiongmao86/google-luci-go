@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "273d6baf_e59064d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-09T22:57:15Z",
+      "side": 1,
+      "message": "I realized this eats more RAM than I initially assumed since io.read_file caches only *second* read, but proto.from_jsonpb will cache the first read (and we end up with 2 copies of JSON in memory: one in the IO cache, another as cache key in proto cache).\n\nWe either need to use a hash as a key (and spend time hashing megabytes of memory to find its key). Or synchronize proto and IO caches, so they both end up caching the exact same string.",
+      "revId": "cd9f1bf30f18115f060c99b9bd706173d0826009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f9583831_b3876fdd",
         "filename": "starlark/starlarkproto/functions.go",
         "patchSetId": 3
