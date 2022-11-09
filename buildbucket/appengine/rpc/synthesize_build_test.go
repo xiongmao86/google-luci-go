@@ -203,6 +203,13 @@ func TestSynthesizeBuild(t *testing.T) {
 							PayloadPath: "kitchen-checkout",
 						},
 						Buildbucket: &pb.BuildInfra_Buildbucket{
+<<<<<<< HEAD
+							Hostname: "app.appspot.com",
+							ExperimentReasons: map[string]pb.BuildInfra_Buildbucket_ExperimentReason{
+								"luci.non_production": pb.BuildInfra_Buildbucket_EXPERIMENT_REASON_REQUESTED,
+							},
+=======
+>>>>>>> 09af47d6aba002ef3d2f7beeb6d4d5b6bdf69b36
 							Agent: &pb.BuildInfra_Buildbucket_Agent{
 								Input: &pb.BuildInfra_Buildbucket_Agent_Input{},
 								Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
@@ -291,6 +298,7 @@ func TestSynthesizeBuild(t *testing.T) {
 							PayloadPath: "kitchen-checkout",
 						},
 						Buildbucket: &pb.BuildInfra_Buildbucket{
+							Hostname: "app.appspot.com",
 							Agent: &pb.BuildInfra_Buildbucket_Agent{
 								Input: &pb.BuildInfra_Buildbucket_Agent_Input{},
 								Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
