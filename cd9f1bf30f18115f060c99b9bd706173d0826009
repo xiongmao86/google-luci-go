@@ -35,6 +35,52 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e7bbb4_62bb928f",
+        "filename": "lucicfg/protos.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-09T23:29:59Z",
+      "side": 1,
+      "message": "is this a namespace thing?",
+      "range": {
+        "startLine": 200,
+        "startChar": 1,
+        "endLine": 200,
+        "endChar": 6
+      },
+      "revId": "cd9f1bf30f18115f060c99b9bd706173d0826009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf17679_bb290401",
+        "filename": "lucicfg/protos.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-09T23:29:59Z",
+      "side": 1,
+      "message": "assert msg is frozen?",
+      "range": {
+        "startLine": 211,
+        "startChar": 69,
+        "endLine": 211,
+        "endChar": 72
+      },
+      "revId": "cd9f1bf30f18115f060c99b9bd706173d0826009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f9583831_b3876fdd",
@@ -48,6 +94,30 @@
       "writtenOn": "2022-11-09T21:47:52Z",
       "side": 1,
       "message": "I didn\u0027t want to change the signature of these functions, but also didn\u0027t want to introduce any unnecessary copying.\n\nThe problem with their signature is that they take `[]byte`. But we need `string` for the cache key. And we actually do have `string` on Starlark interpreter level.\n\nI decided to keep the cache on the interpreter level and don\u0027t touch these native functions at all. They aren\u0027t used much anyway.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 9
+      },
+      "revId": "cd9f1bf30f18115f060c99b9bd706173d0826009",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a08dcfad_524a6a5b",
+        "filename": "starlark/starlarkproto/functions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-09T23:29:59Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "f9583831_b3876fdd",
       "range": {
         "startLine": 82,
         "startChar": 0,
