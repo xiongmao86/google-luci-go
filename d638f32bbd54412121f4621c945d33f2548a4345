@@ -22,6 +22,30 @@
       },
       "revId": "d638f32bbd54412121f4621c945d33f2548a4345",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca852408_4ad472fc",
+        "filename": "bisection/server/gofindit_bot_server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-09T02:05:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba399c49_5de3e431",
+      "range": {
+        "startLine": 172,
+        "startChar": 5,
+        "endLine": 172,
+        "endChar": 28
+      },
+      "revId": "d638f32bbd54412121f4621c945d33f2548a4345",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
