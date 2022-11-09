@@ -155,8 +155,9 @@ export interface TestPresentationConfig {
 
 export interface BuildInput {
   readonly properties?: {
-    [TEST_PRESENTATION_KEY]?: TestPresentationConfig;
-    [key: string]: unknown;
+    readonly [TEST_PRESENTATION_KEY]?: TestPresentationConfig;
+    readonly recipe?: string;
+    readonly [key: string]: unknown;
   };
   readonly gitilesCommit?: GitilesCommit;
   readonly gerritChanges?: GerritChange[];
@@ -218,9 +219,18 @@ export interface BuildInfraBuildbucket {
   readonly agent?: BuildAgent;
 }
 
+export const enum Purpose {
+  UNSPECIFIED = 'PURPOSE_UNSPECIFIED',
+  EXE_PAYLOAD = 'PURPOSE_EXE_PAYLOAD',
+  BBAGENT_UTILITY = 'PURPOSE_BBAGENT_UTILITY',
+}
+
 export interface BuildAgent {
   readonly input: BuildAgentInput;
   readonly output?: BuildAgentOutput;
+  readonly purposes: {
+    readonly [key: string]: Purpose;
+  };
 }
 
 export interface BuildAgentInput {
@@ -241,7 +251,7 @@ export interface BuildAgentOutput {
 }
 
 export interface BuildAgentResolvedDataRef {
-  readonly cipd: Cipd;
+  readonly cipd?: Cipd;
 }
 
 export interface Cipd {
