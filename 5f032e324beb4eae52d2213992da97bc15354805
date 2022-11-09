@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4c8f192f_d21a4eab",
+        "filename": "bisection/internal/gerrit/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-09T05:47:32Z",
+      "side": 1,
+      "message": "My plan was to look through the comments to see if there was a revert, then call `GetReverts` is `HasRevert` was true. However, I am now thinking we could just use `GetReverts`, in the case a revert is created, but then deleted. I think the comment might still be there, but then no revert would exist. What do you think?",
+      "parentUuid": "85c5550e_3fa436c5",
+      "revId": "5f032e324beb4eae52d2213992da97bc15354805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9876e2b9_06a86cd7",
         "filename": "bisection/internal/gerrit/utils.go",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2022-11-09T05:02:26Z",
       "side": 1,
       "message": "Just to double check: Should we check both conditions (the tag and the message), or either condition is enough to confirm a revert?",
+      "revId": "5f032e324beb4eae52d2213992da97bc15354805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c787e748_6da2f6f7",
+        "filename": "bisection/internal/gerrit/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-09T05:47:32Z",
+      "side": 1,
+      "message": "I was checking either, but maybe the tag alone would be sufficient. Moot if this function is removed and we just use `GetReverts`.",
+      "parentUuid": "9876e2b9_06a86cd7",
       "revId": "5f032e324beb4eae52d2213992da97bc15354805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "279d09c8_2b8c83ef",
+        "filename": "bisection/internal/gerrit/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-09T05:47:32Z",
+      "side": 1,
+      "message": "It is handled by line 84, I just had the trivial case in my head I guess. Happy to remove it - done.",
+      "parentUuid": "3152185b_9efe9442",
+      "revId": "5f032e324beb4eae52d2213992da97bc15354805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bffc6430_43456dc7",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-11-09T05:02:26Z",
       "side": 1,
       "message": "I wonder perhaps we should make a helper function for this. I know we are using the GAE service account to authenticate with Gerrit, but possibly in the future we could switch to use other account (like the project-scope account)... and we don\u0027t want to change in many places.",
+      "revId": "5f032e324beb4eae52d2213992da97bc15354805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbcba65b_d98d98d7",
+        "filename": "bisection/internal/gerrit/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-09T05:47:32Z",
+      "side": 1,
+      "message": "Done - added `getGerritEmailAccount`.",
+      "parentUuid": "bffc6430_43456dc7",
       "revId": "5f032e324beb4eae52d2213992da97bc15354805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1328e9a3_3f555fb3",
+        "filename": "bisection/internal/gerrit/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-09T05:47:32Z",
+      "side": 1,
+      "message": "Fair point. I am not expecting a change without an owner, but yes, we don\u0027t really care if that somehow happens.\n\nDone, updated to return `false, nil`",
+      "parentUuid": "bb887729_b7ef8bf5",
+      "revId": "5f032e324beb4eae52d2213992da97bc15354805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55a10056_4ce27823",
@@ -99,6 +189,24 @@
       "writtenOn": "2022-11-09T05:02:26Z",
       "side": 1,
       "message": "I don\u0027t think we need the \"memory.Use\" part. Same as the one below.",
+      "revId": "5f032e324beb4eae52d2213992da97bc15354805",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c838e9f4_2fe8e0af",
+        "filename": "bisection/internal/gerrit/utils_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-09T05:47:32Z",
+      "side": 1,
+      "message": "It\u0027s necessary if there will be a call to `info.ServiceAccount`, I believe. I get an error running the tests otherwise.",
+      "parentUuid": "55a10056_4ce27823",
       "revId": "5f032e324beb4eae52d2213992da97bc15354805",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
