@@ -28,6 +28,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/lhttp"
 	"go.chromium.org/luci/config/validation"
+	"go.chromium.org/luci/server/auth/service/protocol"
 )
 
 // ipAllowlistNameRE is the regular expression for IP Allowlist Names.
@@ -120,6 +121,25 @@ func validateOAuth(ctx *validation.Context, configSet, path string, content []by
 		}
 	}
 
+	return nil
+}
+
+func validateSecurityCfg(ctx *validation.Context, configSet, path string, content []byte) error {
+	cfg := protocol.SecurityConfig{}
+
+	if err := prototext.Unmarshal(content, &cfg); err != nil {
+		ctx.Error(err)
+		return nil
+	}
+
+	ctx.SetFile(path)
+	for _, re := range cfg.GetInternalServiceRegexp() {
+		if _, err := regexp.Compile(fmt.Sprintf("^%s$", re)); err != nil {
+			ctx.Error(err)
+			return nil
+		}
+	}
+	
 	return nil
 }
 
