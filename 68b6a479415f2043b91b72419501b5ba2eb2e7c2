@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ceea851e_ec71cd4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-11-10T10:10:40Z",
+      "side": 1,
+      "message": "Yeah, I think it is fine to add new field if existing fields are not changed.",
+      "parentUuid": "6a44090d_476d42f5",
+      "revId": "68b6a479415f2043b91b72419501b5ba2eb2e7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e422642f_5245ee7e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
