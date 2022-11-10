@@ -16,6 +16,24 @@
       "message": "Backend host should be derived from \"backend.Task.Id.Target\" and it should not be buildbucket, right?",
       "revId": "b6bee7c7e1bfc5801baddb3ca50f8eeb0db4e31c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25527a8e_d49f252f",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-10T21:27:28Z",
+      "side": 1,
+      "message": "what about from `buildInfra.Proto.Buildbucket.Hostname` ? https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/build.proto;l\u003d561",
+      "parentUuid": "4de7cf15_45ed029e",
+      "revId": "b6bee7c7e1bfc5801baddb3ca50f8eeb0db4e31c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
