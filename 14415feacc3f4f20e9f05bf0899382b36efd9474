@@ -269,6 +269,30 @@
       },
       "revId": "14415feacc3f4f20e9f05bf0899382b36efd9474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c2e205_97e73a66",
+        "filename": "analysis/internal/bugs/monorail/definition.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-10T02:46:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8fc830f2_1dd825cb",
+      "range": {
+        "startLine": 625,
+        "startChar": 4,
+        "endLine": 625,
+        "endChar": 5
+      },
+      "revId": "14415feacc3f4f20e9f05bf0899382b36efd9474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
