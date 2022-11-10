@@ -537,17 +537,22 @@ func (r *downloadRun) doDownload(ctx context.Context) (rerr error) {
 	logger.Infof("finished files copy of %d, took %s", len(dups), time.Since(start))
 
 	if dsj := r.dumpJSON; dsj != "" {
+		var coldSize, hotSize int64
 		cold := make([]int64, 0, len(to))
 		for d := range to {
 			cold = append(cold, d.Size)
+			coldSize += d.Size
 		}
 		hot := make([]int64, 0, len(outputs)-len(to))
 		for _, output := range outputs {
 			d := output.Digest
 			if _, ok := to[d]; !ok {
 				hot = append(hot, d.Size)
+				hotSize += d.Size
 			}
 		}
+		logger.Infof("download stats: hot files %d, size %d; cold files %d, size %d.",
+			len(hot), hotSize, len(cold), coldSize)
 
 		if err := writeStats(dsj, hot, cold); err != nil {
 			return errors.Annotate(err, "failed to write stats json").Err()
