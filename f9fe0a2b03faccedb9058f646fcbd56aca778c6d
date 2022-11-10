@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e812ec19_a688be80",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-10T06:41:58Z",
+      "side": 1,
+      "message": "Oh, actually I didn\u0027t notice the changes are returned in order, so it should be OK.",
+      "parentUuid": "e7fcb5bb_f538bd7d",
+      "revId": "f9fe0a2b03faccedb9058f646fcbd56aca778c6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c82f7fa_47dc9859",
