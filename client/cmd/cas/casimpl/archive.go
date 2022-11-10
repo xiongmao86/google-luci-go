@@ -168,19 +168,24 @@ func (c *archiveRun) doArchive(ctx context.Context) error {
 	}
 
 	if dsj := c.dumpJSON; dsj != "" {
+		var uploadedSize, notUploadedSize int64
 		uploaded := make([]int64, len(uploadedDigests))
 		uploadedSet := make(map[digest.Digest]struct{})
 		for i, d := range uploadedDigests {
 			uploaded[i] = d.Size
 			uploadedSet[d] = struct{}{}
+			uploadedSize += d.Size
 		}
 
 		notUploaded := make([]int64, 0, len(entries)-len(uploadedDigests))
 		for _, e := range entries {
 			if _, ok := uploadedSet[e.Digest]; !ok {
 				notUploaded = append(notUploaded, e.Digest.Size)
+				notUploadedSize += e.Digest.Size
 			}
 		}
+		logging.Infof(ctx, "archive stats: uploaded files %d, size %d; not uploaded files %d, size %d",
+			len(uploaded), uploadedSize, len(notUploaded), notUploadedSize)
 
 		if err := writeStats(dsj, notUploaded, uploaded); err != nil {
 			return errors.Annotate(err, "failed to write json file").Err()
