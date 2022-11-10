@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46d7cff0_e55afebe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-10T23:33:20Z",
+      "side": 1,
+      "message": "update it how?",
+      "parentUuid": "f48c4fbf_33f18072",
+      "revId": "566b3720ca68a6b47b7a7984715c1edc5bbe0a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b86c89e8_2a5db7ea",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-11-10T23:26:25Z",
       "side": 1,
       "message": "\"swarming://\" should be removed",
+      "range": {
+        "startLine": 52,
+        "startChar": 43,
+        "endLine": 52,
+        "endChar": 54
+      },
+      "revId": "566b3720ca68a6b47b7a7984715c1edc5bbe0a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de02f214_f935111a",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-10T23:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b86c89e8_2a5db7ea",
       "range": {
         "startLine": 52,
         "startChar": 43,
