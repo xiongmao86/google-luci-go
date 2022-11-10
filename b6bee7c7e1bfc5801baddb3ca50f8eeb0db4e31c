@@ -52,6 +52,24 @@
       "parentUuid": "25527a8e_d49f252f",
       "revId": "b6bee7c7e1bfc5801baddb3ca50f8eeb0db4e31c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcf68898_c1d74f38",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-10T21:39:07Z",
+      "side": 1,
+      "message": "this hostname is for when we create the `prpc.Client`. L108- L113",
+      "parentUuid": "96904cf5_e058ef92",
+      "revId": "b6bee7c7e1bfc5801baddb3ca50f8eeb0db4e31c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
