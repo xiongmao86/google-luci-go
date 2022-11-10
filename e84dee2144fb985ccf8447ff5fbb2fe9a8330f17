@@ -16,6 +16,98 @@
       "message": "ping of friendliness",
       "revId": "e84dee2144fb985ccf8447ff5fbb2fe9a8330f17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d266766_e2a98df6",
+        "filename": "common/system/commands/commands.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-10T18:45:15Z",
+      "side": 1,
+      "message": "nit: I think a more canonical name for this kind of package is \"shell\". Because it is quoting for a shell. E.g. in python it is \"shlex\". Numerous third party Go packages also all named similar (e.g. https://github.com/kballard/go-shellquote).\n\nWe\u0027ll have \"shell.QuoteUnix\", which looks nice.",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "e84dee2144fb985ccf8447ff5fbb2fe9a8330f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b45314_80741bed",
+        "filename": "common/system/commands/commands.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-10T18:45:15Z",
+      "side": 1,
+      "message": "but the function takes an array of strings...",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 58
+      },
+      "revId": "e84dee2144fb985ccf8447ff5fbb2fe9a8330f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "244f12e1_85fa9a94",
+        "filename": "common/system/commands/commands.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-10T18:45:15Z",
+      "side": 1,
+      "message": "It needs a test case though.",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "e84dee2144fb985ccf8447ff5fbb2fe9a8330f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a36360ca_6ec38892",
+        "filename": "common/system/commands/commands.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-10T18:45:15Z",
+      "side": 1,
+      "message": "This seems wrong, it enumerates bytes of an UTF8-encoded rune and inserts stuff between them. This generally produced invalid UTF8. Are you 100% sure no individual byte of an UTF8-encoded rune can be \u0027\"\u0027, \u0027`\u0027, \u0027$\u0027, \u0027\\\\\u0027? I\u0027m not...",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "e84dee2144fb985ccf8447ff5fbb2fe9a8330f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
