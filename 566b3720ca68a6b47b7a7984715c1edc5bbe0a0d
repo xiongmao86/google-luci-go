@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48c4fbf_33f18072",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-10T23:26:25Z",
+      "side": 1,
+      "message": "Could you also update the comment of [RunTaskRequest.target](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/backend.proto;l\u003d80;drc\u003d6c5fb45033c7b71497d0f4f322eccdc6c143cddb)?",
+      "revId": "566b3720ca68a6b47b7a7984715c1edc5bbe0a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86c89e8_2a5db7ea",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-10T23:26:25Z",
+      "side": 1,
+      "message": "\"swarming://\" should be removed",
+      "range": {
+        "startLine": 52,
+        "startChar": 43,
+        "endLine": 52,
+        "endChar": 54
+      },
+      "revId": "566b3720ca68a6b47b7a7984715c1edc5bbe0a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
