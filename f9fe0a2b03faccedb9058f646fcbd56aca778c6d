@@ -57,6 +57,30 @@
       },
       "revId": "f9fe0a2b03faccedb9058f646fcbd56aca778c6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce53c94_78b7b6e8",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-10T21:53:57Z",
+      "side": 1,
+      "message": "I am expecting all of them to be pure reverts. But I figured we might as well check before we try to commit a change, especially given the few commits we are expecting to attempt per day and this call should be relatively inexpensive.\n\nIn the unexpected case a commit is not a pure revert, we can add a comment to the revert instead.",
+      "parentUuid": "0c82f7fa_47dc9859",
+      "range": {
+        "startLine": 219,
+        "startChar": 20,
+        "endLine": 219,
+        "endChar": 32
+      },
+      "revId": "f9fe0a2b03faccedb9058f646fcbd56aca778c6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
