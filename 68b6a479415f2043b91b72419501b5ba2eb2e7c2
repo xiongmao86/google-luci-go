@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a44090d_476d42f5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1289177
+      },
+      "writtenOn": "2022-11-10T10:02:59Z",
+      "side": 1,
+      "message": "It is a great idea. Is there a risk of breaking existing stats Json readers if I add new fields to the Json file， though I thin the risk is pretty low.",
+      "parentUuid": "151b6478_32c15779",
+      "revId": "68b6a479415f2043b91b72419501b5ba2eb2e7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e422642f_5245ee7e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2022-11-10T09:25:14Z",
       "side": 1,
       "message": "add \u0027b/\u0027 prefix here.",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 14
+      },
+      "revId": "68b6a479415f2043b91b72419501b5ba2eb2e7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa115c57_aaef5d11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1289177
+      },
+      "writtenOn": "2022-11-10T10:02:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e422642f_5245ee7e",
       "range": {
         "startLine": 14,
         "startChar": 5,
