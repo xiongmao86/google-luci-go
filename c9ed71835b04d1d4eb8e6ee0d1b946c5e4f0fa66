@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "245f0daf_125d8ee0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-10T05:56:54Z",
+      "side": 1,
+      "message": "Added the `Status` field in `GetRelatedChangesResponse_ChangeAndCommit` - this will let LUCI Bisection look for dependencies, and check if any of the dependencies have been merged.",
+      "revId": "c9ed71835b04d1d4eb8e6ee0d1b946c5e4f0fa66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
