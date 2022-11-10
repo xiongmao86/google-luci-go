@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de7cf15_45ed029e",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-10T19:57:38Z",
+      "side": 1,
+      "message": "Backend host should be derived from \"backend.Task.Id.Target\" and it should not be buildbucket, right?",
+      "revId": "b6bee7c7e1bfc5801baddb3ca50f8eeb0db4e31c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
