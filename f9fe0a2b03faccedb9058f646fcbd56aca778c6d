@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7fcb5bb_f538bd7d",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-10T06:38:41Z",
+      "side": 1,
+      "message": "Do relatedChanges contain both upstream and downstream changes (i.e. both changes which depend on this CL and changes which this CL depends on)? I think we only care about the downstream changes, not the upstream ones.\n\nEdit: Actually it seems to return both https://screenshot.googleplex.com/3LeFtS2Css43Pq3, so we may want to care about the downstream only.",
+      "revId": "f9fe0a2b03faccedb9058f646fcbd56aca778c6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c82f7fa_47dc9859",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-10T06:38:41Z",
+      "side": 1,
+      "message": "Is there a case that a revert is not pure? We only commit reverts created by LUCI Bisection, which I think are always pure?",
+      "range": {
+        "startLine": 219,
+        "startChar": 20,
+        "endLine": 219,
+        "endChar": 32
+      },
+      "revId": "f9fe0a2b03faccedb9058f646fcbd56aca778c6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
