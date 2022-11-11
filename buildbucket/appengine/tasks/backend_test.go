@@ -18,14 +18,20 @@ import (
 	"context"
 	"testing"
 
+	"github.com/golang/mock/gomock"
+
+	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/tq"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/config"
+	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
 
 	. "github.com/smartystreets/goconvey/convey"
-
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
@@ -33,7 +39,18 @@ func TestBackendTask(t *testing.T) {
 	t.Parallel()
 
 	Convey("assert createBackendTask", t, func() {
-		ctx := memory.Use(context.Background())
+		ctl := gomock.NewController(t)
+		defer ctl.Finish()
+		mc := NewMockedClient(context.Background(), ctl)
+		now := testclock.TestRecentTimeUTC
+		ctx, _ := testclock.UseTime(context.Background(), now)
+		ctx = context.WithValue(ctx, MockTaskBackendClientKey{}, mc)
+		ctx = memory.UseWithAppID(ctx, "dev~app-id")
+		ctx = txndefer.FilterRDS(ctx)
+		ctx = metrics.WithServiceInfo(ctx, "svc", "job", "ins")
+		datastore.GetTestable(ctx).AutoIndex(true)
+		datastore.GetTestable(ctx).Consistent(true)
+		ctx, _ = tq.TestingContext(ctx, nil)
 
 		build := &model.Build{
 			ID: 1,
@@ -63,9 +80,32 @@ func TestBackendTask(t *testing.T) {
 				},
 			},
 		}
-
 		So(datastore.Put(ctx, build, infra), ShouldBeNil)
-		err := CreateBackendTask(ctx, 1)
-		So(err, ShouldErrLike, "Method not implemented")
+
+		Convey("global settings not defined", func() {
+			err := CreateBackendTask(ctx, 1)
+			So(err, ShouldErrLike, "could not get global settings config")
+		})
+
+		Convey("target not in global config", func() {
+			backendSettings := []*pb.BackendSettings{}
+			settingsCfg := &pb.SettingsCfg{Backend: backendSettings}
+			config.SetTestSettingsCfg(ctx, settingsCfg)
+			err := CreateBackendTask(ctx, 1)
+			So(err, ShouldErrLike, "could not find target in global config settings")
+		})
+
+		Convey("target is in global config", func() {
+			backendSettings := []*pb.BackendSettings{}
+			backendSettings = append(backendSettings, &pb.BackendSettings{
+				Target:   "swarming://mytarget",
+				Hostname: "hostname",
+			})
+			settingsCfg := &pb.SettingsCfg{Backend: backendSettings}
+			config.SetTestSettingsCfg(ctx, settingsCfg)
+			err := CreateBackendTask(ctx, 1)
+			So(err, ShouldErrLike, "Method not implemented")
+		})
+
 	})
 }
