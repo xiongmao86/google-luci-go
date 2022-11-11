@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01efdd8a_742ffc49",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-11T23:44:03Z",
+      "side": 1,
+      "message": "It\u0027s up to the caller; but .gclient could be one, .hg, etc. could also be used.",
+      "parentUuid": "0fa2ade3_58b0f092",
+      "revId": "d2f0e5eeb72f74efd331ee7365f9f61cc300007a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04b1a7c3_136b8250",
@@ -87,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fa1fdbe_1267a3b9",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-11T23:44:03Z",
+      "side": 1,
+      "message": "No, this removes all symlinks from the path (i.e. evaluates them). So if you are given a path like a/b/c where b is a symlink \u0027../\u0027, it will return \u0027a/c\u0027.",
+      "parentUuid": "04b1a7c3_136b8250",
+      "revId": "d2f0e5eeb72f74efd331ee7365f9f61cc300007a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1fa71f0_672e04ea",
@@ -100,6 +136,24 @@
       "writtenOn": "2022-11-10T00:42:26Z",
       "side": 1,
       "message": "Is the purpose of this to speed up t he iteration in the next portion of logic?",
+      "revId": "d2f0e5eeb72f74efd331ee7365f9f61cc300007a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7052fee_15bb1196",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-11T23:44:03Z",
+      "side": 1,
+      "message": "There isn\u0027t a reason to NOT sort; clearly the longest path wouldn\u0027t ever be a candidate 😊. So pick the smallest one and walk up.",
+      "parentUuid": "b1fa71f0_672e04ea",
       "revId": "d2f0e5eeb72f74efd331ee7365f9f61cc300007a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
