@@ -157,3 +157,15 @@ message ReclusterChunkState {
   // The last progress value which was reported.
   int64 last_reported_progress = 4;
 }
+
+// Payload of the JoinBuild task.
+message JoinBuild {
+  // Buildbucket build ID, unique per Buildbucket instance.
+  int64 id = 1;
+
+  // Buildbucket host, e.g. "cr-buildbucket.appspot.com".
+  string host = 2;
+
+  // The LUCI Project to which the build belongs.
+  string project = 3;
+}
