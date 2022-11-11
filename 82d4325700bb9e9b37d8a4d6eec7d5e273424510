@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c1b509_4e940afb",
+        "filename": "server/cmd/secret-tool/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-11T00:39:23Z",
+      "side": 1,
+      "message": "yeesh that\u0027s a lot of imports... note that `go run` can run a whole package now, so you could split this into multiple files, in case that was the motivation",
+      "revId": "82d4325700bb9e9b37d8a4d6eec7d5e273424510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484f9ea6_53628e51",
+        "filename": "server/cmd/secret-tool/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-11T00:39:23Z",
+      "side": 1,
+      "message": "\u0027advanced\u0027?",
+      "revId": "82d4325700bb9e9b37d8a4d6eec7d5e273424510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d88018c_4fda01da",
+        "filename": "server/cmd/secret-tool/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-11T00:39:23Z",
+      "side": 1,
+      "message": "so for a password it would prompt for the new password contents?",
+      "range": {
+        "startLine": 196,
+        "startChar": 61,
+        "endLine": 196,
+        "endChar": 72
+      },
+      "revId": "82d4325700bb9e9b37d8a4d6eec7d5e273424510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d3911e_79564573",
+        "filename": "server/cmd/secret-tool/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-11T00:39:23Z",
+      "side": 1,
+      "message": "Will this error out if there is already a rotation happening? (so, two troopers both try to start a new secret rotation at the same time or something)",
+      "range": {
+        "startLine": 201,
+        "startChar": 8,
+        "endLine": 201,
+        "endChar": 14
+      },
+      "revId": "82d4325700bb9e9b37d8a4d6eec7d5e273424510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4c8720d_e3108860",
+        "filename": "server/cmd/secret-tool/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-11T00:39:23Z",
+      "side": 1,
+      "message": "ominous... maybe clarify that the care should be that you need to ensure that the previous rotation is fully completed?",
+      "range": {
+        "startLine": 229,
+        "startChar": 45,
+        "endLine": 230,
+        "endChar": 28
+      },
+      "revId": "82d4325700bb9e9b37d8a4d6eec7d5e273424510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a521cdb_49bdaed5",
+        "filename": "server/cmd/secret-tool/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-11T00:39:23Z",
+      "side": 1,
+      "message": "should still print a message when type mismatch \u0026\u0026 force, I think",
+      "range": {
+        "startLine": 544,
+        "startChar": 31,
+        "endLine": 544,
+        "endChar": 36
+      },
+      "revId": "82d4325700bb9e9b37d8a4d6eec7d5e273424510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b1a15f_87164110",
+        "filename": "server/cmd/secret-tool/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-11T00:39:23Z",
+      "side": 1,
+      "message": "👍\n\nI don\u0027t suppose we can see the user id of who uploaded the secrets to give a hint as to who/what might have started the rotation?",
+      "range": {
+        "startLine": 680,
+        "startChar": 0,
+        "endLine": 680,
+        "endChar": 79
+      },
+      "revId": "82d4325700bb9e9b37d8a4d6eec7d5e273424510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d1d1750_e84ad48e",
+        "filename": "server/encryptedcookies/doc.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-11T00:39:23Z",
+      "side": 1,
+      "message": "IIUC there is now a metric to watch, right?\n\nI guess you could get some instance which can\u0027t report metrics and can\u0027t update the secret either...",
+      "range": {
+        "startLine": 60,
+        "startChar": 18,
+        "endLine": 60,
+        "endChar": 23
+      },
+      "revId": "82d4325700bb9e9b37d8a4d6eec7d5e273424510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
