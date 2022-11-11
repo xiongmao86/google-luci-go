@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8099fa0b_91a38b45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-11T18:21:35Z",
+      "side": 1,
+      "message": "Right,as you mentioned, both service_config proto and Task proto has target in the format like \"swarming://chromium-swarm\", only RunTaskRequest proto has target in the format like \"swarming://chromium-swarm.appspot.com\". I\u0027m just saying the comments about the target field should be consistent in all those protos.",
+      "parentUuid": "0fcd16a3_7d8d66d2",
+      "revId": "566b3720ca68a6b47b7a7984715c1edc5bbe0a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b86c89e8_2a5db7ea",
         "filename": "buildbucket/proto/service_config.proto",
         "patchSetId": 1
