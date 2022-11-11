@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bd3944c_349b3c24",
+        "filename": "common/system/commands/commands.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-11T02:57:45Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "4d266766_e2a98df6",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 16
+      },
+      "revId": "e84dee2144fb985ccf8447ff5fbb2fe9a8330f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60b45314_80741bed",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-10T18:45:15Z",
       "side": 1,
       "message": "but the function takes an array of strings...",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 58
+      },
+      "revId": "e84dee2144fb985ccf8447ff5fbb2fe9a8330f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bac437a_e99078b6",
+        "filename": "common/system/commands/commands.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-11T02:57:45Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "60b45314_80741bed",
       "range": {
         "startLine": 18,
         "startChar": 19,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f19734c_40ebb37c",
+        "filename": "common/system/commands/commands.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-11T02:57:45Z",
+      "side": 1,
+      "message": "I added a quickcheck test case to test this property.",
+      "parentUuid": "244f12e1_85fa9a94",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "e84dee2144fb985ccf8447ff5fbb2fe9a8330f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a36360ca_6ec38892",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-11-10T18:45:15Z",
       "side": 1,
       "message": "This seems wrong, it enumerates bytes of an UTF8-encoded rune and inserts stuff between them. This generally produced invalid UTF8. Are you 100% sure no individual byte of an UTF8-encoded rune can be \u0027\"\u0027, \u0027`\u0027, \u0027$\u0027, \u0027\\\\\u0027? I\u0027m not...",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 30
+      },
+      "revId": "e84dee2144fb985ccf8447ff5fbb2fe9a8330f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0253036_880b3c9d",
+        "filename": "common/system/commands/commands.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-11T02:57:45Z",
+      "side": 1,
+      "message": "UTF-8 is self-synchronizing (https://stackoverflow.com/questions/38488182/why-does-utf-8-waste-so-many-bits). I\u0027m positive that iterating bytewise over a string like this, fishing out special characters to quote and then inserting backslashes to escape them is correct. I added a comment to this affect above the for loop.",
+      "parentUuid": "a36360ca_6ec38892",
       "range": {
         "startLine": 32,
         "startChar": 2,
