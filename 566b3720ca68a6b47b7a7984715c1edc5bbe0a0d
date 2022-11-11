@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fcd16a3_7d8d66d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-11T15:40:27Z",
+      "side": 1,
+      "message": "So I think target is the same still? It\u0027s hostname that loses the \"swarming://\" part.\n\nIn service_config proto we have:\n```\n // Target backend. e.g. \"swarming://chromium-swarm\".\n  string target \u003d 1;\n\n  // hostname for the target backend. e.g. chromium-swarm.appspot.com\n  string hostname \u003d 2;\n```\n\nand in Task proto we have:\n```\n// A unique identifier for tasks.\nmessage TaskID {\n  // Target backend. e.g. \"swarming://chromium-swarm\".\n  string target \u003d 1;\n\n  // An ID unique to the target used to identify this task. e.g. Swarming task\n  // ID.\n  string id \u003d 2;\n}\n```\n\nso I think that in `RunTaskRequest` we still need to keep target as the same, but maybe add in a hostname field? Thoughts?\n\n@iannucci@chromium.org too",
+      "parentUuid": "eff46234_f90fa91c",
+      "revId": "566b3720ca68a6b47b7a7984715c1edc5bbe0a0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b86c89e8_2a5db7ea",
         "filename": "buildbucket/proto/service_config.proto",
         "patchSetId": 1
