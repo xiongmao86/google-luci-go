@@ -15,6 +15,10 @@
 package build
 
 import (
+	"sort"
+
+	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/data/sortby"
 	"go.chromium.org/luci/common/logging"
 )
 
@@ -23,6 +27,7 @@ import (
 // You can obtain/manipulate this with the Step.Modify method.
 type StepView struct {
 	SummaryMarkdown string
+	Tags            map[string][]string
 }
 
 // Start will change the status of this Step from SCHEDULED to STARTED and
@@ -47,13 +52,41 @@ func (s *Step) Start() {
 // This starts the step if it's still SCHEDULED.
 func (s *Step) Modify(cb func(*StepView)) {
 	logSM := ""
+	logTags := []*pb.StringPair{}
 	s.mutate(func() bool {
-		oldView := StepView{s.stepPb.SummaryMarkdown}
-		newView := oldView // shallow copy
-		cb(&newView)
-		if oldView.SummaryMarkdown != newView.SummaryMarkdown {
-			logSM = newView.SummaryMarkdown
-			s.stepPb.SummaryMarkdown = newView.SummaryMarkdown
+		// Creating a deep copy of tags
+		// note: we keep pb.Tags sorted at all times
+		tags := make(map[string][]string, len(s.stepPb.Tags))
+		for _, pair := range s.stepPb.Tags {
+			tags[pair.Key] = append(tags[pair.Key], pair.Value)
+		}
+
+		view := StepView{s.stepPb.SummaryMarkdown, tags}
+		cb(&view)
+
+		// callback w/ tags
+		tagOut := make([]*pb.StringPair, 0, len(view.Tags))
+		for key, vals := range view.Tags {
+			for _, val := range vals {
+				tagOut = append(tagOut, &pb.StringPair{Key: key, Value: val})
+			}
+		}
+		sort.Slice(tagOut, sortby.Chain{
+			func(i, j int) bool { return tagOut[i].Key < tagOut[j].Key },
+			func(i, j int) bool { return tagOut[i].Value < tagOut[j].Value },
+		}.Use)
+
+		sumMkdMod, tagsMod := wasModified(s.stepPb.SummaryMarkdown, tags, &view)
+
+		if sumMkdMod {
+			logSM = view.SummaryMarkdown
+			s.stepPb.SummaryMarkdown = view.SummaryMarkdown
+		}
+		if tagsMod {
+			logTags = tagOut
+			s.stepPb.Tags = tagOut
+		}
+		if sumMkdMod || tagsMod {
 			return true
 		}
 		return false
@@ -61,6 +94,28 @@ func (s *Step) Modify(cb func(*StepView)) {
 	if s.logsink() == nil && len(logSM) > 0 {
 		logging.Debugf(s.ctx, "changed SummaryMarkdown: %s", logSM)
 	}
+	if s.logsink() == nil && len(logTags) > 0 {
+		logging.Debugf(s.ctx, "changed Tags: %s", logTags)
+	}
+}
+
+func wasModified(oldSummaryMarkdown string, oldTags map[string][]string, view *StepView) (sumMkdMod bool, tagsMod bool) {
+	summaryMarkdownModified := false
+	tagsModified := false
+	if oldSummaryMarkdown != view.SummaryMarkdown {
+		summaryMarkdownModified = true
+	}
+	if len(oldTags) != len(view.Tags) {
+		tagsModified = true
+		return summaryMarkdownModified, tagsModified
+	}
+	for key, vals := range view.Tags {
+		if len(vals) != len(oldTags[key]) {
+			tagsModified = true
+			break
+		}
+	}
+	return summaryMarkdownModified, tagsModified
 }
 
 // SetSummaryMarkdown atomically sets the step's SummaryMarkdown field.
@@ -68,4 +123,18 @@ func (s *Step) SetSummaryMarkdown(summaryMarkdown string) {
 	s.Modify(func(v *StepView) {
 		v.SummaryMarkdown = summaryMarkdown
 	})
+}
+
+// SetTags sets the step's tag field by appending the new tag to the existing list.
+func (s *Step) SetTags(key, value string) {
+	if key != "" && value != "" {
+		tags := make(map[string][]string, len(s.stepPb.Tags))
+		for _, pair := range s.stepPb.Tags {
+			tags[pair.Key] = append(tags[pair.Key], pair.Value)
+		}
+		tags[key] = append(tags[key], value)
+		s.Modify(func(v *StepView) {
+			v.Tags = tags
+		})
+	}
 }
