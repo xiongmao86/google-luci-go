@@ -15,15 +15,18 @@
 package filesystem
 
 import (
+	"fmt"
 	"io"
 	"io/ioutil"
 	"os"
 	"path/filepath"
 	"runtime"
 	"sort"
+	"strings"
 	"syscall"
 	"time"
 
+	"go.chromium.org/luci/common/data/sortby"
 	"go.chromium.org/luci/common/errors"
 )
 
@@ -46,6 +49,17 @@ func AbsPath(base *string) error {
 	if err != nil {
 		return errors.Annotate(err, "unable to resolve absolute path").
 			InternalReason("base(%q)", *base).Err()
+	}
+	*base = v
+	return nil
+}
+
+// EvalSymlinks is a convenience wrapper around filepath.EvalSymlinks that
+// accepts a string pointer, base, and updates it on successful resolution.
+func EvalSymlinks(base *string) error {
+	v, err := filepath.EvalSymlinks(*base)
+	if err != nil {
+		return errors.Annotate(err, "unable to resolve symlinks for %q", *base).Err()
 	}
 	*base = v
 	return nil
@@ -446,4 +460,193 @@ func IsDir(path string) (bool, error) {
 // reserved to the root user.
 func GetFreeSpace(path string) (uint64, error) {
 	return getFreeSpace(path)
+}
+
+// ErrCannotDetermineCaseSensitivity is returned from OnCaseSensitiveFS when it
+// cannot determine if a path is case-sensitive or not (i.e. if you give it
+// a path ending with a numeric segment).
+var ErrCannotDetermineCaseSensitivity = errors.New("cannot determine case sensitivity")
+
+// OnCaseSensitiveFS checks if the provided path exists on a case-insensitive
+// filesystem.
+//
+// It does this by changing the case of the last path component, and then
+// comparing the paths with os.SameFile.
+//
+// Note that if this returns true for some path "X/Y/Z", it doesn't imply that it
+// would return true for some path "X/Y" (because X may be case sensitive where
+// X/Y may not be).
+//
+// Returns ErrCannotDetermineCaseSensitivity if the given path cannot be used to
+// determine case sensitivity.
+func OnCaseSensitiveFS(path string) (caseSensitive bool, err error) {
+	base, leaf := filepath.Split(path)
+	fiRegular, err := os.Stat(path)
+	if err != nil {
+		return false, err
+	}
+	tweaked := strings.ToUpper(leaf)
+	if tweaked == leaf {
+		tweaked = strings.ToLower(leaf)
+		if tweaked == leaf {
+			return false, ErrCannotDetermineCaseSensitivity
+		}
+	}
+
+	fiTweaked, err := os.Stat(filepath.Join(base, tweaked))
+	if err != nil {
+		// since we successfully stat'd the non-tweaked file, conclude that either:
+		//   * we are on a case sensitive fs, and `tweaked` does not exist
+		//   * we are on a case sensitive fs, and `tweaked` is something we cannot
+		//     stat (but we know the base file successfully stat'd, so this is
+		//     something distinct, at least).
+		return true, nil
+	}
+
+	// Ok, we could stat both files... so are they the same?
+	return !os.SameFile(fiRegular, fiTweaked), nil
+}
+
+// GetCommonAncestor returns the smallest path which is the ancestor of all
+// provided paths.
+//
+// All paths here are converted to absolute paths without symlinks before
+// calculating the ancestor, and the returned path will also be an absolute
+// path. This function tries work correctly on case-insensitive filesystems,
+// or on filesystems with a mix of case-sensitive and case-insensitive
+// paths... But you can get some wild filesystems out there, so this will
+// probably break on exotic setups. Note that the case of the path you get back
+// will be derived from one of the input paths; this function makes no attempt
+// to "canonicalize" the case of any paths (but may do so accidentally,
+// depending on the operating system).
+//
+// If a given path points to a file, the file's containing directory will be
+// considered instead (i.e. GetCommonAncestor("a/b.ext") will return the
+// absolute path of "a").
+//
+// `rootSentinels` is a list of sub paths to look for to stop walking up the
+// directory hierarchy. A typical value would be something like
+// []string{".git"}.
+//
+// Returns an error if one of the provided paths does not exist.
+func GetCommonAncestor(paths []string, rootSentinels []string) (string, error) {
+	const sep = string(os.PathSeparator)
+
+	cleanPaths := make([][]string, len(paths))
+
+	for i, path := range paths {
+		if err := AbsPath(&path); err != nil {
+			return "", err
+		}
+		fi, err := os.Stat(path)
+		if err != nil {
+			return "", err
+		}
+		if !fi.IsDir() {
+			path = filepath.Dir(path)
+			fi, err := os.Stat(path)
+			if err != nil {
+				return "", err
+			}
+			if !fi.IsDir() {
+				// this SHOULD be impossible, but FUSE exists so... idk.
+				return "", errors.Annotate(err, "path %q could not be resolved to parent dir", path).Err()
+			}
+		}
+		if err := EvalSymlinks(&path); err != nil {
+			return "", err
+		}
+		path += sep
+
+		volume := filepath.VolumeName(path) // windows volume can contain PathSeparator
+		if volume == "" {
+			volume = sep
+		}
+		// at this point volume will look like a UNC root (e.g. \\host\share), D: or /
+
+		path = path[len(volume):]
+		segments := strings.Split(path, sep)
+		if segments[0] == "" {
+			segments = segments[1:]
+		}
+		segments[0] = filepath.Join(volume, segments[0])
+
+		cleanPaths[i] = segments
+	}
+
+	// sort by length and then alphabetically
+	sort.Slice(cleanPaths, sortby.Chain{
+		func(i, j int) bool { return len(cleanPaths[i]) < len(cleanPaths[j]) },
+		func(i, j int) bool {
+			// if we are here, then the paths at i and j have the same length.
+			for segIdx, aSeg := range cleanPaths[i] {
+				bSeg := cleanPaths[j][segIdx]
+				if aSeg < bSeg {
+					return true
+				}
+				if aSeg > bSeg {
+					return false
+				}
+			}
+			return false
+		},
+	}.Use)
+
+	for _, path := range cleanPaths {
+		fmt.Println("CHECKING", path)
+	}
+
+	candidate := cleanPaths[0]
+
+	// keep a copy of the candidate in the user-supplied capitialization.
+	trueCandidate := make([]string, len(candidate))
+	copy(trueCandidate, candidate)
+
+	for i := range candidate {
+		pth := filepath.Join(candidate[:i+1]...)
+		caseSensitive, err := OnCaseSensitiveFS(pth)
+		if err == ErrCannotDetermineCaseSensitivity {
+			continue
+		} else if err != nil {
+			return "", err
+		}
+		if !caseSensitive {
+			for _, cleanPath := range cleanPaths {
+				cleanPath[i] = strings.ToLower(cleanPath[i])
+			}
+		}
+	}
+
+	samePrefix := func(otherPath []string) bool {
+		// recall that candidate _always_ has <= segments to otherPath.
+		for i, segment := range candidate {
+			if segment != otherPath[i] {
+				return false
+			}
+		}
+		return true
+	}
+
+outer:
+	for {
+		for _, otherPath := range cleanPaths[1:] {
+			if !samePrefix(otherPath) {
+				newCandidate := candidate[:len(candidate)-1]
+				if len(newCandidate) == 0 {
+					return "", errors.Reason("hit filesystem root").Err()
+				}
+				for _, sentinel := range rootSentinels {
+					sentinelPath := strings.Join(append(newCandidate, sentinel), sep)
+					if _, err := os.Stat(sentinelPath); err == nil {
+						return "", errors.Reason("hit root sentinel %q", sentinelPath).Err()
+					} else if !os.IsNotExist(err) {
+						return "", errors.Annotate(err, "root sentinel %q", sentinelPath).Err()
+					}
+				}
+				candidate = newCandidate
+				continue outer
+			}
+		}
+		return strings.Join(trueCandidate[:len(candidate)], sep), nil
+	}
 }
