@@ -23,6 +23,8 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 
+	. "go.chromium.org/luci/common/testing/assertions"
+
 	. "github.com/smartystreets/goconvey/convey"
 )
 
@@ -491,4 +493,108 @@ func isGone(path string) bool {
 		return os.IsNotExist(err)
 	}
 	return false
+}
+
+func TestOnCaseSensitiveFS(t *testing.T) {
+	t.Parallel()
+
+	// we create two files and see if they match; we don't want to do this for the
+	// real OnCaseSensitiveFS because it involves write operations, but for the
+	// test it's fine.
+	tdir := t.TempDir()
+	if err := Touch(filepath.Join(tdir, "A"), time.Now(), 0o666); err != nil {
+		t.Error(err)
+	}
+	if err := Touch(filepath.Join(tdir, "a"), time.Now(), 0o666); err != nil {
+		t.Error(err)
+	}
+	big, err := os.Stat(filepath.Join(tdir, "A"))
+	if err != nil {
+		t.Error(err)
+	}
+	small, err := os.Stat(filepath.Join(tdir, "a"))
+	if err != nil {
+		t.Error(err)
+	}
+	fsCaseSensitive := !os.SameFile(big, small)
+
+	Convey(`OnCaseSensitiveFS`, t, func() {
+		if runtime.GOOS != "windows" && runtime.GOOS != "darwin" {
+			Println("skipping test on assumed case sensitive filesystem")
+			return
+		}
+
+		tdir := t.TempDir()
+
+		Convey(`basic`, func() {
+			fname := filepath.Join(tdir, "alphA")
+			So(Touch(fname, time.Now(), 0o666), ShouldBeNil)
+
+			sensitive, err := OnCaseSensitiveFS(fname)
+			So(err, ShouldBeNil)
+			So(sensitive, ShouldEqual, fsCaseSensitive)
+		})
+
+		Convey(`ambiguous`, func() {
+			fname := filepath.Join(tdir, "100")
+			So(Touch(fname, time.Now(), 0o666), ShouldBeNil)
+
+			_, err := OnCaseSensitiveFS(fname)
+			So(err, ShouldErrLike, ErrCannotDetermineCaseSensitivity)
+		})
+	})
+}
+
+func TestGetCommonAncestor(t *testing.T) {
+	t.Parallel()
+
+	testFile := filepath.Join(t.TempDir(), "something")
+	tf, err := os.Create(testFile)
+	if err != nil {
+		t.Error(err)
+	}
+	tf.Close()
+	fsCaseSensitive, err := OnCaseSensitiveFS(testFile)
+	if err != nil {
+		t.Error(err)
+	}
+
+	Convey(`GetCommonAncestor`, t, func() {
+		tdir, err := filepath.EvalSymlinks(t.TempDir())
+		So(err, ShouldBeNil)
+		So(os.MkdirAll(filepath.Join(tdir, "a", "b", "c", "d"), 0o777), ShouldBeNil)
+		if fsCaseSensitive {
+			So(os.MkdirAll(filepath.Join(tdir, "a", "B", "c"), 0o777), ShouldBeNil)
+			So(os.MkdirAll(filepath.Join(tdir, "A", "b", "c", "d"), 0o777), ShouldBeNil)
+		}
+		So(os.MkdirAll(filepath.Join(tdir, "a", "1", "2", "3"), 0o777), ShouldBeNil)
+		So(os.MkdirAll(filepath.Join(tdir, "r", "o", "o", "t"), 0o777), ShouldBeNil)
+
+		So(Touch(filepath.Join(tdir, "a", "B", "c", "something"), time.Now(), 0o666), ShouldBeNil)
+		So(Touch(filepath.Join(tdir, "a", "b", "else"), time.Now(), 0o666), ShouldBeNil)
+
+		common, err := GetCommonAncestor([]string{
+			filepath.Join(tdir, "a", "b", "c", "d"),
+			filepath.Join(tdir, "a", "B", "c", "something"),
+			filepath.Join(tdir, "A", "b", "c", "d"),
+			filepath.Join(tdir, "a", "b", "else"),
+		}, []string{".git"})
+		So(err, ShouldBeNil)
+		if fsCaseSensitive {
+			So(common, ShouldResemble, tdir)
+		} else {
+			So(common, ShouldResemble, filepath.Join(tdir, "a", "b"))
+		}
+
+		common, err = GetCommonAncestor([]string{
+			filepath.VolumeName(tdir) + string(os.PathSeparator),
+			filepath.Join(tdir, "a", "B", "c", "something"),
+			filepath.Join(tdir, "A", "b", "c", "d"),
+			filepath.Join(tdir, "a", "b", "else"),
+		}, []string{".git"})
+		if err == nil {
+			Println("I found", common)
+		}
+		So(err, ShouldErrLike, "hit filesystem root")
+	})
 }
