@@ -33,6 +33,24 @@
       "message": "Removed symlink eval; It was originally there because SOMETIMES",
       "revId": "4bc8bd30a96746b9aa0c6bcda372bc33e1b0f762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71079572_ea2950d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-12T17:38:24Z",
+      "side": 1,
+      "message": "Apparently gerrit only sent half of my message...\n\n\nRemoved symlink eval; It was originally there because SOMETIMES it will canonicalize case, but I suspect it will cause more trouble than it\u0027s worth.",
+      "parentUuid": "65f69b19_4148658a",
+      "revId": "4bc8bd30a96746b9aa0c6bcda372bc33e1b0f762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
