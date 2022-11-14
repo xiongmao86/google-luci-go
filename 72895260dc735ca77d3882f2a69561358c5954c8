@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c1f182_419ec151",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-14T22:37:26Z",
+      "side": 1,
+      "message": "I can take this out; was previously used, now not.",
+      "revId": "72895260dc735ca77d3882f2a69561358c5954c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
