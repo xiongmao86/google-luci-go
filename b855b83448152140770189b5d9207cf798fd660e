@@ -16,6 +16,23 @@
       "message": "ping of friendliness",
       "revId": "b855b83448152140770189b5d9207cf798fd660e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1d1e4e_f2882f53",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-14T20:53:24Z",
+      "side": 1,
+      "message": "fwiw, this lgtm, but this does mean that inputs like `QuoteUnix(\"a\", \"cool\", \"bear\")` will turn into `\"a\" \"cool\" \"bear\"` rather than `a cool bear`. I would mention this in the docstring for QuoteUnix (i.e. that this does not produce \u0027pretty\u0027 outputs)",
+      "revId": "b855b83448152140770189b5d9207cf798fd660e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
