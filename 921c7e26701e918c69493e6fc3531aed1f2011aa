@@ -16,6 +16,23 @@
       "message": "I believe this is all of what needs to be removed of unimplemented TriggeredBy support (right?) Much of the other work I did to prepare for TriggeredBy were proofreading and such.",
       "revId": "921c7e26701e918c69493e6fc3531aed1f2011aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad4f6e3d_9171447e",
+        "filename": "cv/internal/tryjob/storage.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-14T21:47:33Z",
+      "side": 1,
+      "message": "looks like you have a stale infra checkout, can you please update?",
+      "revId": "921c7e26701e918c69493e6fc3531aed1f2011aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
