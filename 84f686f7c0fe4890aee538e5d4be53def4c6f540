@@ -16,6 +16,23 @@
       "message": "I have updated the docs. I hereby request a re-review. I don\u0027t touch LUCI code very frequently.",
       "revId": "84f686f7c0fe4890aee538e5d4be53def4c6f540",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8150bf4_3aeb4c12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-14T23:31:32Z",
+      "side": 1,
+      "message": "still lgtm (should be able to cq+2 whenever you want; we don\u0027t use cr+2 here 😊)",
+      "revId": "84f686f7c0fe4890aee538e5d4be53def4c6f540",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
