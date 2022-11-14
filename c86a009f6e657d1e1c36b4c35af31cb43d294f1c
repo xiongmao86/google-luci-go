@@ -20,6 +20,63 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e57c579_f5339f4e",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-14T07:00:08Z",
+      "side": 1,
+      "message": "optional: I think orchestrate might be a hard to understand term here.  If we replaced orchestrate everywhere here with startAttempt or something similar would that work?  Perhaps even define a struct so we can attempt.start(), attempt.startProject, etc.\n\nI had in mind that orchestrate was some kind of supervising process, similar to the CQ orchestrator",
+      "range": {
+        "startLine": 112,
+        "startChar": 5,
+        "endLine": 112,
+        "endChar": 16
+      },
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cab7ce2_329c6bec",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-14T07:00:08Z",
+      "side": 1,
+      "message": "just a general note, I find this file a bit hard to follow.  There are lots of different concepts (workers, runs, shards, etc) and lots of deeply embedded side effect code.\n\nSince it is doing the job, I\u0027m not sure there is any point changing it, but lifting the side effects higher up and having the data manipulation code be pure would probably improve both the readability and testability of this code.",
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0775a053_a368b189",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-14T07:00:08Z",
+      "side": 1,
+      "message": "doesn\u0027t this mean we might kick off an attempt that only lasts a few seconds?  Does this matter?",
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d12bb40d_c890997a",
         "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
         "patchSetId": 6
@@ -55,6 +112,30 @@
       "side": 1,
       "message": "I guess it wasn\u0027t clear, but with the \u0027[\u0027 I meant the interval is exclusive of the upper bound.",
       "parentUuid": "d12bb40d_c890997a",
+      "range": {
+        "startLine": 190,
+        "startChar": 26,
+        "endLine": 190,
+        "endChar": 27
+      },
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9642dee_93b23818",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-14T07:00:08Z",
+      "side": 1,
+      "message": "Ihave always seen [start, start+count) when representing closed-open intervals, I\u0027ve never seen [ before 😊",
+      "parentUuid": "67a62851_72d8da04",
       "range": {
         "startLine": 190,
         "startChar": 26,
@@ -107,6 +188,46 @@
         "endLine": 321,
         "endChar": 9
       },
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bd4e272_1a6b6682",
+        "filename": "analysis/internal/clustering/reclustering/worker.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-14T07:00:08Z",
+      "side": 1,
+      "message": "interesting turn of phrase :). also below.",
+      "range": {
+        "startLine": 111,
+        "startChar": 31,
+        "endLine": 111,
+        "endChar": 42
+      },
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a62e9b_40ed5ab0",
+        "filename": "analysis/internal/clustering/reclustering/worker.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-14T07:00:08Z",
+      "side": 1,
+      "message": "shouldn\u0027t this level of detail of error codes be checked in shards.UpdateProgress?",
       "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
