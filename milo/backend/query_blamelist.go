@@ -163,8 +163,8 @@ func (s *MiloInternalService) QueryBlamelist(ctx context.Context, req *milopb.Qu
 }
 
 // prepareQueryBlamelistRequest
-//  * validates the request params.
-//  * extracts start startRev from page token or gittles commit.
+//   - validates the request params.
+//   - extracts start startRev from page token or gittles commit.
 func prepareQueryBlamelistRequest(req *milopb.QueryBlamelistRequest) (startRev string, err error) {
 	switch {
 	case req.PageSize < 0:

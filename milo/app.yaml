@@ -34,27 +34,27 @@ vpc_access_connector:
 handlers:
 # Single robots.txt file, must be served under root.
 - url: /robots.txt
-  static_files: static/robots.txt
-  upload: static/robots.txt
+  static_files: frontend/static/robots.txt
+  upload: frontend/static/robots.txt
 
 # Static resources such as css and js files.
 - url: /static
   secure: always
-  static_dir: static
+  static_dir: frontend/static
 
-# ResultUI frontend routes.
+# SPA frontend routes.
 - url: /ui/(login|search|(inv|p|b|artifact|test)/.*)
   secure: always
-  static_files: resultui/index.html
-  upload: resultui/index.html
+  static_files: ui-out/index.html
+  upload: ui-out/index.html
   # The resources are cached by the service worker. Don't serve the old content
   # when the service worker tries to fetch a new version.
   expiration: 0s
 
-# Immutable ResultUI static resources.
+# Immutable SPA static resources.
 - url: /ui/immutable
   secure: always
-  static_dir: resultui/immutable
+  static_dir: ui-out/immutable
   # All files have content hash in their filenames.
   # So they can be cached longer.
   expiration: 7d
@@ -62,13 +62,13 @@ handlers:
 # Host root-sw.js at root so it can have root scope.
 - url: /(root-sw\.js(\.map)?)$
   secure: always
-  static_files: resultui/\1
-  upload: resultui/root-sw\.js(\.map)?$
+  static_files: ui-out/\1
+  upload: ui-out/root-sw\.js(\.map)?$
 
-# Other ResultUI static resources.
+# Other SPA static resources.
 - url: /ui
   secure: always
-  static_dir: resultui
+  static_dir: ui-out
   # The resources are cached by the service worker. Don't serve the old content
   # when the service worker tries to fetch a new version.
   expiration: 0s

@@ -1,9 +1,9 @@
 {
-  "name": "resultui",
+  "name": "milo-ui",
   "version": "0.1.0",
-  "description": "LUCI Test Results",
+  "description": "LUCI Milo UI",
   "author": "weiweilin@google.com",
-  "repository": "https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/master/milo/frontend/resultui",
+  "repository": "https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/master/milo/ui",
   "license": "Apache-2.0",
   "engines": {
     "node": "^16.13.0"

@@ -60,7 +60,7 @@ func main() {
 		loginsessions.NewModuleFromFlags(),
 	}
 	server.Main(nil, modules, func(srv *server.Server) error {
-		frontend.Run(srv, "templates")
+		frontend.Run(srv, "frontend/templates")
 		cron.RegisterHandler("update-config", frontend.UpdateConfigHandler)
 		cron.RegisterHandler("update-pools", buildbucket.UpdatePools)
 		cron.RegisterHandler("update-builders", frontend.UpdateBuilders)

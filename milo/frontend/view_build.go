@@ -145,9 +145,9 @@ func GetBuildPage(ctx *router.Context, br *buildbucketpb.GetBuildRequest, blamel
 //
 // HACK(iannucci) - Getting the frontend to render a proper blamelist will
 // require some significant refactoring. To do this properly, we'll need:
-//   * The frontend to get BuildSummary from the backend.
-//   * BuildSummary to have a .PreviousBuild() API.
-//   * The frontend to obtain the annotation streams itself (so it could see
+//   - The frontend to get BuildSummary from the backend.
+//   - BuildSummary to have a .PreviousBuild() API.
+//   - The frontend to obtain the annotation streams itself (so it could see
 //     the SourceManifest objects inside of them). Currently getRespBuild defers
 //     to swarming's implementation of buildsource.ID.Get(), which only returns
 //     the resp object.
