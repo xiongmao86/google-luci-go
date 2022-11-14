@@ -24,4 +24,4 @@ gen:
 	go generate ./...
 
 build-resultui:
-	cd frontend/resultui && make build
+	cd ui && make build
