@@ -33,6 +33,24 @@
       "message": "fwiw, this lgtm, but this does mean that inputs like `QuoteUnix(\"a\", \"cool\", \"bear\")` will turn into `\"a\" \"cool\" \"bear\"` rather than `a cool bear`. I would mention this in the docstring for QuoteUnix (i.e. that this does not produce \u0027pretty\u0027 outputs)",
       "revId": "b855b83448152140770189b5d9207cf798fd660e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a106f04d_8d1037a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2022-11-14T21:04:19Z",
+      "side": 1,
+      "message": "So ... one \"fun\" fact is that `a cool bear` and `\"a\" \"cool\" \"bear\"` are not interchangeable.\n\nIf we\u0027re SSH-ing somewhere or otherwise talking to a login shell, we\u0027re likely to have some aliases. Quoting the first argument will skip those.\n\n```\nsh: ll\n... some ouptut describing directories\n```\n\n```\nsh: \"ll\"\n-bash: ll: command not found\n```\n\nAlthough, bizarrely, shell *functions* are not bypassed by quoting the name of the executable.",
+      "parentUuid": "9e1d1e4e_f2882f53",
+      "revId": "b855b83448152140770189b5d9207cf798fd660e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
