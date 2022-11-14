@@ -1,0 +1,65 @@
+// Copyright 2022 The Swarming Authors. All rights reserved.
+// Use of this source code is governed by the Apache v2.0 license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package buildbucket.v2;
+
+option go_package = "go.chromium.org/luci/buildbucket/proto;buildbucketpb";
+
+import "go.chromium.org/luci/buildbucket/proto/common.proto";
+
+// Misc is for miscellaneous stuff which is beyond build and builder scopes but
+// within Buildbucket scope.
+service Misc {
+  // Create a subscription for `builds_v2_pubsub`.
+  rpc CreateBuildsV2Sub(CreateBuildsV2SubRequest) returns (Subscription) {};
+}
+
+// A request message for CreateBuildsV2Sub rpc.
+//
+// Note: Buildbucket only cares about the below fields in creation. For all
+// other fields like AckDeadline, ExpirationPolicy, users can easily config and
+// modify by themself in the console after the subscription is created. Because
+// it's created under users' project where they have full access.
+message CreateBuildsV2SubRequest {
+  // The GCP project id which will host this subscription. The id can be located
+  // via https://cloud.google.com/resource-manager/docs/creating-managing-projects#identifying_projects
+  string project_id = 1;
+
+  // The id of the subscription. The format should conform to the guidelines:
+  // https://cloud.google.com/pubsub/docs/admin#resource_names
+  string subscription_id = 2;
+
+  // A publicly accessible URL locating the endpoint to which messages should be
+  // pushed. If empty, indicates it's a pull subscription.
+  string push_endpoint = 3;
+
+  // A subscription filter.  If non-empty, then only messages whose `attributes`
+  // field matches the filter are delivered on this subscription. If empty, then
+  // no messages are filtered out. It cannot be changed after the subscription
+  // is created.
+  Filter filter = 4;
+}
+
+// A subscription filter.
+message Filter {
+  // Only receive builds notifications under this projects list.
+  repeated string projects = 1;
+
+  // If YES, receive notifications on builds which are completed.
+  // If NO, receive notifications on builds which are  non-completed.
+  // If omitted, will not filter by build status.
+  Trinary is_completed = 2;
+}
+
+// A subscription created by Buildbucket.
+message Subscription {
+  // The fully qualified identifier for the subscription, in the format
+  // "projects/<projid>/subscriptions/<id>"
+  string subscription_name = 1;
+  // A URL locating the endpoint to which messages should be pushed. If empty,
+  // indicates it's a pull subscription.
+  string push_endpoint = 2;
+}
