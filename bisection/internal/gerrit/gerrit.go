@@ -27,9 +27,6 @@ import (
 	"go.chromium.org/luci/server/auth"
 )
 
-// TODO (aredulla): check if Gerrit actions are enabled in config settings
-// for each action
-
 // mockedGerritClientKey is the context key to indicate using mocked
 // Gerrit client in tests
 var mockedGerritClientKey = "mock Gerrit client"
