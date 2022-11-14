@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e919a8e6_9235d948",
+        "filename": "milo/.gcloudignore",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-14T20:10:27Z",
+      "side": 1,
+      "message": "Won\u0027t this skip \"ui/out\" as well?\n\nTry building the tarball locally using https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/gae/#building-tarballs-locally and then look inside",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "3a347fbe0cd1bf29d1ffcf184663e388affd8c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb4e0dd_432d838f",
+        "filename": "milo/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-14T20:10:27Z",
+      "side": 1,
+      "message": "this doesn\u0027t work anymore",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "3a347fbe0cd1bf29d1ffcf184663e388affd8c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1502ff7f_416923e2",
+        "filename": "milo/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-14T20:10:27Z",
+      "side": 1,
+      "message": "I very much doubt this works either. If you need to preserved this, better to use `gae.py upload -A luci-milo-dev default service-pubsub --target-version $$USER` or something like that.",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "3a347fbe0cd1bf29d1ffcf184663e388affd8c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
