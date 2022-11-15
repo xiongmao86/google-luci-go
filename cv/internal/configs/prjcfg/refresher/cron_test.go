@@ -1,4 +1,4 @@
-// Copyright 2020 The LUCI Authors.
+// Copyright 2022 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,6 +20,9 @@ import (
 	"testing"
 	"time"
 
+	"google.golang.org/protobuf/encoding/prototext"
+	"google.golang.org/protobuf/proto"
+
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/cfgclient"
@@ -27,6 +30,8 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq/tqtesting"
 
+	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -35,6 +40,30 @@ import (
 
 func TestConfigRefreshCron(t *testing.T) {
 	t.Parallel()
+
+	cfg := &cfgpb.Config{
+		ConfigGroups: []*cfgpb.ConfigGroup{
+			{
+				Name: "branch_m100",
+				Gerrit: []*cfgpb.ConfigGroup_Gerrit{
+					{
+						Url: "https://chromium-review.googlesource.com",
+						Projects: []*cfgpb.ConfigGroup_Gerrit_Project{
+							{
+								Name:      "chromium/src",
+								RefRegexp: []string{"refs/heads/branch_m100"},
+							},
+						},
+					},
+				},
+			},
+		},
+	}
+	bs, err := prototext.Marshal(cfg)
+	if err != nil {
+		panic(err)
+	}
+	cfgStr := string(bs)
 
 	Convey("Config refresh cron works", t, func() {
 		ct := cvtesting.Test{}
@@ -46,7 +75,7 @@ func TestConfigRefreshCron(t *testing.T) {
 
 		Convey("for a new project", func() {
 			ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{
-				config.ProjectSet("chromium"): {ConfigFileName: ""},
+				config.ProjectSet("chromium"): {configFileName: cfgStr},
 			}))
 			// Project chromium doesn't exist in datastore.
 			err := pcr.SubmitRefreshTasks(ctx)
@@ -60,9 +89,9 @@ func TestConfigRefreshCron(t *testing.T) {
 
 		Convey("for an existing project", func() {
 			ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{
-				config.ProjectSet("chromium"): {ConfigFileName: ""},
+				config.ProjectSet("chromium"): {configFileName: cfgStr},
 			}))
-			So(datastore.Put(ctx, &ProjectConfig{
+			So(datastore.Put(ctx, &prjcfg.ProjectConfig{
 				Project: "chromium",
 				Enabled: true,
 			}), ShouldBeNil)
@@ -95,9 +124,9 @@ func TestConfigRefreshCron(t *testing.T) {
 		Convey("Disable project", func() {
 			Convey("that doesn't have CV config", func() {
 				ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{
-					config.ProjectSet("chromium"): {"other.cfg": ""},
+					config.ProjectSet("chromium"): {"other.cfg": cfgStr},
 				}))
-				So(datastore.Put(ctx, &ProjectConfig{
+				So(datastore.Put(ctx, &prjcfg.ProjectConfig{
 					Project: "chromium",
 					Enabled: true,
 				}), ShouldBeNil)
@@ -111,7 +140,7 @@ func TestConfigRefreshCron(t *testing.T) {
 			})
 			Convey("that doesn't exist in LUCI Config", func() {
 				ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{}))
-				So(datastore.Put(ctx, &ProjectConfig{
+				So(datastore.Put(ctx, &prjcfg.ProjectConfig{
 					Project: "chromium",
 					Enabled: true,
 				}), ShouldBeNil)
@@ -125,7 +154,7 @@ func TestConfigRefreshCron(t *testing.T) {
 			})
 			Convey("Skip already disabled Project", func() {
 				ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{}))
-				So(datastore.Put(ctx, &ProjectConfig{
+				So(datastore.Put(ctx, &prjcfg.ProjectConfig{
 					Project: "foo",
 					Enabled: false,
 				}), ShouldBeNil)
@@ -150,4 +179,10 @@ func (m *mockPM) Poke(ctx context.Context, luciProject string) error {
 func (m *mockPM) UpdateConfig(ctx context.Context, luciProject string) error {
 	m.updates = append(m.updates, luciProject)
 	return nil
+}
+
+func toProtoText(msg proto.Message) string {
+	bs, err := prototext.Marshal(msg)
+	So(err, ShouldBeNil)
+	return string(bs)
 }
