@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8622f0e_9fd7cf04",
+        "filename": "buildbucket/proto/misc_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-15T00:15:31Z",
+      "side": 1,
+      "message": "WDYT about Operations?",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 12
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6fadbb_41bad12e",
+        "filename": "buildbucket/proto/misc_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-15T00:15:31Z",
+      "side": 1,
+      "message": "How about \"SubscribeBuildsV2PubSub\"?",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "977a8e4e_be37ddac",
+        "filename": "buildbucket/proto/misc_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-15T00:15:31Z",
+      "side": 1,
+      "message": "nit: cloud_project?",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 19
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "491b6289_098cc488",
+        "filename": "buildbucket/proto/misc_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-15T00:15:31Z",
+      "side": 1,
+      "message": "nit: to?",
+      "range": {
+        "startLine": 40,
+        "startChar": 44,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65055b0e_1001923b",
+        "filename": "buildbucket/proto/misc_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-15T00:15:31Z",
+      "side": 1,
+      "message": "How about \"If empty, all messages will be delivered to this subscription\"?\n\nAbout this, do we even allow empty filter in this RPC? Should we make the filter required for this RPC, and ask users to talk to us if they really want to get everything?",
+      "range": {
+        "startLine": 40,
+        "startChar": 66,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a3e2aca_c176eab6",
+        "filename": "buildbucket/proto/misc_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-15T00:15:31Z",
+      "side": 1,
+      "message": "nit: remove.",
+      "range": {
+        "startLine": 52,
+        "startChar": 54,
+        "endLine": 52,
+        "endChar": 55
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c35bf434_916c1274",
+        "filename": "buildbucket/proto/misc_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-15T00:15:31Z",
+      "side": 1,
+      "message": "Nit: remove, since it\u0027s redundent.",
+      "range": {
+        "startLine": 61,
+        "startChar": 9,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ce3383f_f533a366",
+        "filename": "buildbucket/proto/token.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-15T00:15:31Z",
+      "side": 1,
+      "message": "I think you may need to update your protoc (by running `gclient runhooks`)",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
