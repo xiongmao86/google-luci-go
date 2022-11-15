@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3983de99_d950b317",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-15T20:07:28Z",
+      "side": 1,
+      "message": "TIL!",
+      "parentUuid": "6074cbcc_08585389",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 29
+      },
+      "revId": "90f351aca9849cfb459f6f93d573af64aeda783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d9f6b9e_e0f3f78f",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Done. But had to keep `type MockTaskBackendClientKey struct{}` because it is used in `newTaskBackendClient()` and for some reason I cant use public defined types from test file in the non-test file (even though I can use it in the test file if I define it in the non-test file)",
       "parentUuid": "0d9f6b9e_e0f3f78f",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 1
+      },
+      "revId": "90f351aca9849cfb459f6f93d573af64aeda783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8acd7a9_0a994ad9",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-15T20:07:28Z",
+      "side": 1,
+      "message": "Yeah that is fine.",
+      "parentUuid": "4de713dd_20e02cd3",
       "range": {
         "startLine": 54,
         "startChar": 0,
