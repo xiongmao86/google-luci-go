@@ -23,12 +23,14 @@ import (
 
 	"go.chromium.org/luci/bisection/compilefailureanalysis/compilelog"
 	"go.chromium.org/luci/bisection/compilefailureanalysis/heuristic"
+	"go.chromium.org/luci/bisection/compilefailureanalysis/nthsection"
 	"go.chromium.org/luci/bisection/culpritverification"
 	"go.chromium.org/luci/bisection/internal/buildbucket"
 	"go.chromium.org/luci/bisection/model"
 	pb "go.chromium.org/luci/bisection/proto"
 
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/gae/service/info"
@@ -78,16 +80,6 @@ func AnalyzeFailure(
 		return nil, e
 	}
 
-	// TODO (nqmtuan): run heuristic analysis and nth-section analysis in parallel
-	// TODO (nqmtuan): Enable n-th section analysis when it is ready
-	// Enabling it now will use up resources
-	// Nth-section analysis
-	// _, e = nthsection.Analyze(c, analysis)
-	// if e != nil {
-	// 	logging.Errorf(c, "Error during nthsection analysis: %v", e)
-	// 	errors.Log(c, e)
-	// }
-
 	// Heuristic analysis
 	heuristicResult, e := heuristic.Analyze(c, analysis, regression_range, compileLogs)
 	if e != nil {
@@ -115,6 +107,15 @@ func AnalyzeFailure(
 		if err := verifyHeuristicResults(c, heuristicResult, firstFailedBuildID, analysis.Id); err != nil {
 			// Do not return error here, just log
 			logging.Errorf(c, "Error verifying heuristic result for build %d: %s", firstFailedBuildID, err)
+		}
+	}
+
+	// Nth-section analysis
+	if nthsection.ShouldRunNthSectionAnalysis(c) {
+		_, e = nthsection.Analyze(c, analysis)
+		if e != nil {
+			e = errors.Annotate(e, "error during nthsection analysis for build %d", lastPassedBuildID).Err()
+			logging.Errorf(c, e.Error())
 		}
 	}
 
