@@ -46,6 +46,30 @@
       },
       "revId": "b33d1d0bc780b663345bbca0e0736587ec76a68d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd4f97ca_0d93fa19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T21:34:47Z",
+      "side": 1,
+      "message": "I suspect they would be amenable to this; probably a behaviour change would be risky, but a new option like you suggest could be OK.",
+      "parentUuid": "16a5d309_6e74f258",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "b33d1d0bc780b663345bbca0e0736587ec76a68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
