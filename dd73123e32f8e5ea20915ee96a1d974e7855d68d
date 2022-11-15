@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3697ae12_28804175",
+        "filename": "bisection/culpritaction/commitrevert.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-15T12:41:09Z",
+      "side": 1,
+      "message": "This isn\u0027t used?",
+      "range": {
+        "startLine": 38,
+        "startChar": 30,
+        "endLine": 38,
+        "endChar": 59
+      },
+      "revId": "dd73123e32f8e5ea20915ee96a1d974e7855d68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b33a9405_70fd7c20",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-15T12:41:09Z",
+      "side": 1,
+      "message": "not for this CL, and CC nqmtuan@: This is happening a long time (many RPCs) since the datastore.Get.  Do we have any guarantees that there is no concurrent modification from another server/thread?  Should this have a defensive read-modify-write cycle here and other similar places in the code base?",
+      "revId": "dd73123e32f8e5ea20915ee96a1d974e7855d68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "101e043b_77d53b7b",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-15T12:41:09Z",
+      "side": 1,
+      "message": "Not for this CL: Given we are directing users to the analysis page in the UI here, we probably need to make sure that the evidence leading this to be reverted (i.e. the culprit verification analysis) is implemented and presented prominently when a revert is made.",
+      "revId": "dd73123e32f8e5ea20915ee96a1d974e7855d68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "931593a1_377be3d9",
+        "filename": "bisection/culpritaction/revertculprit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-15T12:41:09Z",
+      "side": 1,
+      "message": "You should explicitly recommend submitting the revert.\n\n\"LUCI Bisection recommends submitting this revert.\"",
+      "range": {
+        "startLine": 284,
+        "startChar": 15,
+        "endLine": 285,
+        "endChar": 72
+      },
+      "revId": "dd73123e32f8e5ea20915ee96a1d974e7855d68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb8877b_ee3dddc1",
+        "filename": "bisection/culpritaction/revertculprit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-15T12:41:09Z",
+      "side": 1,
+      "message": "How do we know which rotation?",
+      "range": {
+        "startLine": 327,
+        "startChar": 25,
+        "endLine": 327,
+        "endChar": 45
+      },
+      "revId": "dd73123e32f8e5ea20915ee96a1d974e7855d68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
