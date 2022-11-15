@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a407d121_686004df",
+        "filename": "buildbucket/proto/operations_service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T20:29:17Z",
+      "side": 1,
+      "message": "perfect name 😊",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 18
+      },
+      "revId": "42ad7ccf9b91f67eb335d16a1231c1ae406649b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1670ddfb_7b08ae16",
+        "filename": "buildbucket/proto/operations_service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T20:29:17Z",
+      "side": 1,
+      "message": "document the permissions which are necessary for the caller to grant ahead of time. IIUC this will be that the buildbucket service account needs to have the ability to create subscriptions in the target cloud project. The caller also must be granted permission to call this API via a new LUCI permission within the luci project.",
+      "revId": "42ad7ccf9b91f67eb335d16a1231c1ae406649b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4dfdaa_f5a5276f",
+        "filename": "buildbucket/proto/operations_service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T20:29:17Z",
+      "side": 1,
+      "message": "imo skip v2; all proto RPCs are implicitly \u0027v2\u0027",
+      "range": {
+        "startLine": 25,
+        "startChar": 23,
+        "endLine": 25,
+        "endChar": 25
+      },
+      "revId": "42ad7ccf9b91f67eb335d16a1231c1ae406649b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59deec6a_017628ee",
+        "filename": "buildbucket/proto/operations_service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T20:29:17Z",
+      "side": 1,
+      "message": "1) We should forbid this field to be buildbucket\u0027s own project.",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "42ad7ccf9b91f67eb335d16a1231c1ae406649b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1032d1a_d3998872",
+        "filename": "buildbucket/proto/operations_service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T20:29:17Z",
+      "side": 1,
+      "message": "so keep in mind that the entire text of the filter can only be 256 bytes. I suspect that we should require each subscription be scoped to one project, because otherwise the filter gets very expansive. Note that you can specify the same push endpoint for many subscriptions.\n\n```\nattributes.p \u003d \"project_name\" AND\n(hasPrefix(attributes.b, \"bucketPrefix\") OR hasPrefix(attributes.b, \"otherPrefix\")) AND attributes.c \u003d \"1\"\n```\n\nis already over half of the max filter size (141)",
+      "revId": "42ad7ccf9b91f67eb335d16a1231c1ae406649b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae91a228_806a9c59",
+        "filename": "buildbucket/proto/operations_service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T20:29:17Z",
+      "side": 1,
+      "message": "this list must not be empty",
+      "range": {
+        "startLine": 47,
+        "startChar": 59,
+        "endLine": 47,
+        "endChar": 63
+      },
+      "revId": "42ad7ccf9b91f67eb335d16a1231c1ae406649b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78985460_c08c9f5c",
+        "filename": "buildbucket/proto/operations_service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T20:29:17Z",
+      "side": 1,
+      "message": "we need to ensure that the caller has the \u0027buildbucket.operations.subscribe\u0027  permission on the \u0027projectname/@project\u0027 realm for ALL of these projects.\n\nWe must also make sure that none of these are wildcards (should happen implicitly by acl check, but let\u0027s document it anyway)",
+      "revId": "42ad7ccf9b91f67eb335d16a1231c1ae406649b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb057ed_7c0435c8",
+        "filename": "buildbucket/proto/operations_service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T20:29:17Z",
+      "side": 1,
+      "message": "can we also have a `repeated bucket_prefix`?",
+      "revId": "42ad7ccf9b91f67eb335d16a1231c1ae406649b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
