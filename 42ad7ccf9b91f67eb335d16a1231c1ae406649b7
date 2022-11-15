@@ -161,6 +161,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "24f90dc5_c8fe0ca9",
+        "filename": "buildbucket/proto/operations_service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1003293
+      },
+      "writtenOn": "2022-11-15T21:22:47Z",
+      "side": 1,
+      "message": "Yes, but there\u0027s also an evil there. We must check that all project-scoped accounts are under our full control (i.e. hosted in our cloud project), since we\u0027ll need to add them to the pubsub *topic* ACL.\n\nIf a client owns the cloud project with the project-scoped account (or can otherwise mint cloud-scoped tokens for it), they would be able to attach arbitrary subscriptions to the global buildbucket topic.",
+      "parentUuid": "72e15a94_af0b5816",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "42ad7ccf9b91f67eb335d16a1231c1ae406649b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1032d1a_d3998872",
         "filename": "buildbucket/proto/operations_service.proto",
         "patchSetId": 7
