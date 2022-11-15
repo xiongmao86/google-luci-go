@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91098767_cfb62e5c",
+        "filename": "bisection/culpritaction/commitrevert.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-15T23:14:55Z",
+      "side": 1,
+      "message": "Ah, the dangers of refactoring. Good catch, removed.",
+      "parentUuid": "3697ae12_28804175",
+      "range": {
+        "startLine": 38,
+        "startChar": 30,
+        "endLine": 38,
+        "endChar": 59
+      },
+      "revId": "dd73123e32f8e5ea20915ee96a1d974e7855d68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b33a9405_70fd7c20",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b284df75_7c757aa1",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-15T23:14:55Z",
+      "side": 1,
+      "message": "Sounds good to me - upon reflection, there are quite a few places a suspect can be updated now.",
+      "parentUuid": "b33a9405_70fd7c20",
+      "revId": "dd73123e32f8e5ea20915ee96a1d974e7855d68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "101e043b_77d53b7b",
         "filename": "bisection/culpritaction/createrevert.go",
         "patchSetId": 8
@@ -54,6 +96,24 @@
       "writtenOn": "2022-11-15T12:41:09Z",
       "side": 1,
       "message": "Not for this CL: Given we are directing users to the analysis page in the UI here, we probably need to make sure that the evidence leading this to be reverted (i.e. the culprit verification analysis) is implemented and presented prominently when a revert is made.",
+      "revId": "dd73123e32f8e5ea20915ee96a1d974e7855d68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7417baf9_56be374e",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-15T23:14:55Z",
+      "side": 1,
+      "message": "Agreed, I\u0027ll add that to my list of upcoming UI changes.",
+      "parentUuid": "101e043b_77d53b7b",
       "revId": "dd73123e32f8e5ea20915ee96a1d974e7855d68d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d549654_ba663da2",
+        "filename": "bisection/culpritaction/revertculprit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-15T23:14:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "931593a1_377be3d9",
+      "range": {
+        "startLine": 284,
+        "startChar": 15,
+        "endLine": 285,
+        "endChar": 72
+      },
+      "revId": "dd73123e32f8e5ea20915ee96a1d974e7855d68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4cb8877b_ee3dddc1",
@@ -94,6 +178,30 @@
       "writtenOn": "2022-11-15T12:41:09Z",
       "side": 1,
       "message": "How do we know which rotation?",
+      "range": {
+        "startLine": 327,
+        "startChar": 25,
+        "endLine": 327,
+        "endChar": 45
+      },
+      "revId": "dd73123e32f8e5ea20915ee96a1d974e7855d68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "927bb921_dce33a39",
+        "filename": "bisection/culpritaction/revertculprit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-15T23:14:55Z",
+      "side": 1,
+      "message": "I was planning on using the same endpoint the old Findit used to get the Chrome Build sheriffs just before any accounts are CC\u0027d or added as reviewers.\n\nThis is limited to Chrome though. What would be the best way to get the relevant sheriffs/arborists?",
+      "parentUuid": "4cb8877b_ee3dddc1",
       "range": {
         "startLine": 327,
         "startChar": 25,
