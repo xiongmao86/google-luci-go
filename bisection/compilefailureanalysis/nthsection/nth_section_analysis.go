@@ -106,7 +106,7 @@ func RerunCommit(c context.Context, nsa *model.CompileNthSectionAnalysis, commit
 		return errors.Annotate(err, "couldn't trigger rerun").Err()
 	}
 
-	_, err = rerun.CreateRerunBuildModel(c, build, model.RerunBuildType_NthSection, nil, nsa)
+	_, err = rerun.CreateRerunBuildModel(c, build, model.RerunBuildType_NthSection, nil, nsa, priority)
 	if err != nil {
 		return errors.Annotate(err, "createRerunBuildModel").Err()
 	}
@@ -171,4 +171,11 @@ func updateBlameList(c context.Context, nthSectionAnalysis *model.CompileNthSect
 		Commits: commits,
 	}
 	return datastore.Put(c, nthSectionAnalysis)
+}
+
+func ShouldRunNthSectionAnalysis(c context.Context) bool {
+	// TODO (nqmtuan) Move this to config
+	// TODO (nqmtuan) Enable this for prod
+	// return info.AppID(c) == "luci-bisection"
+	return false
 }
