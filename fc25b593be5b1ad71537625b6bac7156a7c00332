@@ -284,6 +284,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a388dc_495a02aa",
+        "filename": "buildbucket/proto/misc_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-15T19:28:50Z",
+      "side": 1,
+      "message": "it would be good to give some privileges to admins :)",
+      "parentUuid": "90450f22_e2d7b06e",
+      "range": {
+        "startLine": 40,
+        "startChar": 66,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a3e2aca_c176eab6",
