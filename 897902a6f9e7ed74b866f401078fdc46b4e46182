@@ -16,6 +16,98 @@
       "message": "+weiweilin for evaluation of this API from a milo side view",
       "revId": "897902a6f9e7ed74b866f401078fdc46b4e46182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3131d461_2bf02c1b",
+        "filename": "buildbucket/proto/builder_common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-15T21:57:29Z",
+      "side": 1,
+      "message": "Q. Does this need to have BuilderID?\nAs I mentioned in another comment, I believe that there would likely be a HealthReportID. It could be for Builder health, Bucket health, or Project health.\n\nThen, it could be modeled as follow, and the location of the HealthStatus tells whose health status it is.\n\n```\nmessage BuilderItem {\n  ...\n  HealthScore health \u003d 4;\n}\n\nenum HealthClass {\n  UNKNOWN \u003d 0;\n  ALL_DEAD \u003d 1;\n  ...\n}\n\nmessage HealthStatus { \n  ReportID int64 \u003d 1;\n  HealthClass class \u003d 2;\n  string reporter \u003d 3;\n  google...Timestamp reported_time \u003d 4;\n}\n```",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 19
+      },
+      "revId": "897902a6f9e7ed74b866f401078fdc46b4e46182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4db8b19_461fa26c",
+        "filename": "buildbucket/proto/builder_common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-15T21:57:29Z",
+      "side": 1,
+      "message": "https://google.aip.dev/140#prepositions\n\nI\u0027d name it `reporter`",
+      "range": {
+        "startLine": 79,
+        "startChar": 9,
+        "endLine": 79,
+        "endChar": 15
+      },
+      "revId": "897902a6f9e7ed74b866f401078fdc46b4e46182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fdd1293_c5faed79",
+        "filename": "buildbucket/proto/builder_common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-15T21:57:29Z",
+      "side": 1,
+      "message": "https://google.aip.dev/142#timestamps\n```\nThese fields should have names ending in _time, such as create_time or update_time\n```",
+      "range": {
+        "startLine": 82,
+        "startChar": 28,
+        "endLine": 82,
+        "endChar": 34
+      },
+      "revId": "897902a6f9e7ed74b866f401078fdc46b4e46182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58fafcd_883d3636",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-15T21:57:29Z",
+      "side": 1,
+      "message": "I believe that a history of health score evaluation results (let\u0027s call it \"health report\") is a requirement. It will have to be stored somewhere, and I believe that each report will be given a unique ID.\n\nHence, I imagine that the clickable link would be like http://example.com/health-report/1234556. Then, we wouldn\u0027t need these template arguments.",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 434,
+        "endChar": 43
+      },
+      "revId": "897902a6f9e7ed74b866f401078fdc46b4e46182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
