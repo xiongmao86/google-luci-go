@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72e15a94_af0b5816",
+        "filename": "buildbucket/proto/operations_service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T21:18:11Z",
+      "side": 1,
+      "message": "Oh, actually, this would address my own comment 🙃",
+      "parentUuid": "fd4d80bc_f8499727",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "42ad7ccf9b91f67eb335d16a1231c1ae406649b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1032d1a_d3998872",
         "filename": "buildbucket/proto/operations_service.proto",
         "patchSetId": 7
