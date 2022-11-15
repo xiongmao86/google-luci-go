@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b27a588c_7b33e0f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2022-11-15T16:39:00Z",
+      "side": 1,
+      "message": "FTR, this was isolated client behavior. This was surprising that his regressed because I vaguely recall this was needed for ChromeOS.\n\nLet\u0027s have one of Robbie or Vadim to approve.",
+      "revId": "38106bb7525aee42a7428b32292092fe86f57a67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
