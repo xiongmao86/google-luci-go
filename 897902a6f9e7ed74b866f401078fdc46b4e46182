@@ -60,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ccf434b0_b9665188",
+        "filename": "buildbucket/proto/builder_common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-15T23:14:46Z",
+      "side": 1,
+      "message": "Is there any reason we need to define this on the RPC side?\nWill BB do something differently if a builder is mostly dead or broken?\nWould it be better to leave this to the UI to decide?\nThe UI can use a color scale, or different set of icons, or whatever.\nUnless those thresholds have special meanings, I think using a number to represent health might be better?\nWe only need to agree that\n1. 1000 means 100% healthy\n2. 1 means completely dead\n3. 0 means unknown\n4. 2~999 means somewhat broken.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 13
+      },
+      "revId": "897902a6f9e7ed74b866f401078fdc46b4e46182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3131d461_2bf02c1b",
         "filename": "buildbucket/proto/builder_common.proto",
         "patchSetId": 1
@@ -122,6 +145,29 @@
         "startChar": 28,
         "endLine": 82,
         "endChar": 34
+      },
+      "revId": "897902a6f9e7ed74b866f401078fdc46b4e46182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba4ed9f_99e0212b",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-15T23:14:46Z",
+      "side": 1,
+      "message": "I\u0027m missing some context here.\nWhat\u0027s a username domain?",
+      "range": {
+        "startLine": 422,
+        "startChar": 16,
+        "endLine": 422,
+        "endChar": 31
       },
       "revId": "897902a6f9e7ed74b866f401078fdc46b4e46182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
