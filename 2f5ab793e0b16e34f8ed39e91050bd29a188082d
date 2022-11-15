@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22f360b_d280a457",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T21:08:06Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "2f5ab793e0b16e34f8ed39e91050bd29a188082d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "556a9fee_9bd33531",
+        "filename": "luciexe/build/step_view.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T21:08:06Z",
+      "side": 1,
+      "message": "move sort into convert fn?",
+      "revId": "2f5ab793e0b16e34f8ed39e91050bd29a188082d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b42db98_638871ff",
+        "filename": "luciexe/build/step_view.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T21:08:06Z",
+      "side": 1,
+      "message": "var modified bool",
+      "revId": "2f5ab793e0b16e34f8ed39e91050bd29a188082d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27520c8d_edb41f4e",
+        "filename": "luciexe/build/step_view.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T21:08:06Z",
+      "side": 1,
+      "message": "modified \u003d true",
+      "revId": "2f5ab793e0b16e34f8ed39e91050bd29a188082d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "415db274_5a005a89",
+        "filename": "luciexe/build/step_view.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T21:08:06Z",
+      "side": 1,
+      "message": "modified \u003d true",
+      "revId": "2f5ab793e0b16e34f8ed39e91050bd29a188082d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c2dd8d_6f007739",
+        "filename": "luciexe/build/step_view.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T21:08:06Z",
+      "side": 1,
+      "message": "return modified",
+      "revId": "2f5ab793e0b16e34f8ed39e91050bd29a188082d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ceb850_07826bf0",
+        "filename": "luciexe/build/step_view.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T21:08:06Z",
+      "side": 1,
+      "message": "\u003e ST1020: comment on exported method AddTagValue should be of the form \"AddTagValue ...\"\n\nPlease fix.",
+      "parentUuid": "05c59083_7e03c26c",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 0
+      },
+      "revId": "2f5ab793e0b16e34f8ed39e91050bd29a188082d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
