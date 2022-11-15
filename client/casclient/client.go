@@ -171,7 +171,7 @@ func Options(creds credentials.PerRPCCredentials) []client.Opt {
 		&client.PerRPCCreds{Creds: creds},
 		client.CASConcurrency(casConcurrency),
 		client.UtilizeLocality(true),
-		&client.TreeSymlinkOpts{Preserved: true, FollowsTarget: false},
+		&client.TreeSymlinkOpts{FollowsTarget: true},
 		// Set restricted permission for written files.
 		client.DirMode(0700),
 		client.ExecutableMode(0700),
