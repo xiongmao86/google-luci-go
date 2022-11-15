@@ -33,6 +33,24 @@
       "message": "looks like you have a stale infra checkout, can you please update?",
       "revId": "921c7e26701e918c69493e6fc3531aed1f2011aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16af1ed2_2faa40f0",
+        "filename": "cv/internal/tryjob/storage.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-11-15T19:58:42Z",
+      "side": 1,
+      "message": "Note, I agree, although after ensuring that infra repo is up-to-date and gclient sync runs with no issue, etc., `protoc --version` is still 3.17.3, so I\u0027ll have to find out what else I need to do to get protoc to the later version..",
+      "parentUuid": "ad4f6e3d_9171447e",
+      "revId": "921c7e26701e918c69493e6fc3531aed1f2011aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
