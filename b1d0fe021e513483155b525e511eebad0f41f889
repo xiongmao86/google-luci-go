@@ -1,0 +1,215 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b38476ce_2b2fec4f",
+        "filename": "bisection/culpritaction/commitrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-15T00:24:27Z",
+      "side": 1,
+      "message": "The function name is \"commitRevert\", but there is some cases that it actually sends the CL for review? Perhaps we want to add a comment to this function, or we can move the send for review to the callsites of this function, like\n\n```\nerr :\u003d commitRevert(...)\n// Check error, perhaps we can also use error tags here\nif (err !\u003d nil \u0026\u0026 errors.As(err,...)) {\n  sendForReview(...)\n}\n```",
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f507b1b0_d01d4d43",
+        "filename": "bisection/culpritaction/commitrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-15T00:24:27Z",
+      "side": 1,
+      "message": "Should we also store the reason in datastore somewhere, so we can investigate why a culprit is not reverted (Maybe putting a TODO)",
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d727e485_f0e112dd",
+        "filename": "bisection/culpritaction/commitrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-15T00:24:27Z",
+      "side": 1,
+      "message": "It is a bit strange when the function name is `handleFailedCommitRevert` and in the function we actually send the CL for review. Maybe we can be more explicit in the function name?",
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b97a3b_7037913c",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-15T00:24:27Z",
+      "side": 1,
+      "message": "Should we move this check before all other checks, as we can do this check locally (i.e. if this failed, then we don\u0027t even need to query gerrit for GetReverts)?",
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e97637_aac0aa4c",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-15T00:24:27Z",
+      "side": 1,
+      "message": "Perhaps also move this one up?",
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93032140_b11b032a",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-15T00:24:27Z",
+      "side": 1,
+      "message": "Perhaps put the number here?",
+      "range": {
+        "startLine": 86,
+        "startChar": 62,
+        "endLine": 86,
+        "endChar": 69
+      },
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c5d6af_76e572a8",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-15T00:24:27Z",
+      "side": 1,
+      "message": "In this case, should we update the datastore with the revert (or put a TODO to do so)?",
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "108778bc_6827e421",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-15T00:24:27Z",
+      "side": 1,
+      "message": "Perhaps link to the build?",
+      "range": {
+        "startLine": 146,
+        "startChar": 35,
+        "endLine": 146,
+        "endChar": 50
+      },
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1041bdc_1199983b",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-15T00:24:27Z",
+      "side": 1,
+      "message": "This is not a revert right? This should be the culprit.",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 11
+      },
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af04d5fc_3f029444",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-15T00:24:27Z",
+      "side": 1,
+      "message": "Could we annotate the error here?",
+      "range": {
+        "startLine": 189,
+        "startChar": 14,
+        "endLine": 189,
+        "endChar": 17
+      },
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1535af0a_f304385d",
+        "filename": "bisection/culpritaction/revertculprit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-15T00:24:27Z",
+      "side": 1,
+      "message": "Just one thing to consider: How are we planning to call this function? Are we planning to call it from where the SuspectVerificationStatus_ConfirmedCulprit is set? i.e.\n\n```\nrecipe send the run result to LUCIBisection \n-\u003e LUCI Bisection see that is the culprit and set SuspectVerificationStatus_ConfirmedCulprit \n-\u003e LUCI Bisection then revert the CL.\n```\n\nA disadvantage of this approach is that the reverting process will take long (~2 mins), so the HTTP/PRPC call may time out, and we need to hold up the bots unnecessarily during that time.\n\nI think a better way would be to just create a revert task in the task queue, and do it in a task, like https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/bisection/pubsub/buildbucket.go;l\u003d104\n\nWDYT?",
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
