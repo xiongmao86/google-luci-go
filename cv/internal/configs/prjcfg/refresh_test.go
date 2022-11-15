@@ -25,8 +25,6 @@ import (
 
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/config"
-	"go.chromium.org/luci/config/cfgclient"
-	cfgmemory "go.chromium.org/luci/config/impl/memory"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	gaememory "go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -82,10 +80,7 @@ func TestUpdateProject(t *testing.T) {
 				},
 			},
 		}
-		verifyEntitiesInDatastore := func(ctx context.Context, expectedEVersion int64) {
-			cfg, meta := &cfgpb.Config{}, &config.Meta{}
-			err := cfgclient.Get(ctx, config.ProjectSet("chromium"), ConfigFileName, cfgclient.ProtoText(cfg), meta)
-			So(err, ShouldBeNil)
+		verifyEntitiesInDatastore := func(ctx context.Context, cfg *cfgpb.Config, meta *config.Meta, expectedEVersion int64) {
 			localHash := computeHash(cfg)
 			projKey := datastore.MakeKey(ctx, projectConfigKind, "chromium")
 			cgNames := make([]string, len(cfg.GetConfigGroups()))
@@ -105,7 +100,7 @@ func TestUpdateProject(t *testing.T) {
 			}
 			// Verify ProjectConfig.
 			pc := ProjectConfig{Project: "chromium"}
-			err = datastore.Get(ctx, &pc)
+			err := datastore.Get(ctx, &pc)
 			So(err, ShouldBeNil)
 			So(pc, ShouldResemble, ProjectConfig{
 				Project:          "chromium",
@@ -144,23 +139,26 @@ func TestUpdateProject(t *testing.T) {
 			return nil
 		}
 
+		var currentEV int64
+		var cfgMeta *config.Meta
+		updateAndValidate := func(ctx context.Context, cfg *cfgpb.Config) {
+			cfgMeta = mockCQCfg(ctx, "chromium", cfg)
+			So(UpdateProject(ctx, cfg, cfgMeta, notify), ShouldBeNil)
+			if notifyCalled {
+				currentEV++
+			}
+			verifyEntitiesInDatastore(ctx, cfg, cfgMeta, currentEV)
+		}
+
 		Convey("Creates new ProjectConfig", func() {
-			ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{
-				config.ProjectSet("chromium"): {
-					ConfigFileName: toProtoText(chromiumConfig),
-				},
-			}))
-			err := UpdateProject(ctx, "chromium", notify)
-			So(err, ShouldBeNil)
-			verifyEntitiesInDatastore(ctx, 1)
+			updateAndValidate(ctx, chromiumConfig)
 			So(notifyCalled, ShouldBeTrue)
 
 			notifyCalled = false
 			testClock.Add(10 * time.Minute)
 
 			Convey("Noop if config is up-to-date", func() {
-				err := UpdateProject(ctx, "chromium", notify)
-				So(err, ShouldBeNil)
+				So(UpdateProject(ctx, chromiumConfig, cfgMeta, notify), ShouldBeNil)
 				pc := ProjectConfig{Project: "chromium"}
 				So(datastore.Get(ctx, &pc), ShouldBeNil)
 				So(pc.EVersion, ShouldEqual, 1)
@@ -173,8 +171,7 @@ func TestUpdateProject(t *testing.T) {
 					old.SchemaVersion--
 					So(datastore.Put(ctx, &old), ShouldBeNil)
 
-					err := UpdateProject(ctx, "chromium", notify)
-					So(err, ShouldBeNil)
+					So(UpdateProject(ctx, chromiumConfig, cfgMeta, notify), ShouldBeNil)
 					So(notifyCalled, ShouldBeTrue)
 					So(datastore.Get(ctx, &pc), ShouldBeNil)
 					So(pc.EVersion, ShouldEqual, 2)
@@ -198,35 +195,21 @@ func TestUpdateProject(t *testing.T) {
 						},
 					},
 				})
-				ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{
-					config.ProjectSet("chromium"): {
-						ConfigFileName: toProtoText(updatedConfig),
-					},
-				}))
-				err := UpdateProject(ctx, "chromium", notify)
-				So(err, ShouldBeNil)
-				verifyEntitiesInDatastore(ctx, 2)
+				updateAndValidate(ctx, updatedConfig)
 				So(notifyCalled, ShouldBeTrue)
 
 				notifyCalled = false
 				testClock.Add(10 * time.Minute)
 
 				Convey("Roll back to previous version", func() {
-					ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{
-						config.ProjectSet("chromium"): {
-							ConfigFileName: toProtoText(chromiumConfig),
-						},
-					}))
-
-					err := UpdateProject(ctx, "chromium", notify)
-					So(err, ShouldBeNil)
-					verifyEntitiesInDatastore(ctx, 3)
+					updateAndValidate(ctx, chromiumConfig)
 					So(notifyCalled, ShouldBeTrue)
 				})
 
 				Convey("Re-enables project even if config hash is the same", func() {
 					testClock.Add(10 * time.Minute)
 					So(DisableProject(ctx, "chromium", notify), ShouldBeNil)
+					currentEV++
 					before := ProjectConfig{Project: "chromium"}
 					So(datastore.Get(ctx, &before), ShouldBeNil)
 					// Delete config entities.
@@ -241,7 +224,7 @@ func TestUpdateProject(t *testing.T) {
 					So(err, ShouldBeNil)
 
 					testClock.Add(10 * time.Minute)
-					So(UpdateProject(ctx, "chromium", notify), ShouldBeNil)
+					updateAndValidate(ctx, updatedConfig)
 					after := ProjectConfig{Project: "chromium"}
 					So(datastore.Get(ctx, &after), ShouldBeNil)
 
@@ -249,7 +232,7 @@ func TestUpdateProject(t *testing.T) {
 					So(after.EVersion, ShouldEqual, before.EVersion+1)
 					So(after.Hash, ShouldResemble, before.Hash)
 					// Ensure deleted entities are re-created.
-					verifyEntitiesInDatastore(ctx, 4)
+					verifyEntitiesInDatastore(ctx, updatedConfig, cfgMeta, currentEV)
 					So(notifyCalled, ShouldBeTrue)
 				})
 			})

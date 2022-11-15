@@ -271,3 +271,12 @@ func putConfigGroups(ctx context.Context, cfg *cfgpb.Config, project, hash strin
 	}
 	return nil
 }
+
+// GetProjectConfig fetches the ProjectConfig for a given project.
+func GetProjectConfig(ctx context.Context, project string) (*ProjectConfig, error) {
+	pc := &ProjectConfig{Project: project}
+	if err := datastore.Get(ctx, pc); err != nil {
+		return nil, err
+	}
+	return pc, nil
+}

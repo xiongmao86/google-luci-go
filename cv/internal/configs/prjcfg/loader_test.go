@@ -32,6 +32,16 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
+func mockCQCfg(ctx context.Context, project string, cfg *cfgpb.Config) *config.Meta {
+	set := config.ProjectSet(project)
+	ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{
+		set: {"foo.cfg": prototext.Format(cfg)},
+	}))
+	meta := &config.Meta{}
+	So(cfgclient.Get(ctx, set, "foo.cfg", nil, meta), ShouldBeNil)
+	return meta
+}
+
 func TestLoadingConfigs(t *testing.T) {
 	t.Parallel()
 	Convey("Load project config works", t, func() {
@@ -40,6 +50,10 @@ func TestLoadingConfigs(t *testing.T) {
 		datastore.GetTestable(ctx).Consistent(true)
 
 		const project = "chromium"
+		update := func(ctx context.Context, cfg *cfgpb.Config) {
+			cb := func(context.Context) error { return nil }
+			So(UpdateProject(ctx, cfg, mockCQCfg(ctx, project, cfg), cb), ShouldBeNil)
+		}
 
 		Convey("Not existing project", func() {
 			m, err := GetLatestMeta(ctx, project)
@@ -82,10 +96,7 @@ func TestLoadingConfigs(t *testing.T) {
 				},
 			},
 		}
-		ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{
-			config.ProjectSet(project): {ConfigFileName: prototext.Format(cfg)},
-		}))
-		So(UpdateProject(ctx, project, func(context.Context) error { return nil }), ShouldBeNil)
+		update(ctx, cfg)
 
 		Convey("Enabled project", func() {
 			m, err := GetLatestMeta(ctx, project)
@@ -126,11 +137,7 @@ func TestLoadingConfigs(t *testing.T) {
 				},
 			},
 		})
-
-		ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{
-			config.ProjectSet(project): {ConfigFileName: prototext.Format(cfg)},
-		}))
-		So(UpdateProject(ctx, project, func(context.Context) error { return nil }), ShouldBeNil)
+		update(ctx, cfg)
 
 		Convey("Updated project", func() {
 			m, err := GetLatestMeta(ctx, project)
@@ -170,7 +177,7 @@ func TestLoadingConfigs(t *testing.T) {
 		})
 
 		// Re-enable the project.
-		So(UpdateProject(ctx, project, func(context.Context) error { return nil }), ShouldBeNil)
+		update(ctx, cfg)
 		Convey("Re-enabled project", func() {
 			m, err := GetLatestMeta(ctx, project)
 			So(err, ShouldBeNil)
