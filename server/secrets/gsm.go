@@ -30,6 +30,7 @@ import (
 	"github.com/google/tink/go/insecurecleartextkeyset"
 	"github.com/google/tink/go/keyset"
 	gax "github.com/googleapis/gax-go/v2"
+	"golang.org/x/sync/errgroup"
 	secretmanagerpb "google.golang.org/genproto/googleapis/cloud/secretmanager/v1"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -38,6 +39,19 @@ import (
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/tsmon/field"
+	"go.chromium.org/luci/common/tsmon/metric"
+	"go.chromium.org/luci/common/tsmon/types"
+)
+
+// The version of the loaded secret per alias.
+var versionMetric = metric.NewInt(
+	"secrets/gsm/version",
+	"Version number of a currently loaded Google Secret Manager secret",
+	&types.MetricMetadata{},
+	field.String("project"), // GCP project with the secret
+	field.String("secret"),  // the name of the secret
+	field.String("alias"),   // one of "current", "previous", "next"
 )
 
 // SecretManagerStore implements Store using Google Secret Manager.
@@ -65,7 +79,7 @@ type SecretManagerStore struct {
 //
 // See StoredSecret for the format of the root secret.
 func (sm *SecretManagerStore) LoadRootSecret(ctx context.Context, rootSecret string) error {
-	secret, err := sm.readAndTrackSecret(ctx, rootSecret, true)
+	secret, err := sm.StoredSecret(ctx, rootSecret)
 	if err != nil {
 		return errors.Annotate(err, "failed to read the initial value of the root secret").Err()
 	}
@@ -104,7 +118,7 @@ func (sm *SecretManagerStore) MaintenanceLoop(ctx context.Context) {
 			nextReload = sm.secretsByTime[0].nextReload
 		}
 		wakeUp = make(chan struct{})
-		sm.wakeUp = wakeUp // closed in readAndTrackSecret
+		sm.wakeUp = wakeUp // closed in StoredSecret
 		sm.rwm.Unlock()
 
 		sm.emitTestingEvent(ctx, "sleeping")
@@ -135,16 +149,70 @@ func (sm *SecretManagerStore) RandomSecret(ctx context.Context, name string) (Se
 	return sm.randomSecrets.RandomSecret(ctx, name)
 }
 
-// StoredSecret returns a previously stored secret given its name.
+// StoredSecret returns a stored secret given its name.
 //
 // Value of `name` should have form:
-//   * `sm://<project>/<secret>`: a concrete secret in Google Secret Manager.
-//   * `sm://<secret>`: same as `sm://<CloudProject>/<secret>`.
-//   * `devsecret://<base64-encoded secret>`: return this concrete secret.
-//   * `devsecret-gen://tink/aead`: generate a new secret of the Tink AEAD.
-//   * `devsecret-text://<string>`: return this concrete secret.
+//   - `sm://<project>/<secret>`: a concrete secret in Google Secret Manager.
+//   - `sm://<secret>`: same as `sm://<CloudProject>/<secret>`.
+//   - `devsecret://<base64-encoded secret>`: return this concrete secret.
+//   - `devsecret-gen://tink/aead`: generate a new secret of the Tink AEAD.
+//   - `devsecret-text://<string>`: return this concrete secret.
+//
+// Caches secrets loaded from Google Secret Manager in memory and sets up
+// a periodic background task to update the cached values to facilitate graceful
+// rotation.
+//
+// Calls to StoredSecret return the latest value from this local cache and thus
+// are fast. To be notified about changes to the secret as soon as they are
+// detected use AddRotationHandler.
 func (sm *SecretManagerStore) StoredSecret(ctx context.Context, name string) (Secret, error) {
-	return sm.readAndTrackSecret(ctx, name, false)
+	name, err := sm.normalizeName(name)
+	if err != nil {
+		return Secret{}, err
+	}
+
+	sm.rwm.RLock()
+	known := sm.secretsByName[name]
+	sm.rwm.RUnlock()
+	if known != nil {
+		return known.value, nil
+	}
+
+	// Note: this lock effectively means we load one secret at a time. This should
+	// be fine, there shouldn't be many secrets. And it is probably better to
+	// serialize all loading than to hit the GSM from a lot of handlers at the
+	// same time when referring to a "popular" secret.
+	sm.rwm.Lock()
+	defer sm.rwm.Unlock()
+
+	// Double check after grabbing the write lock.
+	if known := sm.secretsByName[name]; known != nil {
+		return known.value, nil
+	}
+
+	// Read the initial values of the secret.
+	secret, err := sm.readSecret(ctx, name)
+	if err != nil {
+		return Secret{}, err
+	}
+	secret.logActiveVersions(ctx)
+	secret.logNextReloadTime(ctx)
+
+	if sm.secretsByName == nil {
+		sm.secretsByName = make(map[string]*trackedSecret, 1)
+	}
+	sm.secretsByName[name] = secret
+
+	// Wake up the MaintenanceLoop (if any) to let it reschedule the next refresh.
+	if !secret.nextReload.IsZero() {
+		heap.Push(&sm.secretsByTime, secret)
+		if sm.wakeUp != nil {
+			close(sm.wakeUp)
+			sm.wakeUp = nil
+		}
+	}
+
+	return secret.value, nil
 }
 
 // AddRotationHandler registers a callback which is called when the stored
@@ -172,6 +240,23 @@ func (sm *SecretManagerStore) AddRotationHandler(ctx context.Context, name strin
 	}
 }
 
+// ReportMetrics is called on each metrics flush to populate metrics.
+func (sm *SecretManagerStore) ReportMetrics(ctx context.Context) {
+	sm.rwm.RLock()
+	defer sm.rwm.RUnlock()
+	for name, secret := range sm.secretsByName {
+		// `name` is output of normalizeName(...)
+		if strings.HasPrefix(name, "sm://") {
+			// `name` is "sm://<project>/<secret>".
+			parts := strings.SplitN(name[len("sm://"):], "/", 2)
+			project, name := parts[0], parts[1]
+			versionMetric.Set(ctx, secret.versionCurrent, project, name, "current")
+			versionMetric.Set(ctx, secret.versionPrevious, project, name, "previous")
+			versionMetric.Set(ctx, secret.versionNext, project, name, "next")
+		}
+	}
+}
+
 ////////////////////////////////////////////////////////////////////////////////
 
 const (
@@ -186,29 +271,39 @@ const (
 )
 
 // trackedSecret is a secret that is periodically reread in MaintenanceLoop.
+//
+// Instances of this type are static once constructed and thus are safe to
+// share across goroutines.
 type trackedSecret struct {
-	name            string    // the name it was loaded under
-	withPrevVersion bool      // true to fetch the previous version
-	value           Secret    // the actual value
-	versions        [2]int64  // the latest and one previous (if enabled) version numbers
-	attempts        int       // how many consecutive times we failed to reload the secret
-	nextReload      time.Time // when we should reload the secret or zero if reloads are disabled
+	name  string // the name it was loaded under
+	value Secret // the latest fetched state of the secret
+
+	versionCurrent  int64 // the currently active version or 0 for static dev secrets
+	versionPrevious int64 // the previously active version or 0 if not available
+	versionNext     int64 // the next active version or 0 if not available
+
+	attempts   int       // how many consecutive times we failed to reload the secret
+	nextReload time.Time // when we should reload the secret or zero for static dev secrets
 }
 
 func (s *trackedSecret) logActiveVersions(ctx context.Context) {
-	if s.versions != [2]int64{0, 0} {
-		formatVer := func(v int64) string {
-			if v == 0 {
-				return "none"
-			}
-			return strconv.FormatInt(v, 10)
-		}
-		logging.Infof(ctx, "Loaded secret %q, active versions latest=%s, previous=%s",
-			s.name,
-			formatVer(s.versions[0]),
-			formatVer(s.versions[1]),
-		)
+	if s.versionCurrent == 0 {
+		return
 	}
+
+	formatVer := func(v int64) string {
+		if v == 0 {
+			return "none"
+		}
+		return strconv.FormatInt(v, 10)
+	}
+
+	logging.Infof(ctx, "Loaded secret %q (versions: current=%s, previous=%s, next=%s)",
+		s.name,
+		formatVer(s.versionCurrent),
+		formatVer(s.versionPrevious),
+		formatVer(s.versionNext),
+	)
 }
 
 func (s *trackedSecret) logNextReloadTime(ctx context.Context) {
@@ -229,59 +324,6 @@ func (pq *trackedSecretsPQ) Push(x interface{}) {
 
 func (pq *trackedSecretsPQ) Pop() interface{} {
 	panic("Pop is not actually used, but defined to comply with heap.Interface")
-}
-
-func (sm *SecretManagerStore) readAndTrackSecret(ctx context.Context, name string, withPrevVersion bool) (Secret, error) {
-	name, err := sm.normalizeName(name)
-	if err != nil {
-		return Secret{}, err
-	}
-
-	sm.rwm.RLock()
-	known := sm.secretsByName[name]
-	sm.rwm.RUnlock()
-	if known != nil {
-		return known.value, nil
-	}
-
-	// Note: this lock effectively means we load one secret at a time. This should
-	// be fine, there shouldn't be many secrets. And it is probably better to
-	// serialize all loading than to hit the GSM from a lot of handlers at the
-	// same time when referring to a "popular" secret.
-	sm.rwm.Lock()
-	defer sm.rwm.Unlock()
-
-	// Double check after grabbing the write lock.
-	if known := sm.secretsByName[name]; known != nil {
-		return known.value, nil
-	}
-
-	// Read the initial values of the secret.
-	secret, err := sm.readSecret(ctx, name, withPrevVersion)
-	if err != nil {
-		return Secret{}, err
-	}
-	secret.logActiveVersions(ctx)
-	secret.logNextReloadTime(ctx)
-
-	// Note: first withPrevVersion option wins, i.e. it is impossible to convert
-	// a secret loaded withPrevVersion=false to the one withPrevVersion=true
-	// and vice-versa. This is fine, since it is private API for now.
-	if sm.secretsByName == nil {
-		sm.secretsByName = make(map[string]*trackedSecret, 1)
-	}
-	sm.secretsByName[name] = secret
-
-	// Wake up the MaintenanceLoop (if any) to let it reschedule the next refresh.
-	if !secret.nextReload.IsZero() {
-		heap.Push(&sm.secretsByTime, secret)
-		if sm.wakeUp != nil {
-			close(sm.wakeUp)
-			sm.wakeUp = nil
-		}
-	}
-
-	return secret.value, nil
 }
 
 // normalizeName check the secret name format and normalizes it.
@@ -315,7 +357,7 @@ func (sm *SecretManagerStore) normalizeName(name string) (string, error) {
 }
 
 // readSecret fetches a secret given its normalized name.
-func (sm *SecretManagerStore) readSecret(ctx context.Context, name string, withPrevVersion bool) (*trackedSecret, error) {
+func (sm *SecretManagerStore) readSecret(ctx context.Context, name string) (*trackedSecret, error) {
 	switch {
 	case strings.HasPrefix(name, "devsecret://"):
 		value, err := base64.RawStdEncoding.DecodeString(strings.TrimPrefix(name, "devsecret://"))
@@ -324,7 +366,7 @@ func (sm *SecretManagerStore) readSecret(ctx context.Context, name string, withP
 		}
 		return &trackedSecret{
 			name:  name,
-			value: Secret{Current: value},
+			value: Secret{Active: value},
 		}, nil
 
 	case strings.HasPrefix(name, "devsecret-gen://"):
@@ -336,7 +378,7 @@ func (sm *SecretManagerStore) readSecret(ctx context.Context, name string, withP
 			}
 			return &trackedSecret{
 				name:  name,
-				value: Secret{Current: value},
+				value: Secret{Active: value},
 			}, nil
 		default:
 			return nil, errors.Reason("devsecret-gen:// kind %q is not supported", kind).Err()
@@ -345,11 +387,11 @@ func (sm *SecretManagerStore) readSecret(ctx context.Context, name string, withP
 	case strings.HasPrefix(name, "devsecret-text://"):
 		return &trackedSecret{
 			name:  name,
-			value: Secret{Current: []byte(strings.TrimPrefix(name, "devsecret-text://"))},
+			value: Secret{Active: []byte(strings.TrimPrefix(name, "devsecret-text://"))},
 		}, nil
 
 	case strings.HasPrefix(name, "sm://"):
-		return sm.readSecretFromGSM(ctx, name, withPrevVersion)
+		return sm.readSecretFromGSM(ctx, name)
 
 	default:
 		panic("impossible, already checked in normalizeSecretName")
@@ -357,7 +399,7 @@ func (sm *SecretManagerStore) readSecret(ctx context.Context, name string, withP
 }
 
 // readSecretFromGSM returns a sm://... secret given its normalized name.
-func (sm *SecretManagerStore) readSecretFromGSM(ctx context.Context, name string, withPrevVersion bool) (*trackedSecret, error) {
+func (sm *SecretManagerStore) readSecretFromGSM(ctx context.Context, name string) (*trackedSecret, error) {
 	logging.Debugf(ctx, "Loading secret %q", name)
 
 	// `name` here must have sm://<project>/<secret> format.
@@ -367,53 +409,105 @@ func (sm *SecretManagerStore) readSecretFromGSM(ctx context.Context, name string
 	}
 	project, secret := parts[0], parts[1]
 
-	// The latest version is used as the primary active version.
-	latest, err := sm.AccessSecretVersion(ctx, &secretmanagerpb.AccessSecretVersionRequest{
-		Name: fmt.Sprintf("projects/%s/secrets/%s/versions/latest", project, secret),
-	})
-	if err != nil {
-		return nil, errors.Annotate(err, "failed to get the latest version of the secret %q", name).Err()
+	// Try to access "current", "previous", "next" versions if they are available.
+	eg, egctx := errgroup.WithContext(ctx)
+	var (
+		current  secretVersion
+		previous secretVersion
+		next     secretVersion
+	)
+	attemptAccess := func(ver string, dest *secretVersion) error {
+		switch resp, err := sm.accessSecretVersion(egctx, project, secret, ver); {
+		case err == nil:
+			*dest = *resp
+		case !isMissingOrDisabledVersion(err):
+			return errors.Annotate(err, "version %q", ver).Err()
+		}
+		return nil
+	}
+	eg.Go(func() error { return attemptAccess("current", &current) })
+	eg.Go(func() error { return attemptAccess("previous", &previous) })
+	eg.Go(func() error { return attemptAccess("next", &next) })
+	if err := eg.Wait(); err != nil {
+		return nil, errors.Annotate(err, "loading the secret %q", name).Err()
 	}
 
-	// The version name has format "projects/.../secrets/.../versions/<number>".
-	// We want to grab the version number to peek at the previous one (if any).
-	// Note that GSM uses numeric project IDs in `latest.Name` instead of Cloud
-	// Project names, so we can't just trim the prefix.
-	idx := strings.LastIndex(latest.Name, "/")
-	if idx == -1 {
-		return nil, errors.Reason("unexpected version name format %q", latest.Name).Err()
-	}
-	version, err := strconv.ParseInt(latest.Name[idx+1:], 10, 64)
-	if err != nil {
-		return nil, errors.Reason("unexpected version name format %q", latest.Name).Err()
+	// If there's no "current", fallback to loading "latest" instead of "current"
+	// and the one version before it as instead of "previous" (if necessary). This
+	// is a scheme used by this code previously.
+	if current.version == 0 {
+		latest, err := sm.accessSecretVersion(ctx, project, secret, "latest")
+		if err != nil {
+			return nil, errors.Annotate(err, "failed to get the latest version of the secret %q", name).Err()
+		}
+		current = *latest
+		if current.version > 1 && previous.version == 0 {
+			prev, err := sm.accessSecretVersion(ctx, project, secret, fmt.Sprintf("%d", current.version-1))
+			switch {
+			case err == nil:
+				previous = *prev
+			case !isMissingOrDisabledVersion(err):
+				return nil, errors.Annotate(err, "failed to get the previous version of the secret %q", name).Err()
+			}
+		}
 	}
 
-	result := &trackedSecret{
+	// Set the active version, collect non-current versions into "Passive" list.
+	value := Secret{Active: current.payload}
+	seen := map[int64]bool{current.version: true}
+	if previous.version != 0 && !seen[previous.version] {
+		value.Passive = append(value.Passive, previous.payload)
+		seen[previous.version] = true
+	}
+	if next.version != 0 && !seen[next.version] {
+		value.Passive = append(value.Passive, next.payload)
+		seen[next.version] = true
+	}
+
+	return &trackedSecret{
 		name:            name,
-		withPrevVersion: withPrevVersion,
-		value:           Secret{Current: latest.Payload.Data},
-		versions:        [2]int64{version, 0}, // note: GSM versions start with 1
+		value:           value,
+		versionCurrent:  current.version,
+		versionPrevious: previous.version, // may be 0
+		versionNext:     next.version,     // may be 0
 		nextReload:      nextReloadTime(ctx),
-	}
-	if !withPrevVersion || version == 1 {
-		return result, nil
-	}
+	}, nil
+}
 
-	// Potentially have a previous version. Try to grab it.
-	prevVersion := version - 1
-	previous, err := sm.AccessSecretVersion(ctx, &secretmanagerpb.AccessSecretVersionRequest{
-		Name: fmt.Sprintf("projects/%s/secrets/%s/versions/%d", project, secret, prevVersion),
+type secretVersion struct {
+	version int64  // integer version, >=1 for loaded secrets
+	payload []byte // the actual secret value
+}
+
+// accessSecretVersion wraps the AccessSecretVersion RPC, decoding the version.
+//
+// Returns gRPC errors.
+func (sm *SecretManagerStore) accessSecretVersion(ctx context.Context, project, secret, version string) (*secretVersion, error) {
+	resp, err := sm.AccessSecretVersion(ctx, &secretmanagerpb.AccessSecretVersionRequest{
+		Name: fmt.Sprintf("projects/%s/secrets/%s/versions/%s", project, secret, version),
 	})
-	switch status.Code(err) {
-	case codes.OK:
-		result.value.Previous = [][]byte{previous.Payload.Data}
-		result.versions[1] = prevVersion
-		return result, nil
-	case codes.FailedPrecondition, codes.NotFound:
-		return result, nil // already disabled or deleted, this is fine
-	default:
-		return nil, errors.Annotate(err, "failed to read the previous version %d of the secret %q", prevVersion, name).Err()
+	if err != nil {
+		return nil, err
 	}
+	// The version name has format "projects/.../secrets/.../versions/<number>".
+	// We want to grab the version number. Note that GSM uses numeric project IDs
+	// in `resp.Name` instead of Cloud Project names, so we can't just trim
+	// the prefix.
+	idx := strings.LastIndex(resp.Name, "/")
+	if idx == -1 {
+		return nil, status.Errorf(codes.Unknown, "unexpected version name format %q", resp.Name)
+	}
+	ver, err := strconv.ParseInt(resp.Name[idx+1:], 10, 64)
+	if err != nil {
+		return nil, status.Errorf(codes.Unknown, "unexpected version name format %q", resp.Name)
+	}
+	if ver <= 0 {
+		return nil, status.Errorf(codes.Unknown, "the version is unexpectedly non-positive %q", resp.Name)
+	}
+	return &secretVersion{
+		version: ver,
+		payload: resp.Payload.Data,
+	}, nil
 }
 
 // reloadNextSecretLocked looks at the secret at the top of secretsByTime PQ and
@@ -459,7 +553,7 @@ func (sm *SecretManagerStore) reloadNextSecretLocked(ctx context.Context, wg *sy
 // Logs errors inside. Fields `secret.attempts` and `secret.nextReload` are
 // mutated even on failures.
 func (sm *SecretManagerStore) tryReloadSecretLocked(ctx context.Context, secret *trackedSecret) bool {
-	fresh, err := sm.readSecret(ctx, secret.name, secret.withPrevVersion)
+	fresh, err := sm.readSecret(ctx, secret.name)
 	if err != nil {
 		secret.attempts += 1
 		sleep := reloadBackoffInterval(ctx, secret.attempts)
@@ -484,6 +578,13 @@ func (sm *SecretManagerStore) emitTestingEvent(ctx context.Context, msg string, 
 		case <-ctx.Done():
 		}
 	}
+}
+
+// isMissingOrDisabledVersion checks for the gRPC code representing missing or
+// disabled versions.
+func isMissingOrDisabledVersion(err error) bool {
+	code := status.Code(err)
+	return code == codes.NotFound || code == codes.FailedPrecondition
 }
 
 // nextReloadTime returns a time when we should try to reload the secret.

@@ -62,6 +62,7 @@ type cmdLaunch struct {
 	dump      bool
 	noLEDTag  bool
 	resultdb  job.RDBEnablement
+	realBuild bool
 }
 
 func (c *cmdLaunch) initFlags(opts cmdBaseOptions) {
@@ -74,6 +75,8 @@ func (c *cmdLaunch) initFlags(opts cmdBaseOptions) {
 		 If "on", resultdb will be forcefully enabled.
 		 If "off", resultdb will be forcefully disabled.
 		 If unspecified, resultdb will be enabled if the original build had resultdb enabled.`))
+	c.Flags.BoolVar(&c.realBuild, "real-build", false,
+		"Launch a real buildbucket build instead of a raw swarming task.")
 	c.cmdBase.initFlags(opts)
 }
 
@@ -90,12 +93,7 @@ func (c *cmdLaunch) execute(ctx context.Context, authClient *http.Client, _ auth
 		return nil, err
 	}
 
-	// Currently modernize only means 'upgrade to bbagent from kitchen'.
-	if bb := inJob.GetBuildbucket(); c.modernize && bb != nil {
-		bb.LegacyKitchen = false
-	}
-
-	task, meta, err := ledcmd.LaunchSwarming(ctx, authClient, inJob, ledcmd.LaunchSwarmingOpts{
+	opts := ledcmd.LaunchSwarmingOpts{
 		DryRun:          c.dump,
 		UserID:          uid,
 		FinalBuildProto: "build.proto.json",
@@ -103,7 +101,49 @@ func (c *cmdLaunch) execute(ctx context.Context, authClient *http.Client, _ auth
 		ParentTaskId:    os.Getenv(swarmingimpl.TaskIDEnvVar),
 		ResultDB:        c.resultdb,
 		NoLEDTag:        c.noLEDTag,
-	})
+	}
+
+	buildbucketHostname := inJob.GetBuildbucket().GetBbagentArgs().GetBuild().GetInfra().GetBuildbucket().GetHostname()
+	swarmingHostname := inJob.Info().SwarmingHostname()
+	miloHost := "ci.chromium.org"
+	if strings.Contains(buildbucketHostname, "-dev") || strings.Contains(swarmingHostname, "-dev") {
+		miloHost = "luci-milo-dev.appspot.com"
+	}
+
+	// Currently modernize only means 'upgrade to bbagent from kitchen'.
+	if bb := inJob.GetBuildbucket(); bb != nil {
+		if c.modernize {
+			bb.LegacyKitchen = false
+		}
+		if c.realBuild {
+			build, err := ledcmd.LaunchBuild(ctx, authClient, inJob, opts)
+			if err != nil {
+				return nil, err
+			}
+			if c.dump {
+				return build, nil
+			}
+			logging.Infof(ctx, "LUCI UI: https://%s/b/%d", miloHost, build.Id)
+			if !terminal.IsTerminal(int(os.Stdout.Fd())) {
+				ret := &struct {
+					Buildbucket struct {
+						// The id of the launched build.
+						BuildID int64 `json:"build_id"`
+
+						// The hostname of the buildbucket server
+						Hostname string `json:"host_name"`
+					} `json:"buildbucket"`
+				}{}
+
+				ret.Buildbucket.BuildID = build.Id
+				ret.Buildbucket.Hostname = buildbucketHostname
+				return ret, nil
+			}
+			return nil, nil
+		}
+	}
+
+	task, meta, err := ledcmd.LaunchSwarming(ctx, authClient, inJob, opts)
 	if err != nil {
 		return nil, err
 	}
@@ -111,13 +151,8 @@ func (c *cmdLaunch) execute(ctx context.Context, authClient *http.Client, _ auth
 		return task, nil
 	}
 
-	swarmingHostname := inJob.Info().SwarmingHostname()
 	logging.Infof(ctx, "Launched swarming task: https://%s/task?id=%s",
 		swarmingHostname, meta.TaskId)
-	miloHost := "ci.chromium.org"
-	if strings.Contains(swarmingHostname, "-dev") {
-		miloHost = "luci-milo-dev.appspot.com"
-	}
 	logging.Infof(ctx, "LUCI UI: https://%s/swarming/task/%s?server=%s",
 		miloHost, meta.TaskId, swarmingHostname)
 

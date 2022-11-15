@@ -16,8 +16,9 @@ import { AuthorizedPrpcClient } from '@/clients/authorized_client';
 
 import {
   AssociatedBug,
-  ClusterId,
   Changelist,
+  ClusterId,
+  Variant,
 } from './shared_models';
 
 export const getClustersService = () => {
@@ -50,6 +51,10 @@ export class ClustersService {
   async queryClusterFailures(request: QueryClusterFailuresRequest): Promise<QueryClusterFailuresResponse> {
     return this.client.call(ClustersService.SERVICE, 'QueryClusterFailures', request);
   }
+
+  async queryExoneratedTestVariants(request: QueryClusterExoneratedTestVariantsRequest): Promise<QueryClusterExoneratedTestVariantsResponse> {
+    return this.client.call(ClustersService.SERVICE, 'QueryExoneratedTestVariants', request);
+  }
 }
 
 export interface BatchGetClustersRequest {
@@ -78,13 +83,13 @@ export interface Cluster {
   // Only populated for suggested clusters where has_example = true.
   title?: string;
   // The total number of user changelists which failed presubmit.
-  userClsFailedPresubmit: MetricValues;
+  userClsFailedPresubmit: ImpactValues;
   // The total number of failures in the cluster that occurred on tryjobs
   // that were critical (presubmit-blocking) and were exonerated for a
   // reason other than NOT_CRITICAL or UNEXPECTED_PASS.
-  criticalFailuresExonerated: MetricValues;
+  criticalFailuresExonerated: ImpactValues;
   // The total number of failures in the cluster.
-  failures: MetricValues;
+  failures: ImpactValues;
   // The failure association rule equivalent to the cluster. Populated only
   // for suggested clusters where has_example = true; for rule-based
   // clusters, lookup the rule instead. Used to facilitate creating a new
@@ -92,7 +97,7 @@ export interface Cluster {
   equivalentFailureAssociationRule: string | undefined;
 }
 
-export interface MetricValues {
+export interface ImpactValues {
   // The impact for the last day.
   oneDay: Counts;
   // The impact for the last three days.
@@ -177,7 +182,7 @@ export interface ClusterSummary {
 }
 
 export interface QueryClusterFailuresRequest {
-  // The resource name of the cluster to retrieve failures for.
+  // The resource name of the cluster failures to retrieve.
   // Format: projects/{project}/clusters/{cluster_algorithm}/{cluster_id}/failures.
   parent: string;
 }
@@ -218,7 +223,8 @@ export type PresubmitRunMode =
     'PRESUBMIT_RUN_MODE_UNSPECIFIED'
     | 'DRY_RUN'
     | 'FULL_RUN'
-    | 'QUICK_DRY_RUN';
+    | 'QUICK_DRY_RUN'
+    | 'NEW_PATCHSET_RUN';
 
 // Refer to luci.analysis.v1.PresubmitRunStatus for documentation.
 export type PresubmitRunStatus =
@@ -239,20 +245,6 @@ export type BuildStatus =
 export interface Exoneration {
   // The machine-readable reason for the exoneration.
   reason: ExonerationReason;
-}
-
-// Key/Value Variant pair that describes (part of) a way to run a test.
-export interface VariantPair {
-  key?: string;
-  value?: string;
-}
-
-export interface VariantDef {
-  [key: string]: string | undefined;
-}
-
-export interface Variant {
-  def: VariantDef;
 }
 
 // Identity of a presubmit run.
@@ -279,7 +271,7 @@ export interface DistinctClusterFailure {
   // The identity of the test.
   testId: string;
 
-  // The test variant. Describes a way of running a test.
+  // The variant. Describes a way of running a test.
   variant?: Variant;
 
   partitionTime: string; // RFC 3339 encoded date/time.
@@ -323,4 +315,38 @@ export interface DistinctClusterFailure {
 
   // The number of test results in the group.
   count : number;
+}
+
+export interface QueryClusterExoneratedTestVariantsRequest {
+  // The resource name of the cluster exonerated test variants to retrieve.
+  // Format: projects/{project}/clusters/{cluster_algorithm}/{cluster_id}/exoneratedTestVariants.
+  parent: string;
+}
+
+export interface QueryClusterExoneratedTestVariantsResponse {
+  // A list of test variants in the cluster which have exonerated critical
+  // failures. Ordered by recency of the exoneration (most recent exonerations
+  // first) and limited to at most 100 test variants.
+  testVariants?: ClusterExoneratedTestVariant[];
+}
+
+// ClusterExoneratedTestVariant represents a test variant in a cluster
+// which has been exonerated. A cluster test variant is the subset
+// of a test variant that intersects with the failures of a cluster.
+export interface ClusterExoneratedTestVariant {
+  // A unique identifier of the test in a LUCI project.
+  testId: string;
+
+  // The variant. Describes a way of running a test.
+  variant?: Variant;
+
+  // The number of critical (presubmit-blocking) failures in the
+  // cluster which have been exonerated on this test variant
+  // in the last week.
+  criticalFailuresExonerated: number;
+
+  // The partition time of the most recent exoneration of a
+  // critical failure.
+  // RFC 3339 encoded date/time.
+  lastExoneration: string;
 }

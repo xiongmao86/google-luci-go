@@ -17,11 +17,13 @@ package datastoreutil
 import (
 	"context"
 	"testing"
-
-	gfim "go.chromium.org/luci/bisection/model"
+	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
 
+	"go.chromium.org/luci/bisection/model"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 )
@@ -38,7 +40,7 @@ func TestGetBuild(t *testing.T) {
 
 	Convey("Build found", t, func() {
 		// Prepare datastore
-		failed_build := &gfim.LuciFailedBuild{
+		failed_build := &model.LuciFailedBuild{
 			Id: 101,
 		}
 		So(datastore.Put(c, failed_build), ShouldBeNil)
@@ -64,7 +66,7 @@ func TestGetAnalysisForBuild(t *testing.T) {
 
 	Convey("No analysis found", t, func() {
 		// Prepare datastore
-		failedBuild := &gfim.LuciFailedBuild{
+		failedBuild := &model.LuciFailedBuild{
 			Id: 101,
 		}
 		So(datastore.Put(c, failedBuild), ShouldBeNil)
@@ -78,18 +80,18 @@ func TestGetAnalysisForBuild(t *testing.T) {
 
 	Convey("Analysis found", t, func() {
 		// Prepare datastore
-		failedBuild := &gfim.LuciFailedBuild{
+		failedBuild := &model.LuciFailedBuild{
 			Id: 101,
 		}
 		So(datastore.Put(c, failedBuild), ShouldBeNil)
 
-		compileFailure := &gfim.CompileFailure{
+		compileFailure := &model.CompileFailure{
 			Id:    101,
 			Build: datastore.KeyForObj(c, failedBuild),
 		}
 		So(datastore.Put(c, compileFailure), ShouldBeNil)
 
-		compileFailureAnalysis := &gfim.CompileFailureAnalysis{
+		compileFailureAnalysis := &model.CompileFailureAnalysis{
 			Id:                 1230001,
 			CompileFailure:     datastore.KeyForObj(c, compileFailure),
 			FirstFailedBuildId: 101,
@@ -107,30 +109,30 @@ func TestGetAnalysisForBuild(t *testing.T) {
 
 	Convey("Related analysis found", t, func() {
 		// Prepare datastore
-		firstFailedBuild := &gfim.LuciFailedBuild{
+		firstFailedBuild := &model.LuciFailedBuild{
 			Id: 200,
 		}
 		So(datastore.Put(c, firstFailedBuild), ShouldBeNil)
 
-		firstCompileFailure := &gfim.CompileFailure{
+		firstCompileFailure := &model.CompileFailure{
 			Id:    200,
 			Build: datastore.KeyForObj(c, firstFailedBuild),
 		}
 		So(datastore.Put(c, firstCompileFailure), ShouldBeNil)
 
-		failedBuild := &gfim.LuciFailedBuild{
+		failedBuild := &model.LuciFailedBuild{
 			Id: 201,
 		}
 		So(datastore.Put(c, failedBuild), ShouldBeNil)
 
-		compileFailure := &gfim.CompileFailure{
+		compileFailure := &model.CompileFailure{
 			Id:               201,
 			Build:            datastore.KeyForObj(c, failedBuild),
 			MergedFailureKey: datastore.KeyForObj(c, firstCompileFailure),
 		}
 		So(datastore.Put(c, compileFailure), ShouldBeNil)
 
-		compileFailureAnalysis := &gfim.CompileFailureAnalysis{
+		compileFailureAnalysis := &model.CompileFailureAnalysis{
 			Id:             1230002,
 			CompileFailure: datastore.KeyForObj(c, firstCompileFailure),
 		}
@@ -150,7 +152,7 @@ func TestGetHeuristicAnalysis(t *testing.T) {
 	c := memory.Use(context.Background())
 
 	Convey("No heuristic analysis found", t, func() {
-		compileFailureAnalysis := &gfim.CompileFailureAnalysis{
+		compileFailureAnalysis := &model.CompileFailureAnalysis{
 			Id: 1230003,
 		}
 		heuristicAnalysis, err := GetHeuristicAnalysis(c, compileFailureAnalysis)
@@ -160,12 +162,12 @@ func TestGetHeuristicAnalysis(t *testing.T) {
 
 	Convey("Heuristic analysis found", t, func() {
 		// Prepare datastore
-		compileFailureAnalysis := &gfim.CompileFailureAnalysis{
+		compileFailureAnalysis := &model.CompileFailureAnalysis{
 			Id: 1230003,
 		}
 		So(datastore.Put(c, compileFailureAnalysis), ShouldBeNil)
 
-		compileHeuristicAnalysis := &gfim.CompileHeuristicAnalysis{
+		compileHeuristicAnalysis := &model.CompileHeuristicAnalysis{
 			Id:             4560001,
 			ParentAnalysis: datastore.KeyForObj(c, compileFailureAnalysis),
 		}
@@ -187,7 +189,7 @@ func TestGetSuspects(t *testing.T) {
 
 	Convey("No suspects found", t, func() {
 		// Prepare datastore
-		heuristicAnalysis := &gfim.CompileHeuristicAnalysis{
+		heuristicAnalysis := &model.CompileHeuristicAnalysis{
 			Id: 700,
 		}
 		So(datastore.Put(c, heuristicAnalysis), ShouldBeNil)
@@ -200,24 +202,24 @@ func TestGetSuspects(t *testing.T) {
 
 	Convey("All suspects found", t, func() {
 		// Prepare datastore
-		heuristicAnalysis := &gfim.CompileHeuristicAnalysis{
+		heuristicAnalysis := &model.CompileHeuristicAnalysis{
 			Id: 701,
 		}
 		So(datastore.Put(c, heuristicAnalysis), ShouldBeNil)
 
-		suspect1 := &gfim.Suspect{
+		suspect1 := &model.Suspect{
 			ParentAnalysis: datastore.KeyForObj(c, heuristicAnalysis),
 			Score:          1,
 		}
-		suspect2 := &gfim.Suspect{
+		suspect2 := &model.Suspect{
 			ParentAnalysis: datastore.KeyForObj(c, heuristicAnalysis),
 			Score:          3,
 		}
-		suspect3 := &gfim.Suspect{
+		suspect3 := &model.Suspect{
 			ParentAnalysis: datastore.KeyForObj(c, heuristicAnalysis),
 			Score:          4,
 		}
-		suspect4 := &gfim.Suspect{
+		suspect4 := &model.Suspect{
 			ParentAnalysis: datastore.KeyForObj(c, heuristicAnalysis),
 			Score:          2,
 		}
@@ -227,11 +229,11 @@ func TestGetSuspects(t *testing.T) {
 		So(datastore.Put(c, suspect4), ShouldBeNil)
 
 		// Add a different heuristic analysis with its own suspect
-		otherHeuristicAnalysis := &gfim.CompileHeuristicAnalysis{
+		otherHeuristicAnalysis := &model.CompileHeuristicAnalysis{
 			Id: 702,
 		}
 		So(datastore.Put(c, heuristicAnalysis), ShouldBeNil)
-		otherSuspect := &gfim.Suspect{
+		otherSuspect := &model.Suspect{
 			ParentAnalysis: datastore.KeyForObj(c, otherHeuristicAnalysis),
 			Score:          5,
 		}
@@ -260,20 +262,20 @@ func TestGetCompileFailureForAnalysis(t *testing.T) {
 	})
 
 	Convey("Have analysis for compile failure", t, func() {
-		build := &gfim.LuciFailedBuild{
+		build := &model.LuciFailedBuild{
 			Id: 111,
 		}
 		So(datastore.Put(c, build), ShouldBeNil)
 		datastore.GetTestable(c).CatchupIndexes()
 
-		compileFailure := &gfim.CompileFailure{
+		compileFailure := &model.CompileFailure{
 			Id:    123,
 			Build: datastore.KeyForObj(c, build),
 		}
 		So(datastore.Put(c, compileFailure), ShouldBeNil)
 		datastore.GetTestable(c).CatchupIndexes()
 
-		analysis := &gfim.CompileFailureAnalysis{
+		analysis := &model.CompileFailureAnalysis{
 			Id:             456,
 			CompileFailure: datastore.KeyForObj(c, compileFailure),
 		}
@@ -283,5 +285,160 @@ func TestGetCompileFailureForAnalysis(t *testing.T) {
 		cf, err := GetCompileFailureForAnalysis(c, 456)
 		So(err, ShouldBeNil)
 		So(cf.Id, ShouldEqual, 123)
+	})
+}
+
+func TestGetRerunsForRerunBuild(t *testing.T) {
+	t.Parallel()
+	c := memory.Use(context.Background())
+	datastore.GetTestable(c).AddIndexes(&datastore.IndexDefinition{
+		Kind: "SingleRerun",
+		SortBy: []datastore.IndexColumn{
+			{
+				Property: "rerun_build",
+			},
+			{
+				Property: "start_time",
+			},
+		},
+	})
+	cl := testclock.New(testclock.TestTimeUTC)
+	c = clock.Set(c, cl)
+
+	Convey("GetRerunsForRerunBuild", t, func() {
+		// Set up reruns
+		rerunBuildModel := &model.CompileRerunBuild{
+			Id: 8800,
+		}
+		So(datastore.Put(c, rerunBuildModel), ShouldBeNil)
+		datastore.GetTestable(c).CatchupIndexes()
+
+		reruns, err := GetRerunsForRerunBuild(c, rerunBuildModel)
+		So(err, ShouldBeNil)
+		So(len(reruns), ShouldEqual, 0)
+		_, err = GetLastRerunForRerunBuild(c, rerunBuildModel)
+		So(err, ShouldNotBeNil)
+
+		singleRerun1 := &model.SingleRerun{
+			Id:         1,
+			RerunBuild: datastore.KeyForObj(c, rerunBuildModel),
+			StartTime:  clock.Now(c),
+		}
+
+		singleRerun2 := &model.SingleRerun{
+			Id:         2,
+			RerunBuild: datastore.KeyForObj(c, rerunBuildModel),
+			StartTime:  clock.Now(c).Add(time.Hour),
+		}
+
+		singleRerun3 := &model.SingleRerun{
+			Id:         3,
+			RerunBuild: datastore.KeyForObj(c, rerunBuildModel),
+			StartTime:  clock.Now(c).Add(time.Minute),
+		}
+
+		So(datastore.Put(c, singleRerun1), ShouldBeNil)
+		So(datastore.Put(c, singleRerun2), ShouldBeNil)
+		So(datastore.Put(c, singleRerun3), ShouldBeNil)
+		datastore.GetTestable(c).CatchupIndexes()
+
+		reruns, err = GetRerunsForRerunBuild(c, rerunBuildModel)
+		So(err, ShouldBeNil)
+		So(len(reruns), ShouldEqual, 3)
+		r, err := GetLastRerunForRerunBuild(c, rerunBuildModel)
+		So(err, ShouldBeNil)
+		So(r.Id, ShouldEqual, 2)
+	})
+}
+
+func TestGetNthSectionAnalysis(t *testing.T) {
+	t.Parallel()
+	c := memory.Use(context.Background())
+
+	Convey("No nthsection analysis found", t, func() {
+		cfa := &model.CompileFailureAnalysis{
+			Id: 123,
+		}
+		nsa, err := GetNthSectionAnalysis(c, cfa)
+		So(err, ShouldBeNil)
+		So(nsa, ShouldBeNil)
+	})
+
+	Convey("More than one nthsection analysis found", t, func() {
+		cfa := &model.CompileFailureAnalysis{
+			Id: 456,
+		}
+		So(datastore.Put(c, cfa), ShouldBeNil)
+		nsa1 := &model.CompileNthSectionAnalysis{
+			ParentAnalysis: datastore.KeyForObj(c, cfa),
+		}
+		nsa2 := &model.CompileNthSectionAnalysis{
+			ParentAnalysis: datastore.KeyForObj(c, cfa),
+		}
+		So(datastore.Put(c, nsa1), ShouldBeNil)
+		So(datastore.Put(c, nsa2), ShouldBeNil)
+
+		_, err := GetNthSectionAnalysis(c, cfa)
+		So(err, ShouldNotBeNil)
+	})
+
+	Convey("Nthsection analysis found", t, func() {
+		cfa := &model.CompileFailureAnalysis{
+			Id: 789,
+		}
+		So(datastore.Put(c, cfa), ShouldBeNil)
+		nsa1 := &model.CompileNthSectionAnalysis{
+			ParentAnalysis: datastore.KeyForObj(c, cfa),
+			Id:             345,
+		}
+		So(datastore.Put(c, nsa1), ShouldBeNil)
+		nsa, err := GetNthSectionAnalysis(c, cfa)
+		So(err, ShouldBeNil)
+		So(nsa.Id, ShouldEqual, 345)
+	})
+}
+
+func TestGetCompileFailureAnalysis(t *testing.T) {
+	t.Parallel()
+	c := memory.Use(context.Background())
+
+	Convey("GetCompileFailureAnalysis", t, func() {
+		_, err := GetCompileFailureAnalysis(c, 123)
+		So(err, ShouldNotBeNil)
+		cfa := &model.CompileFailureAnalysis{
+			Id: 123,
+		}
+		So(datastore.Put(c, cfa), ShouldBeNil)
+		analysis, err := GetCompileFailureAnalysis(c, 123)
+		So(err, ShouldBeNil)
+		So(analysis.Id, ShouldEqual, 123)
+	})
+}
+
+func TestGetOtherSuspectsWithSameCL(t *testing.T) {
+	t.Parallel()
+	c := memory.Use(context.Background())
+
+	Convey("GetOtherSuspectsWithSameCL", t, func() {
+		suspect := &model.Suspect{
+			ReviewUrl: "https://this/is/review/url",
+			Id:        123,
+		}
+		So(datastore.Put(c, suspect), ShouldBeNil)
+		datastore.GetTestable(c).CatchupIndexes()
+		suspects, err := GetOtherSuspectsWithSameCL(c, suspect)
+		So(err, ShouldBeNil)
+		So(len(suspects), ShouldEqual, 0)
+
+		suspect1 := &model.Suspect{
+			ReviewUrl: "https://this/is/review/url",
+			Id:        124,
+		}
+		So(datastore.Put(c, suspect1), ShouldBeNil)
+		datastore.GetTestable(c).CatchupIndexes()
+		suspects, err = GetOtherSuspectsWithSameCL(c, suspect)
+		So(err, ShouldBeNil)
+		So(len(suspects), ShouldEqual, 1)
+		So(suspects[0].Id, ShouldEqual, 124)
 	})
 }

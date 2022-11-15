@@ -1293,6 +1293,7 @@ luci.bucket(
     bindings = None,
     shadows = None,
     constraints = None,
+    dynamic = None,
 )
 ```
 
@@ -1312,6 +1313,7 @@ this bucket and all resources these builds produce. See [luci.realm(...)](#luci.
 * **bindings**: a list of [luci.binding(...)](#luci.binding) to add to the bucket's realm. Will eventually replace `acls`.
 * **shadows**: one or a list of bucket names that this bucket shadows. It means that when triggering a led build for the listed buckets (shadowed buckets), Buildbucket will replace the bucket of the led build with this one (shadowing bucket). Note that this is a part of the new led process (WIP) so it's not in use at the moment. TODO(crbug.com/1114804): update the docstring when we start to use shadow.
 * **constraints**: a [luci.bucket_constraints(...)](#luci.bucket-constraints) to add to the bucket.
+* **dynamic**: a flag for if the bucket is a dynamic bucket. A dynamic bucket must not have pre-defined builders.  Note that this is a part of the new led process (WIP) so it's not in use at the moment. TODO(crbug.com/1114804): update the docstring when we start to use the new feature.
 
 
 
@@ -1510,7 +1512,7 @@ Buildbucket.
 
 * **name**: name of the builder, will show up in UIs and logs. Required.
 * **bucket**: a bucket the builder is in, see [luci.bucket(...)](#luci.bucket) rule. Required.
-* **description_html**: description of the builder, will show up in UIs.
+* **description_html**: description of the builder, will show up in UIs. See https://pkg.go.dev/go.chromium.org/luci/common/data/text/sanitizehtml for the list of allowed HTML elements.
 * **executable**: an executable to run, e.g. a [luci.recipe(...)](#luci.recipe) or [luci.executable(...)](#luci.executable). Required.
 * **properties**: a dict with string keys and JSON-serializable values, defining properties to pass to the executable. Supports the module-scoped defaults. They are merged (non-recursively) with the explicitly passed properties.
 * **allowed_property_overrides**: a list of top-level property keys that can be overridden by users calling the buildbucket ScheduleBuild RPC. If this is set exactly to ['*'], ScheduleBuild is allowed to override any properties. Only property keys which are populated via the `properties` parameter here (or via the module-scoped defaults) are allowed.
@@ -2409,8 +2411,8 @@ Please talk to CQ owners if these restrictions are limiting you.
 
 ##### Examples
 
-Enable the verifier for all CLs touching any file in `third_party/blink`
-directory of the `chromium/src` repo, but not the directory itself:
+Enable the verifier only for all CLs touching any file in `third_party/blink`
+directory of the `chromium/src` repo.
 
     luci.cq_tryjob_verifier(
         location_filters = [
@@ -2421,31 +2423,40 @@ directory of the `chromium/src` repo, but not the directory itself:
         ],
     )
 
-Match a CL which touches at least one file other than `one.txt` inside
-`all/` directory of the Gerrit project `repo`:
+Enable the verifier for CLs that touch files in "foo/", on any host and repo.
+
+    luci.cq_tryjob_verifier(
+        location_filters = [
+            cq.location_filter(path_regexp = 'foo/.+')
+        ],
+    )
+
+Disable the verifier for CLs that *only* touches the "all/one.txt" file in
+"repo" of "example.com". If the CL touches anything else in the same host
+and repo, or touches any file in a different repo and/or host, the verifier
+will be enabled.
 
     luci.cq_tryjob_verifier(
         location_filters = [
             cq.location_filter(
-                gerrit_host_regexp = 'example.com,
-                gerrit_project_regexp = 'repo',
-                path_regexp = '.+'),
-            cq.location_filter(
-                gerrit_host_regexp = 'example.com,
+                gerrit_host_regexp = 'example.com',
                 gerrit_project_regexp = 'repo',
                 path_regexp = 'all/one.txt',
                 exclude = True),
         ],
     )
 
-Match a CL which touches at least one file other than `one.txt` in any
-repository **or** belongs to any other Gerrit server. Note, in this case
-`location_regexp` defaults to `.*`:
+Match a CL which touches at least one file other than `one.txt` inside
+`all/` directory of the Gerrit project `repo`:
 
     luci.cq_tryjob_verifier(
         location_filters = [
             cq.location_filter(
-                gerrit_host_regexp = 'example.com,
+                gerrit_host_regexp = 'example.com',
+                gerrit_project_regexp = 'repo',
+                path_regexp = 'all/.+'),
+            cq.location_filter(
+                gerrit_host_regexp = 'example.com',
                 gerrit_project_regexp = 'repo',
                 path_regexp = 'all/one.txt',
                 exclude = True),
@@ -2593,6 +2604,9 @@ luci.bucket_constraints(bucket = None, pools = None, service_accounts = None)
 
 
 Adds constraints to a bucket.
+
+`service_accounts` added as the bucket's constraints will also be granted
+`role/buildbucket.builderServiceAccount` role.
 
 Used inline in [luci.bucket(...)](#luci.bucket) declarations to provide `pools` and
 `service_accounts` constraints for a bucket. `bucket` argument can be
@@ -3849,6 +3863,9 @@ proto.from_textpb(ctor, text)
 
 Deserializes a protobuf message given its ASCII proto serialization.
 
+The returned message is frozen. Use [proto.clone(...)](#proto.clone) to get a mutable
+copy if necessary.
+
 #### Arguments {#proto.from-textpb-args}
 
 * **ctor**: a message constructor function, the same one you would normally use to create a new message. Required.
@@ -3857,7 +3874,7 @@ Deserializes a protobuf message given its ASCII proto serialization.
 
 #### Returns  {#proto.from-textpb-returns}
 
-Deserialized message constructed via `ctor`.
+Deserialized frozen message constructed via `ctor`.
 
 
 
@@ -3871,6 +3888,9 @@ proto.from_jsonpb(ctor, text)
 
 Deserializes a protobuf message given its JSONPB serialization.
 
+The returned message is frozen. Use [proto.clone(...)](#proto.clone) to get a mutable
+copy if necessary.
+
 #### Arguments {#proto.from-jsonpb-args}
 
 * **ctor**: a message constructor function, the same one you would normally use to create a new message. Required.
@@ -3879,7 +3899,7 @@ Deserializes a protobuf message given its JSONPB serialization.
 
 #### Returns  {#proto.from-jsonpb-returns}
 
-Deserialized message constructed via `ctor`.
+Deserialized frozen message constructed via `ctor`.
 
 
 
@@ -3893,6 +3913,9 @@ proto.from_wirepb(ctor, blob)
 
 Deserializes a protobuf message given its wire serialization.
 
+The returned message is frozen. Use [proto.clone(...)](#proto.clone) to get a mutable
+copy if necessary.
+
 #### Arguments {#proto.from-wirepb-args}
 
 * **ctor**: a message constructor function, the same one you would normally use to create a new message. Required.
@@ -3901,7 +3924,7 @@ Deserializes a protobuf message given its wire serialization.
 
 #### Returns  {#proto.from-wirepb-returns}
 
-Deserialized message constructed via `ctor`.
+Deserialized frozen message constructed via `ctor`.
 
 
 

@@ -121,13 +121,9 @@ type FetchInput struct {
 // NewFetchInput returns FetchInput for a given CL and UpdateCLTask.
 func NewFetchInput(cl *CL, task *UpdateCLTask) *FetchInput {
 	return &FetchInput{
-		CL:      cl,
-		Project: task.GetLuciProject(),
-		// TODO(crbug.com/1358208): replace the below by `Hint: task.GetHint()`,
-		Hint: &UpdateCLTask_Hint{
-			ExternalUpdateTime: task.getUpdateTimeHint(),
-			MetaRevId:          task.GetHint().GetMetaRevId(),
-		},
+		CL:        cl,
+		Project:   task.GetLuciProject(),
+		Hint:      task.GetHint(),
 		Requester: task.GetRequester(),
 	}
 }
@@ -178,7 +174,7 @@ func (u UpdateFields) shouldUpdateSnapshot(cl *CL, backend UpdaterBackend) bool 
 }
 
 // Apply applies the UpdatedFields to a given CL.
-func (u UpdateFields) Apply(cl *CL, backend UpdaterBackend) (changed bool) {
+func (u UpdateFields) Apply(cl *CL, backend UpdaterBackend) (changed, changedSnapshot bool) {
 	if u.ApplicableConfig != nil && !cl.ApplicableConfig.SemanticallyEqual(u.ApplicableConfig) {
 		cl.ApplicableConfig = u.ApplicableConfig
 		changed = true
@@ -186,7 +182,7 @@ func (u UpdateFields) Apply(cl *CL, backend UpdaterBackend) (changed bool) {
 
 	if u.shouldUpdateSnapshot(cl, backend) {
 		cl.Snapshot = u.Snapshot
-		changed = true
+		changed, changedSnapshot = true, true
 	}
 
 	switch {
@@ -339,8 +335,7 @@ func (u *Updater) ScheduleDelayed(ctx context.Context, payload *UpdateCLTask, de
 		Title:   makeTQTitleForHumans(payload),
 	}
 	if payload.Requester == UpdateCLTask_REQUESTER_CLASS_UNSPECIFIED {
-		// TODO(crbug.com/1358208): make this panic,
-		logging.Warningf(ctx, "crbug/1358208: UpdateCLTask unspecified: %s", payload)
+		panic(fmt.Errorf("BUG: UpdateCLTask.Requester unspecified: %s", payload))
 	}
 	if datastore.CurrentTransaction(ctx) == nil {
 		task.DeduplicationKey = makeTaskDeduplicationKey(ctx, payload, delay)
@@ -495,9 +490,9 @@ func (u *Updater) handleCLWithBackend(ctx context.Context, task *UpdateCLTask, c
 	}
 
 	// Transactionally update the CL.
-	var changed bool
+	var changed, changedSnapshot bool
 	transClbk := func(latest *CL) error {
-		if changed = updateFields.Apply(latest, backend); !changed {
+		if changed, changedSnapshot = updateFields.Apply(latest, backend); !changed {
 			// Someone, possibly even us in case of Datastore transaction retry, has
 			// already updated this CL.
 			return ErrStopMutation
@@ -531,15 +526,15 @@ func (u *Updater) handleCLWithBackend(ctx context.Context, task *UpdateCLTask, c
 		}
 		metrics.Internal.CLIngestionLatency.Add(
 			ctx, delay.Seconds(), task.GetRequester().String(), task.GetIsForDep(),
-			task.GetLuciProject())
+			task.GetLuciProject(), changedSnapshot)
 		metrics.Internal.CLIngestionLatencyWithoutFetch.Add(
 			ctx, (delay - fetchDuration).Seconds(), task.GetRequester().String(),
-			task.GetIsForDep(), task.GetLuciProject())
+			task.GetIsForDep(), task.GetLuciProject(), changedSnapshot)
 		fallthrough
 	default:
 		metrics.Internal.CLIngestionAttempted.Add(
 			ctx, 1, task.GetRequester().String(), changed, task.GetIsForDep(),
-			task.GetLuciProject())
+			task.GetLuciProject(), changedSnapshot)
 	}
 	return nil
 }
@@ -554,7 +549,7 @@ func (u *Updater) trySkippingFetch(ctx context.Context, task *UpdateCLTask, cl *
 		return false, UpdateFields{}, nil
 	}
 
-	hintedTS := task.getUpdateTimeHint()
+	hintedTS := task.GetHint().GetExternalUpdateTime()
 	hintedRevID := task.GetHint().GetMetaRevId()
 	switch {
 	case hintedTS == nil && hintedRevID == "":
@@ -761,13 +756,13 @@ func makeTaskDeduplicationKey(ctx context.Context, t *UpdateCLTask, delay time.D
 	// Furthermore, de-dup window differs based on whether updatedHint is given
 	// or it's a blind refresh.
 	interval := blindRefreshInterval
-	if t.getUpdateTimeHint() != nil {
+	if t.GetHint().GetExternalUpdateTime() != nil {
 		interval = knownRefreshInterval
 	}
 	epochOffset := common.DistributeOffset(interval, "update-cl", t.GetLuciProject(), uniqArg)
 	epochTS := clock.Now(ctx).Add(delay).Truncate(interval).Add(interval + epochOffset)
 	_, _ = fmt.Fprintf(&sb, "\n%x", epochTS.UnixNano())
-	if h := t.getUpdateTimeHint(); h != nil {
+	if h := t.GetHint().GetExternalUpdateTime(); h != nil {
 		_, _ = fmt.Fprintf(&sb, "\n%x", h.AsTime().UnixNano())
 	}
 	return sb.String()
@@ -805,7 +800,7 @@ func makeTQTitleForHumans(t *UpdateCLTask) string {
 		}
 		sb.WriteString(eid)
 	}
-	if hintedTS := t.getUpdateTimeHint(); hintedTS != nil {
+	if hintedTS := t.GetHint().GetExternalUpdateTime(); hintedTS != nil {
 		sb.WriteString("/u")
 		sb.WriteString(hintedTS.AsTime().UTC().Format(time.RFC3339))
 	}

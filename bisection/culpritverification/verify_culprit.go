@@ -21,12 +21,13 @@ import (
 
 	"go.chromium.org/luci/bisection/compilefailureanalysis/heuristic"
 	"go.chromium.org/luci/bisection/internal/gitiles"
-	gfim "go.chromium.org/luci/bisection/model"
-	gfipb "go.chromium.org/luci/bisection/proto"
+	"go.chromium.org/luci/bisection/model"
+	pb "go.chromium.org/luci/bisection/proto"
 	"go.chromium.org/luci/bisection/rerun"
 	"go.chromium.org/luci/bisection/util/datastoreutil"
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/gae/service/info"
@@ -35,7 +36,7 @@ import (
 // VerifySuspect verifies if a suspect is indeed the culprit.
 // analysisID is CompileFailureAnalysis ID. It is meant to be propagated all the way to the
 // recipe, so we can identify the analysis in buildbucket.
-func VerifySuspect(c context.Context, suspect *gfim.Suspect, failedBuildID int64, analysisID int64) error {
+func VerifySuspect(c context.Context, suspect *model.Suspect, failedBuildID int64, analysisID int64) error {
 	logging.Infof(c, "Verifying suspect %d for build %d", datastore.KeyForObj(c, suspect).IntID(), failedBuildID)
 
 	// Get failed compile targets
@@ -71,22 +72,27 @@ func VerifySuspect(c context.Context, suspect *gfim.Suspect, failedBuildID int64
 	}
 
 	// Verify the suspect
-	suspectBuild, parentBuild, err := VerifyCommit(c, &suspect.GitilesCommit, failedBuildID, props)
+	priority, err := getSuspectPriority(c, suspect)
+	if err != nil {
+		return errors.Annotate(err, "failed getting priority").Err()
+	}
+
+	suspectBuild, parentBuild, err := VerifySuspectCommit(c, suspect, failedBuildID, props, priority)
 	if err != nil {
 		logging.Errorf(c, "Error triggering rerun for build %d: %s", failedBuildID, err)
 		return err
 	}
-	suspectRerunBuildModel, err := createRerunBuildModel(c, suspectBuild, suspect)
+	suspectRerunBuildModel, err := rerun.CreateRerunBuildModel(c, suspectBuild, model.RerunBuildType_CulpritVerification, suspect, nil, priority)
 	if err != nil {
 		return err
 	}
 
-	parentRerunBuildModel, err := createRerunBuildModel(c, parentBuild, suspect)
+	parentRerunBuildModel, err := rerun.CreateRerunBuildModel(c, parentBuild, model.RerunBuildType_CulpritVerification, suspect, nil, priority)
 	if err != nil {
 		return err
 	}
 
-	suspect.VerificationStatus = gfim.SuspectVerificationStatus_UnderVerification
+	suspect.VerificationStatus = model.SuspectVerificationStatus_UnderVerification
 	suspect.SuspectRerunBuild = datastore.KeyForObj(c, suspectRerunBuildModel)
 	suspect.ParentRerunBuild = datastore.KeyForObj(c, parentRerunBuildModel)
 	err = datastore.Put(c, suspect)
@@ -96,10 +102,10 @@ func VerifySuspect(c context.Context, suspect *gfim.Suspect, failedBuildID int64
 	return nil
 }
 
-func hasNewTarget(c context.Context, failedFiles []string, changelog *gfim.ChangeLog) bool {
+func hasNewTarget(c context.Context, failedFiles []string, changelog *model.ChangeLog) bool {
 	for _, file := range failedFiles {
 		for _, diff := range changelog.ChangeLogDiffs {
-			if diff.Type == gfim.ChangeType_ADD || diff.Type == gfim.ChangeType_COPY || diff.Type == gfim.ChangeType_RENAME {
+			if diff.Type == model.ChangeType_ADD || diff.Type == model.ChangeType_COPY || diff.Type == model.ChangeType_RENAME {
 				if heuristic.IsSameFile(diff.NewPath, file) {
 					return true
 				}
@@ -109,52 +115,13 @@ func hasNewTarget(c context.Context, failedFiles []string, changelog *gfim.Chang
 	return false
 }
 
-func createRerunBuildModel(c context.Context, build *buildbucketpb.Build, suspect *gfim.Suspect) (*gfim.CompileRerunBuild, error) {
-	gitilesCommit := *build.GetInput().GetGitilesCommit()
-	startTime := build.StartTime.AsTime()
-	rerunBuild := &gfim.CompileRerunBuild{
-		Id:      build.GetId(),
-		Type:    gfim.RerunBuildType_CulpritVerification,
-		Suspect: datastore.KeyForObj(c, suspect),
-		LuciBuild: gfim.LuciBuild{
-			BuildId:       build.GetId(),
-			Project:       build.Builder.Project,
-			Bucket:        build.Builder.Bucket,
-			Builder:       build.Builder.Builder,
-			CreateTime:    build.CreateTime.AsTime(),
-			StartTime:     startTime,
-			Status:        build.GetStatus(),
-			GitilesCommit: gitilesCommit,
-		},
-	}
-	err := datastore.Put(c, rerunBuild)
-	if err != nil {
-		logging.Errorf(c, "Error in creating CompileRerunBuild model for build %d", build.GetId())
-		return nil, err
-	}
-
-	// Create the first SingleRerun for CompileRerunBuild
-	// It will be updated when we receive updates from recipe
-	singleRerun := &gfim.SingleRerun{
-		RerunBuild:    datastore.KeyForObj(c, rerunBuild),
-		Status:        gfipb.RerunStatus_IN_PROGRESS,
-		GitilesCommit: gitilesCommit,
-		StartTime:     startTime,
-	}
-	err = datastore.Put(c, singleRerun)
-	if err != nil {
-		logging.Errorf(c, "Error in creating SingleRerun model for build %d", build.GetId())
-		return nil, err
-	}
-
-	return rerunBuild, nil
-}
-
 // VerifyCommit checks if a commit is the culprit of a build failure.
 // Returns 2 builds:
 // - The 1st build is the rerun build for the commit
 // - The 2nd build is the rerun build for the parent commit
-func VerifyCommit(c context.Context, commit *buildbucketpb.GitilesCommit, failedBuildID int64, props map[string]interface{}) (*buildbucketpb.Build, *buildbucketpb.Build, error) {
+func VerifySuspectCommit(c context.Context, suspect *model.Suspect, failedBuildID int64, props map[string]interface{}, priority int32) (*buildbucketpb.Build, *buildbucketpb.Build, error) {
+	commit := &suspect.GitilesCommit
+
 	// Query Gitiles to get parent commit
 	repoUrl := gitiles.GetRepoUrl(c, commit)
 	p, err := gitiles.GetParentCommit(c, repoUrl, commit.Id)
@@ -169,15 +136,47 @@ func VerifyCommit(c context.Context, commit *buildbucketpb.GitilesCommit, failed
 	}
 
 	// Trigger a rerun with commit and parent commit
-	build1, err := rerun.TriggerRerun(c, commit, failedBuildID, props)
+	build1, err := rerun.TriggerRerun(c, commit, failedBuildID, props, nil, priority)
 	if err != nil {
 		return nil, nil, err
 	}
 
-	build2, err := rerun.TriggerRerun(c, parentCommit, failedBuildID, props)
+	build2, err := rerun.TriggerRerun(c, parentCommit, failedBuildID, props, nil, priority)
 	if err != nil {
 		return nil, nil, err
 	}
 
 	return build1, build2, nil
+}
+
+func getSuspectPriority(c context.Context, suspect *model.Suspect) (int32, error) {
+	// TODO (nqmtuan): Support priority for nth-section case
+	// For now let's return the baseline for culprit verification
+	// We can add offset later
+	confidence := heuristic.GetConfidenceLevel(suspect.Score)
+	var pri int32 = 0
+	switch confidence {
+	case pb.SuspectConfidenceLevel_HIGH:
+		pri = rerun.PriorityCulpritVerificationHighConfidence
+	case pb.SuspectConfidenceLevel_MEDIUM:
+		pri = rerun.PriorityCulpritVerificationMediumConfidence
+	case pb.SuspectConfidenceLevel_LOW:
+		pri = rerun.PriorityCulpritVerificationLowConfidence
+	}
+
+	// Check if the same suspect has any running build
+	otherSuspects, err := datastoreutil.GetOtherSuspectsWithSameCL(c, suspect)
+	if err != nil {
+		return 0, errors.Annotate(err, "failed GetOtherSuspectsWithSameCL %d", suspect.Id).Err()
+	}
+
+	// If there is a running/finished suspect run -> lower priority of this run
+	for _, s := range otherSuspects {
+		if s.VerificationStatus == model.SuspectVerificationStatus_UnderVerification || s.VerificationStatus == model.SuspectVerificationStatus_ConfirmedCulprit || s.VerificationStatus == model.SuspectVerificationStatus_Vindicated {
+			pri += rerun.PriorityAnotherVerificationBuildExistOffset
+			break
+		}
+	}
+
+	return rerun.CapPriority(pri), nil
 }

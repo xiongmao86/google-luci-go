@@ -16,6 +16,7 @@ import '@material/mwc-button';
 import '@material/mwc-textarea';
 import { MobxLitElement } from '@adobe/lit-mobx';
 import { css, customElement, html, TemplateResult } from 'lit-element';
+import { unsafeHTML } from 'lit-html/directives/unsafe-html';
 import { action, computed, makeObservable, observable } from 'mobx';
 
 import '../../components/build_tag_row';
@@ -42,9 +43,10 @@ import {
 } from '../../libs/build_utils';
 import { BUILD_STATUS_CLASS_MAP, BUILD_STATUS_DISPLAY_MAP } from '../../libs/constants';
 import { consumer } from '../../libs/context';
+import { errorHandler, forwardWithoutMsg, reportRenderError } from '../../libs/error_handler';
 import { renderMarkdown } from '../../libs/markdown_utils';
-import { renderSanitizedHTML } from '../../libs/sanitize_html';
 import { displayDuration } from '../../libs/time_utils';
+import { unwrapOrElse } from '../../libs/utils';
 import { router } from '../../routes';
 import { ADD_BUILD_PERM, BuildStatus, CANCEL_BUILD_PERM, GitilesCommit } from '../../services/buildbucket';
 import { createTVPropGetter, getPropKeyLabel } from '../../services/resultdb';
@@ -61,6 +63,7 @@ const enum Dialog {
 }
 
 @customElement('milo-overview-tab')
+@errorHandler(forwardWithoutMsg)
 @consumer
 export class OverviewTabElement extends MobxLitElement {
   @observable.ref
@@ -180,19 +183,27 @@ export class OverviewTabElement extends MobxLitElement {
 
     return html`
       <div id="summary-html" class="${BUILD_STATUS_CLASS_MAP[build.status]}-bg">
-        ${renderMarkdown(build.summaryMarkdown)}
+        ${unsafeHTML(renderMarkdown(build.summaryMarkdown))}
       </div>
     `;
   }
 
   private renderBuilderDescription() {
-    const descriptionHtml = this.store.buildPage.builder?.config.descriptionHtml;
+    const descriptionHtml = unwrapOrElse(
+      () => this.store.buildPage.builder?.config.descriptionHtml,
+      (err) => {
+        // The builder config might've been deleted from buildbucket or the
+        // builder is a dynamic builder.
+        console.warn('failed to get builder description', err);
+        return undefined;
+      }
+    );
     if (!descriptionHtml) {
       return html``;
     }
     return html`
       <h3>Builder Info</h3>
-      <div id="builder-description">${renderSanitizedHTML(descriptionHtml)}</div>
+      <div id="builder-description">${unsafeHTML(descriptionHtml)}</div>
     `;
   }
 
@@ -355,6 +366,7 @@ export class OverviewTabElement extends MobxLitElement {
           <milo-test-variant-entry
             .variant=${testVariant}
             .columnGetters=${this.columnGetters}
+            .historyUrl=${this.invocationState.getHistoryUrl(testVariant.testId, testVariant.variantHash)}
           ></milo-test-variant-entry>
         `);
       }
@@ -469,7 +481,7 @@ export class OverviewTabElement extends MobxLitElement {
     `;
   }
 
-  protected render() {
+  protected render = reportRenderError(this, () => {
     const build = this.store.buildPage.build?.data;
     if (!build) {
       return html``;
@@ -507,7 +519,7 @@ export class OverviewTabElement extends MobxLitElement {
         </div>
       </div>
     `;
-  }
+  });
 
   static styles = [
     commonStyle,

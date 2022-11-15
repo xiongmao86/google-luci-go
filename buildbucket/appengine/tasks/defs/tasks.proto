@@ -8,6 +8,8 @@ package taskdefs;
 
 option go_package = "go.chromium.org/luci/buildbucket/appengine/tasks/defs;taskdefs";
 
+import "go.chromium.org/luci/buildbucket/proto/build.proto";
+
 // A task to cancel a Swarming task.
 message CancelSwarmingTask {
   // Hostname (e.g. "chromium-swarm.appspot.com") where the task should be
@@ -60,12 +62,18 @@ message FinalizeResultDB {
   int64 build_id = 1;
 }
 
-// A task to send a build notification on Pub/Sub.
+// A task to send a build notification on `builds` Pub/Sub.
 message NotifyPubSub {
   // ID of a build in the datastore. See model.Build.
   int64 build_id = 1;
   // Whether to use the global or build-specific callback Pub/Sub topic.
   bool callback = 2;
+}
+
+// A task to send a build notification on `builds_v2` Pub/Sub.
+message NotifyPubSubGo {
+  // ID of a build in the datastore. See model.Build.
+  int64 build_id = 1;
 }
 
 // A task to cancel a build.
@@ -75,4 +83,14 @@ message NotifyPubSub {
 message CancelBuildTask {
   // ID of a build in the datastore. See model.Build.
   int64 build_id = 1;
+}
+
+// BuildsV2PubSub is the "builds_v2" pubsub topic message data schema.
+message BuildsV2PubSub {
+  // Contains all field except large fields
+  buildbucket.v2.Build build = 1;
+  // A Compressed bytes in proto binary format of buildbucket.v2.Build where
+  // it only contains the large build fields - build.input.properties,
+  // build.output.properties and build.steps.
+  bytes build_large_fields = 2;
 }

@@ -19,28 +19,42 @@ import (
 	"encoding/json"
 	"testing"
 
+	"github.com/golang/mock/gomock"
 	"github.com/google/go-cmp/cmp"
 	. "github.com/smartystreets/goconvey/convey"
-	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/bisection/internal/buildbucket"
 	"go.chromium.org/luci/bisection/internal/gitiles"
-	lbm "go.chromium.org/luci/bisection/model"
-	lbpb "go.chromium.org/luci/bisection/proto"
+	"go.chromium.org/luci/bisection/model"
+	pb "go.chromium.org/luci/bisection/proto"
 )
 
 func TestAnalyze(t *testing.T) {
 	t.Parallel()
 	c := memory.Use(context.Background())
+	datastore.GetTestable(c).AddIndexes(&datastore.IndexDefinition{
+		Kind: "SingleRerun",
+		SortBy: []datastore.IndexColumn{
+			{
+				Property: "analysis",
+			},
+			{
+				Property: "start_time",
+			},
+		},
+	})
 	cl := testclock.New(testclock.TestTimeUTC)
 	c = clock.Set(c, cl)
 
-	gitilesResponse := lbm.ChangeLogResponse{
-		Log: []*lbm.ChangeLog{
+	gitilesResponse := model.ChangeLogResponse{
+		Log: []*model.ChangeLog{
 			{
 				Commit:  "3424",
 				Message: "Use TestActivationManager for all page activations\n\nblah blah\n\nChange-Id: blah\nBug: blah\nReviewed-on: https://chromium-review.googlesource.com/c/chromium/src/+/3472129\nReviewed-by: blah blah\n",
@@ -57,41 +71,76 @@ func TestAnalyze(t *testing.T) {
 		"https://chromium.googlesource.com/chromium/src/+log/12345..23456": string(gitilesResponseStr),
 	})
 
-	Convey("CheckBlameList", t, func() {
-		cfa := &lbm.CompileFailureAnalysis{
-			Id: 123,
-		}
-		So(datastore.Put(c, cfa), ShouldBeNil)
-		datastore.GetTestable(c).CatchupIndexes()
+	// Setup mock for buildbucket
+	ctl := gomock.NewController(t)
+	defer ctl.Finish()
+	mc := buildbucket.NewMockedClient(c, ctl)
+	c = mc.Ctx
+	res := &bbpb.Build{
+		Builder: &bbpb.BuilderID{
+			Project: "chromium",
+			Bucket:  "findit",
+			Builder: "gofindit-single-revision",
+		},
+		Input: &bbpb.Build_Input{
+			GitilesCommit: &bbpb.GitilesCommit{
+				Host:    "host",
+				Project: "proj",
+				Id:      "id1",
+				Ref:     "ref",
+			},
+		},
+		Id:         123,
+		Status:     bbpb.Status_STARTED,
+		CreateTime: &timestamppb.Timestamp{Seconds: 100},
+		StartTime:  &timestamppb.Timestamp{Seconds: 101},
+	}
+	mc.Client.EXPECT().ScheduleBuild(gomock.Any(), gomock.Any(), gomock.Any()).Return(res, nil).AnyTimes()
+	mc.Client.EXPECT().GetBuild(gomock.Any(), gomock.Any(), gomock.Any()).Return(&bbpb.Build{}, nil).AnyTimes()
 
-		rr := &lbpb.RegressionRange{
-			LastPassed: &buildbucketpb.GitilesCommit{
+	Convey("CheckBlameList", t, func() {
+		rr := &pb.RegressionRange{
+			LastPassed: &bbpb.GitilesCommit{
 				Host:    "chromium.googlesource.com",
 				Project: "chromium/src",
 				Id:      "12345",
 			},
-			FirstFailed: &buildbucketpb.GitilesCommit{
+			FirstFailed: &bbpb.GitilesCommit{
 				Host:    "chromium.googlesource.com",
 				Project: "chromium/src",
 				Id:      "23456",
 			},
 		}
 
-		nsa, err := Analyze(c, cfa, rr)
+		cf := &model.CompileFailure{
+			OutputTargets: []string{"abc.xyz"},
+		}
+		So(datastore.Put(c, cf), ShouldBeNil)
+		datastore.GetTestable(c).CatchupIndexes()
+
+		cfa := &model.CompileFailureAnalysis{
+			Id:                     123,
+			CompileFailure:         datastore.KeyForObj(c, cf),
+			InitialRegressionRange: rr,
+		}
+		So(datastore.Put(c, cfa), ShouldBeNil)
+		datastore.GetTestable(c).CatchupIndexes()
+
+		nsa, err := Analyze(c, cfa)
 		So(err, ShouldBeNil)
 		So(nsa, ShouldNotBeNil)
 		datastore.GetTestable(c).CatchupIndexes()
 
 		// Fetch the nth section analysis
 		q := datastore.NewQuery("CompileNthSectionAnalysis")
-		nthsectionAnalyses := []*lbm.CompileNthSectionAnalysis{}
+		nthsectionAnalyses := []*model.CompileNthSectionAnalysis{}
 		err = datastore.GetAll(c, q, &nthsectionAnalyses)
 		So(err, ShouldBeNil)
 		So(len(nthsectionAnalyses), ShouldEqual, 1)
 		nsa = nthsectionAnalyses[0]
 
-		diff := cmp.Diff(nsa.BlameList, &lbpb.BlameList{
-			Commits: []*lbpb.BlameListSingleCommit{
+		diff := cmp.Diff(nsa.BlameList, &pb.BlameList{
+			Commits: []*pb.BlameListSingleCommit{
 				{
 					Commit:      "3424",
 					ReviewTitle: "Use TestActivationManager for all page activations",
@@ -105,5 +154,14 @@ func TestAnalyze(t *testing.T) {
 			},
 		}, cmp.Comparer(proto.Equal))
 		So(diff, ShouldEqual, "")
+	})
+}
+
+func TestGetPriority(t *testing.T) {
+	t.Parallel()
+	c := context.Background()
+	Convey("Has New Targets", t, func() {
+		So(getRerunPriority(c, nil, nil, nil), ShouldEqual, 130)
+		So(getRerunPriority(c, nil, nil, map[string]string{"id": "1"}), ShouldEqual, 115)
 	})
 }

@@ -17,6 +17,7 @@ package rpc
 import (
 	"context"
 	"fmt"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
@@ -54,6 +55,8 @@ import (
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
 )
+
+var casInstanceRe = regexp.MustCompile(`^projects/[^/]*/instances/[^/]*$`)
 
 type CreateBuildChecker struct{}
 
@@ -137,14 +140,34 @@ func validateHostName(host string) error {
 	return nil
 }
 
+func validateCipdPackage(pkg string, mustWithSuffix bool) error {
+	pkgSuffix := "/${platform}"
+	if mustWithSuffix && !strings.HasSuffix(pkg, pkgSuffix) {
+		return errors.Reason("expected to end with %s", pkgSuffix).Err()
+	}
+	return cipdCommon.ValidatePackageName(strings.TrimSuffix(pkg, pkgSuffix))
+}
+
 func validateAgentInput(in *pb.BuildInfra_Buildbucket_Agent_Input) error {
 	for path, ref := range in.GetData() {
 		for i, spec := range ref.GetCipd().GetSpecs() {
-			if err := cipdCommon.ValidatePackageName(spec.GetPackage()); err != nil {
+			if err := validateCipdPackage(spec.GetPackage(), false); err != nil {
 				return errors.Annotate(err, "[%s]: [%d]: cipd.package", path, i).Err()
 			}
 			if err := cipdCommon.ValidateInstanceVersion(spec.GetVersion()); err != nil {
 				return errors.Annotate(err, "[%s]: [%d]: cipd.version", path, i).Err()
+			}
+		}
+
+		cas := ref.GetCas()
+		if cas != nil {
+			switch {
+			case !casInstanceRe.MatchString(cas.GetCasInstance()):
+				return errors.Reason("[%s]: cas.cas_instance: does not match %s", path, casInstanceRe).Err()
+			case cas.GetDigest() == nil:
+				return errors.Reason("[%s]: cas.digest: not specified", path).Err()
+			case cas.Digest.GetSizeBytes() < 0:
+				return errors.Reason("[%s]: cas.digest.size_bytes: must be greater or equal to 0", path).Err()
 			}
 		}
 	}
@@ -153,8 +176,8 @@ func validateAgentInput(in *pb.BuildInfra_Buildbucket_Agent_Input) error {
 
 func validateAgentSource(src *pb.BuildInfra_Buildbucket_Agent_Source) error {
 	cipd := src.GetCipd()
-	if !strings.HasSuffix(cipd.GetPackage(), "/${platform}") {
-		return errors.Reason("cipd.package: must end with '/${platform}'").Err()
+	if err := validateCipdPackage(cipd.GetPackage(), true); err != nil {
+		return errors.Annotate(err, "cipd.package:").Err()
 	}
 	if err := cipdCommon.ValidateInstanceVersion(cipd.GetVersion()); err != nil {
 		return errors.Annotate(err, "cipd.version").Err()
@@ -189,11 +212,14 @@ func validateAgent(agent *pb.BuildInfra_Buildbucket_Agent) error {
 	}
 }
 
-func validateInfraBuildbucket(ib *pb.BuildInfra_Buildbucket) error {
+func validateInfraBuildbucket(ctx context.Context, ib *pb.BuildInfra_Buildbucket) error {
 	var err error
+	bbHost := fmt.Sprintf("%s.appspot.com", info.AppID(ctx))
 	switch {
 	case teeErr(validateHostName(ib.GetHostname()), &err) != nil:
 		return errors.Annotate(err, "hostname").Err()
+	case ib.GetHostname() != "" && ib.Hostname != bbHost:
+		return errors.Reason("incorrect hostname, want: %s, got: %s", bbHost, ib.Hostname).Err()
 	case teeErr(validateAgent(ib.GetAgent()), &err) != nil:
 		return errors.Annotate(err, "agent").Err()
 	case teeErr(validateRequestedDimensions(ib.RequestedDimensions), &err) != nil:
@@ -296,10 +322,10 @@ func validateInfraResultDB(irdb *pb.BuildInfra_ResultDB) error {
 	}
 }
 
-func validateInfra(infra *pb.BuildInfra) error {
+func validateInfra(ctx context.Context, infra *pb.BuildInfra) error {
 	var err error
 	switch {
-	case teeErr(validateInfraBuildbucket(infra.GetBuildbucket()), &err) != nil:
+	case teeErr(validateInfraBuildbucket(ctx, infra.GetBuildbucket()), &err) != nil:
 		return errors.Annotate(err, "buildbucket").Err()
 	case teeErr(validateInfraSwarming(infra.GetSwarming()), &err) != nil:
 		return errors.Annotate(err, "swarming").Err()
@@ -335,7 +361,9 @@ func validateInput(wellKnownExperiments stringset.Set, in *pb.Build_Input) error
 func validateExe(exe *pb.Executable, agent *pb.BuildInfra_Buildbucket_Agent) error {
 	var err error
 	switch {
-	case exe.GetCipdPackage() != "" && teeErr(cipdCommon.ValidatePackageName(exe.CipdPackage), &err) != nil:
+	case exe.GetCipdPackage() == "":
+		return nil
+	case teeErr(validateCipdPackage(exe.CipdPackage, false), &err) != nil:
 		return errors.Annotate(err, "cipd_package").Err()
 	case exe.GetCipdVersion() != "" && teeErr(cipdCommon.ValidateInstanceVersion(exe.CipdVersion), &err) != nil:
 		return errors.Annotate(err, "cipd_version").Err()
@@ -386,7 +414,7 @@ func validateBuild(ctx context.Context, wellKnownExperiments stringset.Set, b *p
 		return errors.Annotate(err, "exe").Err()
 	case teeErr(validateInput(wellKnownExperiments, b.Input), &err) != nil:
 		return errors.Annotate(err, "input").Err()
-	case teeErr(validateInfra(b.Infra), &err) != nil:
+	case teeErr(validateInfra(ctx, b.Infra), &err) != nil:
 		return errors.Annotate(err, "infra").Err()
 	case teeErr(validateBucketConstraints(ctx, b), &err) != nil:
 		return err
@@ -430,6 +458,8 @@ type buildCreator struct {
 	// Builder configs referenced by the given requests in a map of
 	// Bucket ID -> Builder name -> *pb.BuilderConfig.
 	cfgs map[string]map[string]*pb.BuilderConfig
+	// dynamicBuckets contains dynamic buckets.
+	dynamicBuckets stringset.Set
 	// idxMapBldToReq is an index map of index of blds -> index of reqIDs.
 	idxMapBldToReq []int
 	// RequestIDs of each request.
@@ -459,7 +489,9 @@ func (bc *buildCreator) createBuilds(ctx context.Context) ([]*model.Build, error
 		bc.blds[i].Proto.CreatedBy = string(user)
 		bc.blds[i].Proto.CreateTime = timestamppb.New(now)
 		bc.blds[i].Proto.Id = ids[i]
-		bc.blds[i].Proto.Infra.Buildbucket.Hostname = fmt.Sprintf("%s.appspot.com", appID)
+		if bc.blds[i].Proto.Infra.Buildbucket.Hostname == "" {
+			bc.blds[i].Proto.Infra.Buildbucket.Hostname = fmt.Sprintf("%s.appspot.com", appID)
+		}
 		bc.blds[i].Proto.Infra.Logdog.Prefix = fmt.Sprintf("buildbucket/%s/%d", appID, bc.blds[i].Proto.Id)
 		protoutil.SetStatus(now, bc.blds[i].Proto, pb.Status_SCHEDULED)
 
@@ -557,7 +589,7 @@ func (bc *buildCreator) createBuilds(ctx context.Context) ([]*model.Build, error
 						return errors.Annotate(err, "failed to store build: %d", b.ID).Err()
 					}
 
-					if cfg == nil {
+					if !bc.dynamicBuckets.Has(bucket) && cfg == nil {
 						return nil
 					}
 
@@ -681,7 +713,7 @@ func (*Builds) CreateBuild(ctx context.Context, req *pb.CreateBuildRequest) (*pb
 	}
 
 	// Bucket -> Builder -> *pb.BuilderConfig.
-	cfgs, err := fetchBuilderConfigs(ctx, []*pb.BuilderID{req.Build.Builder})
+	cfgs, dynamicBuckets, err := fetchBuilderConfigs(ctx, []*pb.BuilderID{req.Build.Builder})
 	if err != nil {
 		return nil, errors.Annotate(err, "error fetching builder config").Err()
 	}
@@ -693,6 +725,7 @@ func (*Builds) CreateBuild(ctx context.Context, req *pb.CreateBuildRequest) (*pb
 		globalCfg:      globalCfg,
 		blds:           []*model.Build{bld},
 		cfgs:           cfgs,
+		dynamicBuckets: dynamicBuckets,
 		idxMapBldToReq: []int{0},
 		reqIDs:         []string{req.RequestId},
 		merr:           make(errors.MultiError, 1),

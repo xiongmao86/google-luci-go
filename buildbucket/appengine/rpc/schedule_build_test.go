@@ -132,14 +132,7 @@ func TestScheduleBuild(t *testing.T) {
 		testutil.PutBucket(ctx, "project", "bucket 1", &pb.Bucket{
 			Swarming: &pb.Swarming{},
 		})
-		testutil.PutBucket(ctx, "project", "bucket 2", nil)
-		So(datastore.Put(ctx, &model.Bucket{
-			Parent: model.ProjectKey(ctx, "project"),
-			ID:     "bucket 2",
-			Proto: &pb.Bucket{
-				Name: "bucket 2",
-			},
-		}), ShouldBeNil)
+		testutil.PutBucket(ctx, "project", "bucket 2", &pb.Bucket{DynamicBuilderTemplate: &pb.Bucket_DynamicBuilderTemplate{}})
 
 		Convey("bucket not found", func() {
 			bldrIDs := []*pb.BuilderID{
@@ -149,7 +142,7 @@ func TestScheduleBuild(t *testing.T) {
 					Builder: "builder 1",
 				},
 			}
-			bldrs, err := fetchBuilderConfigs(ctx, bldrIDs)
+			bldrs, _, err := fetchBuilderConfigs(ctx, bldrIDs)
 			So(len(err.(errors.MultiError)), ShouldEqual, len(bldrIDs))
 			So(err, ShouldErrLike, "bucket not found")
 			So(bldrs["project/bucket 3"]["builder 1"], ShouldBeNil)
@@ -163,7 +156,7 @@ func TestScheduleBuild(t *testing.T) {
 					Builder: "builder 3",
 				},
 			}
-			bldrs, err := fetchBuilderConfigs(ctx, bldrIDs)
+			bldrs, _, err := fetchBuilderConfigs(ctx, bldrIDs)
 			So(len(err.(errors.MultiError)), ShouldEqual, len(bldrIDs))
 			So(err, ShouldErrLike, "builder not found")
 			So(bldrs["project/bucket 3"]["builder 1"], ShouldBeNil)
@@ -182,7 +175,7 @@ func TestScheduleBuild(t *testing.T) {
 					Builder: "builder 100",
 				},
 			}
-			bldrs, err := fetchBuilderConfigs(ctx, bldrIDs)
+			bldrs, _, err := fetchBuilderConfigs(ctx, bldrIDs)
 			So(err.(errors.MultiError)[1], ShouldErrLike, "builder not found")
 			So(bldrs["project/bucket 3"]["builder 1"], ShouldBeNil)
 			So(bldrs["project/bucket 1"]["builder 1"], ShouldResembleProto, &pb.BuilderConfig{
@@ -198,9 +191,10 @@ func TestScheduleBuild(t *testing.T) {
 					Builder: "builder 1",
 				},
 			}
-			bldrs, err := fetchBuilderConfigs(ctx, bldrIDs)
+			bldrs, dynamicBuckets, err := fetchBuilderConfigs(ctx, bldrIDs)
 			So(err, ShouldBeNil)
 			So(bldrs["project/bucket 2"]["builder 1"], ShouldBeNil)
+			So(len(dynamicBuckets), ShouldEqual, 1)
 		})
 
 		Convey("one", func() {
@@ -211,7 +205,7 @@ func TestScheduleBuild(t *testing.T) {
 					Builder: "builder 1",
 				},
 			}
-			bldrs, err := fetchBuilderConfigs(ctx, bldrIDs)
+			bldrs, _, err := fetchBuilderConfigs(ctx, bldrIDs)
 			So(err, ShouldBeNil)
 			So(bldrs["project/bucket 1"]["builder 1"], ShouldResembleProto, &pb.BuilderConfig{
 				Name: "builder 1",
@@ -236,7 +230,7 @@ func TestScheduleBuild(t *testing.T) {
 					Builder: "builder 1",
 				},
 			}
-			bldrs, err := fetchBuilderConfigs(ctx, bldrIDs)
+			bldrs, _, err := fetchBuilderConfigs(ctx, bldrIDs)
 			So(err, ShouldBeNil)
 			So(bldrs["project/bucket 1"]["builder 1"], ShouldResembleProto, &pb.BuilderConfig{
 				Name: "builder 1",
@@ -458,8 +452,12 @@ func TestScheduleBuild(t *testing.T) {
 								PayloadPath: "kitchen-checkout",
 							},
 							Buildbucket: &pb.BuildInfra_Buildbucket{
+								Hostname: "app.appspot.com",
 								Agent: &pb.BuildInfra_Buildbucket_Agent{
 									Input: &pb.BuildInfra_Buildbucket_Agent_Input{},
+									Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
+										"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+									},
 								},
 							},
 							Logdog: &pb.BuildInfra_LogDog{
@@ -575,8 +573,12 @@ func TestScheduleBuild(t *testing.T) {
 								PayloadPath: "kitchen-checkout",
 							},
 							Buildbucket: &pb.BuildInfra_Buildbucket{
+								Hostname: "app.appspot.com",
 								Agent: &pb.BuildInfra_Buildbucket_Agent{
 									Input: &pb.BuildInfra_Buildbucket_Agent_Input{},
+									Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
+										"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+									},
 								},
 							},
 							Logdog: &pb.BuildInfra_LogDog{
@@ -680,6 +682,9 @@ func TestScheduleBuild(t *testing.T) {
 							Hostname: "app.appspot.com",
 							Agent: &pb.BuildInfra_Buildbucket_Agent{
 								Input: &pb.BuildInfra_Buildbucket_Agent_Input{},
+								Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
+									"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+								},
 							},
 						},
 						Logdog: &pb.BuildInfra_LogDog{
@@ -795,7 +800,7 @@ func TestScheduleBuild(t *testing.T) {
 			}
 			testutil.PutBuilder(ctx, "project", "static bucket", "static builder")
 			testutil.PutBucket(ctx, "project", "static bucket", &pb.Bucket{Swarming: &pb.Swarming{}})
-			testutil.PutBucket(ctx, "project", "dynamic bucket", nil)
+			testutil.PutBucket(ctx, "project", "dynamic bucket", &pb.Bucket{DynamicBuilderTemplate: &pb.Bucket_DynamicBuilderTemplate{}})
 
 			blds, err := scheduleBuilds(ctx, globalCfg, reqs...)
 			So(err, ShouldBeNil)
@@ -834,6 +839,9 @@ func TestScheduleBuild(t *testing.T) {
 							Hostname: "app.appspot.com",
 							Agent: &pb.BuildInfra_Buildbucket_Agent{
 								Input: &pb.BuildInfra_Buildbucket_Agent_Input{},
+								Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
+									"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+								},
 							},
 						},
 						Logdog: &pb.BuildInfra_LogDog{
@@ -899,6 +907,9 @@ func TestScheduleBuild(t *testing.T) {
 							Hostname: "app.appspot.com",
 							Agent: &pb.BuildInfra_Buildbucket_Agent{
 								Input: &pb.BuildInfra_Buildbucket_Agent_Input{},
+								Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
+									"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+								},
 							},
 						},
 						Logdog: &pb.BuildInfra_LogDog{
@@ -964,6 +975,9 @@ func TestScheduleBuild(t *testing.T) {
 							Hostname: "app.appspot.com",
 							Agent: &pb.BuildInfra_Buildbucket_Agent{
 								Input: &pb.BuildInfra_Buildbucket_Agent_Input{},
+								Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
+									"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+								},
 							},
 						},
 						Logdog: &pb.BuildInfra_LogDog{
@@ -1047,7 +1061,7 @@ func TestScheduleBuild(t *testing.T) {
 					CreateTime:        testclock.TestRecentTimeUTC,
 					StatusChangedTime: testclock.TestRecentTimeUTC,
 					Incomplete:        true,
-					IsLuci:            false,
+					IsLuci:            true,
 					Status:            pb.Status_SCHEDULED,
 					Tags: []string{
 						"builder:dynamic builder",
@@ -1059,7 +1073,7 @@ func TestScheduleBuild(t *testing.T) {
 				},
 			})
 
-			So(sch.Tasks(), ShouldHaveLength, 2)
+			So(sch.Tasks(), ShouldHaveLength, 3)
 			So(datastore.Get(ctx, blds), ShouldBeNil)
 		})
 
@@ -1154,6 +1168,9 @@ func TestScheduleBuild(t *testing.T) {
 							Hostname: "app.appspot.com",
 							Agent: &pb.BuildInfra_Buildbucket_Agent{
 								Input: &pb.BuildInfra_Buildbucket_Agent_Input{},
+								Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
+									"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+								},
 							},
 						},
 						Logdog: &pb.BuildInfra_LogDog{
@@ -1355,6 +1372,9 @@ func TestScheduleBuild(t *testing.T) {
 							Hostname: "app.appspot.com",
 							Agent: &pb.BuildInfra_Buildbucket_Agent{
 								Input: &pb.BuildInfra_Buildbucket_Agent_Input{},
+								Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
+									"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+								},
 							},
 						},
 						Logdog: &pb.BuildInfra_LogDog{
@@ -2332,6 +2352,7 @@ func TestScheduleBuild(t *testing.T) {
 				Build: datastore.MakeKey(ctx, "Build", 1),
 				Proto: &pb.BuildInfra{
 					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Hostname: "app.appspot.com",
 						RequestedDimensions: []*pb.RequestedDimension{
 							{Key: "key_in_db", Value: "value_in_db"},
 						},
@@ -2919,8 +2940,10 @@ func TestScheduleBuild(t *testing.T) {
 				},
 				Exe: &pb.Executable{},
 				Infra: &pb.BuildInfra{
-					Swarming:    &pb.BuildInfra_Swarming{},
-					Buildbucket: &pb.BuildInfra_Buildbucket{},
+					Swarming: &pb.BuildInfra_Swarming{},
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Hostname: "app.appspot.com",
+					},
 				},
 				Input: &pb.Build_Input{},
 			},
@@ -2937,8 +2960,10 @@ func TestScheduleBuild(t *testing.T) {
 					Cmd: []string{"recipes"},
 				},
 				Infra: &pb.BuildInfra{
-					Swarming:    &pb.BuildInfra_Swarming{},
-					Buildbucket: &pb.BuildInfra_Buildbucket{},
+					Swarming: &pb.BuildInfra_Swarming{},
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Hostname: "app.appspot.com",
+					},
 				},
 				Input: &pb.Build_Input{},
 			},
@@ -3063,7 +3088,7 @@ func TestScheduleBuild(t *testing.T) {
 			Convey("req > experiment", func() {
 				req.Experiments[bb.ExperimentNonProduction] = true
 				req.Priority = 1
-				setInfra(req, cfg, ent.Proto, gCfg)
+				setInfra(ctx, req, cfg, ent.Proto, gCfg)
 				setExps()
 
 				So(ent.Proto.Infra.Swarming.Priority, ShouldEqual, 1)
@@ -3316,6 +3341,8 @@ func TestScheduleBuild(t *testing.T) {
 	})
 
 	Convey("setInfra", t, func() {
+		ctx := mathrand.Set(memory.Use(context.Background()), rand.New(rand.NewSource(1)))
+		ctx = metrics.WithServiceInfo(ctx, "svc", "job", "ins")
 		Convey("nil", func() {
 			b := &pb.Build{
 				Builder: &pb.BuilderID{
@@ -3325,13 +3352,15 @@ func TestScheduleBuild(t *testing.T) {
 				},
 			}
 
-			setInfra(nil, nil, b, nil)
+			setInfra(ctx, nil, nil, b, nil)
 			So(b.Infra, ShouldResembleProto, &pb.BuildInfra{
 				Bbagent: &pb.BuildInfra_BBAgent{
 					CacheDir:    "cache",
 					PayloadPath: "kitchen-checkout",
 				},
-				Buildbucket: &pb.BuildInfra_Buildbucket{},
+				Buildbucket: &pb.BuildInfra_Buildbucket{
+					Hostname: "app.appspot.com",
+				},
 				Logdog: &pb.BuildInfra_LogDog{
 					Project: "project",
 				},
@@ -3365,13 +3394,14 @@ func TestScheduleBuild(t *testing.T) {
 				},
 			}
 
-			setInfra(nil, nil, b, s)
+			setInfra(ctx, nil, nil, b, s)
 			So(b.Infra, ShouldResembleProto, &pb.BuildInfra{
 				Bbagent: &pb.BuildInfra_BBAgent{
 					CacheDir:    "cache",
 					PayloadPath: "kitchen-checkout",
 				},
 				Buildbucket: &pb.BuildInfra_Buildbucket{
+					Hostname: "app.appspot.com",
 					KnownPublicGerritHosts: []string{
 						"host",
 					},
@@ -3409,13 +3439,15 @@ func TestScheduleBuild(t *testing.T) {
 				},
 			}
 
-			setInfra(nil, nil, b, s)
+			setInfra(ctx, nil, nil, b, s)
 			So(b.Infra, ShouldResembleProto, &pb.BuildInfra{
 				Bbagent: &pb.BuildInfra_BBAgent{
 					CacheDir:    "cache",
 					PayloadPath: "kitchen-checkout",
 				},
-				Buildbucket: &pb.BuildInfra_Buildbucket{},
+				Buildbucket: &pb.BuildInfra_Buildbucket{
+					Hostname: "app.appspot.com",
+				},
 				Logdog: &pb.BuildInfra_LogDog{
 					Hostname: "host",
 					Project:  "project",
@@ -3451,13 +3483,15 @@ func TestScheduleBuild(t *testing.T) {
 				},
 			}
 
-			setInfra(nil, nil, b, s)
+			setInfra(ctx, nil, nil, b, s)
 			So(b.Infra, ShouldResembleProto, &pb.BuildInfra{
 				Bbagent: &pb.BuildInfra_BBAgent{
 					PayloadPath: "kitchen-checkout",
 					CacheDir:    "cache",
 				},
-				Buildbucket: &pb.BuildInfra_Buildbucket{},
+				Buildbucket: &pb.BuildInfra_Buildbucket{
+					Hostname: "app.appspot.com",
+				},
 				Logdog: &pb.BuildInfra_LogDog{
 					Hostname: "",
 					Project:  "project",
@@ -3496,13 +3530,15 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				}
 
-				setInfra(nil, cfg, b, nil)
+				setInfra(ctx, nil, cfg, b, nil)
 				So(b.Infra, ShouldResembleProto, &pb.BuildInfra{
 					Bbagent: &pb.BuildInfra_BBAgent{
 						CacheDir:    "cache",
 						PayloadPath: "kitchen-checkout",
 					},
-					Buildbucket: &pb.BuildInfra_Buildbucket{},
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Hostname: "app.appspot.com",
+					},
 					Logdog: &pb.BuildInfra_LogDog{
 						Project: "project",
 					},
@@ -3541,13 +3577,15 @@ func TestScheduleBuild(t *testing.T) {
 						},
 					}
 
-					setInfra(nil, cfg, b, nil)
+					setInfra(ctx, nil, cfg, b, nil)
 					So(b.Infra, ShouldResembleProto, &pb.BuildInfra{
 						Bbagent: &pb.BuildInfra_BBAgent{
 							PayloadPath: "kitchen-checkout",
 							CacheDir:    "cache",
 						},
-						Buildbucket: &pb.BuildInfra_Buildbucket{},
+						Buildbucket: &pb.BuildInfra_Buildbucket{
+							Hostname: "app.appspot.com",
+						},
 						Logdog: &pb.BuildInfra_LogDog{
 							Project: "project",
 						},
@@ -3579,13 +3617,15 @@ func TestScheduleBuild(t *testing.T) {
 							},
 						}
 
-						setInfra(nil, nil, b, nil)
+						setInfra(ctx, nil, nil, b, nil)
 						So(b.Infra, ShouldResembleProto, &pb.BuildInfra{
 							Bbagent: &pb.BuildInfra_BBAgent{
 								CacheDir:    "cache",
 								PayloadPath: "kitchen-checkout",
 							},
-							Buildbucket: &pb.BuildInfra_Buildbucket{},
+							Buildbucket: &pb.BuildInfra_Buildbucket{
+								Hostname: "app.appspot.com",
+							},
 							Logdog: &pb.BuildInfra_LogDog{
 								Project: "project",
 							},
@@ -3623,13 +3663,15 @@ func TestScheduleBuild(t *testing.T) {
 							},
 						}
 
-						setInfra(nil, nil, b, s)
+						setInfra(ctx, nil, nil, b, s)
 						So(b.Infra, ShouldResembleProto, &pb.BuildInfra{
 							Bbagent: &pb.BuildInfra_BBAgent{
 								CacheDir:    "cache",
 								PayloadPath: "kitchen-checkout",
 							},
-							Buildbucket: &pb.BuildInfra_Buildbucket{},
+							Buildbucket: &pb.BuildInfra_Buildbucket{
+								Hostname: "app.appspot.com",
+							},
 							Logdog: &pb.BuildInfra_LogDog{
 								Project: "project",
 							},
@@ -3669,13 +3711,15 @@ func TestScheduleBuild(t *testing.T) {
 							},
 						}
 
-						setInfra(nil, cfg, b, nil)
+						setInfra(ctx, nil, cfg, b, nil)
 						So(b.Infra, ShouldResembleProto, &pb.BuildInfra{
 							Bbagent: &pb.BuildInfra_BBAgent{
 								CacheDir:    "cache",
 								PayloadPath: "kitchen-checkout",
 							},
-							Buildbucket: &pb.BuildInfra_Buildbucket{},
+							Buildbucket: &pb.BuildInfra_Buildbucket{
+								Hostname: "app.appspot.com",
+							},
 							Logdog: &pb.BuildInfra_LogDog{
 								Project: "project",
 							},
@@ -3750,13 +3794,15 @@ func TestScheduleBuild(t *testing.T) {
 							},
 						}
 
-						setInfra(nil, cfg, b, s)
+						setInfra(ctx, nil, cfg, b, s)
 						So(b.Infra, ShouldResembleProto, &pb.BuildInfra{
 							Bbagent: &pb.BuildInfra_BBAgent{
 								CacheDir:    "cache",
 								PayloadPath: "kitchen-checkout",
 							},
-							Buildbucket: &pb.BuildInfra_Buildbucket{},
+							Buildbucket: &pb.BuildInfra_Buildbucket{
+								Hostname: "app.appspot.com",
+							},
 							Logdog: &pb.BuildInfra_LogDog{
 								Project: "project",
 							},
@@ -3821,13 +3867,14 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				}
 
-				setInfra(req, nil, b, nil)
+				setInfra(ctx, req, nil, b, nil)
 				So(b.Infra, ShouldResembleProto, &pb.BuildInfra{
 					Bbagent: &pb.BuildInfra_BBAgent{
 						CacheDir:    "cache",
 						PayloadPath: "kitchen-checkout",
 					},
 					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Hostname: "app.appspot.com",
 						RequestedDimensions: []*pb.RequestedDimension{
 							{
 								Expiration: &durationpb.Duration{
@@ -3886,13 +3933,14 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				}
 
-				setInfra(req, nil, b, nil)
+				setInfra(ctx, req, nil, b, nil)
 				So(b.Infra, ShouldResembleProto, &pb.BuildInfra{
 					Bbagent: &pb.BuildInfra_BBAgent{
 						CacheDir:    "cache",
 						PayloadPath: "kitchen-checkout",
 					},
 					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Hostname: "app.appspot.com",
 						RequestedProperties: &structpb.Struct{
 							Fields: map[string]*structpb.Value{
 								"key": {
@@ -3936,13 +3984,15 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				}
 
-				setInfra(req, nil, b, nil)
+				setInfra(ctx, req, nil, b, nil)
 				So(b.Infra, ShouldResembleProto, &pb.BuildInfra{
 					Bbagent: &pb.BuildInfra_BBAgent{
 						CacheDir:    "cache",
 						PayloadPath: "kitchen-checkout",
 					},
-					Buildbucket: &pb.BuildInfra_Buildbucket{},
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Hostname: "app.appspot.com",
+					},
 					Logdog: &pb.BuildInfra_LogDog{
 						Project: "project",
 					},
@@ -3975,13 +4025,15 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				}
 
-				setInfra(req, nil, b, nil)
+				setInfra(ctx, req, nil, b, nil)
 				So(b.Infra, ShouldResembleProto, &pb.BuildInfra{
 					Bbagent: &pb.BuildInfra_BBAgent{
 						CacheDir:    "cache",
 						PayloadPath: "kitchen-checkout",
 					},
-					Buildbucket: &pb.BuildInfra_Buildbucket{},
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Hostname: "app.appspot.com",
+					},
 					Logdog: &pb.BuildInfra_LogDog{
 						Project: "project",
 					},
@@ -4802,7 +4854,7 @@ func TestScheduleBuild(t *testing.T) {
 					),
 				})
 
-				testutil.PutBucket(ctx, "project", "bucket", nil)
+				testutil.PutBucket(ctx, "project", "bucket", &pb.Bucket{DynamicBuilderTemplate: &pb.Bucket_DynamicBuilderTemplate{}})
 				req := &pb.ScheduleBuildRequest{
 					Builder: &pb.BuilderID{
 						Project: "project",
@@ -4826,7 +4878,7 @@ func TestScheduleBuild(t *testing.T) {
 					Input:      &pb.Build_Input{},
 					Status:     pb.Status_SCHEDULED,
 				})
-				So(sch.Tasks(), ShouldBeEmpty)
+				So(len(sch.Tasks()), ShouldEqual, 1)
 			})
 
 			Convey("static", func() {
@@ -4974,8 +5026,12 @@ func TestScheduleBuild(t *testing.T) {
 								PayloadPath: "kitchen-checkout",
 							},
 							Buildbucket: &pb.BuildInfra_Buildbucket{
+								Hostname: "app.appspot.com",
 								Agent: &pb.BuildInfra_Buildbucket_Agent{
 									Input: &pb.BuildInfra_Buildbucket_Agent_Input{},
+									Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
+										"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+									},
 								},
 							},
 							Logdog: &pb.BuildInfra_LogDog{
@@ -6296,7 +6352,9 @@ func TestScheduleBuild(t *testing.T) {
 					CipdVersion: "exe-version",
 				},
 				Infra: &pb.BuildInfra{
-					Buildbucket: &pb.BuildInfra_Buildbucket{},
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Hostname: "app.appspot.com",
+					},
 				},
 				Input: &pb.Build_Input{
 					Experiments: []string{"omit", "include"},
@@ -6424,7 +6482,9 @@ func TestScheduleBuild(t *testing.T) {
 					CipdVersion: "exe-version",
 				},
 				Infra: &pb.BuildInfra{
-					Buildbucket: &pb.BuildInfra_Buildbucket{},
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Hostname: "app.appspot.com",
+					},
 				},
 			}
 			cfg := &pb.SettingsCfg{
@@ -6447,12 +6507,10 @@ func TestScheduleBuild(t *testing.T) {
 					Bucket:  "bucket",
 					Builder: "builder",
 				},
-				Exe: &pb.Executable{
-					CipdPackage: "exe",
-					CipdVersion: "exe-version",
-				},
 				Infra: &pb.BuildInfra{
-					Buildbucket: &pb.BuildInfra_Buildbucket{},
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Hostname: "app.appspot.com",
+					},
 				},
 			}
 			err := setInfraAgent(b, &pb.SettingsCfg{})
@@ -6469,12 +6527,10 @@ func TestScheduleBuild(t *testing.T) {
 					Builder: "builder",
 				},
 				Canary: true,
-				Exe: &pb.Executable{
-					CipdPackage: "exe",
-					CipdVersion: "exe-version",
-				},
 				Infra: &pb.BuildInfra{
-					Buildbucket: &pb.BuildInfra_Buildbucket{},
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Hostname: "app.appspot.com",
+					},
 				},
 				Input: &pb.Build_Input{
 					Experiments: []string{"omit", "include"},
@@ -6545,6 +6601,125 @@ func TestScheduleBuild(t *testing.T) {
 						"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
 					},
 				})
+			})
+		})
+
+		Convey("bbagent_utilility_packages", func() {
+			b := &pb.Build{
+				Builder: &pb.BuilderID{
+					Project: "project",
+					Bucket:  "bucket",
+					Builder: "builder",
+				},
+				Canary: true,
+				Infra: &pb.BuildInfra{
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Hostname: "app.appspot.com",
+					},
+				},
+				Input: &pb.Build_Input{
+					Experiments: []string{"omit", "include"},
+				},
+			}
+			cfg := &pb.SettingsCfg{
+				Swarming: &pb.SwarmingSettings{
+					BbagentPackage: &pb.SwarmingSettings_Package{
+						PackageName:   "infra/tools/luci/bbagent/${platform}",
+						Version:       "version",
+						VersionCanary: "canary-version",
+					},
+					BbagentUtilityPackages: []*pb.SwarmingSettings_Package{
+						{
+							PackageName:   "include",
+							Version:       "version",
+							VersionCanary: "canary-version",
+						},
+						{
+							Builders: &pb.BuilderPredicate{
+								RegexExclude: []string{
+									".*",
+								},
+							},
+							PackageName:   "exclude",
+							Version:       "version",
+							VersionCanary: "canary-version",
+						},
+						{
+							Builders: &pb.BuilderPredicate{
+								Regex: []string{
+									".*",
+								},
+							},
+							PackageName:   "subdir",
+							Subdir:        "subdir",
+							Version:       "version",
+							VersionCanary: "canary-version",
+						},
+						{
+							PackageName:         "include_experiment",
+							Version:             "version",
+							IncludeOnExperiment: []string{"include"},
+						},
+						{
+							PackageName:         "not_include_experiment",
+							Version:             "version",
+							IncludeOnExperiment: []string{"not_include"},
+						},
+						{
+							PackageName:      "omit_experiment",
+							Version:          "version",
+							OmitOnExperiment: []string{"omit"},
+						},
+					},
+				},
+				Cipd: &pb.CipdSettings{
+					Server: "cipd server",
+				},
+			}
+			err := setInfraAgent(b, cfg)
+			So(err, ShouldBeNil)
+			So(b.Infra.Buildbucket.Agent, ShouldResembleProto, &pb.BuildInfra_Buildbucket_Agent{
+				Source: &pb.BuildInfra_Buildbucket_Agent_Source{
+					DataType: &pb.BuildInfra_Buildbucket_Agent_Source_Cipd{
+						Cipd: &pb.BuildInfra_Buildbucket_Agent_Source_CIPD{
+							Package: "infra/tools/luci/bbagent/${platform}",
+							Version: "canary-version",
+							Server:  "cipd server",
+						},
+					},
+				},
+				Input: &pb.BuildInfra_Buildbucket_Agent_Input{
+					Data: map[string]*pb.InputDataRef{
+						"bbagent_utility_packages": {
+							DataType: &pb.InputDataRef_Cipd{
+								Cipd: &pb.InputDataRef_CIPD{
+									Server: "cipd server",
+									Specs: []*pb.InputDataRef_CIPD_PkgSpec{
+										{Package: "include", Version: "canary-version"},
+										{Package: "include_experiment", Version: "version"},
+									},
+								},
+							},
+							OnPath: []string{"bbagent_utility_packages", "bbagent_utility_packages/bin"},
+						},
+						"bbagent_utility_packages/subdir": {
+							DataType: &pb.InputDataRef_Cipd{
+								Cipd: &pb.InputDataRef_CIPD{
+									Server: "cipd server",
+									Specs: []*pb.InputDataRef_CIPD_PkgSpec{
+										{Package: "subdir", Version: "canary-version"},
+									},
+								},
+							},
+							OnPath: []string{"bbagent_utility_packages/subdir", "bbagent_utility_packages/subdir/bin"},
+						},
+					},
+				},
+				Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
+					"kitchen-checkout":                pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+					"bbagent_utility_packages":        pb.BuildInfra_Buildbucket_Agent_PURPOSE_BBAGENT_UTILITY,
+					"bbagent_utility_packages/subdir": pb.BuildInfra_Buildbucket_Agent_PURPOSE_BBAGENT_UTILITY,
+				},
 			})
 		})
 	})

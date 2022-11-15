@@ -37,6 +37,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/grpc/appstatus"
 
 	bb "go.chromium.org/luci/buildbucket"
@@ -322,11 +323,12 @@ func scheduleRequestFromTemplate(ctx context.Context, req *pb.ScheduleBuildReque
 }
 
 // fetchBuilderConfigs returns the Builder configs referenced by the given
-// requests in a map of Bucket ID -> Builder name -> *pb.BuilderConfig.
+// requests in a map of Bucket ID -> Builder name -> *pb.BuilderConfig and also
+// a set of dynamic buckets.
 //
 // A single returned error means a global error which applies to every request.
 // Otherwise, it would be a MultiError where len(MultiError) equals to len(builderIDs).
-func fetchBuilderConfigs(ctx context.Context, builderIDs []*pb.BuilderID) (map[string]map[string]*pb.BuilderConfig, error) {
+func fetchBuilderConfigs(ctx context.Context, builderIDs []*pb.BuilderID) (map[string]map[string]*pb.BuilderConfig, stringset.Set, error) {
 	merr := make(errors.MultiError, len(builderIDs))
 	var bcks []*model.Bucket
 
@@ -337,8 +339,7 @@ func fetchBuilderConfigs(ctx context.Context, builderIDs []*pb.BuilderID) (map[s
 	bckCfgs := map[string]**pb.Bucket{} // Bucket ID -> **pb.Bucket
 	var bldrs []*model.Builder
 	bldrCfgs := map[string]map[string]**pb.BuilderConfig{} // Bucket ID -> Builder name -> **pb.BuilderConfig
-
-	idxMap := map[string]map[string][]int{} // Bucket ID -> Builder name -> a list of index
+	idxMap := map[string]map[string][]int{}                // Bucket ID -> Builder name -> a list of index
 	for i, bldr := range builderIDs {
 		bucket := protoutil.FormatBucketID(bldr.Project, bldr.Bucket)
 		if _, ok := bldrCfgs[bucket]; !ok {
@@ -368,9 +369,10 @@ func fetchBuilderConfigs(ctx context.Context, builderIDs []*pb.BuilderID) (map[s
 
 	// Note; this will fill in bckCfgs and bldrCfgs.
 	if err := model.GetIgnoreMissing(ctx, bcks, bldrs); err != nil {
-		return nil, errors.Annotate(err, "failed to fetch entities").Err()
+		return nil, nil, errors.Annotate(err, "failed to fetch entities").Err()
 	}
 
+	dynamicBuckets := stringset.New(0)
 	// Check buckets to see if they support dynamically scheduling builds for builders which are not pre-defined.
 	for _, b := range bcks {
 		if b.Proto.GetName() == "" {
@@ -393,6 +395,9 @@ func fetchBuilderConfigs(ctx context.Context, builderIDs []*pb.BuilderID) (map[s
 			// Currently buckets do not require pre-defined builders iff they have no Swarming config.
 			if (*bckCfgs[bucket]).GetSwarming() == nil {
 				delete(bldrCfgs[bucket], b.ID)
+				if (*bckCfgs[bucket]).GetDynamicBuilderTemplate() != nil {
+					dynamicBuckets.Add(bucket)
+				}
 				continue
 			}
 			for _, idx := range idxMap[bucket][b.ID] {
@@ -413,9 +418,9 @@ func fetchBuilderConfigs(ctx context.Context, builderIDs []*pb.BuilderID) (map[s
 
 	// doesn't contain any errors.
 	if merr.First() == nil {
-		return ret, nil
+		return ret, dynamicBuckets, nil
 	}
-	return ret, merr.AsError()
+	return ret, dynamicBuckets, merr.AsError()
 }
 
 // builderMatches returns whether or not the given builder matches the given
@@ -748,15 +753,17 @@ func configuredCacheToTaskCache(builderCache *pb.BuilderConfig_CacheEntry) *pb.B
 
 // setInfra computes the infra values from the given request and builder config,
 // setting them in the proto. Mutates the given *pb.Build. build.Builder must be
-// set. Does not set build.Infra.Buildbucket.Hostname or
-// build.Infra.Logdog.Prefix, which can only be determined at creation time.
-func setInfra(req *pb.ScheduleBuildRequest, cfg *pb.BuilderConfig, build *pb.Build, globalCfg *pb.SettingsCfg) {
+// set. Does not set build.Infra.Logdog.Prefix, which can only be determined at
+// creation time.
+func setInfra(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.BuilderConfig, build *pb.Build, globalCfg *pb.SettingsCfg) {
+	appID := info.AppID(ctx) // e.g. cr-buildbucket
 	build.Infra = &pb.BuildInfra{
 		Bbagent: &pb.BuildInfra_BBAgent{
 			CacheDir:    "cache",
 			PayloadPath: "kitchen-checkout",
 		},
 		Buildbucket: &pb.BuildInfra_Buildbucket{
+			Hostname:               fmt.Sprintf("%s.appspot.com", appID),
 			RequestedDimensions:    req.GetDimensions(),
 			RequestedProperties:    req.GetProperties(),
 			KnownPublicGerritHosts: globalCfg.GetKnownPublicGerritHosts(),
@@ -993,7 +1000,7 @@ func buildFromScheduleRequest(ctx context.Context, req *pb.ScheduleBuildRequest,
 	}
 
 	setExecutable(req, cfg, b)
-	setInfra(req, cfg, b, globalCfg) // Requires setExecutable.
+	setInfra(ctx, req, cfg, b, globalCfg) // Requires setExecutable.
 	setInput(ctx, req, cfg, b)
 	setTags(req, b, pRunID)
 	setTimeouts(req, cfg, b)
@@ -1014,10 +1021,6 @@ func setInfraAgent(build *pb.Build, globalCfg *pb.SettingsCfg) error {
 	experiments := stringset.NewFromSlice(build.GetInput().GetExperiments()...)
 	builderID := protoutil.FormatBuilderID(build.Builder)
 
-	setInfraAgentInputData(build, globalCfg, experiments, builderID)
-	if err := setInfraAgentSource(build, globalCfg, experiments, builderID); err != nil {
-		return err
-	}
 	// TODO(crbug.com/1345722) In the future, bbagent will entirely manage the
 	// user executable payload, which means Buildbucket should not specify the
 	// payload path.
@@ -1027,25 +1030,15 @@ func setInfraAgent(build *pb.Build, globalCfg *pb.SettingsCfg) error {
 	build.Infra.Buildbucket.Agent.Purposes = map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
 		"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
 	}
-	return nil
+
+	setInfraAgentInputData(build, globalCfg, experiments, builderID)
+	return setInfraAgentSource(build, globalCfg, experiments, builderID)
 }
 
-// setInfraAgentInputData populate input cipd info from the given settings.
-// In the future, they can be also from per-builder-level or per-request-level.
-// Mutates the given *pb.Build.
-// The build.Builder, build.Canary, build.Exe, and build.Infra.Buildbucket.Agent must be set
-func setInfraAgentInputData(build *pb.Build, globalCfg *pb.SettingsCfg, experiments stringset.Set, builderID string) {
-	inputData := make(map[string]*pb.InputDataRef)
-	build.Infra.Buildbucket.Agent.Input = &pb.BuildInfra_Buildbucket_Agent_Input{
-		Data: inputData,
-	}
-	userPackages := globalCfg.GetSwarming().GetUserPackages()
-	if userPackages == nil {
-		return
-	}
-	cipdServer := globalCfg.GetCipd().GetServer()
-
-	for _, p := range userPackages {
+func addInfraAgentInputData(build *pb.Build, builderID, cipdServer, basePath string, experiments stringset.Set, packages []*pb.SwarmingSettings_Package) {
+	inputData := build.Infra.Buildbucket.Agent.Input.Data
+	purposes := build.Infra.Buildbucket.Agent.Purposes
+	for _, p := range packages {
 		if !builderMatches(builderID, p.Builders) {
 			continue
 		}
@@ -1054,7 +1047,7 @@ func setInfraAgentInputData(build *pb.Build, globalCfg *pb.SettingsCfg, experime
 			continue
 		}
 
-		path := UserPackageDir
+		path := basePath
 		if p.Subdir != "" {
 			path = fmt.Sprintf("%s/%s", path, p.Subdir)
 		}
@@ -1067,6 +1060,9 @@ func setInfraAgentInputData(build *pb.Build, globalCfg *pb.SettingsCfg, experime
 				},
 				OnPath: []string{path, fmt.Sprintf("%s/%s", path, "bin")},
 			}
+			if basePath == BbagentUtilPkgDir {
+				purposes[path] = pb.BuildInfra_Buildbucket_Agent_PURPOSE_BBAGENT_UTILITY
+			}
 		}
 
 		inputData[path].GetCipd().Specs = append(inputData[path].GetCipd().Specs, &pb.InputDataRef_CIPD_PkgSpec{
@@ -1074,6 +1070,24 @@ func setInfraAgentInputData(build *pb.Build, globalCfg *pb.SettingsCfg, experime
 			Version: extractCipdVersion(p, build),
 		})
 	}
+}
+
+// setInfraAgentInputData populate input cipd info from the given settings.
+// In the future, they can be also from per-builder-level or per-request-level.
+// Mutates the given *pb.Build.
+// The build.Builder, build.Canary, build.Exe, and build.Infra.Buildbucket.Agent must be set
+func setInfraAgentInputData(build *pb.Build, globalCfg *pb.SettingsCfg, experiments stringset.Set, builderID string) {
+	inputData := make(map[string]*pb.InputDataRef)
+	build.Infra.Buildbucket.Agent.Input = &pb.BuildInfra_Buildbucket_Agent_Input{
+		Data: inputData,
+	}
+	cipdServer := globalCfg.GetCipd().GetServer()
+
+	// add user packages.
+	addInfraAgentInputData(build, builderID, cipdServer, UserPackageDir, experiments, globalCfg.GetSwarming().GetUserPackages())
+
+	// add bbagent utility packages.
+	addInfraAgentInputData(build, builderID, cipdServer, BbagentUtilPkgDir, experiments, globalCfg.GetSwarming().GetBbagentUtilityPackages())
 
 	if build.Exe.GetCipdPackage() != "" || build.Exe.GetCipdVersion() != "" {
 		inputData["kitchen-checkout"] = &pb.InputDataRef{
@@ -1177,7 +1191,7 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 	for _, req := range reqs {
 		bldrIDs = append(bldrIDs, req.Builder)
 	}
-	cfgs, err := fetchBuilderConfigs(ctx, bldrIDs)
+	cfgs, dynamicBuckets, err := fetchBuilderConfigs(ctx, bldrIDs)
 	if me, ok := err.(errors.MultiError); ok {
 		merr = mergeErrs(merr, me, "error fetching builders", func(i int) int { return i })
 	} else if err != nil {
@@ -1229,7 +1243,7 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 		}
 
 		setExperimentsFromProto(blds[i])
-		blds[i].IsLuci = cfg != nil
+		blds[i].IsLuci = cfg != nil || dynamicBuckets.Has(bucket)
 		blds[i].PubSubCallback.Topic = validReq[i].GetNotify().GetPubsubTopic()
 		blds[i].PubSubCallback.UserData = validReq[i].GetNotify().GetUserData()
 		// Tags are stored in the outer struct (see model/build.go).
@@ -1262,6 +1276,7 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 		globalCfg:      globalCfg,
 		blds:           blds,
 		cfgs:           cfgs,
+		dynamicBuckets: dynamicBuckets,
 		idxMapBldToReq: idxMapBlds,
 		reqIDs:         reqIDs,
 		merr:           merr,

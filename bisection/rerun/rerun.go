@@ -22,18 +22,24 @@ import (
 	"strconv"
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/gae/service/datastore"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 	"google.golang.org/protobuf/types/known/structpb"
 
 	"go.chromium.org/luci/bisection/internal/buildbucket"
+	"go.chromium.org/luci/bisection/model"
+	pb "go.chromium.org/luci/bisection/proto"
+	"go.chromium.org/luci/bisection/util/datastoreutil"
 )
 
 // TriggerRerun triggers a rerun build for a particular build bucket build and Gitiles commit.
 // props is the extra properties to set to the rerun build
-func TriggerRerun(c context.Context, commit *buildbucketpb.GitilesCommit, failedBuildID int64, props map[string]interface{}) (*buildbucketpb.Build, error) {
+// dims is the extra dimension to set to the rerun build
+func TriggerRerun(c context.Context, commit *buildbucketpb.GitilesCommit, failedBuildID int64, props map[string]interface{}, dims map[string]string, priority int32) (*buildbucketpb.Build, error) {
 	logging.Infof(c, "triggerRerun with commit %s", commit.Id)
-	properties, dimensions, err := getRerunPropertiesAndDimensions(c, failedBuildID, props)
+	properties, dimensions, err := getRerunPropertiesAndDimensions(c, failedBuildID, props, dims)
 	if err != nil {
 		logging.Errorf(c, "Failed getRerunPropertiesAndDimension for build %d", failedBuildID)
 		return nil, err
@@ -48,6 +54,7 @@ func TriggerRerun(c context.Context, commit *buildbucketpb.GitilesCommit, failed
 		Dimensions:    dimensions,
 		Tags:          getRerunTags(c, failedBuildID),
 		GitilesCommit: commit,
+		Priority:      priority,
 	}
 	build, err := buildbucket.ScheduleBuild(c, req)
 	if err != nil {
@@ -70,7 +77,7 @@ func getRerunTags(c context.Context, bbid int64) []*buildbucketpb.StringPair {
 }
 
 // getRerunProperty returns the properties and dimensions for a rerun of a buildID
-func getRerunPropertiesAndDimensions(c context.Context, bbid int64, props map[string]interface{}) (*structpb.Struct, []*buildbucketpb.RequestedDimension, error) {
+func getRerunPropertiesAndDimensions(c context.Context, bbid int64, props map[string]interface{}, dims map[string]string) (*structpb.Struct, []*buildbucketpb.RequestedDimension, error) {
 	build, err := buildbucket.GetBuild(c, bbid, &buildbucketpb.BuildMask{
 		Fields: &fieldmaskpb.FieldMask{
 			Paths: []string{"input.properties", "builder", "infra.swarming.task_dimensions"},
@@ -83,7 +90,7 @@ func getRerunPropertiesAndDimensions(c context.Context, bbid int64, props map[st
 	if err != nil {
 		return nil, nil, err
 	}
-	dimens := getRerunDimensions(c, build)
+	dimens := getRerunDimensions(c, build, dims)
 	return properties, dimens, nil
 }
 
@@ -115,7 +122,7 @@ func getRerunProperties(c context.Context, build *buildbucketpb.Build, props map
 	return spb, nil
 }
 
-func getRerunDimensions(c context.Context, build *buildbucketpb.Build) []*buildbucketpb.RequestedDimension {
+func getRerunDimensions(c context.Context, build *buildbucketpb.Build, dims map[string]string) []*buildbucketpb.RequestedDimension {
 	result := []*buildbucketpb.RequestedDimension{}
 
 	// Only copy these dimensions from the analyzed builder to the rerun job request.
@@ -131,7 +138,137 @@ func getRerunDimensions(c context.Context, build *buildbucketpb.Build) []*buildb
 			}
 		}
 	}
+
+	// Add extra dimension from dims
+	for k, v := range dims {
+		result = append(result, &buildbucketpb.RequestedDimension{
+			Key:   k,
+			Value: v,
+		})
+	}
+
 	return result
+}
+
+// CreateRerunBuildModel creates a CompileRerunBuild (and SingleRerun) in datastore
+func CreateRerunBuildModel(c context.Context, build *buildbucketpb.Build, rerunType model.RerunBuildType, suspect *model.Suspect, nsa *model.CompileNthSectionAnalysis, priority int32) (*model.CompileRerunBuild, error) {
+	if rerunType == model.RerunBuildType_CulpritVerification && suspect == nil {
+		return nil, fmt.Errorf("CreateRerunBuildModel requires suspect when type is CulpritVerification")
+	}
+	if rerunType == model.RerunBuildType_NthSection && nsa == nil {
+		return nil, fmt.Errorf("CreateRerunBuildModel requires nth section analysis when type is NthSection")
+	}
+
+	gitilesCommit := *build.GetInput().GetGitilesCommit()
+	startTime := build.StartTime.AsTime()
+	createTime := build.CreateTime.AsTime()
+	rerunBuild := &model.CompileRerunBuild{
+		Id: build.GetId(),
+		LuciBuild: model.LuciBuild{
+			BuildId:    build.GetId(),
+			Project:    build.Builder.Project,
+			Bucket:     build.Builder.Bucket,
+			Builder:    build.Builder.Builder,
+			CreateTime: createTime,
+			StartTime:  startTime,
+			Status:     build.GetStatus(),
+			GitilesCommit: buildbucketpb.GitilesCommit{
+				Host:    gitilesCommit.Host,
+				Project: gitilesCommit.Project,
+				Ref:     gitilesCommit.Ref,
+				Id:      gitilesCommit.Id,
+			},
+		},
+	}
+	err := datastore.Put(c, rerunBuild)
+	if err != nil {
+		logging.Errorf(c, "Error in creating CompileRerunBuild model for build %d", build.GetId())
+		return nil, err
+	}
+
+	// Create the first SingleRerun for CompileRerunBuild
+	// It will be updated when we receive updates from recipe
+	singleRerun := &model.SingleRerun{
+		RerunBuild: datastore.KeyForObj(c, rerunBuild),
+		Status:     pb.RerunStatus_IN_PROGRESS,
+		GitilesCommit: buildbucketpb.GitilesCommit{
+			Host:    gitilesCommit.Host,
+			Project: gitilesCommit.Project,
+			Ref:     gitilesCommit.Ref,
+			Id:      gitilesCommit.Id,
+		},
+		CreateTime: createTime,
+		StartTime:  startTime,
+		Type:       rerunType,
+		Priority:   priority,
+	}
+
+	if rerunType == model.RerunBuildType_CulpritVerification {
+		singleRerun.Analysis = suspect.ParentAnalysis.Parent()
+		singleRerun.Suspect = datastore.KeyForObj(c, suspect)
+	}
+	if rerunType == model.RerunBuildType_NthSection {
+		singleRerun.Analysis = nsa.ParentAnalysis
+		singleRerun.NthSectionAnalysis = datastore.KeyForObj(c, nsa)
+	}
+
+	err = datastore.Put(c, singleRerun)
+	if err != nil {
+		logging.Errorf(c, "Error in creating SingleRerun model for build %d", build.GetId())
+		return nil, err
+	}
+
+	return rerunBuild, nil
+}
+
+// UpdateRerunStartTime updates the start time of rerun builds (when we received buildbucket pubsub messages)
+func UpdateRerunStartTime(c context.Context, bbid int64) error {
+	logging.Infof(c, "UpdateRerunStartTime for build %d", bbid)
+	rerunModel := &model.CompileRerunBuild{
+		Id: bbid,
+	}
+
+	err := datastore.Get(c, rerunModel)
+	if err == datastore.ErrNoSuchEntity {
+		// There are cases where we cannot find datastore entries, like
+		// luci-bisection-dev receives pubsub message for a prod run
+		// In this case, just log and return nil
+		logging.Warningf(c, "Couldn't find rerun to UpdateRerunStartTime: %d", bbid)
+		return nil
+	}
+	if err != nil {
+		return errors.Annotate(err, "couldn't get rerun model %d", bbid).Err()
+	}
+
+	lastRerun, err := datastoreutil.GetLastRerunForRerunBuild(c, rerunModel)
+	if err != nil {
+		return errors.Annotate(err, "failed getting last rerun for build %d", rerunModel.Id).Err()
+	}
+
+	build, err := buildbucket.GetBuild(c, bbid, &buildbucketpb.BuildMask{
+		Fields: &fieldmaskpb.FieldMask{
+			Paths: []string{"id", "builder", "start_time"},
+		},
+	})
+	if err != nil {
+		return errors.Annotate(err, "couldn't get build %d", bbid).Err()
+	}
+
+	startTime := build.StartTime.AsTime()
+	rerunModel.StartTime = startTime
+	rerunModel.Status = build.Status
+
+	err = datastore.Put(c, rerunModel)
+	if err != nil {
+		return errors.Annotate(err, "couldn't save rerun model %d", bbid).Err()
+	}
+
+	lastRerun.StartTime = startTime
+	err = datastore.Put(c, lastRerun)
+	if err != nil {
+		return errors.Annotate(err, "failed saving last rerun for build %d", rerunModel.Id).Err()
+	}
+	return nil
 }
 
 // TODO (nqmtuan): Move this into a helper class if it turns out we need to use

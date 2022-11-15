@@ -73,7 +73,7 @@ func validCreateBuildRequest() *pb.CreateBuildRequest {
 								"path_a": {
 									DataType: &pb.InputDataRef_Cipd{
 										Cipd: &pb.InputDataRef_CIPD{
-											Specs: []*pb.InputDataRef_CIPD_PkgSpec{{Package: "pkg_a", Version: "latest"}},
+											Specs: []*pb.InputDataRef_CIPD_PkgSpec{{Package: "pkg_a/${platform}", Version: "latest"}},
 										},
 									},
 									OnPath: []string{"path_a/bin", "path_a"},
@@ -81,7 +81,7 @@ func validCreateBuildRequest() *pb.CreateBuildRequest {
 								"path_b": {
 									DataType: &pb.InputDataRef_Cipd{
 										Cipd: &pb.InputDataRef_CIPD{
-											Specs: []*pb.InputDataRef_CIPD_PkgSpec{{Package: "pkg_b", Version: "latest"}},
+											Specs: []*pb.InputDataRef_CIPD_PkgSpec{{Package: "pkg_b/${platform}", Version: "latest"}},
 										},
 									},
 									OnPath: []string{"path_b/bin", "path_b"},
@@ -209,16 +209,23 @@ func TestValidateCreateBuildRequest(t *testing.T) {
 			})
 
 			Convey("Exe", func() {
+				Convey("cipd_package not specified", func() {
+					req.Build.Exe = &pb.Executable{
+						Cmd: []string{"recipes"},
+					}
+					_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+					So(err, ShouldBeNil)
+				})
 				Convey("cipd_package", func() {
 					req.Build.Exe = &pb.Executable{
-						CipdPackage: "Invalid",
+						CipdPackage: "{Invalid}/${platform}",
 					}
 					_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
 					So(err, ShouldErrLike, `build: exe: cipd_package`)
 				})
 				Convey("cipd_version", func() {
 					req.Build.Exe = &pb.Executable{
-						CipdPackage: "valid/package/name",
+						CipdPackage: "valid/package/name/${platform}",
 						CipdVersion: "+100",
 					}
 					_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
@@ -226,7 +233,7 @@ func TestValidateCreateBuildRequest(t *testing.T) {
 				})
 				Convey("exe doesn't match agent", func() {
 					req.Build.Exe = &pb.Executable{
-						CipdPackage: "valid/package/name",
+						CipdPackage: "valid/package/name/${platform}",
 						CipdVersion: "version",
 					}
 					req.Build.Infra.Buildbucket.Agent.Purposes = map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
@@ -272,7 +279,7 @@ func TestValidateCreateBuildRequest(t *testing.T) {
 								"payload_path": {
 									DataType: &pb.InputDataRef_Cipd{
 										Cipd: &pb.InputDataRef_CIPD{
-											Specs: []*pb.InputDataRef_CIPD_PkgSpec{{Package: "valid/package/name", Version: "latest"}},
+											Specs: []*pb.InputDataRef_CIPD_PkgSpec{{Package: "valid/package/name/${platform}", Version: "latest"}},
 										},
 									},
 								},
@@ -335,6 +342,11 @@ func TestValidateCreateBuildRequest(t *testing.T) {
 			Convey("Infra", func() {
 
 				Convey("buildbucket", func() {
+					Convey("host", func() {
+						req.Build.Infra.Buildbucket.Hostname = "wrong.appspot.com"
+						_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+						So(err, ShouldErrLike, `build: infra: buildbucket: incorrect hostname, want: app.appspot.com, got: wrong.appspot.com`)
+					})
 					Convey("agent", func() {
 						Convey("input", func() {
 							Convey("package", func() {
@@ -358,7 +370,7 @@ func TestValidateCreateBuildRequest(t *testing.T) {
 										"path_a": {
 											DataType: &pb.InputDataRef_Cipd{
 												Cipd: &pb.InputDataRef_CIPD{
-													Specs: []*pb.InputDataRef_CIPD_PkgSpec{{Package: "a/package", Version: ""}},
+													Specs: []*pb.InputDataRef_CIPD_PkgSpec{{Package: "a/package/${platform}", Version: ""}},
 												},
 											},
 										},
@@ -366,6 +378,55 @@ func TestValidateCreateBuildRequest(t *testing.T) {
 								}
 								_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
 								So(err, ShouldErrLike, `build: infra: buildbucket: agent: input: [path_a]: [0]: cipd.version`)
+							})
+							Convey("cas instance", func() {
+								req.Build.Infra.Buildbucket.Agent.Input = &pb.BuildInfra_Buildbucket_Agent_Input{
+									Data: map[string]*pb.InputDataRef{
+										"path_a": {
+											DataType: &pb.InputDataRef_Cas{
+												Cas: &pb.InputDataRef_CAS{
+													CasInstance: "instance",
+												},
+											},
+										},
+									},
+								}
+								_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+								So(err, ShouldErrLike, `build: infra: buildbucket: agent: input: [path_a]: cas.cas_instance`)
+							})
+							Convey("cas digest", func() {
+								req.Build.Infra.Buildbucket.Agent.Input = &pb.BuildInfra_Buildbucket_Agent_Input{
+									Data: map[string]*pb.InputDataRef{
+										"path_a": {
+											DataType: &pb.InputDataRef_Cas{
+												Cas: &pb.InputDataRef_CAS{
+													CasInstance: "projects/project/instances/instance",
+												},
+											},
+										},
+									},
+								}
+								_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+								So(err, ShouldErrLike, `build: infra: buildbucket: agent: input: [path_a]: cas.digest`)
+							})
+							Convey("cas digest size", func() {
+								req.Build.Infra.Buildbucket.Agent.Input = &pb.BuildInfra_Buildbucket_Agent_Input{
+									Data: map[string]*pb.InputDataRef{
+										"path_a": {
+											DataType: &pb.InputDataRef_Cas{
+												Cas: &pb.InputDataRef_CAS{
+													CasInstance: "projects/project/instances/instance",
+													Digest: &pb.InputDataRef_CAS_Digest{
+														Hash:      "hash",
+														SizeBytes: -1,
+													},
+												},
+											},
+										},
+									},
+								}
+								_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+								So(err, ShouldErrLike, `build: infra: buildbucket: agent: input: [path_a]: cas.digest.size_bytes`)
 							})
 						})
 						Convey("source", func() {
@@ -386,7 +447,7 @@ func TestValidateCreateBuildRequest(t *testing.T) {
 									"path_a": {
 										DataType: &pb.InputDataRef_Cipd{
 											Cipd: &pb.InputDataRef_CIPD{
-												Specs: []*pb.InputDataRef_CIPD_PkgSpec{{Package: "pkg_a", Version: "latest"}},
+												Specs: []*pb.InputDataRef_CIPD_PkgSpec{{Package: "pkg_a/${platform}", Version: "latest"}},
 											},
 										},
 										OnPath: []string{"path_a/bin", "path_a"},

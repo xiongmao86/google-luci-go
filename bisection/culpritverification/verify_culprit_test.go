@@ -96,16 +96,6 @@ func TestVerifySuspect(t *testing.T) {
 		c = gitiles.MockedGitilesClientContext(c, map[string]string{
 			"https://chromium.googlesource.com/chromium/src/+log/3425~2..3425^": string(gitilesResponseStr),
 		})
-		suspect := &model.Suspect{
-			Score: 10,
-			GitilesCommit: bbpb.GitilesCommit{
-				Host:    "chromium.googlesource.com",
-				Project: "chromium/src",
-				Id:      "3425",
-			},
-		}
-		So(datastore.Put(c, suspect), ShouldBeNil)
-		datastore.GetTestable(c).CatchupIndexes()
 
 		compileFailure := &model.CompileFailure{
 			Id:            111,
@@ -121,6 +111,24 @@ func TestVerifySuspect(t *testing.T) {
 		So(datastore.Put(c, analysis), ShouldBeNil)
 		datastore.GetTestable(c).CatchupIndexes()
 
+		heuristicAnalysis := &model.CompileHeuristicAnalysis{
+			ParentAnalysis: datastore.KeyForObj(c, analysis),
+		}
+		So(datastore.Put(c, heuristicAnalysis), ShouldBeNil)
+		datastore.GetTestable(c).CatchupIndexes()
+
+		suspect := &model.Suspect{
+			Score:          10,
+			ParentAnalysis: datastore.KeyForObj(c, heuristicAnalysis),
+			GitilesCommit: bbpb.GitilesCommit{
+				Host:    "chromium.googlesource.com",
+				Project: "chromium/src",
+				Id:      "3425",
+			},
+		}
+		So(datastore.Put(c, suspect), ShouldBeNil)
+		datastore.GetTestable(c).CatchupIndexes()
+
 		err := VerifySuspect(c, suspect, 8000, 444)
 		So(err, ShouldBeNil)
 		So(suspect.VerificationStatus, ShouldEqual, model.SuspectVerificationStatus_UnderVerification)
@@ -133,9 +141,7 @@ func TestVerifySuspect(t *testing.T) {
 		err = datastore.Get(c, rerun1)
 		So(err, ShouldBeNil)
 		So(rerun1, ShouldResemble, &model.CompileRerunBuild{
-			Id:      123,
-			Type:    model.RerunBuildType_CulpritVerification,
-			Suspect: datastore.KeyForObj(c, suspect),
+			Id: 123,
 			LuciBuild: model.LuciBuild{
 				BuildId:       123,
 				Project:       "chromium",
@@ -154,9 +160,7 @@ func TestVerifySuspect(t *testing.T) {
 		err = datastore.Get(c, rerun2)
 		So(err, ShouldBeNil)
 		So(rerun2, ShouldResemble, &model.CompileRerunBuild{
-			Id:      456,
-			Type:    model.RerunBuildType_CulpritVerification,
-			Suspect: datastore.KeyForObj(c, suspect),
+			Id: 456,
 			LuciBuild: model.LuciBuild{
 				BuildId:       456,
 				Project:       "chromium",
@@ -213,5 +217,43 @@ func TestHasNewTargets(t *testing.T) {
 		So(hasNewTarget(c, []string{"device/bluetooth/floss/bluetooth_gatt_service_floss_1.h"}, cls), ShouldBeTrue)
 		So(hasNewTarget(c, []string{"device/bluetooth/floss/bluetooth_gatt_service_floss_2.h"}, cls), ShouldBeTrue)
 		So(hasNewTarget(c, []string{"device/bluetooth/floss/bluetooth_gatt_service_floss_3.h"}, cls), ShouldBeFalse)
+	})
+}
+
+func TestGetPriority(t *testing.T) {
+	t.Parallel()
+	c := memory.Use(context.Background())
+	Convey("GetPriority", t, func() {
+		suspect := &model.Suspect{
+			Score:     1,
+			Id:        123,
+			ReviewUrl: "reviewUrl",
+		}
+		So(datastore.Put(c, suspect), ShouldBeNil)
+		datastore.GetTestable(c).CatchupIndexes()
+		pri, err := getSuspectPriority(c, suspect)
+		So(err, ShouldBeNil)
+		So(pri, ShouldEqual, 140)
+		suspect.Score = 5
+		pri, err = getSuspectPriority(c, suspect)
+		So(err, ShouldBeNil)
+		So(pri, ShouldEqual, 120)
+		suspect.Score = 15
+		pri, err = getSuspectPriority(c, suspect)
+		So(err, ShouldBeNil)
+		So(pri, ShouldEqual, 100)
+
+		// Add another suspect
+		suspect1 := &model.Suspect{
+			Score:              1,
+			Id:                 124,
+			ReviewUrl:          "reviewUrl",
+			VerificationStatus: model.SuspectVerificationStatus_UnderVerification,
+		}
+		So(datastore.Put(c, suspect1), ShouldBeNil)
+		datastore.GetTestable(c).CatchupIndexes()
+		pri, err = getSuspectPriority(c, suspect)
+		So(err, ShouldBeNil)
+		So(pri, ShouldEqual, 120)
 	})
 }

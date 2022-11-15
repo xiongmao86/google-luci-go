@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import { render } from 'lit-html';
+import { unsafeHTML } from 'lit-html/directives/unsafe-html';
 import { DateTime, Duration } from 'luxon';
 import { action, computed, makeObservable, untracked } from 'mobx';
 import { Instance, SnapshotIn, SnapshotOut, types } from 'mobx-state-tree';
@@ -21,6 +22,7 @@ import { renderMarkdown } from '../libs/markdown_utils';
 import { keepAliveComputed } from '../libs/milo_mobx_utils';
 import { parseProtoDuration } from '../libs/time_utils';
 import { BLAMELIST_PIN_KEY, Build, BuildStatus, GitilesCommit, Log, Step } from '../services/buildbucket';
+import { StringPair } from '../services/common';
 import { Timestamp, TimestampInstance } from './timestamp';
 import { UserConfig, UserConfigInstance } from './user_config';
 
@@ -45,6 +47,8 @@ export class StepExt {
   readonly status: BuildStatus;
   readonly logs: readonly Log[];
   readonly summaryMarkdown?: string | undefined;
+  readonly tags: readonly StringPair[];
+
   readonly depth: number;
   readonly index: number;
   readonly selfName: string;
@@ -65,6 +69,8 @@ export class StepExt {
     this.status = step.status;
     this.logs = step.logs || [];
     this.summaryMarkdown = step.summaryMarkdown;
+    this.tags = step.tags || [];
+
     this.depth = init.depth;
     this.index = init.index;
     this.selfName = init.selfName;
@@ -93,7 +99,7 @@ export class StepExt {
   // explicitly in another field.
   @computed get summaryParts() {
     const bodyContainer = document.createElement('div');
-    render(renderMarkdown(this.summaryMarkdown || ''), bodyContainer);
+    render(unsafeHTML(renderMarkdown(this.summaryMarkdown || '')), bodyContainer);
     // The body has no content.
     // We don't need to check bodyContainer.firstChild because text are
     // automatically wrapped in <p>.
@@ -289,7 +295,7 @@ export const BuildState = types
       return Boolean(self.data.input?.experiments?.includes('luci.buildbucket.canary_software'));
     },
     get buildSets(): readonly string[] {
-      return self.data.tags.filter((tag) => tag.key === 'buildset').map((tag) => tag.value);
+      return self.data.tags.filter((tag) => tag.key === 'buildset').map((tag) => tag.value || '');
     },
     get associatedGitilesCommit() {
       return self.data.output?.gitilesCommit || self.data.input?.gitilesCommit;
@@ -303,7 +309,7 @@ export const BuildState = types
     },
     get recipeLink() {
       let csHost = 'source.chromium.org';
-      if (self.data.exe.cipdPackage.includes('internal')) {
+      if (self.data.exe.cipdPackage?.includes('internal')) {
         csHost = 'source.corp.google.com';
       }
       // TODO(crbug.com/1149540): remove this conditional once the long-term

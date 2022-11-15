@@ -22,7 +22,6 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"google.golang.org/protobuf/proto"
 
-	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/prjmanager/prjpb"
 	"go.chromium.org/luci/cv/internal/run"
 )
@@ -34,15 +33,15 @@ func stagePurges(ctx context.Context, cls map[int64]*clInfo, pm pmState) ([]*prj
 	var out []*prjpb.PurgeCLTask
 	next := time.Time{}
 	for clid, info := range cls {
+		if info.purgingCL != nil {
+			// the CL is already being purged, do not schedule a new task.
+			continue
+		}
 		switch when := purgeETA(info, now, pm); {
 		case when.IsZero():
 		case when.After(now):
 			next = earliest(next, when)
 		default:
-			var clErrors []*changelist.CLError
-			for _, pr := range info.purgeReasons {
-				clErrors = append(clErrors, pr.GetClError())
-			}
 			purgingCl := &prjpb.PurgingCL{
 				Clid: clid,
 			}

@@ -16,6 +16,7 @@ import stableStringify from 'fast-json-stable-stringify';
 
 import { cached, CacheOption } from '../libs/cached_fn';
 import { PrpcClientExt } from '../libs/prpc_client_ext';
+import { StringPair } from './common';
 
 /* eslint-disable max-len */
 /**
@@ -200,6 +201,7 @@ export interface Step {
   readonly status: BuildStatus;
   readonly logs?: Log[];
   readonly summaryMarkdown?: string;
+  readonly tags?: readonly StringPair[];
 }
 
 export interface BuildInfra {
@@ -268,11 +270,6 @@ export interface BuildInfraSwarming {
   readonly caches: readonly BuildInfraSwarmingCacheEntry[];
 }
 
-export interface StringPair {
-  readonly key: string;
-  readonly value: string;
-}
-
 export interface BuildInfraSwarmingCacheEntry {
   readonly name: string;
   readonly path: string;
@@ -297,9 +294,9 @@ export interface BuildInfraResultdb {
 }
 
 export interface Executable {
-  readonly cipdPackage: string;
-  readonly cipdVersion: string;
-  readonly cmd: readonly string[];
+  readonly cipdPackage?: string;
+  readonly cipdVersion?: string;
+  readonly cmd?: readonly string[];
 }
 
 export interface CancelBuildRequest {

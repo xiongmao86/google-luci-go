@@ -176,10 +176,15 @@ func (g *Generator) PrepareNew(impact *bugs.ClusterImpact, description *clusteri
 			"Provide feedback: https://%s.appspot.com/help#feedback", g.appID, g.appID),
 	}
 
+	componentSelectionCommentary := Commentary{
+		Footer: fmt.Sprintf("Was this bug filed in the wrong component? See:"+
+			"https://%s.appspot.com/help#component-selection", g.appID),
+	}
+
 	return &mpb.MakeIssueRequest{
 		Parent:      fmt.Sprintf("projects/%s", g.monorailCfg.Project),
 		Issue:       issue,
-		Description: MergeCommentary(commentary),
+		Description: MergeCommentary(commentary, componentSelectionCommentary),
 		NotifyType:  mpb.NotifyType_EMAIL,
 	}
 }
@@ -289,10 +294,6 @@ func (g *Generator) priorityFieldName() string {
 
 // NeedsUpdate determines if the bug for the given cluster needs to be updated.
 func (g *Generator) NeedsUpdate(impact *bugs.ClusterImpact, issue *mpb.Issue) bool {
-	// Bugs must have restrict view label to be updated.
-	if !hasLabel(issue, restrictViewLabel) {
-		return false
-	}
 	// Cases that a bug may be updated follow.
 	switch {
 	case !g.isCompatibleWithVerified(impact, issueVerified(issue)):
@@ -393,7 +394,7 @@ func (g *Generator) prepareBugVerifiedUpdate(impact *bugs.ClusterImpact, issue *
 		body.WriteString(g.priorityDecreaseJustification(oldPriorityIndex, newPriorityIndex))
 		body.WriteString("LUCI Analysis is marking the issue verified.")
 
-		trailer = fmt.Sprintf("Why issues are verified: https://%s.appspot.com/help#bug-verified", g.appID)
+		trailer = fmt.Sprintf("Why issues are verified and how to stop automatic verification: https://%s.appspot.com/help#bug-verified", g.appID)
 	} else {
 		if issue.GetOwner().GetUser() != "" {
 			status = AssignedStatus
@@ -612,7 +613,9 @@ func (g *Generator) isCompatibleWithPriority(impact *bugs.ClusterImpact, issuePr
 // a priority no longer applied, and the issue was marked as verified.)
 //
 // priorityIndex(s) are indices into the per-project priority list:
-//   g.monorailCfg.Priorities
+//
+//	g.monorailCfg.Priorities
+//
 // If newPriorityIndex = len(g.monorailCfg.Priorities), it indicates
 // the decrease being justified is to a priority lower than the lowest
 // configured, i.e. a closed/verified issue.
@@ -665,7 +668,9 @@ func explainThresholdNotMet(thresoldNotMet *configpb.ImpactThreshold) string {
 // where a bug was re-opened.)
 //
 // priorityIndex(s) are indices into the per-project priority list:
-//   g.monorailCfg.Priorities
+//
+//	g.monorailCfg.Priorities
+//
 // The special index len(g.monorailCfg.Priorities) indicates an issue
 // with a priority lower than the lowest priority configured to be
 // assigned by LUCI Analysis.

@@ -76,8 +76,8 @@ func (s *subscriber) start(ctx context.Context) error {
 		return errors.Reason("subscription %q doesn't exist", s.sub.ID()).Err()
 	}
 
-	cctx, cancel := context.WithCancel(ctx)
-	cctx = logging.SetField(cctx, "subscriptionID", s.sub.ID())
+	ctx = logging.SetField(ctx, "subscriptionID", s.sub.ID())
+	subctx, cancel := context.WithCancel(ctx)
 	s.cancelFunc = cancel
 	s.done = make(chan struct{})
 	ch := make(chan struct{})
@@ -95,26 +95,38 @@ func (s *subscriber) start(ctx context.Context) error {
 		// cancel the context on exit.
 		defer cancel()
 		defer close(s.done)
-		err := s.sub.Receive(cctx, func(ctx context.Context, m *pubsub.Message) {
-			switch err := s.proc.process(ctx, m); {
+		logging.Infof(ctx, "subscriber.start: worker started")
+		err := s.sub.Receive(subctx, func(pubctx context.Context, m *pubsub.Message) {
+			if pubctx.Err() != nil {
+				logging.Warningf(subctx, "subscriber.process: %s", pubctx.Err())
+				m.Nack()
+				return
+			}
+
+			switch err := s.proc.process(pubctx, m); {
 			case err == nil:
 				m.Ack()
+			case pubctx.Err() != nil:
+				m.Nack()
+				logging.Warningf(subctx, "%s.process: %s", procName, err)
 			case transient.Tag.In(err):
 				m.Nack()
-				logging.Warningf(cctx, "%s.process: transient error %s", procName, err)
+				logging.Warningf(subctx, "%s.process: transient error %s", procName, err)
 			default:
 				// Ack the message, if there is a permanent error, as retry
 				// will unlikely fix the error.
 				//
 				// Full poll should rediscover the lost event.
 				m.Ack()
-				logging.Errorf(cctx, "%s.process: permanent error %s", procName, err)
+				logging.Errorf(subctx, "%s.process: permanent error %s", procName, err)
 			}
 		})
-		if err != nil {
-			// cctx may be no longer valid at this moment.
-			// use ctx for logging, instead.
-			logging.Errorf(ctx, "subscriber.start.Receive(%s): %s", s.sub.ID(), err)
+		// subctx may be no longer valid at this moment, use ctx for logging.
+		switch err {
+		case nil:
+			logging.Infof(ctx, "subscriber.start: worker exiting normally")
+		default:
+			logging.Errorf(ctx, "subscriber.start: worker exiting: %s", err)
 		}
 	}()
 
@@ -131,28 +143,47 @@ func (s *subscriber) start(ctx context.Context) error {
 
 func (s *subscriber) stop(ctx context.Context) {
 	s.mu.Lock()
+	ctx = logging.SetField(ctx, "subscriptionID", s.sub.ID())
+	logging.Infof(ctx, "subscriber.stop: requested")
 	defer s.mu.Unlock()
 	if s.cancelFunc != nil {
+		logging.Infof(ctx, "subscriber.stop: cancelling the context")
 		s.cancelFunc()
 		select {
 		case <-s.done:
 		case <-ctx.Done():
+			logging.Warningf(ctx, "subscriber.stop: stop context cancelled before worker ended")
 		}
 	}
 }
 
 // sameReceiveSettings returns true if the current receive settings are the same
 // as given ones.
-func (s *subscriber) sameReceiveSettings(in *listenerpb.Settings_ReceiveSettings) bool {
-	nGoroutines := defaultNumGoroutines
-	maxOutstandingMessages := defaultMaxOutstandingMessages
-
-	if in != nil {
-		nGoroutines = int(in.NumGoroutines)
-		maxOutstandingMessages = int(in.MaxOutstandingMessages)
+func (s *subscriber) sameReceiveSettings(ctx context.Context, in *listenerpb.Settings_ReceiveSettings) (isSame bool) {
+	ctx = logging.SetField(ctx, "subscriptionID", s.sub.ID())
+	intended := &listenerpb.Settings_ReceiveSettings{
+		NumGoroutines:          defaultNumGoroutines,
+		MaxOutstandingMessages: defaultMaxOutstandingMessages,
 	}
-	return (s.sub.ReceiveSettings.NumGoroutines == nGoroutines &&
-		s.sub.ReceiveSettings.MaxOutstandingMessages == maxOutstandingMessages)
+
+	if val := in.GetNumGoroutines(); val > 0 {
+		intended.NumGoroutines = val
+	}
+	if val := in.GetMaxOutstandingMessages(); val > 0 {
+		intended.MaxOutstandingMessages = val
+	}
+
+	switch current := s.sub.ReceiveSettings; {
+	case current.NumGoroutines != int(intended.NumGoroutines):
+		logging.Infof(ctx, "sameReceiveSettings: NumGoroutines changed from %d to %d",
+			current.NumGoroutines, intended.NumGoroutines)
+	case current.MaxOutstandingMessages != int(intended.MaxOutstandingMessages):
+		logging.Infof(ctx, "sameReceiveSettings: MaxOutstandingMessages changed from %d to %d",
+			current.MaxOutstandingMessages, intended.MaxOutstandingMessages)
+	default:
+		isSame = true
+	}
+	return
 }
 
 func (s *subscriber) isStopped() bool {

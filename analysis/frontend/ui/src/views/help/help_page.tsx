@@ -32,9 +32,11 @@ import Link from '@mui/material/Link';
 import Typography, {
   TypographyProps,
 } from '@mui/material/Typography';
+import PageHeading from '@/components/headings/page_heading/page_heading';
 
-import recentFailuresUrl from './recent_failures.png';
-import ruleIdentifiersUrl from './failure_association_rule_identifiers.png';
+import recentFailuresImageUrl from './images/recent_failures.png';
+import ruleIdentifiersImageUrl from './images/failure_association_rule_identifiers.png';
+import monorailComponentImageUrl from './images/monorail_component.png';
 
 const AccordionSummary = (props: AccordionSummaryProps) => (
   <MuiAccordionSummary
@@ -53,15 +55,17 @@ const HelpPage = () => {
   const handleChange =
     (panel: string) => (_: React.SyntheticEvent, isExpanded: boolean) => {
       if (isExpanded) {
-        navigate({ hash: panel });
+        navigate({ hash: panel }, { replace: true });
       } else {
-        navigate({ hash: '' });
+        navigate({ hash: '' }, { replace: true });
       }
     };
 
   return (
     <Container maxWidth="xl">
-      <h1>Help</h1>
+      <PageHeading>
+        Help
+      </PageHeading>
       <Accordion expanded={location.hash === '#rules'} onChange={handleChange('rules')}>
         <AccordionSummary>
           <AccordionHeading>
@@ -91,7 +95,7 @@ const HelpPage = () => {
           <Typography paragraph>
             The information queriable via the <em>test</em> and <em>reason</em> identifiers is shown below. (The
             diagram shows a ci.chromium.org build page).
-            <img src={ruleIdentifiersUrl} alt="Test is the fully-qualified test ID. It appears under the MILO Test Results tab
+            <img src={ruleIdentifiersImageUrl} alt="Test is the fully-qualified test ID. It appears under the MILO Test Results tab
                     under the heading ID. The reason is the failure reason, which appears in the MILO Test Results tab under the heading Failure Reason."></img>
           </Typography>
           <Typography paragraph>
@@ -161,7 +165,7 @@ const HelpPage = () => {
               <li>
                 Review the history of the problematic test variants using the <em>History</em> link. Alternatively, look at examples by
                 expanding the node for the test and clicking on the build- link in each row.
-                <img src={recentFailuresUrl} alt="The recent failures panel has links to test history and failure examples."></img>
+                <img src={recentFailuresImageUrl} alt="The recent failures panel has links to test history and failure examples."></img>
               </li>
             </ul>
           </Typography>
@@ -204,7 +208,7 @@ const HelpPage = () => {
           </Typography>
           <Typography paragraph>
             <strong>If the bug closure is erroneous,</strong> go to the rule page (a link to this page is in the comment accompanying
-            the the closure), and turn the <em>Update bug</em> slider in the <em>Associated bug</em> panel to off.
+            the the closure), and turn the <em>Update bug</em> switch in the <em>Associated bug</em> panel to off.
             Then manually set the bug state you desire.
           </Typography>
         </AccordionDetails>
@@ -230,7 +234,7 @@ const HelpPage = () => {
                 let LUCI Analysis verify the fix (this could take up to 7 days).</li>
               <li>
                 Alternatively, you can stop LUCI Analysis overriding the bug by turning off the <em>Update bug</em>
-                &nbsp;slider on the rule page.
+                &nbsp;switch on the rule page.
               </li>
             </ul>
           </Typography>
@@ -281,7 +285,32 @@ const HelpPage = () => {
           </Typography>
         </AccordionDetails>
       </Accordion>
-
+      <Accordion expanded={location.hash === '#component-selection'} onChange={handleChange('component-selection')}>
+        <AccordionSummary>
+          <AccordionHeading>
+            How does LUCI Analysis determine which component(s) to assign to an auto-filed bug?
+          </AccordionHeading>
+        </AccordionSummary>
+        <AccordionDetails>
+          <Typography paragraph>
+          When LUCI Analysis auto-files a bug for a cluster, it assigns it to all components which contribute at least 30% of the cluster&apos;s test failures.
+          </Typography>
+          <Typography paragraph>
+          In chromium projects, the component associated with a test failure is controlled by&nbsp;
+            <Link href="https://chromium.googlesource.com/infra/infra/+/HEAD/go/src/infra/tools/dirmd/README.md" target="_blank">
+            DIR_METADATA
+            </Link>&nbsp;files in the directory hierarchy of the test.
+          The component associated with a specific test failure can be validated by viewing the failure in MILO (ci.chromium.org), and looking for the monorail_component tag.
+          </Typography>
+          <img src={monorailComponentImageUrl} alt="Monorail component is the component that test matches, it appears in Milo in the test variant tags."/>
+          <Typography paragraph>
+           If a failure does not have this tag, it means the test result uploader is not providing component information for the test.
+          </Typography>
+          <Typography paragraph>
+           In most cases, bugs being assigned to the wrong component can be fixed by updating the DIR_METADATA for the test.
+          </Typography>
+        </AccordionDetails>
+      </Accordion>
       <Accordion expanded={location.hash === '#setup'} onChange={handleChange('setup')}>
         <AccordionSummary>
           <AccordionHeading>

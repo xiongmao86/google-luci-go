@@ -23,6 +23,7 @@ import (
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/lucictx"
 )
 
 // Find CAS Client. It should have been downloaded when bbagent installs
@@ -62,7 +63,15 @@ func generateCasCmd(casClient, outputDir string, casRef *bbpb.InputDataRef_CAS) 
 }
 
 func execCasCmd(ctx context.Context, args []string) error {
-	cmd := execCommandContext(ctx, args[0], args[1:]...)
+	// Switch to swarming system account to download CAS inputs, it won't
+	// work for non-swarming backends in the future.
+	// TODO(crbug.com/1114804): Handle downloading CAS inputs within tasks
+	// running on non-swarming backends.
+	sysCtx, err := lucictx.SwitchLocalAccount(ctx, "system")
+	if err != nil {
+		return errors.Annotate(err, "could not switch to 'system' account in LUCI_CONTEXT").Err()
+	}
+	cmd := execCommandContext(sysCtx, args[0], args[1:]...)
 	logging.Infof(ctx, "Running command: %s", cmd.String())
 	cmd.Stdout = os.Stdout
 	cmd.Stderr = os.Stderr

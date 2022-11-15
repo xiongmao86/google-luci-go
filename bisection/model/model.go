@@ -46,6 +46,13 @@ const (
 	SuspectVerificationStatus_VerificationError = "Verification Error"
 )
 
+type SuspectType string
+
+const (
+	SuspectType_Heuristic  SuspectType = "Heuristic"
+	SuspectType_NthSection SuspectType = "NthSection"
+)
+
 // LuciBuild represents one LUCI build
 type LuciBuild struct {
 	BuildId     int64  `gae:"build_id"`
@@ -143,12 +150,11 @@ type CompileFailureInRerunBuild struct {
 type CompileRerunBuild struct {
 	// Id is the buildbucket Id for the rerun build.
 	Id int64 `gae:"$id"`
-	// Type for the rerun build
-	Type RerunBuildType `gae:"rerun_type"`
-	// Key to the Suspect, if this is for culprit verification
-	Suspect *datastore.Key `gae:"suspect"`
 	// LUCI build data
 	LuciBuild
+	// For backward compatability, because we removed some fields
+	// See https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/service/datastore/pls.go;l=100
+	_ datastore.PropertyMap `gae:"-,extra"`
 }
 
 // SingleRerun represents one rerun for a particular compile/test failures for a particular commit.
@@ -157,28 +163,63 @@ type SingleRerun struct {
 	Id int64 `gae:"$id"`
 	// Key to the parent CompileRerunBuild
 	RerunBuild *datastore.Key `gae:"rerun_build"`
+	// Type for the rerun build
+	// We need this for each rerun because we can mix running culprit verification
+	// rerun and nth-section rerun in one build
+	Type RerunBuildType `gae:"rerun_type"`
+	// Key to the CompileFailureAnalysis of this SingleRerun
+	// This is mainly used for getting all reruns for an analysis,
+	// for the purpose of nth-section analysis
+	Analysis *datastore.Key `gae:"analysis"`
 	// The commit that this SingleRerun runs on
 	buildbucketpb.GitilesCommit
+	// Time when the rerun was created
+	CreateTime time.Time `gae:"create_time"`
 	// Time when the rerun starts.
 	StartTime time.Time `gae:"start_time"`
 	// Time when the rerun ends.
 	EndTime time.Time `gae:"end_time"`
 	// Status of the rerun
 	Status gofinditpb.RerunStatus
+	// Key to the Suspect, if this is for culprit verification
+	// Note: We have the keys to suspect and nthsection here instead of CompileRerunBuild
+	// because in theory, we can mix culprit verification and nthsection runs
+	// within the same build
+	Suspect *datastore.Key `gae:"suspect"`
+	// Key to NthSectionAnalysis, if this is for nthsection
+	NthSectionAnalysis *datastore.Key `gae:"nthsection_analysis"`
+	// Priority of this run
+	Priority int32 `gae:"priority"`
 }
 
-// Culprit is the culprit of rerun analysis.
-type Culprit struct {
-	// Key to the CompileFailureAnalysis that results in this culprit.
-	ParentAnalysis *datastore.Key `gae:"$parent"`
-	buildbucketpb.GitilesCommit
+// RevertDetails encapsulate the details of revert-related actions.
+type RevertDetails struct {
+	// URL to the code review of the revert created by LUCI Bisection.
+	// Empty if no revert has been created.
+	RevertURL string `gae:"revert_url"`
+
+	// Whether LUCI Bisection has created the revert
+	IsRevertCreated bool `gae:"is_revert_created"`
+
+	// Time when the revert was created
+	RevertCreateTime time.Time `gae:"revert_create_time"`
+
+	// Whether LUCI Bisection has committed the revert
+	IsRevertCommitted bool `gae:"is_revert_committed"`
+
+	// Time when the revert for the suspect was bot-committed
+	RevertCommitTime time.Time `gae:"revert_commit_time"`
 }
 
 // Suspect is the suspect of heuristic analysis.
 type Suspect struct {
 	Id int64 `gae:"$id"`
 
-	// Key to the CompileFailureHeuristicAnalysis that results in this suspect.
+	// Type of the suspect, either heuristic or nthsection
+	Type SuspectType `gae:"type"`
+
+	// Key to the CompileFailureHeuristicAnalysis or CompileFailureNthSectionAnalysis
+	// that results in this suspect
 	ParentAnalysis *datastore.Key `gae:"$parent"`
 
 	// The commit of the suspect
@@ -194,10 +235,12 @@ type Suspect struct {
 	// is indeed the culprit.
 	// A higher score means a stronger signal that the suspect is responsible for
 	// a failure.
+	// Only applies to Heuristic suspect
 	Score int `gae:"score"`
 
 	// A short, human-readable string that concisely describes a fact about the
 	// suspect. e.g. 'add a/b/x.cc'
+	// Only applies to Heuristic suspect
 	Justification string `gae:"justification,noindex"`
 
 	// Whether if a suspect has been verified
@@ -208,6 +251,9 @@ type Suspect struct {
 
 	// Key to the CompileRerunBuild of the parent commit of the suspect, for culprit verification purpose.
 	ParentRerunBuild *datastore.Key `gae:"parent_rerun_build"`
+
+	// Details of revert actions for this suspect
+	RevertDetails
 }
 
 // CompileHeuristicAnalysis is heuristic analysis for compile failures.
@@ -240,4 +286,8 @@ type CompileNthSectionAnalysis struct {
 	// We can also declare zstd compression here, but there seems to be a bug where
 	// the message size is 0
 	BlameList *gofinditpb.BlameList `gae:"blame_list"`
+
+	// Suspect is the result of nthsection analysis.
+	// Note: We call it "suspect" because it has not been verified (by culprit verification component)
+	Suspect *datastore.Key `gae:"suspect"`
 }
