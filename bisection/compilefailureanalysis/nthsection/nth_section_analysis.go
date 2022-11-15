@@ -19,6 +19,7 @@ import (
 	"context"
 	"fmt"
 
+	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/model"
 	pb "go.chromium.org/luci/bisection/proto"
 	"go.chromium.org/luci/bisection/rerun"
@@ -106,7 +107,7 @@ func RerunCommit(c context.Context, nsa *model.CompileNthSectionAnalysis, commit
 		return errors.Annotate(err, "couldn't trigger rerun").Err()
 	}
 
-	_, err = rerun.CreateRerunBuildModel(c, build, model.RerunBuildType_NthSection, nil, nsa)
+	_, err = rerun.CreateRerunBuildModel(c, build, model.RerunBuildType_NthSection, nil, nsa, priority)
 	if err != nil {
 		return errors.Annotate(err, "createRerunBuildModel").Err()
 	}
@@ -171,4 +172,12 @@ func updateBlameList(c context.Context, nthSectionAnalysis *model.CompileNthSect
 		Commits: commits,
 	}
 	return datastore.Put(c, nthSectionAnalysis)
+}
+
+func ShouldRunNthSectionAnalysis(c context.Context) (bool, error) {
+	cfg, err := config.Get(c)
+	if err != nil {
+		return false, err
+	}
+	return cfg.AnalysisConfig.NthsectionEnabled, nil
 }

@@ -34,9 +34,14 @@ func TestValidateConfig(t *testing.T) {
 		return ctx.Finalize()
 	}
 
-	Convey("Incomplete config is invalid", t, func() {
+	Convey("Incomplete GerritConfig", t, func() {
 		cfg := &configpb.Config{}
 		So(validate(cfg), ShouldErrLike, "missing Gerrit config")
+	})
+
+	Convey("Incomplete AnalysisConfig", t, func() {
+		cfg := &configpb.Config{GerritConfig: &configpb.GerritConfig{}}
+		So(validate(cfg), ShouldErrLike, "missing Analysis config")
 	})
 }
 
