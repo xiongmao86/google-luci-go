@@ -16,6 +16,24 @@
       "message": "Should this be `getSuspectPriority`? As eventually there will be culprit verification for nth section result too, right?",
       "revId": "238806b77dfd949f488fd631c341362d2e9ab0ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bc2e7b8_14c456a6",
+        "filename": "bisection/culpritverification/verify_culprit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-15T00:49:05Z",
+      "side": 1,
+      "message": "Yes, I have also put a TODO there.",
+      "parentUuid": "55454c8f_f0cd0f1f",
+      "revId": "238806b77dfd949f488fd631c341362d2e9ab0ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
