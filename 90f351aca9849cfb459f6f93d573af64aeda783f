@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75fc8a5a_dc8c3fa7",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-15T20:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6bb5b1b_5520f8e7",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 93
+      },
+      "revId": "90f351aca9849cfb459f6f93d573af64aeda783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ccfb755_f250a488",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-15T00:06:40Z",
       "side": 1,
       "message": "What\u0027s the benefit of using an empty struct as the key here?",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 29
+      },
+      "revId": "90f351aca9849cfb459f6f93d573af64aeda783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6074cbcc_08585389",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-15T20:00:00Z",
+      "side": 1,
+      "message": "So in line 47 of backend_test.go:\n\n`ctx \u003d context.WithValue(ctx, MockTaskBackendClientKey{}, mc)`\n\nTricium was throwing a warning:\n\n\u003e\u003e\u003eSA1029: should not use built-in type string as key for value; define your own type to avoid collisions\n\nI initially ignored that, but then found that the tests were failing due to a context error. Once I changed the key value to be my own type, the context errors went away. I think that since this is only for tests it\u0027s ok.",
+      "parentUuid": "8ccfb755_f250a488",
       "range": {
         "startLine": 52,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de713dd_20e02cd3",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-15T20:00:00Z",
+      "side": 1,
+      "message": "Done. But had to keep `type MockTaskBackendClientKey struct{}` because it is used in `newTaskBackendClient()` and for some reason I cant use public defined types from test file in the non-test file (even though I can use it in the test file if I define it in the non-test file)",
+      "parentUuid": "0d9f6b9e_e0f3f78f",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 1
+      },
+      "revId": "90f351aca9849cfb459f6f93d573af64aeda783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2936314a_be754b0b",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-15T00:06:40Z",
       "side": 1,
       "message": "Should return nil here?",
+      "range": {
+        "startLine": 223,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 53
+      },
+      "revId": "90f351aca9849cfb459f6f93d573af64aeda783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f85f04_b60ff383",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-15T20:00:00Z",
+      "side": 1,
+      "message": "sgtm!",
+      "parentUuid": "2936314a_be754b0b",
       "range": {
         "startLine": 223,
         "startChar": 1,
