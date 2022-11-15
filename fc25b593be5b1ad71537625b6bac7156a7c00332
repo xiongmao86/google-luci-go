@@ -238,6 +238,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c0f1cf2_e9ab3ef6",
+        "filename": "buildbucket/proto/misc_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-15T01:48:21Z",
+      "side": 1,
+      "message": "oops, read the meeting notes again. I misunderstood something. Users need to first bind themself with \u0027buildbucket.subscriptions.create\u0027 on project level in realms.cfg. So if users don\u0027t have a permission on a project, this RPC will reject them. My above concern is invalid. Users can self-onboard without us. \n\nBut CV needs an empty filter. I think we can add a validation in code to check if the caller is an admin (i.e chops-foundation members) and then decide to allow empty filter or not.",
+      "parentUuid": "14b67bd8_ed02ce0e",
+      "range": {
+        "startLine": 40,
+        "startChar": 66,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a3e2aca_c176eab6",
         "filename": "buildbucket/proto/misc_service.proto",
         "patchSetId": 2
