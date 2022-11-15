@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03436fb9_275eff9c",
+        "filename": "buildbucket/proto/operations_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-15T19:51:25Z",
+      "side": 1,
+      "message": "This is what I\u0027m going to in the next CL. Just wanted to have a consensus on the proto first.",
+      "parentUuid": "26cf997f_cdd3ecee",
+      "revId": "f305297254201d67545452d1907dd9f0f1fac7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90eb196e_98d94a64",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-11-15T19:40:04Z",
       "side": 1,
       "message": "Should we mention that adding a subscription w/ empty filter is limit to admins?",
+      "range": {
+        "startLine": 39,
+        "startChar": 66,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "f305297254201d67545452d1907dd9f0f1fac7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb536a4_1fb376b7",
+        "filename": "buildbucket/proto/operations_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-15T19:51:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90eb196e_98d94a64",
       "range": {
         "startLine": 39,
         "startChar": 66,
