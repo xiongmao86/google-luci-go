@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3ee26d2_b61fefb2",
+        "filename": "bisection/culpritaction/commitrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-15T07:13:54Z",
+      "side": 1,
+      "message": "Done - `commitRevert` attempts to commit the revert, then update the commit time on the suspect. If there\u0027s an error, `sendRevertForReview` is called within `RevertHeuristicCulprit`.",
+      "parentUuid": "b38476ce_2b2fec4f",
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f507b1b0_d01d4d43",
@@ -31,6 +49,24 @@
       "writtenOn": "2022-11-15T00:24:27Z",
       "side": 1,
       "message": "Should we also store the reason in datastore somewhere, so we can investigate why a culprit is not reverted (Maybe putting a TODO)",
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3edda8fc_d265a3ef",
+        "filename": "bisection/culpritaction/commitrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-15T07:13:54Z",
+      "side": 1,
+      "message": "Added TODOs",
+      "parentUuid": "f507b1b0_d01d4d43",
       "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2412a4b1_571d53ba",
+        "filename": "bisection/culpritaction/commitrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-15T07:13:54Z",
+      "side": 1,
+      "message": "Good point - renamed to `sendRevertForReview`.",
+      "parentUuid": "d727e485_f0e112dd",
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11b97a3b_7037913c",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf2aefa_638017be",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-15T07:13:54Z",
+      "side": 1,
+      "message": "Done, moved config checks to `RevertHeuristicCulprit` to reduce unnecessary Gerrit calls.",
+      "parentUuid": "11b97a3b_7037913c",
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29e97637_aac0aa4c",
@@ -82,6 +154,24 @@
       "writtenOn": "2022-11-15T00:24:27Z",
       "side": 1,
       "message": "Perhaps also move this one up?",
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e12ac98_f99cdf34",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-15T07:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29e97637_aac0aa4c",
       "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67005e55_364ea6bb",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-15T07:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93032140_b11b032a",
+      "range": {
+        "startLine": 86,
+        "startChar": 62,
+        "endLine": 86,
+        "endChar": 69
+      },
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28c5d6af_76e572a8",
@@ -126,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61dccc67_3993544c",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-15T07:13:54Z",
+      "side": 1,
+      "message": "Put in a TODO - will address this in a follow-up CL.",
+      "parentUuid": "28c5d6af_76e572a8",
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "108778bc_6827e421",
@@ -139,6 +271,30 @@
       "writtenOn": "2022-11-15T00:24:27Z",
       "side": 1,
       "message": "Perhaps link to the build?",
+      "range": {
+        "startLine": 146,
+        "startChar": 35,
+        "endLine": 146,
+        "endChar": 50
+      },
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea64159a_4ba97fe3",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-15T07:13:54Z",
+      "side": 1,
+      "message": "Added a TODO - for now, a user could get to the build from the analysis details page in LUCI Bisection.",
+      "parentUuid": "108778bc_6827e421",
       "range": {
         "startLine": 146,
         "startChar": 35,
@@ -172,6 +328,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "398e411d_88284979",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-15T07:13:54Z",
+      "side": 1,
+      "message": "Good catch, yes. Done.",
+      "parentUuid": "e1041bdc_1199983b",
+      "range": {
+        "startLine": 163,
+        "startChar": 5,
+        "endLine": 163,
+        "endChar": 11
+      },
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af04d5fc_3f029444",
@@ -195,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a7f172e_9b430956",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-15T07:13:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af04d5fc_3f029444",
+      "range": {
+        "startLine": 189,
+        "startChar": 14,
+        "endLine": 189,
+        "endChar": 17
+      },
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1535af0a_f304385d",
@@ -208,6 +412,24 @@
       "writtenOn": "2022-11-15T00:24:27Z",
       "side": 1,
       "message": "Just one thing to consider: How are we planning to call this function? Are we planning to call it from where the SuspectVerificationStatus_ConfirmedCulprit is set? i.e.\n\n```\nrecipe send the run result to LUCIBisection \n-\u003e LUCI Bisection see that is the culprit and set SuspectVerificationStatus_ConfirmedCulprit \n-\u003e LUCI Bisection then revert the CL.\n```\n\nA disadvantage of this approach is that the reverting process will take long (~2 mins), so the HTTP/PRPC call may time out, and we need to hold up the bots unnecessarily during that time.\n\nI think a better way would be to just create a revert task in the task queue, and do it in a task, like https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/bisection/pubsub/buildbucket.go;l\u003d104\n\nWDYT?",
+      "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d131f72b_adfa11ab",
+        "filename": "bisection/culpritaction/revertculprit.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-15T07:13:54Z",
+      "side": 1,
+      "message": "Creating a revert task in the task queue sounds like a great idea - I kept calling this separate as this CL is already quite large.\n\nI have added a TODO for this.",
+      "parentUuid": "1535af0a_f304385d",
       "revId": "b1d0fe021e513483155b525e511eebad0f41f889",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
