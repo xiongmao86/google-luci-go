@@ -51,6 +51,24 @@
       "parentUuid": "ad4f6e3d_9171447e",
       "revId": "921c7e26701e918c69493e6fc3531aed1f2011aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd915239_7ab119f5",
+        "filename": "cv/internal/tryjob/storage.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-15T20:31:29Z",
+      "side": 1,
+      "message": "\u003e although after ensuring that infra repo is up-to-date and gclient sync runs with no issue\n\nthis should do the work. Did you install protoc directly on your host and use that version instead? what does `which protoc` gives you?",
+      "parentUuid": "16af1ed2_2faa40f0",
+      "revId": "921c7e26701e918c69493e6fc3531aed1f2011aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
