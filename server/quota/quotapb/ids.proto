@@ -1,0 +1,158 @@
+// Copyright 2022 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+import "validate/validate.proto";
+
+option go_package = "go.chromium.org/luci/server/quota/quotapb";
+
+package go.chromium.org.luci.server.quota;
+
+// Identifies a PolicyConfig (group of Policies).
+message PolicyConfigID {
+  // The short application id.
+  //
+  // This is used to separate different applications in the same service
+  // deployment.
+  //
+  // This should be a short indicator of what logical service this PolicyConfig
+  // applies to (like `cv` or `rdb`, not `luci-cv.appspot.com`).
+  string app_id = 1 [
+    (validate.rules).string.not_contains = "~"
+  ];
+
+  // The LUCI realm that the PolicyConfig belongs to.
+  //
+  // This is a global realm string (i.e. includes the project).
+  //
+  // NOTE: This realm and the Account realm will USUALLY NOT match. The realm here
+  // is indicating the realm in which this PolicyConfig is administered (e.g.
+  // admins/services can write, read or purge it). The Account realm indicates
+  // where the governed _resource_ lives, and the service can apply a Policy
+  // from a Config in any realm it needs to.
+  //
+  // Examples:
+  //   chromium:@project
+  //   @internal:<LUCI service-name>
+  string realm = 2 [
+    (validate.rules).string.not_contains = "~"
+  ];
+
+  enum VersionKind {
+    MANUAL = 0;
+    HASH_V1 = 1;
+  }
+
+  // The kind of version this PolicyConfig uses.
+  VersionKind version_kind = 3 [
+    (validate.rules).enum.defined_only = true
+  ];
+
+  // The version of this PolicyConfig (ASI)
+  string version = 4 [
+    (validate.rules).string.not_contains = "~"
+  ];
+}
+
+// Looking up a single policy requires a PolicyID, which is composed of 3 parts.
+message PolicyID {
+  PolicyConfigID config = 1;
+  PolicyKey key = 2;
+}
+
+message PolicyKey {
+  // The namespace of the Policy (ASI).
+  //
+  // Used by the application to logically separate multiple policy groups
+  // within the same realm.
+  //
+  // Examples:
+  //   cqGroupName
+  //   RPCService.RPCName
+  string namespace = 1 [
+    (validate.rules).string.not_contains = "~"
+  ];
+
+  // The name of the Policy (ASI)
+  //
+  // Examples:
+  //   account|user:identity
+  //   sharedQuota|sharedAccountName
+  string name = 2 [
+    (validate.rules).string.not_contains = "~"
+  ];
+
+  // The type of resource managed by this account (ASI)
+  //
+  // (e.g. runs, qps, data_size, etc.)
+  string resource_type = 3 [
+    (validate.rules).string.not_contains = "~"
+  ];
+}
+
+
+
+// Looking up a single account requires an AccountID, which is composed of 3 parts.
+message AccountID {
+  // The short application id.
+  //
+  // This is used to separate different applications in the same service
+  // deployment.
+  //
+  // This should be a short indicator of what logical service this Account
+  // applies to (like `cv` or `rdb`, not `luci-cv.appspot.com`).
+  //
+  // Examples:
+  //   cv
+  //   rdb
+  string app_id = 1 [
+    (validate.rules).string.not_contains = "~"
+  ];
+
+  // The LUCI realm that the Account belongs to.
+  //
+  // This is a global realm string (i.e. includes the project).
+  //
+  // NOTE: This realm and the PolicyConfig realm will USUALLY NOT match. The
+  // realm here is indicating the realm of the resource governed by this
+  // Account.
+  //
+  // Examples:
+  //   chromium:ci
+  //   @internal:<LUCI service-name>
+  string realm = 2 [
+    (validate.rules).string.not_contains = "~"
+  ];
+
+  // The namespace of the Account (ASI).
+  //
+  // Used by the application to logically separate multiple account groups
+  // within the same realm.
+  //
+  // Examples:
+  //   cqGroupName
+  //   RPCService.RPCName
+  string namespace = 3 [
+    (validate.rules).string.not_contains = "~"
+  ];
+
+  // The name of the Account (ASI)
+  //
+  // Examples:
+  //   account|user:identity
+  //   sharedQuota|sharedAccountName
+  string name = 4 [
+    (validate.rules).string.not_contains = "~"
+  ];
+
+  // The type of resource managed by this account.
+  //
+  // Examples:
+  //   qps
+  //   runningBuilds
+  string resource_type = 5 [
+    (validate.rules).string.not_contains = "~"
+  ];
+}
