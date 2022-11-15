@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8acc7e8a_436e1625",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T21:15:06Z",
+      "side": 1,
+      "message": "I\u0027m actually pretty certain that this is the case 😞\n\nThere\u0027s no way to make this conditional on outside-of-root? I assume that `Preserve: true, FollowsTarget: true` is a nonsense combination?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "b33d1d0bc780b663345bbca0e0736587ec76a68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
