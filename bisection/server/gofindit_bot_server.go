@@ -144,6 +144,7 @@ func processNthSectionUpdate(c context.Context, req *pb.UpdateAnalysisProgressRe
 		return nil
 	}
 
+	// Check if nth-section is enabled
 	shouldRun, commit, err := findNextNthSectionCommitToRun(c, snapshot)
 	if err != nil {
 		return errors.Annotate(err, "findNextNthSectionCommitToRun").Err()
