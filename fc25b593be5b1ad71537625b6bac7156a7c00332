@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f576fd4_95babe56",
+        "filename": "buildbucket/proto/misc_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-15T01:28:32Z",
+      "side": 1,
+      "message": "yeah, sounds better than Misc",
+      "parentUuid": "a8622f0e_9fd7cf04",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 12
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de6fadbb_41bad12e",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-15T00:15:31Z",
       "side": 1,
       "message": "How about \"SubscribeBuildsV2PubSub\"?",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 23
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b52c8647_3636c897",
+        "filename": "buildbucket/proto/misc_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-15T01:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de6fadbb_41bad12e",
       "range": {
         "startLine": 17,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76246cbd_ed237715",
+        "filename": "buildbucket/proto/misc_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-15T01:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "977a8e4e_be37ddac",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 19
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "491b6289_098cc488",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-15T00:15:31Z",
       "side": 1,
       "message": "nit: to?",
+      "range": {
+        "startLine": 40,
+        "startChar": 44,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "643c9e16_8202f667",
+        "filename": "buildbucket/proto/misc_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-15T01:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "491b6289_098cc488",
       "range": {
         "startLine": 40,
         "startChar": 44,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14b67bd8_ed02ce0e",
+        "filename": "buildbucket/proto/misc_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-15T01:28:32Z",
+      "side": 1,
+      "message": "Done.\n\nWe do allow empty filter. For example, CV will not have a filter. \n\n\u003e Should we make the filter required for this RPC, and ask users to talk to us if they really want to get everything?\n\nI start thinking that we should call this RPC instead of users. The purposes of having a new RPC are for 1) users host the subscription and get billed. and 2) we\u0027re still be able to control proper filters.  If we grant access to users for this RPC, the `filter` part is out of control.  Instead, I think users should create a bug in go/luci-bug, and our troopers call this endpoint for them. WDYT?",
+      "parentUuid": "65055b0e_1001923b",
+      "range": {
+        "startLine": 40,
+        "startChar": 66,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a3e2aca_c176eab6",
         "filename": "buildbucket/proto/misc_service.proto",
         "patchSetId": 2
@@ -129,6 +249,30 @@
       "writtenOn": "2022-11-15T00:15:31Z",
       "side": 1,
       "message": "nit: remove.",
+      "range": {
+        "startLine": 52,
+        "startChar": 54,
+        "endLine": 52,
+        "endChar": 55
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6786d6ad_32c36572",
+        "filename": "buildbucket/proto/misc_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-15T01:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a3e2aca_c176eab6",
       "range": {
         "startLine": 52,
         "startChar": 54,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c133cd_ac425ec5",
+        "filename": "buildbucket/proto/misc_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-15T01:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c35bf434_916c1274",
+      "range": {
+        "startLine": 61,
+        "startChar": 9,
+        "endLine": 61,
+        "endChar": 22
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ce3383f_f533a366",
@@ -175,6 +343,30 @@
       "writtenOn": "2022-11-15T00:15:31Z",
       "side": 1,
       "message": "I think you may need to update your protoc (by running `gclient runhooks`)",
+      "range": {
+        "startLine": 18,
+        "startChar": 18,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "fc25b593be5b1ad71537625b6bac7156a7c00332",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "009a75ff_cc865054",
+        "filename": "buildbucket/proto/token.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-15T01:28:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ce3383f_f533a366",
       "range": {
         "startLine": 18,
         "startChar": 18,
