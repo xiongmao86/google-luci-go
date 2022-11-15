@@ -156,6 +156,10 @@ func NewLegacy(ctx context.Context, addr string, instance string, opts auth.Opti
 		logging.Errorf(ctx, "failed to create casclient: %+v", err)
 		return nil, errors.Annotate(err, "failed to create client").Err()
 	}
+	cl.TreeSymlinkOpts = client.DefaultTreeSymlinkOpts()
+	// Follow symlinks that point outside the working directory and
+	// materializing their contents as if the file is not actually a symlink.
+	cl.TreeSymlinkOpts.FollowsTarget = true
 	return cl, nil
 }
 
