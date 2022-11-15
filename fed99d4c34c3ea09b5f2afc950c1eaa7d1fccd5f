@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4da924c4_e8f4bdfd",
+        "filename": "luciexe/build/step_view.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-15T19:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d1d0704_80872d52",
+      "revId": "fed99d4c34c3ea09b5f2afc950c1eaa7d1fccd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68bb477e_2b297b0b",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c74de8f_073ee488",
+        "filename": "luciexe/build/step_view.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-15T19:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68bb477e_2b297b0b",
+      "revId": "fed99d4c34c3ea09b5f2afc950c1eaa7d1fccd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5cee952d_ea5eab8f",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-11-15T00:43:53Z",
       "side": 1,
       "message": "imo, having these two combo\u0027d into the same function doesn\u0027t make sense at this point, though having a `cmpPbTags` helper would make sense.",
+      "revId": "fed99d4c34c3ea09b5f2afc950c1eaa7d1fccd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e18d6c1_7ecb84de",
+        "filename": "luciexe/build/step_view.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-15T19:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cee952d_ea5eab8f",
       "revId": "fed99d4c34c3ea09b5f2afc950c1eaa7d1fccd5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dd05178_1b30d1a9",
+        "filename": "luciexe/build/step_view.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-15T19:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fff56fd_c02fd4ac",
+      "range": {
+        "startLine": 138,
+        "startChar": 15,
+        "endLine": 138,
+        "endChar": 22
+      },
+      "revId": "fed99d4c34c3ea09b5f2afc950c1eaa7d1fccd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a61f435_b6de76f7",
@@ -88,6 +166,24 @@
       "writtenOn": "2022-11-15T00:43:53Z",
       "side": 1,
       "message": "er... no; this is not safe to do outside of Modify, but you also don\u0027t need to:\n\n```\ns.Modify(func(v * StepVieiw) {\n  vals :\u003d v.Tags[key]\n  if sort.SearchStrings(vals, value) \u003e\u003d 0 {\n    return  // already there\n  }\n  v.Tags[key] \u003d append(vals, value)\n})\n```",
+      "revId": "fed99d4c34c3ea09b5f2afc950c1eaa7d1fccd5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c6103d_76cecb64",
+        "filename": "luciexe/build/step_view.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-15T19:51:31Z",
+      "side": 1,
+      "message": "sgtm.",
+      "parentUuid": "0a61f435_b6de76f7",
       "revId": "fed99d4c34c3ea09b5f2afc950c1eaa7d1fccd5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
