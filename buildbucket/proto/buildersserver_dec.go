@@ -6,6 +6,8 @@ import (
 	"context"
 
 	proto "github.com/golang/protobuf/proto"
+
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
 type DecoratedBuilders struct {
@@ -53,6 +55,23 @@ func (s *DecoratedBuilders) ListBuilders(ctx context.Context, req *ListBuildersR
 	}
 	if s.Postlude != nil {
 		err = s.Postlude(ctx, "ListBuilders", rsp, err)
+	}
+	return
+}
+
+func (s *DecoratedBuilders) SetBuilderHealth(ctx context.Context, req *SetBuilderHealthRequest) (rsp *emptypb.Empty, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "SetBuilderHealth", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.SetBuilderHealth(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "SetBuilderHealth", rsp, err)
 	}
 	return
 }

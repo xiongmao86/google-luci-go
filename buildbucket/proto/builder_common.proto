@@ -8,6 +8,9 @@ package buildbucket.v2;
 
 option go_package = "go.chromium.org/luci/buildbucket/proto;buildbucketpb";
 
+import "google/api/field_behavior.proto";
+import "google/protobuf/timestamp.proto";
+
 import "go.chromium.org/luci/buildbucket/proto/project_config.proto";
 
 // Identifies a builder.
@@ -37,4 +40,44 @@ message BuilderItem {
   // User-supplied configuration after normalization.
   // Does not refer to mixins and has defaults inlined.
   BuilderConfig config = 2;
+
+  // Health information set by the Builders.SetBuilderHealth RPC.
+  BuilderHealth health = 3;
+}
+
+// HEALTH is an arbitrary health score scale which can be optionally assigned.
+//
+// This is encoded as an enum to try to assign some rough assessment to points
+// within a small scale from 0..1000, but allowing additional entries in between
+// for future nuance.
+enum HEALTH {
+  UNKNOWN = 0;
+
+  ALL_DEAD = 1;
+
+  MOSTLY_DEAD = 200;
+
+  BROKEN = 400;
+
+  UNHEALTHY = 600;
+
+  UNRELIABLE = 800;
+
+  HEALTHY = 1000;
+}
+
+message BuilderHealth {
+  BuilderID builder = 1;
+
+  // Health is an arbitrary indicator of this builder's health.
+  //
+  // Please refer to your project's documentation for how this health score is
+  // determined.
+  HEALTH health = 2;
+
+  // The identity which set this health score.
+  string set_by = 3 [ (google.api.field_behavior) = OUTPUT_ONLY ];
+
+  // Time when this health score was set.
+  google.protobuf.Timestamp set_ts = 4 [ (google.api.field_behavior) = OUTPUT_ONLY ];
 }

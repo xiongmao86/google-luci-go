@@ -221,7 +221,7 @@ func (x *Acl) GetIdentity() string {
 // a user that has permissions to schedule a build to the bucket, can override
 // this config.
 //
-// Next tag: 35.
+// Next tag: 36.
 type BuilderConfig struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -431,6 +431,25 @@ type BuilderConfig struct {
 	// Description that helps users understand the purpose of the builder, in
 	// HTML.
 	DescriptionHtml string `protobuf:"bytes,30,opt,name=description_html,json=descriptionHtml,proto3" json:"description_html,omitempty"`
+	// Mapping of username domain to clickable link.
+	//
+	// This link may be used to allow the user to gain additional context for
+	// a given builder's health score.
+	//
+	// The empty domain value will be used as a fallback for anonymous users, or
+	// if the user identity domain doesn't have a matching entry in this map.
+	//
+	// In the link value, the following tokens are used as template arguments:
+	//   - "{builderId}" - Expands to "project/bucket/builder"
+	//   - "{project}" - Expands to "project"
+	//   - "{bucket}" - Expands to "bucket"
+	//   - "{builder}" - Expands to "builder"
+	//
+	// e.g.
+	//
+	//	"example.com" => "http://example.com/specific/link?builderId={builderId}"
+	//	"" => "http://example.com/general/fallback/link"
+	HealthLinks map[string]string `protobuf:"bytes,35,rep,name=health_links,json=healthLinks,proto3" json:"health_links,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
 }
 
 func (x *BuilderConfig) Reset() {
@@ -645,6 +664,13 @@ func (x *BuilderConfig) GetDescriptionHtml() string {
 		return x.DescriptionHtml
 	}
 	return ""
+}
+
+func (x *BuilderConfig) GetHealthLinks() map[string]string {
+	if x != nil {
+		return x.HealthLinks
+	}
+	return nil
 }
 
 // Configuration of buildbucket-swarming integration for one bucket.
@@ -1258,7 +1284,7 @@ type Bucket_Constraints struct {
 func (x *Bucket_Constraints) Reset() {
 	*x = Bucket_Constraints{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_buildbucket_proto_project_config_proto_msgTypes[10]
+		mi := &file_go_chromium_org_luci_buildbucket_proto_project_config_proto_msgTypes[11]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1271,7 +1297,7 @@ func (x *Bucket_Constraints) String() string {
 func (*Bucket_Constraints) ProtoMessage() {}
 
 func (x *Bucket_Constraints) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_buildbucket_proto_project_config_proto_msgTypes[10]
+	mi := &file_go_chromium_org_luci_buildbucket_proto_project_config_proto_msgTypes[11]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1311,7 +1337,7 @@ type Bucket_DynamicBuilderTemplate struct {
 func (x *Bucket_DynamicBuilderTemplate) Reset() {
 	*x = Bucket_DynamicBuilderTemplate{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_buildbucket_proto_project_config_proto_msgTypes[11]
+		mi := &file_go_chromium_org_luci_buildbucket_proto_project_config_proto_msgTypes[12]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1324,7 +1350,7 @@ func (x *Bucket_DynamicBuilderTemplate) String() string {
 func (*Bucket_DynamicBuilderTemplate) ProtoMessage() {}
 
 func (x *Bucket_DynamicBuilderTemplate) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_buildbucket_proto_project_config_proto_msgTypes[11]
+	mi := &file_go_chromium_org_luci_buildbucket_proto_project_config_proto_msgTypes[12]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1371,7 +1397,7 @@ var file_go_chromium_org_luci_buildbucket_proto_project_config_proto_rawDesc = [
 	0x52, 0x08, 0x69, 0x64, 0x65, 0x6e, 0x74, 0x69, 0x74, 0x79, 0x22, 0x2d, 0x0a, 0x04, 0x52, 0x6f,
 	0x6c, 0x65, 0x12, 0x0a, 0x0a, 0x06, 0x52, 0x45, 0x41, 0x44, 0x45, 0x52, 0x10, 0x00, 0x12, 0x0d,
 	0x0a, 0x09, 0x53, 0x43, 0x48, 0x45, 0x44, 0x55, 0x4c, 0x45, 0x52, 0x10, 0x01, 0x12, 0x0a, 0x0a,
-	0x06, 0x57, 0x52, 0x49, 0x54, 0x45, 0x52, 0x10, 0x02, 0x22, 0x87, 0x10, 0x0a, 0x0d, 0x42, 0x75,
+	0x06, 0x57, 0x52, 0x49, 0x54, 0x45, 0x52, 0x10, 0x02, 0x22, 0x97, 0x11, 0x0a, 0x0d, 0x42, 0x75,
 	0x69, 0x6c, 0x64, 0x65, 0x72, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x12, 0x0a, 0x04, 0x6e,
 	0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x6e, 0x61, 0x6d, 0x65, 0x12,
 	0x3c, 0x0a, 0x07, 0x62, 0x61, 0x63, 0x6b, 0x65, 0x6e, 0x64, 0x18, 0x20, 0x20, 0x01, 0x28, 0x0b,
@@ -1458,7 +1484,12 @@ var file_go_chromium_org_luci_buildbucket_proto_project_config_proto_rawDesc = [
 	0x2e, 0x52, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x44, 0x42, 0x52, 0x08, 0x72, 0x65, 0x73, 0x75, 0x6c,
 	0x74, 0x64, 0x62, 0x12, 0x29, 0x0a, 0x10, 0x64, 0x65, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x69,
 	0x6f, 0x6e, 0x5f, 0x68, 0x74, 0x6d, 0x6c, 0x18, 0x1e, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0f, 0x64,
-	0x65, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x48, 0x74, 0x6d, 0x6c, 0x1a, 0x85,
+	0x65, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x48, 0x74, 0x6d, 0x6c, 0x12, 0x4e,
+	0x0a, 0x0c, 0x68, 0x65, 0x61, 0x6c, 0x74, 0x68, 0x5f, 0x6c, 0x69, 0x6e, 0x6b, 0x73, 0x18, 0x23,
+	0x20, 0x03, 0x28, 0x0b, 0x32, 0x2b, 0x2e, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x62, 0x75, 0x63, 0x6b,
+	0x65, 0x74, 0x2e, 0x42, 0x75, 0x69, 0x6c, 0x64, 0x65, 0x72, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67,
+	0x2e, 0x48, 0x65, 0x61, 0x6c, 0x74, 0x68, 0x4c, 0x69, 0x6e, 0x6b, 0x73, 0x45, 0x6e, 0x74, 0x72,
+	0x79, 0x52, 0x0b, 0x68, 0x65, 0x61, 0x6c, 0x74, 0x68, 0x4c, 0x69, 0x6e, 0x6b, 0x73, 0x1a, 0x85,
 	0x01, 0x0a, 0x0a, 0x43, 0x61, 0x63, 0x68, 0x65, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x12, 0x12, 0x0a,
 	0x04, 0x6e, 0x61, 0x6d, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x6e, 0x61, 0x6d,
 	0x65, 0x12, 0x12, 0x0a, 0x04, 0x70, 0x61, 0x74, 0x68, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52,
@@ -1497,6 +1528,10 @@ var file_go_chromium_org_luci_buildbucket_proto_project_config_proto_rawDesc = [
 	0x65, 0x72, 0x69, 0x6d, 0x65, 0x6e, 0x74, 0x73, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x12, 0x10, 0x0a,
 	0x03, 0x6b, 0x65, 0x79, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x03, 0x6b, 0x65, 0x79, 0x12,
 	0x14, 0x0a, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x05, 0x52, 0x05,
+	0x76, 0x61, 0x6c, 0x75, 0x65, 0x3a, 0x02, 0x38, 0x01, 0x1a, 0x3e, 0x0a, 0x10, 0x48, 0x65, 0x61,
+	0x6c, 0x74, 0x68, 0x4c, 0x69, 0x6e, 0x6b, 0x73, 0x45, 0x6e, 0x74, 0x72, 0x79, 0x12, 0x10, 0x0a,
+	0x03, 0x6b, 0x65, 0x79, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x03, 0x6b, 0x65, 0x79, 0x12,
+	0x14, 0x0a, 0x05, 0x76, 0x61, 0x6c, 0x75, 0x65, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x05,
 	0x76, 0x61, 0x6c, 0x75, 0x65, 0x3a, 0x02, 0x38, 0x01, 0x4a, 0x04, 0x08, 0x08, 0x10, 0x09, 0x4a,
 	0x04, 0x08, 0x0b, 0x10, 0x0c, 0x4a, 0x04, 0x08, 0x0d, 0x10, 0x0e, 0x4a, 0x04, 0x08, 0x0f, 0x10,
 	0x10, 0x4a, 0x04, 0x08, 0x13, 0x10, 0x14, 0x4a, 0x04, 0x08, 0x1b, 0x10, 0x1c, 0x4a, 0x04, 0x08,
@@ -1570,7 +1605,7 @@ func file_go_chromium_org_luci_buildbucket_proto_project_config_proto_rawDescGZI
 }
 
 var file_go_chromium_org_luci_buildbucket_proto_project_config_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_go_chromium_org_luci_buildbucket_proto_project_config_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
+var file_go_chromium_org_luci_buildbucket_proto_project_config_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_go_chromium_org_luci_buildbucket_proto_project_config_proto_goTypes = []interface{}{
 	(Toggle)(0),                           // 0: buildbucket.Toggle
 	(Acl_Role)(0),                         // 1: buildbucket.Acl.Role
@@ -1584,45 +1619,47 @@ var file_go_chromium_org_luci_buildbucket_proto_project_config_proto_goTypes = [
 	(*BuilderConfig_ResultDB)(nil),        // 9: buildbucket.BuilderConfig.ResultDB
 	(*BuilderConfig_Backend)(nil),         // 10: buildbucket.BuilderConfig.Backend
 	nil,                                   // 11: buildbucket.BuilderConfig.ExperimentsEntry
-	(*Bucket_Constraints)(nil),            // 12: buildbucket.Bucket.Constraints
-	(*Bucket_DynamicBuilderTemplate)(nil), // 13: buildbucket.Bucket.DynamicBuilderTemplate
-	(*Executable)(nil),                    // 14: buildbucket.v2.Executable
-	(*durationpb.Duration)(nil),           // 15: google.protobuf.Duration
-	(Trinary)(0),                          // 16: buildbucket.v2.Trinary
-	(*wrapperspb.UInt32Value)(nil),        // 17: google.protobuf.UInt32Value
-	(*v1.BigQueryExport)(nil),             // 18: luci.resultdb.v1.BigQueryExport
-	(*v1.HistoryOptions)(nil),             // 19: luci.resultdb.v1.HistoryOptions
+	nil,                                   // 12: buildbucket.BuilderConfig.HealthLinksEntry
+	(*Bucket_Constraints)(nil),            // 13: buildbucket.Bucket.Constraints
+	(*Bucket_DynamicBuilderTemplate)(nil), // 14: buildbucket.Bucket.DynamicBuilderTemplate
+	(*Executable)(nil),                    // 15: buildbucket.v2.Executable
+	(*durationpb.Duration)(nil),           // 16: google.protobuf.Duration
+	(Trinary)(0),                          // 17: buildbucket.v2.Trinary
+	(*wrapperspb.UInt32Value)(nil),        // 18: google.protobuf.UInt32Value
+	(*v1.BigQueryExport)(nil),             // 19: luci.resultdb.v1.BigQueryExport
+	(*v1.HistoryOptions)(nil),             // 20: luci.resultdb.v1.HistoryOptions
 }
 var file_go_chromium_org_luci_buildbucket_proto_project_config_proto_depIdxs = []int32{
 	1,  // 0: buildbucket.Acl.role:type_name -> buildbucket.Acl.Role
 	10, // 1: buildbucket.BuilderConfig.backend:type_name -> buildbucket.BuilderConfig.Backend
 	10, // 2: buildbucket.BuilderConfig.backend_alt:type_name -> buildbucket.BuilderConfig.Backend
 	8,  // 3: buildbucket.BuilderConfig.recipe:type_name -> buildbucket.BuilderConfig.Recipe
-	14, // 4: buildbucket.BuilderConfig.exe:type_name -> buildbucket.v2.Executable
-	15, // 5: buildbucket.BuilderConfig.grace_period:type_name -> google.protobuf.Duration
-	16, // 6: buildbucket.BuilderConfig.wait_for_capacity:type_name -> buildbucket.v2.Trinary
+	15, // 4: buildbucket.BuilderConfig.exe:type_name -> buildbucket.v2.Executable
+	16, // 5: buildbucket.BuilderConfig.grace_period:type_name -> google.protobuf.Duration
+	17, // 6: buildbucket.BuilderConfig.wait_for_capacity:type_name -> buildbucket.v2.Trinary
 	7,  // 7: buildbucket.BuilderConfig.caches:type_name -> buildbucket.BuilderConfig.CacheEntry
 	0,  // 8: buildbucket.BuilderConfig.build_numbers:type_name -> buildbucket.Toggle
 	0,  // 9: buildbucket.BuilderConfig.auto_builder_dimension:type_name -> buildbucket.Toggle
 	0,  // 10: buildbucket.BuilderConfig.experimental:type_name -> buildbucket.Toggle
-	17, // 11: buildbucket.BuilderConfig.task_template_canary_percentage:type_name -> google.protobuf.UInt32Value
+	18, // 11: buildbucket.BuilderConfig.task_template_canary_percentage:type_name -> google.protobuf.UInt32Value
 	11, // 12: buildbucket.BuilderConfig.experiments:type_name -> buildbucket.BuilderConfig.ExperimentsEntry
-	16, // 13: buildbucket.BuilderConfig.critical:type_name -> buildbucket.v2.Trinary
+	17, // 13: buildbucket.BuilderConfig.critical:type_name -> buildbucket.v2.Trinary
 	9,  // 14: buildbucket.BuilderConfig.resultdb:type_name -> buildbucket.BuilderConfig.ResultDB
-	3,  // 15: buildbucket.Swarming.builders:type_name -> buildbucket.BuilderConfig
-	17, // 16: buildbucket.Swarming.task_template_canary_percentage:type_name -> google.protobuf.UInt32Value
-	2,  // 17: buildbucket.Bucket.acls:type_name -> buildbucket.Acl
-	4,  // 18: buildbucket.Bucket.swarming:type_name -> buildbucket.Swarming
-	12, // 19: buildbucket.Bucket.constraints:type_name -> buildbucket.Bucket.Constraints
-	13, // 20: buildbucket.Bucket.dynamic_builder_template:type_name -> buildbucket.Bucket.DynamicBuilderTemplate
-	5,  // 21: buildbucket.BuildbucketCfg.buckets:type_name -> buildbucket.Bucket
-	18, // 22: buildbucket.BuilderConfig.ResultDB.bq_exports:type_name -> luci.resultdb.v1.BigQueryExport
-	19, // 23: buildbucket.BuilderConfig.ResultDB.history_options:type_name -> luci.resultdb.v1.HistoryOptions
-	24, // [24:24] is the sub-list for method output_type
-	24, // [24:24] is the sub-list for method input_type
-	24, // [24:24] is the sub-list for extension type_name
-	24, // [24:24] is the sub-list for extension extendee
-	0,  // [0:24] is the sub-list for field type_name
+	12, // 15: buildbucket.BuilderConfig.health_links:type_name -> buildbucket.BuilderConfig.HealthLinksEntry
+	3,  // 16: buildbucket.Swarming.builders:type_name -> buildbucket.BuilderConfig
+	18, // 17: buildbucket.Swarming.task_template_canary_percentage:type_name -> google.protobuf.UInt32Value
+	2,  // 18: buildbucket.Bucket.acls:type_name -> buildbucket.Acl
+	4,  // 19: buildbucket.Bucket.swarming:type_name -> buildbucket.Swarming
+	13, // 20: buildbucket.Bucket.constraints:type_name -> buildbucket.Bucket.Constraints
+	14, // 21: buildbucket.Bucket.dynamic_builder_template:type_name -> buildbucket.Bucket.DynamicBuilderTemplate
+	5,  // 22: buildbucket.BuildbucketCfg.buckets:type_name -> buildbucket.Bucket
+	19, // 23: buildbucket.BuilderConfig.ResultDB.bq_exports:type_name -> luci.resultdb.v1.BigQueryExport
+	20, // 24: buildbucket.BuilderConfig.ResultDB.history_options:type_name -> luci.resultdb.v1.HistoryOptions
+	25, // [25:25] is the sub-list for method output_type
+	25, // [25:25] is the sub-list for method input_type
+	25, // [25:25] is the sub-list for extension type_name
+	25, // [25:25] is the sub-list for extension extendee
+	0,  // [0:25] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_buildbucket_proto_project_config_proto_init() }
@@ -1740,7 +1777,7 @@ func file_go_chromium_org_luci_buildbucket_proto_project_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_project_config_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_project_config_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*Bucket_Constraints); i {
 			case 0:
 				return &v.state
@@ -1752,7 +1789,7 @@ func file_go_chromium_org_luci_buildbucket_proto_project_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_project_config_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_project_config_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*Bucket_DynamicBuilderTemplate); i {
 			case 0:
 				return &v.state
@@ -1771,7 +1808,7 @@ func file_go_chromium_org_luci_buildbucket_proto_project_config_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_go_chromium_org_luci_buildbucket_proto_project_config_proto_rawDesc,
 			NumEnums:      2,
-			NumMessages:   12,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

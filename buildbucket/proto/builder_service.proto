@@ -8,6 +8,8 @@ package buildbucket.v2;
 
 option go_package = "go.chromium.org/luci/buildbucket/proto;buildbucketpb";
 
+import "google/protobuf/empty.proto";
+
 import "go.chromium.org/luci/buildbucket/proto/builder_common.proto";
 
 // Provides preconfigured builders.
@@ -17,6 +19,9 @@ service Builders {
 
   // Lists all builders of a project or a bucket.
   rpc ListBuilders(ListBuildersRequest) returns (ListBuildersResponse) {};
+
+  // Set the current health for builders.
+  rpc SetBuilderHealth(SetBuilderHealthRequest) returns (google.protobuf.Empty) {};
 }
 
 // A request message for GetBuilder rpc.
@@ -62,4 +67,14 @@ message ListBuildersResponse {
   // request.
   // If the invocation is not finalized, more results may appear later.
   string next_page_token = 2;
+}
+
+// SetBuilderHealthRequest allows project owners to set a health score for one
+// or more builders.
+message SetBuilderHealthRequest {
+  // Builders to set the health score for.
+  //
+  // You must have the 'buildbucket.builders.set_health' permission for each of
+  // them.
+  repeated BuilderHealth health = 1;
 }
