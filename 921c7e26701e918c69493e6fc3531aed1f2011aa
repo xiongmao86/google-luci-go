@@ -69,6 +69,24 @@
       "parentUuid": "16af1ed2_2faa40f0",
       "revId": "921c7e26701e918c69493e6fc3531aed1f2011aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "428e0131_fd59311f",
+        "filename": "cv/internal/tryjob/storage.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-11-15T21:50:56Z",
+      "side": 1,
+      "message": "Nope, never installed protoc directly; where `/usr/local/google/home/qyearsley/i/infra` is my infra checkout, I ran `git rebase-update \u0026\u0026 gclient sync \u0026\u0026 protoc --version \u0026\u0026 which protoc` in that directory which succeeds and outputs:\n\n    libprotoc 3.17.3\n    /usr/local/google/home/qyearsley/i/infra/cipd/bin/protoc\n    \nI may need to learn more about how protoc is updated... and if I get stuck there I\u0027ll try redoing an infra checkout to see what happens.",
+      "parentUuid": "bd915239_7ab119f5",
+      "revId": "921c7e26701e918c69493e6fc3531aed1f2011aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
