@@ -16,6 +16,213 @@
       "message": "I can take this out; was previously used, now not.",
       "revId": "72895260dc735ca77d3882f2a69561358c5954c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b69a10_34950c69",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-15T02:40:59Z",
+      "side": 1,
+      "message": "maybe mention in the comment that it is racy and should be used with care if this important",
+      "range": {
+        "startLine": 481,
+        "startChar": 5,
+        "endLine": 481,
+        "endChar": 22
+      },
+      "revId": "72895260dc735ca77d3882f2a69561358c5954c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8881ae89_29912104",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-15T02:40:59Z",
+      "side": 1,
+      "message": "nit: early exit with ErrCannotDetermineCaseSensitivity if leaf is \"\" (happens if `path` is root, which IIUC always happens in GetCommonAncestor on the first iteration)",
+      "range": {
+        "startLine": 482,
+        "startChar": 7,
+        "endLine": 482,
+        "endChar": 11
+      },
+      "revId": "72895260dc735ca77d3882f2a69561358c5954c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28740bd2_927ebfb4",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-15T02:40:59Z",
+      "side": 1,
+      "message": "nit: existing paths",
+      "range": {
+        "startLine": 510,
+        "startChar": 12,
+        "endLine": 510,
+        "endChar": 17
+      },
+      "revId": "72895260dc735ca77d3882f2a69561358c5954c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dec67e7_b141e085",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-15T02:40:59Z",
+      "side": 1,
+      "message": "why is this necessary?\n\nIIUC, it will make line 564 look like `strings.Split(\"..../\", \"/\")` which means `segments` would always end with an empty string \"\" which is weird.",
+      "range": {
+        "startLine": 558,
+        "startChar": 7,
+        "endLine": 558,
+        "endChar": 13
+      },
+      "revId": "72895260dc735ca77d3882f2a69561358c5954c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "281a5daa_6291d208",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-15T02:40:59Z",
+      "side": 1,
+      "message": "nit: trueCandidate :\u003d append([]string(nil), candidate...)",
+      "range": {
+        "startLine": 594,
+        "startChar": 1,
+        "endLine": 595,
+        "endChar": 31
+      },
+      "revId": "72895260dc735ca77d3882f2a69561358c5954c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f552a3c7_407c7e90",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-15T02:40:59Z",
+      "side": 1,
+      "message": "it would be nice to comment what this loop does",
+      "range": {
+        "startLine": 597,
+        "startChar": 1,
+        "endLine": 597,
+        "endChar": 4
+      },
+      "revId": "72895260dc735ca77d3882f2a69561358c5954c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b23126_f2848f0a",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-15T02:40:59Z",
+      "side": 1,
+      "message": "https://accidentallyquadratic.tumblr.com/ but it is fine 😊",
+      "range": {
+        "startLine": 598,
+        "startChar": 9,
+        "endLine": 598,
+        "endChar": 42
+      },
+      "revId": "72895260dc735ca77d3882f2a69561358c5954c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b970d3ca_2527ad6e",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-15T02:40:59Z",
+      "side": 1,
+      "message": "I don\u0027t understand this.\n\nImagine cleanPaths is:\n\n```\n\"/abc/def\"\n\"/xxx/ZZZ\"\n```\n\nAnd \"/abc/...\" is case insensitive FS mount.\n\nWhy do we apply this knowledge to \"ZZZ\" which may be on a completely different volume?",
+      "range": {
+        "startLine": 606,
+        "startChar": 3,
+        "endLine": 608,
+        "endChar": 4
+      },
+      "revId": "72895260dc735ca77d3882f2a69561358c5954c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f356e637_a92aa3eb",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-15T02:40:59Z",
+      "side": 1,
+      "message": "how about we replace all this OnCaseSensitiveFS shenanigans with direct calls to os.SameFile? \n\nFor each path, we can (lazily) get FileInfo for each it path prefix and then compare prefixes using os.SameFile.",
+      "range": {
+        "startLine": 612,
+        "startChar": 0,
+        "endLine": 620,
+        "endChar": 2
+      },
+      "revId": "72895260dc735ca77d3882f2a69561358c5954c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
