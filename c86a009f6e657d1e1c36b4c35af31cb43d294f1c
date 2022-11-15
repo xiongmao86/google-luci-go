@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "16f26887_4919d067",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-15T01:03:12Z",
+      "side": 1,
+      "message": "I renamed most of the methods here startRun, startProjectRun, etc.\nI have removed most uses of the word attempt as I think having more words for the same thing (runs) would only add to confusion.\n\nI have left the package and top-level thing named orchestrator, as I do see this as a supervising process (it creates the workers, it doesn\u0027t do any reclustering itself), and the alternative \"startattempt(er)\" did not seem like a good package name.",
+      "parentUuid": "2e57c579_f5339f4e",
+      "range": {
+        "startLine": 112,
+        "startChar": 5,
+        "endLine": 112,
+        "endChar": 16
+      },
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5cab7ce2_329c6bec",
         "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
         "patchSetId": 6
@@ -54,6 +78,24 @@
       "writtenOn": "2022-11-14T07:00:08Z",
       "side": 1,
       "message": "just a general note, I find this file a bit hard to follow.  There are lots of different concepts (workers, runs, shards, etc) and lots of deeply embedded side effect code.\n\nSince it is doing the job, I\u0027m not sure there is any point changing it, but lifting the side effects higher up and having the data manipulation code be pure would probably improve both the readability and testability of this code.",
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "041864e2_90740854",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-15T01:03:12Z",
+      "side": 1,
+      "message": "Thanks for the feedback. I have lifted the shard and task creation up into startProjectRun, so at least all mutations are visible either directly in that function or in condenseShardProgressIntoRunProgress.\n\nI added a comment on startRuns (formerly orchestrateWithOptions) that explains the overall effects.",
+      "parentUuid": "5cab7ce2_329c6bec",
       "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +113,24 @@
       "writtenOn": "2022-11-14T07:00:08Z",
       "side": 1,
       "message": "doesn\u0027t this mean we might kick off an attempt that only lasts a few seconds?  Does this matter?",
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4806114d_a62818b1",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-15T01:03:12Z",
+      "side": 1,
+      "message": "The cron job is scheduled to run at the start of each minute, so the jobs should have most of the remaining minute to run.\nIf it starts later in the minute, the tasks will have correspondingly less time to run, which will hamper progress. But the system should self-correct whenever cloud scheduler self-corrects.",
+      "parentUuid": "0775a053_a368b189",
       "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -146,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe14201_cc9e17b3",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-15T01:03:12Z",
+      "side": 1,
+      "message": "Changed to [start, start+count).",
+      "parentUuid": "e9642dee_93b23818",
+      "range": {
+        "startLine": 190,
+        "startChar": 26,
+        "endLine": 190,
+        "endChar": 27
+      },
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aac1104b_43dd38e9",
@@ -159,6 +243,30 @@
       "writtenOn": "2022-11-09T06:50:43Z",
       "side": 1,
       "message": "nit: remove",
+      "range": {
+        "startLine": 249,
+        "startChar": 22,
+        "endLine": 249,
+        "endChar": 27
+      },
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab638901_b66c241a",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-15T01:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aac1104b_43dd38e9",
       "range": {
         "startLine": 249,
         "startChar": 22,
@@ -192,6 +300,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8716a75c_d988c277",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-15T01:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71a1a58f_d47e7e02",
+      "range": {
+        "startLine": 321,
+        "startChar": 1,
+        "endLine": 321,
+        "endChar": 9
+      },
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bd4e272_1a6b6682",
@@ -215,6 +347,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d37269b_3e270c59",
+        "filename": "analysis/internal/clustering/reclustering/worker.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-15T01:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bd4e272_1a6b6682",
+      "range": {
+        "startLine": 111,
+        "startChar": 31,
+        "endLine": 111,
+        "endChar": 42
+      },
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36a62e9b_40ed5ab0",
@@ -228,6 +384,24 @@
       "writtenOn": "2022-11-14T07:00:08Z",
       "side": 1,
       "message": "shouldn\u0027t this level of detail of error codes be checked in shards.UpdateProgress?",
+      "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2eeb080_5560b4be",
+        "filename": "analysis/internal/clustering/reclustering/worker.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-15T01:03:12Z",
+      "side": 1,
+      "message": "UpdateProgess does does a BufferWrite, which does not actually involve any RPCs to Spanner. So UpdateProgress cannot fail unless there is a validation error with its arguments, i.e. progress is outside [0, 1000].\n\nThe Spanner error is returned when we try and commit the mutations, and comes from ReadWriteTransaction.",
+      "parentUuid": "36a62e9b_40ed5ab0",
       "revId": "c86a009f6e657d1e1c36b4c35af31cb43d294f1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
