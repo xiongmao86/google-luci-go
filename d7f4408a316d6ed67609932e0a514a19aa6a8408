@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8eb7e75_45db8de7",
+        "filename": "server/quota/quotapb/account.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T00:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95b8a488_84649e0e",
+      "range": {
+        "startLine": 38,
+        "startChar": 46,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97824f0f_27ca5380",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-09-28T16:58:03Z",
       "side": 1,
       "message": "missing space",
+      "range": {
+        "startLine": 56,
+        "startChar": 52,
+        "endLine": 56,
+        "endChar": 54
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5972b265_949272b1",
+        "filename": "server/quota/quotapb/account.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T00:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97824f0f_27ca5380",
       "range": {
         "startLine": 56,
         "startChar": 52,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46334338_e3ebced6",
+        "filename": "server/quota/quotapb/ids.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T00:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55f93f98_fd9ef057",
+      "range": {
+        "startLine": 32,
+        "startChar": 40,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "225d6ea5_f6b901d7",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-09-26T16:51:10Z",
       "side": 1,
       "message": "In this file,\n\nthe doc strings inside PolicyKey{} use `e.g.,` whereas\nthe doc strings inside AccountID{} use `Examples:`.\n\nMaybe, it\u0027s good to use the same style?",
+      "range": {
+        "startLine": 81,
+        "startChar": 5,
+        "endLine": 81,
+        "endChar": 9
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93d722db_47a5529a",
+        "filename": "server/quota/quotapb/ids.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T00:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "225d6ea5_f6b901d7",
       "range": {
         "startLine": 81,
         "startChar": 5,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c22919ad_581933a0",
+        "filename": "server/quota/quotapb/ids.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T00:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "902d54b6_537c781e",
+      "range": {
+        "startLine": 82,
+        "startChar": 1,
+        "endLine": 82,
+        "endChar": 4
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "685f5109_57c95828",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-09-26T16:51:10Z",
       "side": 1,
       "message": "remove",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 12
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c772be7_6f871fab",
+        "filename": "server/quota/quotapb/ids.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T00:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "685f5109_57c95828",
       "range": {
         "startLine": 89,
         "startChar": 9,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d22ce018_a3631af7",
+        "filename": "server/quota/quotapb/ids.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T00:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eb321b5_e3feb239",
+      "range": {
+        "startLine": 152,
+        "startChar": 9,
+        "endLine": 152,
+        "endChar": 12
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26d8b345_aa915a7d",
@@ -185,6 +353,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ecf6076_62f8bd4e",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T00:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26d8b345_aa915a7d",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 13
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "207fe80d_34913837",
@@ -198,6 +390,30 @@
       "writtenOn": "2022-09-26T16:51:10Z",
       "side": 1,
       "message": "It could be handy to support an option that applies the delta as much as possible within the bounds without a failure. There can be cases where applications just want to ensure that the current balance is greater than at least X amount.\n\nAnother use case could be to cover unexpected out-of-bound due to refill policy. Isn\u0027t refill performed prior to every op?",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 26
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2394d884_17e8d97b",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T00:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "207fe80d_34913837",
       "range": {
         "startLine": 57,
         "startChar": 5,
@@ -254,6 +470,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36ab54f_4300efae",
+        "filename": "server/quota/quotapb/policy.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T00:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bcb54c6_25a28d05",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23057df2_0038adf0",
+        "filename": "server/quota/quotapb/policy.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T00:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "310d1877_e34d756e",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 9
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fdd0aec_2f90b226",
@@ -267,6 +531,30 @@
       "writtenOn": "2022-09-26T16:51:10Z",
       "side": 1,
       "message": "nit; shorter\n\n// The current account. Unset, if the Account doesn\u0027t exist.",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1d8ec2_80817714",
+        "filename": "server/quota/quotapb/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T00:00:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fdd0aec_2f90b226",
       "range": {
         "startLine": 33,
         "startChar": 4,
@@ -300,6 +588,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bbd993d_2aa8a177",
+        "filename": "server/quota/quotapb/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T00:00:55Z",
+      "side": 1,
+      "message": "looks like it",
+      "parentUuid": "6a8653a8_c86749fd",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 53
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "153efaa9_d26efa5e",
@@ -313,6 +625,30 @@
       "writtenOn": "2022-09-26T16:51:10Z",
       "side": 1,
       "message": "could there be ACL errors?",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 13
+      },
+      "revId": "d7f4408a316d6ed67609932e0a514a19aa6a8408",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96675b3b_172cd285",
+        "filename": "server/quota/quotapb/service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T00:00:55Z",
+      "side": 1,
+      "message": "No: at the level that you would see this, all ACL checks have already happened.",
+      "parentUuid": "153efaa9_d26efa5e",
       "range": {
         "startLine": 62,
         "startChar": 5,
