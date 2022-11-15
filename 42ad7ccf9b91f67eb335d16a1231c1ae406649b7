@@ -113,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd4d80bc_f8499727",
+        "filename": "buildbucket/proto/operations_service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-15T21:17:43Z",
+      "side": 1,
+      "message": "I think we should use the project scoped account here? So B would need to gain cloud IAM control over cloud project A for this?",
+      "parentUuid": "1d147e62_6277285b",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 22
+      },
+      "revId": "42ad7ccf9b91f67eb335d16a1231c1ae406649b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1032d1a_d3998872",
         "filename": "buildbucket/proto/operations_service.proto",
         "patchSetId": 7
