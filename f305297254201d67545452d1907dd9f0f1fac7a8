@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26cf997f_cdd3ecee",
+        "filename": "buildbucket/proto/operations_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-15T19:40:04Z",
+      "side": 1,
+      "message": "I think you\u0027ll need to update gen.go (https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/gen.go) to add the Operations server",
+      "revId": "f305297254201d67545452d1907dd9f0f1fac7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90eb196e_98d94a64",
+        "filename": "buildbucket/proto/operations_service.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-15T19:40:04Z",
+      "side": 1,
+      "message": "Should we mention that adding a subscription w/ empty filter is limit to admins?",
+      "range": {
+        "startLine": 39,
+        "startChar": 66,
+        "endLine": 40,
+        "endChar": 53
+      },
+      "revId": "f305297254201d67545452d1907dd9f0f1fac7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
