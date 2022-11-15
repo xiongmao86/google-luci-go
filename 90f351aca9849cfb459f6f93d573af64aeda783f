@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6bb5b1b_5520f8e7",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-15T00:06:40Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 93
+      },
+      "revId": "90f351aca9849cfb459f6f93d573af64aeda783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ccfb755_f250a488",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-15T00:06:40Z",
+      "side": 1,
+      "message": "What\u0027s the benefit of using an empty struct as the key here?",
+      "range": {
+        "startLine": 52,
+        "startChar": 5,
+        "endLine": 52,
+        "endChar": 29
+      },
+      "revId": "90f351aca9849cfb459f6f93d573af64aeda783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d9f6b9e_e0f3f78f",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-15T00:06:40Z",
+      "side": 1,
+      "message": "Nit: I feel this part of code can be moved to backend_test.go.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 89,
+        "endChar": 1
+      },
+      "revId": "90f351aca9849cfb459f6f93d573af64aeda783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2936314a_be754b0b",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-15T00:06:40Z",
+      "side": 1,
+      "message": "Should return nil here?",
+      "range": {
+        "startLine": 223,
+        "startChar": 1,
+        "endLine": 223,
+        "endChar": 53
+      },
+      "revId": "90f351aca9849cfb459f6f93d573af64aeda783f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
