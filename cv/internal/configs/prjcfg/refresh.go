@@ -22,24 +22,10 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/config"
-	"go.chromium.org/luci/config/cfgclient"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
-	"go.chromium.org/luci/cv/internal/configs/validation"
 )
-
-const ConfigFileName = "commit-queue.cfg"
-
-// ProjectsWithConfig returns all LUCI projects which have CV config.
-func ProjectsWithConfig(ctx context.Context) ([]string, error) {
-	projects, err := cfgclient.ProjectsWithConfig(ctx, ConfigFileName)
-	if err != nil {
-		return nil, errors.Annotate(err, "failed to get projects with %q from LUCI Config",
-			ConfigFileName).Tag(transient.Tag).Err()
-	}
-	return projects, nil
-}
 
 // NotifyCallback is called in a transaction context from UpdateProject and
 // DisableProject. Used by configcron package.
@@ -47,23 +33,14 @@ type NotifyCallback func(context.Context) error
 
 // UpdateProject imports the latest CV Config for a given LUCI Project
 // from LUCI Config if the config in CV is outdated.
-func UpdateProject(ctx context.Context, project string, notify NotifyCallback) error {
-	need, existingPC, err := needsUpdate(ctx, project)
+func UpdateProject(ctx context.Context, cfg *cfgpb.Config, meta *config.Meta, notify NotifyCallback) error {
+	project := meta.ConfigSet.Project()
+	yes, existingPC, err := ShouldUpdateProject(ctx, meta)
 	switch {
 	case err != nil:
-		return err
-	case !need:
+		return errors.Annotate(err, "ShouldUpdateProject").Err()
+	case !yes:
 		return nil
-	}
-
-	cfg, meta, err := fetchCfg(ctx, project)
-	if err != nil {
-		return err
-	}
-	if err := validation.ValidateProject(cfg); err != nil {
-		// TODO(tandrii): hard fail.
-		// return errors.Annotate(err, "new project config is not valid").Err()
-		logging.Errorf(ctx, "UpdateProject %q on invalid config: %s", project, err)
 	}
 
 	// Write out ConfigHashInfo if missing and all ConfigGroups.
@@ -138,62 +115,30 @@ func UpdateProject(ctx context.Context, project string, notify NotifyCallback) e
 	return nil
 }
 
-// needsUpdate checks if there is a new config version.
-//
-// Loads and returns the ProjectConfig stored in Datastore.
-func needsUpdate(ctx context.Context, project string) (bool, ProjectConfig, error) {
-	pc := ProjectConfig{Project: project}
-	var meta config.Meta
-	// NOTE: config metadata fetched here can't be used later to fetch actual
-	// contents (see https://crrev.com/c/3050832), so it is only used
-	// to check if fetching config contents is even necessary.
-	switch err := cfgclient.Get(ctx, config.ProjectSet(project), ConfigFileName, nil, &meta); {
-	case err != nil:
-		return false, pc, errors.Annotate(err, "failed to fetch meta from LUCI Config").Tag(transient.Tag).Err()
-	case meta.ContentHash == "":
-		return false, pc, errors.Reason("LUCI Config returns empty content hash for project %q", project).Err()
-	}
-
-	switch err := datastore.Get(ctx, &pc); {
+// ShouldUpdateProject if the stored project config needs to be updated with
+// a given config.
+func ShouldUpdateProject(ctx context.Context, meta *config.Meta) (bool, *ProjectConfig, error) {
+	project := meta.ConfigSet.Project()
+	switch pc, err := GetProjectConfig(ctx, project); {
 	case err == datastore.ErrNoSuchEntity:
 		// ProjectConfig's zero value is a good sentinel for non yet saved case.
-		return true, pc, nil
+		return true, &ProjectConfig{Project: project}, nil
 	case err != nil:
-		return false, pc, errors.Annotate(err, "failed to get ProjectConfig(project=%q)", project).Tag(transient.Tag).Err()
+		return false, nil, errors.Annotate(err, "GetProjectConfig(%q)", project).Tag(transient.Tag).Err()
 	case !pc.Enabled:
 		// Go through update process to ensure all configs are present.
 		return true, pc, nil
 	case pc.ExternalHash != meta.ContentHash:
 		return true, pc, nil
 	case pc.SchemaVersion != schemaVersion:
-		// Intentionally using != here s.t. rollbacks result in downgrading of the
-		// schema. Given that project configs are checked and potentially updated
-		// every ~1 minute, this if OK.
+		// Intentionally using != here s.t. rollbacks result in downgrading of
+		// the schema. Given that project configs are checked and potentially
+		// updated every ~1 minute, this if OK.
 		return true, pc, nil
 	default:
 		// Already up-to-date.
-		return false, pc, nil
+		return false, nil, nil
 	}
-}
-
-// fetchCfg a project config contents from luci-config.
-func fetchCfg(ctx context.Context, project string) (*cfgpb.Config, *config.Meta, error) {
-	meta := &config.Meta{}
-	ret := &cfgpb.Config{}
-	err := cfgclient.Get(
-		ctx,
-		config.ProjectSet(project),
-		ConfigFileName,
-		cfgclient.ProtoText(ret),
-		meta,
-	)
-	if err != nil {
-		return nil, nil, errors.Annotate(err, "failed to get the project config").Err()
-	}
-	// TODO(yiwzhang): validate the config here again to prevent ingesting a
-	// bad version of config that accidentally slips into LUCI Config.
-	// See: go.chromium.org/luci/cq/appengine/config
-	return ret, meta, nil
 }
 
 // DisableProject disables the given LUCI Project if it is currently enabled.

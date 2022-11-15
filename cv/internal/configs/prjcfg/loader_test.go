@@ -32,6 +32,15 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
+func mockCQCfg(ctx context.Context, project string, cfg *cfgpb.Config) *config.Meta {
+	ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{
+		config.ProjectSet(project): {"commit-queue.cfg": prototext.Format(cfg)},
+	}))
+	meta := &config.Meta{}
+	So(cfgclient.Get(ctx, config.ProjectSet(project), "commit-queue.cfg", nil, meta), ShouldBeNil)
+	return meta
+}
+
 func TestLoadingConfigs(t *testing.T) {
 	t.Parallel()
 	Convey("Load project config works", t, func() {
@@ -40,6 +49,11 @@ func TestLoadingConfigs(t *testing.T) {
 		datastore.GetTestable(ctx).Consistent(true)
 
 		const project = "chromium"
+		noopCB := func(context.Context) error { return nil }
+		updatePrj := func(ctx context.Context, cfg *cfgpb.Config) {
+			cfgMeta := mockCQCfg(ctx, project, cfg)
+			So(UpdateProject(ctx, cfg, cfgMeta, noopCB), ShouldBeNil)
+		}
 
 		Convey("Not existing project", func() {
 			m, err := GetLatestMeta(ctx, project)
@@ -82,10 +96,8 @@ func TestLoadingConfigs(t *testing.T) {
 				},
 			},
 		}
-		ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{
-			config.ProjectSet(project): {ConfigFileName: prototext.Format(cfg)},
-		}))
-		So(UpdateProject(ctx, project, func(context.Context) error { return nil }), ShouldBeNil)
+
+		updatePrj(ctx, cfg)
 
 		Convey("Enabled project", func() {
 			m, err := GetLatestMeta(ctx, project)
@@ -126,11 +138,7 @@ func TestLoadingConfigs(t *testing.T) {
 				},
 			},
 		})
-
-		ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{
-			config.ProjectSet(project): {ConfigFileName: prototext.Format(cfg)},
-		}))
-		So(UpdateProject(ctx, project, func(context.Context) error { return nil }), ShouldBeNil)
+		updatePrj(ctx, cfg)
 
 		Convey("Updated project", func() {
 			m, err := GetLatestMeta(ctx, project)
@@ -157,6 +165,7 @@ func TestLoadingConfigs(t *testing.T) {
 		})
 
 		So(DisableProject(ctx, project, func(context.Context) error { return nil }), ShouldBeNil)
+
 		Convey("Disabled project", func() {
 			m, err := GetLatestMeta(ctx, project)
 			So(err, ShouldBeNil)
@@ -170,7 +179,7 @@ func TestLoadingConfigs(t *testing.T) {
 		})
 
 		// Re-enable the project.
-		So(UpdateProject(ctx, project, func(context.Context) error { return nil }), ShouldBeNil)
+		updatePrj(ctx, cfg)
 		Convey("Re-enabled project", func() {
 			m, err := GetLatestMeta(ctx, project)
 			So(err, ShouldBeNil)

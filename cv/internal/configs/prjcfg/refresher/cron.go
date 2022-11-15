@@ -1,4 +1,4 @@
-// Copyright 2020 The LUCI Authors.
+// Copyright 2022 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -24,10 +24,16 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/config"
+	"go.chromium.org/luci/config/cfgclient"
 	"go.chromium.org/luci/server/tq"
 
+	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/configs/prjcfg"
+	"go.chromium.org/luci/cv/internal/configs/validation"
 )
 
 // PM encapsulates Project Manager notified by the ConfigRefresher.
@@ -38,6 +44,7 @@ type PM interface {
 	UpdateConfig(ctx context.Context, luciProject string) error
 }
 
+// Refresher handles RefreshProjectConfigTask.
 type Refresher struct {
 	pm  PM
 	tqd *tq.Dispatcher
@@ -100,7 +107,7 @@ func (r *Refresher) SubmitRefreshTasks(ctx context.Context) error {
 		}
 	}
 
-	curEnabledProjects, err := GetAllProjectIDs(ctx, true)
+	curEnabledProjects, err := prjcfg.GetAllProjectIDs(ctx, true)
 	if err != nil {
 		return err
 	}
@@ -136,16 +143,22 @@ func (r *Refresher) SubmitRefreshTasks(ctx context.Context) error {
 }
 
 func (r *Refresher) refreshProject(ctx context.Context, project string, disable bool) error {
-	action, actionFn := "update", UpdateProject
-	if disable {
-		action, actionFn = "disable", DisableProject
-	}
-	err := actionFn(ctx, project, func(ctx context.Context) error {
+	cb := func(ctx context.Context) error {
 		return r.pm.UpdateConfig(ctx, project)
-	})
-	if err != nil {
-		return errors.Annotate(err, "failed to %s project %q", action, project).Err()
 	}
+	var err error
+	switch disable {
+	case true:
+		err = errors.Annotate(prjcfg.DisableProject(ctx, project, cb),
+			"DisableProject(%q)", project).Err()
+	default:
+		err = errors.Annotate(updateConfig(ctx, project, cb),
+			"UpdateProject(%q)", project).Err()
+	}
+	if err != nil {
+		return err
+	}
+
 	if !disable {
 		return r.maybePokePM(ctx, project)
 	}
@@ -170,4 +183,64 @@ func (r *Refresher) maybePokePM(ctx context.Context, project string) error {
 		return r.pm.Poke(ctx, project)
 	}
 	return nil
+}
+
+// fetchCfg a project config contents from luci-config.
+func fetchCfg(ctx context.Context, project string) (*cfgpb.Config, *config.Meta, error) {
+	meta := &config.Meta{}
+	ret := &cfgpb.Config{}
+	err := cfgclient.Get(
+		ctx,
+		config.ProjectSet(project),
+		configFileName,
+		cfgclient.ProtoText(ret),
+		meta,
+	)
+	if err != nil {
+		return nil, nil, errors.Annotate(err, "failed to get the project config").Err()
+	}
+	// TODO(yiwzhang): validate the config here again to prevent ingesting a
+	// bad version of config that accidentally slips into LUCI Config.
+	// See: go.chromium.org/luci/cq/appengine/config
+	return ret, meta, nil
+}
+
+func updateConfig(ctx context.Context, project string, cb prjcfg.NotifyCallback) error {
+	// Check the update with the meta first, before fetching the whole config
+	// content.
+	meta := &config.Meta{}
+	if err := cfgclient.Get(ctx, config.ProjectSet(project), configFileName, nil, meta); err != nil {
+		return errors.Annotate(err, "cfgclient.Get").Err()
+	}
+	switch yes, _, err := prjcfg.ShouldUpdateProject(ctx, meta); {
+	case err != nil:
+		return err
+	case !yes:
+		return nil
+	}
+
+	// Now, fetch the full content and Update the project config with it.
+	cfg, meta, err := fetchCfg(ctx, project)
+	if err != nil {
+		return err
+	}
+	if err := validation.ValidateProject(cfg); err != nil {
+		// TODO(tandrii): hard fail.
+		// return errors.Annotate(err, "new project config is not valid").Err()
+		logging.Errorf(ctx, "UpdateProject %q on invalid config: %s", project, err)
+	}
+	return prjcfg.UpdateProject(ctx, cfg, meta, cb)
+}
+
+// configFileName is the config filename of project CV configs.
+const configFileName = "commit-queue.cfg"
+
+// ProjectsWithConfig returns all LUCI projects which have CV config.
+func ProjectsWithConfig(ctx context.Context) ([]string, error) {
+	projects, err := cfgclient.ProjectsWithConfig(ctx, configFileName)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to get projects with %q from LUCI Config",
+			configFileName).Tag(transient.Tag).Err()
+	}
+	return projects, nil
 }
