@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7898e083_7b4968df",
+        "filename": "auth_service/internal/configs/srvcfg/importscfg/doc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-16T00:33:25Z",
+      "side": 1,
+      "message": "\u003e ST1000: package comment should be of the form \"Package importscfg ...\"\n\nPlease fix by Del L14",
+      "parentUuid": "e6e097ec_f5cd7a02",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 0
+      },
+      "revId": "7eef6228c78a7ab8c2617d7b8a0eace515e32a87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
