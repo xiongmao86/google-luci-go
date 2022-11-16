@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53382e2_9cc78b8b",
+        "filename": "milo/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-16T03:22:37Z",
+      "side": 1,
+      "message": "tl;dr this may require some work\n\nIt should be possible to run the server binary directly pointing it to either luci-milo-dev real datastore via `-cloud-project luci-milo-dev` (and praying it doesn\u0027t screw up anything; or just disabling writes in such local mode). Or launching Cloud Datastore emulator and running the binary with emulator active (and using some phony `-cloud-project`). If Milo crucially depends on Redis, then also running local Redis and passing `-redis-addr` flag.\n\nIt may also require some cooperation from the Go code to support such local mode. Many go.chromium.org/luci/server modules support it (e.g. encryptedcookies stuff will degrade to use local https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20221116022741-29c3c71d22d1/server/encryptedcookies/internal/fakecookies), but if Milo making is some real production calls itself, it may need to adjust if server.Options.Prod is false (depends on what these calls do exactly).",
+      "parentUuid": "993557b3_989bd1a9",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "3a347fbe0cd1bf29d1ffcf184663e388affd8c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1502ff7f_416923e2",

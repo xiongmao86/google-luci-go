@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46022aec_c974beaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-16T03:22:37Z",
+      "side": 1,
+      "message": "lgtm assuming the tarball looks fine\n\nOnce this lands, the GAE auto-deployer for luci-milo-dev will likely turn red until the path to the tarball is fixed. I saw https://chrome-internal-review.googlesource.com/c/infradata/gae/+/5089680, but it needs to be done in two steps:\n0. Wait until new tarball with new paths is rolled in and luci-milo-dev deployment turns red. Alternatively, to avoid redness and alerts, disable luci-milo-dev deployment in advance by setting `enable_automation \u003d False` in luci.simple_app. It will update tarballs, but won\u0027t actually deploy anything.\n1. Fix tarball paths in dev/apps.star (but do not touch prod/app.star, it still refers to the old tarball with different paths!). (If enable_automation was False, it can be reenabled now).\n2. Once confirming luci-milo-dev looks ok, prepare a roll CL as usual (it will point prod to the new tarball) and then amend *the same CL* with path changes in prod/app.star.\n\nI\u0027m considering to propagate paths to YAMLs as part of tarball metadata to avoid such procedures, but haven\u0027t had time to do this...",
+      "revId": "3f2ee66c43471937b8cadbb007de21fcd92b9c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
