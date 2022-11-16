@@ -242,6 +242,30 @@
       },
       "revId": "897902a6f9e7ed74b866f401078fdc46b4e46182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f693cfd8_f2e6034c",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-16T17:11:20Z",
+      "side": 1,
+      "message": "BB wouldn\u0027t have to save a history of these health report links by itself. It would just save whatever link given. I was just questioning if the template arguments for builderID, project, bucket, and builder would be useful.\n\nIf we assume that users always want trackability with a history, then I think input links would always contain the report identifier, like https://example.com/health-report/123456.",
+      "parentUuid": "58a29761_88401e81",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 434,
+        "endChar": 43
+      },
+      "revId": "897902a6f9e7ed74b866f401078fdc46b4e46182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
