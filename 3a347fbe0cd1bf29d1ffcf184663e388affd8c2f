@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e49410_785f79e2",
+        "filename": "milo/.gcloudignore",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-16T01:51:04Z",
+      "side": 1,
+      "message": "I used a symlink to get around this issue. The tarbar was fine when building locally.\n\nBut I also discovered that\n```\n/ui/*\n!/ui/out\n```\nwould work. So I used that instead.\n\nPreviously I tried\n```\n/ui/**\n!/ui/out\n!/ui/out/**\n```\nBut that didn\u0027t work due to crbug.com/1383853",
+      "parentUuid": "e919a8e6_9235d948",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 3
+      },
+      "revId": "3a347fbe0cd1bf29d1ffcf184663e388affd8c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cb4e0dd_432d838f",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "993557b3_989bd1a9",
+        "filename": "milo/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-16T01:51:04Z",
+      "side": 1,
+      "message": "I actually never used this. Deleted it for now.\nIs there anyway to get it to work?",
+      "parentUuid": "8cb4e0dd_432d838f",
+      "range": {
+        "startLine": 9,
+        "startChar": 1,
+        "endLine": 9,
+        "endChar": 17
+      },
+      "revId": "3a347fbe0cd1bf29d1ffcf184663e388affd8c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1502ff7f_416923e2",
         "filename": "milo/Makefile",
         "patchSetId": 7
@@ -60,6 +108,30 @@
       "writtenOn": "2022-11-14T20:10:27Z",
       "side": 1,
       "message": "I very much doubt this works either. If you need to preserved this, better to use `gae.py upload -A luci-milo-dev default service-pubsub --target-version $$USER` or something like that.",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "3a347fbe0cd1bf29d1ffcf184663e388affd8c2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea0ab95_f796ce1b",
+        "filename": "milo/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-16T01:51:04Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "1502ff7f_416923e2",
       "range": {
         "startLine": 12,
         "startChar": 1,
