@@ -105,6 +105,24 @@
       "parentUuid": "428e0131_fd59311f",
       "revId": "921c7e26701e918c69493e6fc3531aed1f2011aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17cea07_29579b42",
+        "filename": "cv/internal/tryjob/storage.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-11-16T19:51:11Z",
+      "side": 1,
+      "message": "Well, I didn\u0027t really figure it out yet.\n\nObservations:\n\n - after removing the protoc binary and then rebasing infra.git repo and running gclient sync, the binary was not restored.\n - after making a whole new infra checkout with `fetch infra`, the protoc udpated binary was there.\n \nFor this CL, I just copied the updated binary into the original binary\u0027s place, re-ran `go generate` and re-uploaded. So it should be OK just for this CL.",
+      "parentUuid": "b8fe9359_6ec639d3",
+      "revId": "921c7e26701e918c69493e6fc3531aed1f2011aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
