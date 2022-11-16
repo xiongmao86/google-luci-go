@@ -81,7 +81,7 @@ func NewRefresher(tqd *tq.Dispatcher, pm PM, env *common.Env) *Refresher {
 //
 // It's expected to be called by a cron.
 func (r *Refresher) SubmitRefreshTasks(ctx context.Context) error {
-	projects, err := ProjectsWithConfig(ctx)
+	projects, err := projectsWithConfig(ctx)
 	if err != nil {
 		return err
 	}
@@ -234,8 +234,8 @@ func updateConfig(ctx context.Context, project string, cb prjcfg.NotifyCallback)
 	return prjcfg.UpdateProject(ctx, cfg, meta, cb)
 }
 
-// ProjectsWithConfig returns all LUCI projects which have CV config.
-func ProjectsWithConfig(ctx context.Context) ([]string, error) {
+// projectsWithConfig returns all LUCI projects which have CV config.
+func projectsWithConfig(ctx context.Context) ([]string, error) {
 	projects, err := cfgclient.ProjectsWithConfig(ctx, configFileName)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to get projects with %q from LUCI Config",
