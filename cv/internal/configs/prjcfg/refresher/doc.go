@@ -18,4 +18,8 @@
 // - fetches the latest project-scoped CV config for the project,
 // - updates the stored project config if there is a config change, and
 // - sends a config change notification to corresponding Project Manager.
+//
+// Additionally, Project managers is "poked" probabilistically for reliability
+// even if there were no changes so long as corresponding LUCI project's config
+// remains active.
 package refresher

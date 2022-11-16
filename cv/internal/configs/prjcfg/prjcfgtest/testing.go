@@ -33,18 +33,27 @@ import (
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 )
 
+func upsert(ctx context.Context, project string, cfg *cfgpb.Config) {
+	set := config.ProjectSet(project)
+	ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{
+		set: {"foo.cfg": prototext.Format(cfg)},
+	}))
+	cm := &config.Meta{}
+	if err := cfgclient.Get(ctx, set, "foo.cfg", nil, cm); err != nil {
+		panic(err)
+	}
+	err := prjcfg.UpdateProject(ctx, cfg, cm, func(context.Context) error { return nil })
+	if err != nil {
+		panic(err)
+	}
+}
+
 // Create creates project config for the first time.
 //
 // Panics if project config already exists.
 func Create(ctx context.Context, project string, cfg *cfgpb.Config) {
 	MustNotExist(ctx, project)
-	ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{
-		config.ProjectSet(project): {prjcfg.ConfigFileName: prototext.Format(cfg)},
-	}))
-	err := prjcfg.UpdateProject(ctx, project, func(context.Context) error { return nil })
-	if err != nil {
-		panic(err)
-	}
+	upsert(ctx, project, cfg)
 }
 
 // Update updates project config to, presumed, newer version.
@@ -52,13 +61,7 @@ func Create(ctx context.Context, project string, cfg *cfgpb.Config) {
 // Panics if project config doesn't exist.
 func Update(ctx context.Context, project string, cfg *cfgpb.Config) {
 	MustExist(ctx, project)
-	ctx = cfgclient.Use(ctx, cfgmemory.New(map[config.Set]cfgmemory.Files{
-		config.ProjectSet(project): {prjcfg.ConfigFileName: prototext.Format(cfg)},
-	}))
-	err := prjcfg.UpdateProject(ctx, project, func(context.Context) error { return nil })
-	if err != nil {
-		panic(err)
-	}
+	upsert(ctx, project, cfg)
 }
 
 // Disable disables project.
@@ -105,6 +108,7 @@ func Delete(ctx context.Context, project string) {
 	}
 }
 
+// MustExist panics if a given project doesn't exist.
 func MustExist(ctx context.Context, project string) prjcfg.Meta {
 	switch m, err := prjcfg.GetLatestMeta(ctx, project); {
 	case err != nil:
@@ -116,6 +120,7 @@ func MustExist(ctx context.Context, project string) prjcfg.Meta {
 	}
 }
 
+// MustNotExist panics if a given project exists.
 func MustNotExist(ctx context.Context, project string) {
 	switch m, err := prjcfg.GetLatestMeta(ctx, project); {
 	case err != nil:
