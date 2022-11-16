@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5dca60b_91703fbb",
+        "filename": "bisection/culpritaction/revertculprit.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-16T00:34:44Z",
+      "side": 1,
+      "message": "Perhaps change to `RevertCulprit`? We don\u0027t really have any different between Heuristic and nthSection culprit, do we? (They both get stored in Suspect model, just with different type)",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "5895f32239dd0046a9aaa26d6c2640ba4667a84f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

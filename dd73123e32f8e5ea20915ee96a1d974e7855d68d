@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d305634_a77aec26",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-16T00:34:44Z",
+      "side": 1,
+      "message": "Yes, we should, if there are another thread reading and modifying the same entity, some data may be lost. One way to prevent it is to read the entity again right before we modify it and store it (in a transaction- https://cloud.google.com/datastore/docs/concepts/transactions#isolation_and_consistency). I have created https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1385180 to track it.\n\nIn this case, however, I see less of a concurrency issue as the update for revert information should be the last one we do on a suspect and there should not be any other thread concurrently update it at this time. But it is still good to be defensive here and put things in a transaction.",
+      "parentUuid": "b284df75_7c757aa1",
+      "revId": "dd73123e32f8e5ea20915ee96a1d974e7855d68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "101e043b_77d53b7b",
         "filename": "bisection/culpritaction/createrevert.go",
         "patchSetId": 8
@@ -202,6 +220,30 @@
       "side": 1,
       "message": "I was planning on using the same endpoint the old Findit used to get the Chrome Build sheriffs just before any accounts are CC\u0027d or added as reviewers.\n\nThis is limited to Chrome though. What would be the best way to get the relevant sheriffs/arborists?",
       "parentUuid": "4cb8877b_ee3dddc1",
+      "range": {
+        "startLine": 327,
+        "startChar": 25,
+        "endLine": 327,
+        "endChar": 45
+      },
+      "revId": "dd73123e32f8e5ea20915ee96a1d974e7855d68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16afbd9f_aeeb90aa",
+        "filename": "bisection/culpritaction/revertculprit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-16T00:34:44Z",
+      "side": 1,
+      "message": "I think Findit is using this endpoint https://chrome-ops-rotation-proxy.appspot.com/current/oncallator:chrome-build-sheriff. We can use it as the default for the time being.\n\nTo get a more accurate sheriff rotation, perhaps we can make use of the `sheriff_rotations` property in the build input. We revert back to the chromium build sheriff if the sheriff_rotations property is empty.",
+      "parentUuid": "927bb921_dce33a39",
       "range": {
         "startLine": 327,
         "startChar": 25,
