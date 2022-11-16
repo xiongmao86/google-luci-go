@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82fdf289_7654e9c3",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-16T04:38:20Z",
+      "side": 1,
+      "message": "... in the cloud project(s) hosting the topics.",
+      "revId": "10636b918282d7069179d602d73a77d3d02a6232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
