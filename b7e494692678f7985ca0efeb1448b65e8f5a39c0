@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6daaff31_85ec0720",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-11-16T05:30:56Z",
+      "side": 1,
+      "message": "Ty for the advice, I was a bit confused by the use of Enter for the validation code.",
+      "parentUuid": "f446f19a_c6162d77",
+      "revId": "b7e494692678f7985ca0efeb1448b65e8f5a39c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d4125d6_a4ad6ace",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-11-16T00:30:26Z",
       "side": 1,
       "message": "why do we need to return here? I think we should be able to record all errors occurred in validating each regexp.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 13
+      },
+      "revId": "b7e494692678f7985ca0efeb1448b65e8f5a39c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f2664c7_f922fbce",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-11-16T05:30:56Z",
+      "side": 1,
+      "message": "Fair, fixed it.",
+      "parentUuid": "6d4125d6_a4ad6ace",
       "range": {
         "startLine": 139,
         "startChar": 0,
