@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be5e4556_a3aaa5df",
+        "filename": "analysis/internal/ingestion/join/build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-16T02:11:20Z",
+      "side": 1,
+      "message": "Working on avoiding these happening in the first place, but for now I\u0027d like to avoid the stuck tasks.",
+      "revId": "2b97639e353d494d7cd4dab53063e0206d83f0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
