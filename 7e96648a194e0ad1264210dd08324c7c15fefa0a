@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09feb257_920dd0b6",
+        "filename": "luciexe/build/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2022-11-16T18:51:50Z",
+      "side": 1,
+      "message": "this was the result of gofmt with a newer compiler. let me know if you\u0027d like me to roll it back.",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 6
+      },
+      "revId": "7e96648a194e0ad1264210dd08324c7c15fefa0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
