@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0685ee16_f35c873a",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-16T00:52:49Z",
+      "side": 1,
+      "message": "Thanks for the link. I\u0027ll put this in a separate CL after this one, as `RevertHeuristicCulprit` isn\u0027t yet called so there shouldn\u0027t be any issues yet.",
+      "parentUuid": "2d305634_a77aec26",
+      "revId": "dd73123e32f8e5ea20915ee96a1d974e7855d68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "101e043b_77d53b7b",
@@ -244,6 +262,30 @@
       "side": 1,
       "message": "I think Findit is using this endpoint https://chrome-ops-rotation-proxy.appspot.com/current/oncallator:chrome-build-sheriff. We can use it as the default for the time being.\n\nTo get a more accurate sheriff rotation, perhaps we can make use of the `sheriff_rotations` property in the build input. We revert back to the chromium build sheriff if the sheriff_rotations property is empty.",
       "parentUuid": "927bb921_dce33a39",
+      "range": {
+        "startLine": 327,
+        "startChar": 25,
+        "endLine": 327,
+        "endChar": 45
+      },
+      "revId": "dd73123e32f8e5ea20915ee96a1d974e7855d68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a48775_d647eee8",
+        "filename": "bisection/culpritaction/revertculprit.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-16T00:52:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "16afbd9f_aeeb90aa",
       "range": {
         "startLine": 327,
         "startChar": 25,

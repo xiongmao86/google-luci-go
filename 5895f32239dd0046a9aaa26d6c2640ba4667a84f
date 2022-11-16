@@ -22,6 +22,30 @@
       },
       "revId": "5895f32239dd0046a9aaa26d6c2640ba4667a84f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20a1465_48484973",
+        "filename": "bisection/culpritaction/revertculprit.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-16T00:52:49Z",
+      "side": 1,
+      "message": "There\u0027s a slight difference in that nthSection culprits that have verification status `VerificationError` will still have a revert created, then sheriffs added as reviewers. Whereas heuristic culprits must be `ConfirmedCulprit` for a revert to be created.",
+      "parentUuid": "d5dca60b_91703fbb",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "5895f32239dd0046a9aaa26d6c2640ba4667a84f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
