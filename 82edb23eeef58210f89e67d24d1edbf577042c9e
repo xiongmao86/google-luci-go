@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4946e7a2_24d5e5d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-11-16T23:04:32Z",
+      "side": 1,
+      "message": "I now redid everything with a new infra set-up (`fetch infra-internal` in new directory). This appears to have solved a mysterious problem I was having where `go mod tidy` would fail *sometimes*. protoc is now updated to the correct version.",
+      "revId": "82edb23eeef58210f89e67d24d1edbf577042c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
