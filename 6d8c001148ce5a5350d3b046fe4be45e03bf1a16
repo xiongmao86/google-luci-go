@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2fe244_e6598b4f",
+        "filename": "cv/internal/configs/prjcfg/store.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-16T19:08:07Z",
+      "side": 1,
+      "message": "some project group may belong to a Project that is disabled, I think we should start with the ProjectConfig entity and then load all the config groups for the enabled Projects.",
+      "range": {
+        "startLine": 291,
+        "startChar": 52,
+        "endLine": 291,
+        "endChar": 74
+      },
+      "revId": "6d8c001148ce5a5350d3b046fe4be45e03bf1a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
