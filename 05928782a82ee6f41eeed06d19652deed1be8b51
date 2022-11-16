@@ -1,0 +1,146 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7eb8393_2e5e8109",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 45
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-16T23:04:59Z",
+      "side": 1,
+      "message": "nit: extra newlines (err assignment and check should always be the same or adjacent lines)",
+      "revId": "05928782a82ee6f41eeed06d19652deed1be8b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36fd24df_e891cd0d",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 45
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-16T23:04:59Z",
+      "side": 1,
+      "message": "nit: extra parens",
+      "range": {
+        "startLine": 63,
+        "startChar": 32,
+        "endLine": 63,
+        "endChar": 36
+      },
+      "revId": "05928782a82ee6f41eeed06d19652deed1be8b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a912478f_ccb5ad26",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 45
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-16T23:04:59Z",
+      "side": 1,
+      "message": "nit: consider\n\n```\nif _, err :\u003d os.Stat(...); err \u003d\u003d nil {\n  return errors.Reason(...)\n} else if !errors.Is(err, os.ErrNotExist) {\n  return err\n}\n```",
+      "revId": "05928782a82ee6f41eeed06d19652deed1be8b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fad1e9b_8804bb02",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 45
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-16T23:04:59Z",
+      "side": 1,
+      "message": "same nit with newline; same recommendation w/ os.Stat error handling",
+      "revId": "05928782a82ee6f41eeed06d19652deed1be8b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ada588a_78b029d8",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 45
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-16T23:04:59Z",
+      "side": 1,
+      "message": "I would really like to see tests for the functions which don\u0027t involve filesystem operations (like this one)",
+      "revId": "05928782a82ee6f41eeed06d19652deed1be8b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f66701ee_b785a34a",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 45
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-16T23:04:59Z",
+      "side": 1,
+      "message": "same nit",
+      "revId": "05928782a82ee6f41eeed06d19652deed1be8b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40dbaec7_627f6537",
+        "filename": "lucicfg/cli/cmds/lint/lint.go",
+        "patchSetId": 45
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-16T23:04:59Z",
+      "side": 1,
+      "message": "same nit",
+      "revId": "05928782a82ee6f41eeed06d19652deed1be8b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb1e909_25dbc75c",
+        "filename": "lucicfg/cli/cmds/validate/validate.go",
+        "patchSetId": 45
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-16T23:04:59Z",
+      "side": 1,
+      "message": "etc.",
+      "revId": "05928782a82ee6f41eeed06d19652deed1be8b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
