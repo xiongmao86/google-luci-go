@@ -22,6 +22,30 @@
       },
       "revId": "b30495e29d206fcef1a0142b90270b834a903f6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7989d759_5d935023",
+        "filename": "analysis/internal/ingestion/control/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-16T00:10:37Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "3079020b_573a37c6",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 2
+      },
+      "revId": "b30495e29d206fcef1a0142b90270b834a903f6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
