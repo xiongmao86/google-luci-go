@@ -16,6 +16,24 @@
       "message": "should this line be at the beginning of this function?",
       "revId": "972a80a3ef6e7c711caa64867d771f1add27911a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dec4510a_5159b235",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-11-16T18:40:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75ad450b_57122e1b",
+      "revId": "972a80a3ef6e7c711caa64867d771f1add27911a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
