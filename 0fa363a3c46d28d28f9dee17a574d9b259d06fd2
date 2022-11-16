@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "826d6c0e_c5d19a3f",
+        "filename": "cv/internal/configs/prjcfg/refresh.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-16T19:03:41Z",
+      "side": 1,
+      "message": "have we considered the option to move refresh.go to refresher? it feels awkward to me that refresh.go resides in prjcfg but not refresher package. prjcfg package could just contain model definition and Getters.",
+      "revId": "0fa363a3c46d28d28f9dee17a574d9b259d06fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e2c932c_a637f0a1",
+        "filename": "cv/internal/configs/prjcfg/refresher/cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-16T19:03:41Z",
+      "side": 1,
+      "message": "I think we can unexport this function.",
+      "range": {
+        "startLine": 238,
+        "startChar": 5,
+        "endLine": 238,
+        "endChar": 23
+      },
+      "revId": "0fa363a3c46d28d28f9dee17a574d9b259d06fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
