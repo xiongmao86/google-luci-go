@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5308ce0c_4ff58512",
+        "filename": "bisection/compilefailuredetection/failure_detection.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-16T20:12:20Z",
+      "side": 1,
+      "message": "incomplete sentence?",
+      "range": {
+        "startLine": 119,
+        "startChar": 53,
+        "endLine": 119,
+        "endChar": 60
+      },
+      "revId": "e5c4572c79847bc2ab568196f33828b2419bccbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49b5ae6e_97fbef32",
+        "filename": "bisection/server/gofindit_bot_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-16T20:12:20Z",
+      "side": 1,
+      "message": "Shouldn\u0027t there be a corresponding change for culprit verification?",
+      "revId": "e5c4572c79847bc2ab568196f33828b2419bccbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
