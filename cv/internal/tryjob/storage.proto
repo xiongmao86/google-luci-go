@@ -221,13 +221,6 @@ message ExecutionState {
       //  * tryjob was triggered by CV for a previous Run
       //  * tryjob was triggered by non-CV (e.g. `git cl try`)
       bool reused = 5;
-
-      // TODO(yiwzhang): add model for children tryjobs. It could reuse
-      // `Attempt` messages, it may also have a trimmed version of `Attempt`
-      // message because some of the fields don't make sense to children
-      // Tryjobs. Also, if crbug.com/1031205 is shipped before we implement
-      // children support in LUCI CV, we may not even need a new field
-      // (maybe a new status will suffice: like WAITING_FOR_CHILDREN).
     }
     // Attempts records all attempts (including retries) to verify the Run with
     // this Tryjob Execution.
