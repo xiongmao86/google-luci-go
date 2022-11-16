@@ -514,6 +514,17 @@ message BuildbucketCfg {
 
   // All buckets defined for this project.
   repeated Bucket buckets = 1;
+
+  // A list of PubSub topics that Buildbucket will publish notifications for
+  // build status changes in this project. Topic format should be like
+  // "projects/<projid>/topics/<topicid>" and conforms to the guideline:
+  //  https://cloud.google.com/pubsub/docs/admin#resource_names.
+  // The message data schema can be found in
+  // https://chromium.googlesource.com/infra/luci/luci-go/+/9ebab1ac44d395280967eb3e6bc4727380506bf1/buildbucket/appengine/tasks/defs/tasks.proto
+  //
+  // Note: `pubsub.topics.publish` permission must be granted to the
+  // corresponding luci-project-scoped account.
+  repeated string builds_notification_topics = 4;
 }
 
 // Toggle is a boolean with an extra state UNSET.
