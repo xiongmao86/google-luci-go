@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3b2cf5c6_c7af7b19",
+        "filename": "cv/internal/configs/prjcfg/refresh.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-16T19:43:10Z",
+      "side": 1,
+      "message": "Yeah, but then I\u0027d have to make either\n1) export the kind names as public constants, and move the whole implementation of UpdateProject() to refresher package, or\n2) move the lines from L51 to L119 to another function in store.go, and let refresher call the new store function.\n\nI didn\u0027t want to do (1), and (2) would feel much like the current UpdateProject(). Open to other options. Let me know.",
+      "parentUuid": "826d6c0e_c5d19a3f",
+      "revId": "0fa363a3c46d28d28f9dee17a574d9b259d06fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5e2c932c_a637f0a1",
         "filename": "cv/internal/configs/prjcfg/refresher/cron.go",
         "patchSetId": 4
