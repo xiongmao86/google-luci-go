@@ -119,6 +119,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b42ed908_cbbb3aa3",
+        "filename": "bisection/culpritaction/createrevert.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-16T04:31:22Z",
+      "side": 1,
+      "message": "Addressed in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4029562",
+      "parentUuid": "0685ee16_f35c873a",
+      "revId": "dd73123e32f8e5ea20915ee96a1d974e7855d68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "101e043b_77d53b7b",
