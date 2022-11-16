@@ -87,6 +87,24 @@
       "parentUuid": "bd915239_7ab119f5",
       "revId": "921c7e26701e918c69493e6fc3531aed1f2011aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8fe9359_6ec639d3",
+        "filename": "cv/internal/tryjob/storage.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-16T19:08:42Z",
+      "side": 1,
+      "message": "have you figure it out?",
+      "parentUuid": "428e0131_fd59311f",
+      "revId": "921c7e26701e918c69493e6fc3531aed1f2011aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
