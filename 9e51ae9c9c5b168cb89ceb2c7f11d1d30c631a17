@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02376f93_e3cede67",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-16T00:36:56Z",
+      "side": 1,
+      "message": "This doesn\u0027t match the implementation as the impl returns nil when entity is not present.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 66
+      },
+      "revId": "9e51ae9c9c5b168cb89ceb2c7f11d1d30c631a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
