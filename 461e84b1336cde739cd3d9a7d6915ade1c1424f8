@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c58b67_20f8d7df",
+        "filename": "bisection/culpritaction/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-16T04:42:58Z",
+      "side": 1,
+      "message": "Done, renamed to `GetAssociatedBuildID` and moved to the datastoreutil package, in the `suspect_queries.go` file.",
+      "parentUuid": "afb35f7e_e35c6e1d",
+      "range": {
+        "startLine": 321,
+        "startChar": 5,
+        "endLine": 321,
+        "endChar": 23
+      },
+      "revId": "461e84b1336cde739cd3d9a7d6915ade1c1424f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01c933a8_9d7fa63f",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-11-16T04:05:14Z",
       "side": 1,
       "message": "I think we can replace this with datastoreutils.GetCompileFailureForAnalysis (https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/bisection/util/datastoreutil/analysis_result_queries.go;l\u003d124?q\u003dGetCompileFailureForAnalysis)",
+      "revId": "461e84b1336cde739cd3d9a7d6915ade1c1424f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb475a7_3f9edbf4",
+        "filename": "bisection/culpritaction/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-16T04:42:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c933a8_9d7fa63f",
       "revId": "461e84b1336cde739cd3d9a7d6915ade1c1424f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
