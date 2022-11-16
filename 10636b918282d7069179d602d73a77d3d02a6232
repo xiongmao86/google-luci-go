@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a36d22eb_9281e315",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-16T17:22:01Z",
+      "side": 1,
+      "message": "I just looked at this proto; it should definitely also define which compression algorithm is used (probably as an enum). I would also put the corresponding enum here, as well, so that projects can intentionally adjust which compression algorithm via their project configuration.\n\nI would also document there which attributes are set on the pubsub message wrapper.",
+      "range": {
+        "startLine": 523,
+        "startChar": 5,
+        "endLine": 523,
+        "endChar": 145
+      },
+      "revId": "10636b918282d7069179d602d73a77d3d02a6232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "82fdf289_7654e9c3",
         "filename": "buildbucket/proto/project_config.proto",
         "patchSetId": 2
