@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48c881b_e4d26793",
+        "filename": "bisection/compilefailuredetection/failure_detection.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-17T04:24:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5308ce0c_4ff58512",
+      "range": {
+        "startLine": 119,
+        "startChar": 53,
+        "endLine": 119,
+        "endChar": 60
+      },
+      "revId": "e5c4572c79847bc2ab568196f33828b2419bccbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49b5ae6e_97fbef32",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-11-16T20:12:20Z",
       "side": 1,
       "message": "Shouldn\u0027t there be a corresponding change for culprit verification?",
+      "revId": "e5c4572c79847bc2ab568196f33828b2419bccbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4076dcf4_fa116f8f",
+        "filename": "bisection/server/gofindit_bot_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-17T04:24:48Z",
+      "side": 1,
+      "message": "Done, although in reality I think this would not be triggered because we scheduled culprit verification right after heuristic analysis (which takes \u003c 1min to run), it\u0027s unlikely that during this time, the build will pass again.\n\nWe can save the resource in this case by canceling the unfinished run, which I\u0027ve put a TODO.",
+      "parentUuid": "49b5ae6e_97fbef32",
       "revId": "e5c4572c79847bc2ab568196f33828b2419bccbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
