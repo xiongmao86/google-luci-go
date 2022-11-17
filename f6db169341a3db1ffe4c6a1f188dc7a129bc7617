@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9b88f3_3c601eef",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-17T23:04:14Z",
+      "side": 1,
+      "message": "yeah I was meaning in addition to the completed flag (i.e. if they just want a subset of completed builds)",
+      "parentUuid": "8b235432_4ae87a1f",
+      "range": {
+        "startLine": 94,
+        "startChar": 18,
+        "endLine": 94,
+        "endChar": 19
+      },
+      "revId": "f6db169341a3db1ffe4c6a1f188dc7a129bc7617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "233bba5a_913737ee",
