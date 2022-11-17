@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e96f79f3_d0b44de7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-17T03:40:27Z",
+      "side": 1,
+      "message": "Where is this change?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 33
+      },
+      "revId": "82edb23eeef58210f89e67d24d1edbf577042c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4946e7a2_24d5e5d8",
@@ -14,6 +37,24 @@
       "writtenOn": "2022-11-16T23:04:32Z",
       "side": 1,
       "message": "I now redid everything with a new infra set-up (`fetch infra-internal` in new directory). This appears to have solved a mysterious problem I was having where `go mod tidy` would fail *sometimes*. protoc is now updated to the correct version.",
+      "revId": "82edb23eeef58210f89e67d24d1edbf577042c9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea9b029_69883f59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-17T03:40:27Z",
+      "side": 1,
+      "message": "oh if your previous attempt is updating the infra repo inside the `infra_internal` checkout and then run gclient sync. Then protoc very like stale because gclient is applying the DEPS in the infra_internal repo which never gets updated. You should instead bring infra_internal repo to the latest and then run gclient sync.",
+      "parentUuid": "4946e7a2_24d5e5d8",
       "revId": "82edb23eeef58210f89e67d24d1edbf577042c9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
