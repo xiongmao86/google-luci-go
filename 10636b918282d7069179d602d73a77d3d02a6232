@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "144725e5_b2866968",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-17T21:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a36d22eb_9281e315",
+      "range": {
+        "startLine": 523,
+        "startChar": 5,
+        "endLine": 523,
+        "endChar": 145
+      },
+      "revId": "10636b918282d7069179d602d73a77d3d02a6232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82fdf289_7654e9c3",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-11-16T04:38:20Z",
       "side": 1,
       "message": "... in the cloud project(s) hosting the topics.",
+      "revId": "10636b918282d7069179d602d73a77d3d02a6232",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b234823_dcf58cd1",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-17T21:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82fdf289_7654e9c3",
       "revId": "10636b918282d7069179d602d73a77d3d02a6232",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
