@@ -25,3 +25,24 @@ message FailedBuildIngestionTask {
   int64 bbid = 1;
 }
 
+// Payload of the RevertCulpritTask
+message RevertCulpritTask {
+  // The ID of the CompileFailureAnalysis associated with the culprit
+  int64 analysis_id = 1;
+
+  // The ID of the Suspect which is the culprit
+  int64 culprit_id = 2;
+
+  enum CulpritType {
+    CULPRIT_TYPE_UNSPECIFIED = 0;
+
+    // Culprit was found from heuristic analysis
+    HEURISTIC = 1;
+
+    // Culprit was found from nth section analysis
+    NTH_SECTION = 2;
+  }
+
+  // The type of analysis which found the culprit
+  CulpritType culprit_type = 3;
+}

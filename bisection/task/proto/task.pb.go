@@ -34,6 +34,57 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+type RevertCulpritTask_CulpritType int32
+
+const (
+	RevertCulpritTask_CULPRIT_TYPE_UNSPECIFIED RevertCulpritTask_CulpritType = 0
+	// Culprit was found from heuristic analysis
+	RevertCulpritTask_HEURISTIC RevertCulpritTask_CulpritType = 1
+	// Culprit was found from nth section analysis
+	RevertCulpritTask_NTH_SECTION RevertCulpritTask_CulpritType = 2
+)
+
+// Enum value maps for RevertCulpritTask_CulpritType.
+var (
+	RevertCulpritTask_CulpritType_name = map[int32]string{
+		0: "CULPRIT_TYPE_UNSPECIFIED",
+		1: "HEURISTIC",
+		2: "NTH_SECTION",
+	}
+	RevertCulpritTask_CulpritType_value = map[string]int32{
+		"CULPRIT_TYPE_UNSPECIFIED": 0,
+		"HEURISTIC":                1,
+		"NTH_SECTION":              2,
+	}
+)
+
+func (x RevertCulpritTask_CulpritType) Enum() *RevertCulpritTask_CulpritType {
+	p := new(RevertCulpritTask_CulpritType)
+	*p = x
+	return p
+}
+
+func (x RevertCulpritTask_CulpritType) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (RevertCulpritTask_CulpritType) Descriptor() protoreflect.EnumDescriptor {
+	return file_go_chromium_org_luci_bisection_task_proto_task_proto_enumTypes[0].Descriptor()
+}
+
+func (RevertCulpritTask_CulpritType) Type() protoreflect.EnumType {
+	return &file_go_chromium_org_luci_bisection_task_proto_task_proto_enumTypes[0]
+}
+
+func (x RevertCulpritTask_CulpritType) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use RevertCulpritTask_CulpritType.Descriptor instead.
+func (RevertCulpritTask_CulpritType) EnumDescriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_bisection_task_proto_task_proto_rawDescGZIP(), []int{1, 0}
+}
+
 // Payload of the FailedBuildIngestionTask task.
 type FailedBuildIngestionTask struct {
 	state         protoimpl.MessageState
@@ -83,6 +134,73 @@ func (x *FailedBuildIngestionTask) GetBbid() int64 {
 	return 0
 }
 
+// Payload of the RevertCulpritTask
+type RevertCulpritTask struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// The ID of the CompileFailureAnalysis associated with the culprit
+	AnalysisId int64 `protobuf:"varint,1,opt,name=analysis_id,json=analysisId,proto3" json:"analysis_id,omitempty"`
+	// The ID of the Suspect which is the culprit
+	CulpritId int64 `protobuf:"varint,2,opt,name=culprit_id,json=culpritId,proto3" json:"culprit_id,omitempty"`
+	// The type of analysis which found the culprit
+	CulpritType RevertCulpritTask_CulpritType `protobuf:"varint,3,opt,name=culprit_type,json=culpritType,proto3,enum=proto.RevertCulpritTask_CulpritType" json:"culprit_type,omitempty"`
+}
+
+func (x *RevertCulpritTask) Reset() {
+	*x = RevertCulpritTask{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_bisection_task_proto_task_proto_msgTypes[1]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *RevertCulpritTask) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RevertCulpritTask) ProtoMessage() {}
+
+func (x *RevertCulpritTask) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_bisection_task_proto_task_proto_msgTypes[1]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RevertCulpritTask.ProtoReflect.Descriptor instead.
+func (*RevertCulpritTask) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_bisection_task_proto_task_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *RevertCulpritTask) GetAnalysisId() int64 {
+	if x != nil {
+		return x.AnalysisId
+	}
+	return 0
+}
+
+func (x *RevertCulpritTask) GetCulpritId() int64 {
+	if x != nil {
+		return x.CulpritId
+	}
+	return 0
+}
+
+func (x *RevertCulpritTask) GetCulpritType() RevertCulpritTask_CulpritType {
+	if x != nil {
+		return x.CulpritType
+	}
+	return RevertCulpritTask_CULPRIT_TYPE_UNSPECIFIED
+}
+
 var File_go_chromium_org_luci_bisection_task_proto_task_proto protoreflect.FileDescriptor
 
 var file_go_chromium_org_luci_bisection_task_proto_task_proto_rawDesc = []byte{
@@ -92,11 +210,25 @@ var file_go_chromium_org_luci_bisection_task_proto_task_proto_rawDesc = []byte{
 	0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x12, 0x05, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x22, 0x2e, 0x0a,
 	0x18, 0x46, 0x61, 0x69, 0x6c, 0x65, 0x64, 0x42, 0x75, 0x69, 0x6c, 0x64, 0x49, 0x6e, 0x67, 0x65,
 	0x73, 0x74, 0x69, 0x6f, 0x6e, 0x54, 0x61, 0x73, 0x6b, 0x12, 0x12, 0x0a, 0x04, 0x62, 0x62, 0x69,
-	0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x03, 0x52, 0x04, 0x62, 0x62, 0x69, 0x64, 0x42, 0x2b, 0x5a,
-	0x29, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67,
-	0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x62, 0x69, 0x73, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x2f,
-	0x74, 0x61, 0x73, 0x6b, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74,
-	0x6f, 0x33,
+	0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x03, 0x52, 0x04, 0x62, 0x62, 0x69, 0x64, 0x22, 0xe9, 0x01,
+	0x0a, 0x11, 0x52, 0x65, 0x76, 0x65, 0x72, 0x74, 0x43, 0x75, 0x6c, 0x70, 0x72, 0x69, 0x74, 0x54,
+	0x61, 0x73, 0x6b, 0x12, 0x1f, 0x0a, 0x0b, 0x61, 0x6e, 0x61, 0x6c, 0x79, 0x73, 0x69, 0x73, 0x5f,
+	0x69, 0x64, 0x18, 0x01, 0x20, 0x01, 0x28, 0x03, 0x52, 0x0a, 0x61, 0x6e, 0x61, 0x6c, 0x79, 0x73,
+	0x69, 0x73, 0x49, 0x64, 0x12, 0x1d, 0x0a, 0x0a, 0x63, 0x75, 0x6c, 0x70, 0x72, 0x69, 0x74, 0x5f,
+	0x69, 0x64, 0x18, 0x02, 0x20, 0x01, 0x28, 0x03, 0x52, 0x09, 0x63, 0x75, 0x6c, 0x70, 0x72, 0x69,
+	0x74, 0x49, 0x64, 0x12, 0x47, 0x0a, 0x0c, 0x63, 0x75, 0x6c, 0x70, 0x72, 0x69, 0x74, 0x5f, 0x74,
+	0x79, 0x70, 0x65, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x24, 0x2e, 0x70, 0x72, 0x6f, 0x74,
+	0x6f, 0x2e, 0x52, 0x65, 0x76, 0x65, 0x72, 0x74, 0x43, 0x75, 0x6c, 0x70, 0x72, 0x69, 0x74, 0x54,
+	0x61, 0x73, 0x6b, 0x2e, 0x43, 0x75, 0x6c, 0x70, 0x72, 0x69, 0x74, 0x54, 0x79, 0x70, 0x65, 0x52,
+	0x0b, 0x63, 0x75, 0x6c, 0x70, 0x72, 0x69, 0x74, 0x54, 0x79, 0x70, 0x65, 0x22, 0x4b, 0x0a, 0x0b,
+	0x43, 0x75, 0x6c, 0x70, 0x72, 0x69, 0x74, 0x54, 0x79, 0x70, 0x65, 0x12, 0x1c, 0x0a, 0x18, 0x43,
+	0x55, 0x4c, 0x50, 0x52, 0x49, 0x54, 0x5f, 0x54, 0x59, 0x50, 0x45, 0x5f, 0x55, 0x4e, 0x53, 0x50,
+	0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x0d, 0x0a, 0x09, 0x48, 0x45, 0x55,
+	0x52, 0x49, 0x53, 0x54, 0x49, 0x43, 0x10, 0x01, 0x12, 0x0f, 0x0a, 0x0b, 0x4e, 0x54, 0x48, 0x5f,
+	0x53, 0x45, 0x43, 0x54, 0x49, 0x4f, 0x4e, 0x10, 0x02, 0x42, 0x2b, 0x5a, 0x29, 0x67, 0x6f, 0x2e,
+	0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63,
+	0x69, 0x2f, 0x62, 0x69, 0x73, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x2f, 0x74, 0x61, 0x73, 0x6b,
+	0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -111,16 +243,20 @@ func file_go_chromium_org_luci_bisection_task_proto_task_proto_rawDescGZIP() []b
 	return file_go_chromium_org_luci_bisection_task_proto_task_proto_rawDescData
 }
 
-var file_go_chromium_org_luci_bisection_task_proto_task_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_go_chromium_org_luci_bisection_task_proto_task_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_go_chromium_org_luci_bisection_task_proto_task_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_go_chromium_org_luci_bisection_task_proto_task_proto_goTypes = []interface{}{
-	(*FailedBuildIngestionTask)(nil), // 0: proto.FailedBuildIngestionTask
+	(RevertCulpritTask_CulpritType)(0), // 0: proto.RevertCulpritTask.CulpritType
+	(*FailedBuildIngestionTask)(nil),   // 1: proto.FailedBuildIngestionTask
+	(*RevertCulpritTask)(nil),          // 2: proto.RevertCulpritTask
 }
 var file_go_chromium_org_luci_bisection_task_proto_task_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0, // 0: proto.RevertCulpritTask.culprit_type:type_name -> proto.RevertCulpritTask.CulpritType
+	1, // [1:1] is the sub-list for method output_type
+	1, // [1:1] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_bisection_task_proto_task_proto_init() }
@@ -141,19 +277,32 @@ func file_go_chromium_org_luci_bisection_task_proto_task_proto_init() {
 				return nil
 			}
 		}
+		file_go_chromium_org_luci_bisection_task_proto_task_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*RevertCulpritTask); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_go_chromium_org_luci_bisection_task_proto_task_proto_rawDesc,
-			NumEnums:      0,
-			NumMessages:   1,
+			NumEnums:      1,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_go_chromium_org_luci_bisection_task_proto_task_proto_goTypes,
 		DependencyIndexes: file_go_chromium_org_luci_bisection_task_proto_task_proto_depIdxs,
+		EnumInfos:         file_go_chromium_org_luci_bisection_task_proto_task_proto_enumTypes,
 		MessageInfos:      file_go_chromium_org_luci_bisection_task_proto_task_proto_msgTypes,
 	}.Build()
 	File_go_chromium_org_luci_bisection_task_proto_task_proto = out.File

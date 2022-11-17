@@ -12,24 +12,100 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// Package culpritaction contains the logic to deal with culprits
-package culpritaction
+// Package revertculprit contains the logic to revert culprits
+package revertculprit
 
 import (
 	"context"
 	"fmt"
 	"time"
 
+	"google.golang.org/protobuf/proto"
+
 	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/internal/gerrit"
 	"go.chromium.org/luci/bisection/model"
+	taskpb "go.chromium.org/luci/bisection/task/proto"
 	"go.chromium.org/luci/bisection/util"
 	"go.chromium.org/luci/bisection/util/datastoreutil"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/tq"
 )
+
+const (
+	taskClass = "revert-culprit-action"
+	queue     = "revert-culprit-action"
+)
+
+// RegisterTaskClass registers the task class for tq dispatcher
+func RegisterTaskClass() {
+	tq.RegisterTaskClass(tq.TaskClass{
+		ID:        taskClass,
+		Prototype: (*taskpb.RevertCulpritTask)(nil),
+		Queue:     queue,
+		Kind:      tq.NonTransactional,
+		Handler:   processRevertCulpritTask,
+	})
+}
+
+func processRevertCulpritTask(ctx context.Context, payload proto.Message) error {
+	task := payload.(*taskpb.RevertCulpritTask)
+
+	analysisID := task.GetAnalysisId()
+	culpritID := task.GetCulpritId()
+	culpritType := task.GetCulpritType()
+
+	logging.Infof(ctx,
+		"Processing revert culprit task for analysis ID=%d, culprit ID=%d, culprit type %s",
+		analysisID, culpritID, culpritType.String())
+
+	if culpritType == taskpb.RevertCulpritTask_CULPRIT_TYPE_UNSPECIFIED {
+		logging.Infof(ctx, "Culprit type musst be specified for culprit revert task")
+		return nil
+	}
+
+	cfa, err := datastoreutil.GetCompileFailureAnalysis(ctx, analysisID)
+	if err != nil {
+		// failed getting the CompileFailureAnalysis, so no point retrying
+		err = errors.Annotate(err,
+			"failed getting CompileFailureAnalysis when processing culprit revert task").Err()
+		logging.Errorf(ctx, err.Error())
+		return nil
+	}
+
+	// Revert heuristic culprit
+	if culpritType == taskpb.RevertCulpritTask_HEURISTIC {
+		heuristicAnalysis, err := datastoreutil.GetHeuristicAnalysis(ctx, cfa)
+		if err != nil {
+			// failed getting the CompileHeuristicAnalysis, so no point retrying
+			err = errors.Annotate(err,
+				"failed getting CompileHeuristicAnalysis when processing culprit revert task").Err()
+			logging.Errorf(ctx, err.Error())
+			return nil
+		}
+
+		culprit, err := datastoreutil.GetSuspect(ctx,
+			culpritID, datastore.KeyForObj(ctx, heuristicAnalysis))
+		if err != nil {
+			// failed getting the Suspect, so no point retrying
+			err = errors.Annotate(err,
+				"failed getting Suspect when processing culprit revert task").Err()
+			logging.Errorf(ctx, err.Error())
+			return nil
+		}
+
+		return RevertHeuristicCulprit(ctx, culprit)
+	}
+
+	// TODO (aredulla): add functionality to revert nth section culprit
+
+	logging.Infof(ctx, "Culprit type '%s' not supported for revert", culpritType.String())
+	return nil
+}
 
 // RevertHeuristicCulprit attempts to automatically revert a culprit
 // identified as a result of a heuristic analysis.
