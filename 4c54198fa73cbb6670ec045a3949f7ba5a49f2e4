@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4bef24e_87e6340f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-17T04:25:14Z",
+      "side": 1,
+      "message": "Would you mind +1 again? The previous +1 has expired.",
+      "revId": "4c54198fa73cbb6670ec045a3949f7ba5a49f2e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
