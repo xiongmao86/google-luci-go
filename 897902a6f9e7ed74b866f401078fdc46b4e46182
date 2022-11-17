@@ -266,6 +266,30 @@
       },
       "revId": "897902a6f9e7ed74b866f401078fdc46b4e46182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c01191_387fa0ee",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-17T06:16:29Z",
+      "side": 1,
+      "message": "\u003e\u003e Yeah, for us I think it\u0027ll be a dashboard with a url like: https://dashboards/healthmetrics?p\u003dBUILDER:win-rel\u0026p\u003dBUCKET\u003dci\n\nThe link can be captured and copied to docs and emails. It can also be opened a few weeks later. If the link always jumps to the current(latest) health metrics, then sheriffs would have difficulties retrieving relevant, detailed data of a given health status, in later time.\n\nThe unique ID, which identifies each health report, would be more important for alerts/notifications. Let\u0027s say that a notification for Builder SLO violation was sent before a long weekend. When the sheriff checks and opens the link and the link shows all the historical data, then they would have to scan the history to find the matching record for the particular, alerted health status.\n\nIf the frequency of health report generation is low, like once a day, then it would be easy to find, but I\u0027d still prefer to see a unique ID in the link, so that I can open the dashboard link even 6 months later.\n\nI think a unique ID would be ideal, but a timestamp is another option. then the project/bucket/builder name substitutions would be useful.\ne.g., \n- https://dashboards/health_report?builder\u003dwin-rel\u0026bucket\u003dci\u0026ts\u003d12345678\n\nAlso, those substitutions could still be useful even for an URL with a unique ID, as it can add additional annotation.\ne.g.,\n- https://dashboards/health_report/12345?builder\u003dwin-rel\u0026bucket\u003dci\n\nI\u0027m closing this thread as resolved, as support for those string substitutions would have use cases w/ or w/o a unique ID.",
+      "parentUuid": "f693cfd8_f2e6034c",
+      "range": {
+        "startLine": 430,
+        "startChar": 2,
+        "endLine": 434,
+        "endChar": 43
+      },
+      "revId": "897902a6f9e7ed74b866f401078fdc46b4e46182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
