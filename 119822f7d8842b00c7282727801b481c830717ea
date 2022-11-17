@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97b02866_1326d1ea",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-17T02:24:21Z",
+      "side": 1,
+      "message": "nit: must",
+      "range": {
+        "startLine": 67,
+        "startChar": 35,
+        "endLine": 67,
+        "endChar": 40
+      },
+      "revId": "119822f7d8842b00c7282727801b481c830717ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53a9ba8_c37aee14",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-17T02:24:21Z",
+      "side": 1,
+      "message": "Do you want to check for the transiency of the error here, as we may not want to retry some errors",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 8
+      },
+      "revId": "119822f7d8842b00c7282727801b481c830717ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9097cc2d_5dfb2c27",
+        "filename": "bisection/server/gofindit_bot_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-17T02:24:21Z",
+      "side": 1,
+      "message": "I supposed we need to create a new taskqueue(in terraform) for it?",
+      "revId": "119822f7d8842b00c7282727801b481c830717ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4cdd826_15adf35d",
+        "filename": "bisection/server/gofindit_bot_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-17T02:24:21Z",
+      "side": 1,
+      "message": "I just wonder if we need this, as Suspect model has type to indicate whether it is a heuristic or nthsection suspect.\n\nAnd I think Culprit ID is not needed as well, as all the culprits should be stored in the VerifiedCulprits field of the analysis model (I think)",
+      "revId": "119822f7d8842b00c7282727801b481c830717ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
