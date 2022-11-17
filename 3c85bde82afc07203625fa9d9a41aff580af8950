@@ -22,6 +22,30 @@
       },
       "revId": "3c85bde82afc07203625fa9d9a41aff580af8950",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00656f6a_be0b7525",
+        "filename": "bisection/index.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-17T23:24:50Z",
+      "side": 1,
+      "message": "Thank you for letting me know. I\u0027ve sent a fix in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4036427",
+      "parentUuid": "abaafa35_58c1b44c",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 1
+      },
+      "revId": "3c85bde82afc07203625fa9d9a41aff580af8950",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
