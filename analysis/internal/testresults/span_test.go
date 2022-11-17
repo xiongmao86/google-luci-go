@@ -69,14 +69,16 @@ func TestReadTestHistory(t *testing.T) {
 				if hasUnsubmittedChanges {
 					baseTestResult = baseTestResult.WithChangelists([]Changelist{
 						{
-							Host:     "mygerrit",
-							Change:   4321,
-							Patchset: 5,
+							Host:      "mygerrit",
+							Change:    4321,
+							Patchset:  5,
+							OwnerKind: pb.ChangelistOwnerKind_AUTOMATION,
 						},
 						{
-							Host:     "anothergerrit",
-							Change:   5471,
-							Patchset: 6,
+							Host:      "anothergerrit",
+							Change:    5471,
+							Patchset:  6,
+							OwnerKind: pb.ChangelistOwnerKind_USER,
 						},
 					})
 				} else {
@@ -462,9 +464,10 @@ func TestReadTestHistoryStats(t *testing.T) {
 				if hasUnsubmittedChanges {
 					baseTestResult = baseTestResult.WithChangelists([]Changelist{
 						{
-							Host:     "mygerrit",
-							Change:   4321,
-							Patchset: 5,
+							Host:      "mygerrit",
+							Change:    4321,
+							Patchset:  5,
+							OwnerKind: pb.ChangelistOwnerKind_AUTOMATION,
 						},
 					})
 				} else {
