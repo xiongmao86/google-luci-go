@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c80af691_8104ea8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-17T07:30:30Z",
+      "side": 1,
+      "message": "This CL looks great 👍",
+      "revId": "b944a25e76f23db3b7cdf85784d01459462a8f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54996c7c_496f5412",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-17T07:30:30Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 51
+      },
+      "revId": "b944a25e76f23db3b7cdf85784d01459462a8f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b23b070_cdcbf4f8",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-17T07:30:30Z",
+      "side": 1,
+      "message": "\"This option only affects\"\ninstead of\n\"These modes only affect\"?",
+      "range": {
+        "startLine": 84,
+        "startChar": 33,
+        "endLine": 84,
+        "endChar": 56
+      },
+      "revId": "b944a25e76f23db3b7cdf85784d01459462a8f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "421ee6dd_53a40026",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-17T07:30:30Z",
+      "side": 1,
+      "message": "an Op",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 11
+      },
+      "revId": "b944a25e76f23db3b7cdf85784d01459462a8f15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
