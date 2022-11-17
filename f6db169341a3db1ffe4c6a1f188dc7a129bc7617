@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b235432_4ae87a1f",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-17T23:00:50Z",
+      "side": 1,
+      "message": "added the comment for value.\n\n\u003e  having a status attribute \n\nIt\u0027s not quite useful now. Under current use cases, existing users only care about if the build is completed or not. If adding `status` field, they\u0027ll have to filter on four completed status which may exceed the 256-byte limit considering project and bucket will also be set in the filter. \nWe can add this more granular field, if a new user requested.",
+      "parentUuid": "6a9ae2ad_06a06059",
+      "range": {
+        "startLine": 94,
+        "startChar": 18,
+        "endLine": 94,
+        "endChar": 19
+      },
+      "revId": "f6db169341a3db1ffe4c6a1f188dc7a129bc7617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "233bba5a_913737ee",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-17T21:55:58Z",
       "side": 1,
       "message": "supernit: built-in (here and above)",
+      "range": {
+        "startLine": 526,
+        "startChar": 7,
+        "endLine": 526,
+        "endChar": 12
+      },
+      "revId": "f6db169341a3db1ffe4c6a1f188dc7a129bc7617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb8353db_21022277",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-17T23:00:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "233bba5a_913737ee",
       "range": {
         "startLine": 526,
         "startChar": 7,
