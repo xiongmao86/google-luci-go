@@ -16,6 +16,52 @@
       "message": "addressed the comment. ptal, again. thanks!",
       "revId": "f6db169341a3db1ffe4c6a1f188dc7a129bc7617",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a9ae2ad_06a06059",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-17T21:55:58Z",
+      "side": 1,
+      "message": "since attributes are all string typed, I would recommend calling out that this is either \"0\" (false) or \"1\" (true), or whatever scheme you pick.\n\nOn that note; would having a `status` attribute be useful? Then you could subscribe to e.g. just infra failures.",
+      "range": {
+        "startLine": 94,
+        "startChar": 18,
+        "endLine": 94,
+        "endChar": 19
+      },
+      "revId": "f6db169341a3db1ffe4c6a1f188dc7a129bc7617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "233bba5a_913737ee",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-17T21:55:58Z",
+      "side": 1,
+      "message": "supernit: built-in (here and above)",
+      "range": {
+        "startLine": 526,
+        "startChar": 7,
+        "endLine": 526,
+        "endChar": 12
+      },
+      "revId": "f6db169341a3db1ffe4c6a1f188dc7a129bc7617",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
