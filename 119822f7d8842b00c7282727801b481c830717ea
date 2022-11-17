@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef38afb_02a21eaf",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-17T04:48:21Z",
+      "side": 1,
+      "message": "Resolved as there is no more culprit type in the message.",
+      "parentUuid": "97b02866_1326d1ea",
+      "range": {
+        "startLine": 67,
+        "startChar": 35,
+        "endLine": 67,
+        "endChar": 40
+      },
+      "revId": "119822f7d8842b00c7282727801b481c830717ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a53a9ba8_c37aee14",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-17T02:24:21Z",
       "side": 1,
       "message": "Do you want to check for the transiency of the error here, as we may not want to retry some errors",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 8
+      },
+      "revId": "119822f7d8842b00c7282727801b481c830717ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5975574_40e70e5a",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-17T04:48:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a53a9ba8_c37aee14",
       "range": {
         "startLine": 101,
         "startChar": 2,
@@ -66,6 +114,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "19824520_90da28fc",
+        "filename": "bisection/server/gofindit_bot_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-17T04:48:21Z",
+      "side": 1,
+      "message": "Yes, the new task queue will need to be created for this. I won\u0027t submit this CL until that\u0027s done.",
+      "parentUuid": "9097cc2d_5dfb2c27",
+      "revId": "119822f7d8842b00c7282727801b481c830717ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4cdd826_15adf35d",
         "filename": "bisection/server/gofindit_bot_server.go",
         "patchSetId": 1
@@ -77,6 +143,24 @@
       "writtenOn": "2022-11-17T02:24:21Z",
       "side": 1,
       "message": "I just wonder if we need this, as Suspect model has type to indicate whether it is a heuristic or nthsection suspect.\n\nAnd I think Culprit ID is not needed as well, as all the culprits should be stored in the VerifiedCulprits field of the analysis model (I think)",
+      "revId": "119822f7d8842b00c7282727801b481c830717ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf73893_71074a7a",
+        "filename": "bisection/server/gofindit_bot_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-17T04:48:21Z",
+      "side": 1,
+      "message": "Updated to remove the culprit type, as that\u0027s in `Suspect`. However, I have kept the culprit ID as there can be (rarely) multiple culprits in the `CompileFailureAnalysis`\u0027s `VerifiedCulprits`. The culprit ID is used to find the culprit to revert within the analysis\u0027s `VerifiedCulprits`, so that only 1 culprit will be attempted to be reverted per task.",
+      "parentUuid": "b4cdd826_15adf35d",
       "revId": "119822f7d8842b00c7282727801b481c830717ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
