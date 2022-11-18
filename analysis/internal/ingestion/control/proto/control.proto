@@ -17,6 +17,7 @@ syntax = "proto3";
 package luci.analysis.internal.ingestion.control;
 
 import "google/protobuf/timestamp.proto";
+import "go.chromium.org/luci/analysis/proto/v1/changelist.proto";
 import "go.chromium.org/luci/analysis/proto/v1/common.proto";
 import "go.chromium.org/luci/buildbucket/proto/common.proto";
 
@@ -43,17 +44,8 @@ message BuildResult {
   // The ending status of the build. E.g. Canceled, Success, Failure, Infra failure.
   luci.analysis.v1.BuildStatus status = 6;
 
-  message Changelist {
-    // Host is the gerrit hostname, excluding "-review.googlesource.com".
-    string host = 1;
-    // The gerrit change number.
-    int64 change = 2;
-    // The gerrit patchset number.
-    int64 patchset = 3;
-  }
-
   // The changelists that were tested by the build.
-  repeated Changelist changelists = 7;
+  repeated luci.analysis.v1.Changelist changelists = 7;
 
   // The version of code (excluding any unsubmitted changelists) that was
   // tested by the build. This is the base commit ontop of which any

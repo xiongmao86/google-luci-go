@@ -234,14 +234,16 @@ func TestIngestTestResults(t *testing.T) {
 				CommitHash:       strings.Repeat("0a", 20),
 				Changelists: []testresults.Changelist{
 					{
-						Host:     "anothergerrit",
-						Change:   77788,
-						Patchset: 19,
+						Host:      "anothergerrit",
+						Change:    77788,
+						Patchset:  19,
+						OwnerKind: pb.ChangelistOwnerKind_USER,
 					},
 					{
-						Host:     "mygerrit",
-						Change:   12345,
-						Patchset: 5,
+						Host:      "mygerrit",
+						Change:    12345,
+						Patchset:  5,
+						OwnerKind: pb.ChangelistOwnerKind_AUTOMATION,
 					},
 				},
 			}
@@ -289,14 +291,16 @@ func TestIngestTestResults(t *testing.T) {
 					WithBuildStatus(pb.BuildStatus_BUILD_STATUS_FAILURE).
 					WithChangelists([]testresults.Changelist{
 						{
-							Host:     "anothergerrit",
-							Change:   77788,
-							Patchset: 19,
+							Host:      "anothergerrit",
+							Change:    77788,
+							Patchset:  19,
+							OwnerKind: pb.ChangelistOwnerKind_USER,
 						},
 						{
-							Host:     "mygerrit",
-							Change:   12345,
-							Patchset: 5,
+							Host:      "mygerrit",
+							Change:    12345,
+							Patchset:  5,
+							OwnerKind: pb.ChangelistOwnerKind_AUTOMATION,
 						},
 					}).
 					WithPresubmitRun(&testresults.PresubmitRun{
@@ -831,16 +835,18 @@ func TestIngestTestResults(t *testing.T) {
 					Project:      "project",
 					Builder:      "builder",
 					Status:       pb.BuildStatus_BUILD_STATUS_FAILURE,
-					Changelists: []*ctrlpb.BuildResult_Changelist{
+					Changelists: []*pb.Changelist{
 						{
-							Host:     "mygerrit",
-							Change:   12345,
-							Patchset: 5,
+							Host:      "mygerrit",
+							Change:    12345,
+							Patchset:  5,
+							OwnerKind: pb.ChangelistOwnerKind_AUTOMATION,
 						},
 						{
-							Host:     "anothergerrit",
-							Change:   77788,
-							Patchset: 19,
+							Host:      "anothergerrit",
+							Change:    77788,
+							Patchset:  19,
+							OwnerKind: pb.ChangelistOwnerKind_USER,
 						},
 					},
 					Commit: &bbpb.GitilesCommit{

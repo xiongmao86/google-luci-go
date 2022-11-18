@@ -76,12 +76,21 @@ func extractIngestionContext(task *taskspb.IngestTestResults, inv *rdbpb.Invocat
 	gerritChanges := task.Build.Changelists
 	changelists := make([]testresults.Changelist, 0, len(gerritChanges))
 	for _, change := range gerritChanges {
+		// TODO (b/258734241): This has been migrated from the join-build task queue.
+		// Remove when old build completions flushed out.
+		// if !strings.HasSuffix(change.Host, testresults.GerritHostnameSuffix) {
+		// 	return nil, nil, fmt.Errorf(`gerrit host %q does not end in expected suffix %q`, change.Host, testresults.GerritHostnameSuffix)
+		// }
+		host := strings.TrimSuffix(change.Host, testresults.GerritHostnameSuffix)
 		changelists = append(changelists, testresults.Changelist{
-			Host:     change.Host,
-			Change:   change.Change,
-			Patchset: change.Patchset,
+			Host:      host,
+			Change:    change.Change,
+			Patchset:  change.Patchset,
+			OwnerKind: change.OwnerKind,
 		})
 	}
+	// TODO (b/258734241): This has been migrated to join-build task queue.
+	// Remove when old build completions flushed out.
 	// Store the tested changelists in sorted order. This ensures that for
 	// the same combination of CLs tested, the arrays are identical.
 	testresults.SortChangelists(changelists)
