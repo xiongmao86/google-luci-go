@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d26071_02964e75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-11-18T20:45:33Z",
+      "side": 1,
+      "message": "+1 since I\u0027ll be OOO next week, but please address the comment and wait for Matthew\u0027s lgtm before submitting.",
+      "revId": "7c5f0ef47eb6b00de76ece27fd9fd76d5e0cde6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2217670c_54ced29c",
+        "filename": "resultdb/pbutil/variant.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-11-18T20:45:33Z",
+      "side": 1,
+      "message": "Does the len still work if one of the variants is nil?",
+      "revId": "7c5f0ef47eb6b00de76ece27fd9fd76d5e0cde6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9efd01f_58a130a3",
+        "filename": "resultdb/pbutil/variant_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-11-18T20:45:33Z",
+      "side": 1,
+      "message": "add the nil test cases?",
+      "revId": "7c5f0ef47eb6b00de76ece27fd9fd76d5e0cde6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
