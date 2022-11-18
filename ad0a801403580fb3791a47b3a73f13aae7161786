@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef24a8cb_a84d6c67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-18T00:57:15Z",
+      "side": 1,
+      "message": "FYI, this is a re-heat of the earlier (reverted) CL with some modifications to look at the new flag for controlling project-scoped auth.",
+      "revId": "ad0a801403580fb3791a47b3a73f13aae7161786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
