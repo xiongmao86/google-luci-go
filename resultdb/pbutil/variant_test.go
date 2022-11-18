@@ -86,4 +86,22 @@ func TestVariantUtils(t *testing.T) {
 		vr := Variant(pairs...)
 		So(VariantToStringPairs(vr), ShouldResemble, StringPairs(pairs...))
 	})
+
+	Convey(`CombineVariant`, t, func() {
+		baseVariant := Variant(
+			"key/with/part/k3", "v3",
+		)
+		additionalVariant := Variant(
+			// Overwrite the value for the duplicate key.
+			"key/with/part/k3", "v4",
+			"k1", "v1",
+			"key/k2", "v2",
+		)
+		expectedVariant := Variant(
+			"key/with/part/k3", "v4",
+			"k1", "v1",
+			"key/k2", "v2",
+		)
+		So(CombineVariant(baseVariant, additionalVariant), ShouldResemble, expectedVariant)
+	})
 }
