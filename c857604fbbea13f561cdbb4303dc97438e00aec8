@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ebd7ec5_0f105a3c",
+        "filename": "analysis/internal/ingestion/control/proto/control.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-18T02:18:34Z",
+      "side": 0,
+      "message": "Here I decided it was better to have only one kind of LUCI Analysis Changelist proto flying around.\n\nThe luci.analysis.v1.Changelist proto is essentially the same as this one (so we should be able to replace it without breaking proto compatability), but the host field on the luci.analysis.v1.Changelist is complete (including \"-review.googlesource.com\") whereas this one excludes the \"-review.googlesource.com\".\nThis necessitates some temporary compatibility code.\n\nThe removal of the \"-review.googlesource.com\" was always a storage optimisation at the Spanner level, so confining the transformation to within that code makes sense rather than letting it leak out everywhere.",
+      "revId": "c857604fbbea13f561cdbb4303dc97438e00aec8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
