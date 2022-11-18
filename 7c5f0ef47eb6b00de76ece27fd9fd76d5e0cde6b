@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d704afda_6ac3b404",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-11-18T22:05:29Z",
+      "side": 1,
+      "message": "Sure. Will wait for Matthew\u0027s review before submitting.",
+      "parentUuid": "19d26071_02964e75",
+      "revId": "7c5f0ef47eb6b00de76ece27fd9fd76d5e0cde6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2217670c_54ced29c",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8731096f_1cb2e7cc",
+        "filename": "resultdb/pbutil/variant.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-11-18T22:05:29Z",
+      "side": 1,
+      "message": "Yes, it does. The new added unit test verifies it. I also verify it in golang playground. If we assign nil to a map/slice, the len() can still return 0.\n\n```\nfunc main() {\n\tvar m map[string]string\n\tm \u003d nil\n\tfmt.Println(len(m))\n}\n```",
+      "parentUuid": "2217670c_54ced29c",
+      "revId": "7c5f0ef47eb6b00de76ece27fd9fd76d5e0cde6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9efd01f_58a130a3",
@@ -48,6 +84,24 @@
       "writtenOn": "2022-11-18T20:45:33Z",
       "side": 1,
       "message": "add the nil test cases?",
+      "revId": "7c5f0ef47eb6b00de76ece27fd9fd76d5e0cde6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0eaa71e_7837c9fc",
+        "filename": "resultdb/pbutil/variant_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-11-18T22:05:29Z",
+      "side": 1,
+      "message": "Done. Actually I\u0027ve added a test case in `resultdb/sink/sink_server_test.go` to test nil, but perhaps it\u0027s more straightforward to add another here.",
+      "parentUuid": "d9efd01f_58a130a3",
       "revId": "7c5f0ef47eb6b00de76ece27fd9fd76d5e0cde6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
