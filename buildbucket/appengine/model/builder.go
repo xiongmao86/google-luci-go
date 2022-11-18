@@ -87,6 +87,13 @@ type BuilderStat struct {
 	LastScheduled time.Time `gae:"last_scheduled"`
 }
 
+// BuilderStatKey returns the string ID of the a datastore key of a BuilderStat.
+func BuilderStatKey(ctx context.Context, project, bucket, builder string) *datastore.Key {
+	return datastore.KeyForObj(ctx, &BuilderStat{
+		ID: fmt.Sprintf("%s:%s:%s", project, bucket, builder),
+	})
+}
+
 // UpdateBuilderStat updates or creates datastore BuilderStat entities.
 func UpdateBuilderStat(ctx context.Context, builds []*Build, scheduledTime time.Time) error {
 	seen := stringset.New(len(builds))

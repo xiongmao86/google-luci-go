@@ -23,6 +23,7 @@ import (
 	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/types/known/wrapperspb"
 
+	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/config/cfgclient"
@@ -616,7 +617,7 @@ func TestUpdateProject(t *testing.T) {
 			{
 				Name: "try",
 				Swarming: &pb.Swarming{
-					Builders: []*pb.BuilderConfig{},
+					Builders:                     []*pb.BuilderConfig{},
 					TaskTemplateCanaryPercentage: &wrapperspb.UInt32Value{Value: uint32(10)},
 				},
 			},
@@ -633,33 +634,33 @@ func TestUpdateProject(t *testing.T) {
 
 		So(actualBkts, ShouldResemble, []*model.Bucket{
 			{
-				ID:"master.tryserver.chromium.linux",
-				Parent: model.ProjectKey(ctx, "chromium"),
-				Schema: CurrentBucketSchemaVersion,
+				ID:       "master.tryserver.chromium.linux",
+				Parent:   model.ProjectKey(ctx, "chromium"),
+				Schema:   CurrentBucketSchemaVersion,
 				Revision: "deadbeef",
 			},
 			{
-				ID:"master.tryserver.chromium.win",
-				Parent: model.ProjectKey(ctx, "chromium"),
-				Schema: CurrentBucketSchemaVersion,
+				ID:       "master.tryserver.chromium.win",
+				Parent:   model.ProjectKey(ctx, "chromium"),
+				Schema:   CurrentBucketSchemaVersion,
 				Revision: "deadbeef",
 			},
 			{
-				ID:"try",
-				Parent: model.ProjectKey(ctx, "chromium"),
-				Schema: CurrentBucketSchemaVersion,
+				ID:       "try",
+				Parent:   model.ProjectKey(ctx, "chromium"),
+				Schema:   CurrentBucketSchemaVersion,
 				Revision: "deadbeef",
 			},
 			{
-				ID:"try",
-				Parent: model.ProjectKey(ctx, "dart"),
-				Schema: CurrentBucketSchemaVersion,
+				ID:       "try",
+				Parent:   model.ProjectKey(ctx, "dart"),
+				Schema:   CurrentBucketSchemaVersion,
 				Revision: "deadbeef",
 			},
 			{
-				ID:"master.tryserver.v8",
-				Parent: model.ProjectKey(ctx, "v8"),
-				Schema: CurrentBucketSchemaVersion,
+				ID:       "master.tryserver.v8",
+				Parent:   model.ProjectKey(ctx, "v8"),
+				Schema:   CurrentBucketSchemaVersion,
 				Revision: "sha1:502558141dd8e90ed88de7f1bf3fa430d4128966",
 			},
 		})
@@ -667,24 +668,24 @@ func TestUpdateProject(t *testing.T) {
 		var actualBuilders []*model.Builder
 		So(datastore.GetAll(ctx, datastore.NewQuery(model.BuilderKind), &actualBuilders), ShouldBeNil)
 		So(len(actualBuilders), ShouldEqual, 2)
-		expectedBuilder1 := &pb.BuilderConfig	{
-			Name: "linux",
-			Dimensions: []string{"os:Linux", "pool:luci.chromium.try"},
-			SwarmingHost: "swarming.example.com",
+		expectedBuilder1 := &pb.BuilderConfig{
+			Name:                         "linux",
+			Dimensions:                   []string{"os:Linux", "pool:luci.chromium.try"},
+			SwarmingHost:                 "swarming.example.com",
 			TaskTemplateCanaryPercentage: &wrapperspb.UInt32Value{Value: uint32(10)},
 			Exe: &pb.Executable{
 				CipdPackage: "infra/recipe_bundle",
-				CipdVersion:  "refs/heads/main",
-				Cmd: []string{"luciexe"},
+				CipdVersion: "refs/heads/main",
+				Cmd:         []string{"luciexe"},
 			},
 		}
-		expectedBuilder2 := &pb.BuilderConfig {
-			Name: "linux",
+		expectedBuilder2 := &pb.BuilderConfig{
+			Name:       "linux",
 			Dimensions: []string{"pool:Dart.LUCI"},
 			Exe: &pb.Executable{
 				CipdPackage: "infra/recipe_bundle",
-				CipdVersion:  "refs/heads/main",
-				Cmd: []string{"luciexe"},
+				CipdVersion: "refs/heads/main",
+				Cmd:         []string{"luciexe"},
 			},
 		}
 		expectedBldrHash1, _ := computeBuilderHash(expectedBuilder1)
@@ -692,17 +693,73 @@ func TestUpdateProject(t *testing.T) {
 		So(stripBuilderProtos(actualBuilders), ShouldResembleProto, []*pb.BuilderConfig{expectedBuilder1, expectedBuilder2})
 		So(actualBuilders, ShouldResemble, []*model.Builder{
 			{
-				ID: "linux",
-				Parent: model.BucketKey(ctx, "chromium", "try"),
-				ConfigHash:expectedBldrHash1,
+				ID:         "linux",
+				Parent:     model.BucketKey(ctx, "chromium", "try"),
+				ConfigHash: expectedBldrHash1,
 			},
 			{
-				ID: "linux",
-				Parent: model.BucketKey(ctx, "dart", "try"),
+				ID:         "linux",
+				Parent:     model.BucketKey(ctx, "dart", "try"),
 				ConfigHash: expectedBldrHash2,
 			},
 		})
 
+		Convey("without existing", func() {
+			defer restoreCfgVars()
+			statExist := func() bool {
+				statKey := model.BuilderStatKey(ctx, "chromium", "try", "linux")
+				r, err := datastore.Exists(ctx, statKey)
+				So(err, ShouldBeNil)
+				return r.Any()
+			}
+			builderExist := func() bool {
+				var keys []*datastore.Key
+				bktKey := model.BucketKey(ctx, "chromium", "try")
+				err := datastore.GetAll(
+					ctx, datastore.NewQuery(model.BuilderKind).Ancestor(bktKey), &keys)
+				So(err, ShouldBeNil)
+				return len(keys) > 0
+			}
+
+			chromiumRevision = "new!"
+			Convey("bucket", func() {
+				// Delete chromium config, and verify that it's gone.
+				chromiumBuildbucketCfg = ""
+			})
+
+			Convey("builder", func() {
+				// Keep the bucket config, but remove the builder config.
+				chromiumBuildbucketCfg = `
+					buckets {
+						name: "try"
+				    }
+				`
+			})
+
+			// Report a sample build to create an entity BuilderStat.
+			bs := []*model.Build{
+				{
+					Proto: &pb.Build{
+						Builder: &pb.BuilderID{
+							Project: "chromium",
+							Bucket:  "try",
+							Builder: "linux",
+						},
+					},
+				},
+			}
+
+			So(statExist(), ShouldBeFalse)
+			So(model.UpdateBuilderStat(ctx, bs, testclock.TestTimeUTC), ShouldBeNil)
+			So(statExist(), ShouldBeTrue)
+
+			// Update and verify that both builder and stat entities are gone.
+			So(builderExist(), ShouldBeTrue)
+			So(UpdateProjectCfg(ctx), ShouldBeNil)
+			So(builderExist(), ShouldBeFalse)
+			So(statExist(), ShouldBeFalse)
+		})
+		return
 		Convey("with existing", func() {
 			defer restoreCfgVars()
 
@@ -752,7 +809,7 @@ func TestUpdateProject(t *testing.T) {
 				{
 					Name: "try",
 					Swarming: &pb.Swarming{
-						Builders: []*pb.BuilderConfig{},
+						Builders:                     []*pb.BuilderConfig{},
 						TaskTemplateCanaryPercentage: &wrapperspb.UInt32Value{Value: uint32(10)},
 					},
 				},
@@ -765,27 +822,27 @@ func TestUpdateProject(t *testing.T) {
 			})
 			So(actualBkts, ShouldResemble, []*model.Bucket{
 				{
-					ID:"master.tryserver.chromium.linux",
-					Parent: model.ProjectKey(ctx, "chromium"),
-					Schema: CurrentBucketSchemaVersion,
+					ID:       "master.tryserver.chromium.linux",
+					Parent:   model.ProjectKey(ctx, "chromium"),
+					Schema:   CurrentBucketSchemaVersion,
 					Revision: "new!",
 				},
 				{
-					ID:"master.tryserver.chromium.mac",
-					Parent: model.ProjectKey(ctx, "chromium"),
-					Schema: CurrentBucketSchemaVersion,
+					ID:       "master.tryserver.chromium.mac",
+					Parent:   model.ProjectKey(ctx, "chromium"),
+					Schema:   CurrentBucketSchemaVersion,
 					Revision: "new!",
 				},
 				{
-					ID:"try",
-					Parent: model.ProjectKey(ctx, "chromium"),
-					Schema: CurrentBucketSchemaVersion,
+					ID:       "try",
+					Parent:   model.ProjectKey(ctx, "chromium"),
+					Schema:   CurrentBucketSchemaVersion,
 					Revision: "new!",
 				},
 				{
-					ID:"try",
-					Parent: model.ProjectKey(ctx, "dart"),
-					Schema: CurrentBucketSchemaVersion,
+					ID:       "try",
+					Parent:   model.ProjectKey(ctx, "dart"),
+					Schema:   CurrentBucketSchemaVersion,
 					Revision: "deadbeef",
 				},
 			})
@@ -793,24 +850,24 @@ func TestUpdateProject(t *testing.T) {
 			var actualBuilders []*model.Builder
 			So(datastore.GetAll(ctx, datastore.NewQuery(model.BuilderKind), &actualBuilders), ShouldBeNil)
 			So(len(actualBuilders), ShouldEqual, 2)
-			expectedBuilder1 := &pb.BuilderConfig	{
-				Name: "linux",
-				Dimensions: []string{"os:Linux", "pool:luci.chromium.try"},
-				SwarmingHost: "swarming.updated.example.com",
+			expectedBuilder1 := &pb.BuilderConfig{
+				Name:                         "linux",
+				Dimensions:                   []string{"os:Linux", "pool:luci.chromium.try"},
+				SwarmingHost:                 "swarming.updated.example.com",
 				TaskTemplateCanaryPercentage: &wrapperspb.UInt32Value{Value: uint32(10)},
 				Exe: &pb.Executable{
 					CipdPackage: "infra/recipe_bundle",
-					CipdVersion:  "refs/heads/main",
-					Cmd: []string{"luciexe"},
+					CipdVersion: "refs/heads/main",
+					Cmd:         []string{"luciexe"},
 				},
 			}
-			expectedBuilder2 := &pb.BuilderConfig {
-				Name: "linux",
+			expectedBuilder2 := &pb.BuilderConfig{
+				Name:       "linux",
 				Dimensions: []string{"pool:Dart.LUCI"},
 				Exe: &pb.Executable{
 					CipdPackage: "infra/recipe_bundle",
-					CipdVersion:  "refs/heads/main",
-					Cmd: []string{"luciexe"},
+					CipdVersion: "refs/heads/main",
+					Cmd:         []string{"luciexe"},
 				},
 			}
 			expectedBldrHash1, _ := computeBuilderHash(expectedBuilder1)
@@ -818,13 +875,13 @@ func TestUpdateProject(t *testing.T) {
 			So(stripBuilderProtos(actualBuilders), ShouldResembleProto, []*pb.BuilderConfig{expectedBuilder1, expectedBuilder2})
 			So(actualBuilders, ShouldResemble, []*model.Builder{
 				{
-					ID: "linux",
-					Parent: model.BucketKey(ctx, "chromium", "try"),
-					ConfigHash:expectedBldrHash1,
+					ID:         "linux",
+					Parent:     model.BucketKey(ctx, "chromium", "try"),
+					ConfigHash: expectedBldrHash1,
 				},
 				{
-					ID: "linux",
-					Parent: model.BucketKey(ctx, "dart", "try"),
+					ID:         "linux",
+					Parent:     model.BucketKey(ctx, "dart", "try"),
 					ConfigHash: expectedBldrHash2,
 				},
 			})
@@ -857,9 +914,9 @@ func TestUpdateProject(t *testing.T) {
 			})
 			So(actualBkts, ShouldResemble, []*model.Bucket{
 				{
-					ID:"try",
-					Parent: model.ProjectKey(ctx, "dart"),
-					Schema: CurrentBucketSchemaVersion,
+					ID:       "try",
+					Parent:   model.ProjectKey(ctx, "dart"),
+					Schema:   CurrentBucketSchemaVersion,
 					Revision: "deadbeef",
 				},
 			})
@@ -867,21 +924,21 @@ func TestUpdateProject(t *testing.T) {
 			var actualBuilders []*model.Builder
 			So(datastore.GetAll(ctx, datastore.NewQuery(model.BuilderKind), &actualBuilders), ShouldBeNil)
 			So(len(actualBuilders), ShouldEqual, 1)
-			dartBuilder := &pb.BuilderConfig {
-				Name: "linux",
+			dartBuilder := &pb.BuilderConfig{
+				Name:       "linux",
 				Dimensions: []string{"pool:Dart.LUCI"},
 				Exe: &pb.Executable{
 					CipdPackage: "infra/recipe_bundle",
-					CipdVersion:  "refs/heads/main",
-					Cmd: []string{"luciexe"},
+					CipdVersion: "refs/heads/main",
+					Cmd:         []string{"luciexe"},
 				},
 			}
 			dartBuilderHash, _ := computeBuilderHash(dartBuilder)
 			So(stripBuilderProtos(actualBuilders), ShouldResembleProto, []*pb.BuilderConfig{dartBuilder})
 			So(actualBuilders, ShouldResemble, []*model.Builder{
 				{
-					ID: "linux",
-					Parent: model.BucketKey(ctx, "dart", "try"),
+					ID:         "linux",
+					Parent:     model.BucketKey(ctx, "dart", "try"),
 					ConfigHash: dartBuilderHash,
 				},
 			})
@@ -914,9 +971,9 @@ func TestUpdateProject(t *testing.T) {
 			})
 			So(actualBkts, ShouldResemble, []*model.Bucket{
 				{
-					ID:"try",
-					Parent: model.ProjectKey(ctx, "dart"),
-					Schema: CurrentBucketSchemaVersion,
+					ID:       "try",
+					Parent:   model.ProjectKey(ctx, "dart"),
+					Schema:   CurrentBucketSchemaVersion,
 					Revision: "deadbeef",
 				},
 			})
@@ -924,21 +981,21 @@ func TestUpdateProject(t *testing.T) {
 			var actualBuilders []*model.Builder
 			So(datastore.GetAll(ctx, datastore.NewQuery(model.BuilderKind), &actualBuilders), ShouldBeNil)
 			So(len(actualBuilders), ShouldEqual, 1)
-			dartBuilder := &pb.BuilderConfig {
-				Name: "linux",
+			dartBuilder := &pb.BuilderConfig{
+				Name:       "linux",
 				Dimensions: []string{"pool:Dart.LUCI"},
 				Exe: &pb.Executable{
 					CipdPackage: "infra/recipe_bundle",
-					CipdVersion:  "refs/heads/main",
-					Cmd: []string{"luciexe"},
+					CipdVersion: "refs/heads/main",
+					Cmd:         []string{"luciexe"},
 				},
 			}
 			dartBuilderHash, _ := computeBuilderHash(dartBuilder)
 			So(stripBuilderProtos(actualBuilders), ShouldResembleProto, []*pb.BuilderConfig{dartBuilder})
 			So(actualBuilders, ShouldResemble, []*model.Builder{
 				{
-					ID: "linux",
-					Parent: model.BucketKey(ctx, "dart", "try"),
+					ID:         "linux",
+					Parent:     model.BucketKey(ctx, "dart", "try"),
 					ConfigHash: dartBuilderHash,
 				},
 			})
