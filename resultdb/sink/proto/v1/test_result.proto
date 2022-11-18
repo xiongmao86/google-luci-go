@@ -67,6 +67,14 @@ message TestResult {
 
   // Equivalent of luci.resultdb.v1.TestResult.failure_reason.
   luci.resultdb.v1.FailureReason failure_reason = 12;
+
+  // Equivalent of luci.resultdb.v1.TestResult.variant.
+  // The variant here is per test case in addition to the BaseVariant per suite
+  // passed via command line args. The BaseVariant is preferred if the variant
+  // is shared aross all test cases within the suite.
+  // If there are duplicate keys, the variant value given here always overwrite
+  // the one in BaseVariant.
+  luci.resultdb.v1.Variant variant = 13;
 }
 
 // A local equivalent of luci.resultdb.Artifact message
