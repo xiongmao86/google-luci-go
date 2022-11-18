@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63223791_21d03eef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-18T06:06:39Z",
+      "side": 1,
+      "message": "When there\u0027s an update:\nMenu Icon: https://screenshot.googleplex.com/AbgRy9QfmZLwSbR\nExpanded Menu: https://screenshot.googleplex.com/5qvXA6c3XCxAm6V\n\nWhen there\u0027s no update:\nhttps://screenshot.googleplex.com/3TNHc7FNxHvrqgZ",
+      "revId": "df3a703a7283853bf9d3fea03380e737442f1938",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
