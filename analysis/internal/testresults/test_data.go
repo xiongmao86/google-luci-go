@@ -27,7 +27,9 @@ import (
 
 // June 17th, 2022 is a Friday. The preceding 5 * 24 weekday hour
 // are as follows:
-//             Inclusive              - Exclusive
+//
+//	Inclusive              - Exclusive
+//
 // Interval 0: (-1 day) Thursday 8am  - (now)    Friday 8am
 // Interval 1: (-2 day) Wednesday 8am - (-1 day) Thursday 8am
 // Interval 2: (-3 day) Tuesday 8am   - (-2 day) Wednesday 8am
@@ -57,9 +59,10 @@ func CreateQueryFailureRateTestData(ctx context.Context) error {
 			var changelists []Changelist
 			for _, clNum := range changeListNumber {
 				changelists = append(changelists, Changelist{
-					Host:     "mygerrit",
-					Change:   clNum,
-					Patchset: 5,
+					Host:      "mygerrit",
+					Change:    clNum,
+					Patchset:  5,
+					OwnerKind: pb.ChangelistOwnerKind_USER,
 				})
 			}
 			baseTestResult = baseTestResult.WithChangelists(changelists)
@@ -314,9 +317,10 @@ func QueryFailureRateSampleResponse() *pb.QueryTestVariantFailureRateResponse {
 func expectedPBChangelist(change int64) []*pb.Changelist {
 	return []*pb.Changelist{
 		{
-			Host:     "mygerrit-review.googlesource.com",
-			Change:   change,
-			Patchset: 5,
+			Host:      "mygerrit-review.googlesource.com",
+			Change:    change,
+			Patchset:  5,
+			OwnerKind: pb.ChangelistOwnerKind_USER,
 		},
 	}
 }
