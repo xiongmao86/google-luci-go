@@ -73,7 +73,9 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 	Convey("UpdateAnalysisProgress Culprit Verification", t, func() {
 		// Setup the models
 		// Set up suspects
-		analysis := &model.CompileFailureAnalysis{}
+		analysis := &model.CompileFailureAnalysis{
+			Id: 1234,
+		}
 		So(datastore.Put(c, analysis), ShouldBeNil)
 		datastore.GetTestable(c).CatchupIndexes()
 
