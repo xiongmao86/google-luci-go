@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8651bcf0_2129bcd0",
+        "filename": "analysis/internal/ingestion/join/build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-21T02:52:49Z",
+      "side": 1,
+      "message": "Maybe some warning about what not to do with the resulting info?",
+      "revId": "2d0690dae7488f8835d524b7febf98801c349741",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
