@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12422aee_c9a09e79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-21T02:41:08Z",
+      "side": 1,
+      "message": "Demo at: https://mwarton-dot-luci-milo-dev.appspot.com/ui/inv/build-8821444694701776513/invocation-details",
+      "revId": "c28bcd6bcd7be29c69df1cca72697f42bdf02480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
