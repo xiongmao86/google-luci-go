@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f0b2504_41fb73a0",
+        "filename": "bisection/proto/gofindit.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-21T23:25:25Z",
+      "side": 1,
+      "message": "Maybe specify this includes ending due to an error?",
+      "revId": "7d3b49eecf5057274b7bf36ba90f49829aeb9e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
