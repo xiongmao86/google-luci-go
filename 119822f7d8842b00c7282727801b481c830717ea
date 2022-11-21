@@ -130,6 +130,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fac8eef8_5a86c748",
+        "filename": "bisection/server/gofindit_bot_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-21T23:08:08Z",
+      "side": 1,
+      "message": "Task queue for culprit revert actions has been added.",
+      "parentUuid": "19824520_90da28fc",
+      "revId": "119822f7d8842b00c7282727801b481c830717ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4cdd826_15adf35d",
