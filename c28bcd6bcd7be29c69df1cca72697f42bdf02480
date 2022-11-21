@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c97e2cd_75c6a1f1",
+        "filename": "milo/ui/src/pages/invocation_page/invocation_details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-21T20:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58af3537_74aab8ee",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "c28bcd6bcd7be29c69df1cca72697f42bdf02480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fdde094_0c6d5808",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-21T05:08:13Z",
       "side": 1,
       "message": "Instead of fetching the invocations here, you can add a computed property InvocationState.includedInvocations that fetches all the invocations.\nExample: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/ui/src/context/invocation_state.ts;l\u003d176\n\nThe benefit is that\n1. we no longer need to mutate the state manually,\n2. separate the query logic and the rendering logic.\n3. error handling will be easier since it will be synced (so you can use `reportRenderingError` to propagate all errors).",
+      "range": {
+        "startLine": 109,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 81
+      },
+      "revId": "c28bcd6bcd7be29c69df1cca72697f42bdf02480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f50abcbf_3e5c2df0",
+        "filename": "milo/ui/src/pages/invocation_page/invocation_details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-21T20:53:37Z",
+      "side": 1,
+      "message": "As discussed offline, I will leave as is for now.",
+      "parentUuid": "2fdde094_0c6d5808",
       "range": {
         "startLine": 109,
         "startChar": 12,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ffdbb78_fe817053",
+        "filename": "milo/ui/src/pages/invocation_page/invocation_details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-21T20:53:37Z",
+      "side": 1,
+      "message": "Not really, it\u0027s just to batch updates if multiple network responses are available at the same time.",
+      "parentUuid": "e8c82c7e_b7a73df8",
+      "range": {
+        "startLine": 112,
+        "startChar": 14,
+        "endLine": 115,
+        "endChar": 15
+      },
+      "revId": "c28bcd6bcd7be29c69df1cca72697f42bdf02480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "227e2abe_ca150850",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-11-21T05:08:13Z",
       "side": 1,
       "message": "You can change the base element to `MiloBaseElement`.\nIt will come with `this.addDisposer` method.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 3
+      },
+      "revId": "c28bcd6bcd7be29c69df1cca72697f42bdf02480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "634273f4_63065557",
+        "filename": "milo/ui/src/pages/invocation_page/invocation_details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-21T20:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "227e2abe_ca150850",
       "range": {
         "startLine": 134,
         "startChar": 0,

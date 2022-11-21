@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "136713c4_4fef098a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-21T20:53:37Z",
+      "side": 1,
+      "message": "I have split the component in two, but now the component will not update after the first render.  Any ideas what is going wrong in lit element\u0027s render -\u003e update property -\u003e render child process?\n\nDemo updated",
+      "revId": "436eb829ffd078dc8aeebf780e6acc4d42a36a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
