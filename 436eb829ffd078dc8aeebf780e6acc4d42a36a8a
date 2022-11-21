@@ -16,6 +16,69 @@
       "message": "I have split the component in two, but now the component will not update after the first render.  Any ideas what is going wrong in lit element\u0027s render -\u003e update property -\u003e render child process?\n\nDemo updated",
       "revId": "436eb829ffd078dc8aeebf780e6acc4d42a36a8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b140829_b17d3714",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-21T22:32:40Z",
+      "side": 1,
+      "message": "LGTM assuming that the timeline component reacts to updates properly.",
+      "revId": "436eb829ffd078dc8aeebf780e6acc4d42a36a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb59ec7c_898c2f1a",
+        "filename": "milo/ui/src/components/timeline.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-21T22:32:40Z",
+      "side": 1,
+      "message": "does this component react to updates properly?\nI turned on `useDefineForClassFields` [1]. Thought this would break lit-element properties marked with @property().\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/ui/tsconfig.json;l\u003d85",
+      "range": {
+        "startLine": 69,
+        "startChar": 30,
+        "endLine": 69,
+        "endChar": 40
+      },
+      "revId": "436eb829ffd078dc8aeebf780e6acc4d42a36a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2870688a_65aef8c9",
+        "filename": "milo/ui/src/components/timeline.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-21T22:32:40Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 29
+      },
+      "revId": "436eb829ffd078dc8aeebf780e6acc4d42a36a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
