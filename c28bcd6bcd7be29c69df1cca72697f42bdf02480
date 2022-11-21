@@ -16,6 +16,190 @@
       "message": "Demo at: https://mwarton-dot-luci-milo-dev.appspot.com/ui/inv/build-8821444694701776513/invocation-details",
       "revId": "c28bcd6bcd7be29c69df1cca72697f42bdf02480",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58af3537_74aab8ee",
+        "filename": "milo/ui/src/pages/invocation_page/invocation_details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-21T05:08:13Z",
+      "side": 1,
+      "message": "nit: inv\nand same applies to other variable names below.",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 10
+      },
+      "revId": "c28bcd6bcd7be29c69df1cca72697f42bdf02480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fdde094_0c6d5808",
+        "filename": "milo/ui/src/pages/invocation_page/invocation_details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-21T05:08:13Z",
+      "side": 1,
+      "message": "Instead of fetching the invocations here, you can add a computed property InvocationState.includedInvocations that fetches all the invocations.\nExample: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/ui/src/context/invocation_state.ts;l\u003d176\n\nThe benefit is that\n1. we no longer need to mutate the state manually,\n2. separate the query logic and the rendering logic.\n3. error handling will be easier since it will be synced (so you can use `reportRenderingError` to propagate all errors).",
+      "range": {
+        "startLine": 109,
+        "startChar": 12,
+        "endLine": 109,
+        "endChar": 81
+      },
+      "revId": "c28bcd6bcd7be29c69df1cca72697f42bdf02480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c82c7e_b7a73df8",
+        "filename": "milo/ui/src/pages/invocation_page/invocation_details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-21T05:08:13Z",
+      "side": 1,
+      "message": "Is this to prevent frequent refresh?\nYou can add a delay option to autorun.\nIt\u0027s not exactly the same but should be pretty close.\n\nautorun(\n  () \u003d\u003e {\n    // something expensive\n  },\n  {delay: 100ms},\n)",
+      "range": {
+        "startLine": 112,
+        "startChar": 14,
+        "endLine": 115,
+        "endChar": 15
+      },
+      "revId": "c28bcd6bcd7be29c69df1cca72697f42bdf02480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "227e2abe_ca150850",
+        "filename": "milo/ui/src/pages/invocation_page/invocation_details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-21T05:08:13Z",
+      "side": 1,
+      "message": "You can change the base element to `MiloBaseElement`.\nIt will come with `this.addDisposer` method.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 3
+      },
+      "revId": "c28bcd6bcd7be29c69df1cca72697f42bdf02480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a37f5ab_a8c9d875",
+        "filename": "milo/ui/src/pages/invocation_page/invocation_details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-21T05:08:13Z",
+      "side": 1,
+      "message": "there\u0027s a lot going on in this method.\nMaybe split this into a separate component?",
+      "range": {
+        "startLine": 202,
+        "startChar": 10,
+        "endLine": 202,
+        "endChar": 24
+      },
+      "revId": "c28bcd6bcd7be29c69df1cca72697f42bdf02480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6298a7ef_16ee3ca4",
+        "filename": "milo/ui/src/pages/invocation_page/invocation_details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-21T05:08:13Z",
+      "side": 1,
+      "message": "nit: inv",
+      "range": {
+        "startLine": 422,
+        "startChar": 28,
+        "endLine": 422,
+        "endChar": 32
+      },
+      "revId": "c28bcd6bcd7be29c69df1cca72697f42bdf02480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aa98406_e08bde53",
+        "filename": "milo/ui/src/pages/invocation_page/invocation_details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-21T05:08:13Z",
+      "side": 1,
+      "message": "nit: invocation",
+      "range": {
+        "startLine": 478,
+        "startChar": 46,
+        "endLine": 478,
+        "endChar": 50
+      },
+      "revId": "c28bcd6bcd7be29c69df1cca72697f42bdf02480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b7a561a_40bad0f1",
+        "filename": "milo/ui/src/pages/invocation_page/invocation_details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-21T05:08:13Z",
+      "side": 1,
+      "message": "nit: ChildInv?",
+      "range": {
+        "startLine": 480,
+        "startChar": 17,
+        "endLine": 480,
+        "endChar": 21
+      },
+      "revId": "c28bcd6bcd7be29c69df1cca72697f42bdf02480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
