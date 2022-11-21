@@ -284,6 +284,26 @@ func validateDimensions(dims []*pb.RequestedDimension) error {
 	return nil
 }
 
+func validateBackendTarget(target string) error {
+	if target == "" {
+		return errors.Reason("backend task target was nil").Err()
+	}
+	return nil
+}
+
+func validateInfraBackend(ctx context.Context, ib *pb.BuildInfra_Backend) error {
+	var err error
+	if ctx.Value("hasBackendConfigured") != true {
+		return err
+	}
+	switch {
+	case teeErr(validateBackendTarget(ib.GetTask().Id.Target), &err) != nil:
+		return err
+	default:
+		return nil
+	}
+}
+
 func validateInfraSwarming(is *pb.BuildInfra_Swarming) error {
 	var err error
 	switch {
@@ -333,7 +353,7 @@ func validateInfra(ctx context.Context, infra *pb.BuildInfra) error {
 		return errors.Annotate(err, "logdog").Err()
 	case teeErr(validateInfraResultDB(infra.GetResultdb()), &err) != nil:
 		return errors.Annotate(err, "resultdb").Err()
-	case infra.GetBackend() != nil:
+	case teeErr(validateInfraBackend(ctx, infra.GetBackend()), &err) != nil:
 		return errors.Reason("backend: should not be specified").Err()
 	default:
 		return nil
@@ -528,7 +548,7 @@ func (bc *buildCreator) createBuilds(ctx context.Context) ([]*model.Build, error
 		}
 	}
 
-	// This parallel work isn't combined with the above parallel work to ensure build entities and Swarming
+	// This parallel work isn't combined with the above parallel work to ensure build entities and Swarming (or Backend)
 	// task creation tasks are only created if everything else has succeeded (since everything can't be done
 	// in one transaction).
 	_ = parallel.WorkPool(min(64, len(validBlds)), func(work chan<- func() error) {
@@ -584,12 +604,19 @@ func (bc *buildCreator) createBuilds(ctx context.Context) ([]*model.Build, error
 					case err != datastore.ErrNoSuchEntity:
 						return errors.Annotate(err, "failed to fetch build: %d", b.ID).Err()
 					}
-
 					if err := datastore.Put(ctx, toPut...); err != nil {
 						return errors.Annotate(err, "failed to store build: %d", b.ID).Err()
 					}
-
 					if !bc.dynamicBuckets.Has(bucket) && cfg == nil {
+						return nil
+					}
+					// If there is a backend set, lets use it and not use swarming!
+					if cfg.GetBackend() != nil {
+						if err := tasks.CreateBackendBuildTask(ctx, &taskdefs.CreateBackendBuildTask{
+							BuildId: b.ID,
+						}); err != nil {
+							return errors.Annotate(err, "failed to enqueue CreateBackendTask").Err()
+						}
 						return nil
 					}
 
@@ -707,15 +734,20 @@ func (*Builds) CreateBuild(ctx context.Context, req *pb.CreateBuildRequest) (*pb
 	}
 	wellKnownExperiments := protoutil.WellKnownExperiments(globalCfg)
 
-	m, err := validateCreateBuildRequest(ctx, wellKnownExperiments, req)
-	if err != nil {
-		return nil, appstatus.BadRequest(err)
-	}
-
 	// Bucket -> Builder -> *pb.BuilderConfig.
 	cfgs, dynamicBuckets, err := fetchBuilderConfigs(ctx, []*pb.BuilderID{req.Build.Builder})
 	if err != nil {
 		return nil, errors.Annotate(err, "error fetching builder config").Err()
+	}
+
+	bucket := fmt.Sprintf("%s/%s", req.Build.Builder.Project, req.Build.Builder.Bucket)
+	cfg := cfgs[bucket][req.Build.Builder.Builder]
+	hasBackendConfigured := cfg.GetBackend() != nil
+	ctx = context.WithValue(ctx, "hasBackendConfigured", hasBackendConfigured)
+
+	m, err := validateCreateBuildRequest(ctx, wellKnownExperiments, req)
+	if err != nil {
+		return nil, appstatus.BadRequest(err)
 	}
 
 	bld := &model.Build{
