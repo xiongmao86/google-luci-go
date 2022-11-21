@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d015edbd_9bcd6f84",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-21T15:46:23Z",
+      "side": 1,
+      "message": "whoops. forgot to populate this function. will do it in patch 2",
+      "range": {
+        "startLine": 288,
+        "startChar": 1,
+        "endLine": 288,
+        "endChar": 11
+      },
+      "revId": "fd298a5ed462ed239886f40cd34ace80f9805aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
