@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18d5d0d1_968631c4",
+        "filename": "milo/ui/src/components/timeline.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-22T00:05:43Z",
+      "side": 1,
+      "message": "For a quick fix, you can use `static get properties()` to declare those properties instead.\nhttps://lit.dev/docs/v1/components/properties/#declare\n\nSo you can keep LitElement and all the update logic intact.",
+      "parentUuid": "bb59ec7c_898c2f1a",
+      "range": {
+        "startLine": 69,
+        "startChar": 30,
+        "endLine": 69,
+        "endChar": 40
+      },
+      "revId": "436eb829ffd078dc8aeebf780e6acc4d42a36a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2870688a_65aef8c9",
         "filename": "milo/ui/src/components/timeline.ts",
         "patchSetId": 2
