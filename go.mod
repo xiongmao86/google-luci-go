@@ -21,7 +21,7 @@ require (
 	github.com/Microsoft/go-winio v0.6.0
 	github.com/alecthomas/participle/v2 v2.0.0-alpha7
 	github.com/alicebob/miniredis/v2 v2.23.0
-	github.com/bazelbuild/buildtools v0.0.0-20220510163207-df8cabe96863
+	github.com/bazelbuild/buildtools v0.0.0-20221004120235-7186f635531b
 	github.com/bazelbuild/remote-apis v0.0.0-20220510175640-3b4b64021035
 	github.com/bazelbuild/remote-apis-sdks v0.0.0-20220518145948-4b34b65cbf91
 	github.com/danjacques/gofslock v0.0.0-20220131014315-6e321f4509c8
@@ -51,6 +51,7 @@ require (
 	github.com/sergi/go-diff v1.2.0
 	github.com/smartystreets/assertions v1.13.0
 	github.com/smartystreets/goconvey v1.7.2
+	github.com/stretchr/testify v1.7.0
 	github.com/yosuke-furukawa/json5 v0.1.1
 	go.opencensus.io v0.23.0
 	go.starlark.net v0.0.0-20221010140840-6bf6f0955179
@@ -82,6 +83,7 @@ require (
 	github.com/cespare/xxhash/v2 v2.1.2 // indirect
 	github.com/cncf/udpa/go v0.0.0-20220112060539-c52dc94e7fbe // indirect
 	github.com/cncf/xds/go v0.0.0-20220520190051-1e77728a1eaa // indirect
+	github.com/davecgh/go-spew v1.1.1 // indirect
 	github.com/dgraph-io/ristretto v0.1.0 // indirect
 	github.com/envoyproxy/go-control-plane v0.10.2-0.20220325020618-49ff273808a1 // indirect
 	github.com/gogo/protobuf v1.3.2 // indirect
@@ -113,4 +115,5 @@ require (
 	golang.org/x/mod v0.6.0-dev.0.20220419223038-86c51ed26bb4 // indirect
 	golang.org/x/text v0.3.7 // indirect
 	golang.org/x/xerrors v0.0.0-20220907171357-04be3eba64a2 // indirect
+	gopkg.in/yaml.v3 v3.0.0-20200313102051-9f266ea9e77c // indirect
 )
