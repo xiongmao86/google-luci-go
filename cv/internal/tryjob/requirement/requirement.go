@@ -546,15 +546,26 @@ func getIncludablesAndTriggeredBy(builders []*cfgpb.Verifiers_Tryjob_Builder) (i
 
 // Compute computes the Tryjob Requirement to verify the run.
 func Compute(ctx context.Context, in Input) (*ComputationResult, error) {
+	if btoi(in.RunOptions.GetSkipTryjobs())+
+		btoi(len(in.RunOptions.GetIncludedTryjobs()) > 0)+
+		btoi(len(in.RunOptions.GetOverriddenTryjobs()) > 0) > 1 {
+		// Only one of the three conditions can be true
+		return &ComputationResult{
+			ComputationFailure: &incompatibleTryjobOptions{
+				skipTryjobs:          in.RunOptions.GetSkipTryjobs(),
+				hasIncludedTryjobs:   len(in.RunOptions.GetIncludedTryjobs()) > 0,
+				hasOverriddenTryjobs: len(in.RunOptions.GetOverriddenTryjobs()) > 0,
+			},
+		}, nil
+	}
+
 	ret := &ComputationResult{Requirement: &tryjob.Requirement{
 		RetryConfig: in.ConfigGroup.GetVerifiers().GetTryjob().GetRetryConfig(),
 	}}
 	explicitlyIncluded := stringset.New(0)
-	switch in.RunMode {
-	case run.NewPatchsetRun:
+	if in.RunMode != run.NewPatchsetRun {
 		// Ignore tryjobs included by the cq-include-trybots: footer , these are
 		// intended for CQ-vote runs.
-	default:
 		var compFail ComputationFailure
 		explicitlyIncluded, compFail = getIncludedTryjobs(in.RunOptions.GetIncludedTryjobs())
 		if compFail != nil {
@@ -644,4 +655,11 @@ func min(a, b int) int {
 		return a
 	}
 	return b
+}
+
+func btoi(b bool) int8 {
+	if b {
+		return 1
+	}
+	return 0
 }

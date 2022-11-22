@@ -83,3 +83,26 @@ func (bni *buildersNotDirectlyIncludable) Reason() string {
 		return fmt.Sprintf("the following builders are included but cannot be triggered directly by CV:\n - %s", strings.Join(bni.Builders, "\n - "))
 	}
 }
+
+// incompatibleTryjobOptions is a computation failure where multiple Tryjob
+// options have been provided but they are not compatible with each other.
+type incompatibleTryjobOptions struct {
+	skipTryjobs          bool
+	hasIncludedTryjobs   bool
+	hasOverriddenTryjobs bool
+}
+
+func (ito *incompatibleTryjobOptions) Reason() string {
+	switch {
+	case ito.skipTryjobs && ito.hasIncludedTryjobs && ito.hasOverriddenTryjobs:
+		return "`No-Try`, `Cq-Include-Trybots` and `Override-Tryjobs-For-Automation` are all specified. Only one is allowed."
+	case ito.skipTryjobs && ito.hasIncludedTryjobs:
+		return "Both `No-Try` and `Cq-Include-Trybots` are specified. Only one is allowed."
+	case ito.skipTryjobs && ito.hasOverriddenTryjobs:
+		return "Both `No-Try` and `Override-Tryjobs-For-Automation` are specified. Only one is allowed."
+	case ito.hasIncludedTryjobs && ito.hasOverriddenTryjobs:
+		return "Both `Cq-Include-Trybots` and `Override-Tryjobs-For-Automation` are specified. Only one is allowed."
+	default:
+		panic(fmt.Errorf("impossible"))
+	}
+}
