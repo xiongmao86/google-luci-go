@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58069214_679a3294",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-22T21:47:49Z",
+      "side": 1,
+      "message": "Since you\u0027ve set task.Id.Target as required, you don\u0027t need to check the existence of target.\n\nI think you may want to validate if target has the expected format (like \"swarming://chromium-swarm\") though.",
+      "range": {
+        "startLine": 296,
+        "startChar": 1,
+        "endLine": 297,
+        "endChar": 53
+      },
+      "revId": "7d38e539404df972487b0f3b0c419be3865c832e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22dd3ca0_5ff89f0c",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-22T21:47:49Z",
+      "side": 1,
+      "message": "Nit: looks like below lines are all for setting swarming. So let\u0027s return here so we don\u0027t need the else and save the indentation.",
+      "revId": "7d38e539404df972487b0f3b0c419be3865c832e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
