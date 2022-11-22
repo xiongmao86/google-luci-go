@@ -16,6 +16,57 @@
       "message": "This CL adds `CulpritVerificationResult` to the `Culprit` proto message. A separate CL will be made for the UI changes to display it in the analysis details page.",
       "revId": "757aa19e4f42b70345a7cd59ddf51fb65ff3e25d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025cdc18_c4380212",
+        "filename": "bisection/proto/gofindit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-22T05:07:40Z",
+      "side": 1,
+      "message": "If the Culprit is here, it means it already passed the verification, so status should always be \"VERIFIED\".\n\nOr are you planning to use it for suspects too?",
+      "revId": "757aa19e4f42b70345a7cd59ddf51fb65ff3e25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dde1011_64bd29e5",
+        "filename": "bisection/server/gofindit_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-22T05:07:40Z",
+      "side": 1,
+      "message": "This means the culprits have been verified",
+      "revId": "757aa19e4f42b70345a7cd59ddf51fb65ff3e25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2734201_a61e45c4",
+        "filename": "bisection/server/gofindit_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-22T05:07:40Z",
+      "side": 1,
+      "message": "This if block and the one above it is very similar, can we have a helper function for them?",
+      "revId": "757aa19e4f42b70345a7cd59ddf51fb65ff3e25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
