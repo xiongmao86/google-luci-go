@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a6dcbd4_ac52ed2b",
+        "filename": "bisection/proto/gofindit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-22T06:10:44Z",
+      "side": 1,
+      "message": "Renamed `CulprotVerificationResult` to `SuspectVerificationDetails`.",
+      "parentUuid": "8a1be0f3_094568d4",
+      "revId": "757aa19e4f42b70345a7cd59ddf51fb65ff3e25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dde1011_64bd29e5",
