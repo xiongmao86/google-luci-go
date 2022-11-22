@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8a1be0f3_094568d4",
+        "filename": "bisection/proto/gofindit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-22T05:55:47Z",
+      "side": 1,
+      "message": "Then perhaps we should rename it to VerificationResult? Or maybe \"VerificationDetails\", since it also contains the runs?",
+      "parentUuid": "2ad17654_34b44740",
+      "revId": "757aa19e4f42b70345a7cd59ddf51fb65ff3e25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9dde1011_64bd29e5",
         "filename": "bisection/server/gofindit_server.go",
         "patchSetId": 1
