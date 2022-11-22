@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc906af7_83f5c43f",
+        "filename": "cv/internal/configs/prjcfg/loader_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-22T21:28:34Z",
+      "side": 1,
+      "message": "Used by functions in refresh.go only, but I decided to make this public as schemaVersion is mentioned in the field descriptions of some structs in store.go as part of the protocol.",
+      "range": {
+        "startLine": 71,
+        "startChar": 20,
+        "endLine": 71,
+        "endChar": 33
+      },
+      "revId": "d471a5b6a200ebab5670e326f20c6734d9fd6ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacbed07_d0b10d86",
+        "filename": "cv/internal/configs/prjcfg/refresh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-22T21:28:34Z",
+      "side": 1,
+      "message": "Used by functions in refresh.go only, but I decided to make this public as ComputeHash is mentioned in the field descriptions of some structs in store.go as part of the protocol.",
+      "range": {
+        "startLine": 70,
+        "startChar": 14,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "d471a5b6a200ebab5670e326f20c6734d9fd6ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f985bd41_a240b1f1",
+        "filename": "cv/internal/configs/prjcfg/refresh.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-22T21:28:34Z",
+      "side": 1,
+      "message": "This is the exact copy of putConfigGroups(), but moved from store.go to refresh.go",
+      "range": {
+        "startLine": 234,
+        "startChar": 1,
+        "endLine": 238,
+        "endChar": 90
+      },
+      "revId": "d471a5b6a200ebab5670e326f20c6734d9fd6ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
