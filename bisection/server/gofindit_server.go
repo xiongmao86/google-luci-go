@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/bisection/util/datastoreutil"
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/pagination"
 	"go.chromium.org/luci/common/pagination/dscursor"
@@ -196,6 +197,13 @@ func GetAnalysisResult(c context.Context, analysis *model.CompileFailureAnalysis
 			ReviewTitle: suspect.ReviewTitle,
 		}
 
+		// Add culprit verification details
+		verificationResult, err := constructCulpritVerificationResult(c, suspect)
+		if err != nil {
+			return nil, err
+		}
+		pbCulprit.VerificationResult = verificationResult
+
 		// Add culprit action for creating/auto-committing a revert
 		if suspect.IsRevertCreated {
 			culpritAction := &pb.CulpritAction{
@@ -221,6 +229,60 @@ func GetAnalysisResult(c context.Context, analysis *model.CompileFailureAnalysis
 	//     * commenting on culprit CLs
 	//     * commenting on manually created revert CLs
 	//     * commenting on related bugs
+
+	return result, nil
+}
+
+// constructSingleRerun constructs a pb.SingleRerun using the details from the
+// rerun build and latest single rerun
+func constructSingleRerun(c context.Context, rerunBBID int64) (*pb.SingleRerun, error) {
+	rerunBuild := &model.CompileRerunBuild{
+		Id: rerunBBID,
+	}
+	err := datastore.Get(c, rerunBuild)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed getting rerun build").Err()
+	}
+
+	singleRerun, err := datastoreutil.GetLastRerunForRerunBuild(c, rerunBuild)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed getting single rerun").Err()
+	}
+
+	return &pb.SingleRerun{
+		StartTime: timestamppb.New(singleRerun.StartTime),
+		EndTime:   timestamppb.New(singleRerun.EndTime),
+		Bbid:      rerunBBID,
+		RerunResult: &pb.RerunResult{
+			RerunStatus: singleRerun.Status,
+		},
+	}, nil
+}
+
+// constructCulpritVerificationResult constructs a CulpritVerificationResult for the given suspect
+func constructCulpritVerificationResult(c context.Context, suspect *model.Suspect) (*pb.CulpritVerificationResult, error) {
+	// Add the current verification status
+	result := &pb.CulpritVerificationResult{
+		Status: string(suspect.VerificationStatus),
+	}
+
+	// Add rerun results for the suspect commit
+	if suspect.SuspectRerunBuild != nil {
+		singleRerun, err := constructSingleRerun(c, suspect.SuspectRerunBuild.IntID())
+		if err != nil {
+			return nil, errors.Annotate(err, "failed getting verification rerun for suspect commit").Err()
+		}
+		result.SuspectRerun = singleRerun
+	}
+
+	// Add rerun results for the parent commit of suspect
+	if suspect.ParentRerunBuild != nil {
+		singleRerun, err := constructSingleRerun(c, suspect.ParentRerunBuild.IntID())
+		if err != nil {
+			return nil, errors.Annotate(err, "failed getting verification rerun for parent commit of suspect").Err()
+		}
+		result.ParentRerun = singleRerun
+	}
 
 	return result, nil
 }
@@ -314,6 +376,7 @@ func (server *GoFinditServer) ListAnalyses(c context.Context, req *pb.ListAnalys
 	}, nil
 }
 
+// validateListAnalysesRequest checks if the request is valid.
 func validateListAnalysesRequest(req *pb.ListAnalysesRequest) error {
 	if req.PageSize < 0 {
 		return status.Errorf(codes.InvalidArgument, "Page size can't be negative")
