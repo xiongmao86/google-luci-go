@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae4f23b1_595f5a3c",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-11-22T22:55:54Z",
+      "side": 1,
+      "message": "consider something like:\n\n```\na :\u003d in.Runoptions.GetSkipTryJobs()\nb :\u003d len(in.RunOptions.GetIncludedTryjobs())\u003e 0\nc :\u003d len(in.RunOptions.GetOverridenTryjobs()) \u003e 0\n\nif a\u0026\u0026b || b\u0026\u0026c || a\u0026\u0026c {\n  return \u0026ComputationResult{ComputationFailure: \u0026incompatibleTryjobOptions{a,b,c}}\n}\n```\n\nto avoid truth arithmetic.",
+      "range": {
+        "startLine": 549,
+        "startChar": 4,
+        "endLine": 551,
+        "endChar": 58
+      },
+      "revId": "2510b776662fcd134c33c0ea4b11b4ae9af18618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88f03428_305e54b1",
+        "filename": "cv/internal/tryjob/requirement/requirement.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 660,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-11-22T22:55:54Z",
+      "side": 1,
+      "message": "see above",
+      "range": {
+        "startLine": 660,
+        "startChar": 5,
+        "endLine": 660,
+        "endChar": 9
+      },
+      "revId": "2510b776662fcd134c33c0ea4b11b4ae9af18618",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
