@@ -50,6 +50,13 @@ func (c *ColumnBuilder) KeyValue() *ColumnBuilder {
 	return c
 }
 
+// Bool specifies this column has bool type in the database.  Valid values are TRUE, FALSE and NULL.
+// NULL values are treated as FALSE.
+func (c *ColumnBuilder) Bool() *ColumnBuilder {
+	c.column.columnType = ColumnType_BOOL
+	return c
+}
+
 // Sortable specifies this column can be sorted on.
 func (c *ColumnBuilder) Sortable() *ColumnBuilder {
 	c.column.sortable = true
