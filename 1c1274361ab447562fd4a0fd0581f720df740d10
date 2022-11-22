@@ -16,6 +16,23 @@
       "message": "This CL updates the LUCI Bisection UI to show verification details for culprits within the culprits overview in the Analysis Details page.\n\nThis is just a rough table to have the build links available - this does not flesh out the \"Culprit Verification\" tab.",
       "revId": "1c1274361ab447562fd4a0fd0581f720df740d10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40235e4d_93b5a109",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-22T23:29:10Z",
+      "side": 1,
+      "message": "Do you have a demo we can have a look at?",
+      "revId": "1c1274361ab447562fd4a0fd0581f720df740d10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
