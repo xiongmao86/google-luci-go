@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7bebeab8_5ac4006d",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-22T21:58:20Z",
+      "side": 1,
+      "message": "what if i checked to make sure the target was in the build config? if its not in the builders config then we can\u0027t even use it, so this would be great place to check that.",
+      "parentUuid": "58069214_679a3294",
+      "range": {
+        "startLine": 296,
+        "startChar": 1,
+        "endLine": 297,
+        "endChar": 53
+      },
+      "revId": "7d38e539404df972487b0f3b0c419be3865c832e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22dd3ca0_5ff89f0c",
         "filename": "buildbucket/appengine/rpc/schedule_build.go",
         "patchSetId": 5
