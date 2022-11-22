@@ -20,6 +20,7 @@ import (
 	"net/http"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
@@ -80,6 +81,10 @@ func (c *Client) ScheduleBuild(ctx context.Context, req *bbpb.ScheduleBuildReque
 	return c.Client.ScheduleBuild(ctx, req)
 }
 
+func (c *Client) CancelBuild(ctx context.Context, req *bbpb.CancelBuildRequest) (*bbpb.Build, error) {
+	return c.Client.CancelBuild(ctx, req)
+}
+
 func GetBuild(c context.Context, bbid int64, mask *bbpb.BuildMask) (*bbpb.Build, error) {
 	q := &bbpb.GetBuildRequest{
 		Id:   bbid,
@@ -133,4 +138,18 @@ func ScheduleBuild(c context.Context, req *bbpb.ScheduleBuildRequest) (*bbpb.Bui
 		return nil, err
 	}
 	return cl.ScheduleBuild(c, req)
+}
+
+func CancelBuild(c context.Context, bbid int64, summaryMarkDown string) (*bbpb.Build, error) {
+	cl, err := NewClient(c, bbHost)
+	if err != nil {
+		err := errors.Annotate(err, "couldn't get buildbucket client").Err()
+		return nil, err
+	}
+
+	req := &bbpb.CancelBuildRequest{
+		Id:              bbid,
+		SummaryMarkdown: summaryMarkDown,
+	}
+	return cl.CancelBuild(c, req)
 }
