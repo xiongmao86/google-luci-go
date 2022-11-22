@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b18df0c_7a36ccbc",
+        "filename": "milo/ui/src/components/timeline.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-22T00:13:08Z",
+      "side": 1,
+      "message": "fixed using the suggested workaround from lit of \u0027declare\u0027 + constructor initialization.",
+      "parentUuid": "18d5d0d1_968631c4",
+      "range": {
+        "startLine": 69,
+        "startChar": 30,
+        "endLine": 69,
+        "endChar": 40
+      },
+      "revId": "436eb829ffd078dc8aeebf780e6acc4d42a36a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2870688a_65aef8c9",
@@ -95,6 +119,30 @@
       "writtenOn": "2022-11-21T22:32:40Z",
       "side": 1,
       "message": "nit: remove",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 29
+      },
+      "revId": "436eb829ffd078dc8aeebf780e6acc4d42a36a8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e7de98_89eb39a3",
+        "filename": "milo/ui/src/components/timeline.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-22T00:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2870688a_65aef8c9",
       "range": {
         "startLine": 105,
         "startChar": 4,
