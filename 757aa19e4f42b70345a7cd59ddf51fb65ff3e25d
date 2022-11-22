@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad17654_34b44740",
+        "filename": "bisection/proto/gofindit.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-22T05:37:19Z",
+      "side": 1,
+      "message": "Yes, I thought we could use this for `Suspect`s in general, including those that were submitted for culprit verification but were not confirmed culprits.",
+      "parentUuid": "025cdc18_c4380212",
+      "revId": "757aa19e4f42b70345a7cd59ddf51fb65ff3e25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dde1011_64bd29e5",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7741723_1a449410",
+        "filename": "bisection/server/gofindit_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-22T05:37:19Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9dde1011_64bd29e5",
+      "revId": "757aa19e4f42b70345a7cd59ddf51fb65ff3e25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2734201_a61e45c4",
@@ -65,6 +101,24 @@
       "writtenOn": "2022-11-22T05:07:40Z",
       "side": 1,
       "message": "This if block and the one above it is very similar, can we have a helper function for them?",
+      "revId": "757aa19e4f42b70345a7cd59ddf51fb65ff3e25d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6361062b_7d19886d",
+        "filename": "bisection/server/gofindit_server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-22T05:37:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2734201_a61e45c4",
       "revId": "757aa19e4f42b70345a7cd59ddf51fb65ff3e25d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
