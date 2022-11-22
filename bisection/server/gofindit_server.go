@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/bisection/util/datastoreutil"
 
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/pagination"
 	"go.chromium.org/luci/common/pagination/dscursor"
@@ -196,6 +197,13 @@ func GetAnalysisResult(c context.Context, analysis *model.CompileFailureAnalysis
 			ReviewTitle: suspect.ReviewTitle,
 		}
 
+		// Add culprit verification details
+		verificationResult, err := constructCulpritVerificationResult(c, suspect)
+		if err != nil {
+			return nil, err
+		}
+		pbCulprit.VerificationResult = verificationResult
+
 		// Add culprit action for creating/auto-committing a revert
 		if suspect.IsRevertCreated {
 			culpritAction := &pb.CulpritAction{
@@ -221,6 +229,69 @@ func GetAnalysisResult(c context.Context, analysis *model.CompileFailureAnalysis
 	//     * commenting on culprit CLs
 	//     * commenting on manually created revert CLs
 	//     * commenting on related bugs
+
+	return result, nil
+}
+
+func constructCulpritVerificationResult(c context.Context, suspect *model.Suspect) (*pb.CulpritVerificationResult, error) {
+	// Add the current verification status
+	result := &pb.CulpritVerificationResult{
+		Status: string(suspect.VerificationStatus),
+	}
+
+	// Add rerun results for the suspect commit
+	if suspect.SuspectRerunBuild != nil {
+		suspectRerunBuild := &model.CompileRerunBuild{
+			Id: suspect.SuspectRerunBuild.IntID(),
+		}
+		err := datastore.Get(c, suspectRerunBuild)
+		if err != nil {
+			return nil, errors.Annotate(err,
+				"failed getting verification rerun build for suspect commit").Err()
+		}
+
+		suspectSingleRerun, err := datastoreutil.GetLastRerunForRerunBuild(c, suspectRerunBuild)
+		if err != nil {
+			return nil, errors.Annotate(err,
+				"failed getting verification single rerun for suspect commit").Err()
+		}
+
+		result.SuspectRerun = &pb.SingleRerun{
+			StartTime: timestamppb.New(suspectSingleRerun.StartTime),
+			EndTime:   timestamppb.New(suspectSingleRerun.EndTime),
+			Bbid:      suspect.SuspectRerunBuild.IntID(),
+			RerunResult: &pb.RerunResult{
+				RerunStatus: suspectSingleRerun.Status,
+			},
+		}
+	}
+
+	// Add rerun results for the parent commit of suspect
+	if suspect.ParentRerunBuild != nil {
+		parentRerunBuild := &model.CompileRerunBuild{
+			Id: suspect.ParentRerunBuild.IntID(),
+		}
+		err := datastore.Get(c, parentRerunBuild)
+		if err != nil {
+			return nil, errors.Annotate(err,
+				"failed getting verification rerun build for parent commit of suspect").Err()
+		}
+
+		parentSingleRerun, err := datastoreutil.GetLastRerunForRerunBuild(c, parentRerunBuild)
+		if err != nil {
+			return nil, errors.Annotate(err,
+				"failed getting verification single rerun for parent commit of suspect").Err()
+		}
+
+		result.ParentRerun = &pb.SingleRerun{
+			StartTime: timestamppb.New(parentSingleRerun.StartTime),
+			EndTime:   timestamppb.New(parentSingleRerun.EndTime),
+			Bbid:      suspect.ParentRerunBuild.IntID(),
+			RerunResult: &pb.RerunResult{
+				RerunStatus: parentSingleRerun.Status,
+			},
+		}
+	}
 
 	return result, nil
 }
