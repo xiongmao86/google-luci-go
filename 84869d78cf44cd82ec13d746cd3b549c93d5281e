@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbdb1ae6_083e0419",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-22T16:25:51Z",
+      "side": 1,
+      "message": "the backend task is called in `buildbucket/appengine/rpc/create_build.go` line 614.",
+      "parentUuid": "a8817a68_dfba3011",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 87
+      },
+      "revId": "84869d78cf44cd82ec13d746cd3b549c93d5281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a76f5d2_87a10709",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-21T22:15:30Z",
       "side": 1,
       "message": "Maybe make [target] required instead? If so you don\u0027t need this check (nor this function).\n\n[target]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/task.proto;l\u003d54;drc\u003d2c6ebd2df5fefcb34ba94a1af03daed96b6d4597",
+      "range": {
+        "startLine": 288,
+        "startChar": 1,
+        "endLine": 290,
+        "endChar": 2
+      },
+      "revId": "84869d78cf44cd82ec13d746cd3b549c93d5281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab99c432_618f7a00",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-22T16:25:51Z",
+      "side": 1,
+      "message": "how can I do this? Required field was removed with proto3 https://github.com/protocolbuffers/protobuf/issues/2497",
+      "parentUuid": "3a76f5d2_87a10709",
       "range": {
         "startLine": 288,
         "startChar": 1,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc89f04_d1cb45aa",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-22T16:25:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad701bc3_c3177e28",
+      "revId": "84869d78cf44cd82ec13d746cd3b549c93d5281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c84d6ad8_d6052c3b",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-11-21T22:15:30Z",
       "side": 1,
       "message": "Why do you need this?",
+      "range": {
+        "startLine": 296,
+        "startChar": 4,
+        "endLine": 296,
+        "endChar": 46
+      },
+      "revId": "84869d78cf44cd82ec13d746cd3b549c93d5281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89f28033_a4236b6a",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-22T16:25:51Z",
+      "side": 1,
+      "message": "see response to comment 746 https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4038037/3..4/buildbucket/appengine/rpc/create_build.go#b746",
+      "parentUuid": "c84d6ad8_d6052c3b",
       "range": {
         "startLine": 296,
         "startChar": 4,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0013893_46f98fa6",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-22T16:25:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7c80c87_d189c2c2",
+      "range": {
+        "startLine": 300,
+        "startChar": 48,
+        "endLine": 300,
+        "endChar": 57
+      },
+      "revId": "84869d78cf44cd82ec13d746cd3b549c93d5281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cda545a_4ed7b26b",
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13ad3f47_b5a6b0c5",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-22T16:25:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cda545a_4ed7b26b",
+      "range": {
+        "startLine": 357,
+        "startChar": 9,
+        "endLine": 357,
+        "endChar": 64
+      },
+      "revId": "84869d78cf44cd82ec13d746cd3b549c93d5281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dcf878d_6f614671",
@@ -146,6 +284,30 @@
       "writtenOn": "2022-11-21T22:15:30Z",
       "side": 1,
       "message": "I don\u0027t think you need this piece of code...",
+      "range": {
+        "startLine": 743,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 75
+      },
+      "revId": "84869d78cf44cd82ec13d746cd3b549c93d5281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b518230c_413983f7",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-22T16:25:51Z",
+      "side": 1,
+      "message": "so we need this to keep track of whether we need to use the backend or not. I chose to store this in ctx since it is passed throughout the various functions.\n\nThe main use for this is for when we decide if we need to have backend set or to have swarming set. If backend is set in buildinfra, then swarming should not be set and vice versa (see discussion https://chat.google.com/room/AAAAo8j1x7g/rgjb677xkiQ)",
+      "parentUuid": "6dcf878d_6f614671",
       "range": {
         "startLine": 743,
         "startChar": 0,
