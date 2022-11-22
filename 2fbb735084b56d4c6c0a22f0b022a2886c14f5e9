@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3e4eb31_7200e2f0",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-22T17:57:31Z",
+      "side": 1,
+      "message": "If the build has backend set up, should skip creating swarming task here",
+      "range": {
+        "startLine": 627,
+        "startChar": 6,
+        "endLine": 638,
+        "endChar": 6
+      },
+      "revId": "2fbb735084b56d4c6c0a22f0b022a2886c14f5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

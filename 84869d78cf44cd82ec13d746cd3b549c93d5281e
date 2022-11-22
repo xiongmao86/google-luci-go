@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6601384d_dd1f1ac7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-22T17:57:31Z",
+      "side": 1,
+      "message": "Ah yes! Sorry I missed it...\n\nBut there are 2 other places you need to change:\n1. In the case of creating a backend task, we should stop creating a swarming task\n2. ScheduleBuild/SynthesizeBuild should set the Backend info if cfg.GetBackend()!\u003dnil, in [setInfra](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/schedule_build.go;l\u003d758;drc\u003df35cbeec67c68d5d25f920d0f80ea62381e0ac6c).",
+      "parentUuid": "fbdb1ae6_083e0419",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 87
+      },
+      "revId": "84869d78cf44cd82ec13d746cd3b549c93d5281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3a76f5d2_87a10709",
         "filename": "buildbucket/appengine/rpc/create_build.go",
         "patchSetId": 3
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "how can I do this? Required field was removed with proto3 https://github.com/protocolbuffers/protobuf/issues/2497",
       "parentUuid": "3a76f5d2_87a10709",
+      "range": {
+        "startLine": 288,
+        "startChar": 1,
+        "endLine": 290,
+        "endChar": 2
+      },
+      "revId": "84869d78cf44cd82ec13d746cd3b549c93d5281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c84c5f6_ea30a3fc",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-22T17:57:31Z",
+      "side": 1,
+      "message": "Use create_build_field_option, see an example at https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/build.proto;l\u003d139;drc\u003df35cbeec67c68d5d25f920d0f80ea62381e0ac6c",
+      "parentUuid": "ab99c432_618f7a00",
       "range": {
         "startLine": 288,
         "startChar": 1,
@@ -273,6 +321,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ff9bac7d_2406c604",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-22T17:57:31Z",
+      "side": 1,
+      "message": "I think you should use build.Infra.GetBackend() here, instead of cfg.",
+      "range": {
+        "startLine": 614,
+        "startChar": 8,
+        "endLine": 614,
+        "endChar": 25
+      },
+      "revId": "84869d78cf44cd82ec13d746cd3b549c93d5281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6dcf878d_6f614671",
         "filename": "buildbucket/appengine/rpc/create_build.go",
         "patchSetId": 3
@@ -308,6 +379,30 @@
       "side": 1,
       "message": "so we need this to keep track of whether we need to use the backend or not. I chose to store this in ctx since it is passed throughout the various functions.\n\nThe main use for this is for when we decide if we need to have backend set or to have swarming set. If backend is set in buildinfra, then swarming should not be set and vice versa (see discussion https://chat.google.com/room/AAAAo8j1x7g/rgjb677xkiQ)",
       "parentUuid": "6dcf878d_6f614671",
+      "range": {
+        "startLine": 743,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 75
+      },
+      "revId": "84869d78cf44cd82ec13d746cd3b549c93d5281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98edcd06_312c5a93",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-22T17:57:31Z",
+      "side": 1,
+      "message": "As I mentioned in another comment, the decision should be make in ScheduleBuild/SynthesizeBuild phase. \n\nIn createBuild phase, we should just validate the request as it is.",
+      "parentUuid": "b518230c_413983f7",
       "range": {
         "startLine": 743,
         "startChar": 0,
