@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a70f8061_780efb2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-22T04:52:32Z",
+      "side": 1,
+      "message": "these changes will require some changes to the InvocationState class, so I\u0027d like to work on them after the the InvocationState is merged to the root store.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 11
+      },
+      "revId": "92658668a47cf5b1177c1aadf77ab507cd221f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
