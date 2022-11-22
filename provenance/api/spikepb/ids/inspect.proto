@@ -20,6 +20,7 @@ option go_package = "go.chromium.org/luci/provenance/api/spikepb/ids;idspb";
 
 import "google/protobuf/empty.proto";
 import "google/protobuf/timestamp.proto";
+import "go.chromium.org/luci/provenance/api/spikepb/ids/network_proxy.proto";
 
 // Inspect supports exporting identified "interesting" events happening on a
 // machine as captured by a policy. A policy's design will define what is an
@@ -73,6 +74,8 @@ message NetworkProxy {
   string uri = 1;
   // Optional digest of a material downloaded with the network request.
   string digest = 2;
+  // Network traffic report.
+  NetworkActivityLog activity_log = 3;
 }
 
 message Sample {
