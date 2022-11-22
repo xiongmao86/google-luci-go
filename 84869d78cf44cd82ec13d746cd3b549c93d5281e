@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f44940_b2b9887b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-22T21:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6601384d_dd1f1ac7",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 87
+      },
+      "revId": "84869d78cf44cd82ec13d746cd3b549c93d5281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a76f5d2_87a10709",
@@ -133,6 +157,30 @@
       "side": 1,
       "message": "Use create_build_field_option, see an example at https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/build.proto;l\u003d139;drc\u003df35cbeec67c68d5d25f920d0f80ea62381e0ac6c",
       "parentUuid": "ab99c432_618f7a00",
+      "range": {
+        "startLine": 288,
+        "startChar": 1,
+        "endLine": 290,
+        "endChar": 2
+      },
+      "revId": "84869d78cf44cd82ec13d746cd3b549c93d5281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c0e570a_264e1cc5",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-22T21:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c84c5f6_ea30a3fc",
       "range": {
         "startLine": 288,
         "startChar": 1,
@@ -342,6 +390,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86a8fc1e_31ff15c1",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-22T21:10:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff9bac7d_2406c604",
+      "range": {
+        "startLine": 614,
+        "startChar": 8,
+        "endLine": 614,
+        "endChar": 25
+      },
+      "revId": "84869d78cf44cd82ec13d746cd3b549c93d5281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dcf878d_6f614671",
@@ -403,6 +475,30 @@
       "side": 1,
       "message": "As I mentioned in another comment, the decision should be make in ScheduleBuild/SynthesizeBuild phase. \n\nIn createBuild phase, we should just validate the request as it is.",
       "parentUuid": "b518230c_413983f7",
+      "range": {
+        "startLine": 743,
+        "startChar": 0,
+        "endLine": 746,
+        "endChar": 75
+      },
+      "revId": "84869d78cf44cd82ec13d746cd3b549c93d5281e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e79b8bbf_15f688f3",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-22T21:10:29Z",
+      "side": 1,
+      "message": "Done. I removed this code and am using the `cfg.GetBackend() !\u003d nil` check in setInfra in ScheduleBuild",
+      "parentUuid": "98edcd06_312c5a93",
       "range": {
         "startLine": 743,
         "startChar": 0,

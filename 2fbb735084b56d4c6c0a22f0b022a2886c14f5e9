@@ -22,6 +22,30 @@
       },
       "revId": "2fbb735084b56d4c6c0a22f0b022a2886c14f5e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ff5352_3773cb62",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-22T21:10:29Z",
+      "side": 1,
+      "message": "that is done in line 618 (623 with new patch) where the function returns nil if there is no error.",
+      "parentUuid": "a3e4eb31_7200e2f0",
+      "range": {
+        "startLine": 627,
+        "startChar": 6,
+        "endLine": 638,
+        "endChar": 6
+      },
+      "revId": "2fbb735084b56d4c6c0a22f0b022a2886c14f5e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
