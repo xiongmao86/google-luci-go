@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b0c1429_29a35ada",
+        "filename": "bisection/compilefailureanalysis/cancelanalysis/cancel_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-23T02:21:32Z",
+      "side": 1,
+      "message": "Should the run status for the sub-analyses also be updated? i.e. the nth section analysis that the cancelled reruns were originally for.",
+      "revId": "62545bc8bd394c302c5ac366d5205418b7efa42c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
