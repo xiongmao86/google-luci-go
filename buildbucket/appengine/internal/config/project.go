@@ -411,9 +411,37 @@ func validateProjectCfg(ctx *validation.Context, configSet, path string, content
 		if s := bucket.Swarming; s != nil {
 			validateProjectSwarming(ctx, s, wellKnownExperiments)
 		}
+		if bucket.GetDynamicBuilderTemplate() != nil {
+			validateDynamicBuilderTemplate(ctx, bucket.DynamicBuilderTemplate, wellKnownExperiments)
+		}
 		ctx.Exit()
 	}
 	return nil
+}
+
+// validateDynamicBuilderTemplate validates project_config.Bucket_DynamicBuilderTemplate.
+func validateDynamicBuilderTemplate(ctx *validation.Context, dbt *pb.Bucket_DynamicBuilderTemplate, wellKnownExperiments stringset.Set) {
+	ctx.Enter("dynamic_builder_template")
+	defer ctx.Exit()
+
+	if dbt.GetBuilder() == nil {
+		return
+	}
+	validateDynamicBuilderCfg(ctx, dbt.Builder, wellKnownExperiments)
+}
+
+// validateDynamicBuilderCfg validate a Builder config message in project_config.Bucket_DynamicBuilderTemplate.
+func validateDynamicBuilderCfg(ctx *validation.Context, b *pb.BuilderConfig, wellKnownExperiments stringset.Set) {
+	// name
+	if b.Name != "" {
+		ctx.Errorf("dynamic builder template cannot have name")
+	}
+
+	if b.SwarmingHost != "" {
+		validateHostname(ctx, "swarming_host", b.SwarmingHost)
+	}
+
+	validateBuilderCfg(ctx, b, wellKnownExperiments)
 }
 
 // validateProjectSwarming validates project_config.Swarming.
@@ -428,7 +456,7 @@ func validateProjectSwarming(ctx *validation.Context, s *pb.Swarming, wellKnownE
 	builderNames := stringset.New(len(s.Builders))
 	for i, b := range s.Builders {
 		ctx.Enter("builders #%d - %s", i, b.Name)
-		validateBuilderCfg(ctx, b, wellKnownExperiments)
+		validateSwarmingBuilderCfg(ctx, b, wellKnownExperiments)
 		if builderNames.Has(b.Name) {
 			ctx.Errorf("name: duplicate")
 		} else {
@@ -450,17 +478,26 @@ func validateBucketName(bucket, project string) error {
 	return nil
 }
 
-// validateBuilderCfg validate a Builder config message.
-func validateBuilderCfg(ctx *validation.Context, b *pb.BuilderConfig, wellKnownExperiments stringset.Set) {
-	// TODO(iannucci): also validate builder allowed_property_overrides field. See
-	// //lucicfg/starlark/stdlib/internal/luci/rules/builder.star
-
+// validateSwarmingBuilderCfg validate a Builder config message in project_config.Swarming.
+func validateSwarmingBuilderCfg(ctx *validation.Context, b *pb.BuilderConfig, wellKnownExperiments stringset.Set) {
 	// name
 	if !builderRegex.MatchString(b.Name) {
 		ctx.Errorf("name must match %s", builderRegex)
 	}
 
 	validateHostname(ctx, "swarming_host", b.SwarmingHost)
+
+	if (b.Exe == nil && b.Recipe == nil) || (b.Exe != nil && b.Recipe != nil) {
+		ctx.Errorf("exactly one of exe or recipe must be specified")
+	}
+
+	validateBuilderCfg(ctx, b, wellKnownExperiments)
+}
+
+// validateBuilderCfg validate a Builder config message.
+func validateBuilderCfg(ctx *validation.Context, b *pb.BuilderConfig, wellKnownExperiments stringset.Set) {
+	// TODO(iannucci): also validate builder allowed_property_overrides field. See
+	// //lucicfg/starlark/stdlib/internal/luci/rules/builder.star
 
 	// swarming_tags
 	for i, swarmingTag := range b.SwarmingTags {
@@ -482,8 +519,6 @@ func validateBuilderCfg(ctx *validation.Context, b *pb.BuilderConfig, wellKnownE
 
 	// exe and recipe
 	switch {
-	case (b.Exe == nil && b.Recipe == nil) || (b.Exe != nil && b.Recipe != nil):
-		ctx.Errorf("exactly one of exe or recipe must be specified")
 	case b.Exe != nil && b.Exe.CipdPackage == "":
 		ctx.Errorf("exe.cipd_package: unspecified")
 	case b.Recipe != nil:
