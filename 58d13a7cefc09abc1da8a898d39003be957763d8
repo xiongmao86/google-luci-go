@@ -16,6 +16,40 @@
       "message": "Screenshot for latest simplified version: https://screenshot.googleplex.com/5UeZ4Pwf2N4UtPx",
       "revId": "58d13a7cefc09abc1da8a898d39003be957763d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67e21181_56982577",
+        "filename": "bisection/frontend/ui/src/components/analyses_tables/analysis_table_row/analysis_table_row.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-23T00:55:07Z",
+      "side": 1,
+      "message": "The status is always \"Confirmed Culprit\", isn\u0027t it? I don\u0027t think it is useful to show it.\n\nIf we want emphasize the \"Confirmed\" part, we can change the header from \"Culprit CL\" -\u003e \"Confirmed culprit CL\"",
+      "revId": "58d13a7cefc09abc1da8a898d39003be957763d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eccc1b3_974d9ea6",
+        "filename": "bisection/frontend/ui/src/components/culprits_table/culprits_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-23T00:55:07Z",
+      "side": 1,
+      "message": "Currently there is a big gap between \"Culprit commit\" and \"Failed\", making it a bit hard to \"link\" the 2. Is it possible to reduce the gap? I think even a space will work.",
+      "revId": "58d13a7cefc09abc1da8a898d39003be957763d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
