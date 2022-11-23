@@ -20,12 +20,17 @@ import (
 
 	"google.golang.org/protobuf/proto"
 
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry/transient"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/tq"
 
+	"go.chromium.org/luci/bisection/internal/buildbucket"
+	pb "go.chromium.org/luci/bisection/proto"
 	tpb "go.chromium.org/luci/bisection/task/proto"
+	"go.chromium.org/luci/bisection/util/datastoreutil"
 )
 
 const (
@@ -60,6 +65,45 @@ func RegisterTaskClass() {
 
 // CancelAnalysis cancels all pending and running reruns for an analysis.
 func CancelAnalysis(c context.Context, analysisID int64) error {
-	// TODO (nqmtuan): Implement this
+	cfa, err := datastoreutil.GetCompileFailureAnalysis(c, analysisID)
+	if err != nil {
+		return errors.Annotate(err, "couldn't get analysis %d", analysisID).Err()
+	}
+	reruns, err := datastoreutil.GetRerunsForAnalysis(c, cfa)
+	if err != nil {
+		return errors.Annotate(err, "couldn't get reruns for analysis %d", analysisID).Err()
+	}
+
+	var errs []error
+	for _, rerun := range reruns {
+		if rerun.Status == pb.RerunStatus_IN_PROGRESS {
+			bbid := rerun.RerunBuild.IntID()
+			_, err := buildbucket.CancelBuild(c, bbid, "analysis was canceled")
+			if err != nil {
+				errs = append(errs, errors.Annotate(err, "couldn't cancel build %d", bbid).Err())
+			}
+		}
+	}
+
+	if len(errs) > 0 {
+		return errors.NewMultiError(errs...)
+	}
+
+	// Set the status
+	if cfa.RunStatus != pb.AnalysisRunStatus_ENDED && cfa.RunStatus != pb.AnalysisRunStatus_CANCELED {
+		return datastore.RunInTransaction(c, func(c context.Context) error {
+			e := datastore.Get(c, cfa)
+			if e != nil {
+				return e
+			}
+			cfa.RunStatus = pb.AnalysisRunStatus_CANCELED
+			// Only updates status if is was running
+			if cfa.Status == pb.AnalysisStatus_RUNNING {
+				cfa.Status = pb.AnalysisStatus_NOTFOUND
+			}
+			cfa.EndTime = clock.Now(c)
+			return datastore.Put(c, cfa)
+		}, nil)
+	}
 	return nil
 }
