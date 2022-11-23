@@ -19,7 +19,6 @@ import (
 	"testing"
 	"time"
 
-	"cloud.google.com/go/spanner"
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/server/span"
@@ -36,7 +35,80 @@ func TestReadTestHistory(t *testing.T) {
 		ctx := testutil.SpannerTestContext(t)
 
 		referenceTime := time.Date(2022, time.January, 1, 0, 0, 0, 0, time.UTC)
+<<<<<<< PATCH SET (41a74e Revert "[Analysis] Query CL Owner Kind from gerrit and store)
+
+		var1 := pbutil.Variant("key1", "val1", "key2", "val1")
+		var2 := pbutil.Variant("key1", "val2", "key2", "val1")
+		var3 := pbutil.Variant("key1", "val2", "key2", "val2")
+		var4 := pbutil.Variant("key1", "val1", "key2", "val2")
+
+		_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+			insertTVR := func(subRealm string, variant *pb.Variant) {
+				span.BufferWrite(ctx, (&TestVariantRealm{
+					Project:     "project",
+					TestID:      "test_id",
+					SubRealm:    subRealm,
+					Variant:     variant,
+					VariantHash: pbutil.VariantHash(variant),
+				}).SaveUnverified())
+			}
+
+			insertTVR("realm", var1)
+			insertTVR("realm", var2)
+			insertTVR("realm", var3)
+			insertTVR("realm2", var4)
+
+			insertTV := func(partitionTime time.Time, variant *pb.Variant, invId string, status pb.TestVerdictStatus, hasUnsubmittedChanges bool, avgDuration *time.Duration) {
+				baseTestResult := NewTestResult().
+					WithProject("project").
+					WithTestID("test_id").
+					WithVariantHash(pbutil.VariantHash(variant)).
+					WithPartitionTime(partitionTime).
+					WithIngestedInvocationID(invId).
+					WithSubRealm("realm").
+					WithStatus(pb.TestResultStatus_PASS)
+				if hasUnsubmittedChanges {
+					baseTestResult = baseTestResult.WithChangelists([]Changelist{
+						{
+							Host:     "mygerrit-review.googlesource.com",
+							Change:   4321,
+							Patchset: 5,
+						},
+						{
+							Host:     "anothergerrit.gerrit.instance",
+							Change:   5471,
+							Patchset: 6,
+						},
+					})
+				} else {
+					baseTestResult = baseTestResult.WithChangelists(nil)
+				}
+
+				trs := NewTestVerdict().
+					WithBaseTestResult(baseTestResult.Build()).
+					WithStatus(status).
+					WithPassedAvgDuration(avgDuration).
+					Build()
+				for _, tr := range trs {
+					span.BufferWrite(ctx, tr.SaveUnverified())
+				}
+			}
+
+			insertTV(referenceTime.Add(-1*time.Hour), var1, "inv1", pb.TestVerdictStatus_EXPECTED, false, newDuration(11111*time.Microsecond))
+			insertTV(referenceTime.Add(-1*time.Hour), var1, "inv2", pb.TestVerdictStatus_EXONERATED, false, newDuration(1234567890123456*time.Microsecond))
+			insertTV(referenceTime.Add(-1*time.Hour), var2, "inv1", pb.TestVerdictStatus_FLAKY, false, nil)
+
+			insertTV(referenceTime.Add(-2*time.Hour), var1, "inv1", pb.TestVerdictStatus_UNEXPECTED, false, newDuration(33333*time.Microsecond))
+			insertTV(referenceTime.Add(-2*time.Hour), var1, "inv2", pb.TestVerdictStatus_UNEXPECTEDLY_SKIPPED, true, nil)
+			insertTV(referenceTime.Add(-2*time.Hour), var2, "inv1", pb.TestVerdictStatus_EXPECTED, true, nil)
+
+			insertTV(referenceTime.Add(-3*time.Hour), var3, "inv1", pb.TestVerdictStatus_EXONERATED, true, newDuration(88888*time.Microsecond))
+
+			return nil
+		})
+=======
 		err := createTestHistoryTestData(ctx, referenceTime)
+>>>>>>> BASE      (ce5e0f [cv] move configs/prjcfg/refresh.go to refresher package)
 		So(err, ShouldBeNil)
 
 		opts := ReadTestHistoryOptions{
@@ -411,7 +483,73 @@ func TestReadTestHistoryStats(t *testing.T) {
 
 		day := 24 * time.Hour
 
+<<<<<<< PATCH SET (41a74e Revert "[Analysis] Query CL Owner Kind from gerrit and store)
+		var1 := pbutil.Variant("key1", "val1", "key2", "val1")
+		var2 := pbutil.Variant("key1", "val2", "key2", "val1")
+		var3 := pbutil.Variant("key1", "val2", "key2", "val2")
+		var4 := pbutil.Variant("key1", "val1", "key2", "val2")
+
+		_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
+			insertTVR := func(subRealm string, variant *pb.Variant) {
+				span.BufferWrite(ctx, (&TestVariantRealm{
+					Project:     "project",
+					TestID:      "test_id",
+					SubRealm:    subRealm,
+					Variant:     variant,
+					VariantHash: pbutil.VariantHash(variant),
+				}).SaveUnverified())
+			}
+
+			insertTVR("realm", var1)
+			insertTVR("realm", var2)
+			insertTVR("realm", var3)
+			insertTVR("realm2", var4)
+
+			insertTV := func(partitionTime time.Time, variant *pb.Variant, invId string, status pb.TestVerdictStatus, hasUnsubmittedChanges bool, avgDuration *time.Duration) {
+				baseTestResult := NewTestResult().
+					WithProject("project").
+					WithTestID("test_id").
+					WithVariantHash(pbutil.VariantHash(variant)).
+					WithPartitionTime(partitionTime).
+					WithIngestedInvocationID(invId).
+					WithSubRealm("realm").
+					WithStatus(pb.TestResultStatus_PASS)
+				if hasUnsubmittedChanges {
+					baseTestResult = baseTestResult.WithChangelists([]Changelist{
+						{
+							Host:     "mygerrit-review.googlesource.com",
+							Change:   4321,
+							Patchset: 5,
+						},
+					})
+				} else {
+					baseTestResult = baseTestResult.WithChangelists(nil)
+				}
+
+				trs := NewTestVerdict().
+					WithBaseTestResult(baseTestResult.Build()).
+					WithStatus(status).
+					WithPassedAvgDuration(avgDuration).
+					Build()
+				for _, tr := range trs {
+					span.BufferWrite(ctx, tr.SaveUnverified())
+				}
+			}
+
+			insertTV(referenceTime.Add(-1*time.Hour), var1, "inv1", pb.TestVerdictStatus_EXPECTED, false, newDuration(22222*time.Microsecond))
+			insertTV(referenceTime.Add(-12*time.Hour), var1, "inv2", pb.TestVerdictStatus_EXONERATED, false, newDuration(1234567890123456*time.Microsecond))
+			insertTV(referenceTime.Add(-24*time.Hour), var2, "inv1", pb.TestVerdictStatus_FLAKY, false, nil)
+
+			insertTV(referenceTime.Add(-day-1*time.Hour), var1, "inv1", pb.TestVerdictStatus_UNEXPECTED, false, newDuration(33333*time.Microsecond))
+			insertTV(referenceTime.Add(-day-12*time.Hour), var1, "inv2", pb.TestVerdictStatus_UNEXPECTEDLY_SKIPPED, true, nil)
+			insertTV(referenceTime.Add(-day-24*time.Hour), var2, "inv1", pb.TestVerdictStatus_EXPECTED, true, nil)
+
+			insertTV(referenceTime.Add(-2*day-3*time.Hour), var3, "inv1", pb.TestVerdictStatus_EXONERATED, true, newDuration(88888*time.Microsecond))
+			return nil
+		})
+=======
 		err := createTestHistoryTestData(ctx, referenceTime)
+>>>>>>> BASE      (ce5e0f [cv] move configs/prjcfg/refresh.go to refresher package)
 		So(err, ShouldBeNil)
 
 		opts := ReadTestHistoryOptions{
@@ -474,6 +612,8 @@ func TestReadTestHistoryStats(t *testing.T) {
 			So(nextPageToken, ShouldBeEmpty)
 			So(verdicts, ShouldResembleProto, expectedGroups[3:])
 		})
+<<<<<<< PATCH SET (41a74e Revert "[Analysis] Query CL Owner Kind from gerrit and store)
+=======
 		Convey("with legacy test results data", func() {
 			// This test case can be deleted from March 2023. This should be
 			// combined with an update to make ChangelistOwnerKinds NOT NULL.
@@ -489,6 +629,7 @@ func TestReadTestHistoryStats(t *testing.T) {
 			So(nextPageToken, ShouldBeEmpty)
 			So(verdicts, ShouldResembleProto, expectedGroups)
 		})
+>>>>>>> BASE      (ce5e0f [cv] move configs/prjcfg/refresh.go to refresher package)
 
 		Convey("with partition_time_range", func() {
 			Convey("day boundaries", func() {
