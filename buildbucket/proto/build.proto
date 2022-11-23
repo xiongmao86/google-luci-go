@@ -607,6 +607,12 @@ message BuildInfra {
     Agent agent = 10 [ (buildbucket.v2.create_build_field_option).field_behavior = REQUIRED ];
 
     repeated string known_public_gerrit_hosts = 11;
+
+    // The builder to read the builder config from.
+    // This is for a led build to preserve the original builder it shadows.
+    // For a led build in a dynamic bucket, Buildbucket needs to create it
+    // using the original builder's config.
+    BuilderID builder_template = 12;
   }
 
   // Swarming-specific information.

@@ -716,7 +716,11 @@ func (*Builds) CreateBuild(ctx context.Context, req *pb.CreateBuildRequest) (*pb
 	}
 
 	// Bucket -> Builder -> *pb.BuilderConfig and Bucket -> *pb.Bucket.
-	cfgs, dynamicBucketCfgs, err := fetchBuilderConfigs(ctx, []*pb.BuilderID{req.Build.Builder})
+	bldrIDs := []*pb.BuilderID{req.Build.Builder}
+	if req.Build.GetInfra().GetBuildbucket().GetBuilderTemplate() != nil {
+		bldrIDs = append(bldrIDs, req.Build.Infra.Buildbucket.BuilderTemplate)
+	}
+	cfgs, dynamicBucketCfgs, err := fetchBuilderConfigs(ctx, bldrIDs)
 	if err != nil {
 		return nil, errors.Annotate(err, "error fetching builder config").Err()
 	}

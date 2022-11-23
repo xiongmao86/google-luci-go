@@ -332,6 +332,7 @@ func TestSynthesizeBuild(t *testing.T) {
 						},
 					},
 				}
+
 				req := &pb.SynthesizeBuildRequest{
 					Builder: &pb.BuilderID{
 						Project: "project",
@@ -343,6 +344,11 @@ func TestSynthesizeBuild(t *testing.T) {
 				So(err, ShouldBeNil)
 
 				expected.Builder.Bucket = "bucket.shadow"
+				expected.Infra.Buildbucket.BuilderTemplate = &pb.BuilderID{
+					Project: "project",
+					Bucket:  "bucket",
+					Builder: "builder",
+				}
 				So(b, ShouldResembleProto, expected)
 			})
 
@@ -443,6 +449,11 @@ func TestSynthesizeBuild(t *testing.T) {
 				So(err, ShouldBeNil)
 
 				expected.Builder.Bucket = "bucket.shadow"
+				expected.Infra.Buildbucket.BuilderTemplate = &pb.BuilderID{
+					Project: "project",
+					Bucket:  "bucket",
+					Builder: "builder",
+				}
 				So(b, ShouldResembleProto, expected)
 			})
 
