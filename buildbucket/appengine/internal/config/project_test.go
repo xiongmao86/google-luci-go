@@ -567,6 +567,85 @@ func TestValidateProject(t *testing.T) {
 			So(allErrs, ShouldContainSubstring, `key "is_experimental": reserved key`)
 		})
 	})
+
+	Convey("validate project_config.Bucket_DynamicBuilderTemplate", t, func() {
+		vctx := &validation.Context{
+			Context: context.Background(),
+		}
+		wellKnownExperiments := stringset.NewFromSlice("luci.well_known")
+		toDynamicBuilderTemplateCfg := func(content string) *pb.Bucket_DynamicBuilderTemplate {
+			cfg := pb.Bucket_DynamicBuilderTemplate{}
+			err := prototext.Unmarshal([]byte(content), &cfg)
+			So(err, ShouldBeNil)
+			return &cfg
+		}
+		Convey("OK", func() {
+			content := `
+				builder {
+					dimensions: "os:Linux"
+					dimensions: "cpu:x86-64"
+					dimensions: "cores:8"
+					dimensions: "60:cores:64"
+					service_account: "robot@example.com"
+					caches {
+						name: "git_chromium"
+						path: "git_cache"
+					}
+					recipe {
+						name: "foo"
+						cipd_package: "infra/recipe_bundle"
+						cipd_version: "refs/heads/main"
+						properties: "a:b'"
+						properties_j: "x:true"
+					}
+				}
+					`
+			validateDynamicBuilderTemplate(vctx, toDynamicBuilderTemplateCfg(content), wellKnownExperiments)
+			So(vctx.Finalize(), ShouldBeNil)
+		})
+
+		Convey("must not have name", func() {
+			content := `
+				builder {
+					name: "dynamic_builder"
+					swarming_host: "example.com"
+					dimensions: "os:Linux"
+					dimensions: "cpu:x86-64"
+					dimensions: "cores:8"
+					dimensions: "60:cores:64"
+					service_account: "robot@example.com"
+					caches {
+						name: "git_chromium"
+						path: "git_cache"
+					}
+					recipe {
+						name: "foo"
+						cipd_package: "infra/recipe_bundle"
+						cipd_version: "refs/heads/main"
+						properties: "a:b'"
+						properties_j: "x:true"
+					}
+				}
+					`
+			validateDynamicBuilderTemplate(vctx, toDynamicBuilderTemplateCfg(content), wellKnownExperiments)
+			ve, ok := vctx.Finalize().(*validation.Error)
+			So(ok, ShouldEqual, true)
+			So(len(ve.Errors), ShouldEqual, 1)
+			So(ve.Errors[0].Error(), ShouldContainSubstring, "dynamic builder template cannot have name")
+		})
+
+		Convey("only resultdb is OK", func() {
+			content := `
+				builder {
+					resultdb {
+						enable: true
+					}
+				}
+					`
+			validateDynamicBuilderTemplate(vctx, toDynamicBuilderTemplateCfg(content), wellKnownExperiments)
+			So(vctx.Finalize(), ShouldBeNil)
+		})
+	})
 }
 
 func TestUpdateProject(t *testing.T) {

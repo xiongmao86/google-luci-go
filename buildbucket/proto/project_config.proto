@@ -495,7 +495,7 @@ message Bucket {
 
   // Template of builders in a dynamic bucket.
   message DynamicBuilderTemplate {
-
+    BuilderConfig builder = 1;
   }
 
   // Template of builders in a dynamic bucket.
