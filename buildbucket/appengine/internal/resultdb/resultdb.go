@@ -60,12 +60,18 @@ func CreateInvocations(ctx context.Context, builds []*model.Build, cfgs map[stri
 			proj := b.Proto.Builder.Project
 			bucket := protoutil.FormatBucketID(proj, b.Proto.Builder.Bucket)
 			cfg := cfgs[bucket][b.Proto.Builder.Builder]
-			if cfg == nil && len(dynamicBucketCfgs) > 0 {
-				cfg = dynamicBucketCfgs[bucket].GetDynamicBuilderTemplate().GetBuilder()
+			if cfg == nil {
+				if len(dynamicBucketCfgs) > 0 {
+					cfg = dynamicBucketCfgs[bucket].GetDynamicBuilderTemplate().GetBuilder()
+				} else if b.Proto.GetInfra().GetBuildbucket().GetBuilderTemplate() != nil {
+					origBldr := b.Proto.Infra.Buildbucket.BuilderTemplate
+					cfg = cfgs[protoutil.FormatBucketID(proj, origBldr.Bucket)][origBldr.Builder]
+				}
 			}
 			if !cfg.GetResultdb().GetEnable() {
 				continue
 			}
+
 			realm := b.Realm()
 			if realm == "" {
 				logging.Warningf(ctx, fmt.Sprintf("the builder %q has resultDB enabled while the build %d doesn't have realm", b.Proto.Builder.Builder, b.Proto.Id))

@@ -72,7 +72,13 @@ func synthesizeBuild(ctx context.Context, schReq *pb.ScheduleBuildRequest) (*pb.
 	bld := buildFromScheduleRequest(ctx, schReq, nil, "", bldrCfg.Config, globalCfg)
 
 	if bktCfg.Proto.GetShadow() != "" && bktCfg.Proto.Shadow != builder.Bucket {
+		shadowed := builder.Bucket
 		bld.Builder.Bucket = bktCfg.Proto.Shadow
+		bld.Infra.Buildbucket.BuilderTemplate = &pb.BuilderID{
+			Project: bld.Builder.Project,
+			Bucket:  shadowed,
+			Builder: bld.Builder.Builder,
+		}
 	}
 	return bld, nil
 }
