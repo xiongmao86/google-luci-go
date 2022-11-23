@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c0389c4_a923798b",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-23T06:02:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f79a36b3_9aedb65f",
+      "range": {
+        "startLine": 168,
+        "startChar": 22,
+        "endLine": 168,
+        "endChar": 33
+      },
+      "revId": "d6e74681fc6847859656010127344d4c789edcb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "515620ed_800e851f",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eccde07_15a0e411",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-23T06:02:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "515620ed_800e851f",
+      "revId": "d6e74681fc6847859656010127344d4c789edcb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1193e4bf_74cbd970",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-11-23T05:48:55Z",
       "side": 1,
       "message": "Do you need to call CatchupIndexes here to get the latest data?",
+      "revId": "d6e74681fc6847859656010127344d4c789edcb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "954e780f_c19a5d63",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 814,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-23T06:02:05Z",
+      "side": 1,
+      "message": "Done, also done for other cases in this test.",
+      "parentUuid": "1193e4bf_74cbd970",
       "revId": "d6e74681fc6847859656010127344d4c789edcb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
