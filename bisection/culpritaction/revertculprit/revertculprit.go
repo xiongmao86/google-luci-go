@@ -163,6 +163,18 @@ func RevertHeuristicCulprit(ctx context.Context, culpritModel *model.Suspect) er
 		return err
 	}
 
+	hasFlag, err := gerrit.HasAutoRevertOffFlagSet(ctx, culprit)
+	if err != nil {
+		logging.Errorf(ctx, err.Error())
+		return err
+	}
+	if hasFlag {
+		// auto-revert has been disabled for this change - stop now
+		logging.Infof(ctx, "change %s~%d has specified the flag to disable auto-revert",
+			culprit.Project, culprit.Number)
+		return nil
+	}
+
 	// Check if revert creation is disabled
 	if !cfg.GerritConfig.CreateRevertSettings.Enabled {
 		err = commentReasonOnCulprit(ctx, gerritClient, culpritModel, culprit,
