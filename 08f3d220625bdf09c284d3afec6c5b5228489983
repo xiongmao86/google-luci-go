@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf4650b_191f8612",
+        "filename": "analysis/internal/aip/datamodel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-23T00:16:36Z",
+      "side": 1,
+      "message": "prefer to implement Stringer: https://go.dev/tour/methods/17\n\nfunc (c ColumnType) String() string {\n   ...\n}",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "08f3d220625bdf09c284d3afec6c5b5228489983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36270710_2db76ff5",
+        "filename": "analysis/internal/aip/datamodel_builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-23T00:16:36Z",
+      "side": 1,
+      "message": "nit: I think this is talking about valid values in the database, not valid values from the user\u0027s point of view, but it\u0027s not really clear. Maybe just delete and leave it as \"NULL values are treated as/coalesced to false\".",
+      "range": {
+        "startLine": 53,
+        "startChar": 61,
+        "endLine": 53,
+        "endChar": 100
+      },
+      "revId": "08f3d220625bdf09c284d3afec6c5b5228489983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c1e637_07f797b2",
+        "filename": "analysis/internal/aip/filter_generator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-23T00:16:36Z",
+      "side": 1,
+      "message": "maybe just \"argument for field %s\"\n(trying to think about what message would make sense when shown on the LUCI Analysis UI as a syntax error.)\n\n(ditto below)",
+      "range": {
+        "startLine": 198,
+        "startChar": 36,
+        "endLine": 198,
+        "endChar": 56
+      },
+      "revId": "08f3d220625bdf09c284d3afec6c5b5228489983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438b3bcf_3bcea87c",
+        "filename": "analysis/internal/aip/filter_generator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-23T00:16:36Z",
+      "side": 1,
+      "message": "nit: typo?",
+      "range": {
+        "startLine": 208,
+        "startChar": 51,
+        "endLine": 208,
+        "endChar": 55
+      },
+      "revId": "08f3d220625bdf09c284d3afec6c5b5228489983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5701476_34350d14",
+        "filename": "analysis/internal/aip/filter_generator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-23T00:16:36Z",
+      "side": 1,
+      "message": "perhaps \"cannot use has (:) operator on a non-string field %q\"?\n(trying to think about what message would make sense when shown on the LUCI Analysis UI as a syntax error. I think we should avoid the word \u0027LIKE\u0027 as it is not a part of the syntax.)",
+      "range": {
+        "startLine": 276,
+        "startChar": 32,
+        "endLine": 276,
+        "endChar": 62
+      },
+      "revId": "08f3d220625bdf09c284d3afec6c5b5228489983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f845cd0_5e331464",
+        "filename": "analysis/internal/aip/datamodel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-23T00:16:36Z",
+      "side": 1,
+      "message": "nit: I believe it is customary to use iota and make the consts the type of the enum, [1,2] i.e.\n\n```\ntype ColumnType int32\n\nconst (\n   String ColumnType \u003d iota\n   Bool              \u003d iota\n)\n```\n\nRegarding naming the values, the .pb.go files do use the scheme type_VALUE for enums but for human-written code I believe we stick with mixed caps normally [3].\nE.g. ColumnTypeString or just String would be sufficient I think.\n\nSee:\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/auth/client.go;l\u003d57?q\u003dRPCAuthorityKind\u0026type\u003dcs\n[2] https://go.dev/ref/spec#Iota\n[3] go/go-style/decisions#constant-names",
+      "revId": "9e96024c8bad7560fcf41752b626d092585ad8e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
