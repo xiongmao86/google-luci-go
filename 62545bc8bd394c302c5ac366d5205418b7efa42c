@@ -16,6 +16,24 @@
       "message": "Should the run status for the sub-analyses also be updated? i.e. the nth section analysis that the cancelled reruns were originally for.",
       "revId": "62545bc8bd394c302c5ac366d5205418b7efa42c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59947882_f47e6d39",
+        "filename": "bisection/compilefailureanalysis/cancelanalysis/cancel_analysis.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-23T04:39:15Z",
+      "side": 1,
+      "message": "Thank you for spotting that. Besides nthsection we also need to update the rerun models as well. But I realised that this may require moving things around in the proto, so I\u0027ll do it in another CL.",
+      "parentUuid": "7b0c1429_29a35ada",
+      "revId": "62545bc8bd394c302c5ac366d5205418b7efa42c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
