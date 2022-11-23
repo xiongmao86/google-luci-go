@@ -394,5 +394,52 @@ func TestCreateInvocations(t *testing.T) {
 			So(builds[0].ResultDBUpdateToken, ShouldEqual, "token for build-1")
 			So(builds[0].Proto.Infra.Resultdb.Invocation, ShouldEqual, "invocations/build-1")
 		})
+
+		Convey("dynamic build with builder template", func() {
+			builds := []*model.Build{
+				{
+					ID: 1,
+					Proto: &pb.Build{
+						Id: 1,
+						Builder: &pb.BuilderID{
+							Project: "proj1",
+							Bucket:  "bucket.shadow",
+							Builder: "builder",
+						},
+						Infra: &pb.BuildInfra{
+							Buildbucket: &pb.BuildInfra_Buildbucket{
+								BuilderTemplate: &pb.BuilderID{
+									Project: "proj1",
+									Bucket:  "bucket",
+									Builder: "builder",
+								},
+							},
+							Resultdb: &pb.BuildInfra_ResultDB{},
+						},
+					},
+				},
+			}
+
+			mockClient.EXPECT().CreateInvocation(gomock.Any(), proto.MatcherEqual(
+				&rdbPb.CreateInvocationRequest{
+					InvocationId: "build-1",
+					Invocation: &rdbPb.Invocation{
+						BigqueryExports:  bqExports,
+						ProducerResource: "//cr-buildbucket-dev.appspot.com/builds/1",
+						HistoryOptions:   historyOptions,
+						Realm:            "proj1:bucket.shadow",
+					},
+					RequestId: "build-1",
+				}), gomock.Any()).DoAndReturn(func(ctx context.Context, in *rdbPb.CreateInvocationRequest, opt grpc.CallOption) (*rdbPb.Invocation, error) {
+				h, _ := opt.(grpc.HeaderCallOption)
+				h.HeaderAddr.Set("update-token", "token for build-1")
+				return &rdbPb.Invocation{}, nil
+			})
+
+			err := CreateInvocations(ctx, builds, cfgs, nil, "host")
+			So(err, ShouldBeNil)
+			So(builds[0].ResultDBUpdateToken, ShouldEqual, "token for build-1")
+			So(builds[0].Proto.Infra.Resultdb.Invocation, ShouldEqual, "invocations/build-1")
+		})
 	})
 }
