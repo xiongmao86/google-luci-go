@@ -74,16 +74,14 @@ func TestIngest(t *testing.T) {
 			BuildCritical: true,
 			Changelists: []*pb.Changelist{
 				{
-					Host:      "chromium-review.googlesource.com",
-					Change:    12345,
-					Patchset:  1,
-					OwnerKind: pb.ChangelistOwnerKind_AUTOMATION,
+					Host:     "chromium-review.googlesource.com",
+					Change:   12345,
+					Patchset: 1,
 				},
 				{
-					Host:      "chromium-review.googlesource.com",
-					Change:    67890,
-					Patchset:  2,
-					OwnerKind: pb.ChangelistOwnerKind_HUMAN,
+					Host:     "chromium-review.googlesource.com",
+					Change:   67890,
+					Patchset: 2,
 				},
 			},
 		}
@@ -515,16 +513,14 @@ func expectedClusteredFailure(uniqifier, testRunCount, testRunNum, resultsPerTes
 		BuildCritical:      true,
 		Changelists: []*pb.Changelist{
 			{
-				Host:      "chromium-review.googlesource.com",
-				Change:    12345,
-				Patchset:  1,
-				OwnerKind: pb.ChangelistOwnerKind_AUTOMATION,
+				Host:     "chromium-review.googlesource.com",
+				Change:   12345,
+				Patchset: 1,
 			},
 			{
-				Host:      "chromium-review.googlesource.com",
-				Change:    67890,
-				Patchset:  2,
-				OwnerKind: pb.ChangelistOwnerKind_HUMAN,
+				Host:     "chromium-review.googlesource.com",
+				Change:   67890,
+				Patchset: 2,
 			},
 		},
 		IngestedInvocationId:          "build-123456790123456",
