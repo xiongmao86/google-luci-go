@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c0e702_440a9172",
+        "filename": "bisection/frontend/ui/src/components/analyses_tables/analysis_table_row/analysis_table_row.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-23T01:45:03Z",
+      "side": 1,
+      "message": "Fair. Removed the status and have left the title as is.",
+      "parentUuid": "67e21181_56982577",
+      "revId": "58d13a7cefc09abc1da8a898d39003be957763d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5eccc1b3_974d9ea6",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-11-23T00:55:07Z",
       "side": 1,
       "message": "Currently there is a big gap between \"Culprit commit\" and \"Failed\", making it a bit hard to \"link\" the 2. Is it possible to reduce the gap? I think even a space will work.",
+      "revId": "58d13a7cefc09abc1da8a898d39003be957763d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98cc232d_babda3a3",
+        "filename": "bisection/frontend/ui/src/components/culprits_table/culprits_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-23T01:45:03Z",
+      "side": 1,
+      "message": "Moved the build link to be in the same cell as the label, with `: ` in between.\n\nhttps://screenshot.googleplex.com/4o9sKQtb76ZJUTF",
+      "parentUuid": "5eccc1b3_974d9ea6",
       "revId": "58d13a7cefc09abc1da8a898d39003be957763d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
