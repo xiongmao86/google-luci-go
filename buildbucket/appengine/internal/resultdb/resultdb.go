@@ -49,7 +49,7 @@ func SetMockRecorder(ctx context.Context, mock rdbPb.RecorderClient) context.Con
 // cfgs is the builder config map with the struct of Bucket ID -> Builder name -> *pb.BuilderConfig.
 //
 // Note: it will mutate the value of build.Proto.Infra.Resultdb.Invocation and build.ResultDBUpdateToken.
-func CreateInvocations(ctx context.Context, builds []*model.Build, cfgs map[string]map[string]*pb.BuilderConfig, host string) errors.MultiError {
+func CreateInvocations(ctx context.Context, builds []*model.Build, cfgs map[string]map[string]*pb.BuilderConfig, dynamicBucketCfgs map[string]*pb.Bucket, host string) errors.MultiError {
 	bbHost := info.AppID(ctx) + ".appspot.com"
 	merr := make(errors.MultiError, len(builds))
 
@@ -58,7 +58,11 @@ func CreateInvocations(ctx context.Context, builds []*model.Build, cfgs map[stri
 			i := i
 			b := b
 			proj := b.Proto.Builder.Project
-			cfg := cfgs[protoutil.FormatBucketID(proj, b.Proto.Builder.Bucket)][b.Proto.Builder.Builder]
+			bucket := protoutil.FormatBucketID(proj, b.Proto.Builder.Bucket)
+			cfg := cfgs[bucket][b.Proto.Builder.Builder]
+			if cfg == nil && len(dynamicBucketCfgs) > 0 {
+				cfg = dynamicBucketCfgs[bucket].GetDynamicBuilderTemplate().GetBuilder()
+			}
 			if !cfg.GetResultdb().GetEnable() {
 				continue
 			}

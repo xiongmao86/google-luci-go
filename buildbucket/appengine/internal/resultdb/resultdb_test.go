@@ -136,7 +136,7 @@ func TestCreateInvocations(t *testing.T) {
 				return &rdbPb.Invocation{}, nil
 			})
 
-			err := CreateInvocations(ctx, builds, cfgs, "host")
+			err := CreateInvocations(ctx, builds, cfgs, nil, "host")
 			So(err, ShouldBeNil)
 			So(builds[0].ResultDBUpdateToken, ShouldEqual, "token for build-1")
 			So(builds[0].Proto.Infra.Resultdb.Invocation, ShouldEqual, "invocations/build-1")
@@ -191,7 +191,7 @@ func TestCreateInvocations(t *testing.T) {
 					RequestId: "build-1-123",
 				})).Return(&rdbPb.Invocation{}, nil)
 
-			err := CreateInvocations(ctx, builds, cfgs, "host")
+			err := CreateInvocations(ctx, builds, cfgs, nil, "host")
 			So(err, ShouldBeNil)
 			So(len(builds), ShouldEqual, 1)
 			So(builds[0].ResultDBUpdateToken, ShouldEqual, "token for build id 1")
@@ -229,7 +229,7 @@ func TestCreateInvocations(t *testing.T) {
 					RequestId: "build-1",
 				}), gomock.Any()).Return(nil, grpcStatus.Error(codes.AlreadyExists, "already exists"))
 
-			err := CreateInvocations(ctx, builds, cfgs, "host")
+			err := CreateInvocations(ctx, builds, cfgs, nil, "host")
 			So(err, ShouldErrLike, "failed to create the invocation for build id: 1: rpc error: code = AlreadyExists desc = already exists")
 		})
 
@@ -251,7 +251,7 @@ func TestCreateInvocations(t *testing.T) {
 
 			mockClient.EXPECT().CreateInvocation(gomock.Any(), gomock.Any(), gomock.Any()).Return(nil, grpcStatus.Error(codes.DeadlineExceeded, "timeout"))
 
-			err := CreateInvocations(ctx, builds, cfgs, "host")
+			err := CreateInvocations(ctx, builds, cfgs, nil, "host")
 			So(err, ShouldErrLike, "failed to create the invocation for build id: 1: rpc error: code = DeadlineExceeded desc = timeout")
 		})
 
@@ -310,7 +310,7 @@ func TestCreateInvocations(t *testing.T) {
 				return &rdbPb.Invocation{}, nil
 			})
 
-			err := CreateInvocations(ctx, builds, cfgs, "host")
+			err := CreateInvocations(ctx, builds, cfgs, nil, "host")
 			So(err[0], ShouldErrLike, "failed to create the invocation for build id: 1: rpc error: code = Internal desc = error")
 			So(err[1], ShouldBeNil)
 			So(builds[0].ResultDBUpdateToken, ShouldEqual, "")
@@ -342,9 +342,57 @@ func TestCreateInvocations(t *testing.T) {
 				}},
 			}
 
-			err := CreateInvocations(ctx, builds, cfgs, "host")
+			err := CreateInvocations(ctx, builds, cfgs, nil, "host")
 			So(err, ShouldBeNil)
 			So(builds[0].Proto.Infra.Resultdb.Invocation, ShouldEqual, "")
+		})
+
+		Convey("builds in dynamic bucket", func() {
+			builds := []*model.Build{
+				{
+					ID: 1,
+					Proto: &pb.Build{
+						Id: 1,
+						Builder: &pb.BuilderID{
+							Project: "proj1",
+							Bucket:  "dynamic",
+							Builder: "builder",
+						},
+						Infra: &pb.BuildInfra{Resultdb: &pb.BuildInfra_ResultDB{}},
+					},
+				},
+			}
+
+			mockClient.EXPECT().CreateInvocation(gomock.Any(), proto.MatcherEqual(
+				&rdbPb.CreateInvocationRequest{
+					InvocationId: "build-1",
+					Invocation: &rdbPb.Invocation{
+						ProducerResource: "//cr-buildbucket-dev.appspot.com/builds/1",
+						Realm:            "proj1:dynamic",
+						HistoryOptions:   &rdbPb.HistoryOptions{},
+					},
+					RequestId: "build-1",
+				}), gomock.Any()).DoAndReturn(func(ctx context.Context, in *rdbPb.CreateInvocationRequest, opt grpc.CallOption) (*rdbPb.Invocation, error) {
+				h, _ := opt.(grpc.HeaderCallOption)
+				h.HeaderAddr.Set("update-token", "token for build-1")
+				return &rdbPb.Invocation{}, nil
+			})
+
+			dynamicBucketCfgs := map[string]*pb.Bucket{
+				"proj1/dynamic": {
+					DynamicBuilderTemplate: &pb.Bucket_DynamicBuilderTemplate{
+						Builder: &pb.BuilderConfig{
+							Resultdb: &pb.BuilderConfig_ResultDB{
+								Enable: true,
+							},
+						},
+					},
+				},
+			}
+			err := CreateInvocations(ctx, builds, cfgs, dynamicBucketCfgs, "host")
+			So(err, ShouldBeNil)
+			So(builds[0].ResultDBUpdateToken, ShouldEqual, "token for build-1")
+			So(builds[0].Proto.Infra.Resultdb.Invocation, ShouldEqual, "invocations/build-1")
 		})
 	})
 }
