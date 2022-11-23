@@ -328,7 +328,7 @@ func scheduleRequestFromTemplate(ctx context.Context, req *pb.ScheduleBuildReque
 //
 // A single returned error means a global error which applies to every request.
 // Otherwise, it would be a MultiError where len(MultiError) equals to len(builderIDs).
-func fetchBuilderConfigs(ctx context.Context, builderIDs []*pb.BuilderID) (map[string]map[string]*pb.BuilderConfig, stringset.Set, error) {
+func fetchBuilderConfigs(ctx context.Context, builderIDs []*pb.BuilderID) (map[string]map[string]*pb.BuilderConfig, map[string]*pb.Bucket, error) {
 	merr := make(errors.MultiError, len(builderIDs))
 	var bcks []*model.Bucket
 
@@ -372,7 +372,7 @@ func fetchBuilderConfigs(ctx context.Context, builderIDs []*pb.BuilderID) (map[s
 		return nil, nil, errors.Annotate(err, "failed to fetch entities").Err()
 	}
 
-	dynamicBuckets := stringset.New(0)
+	dynamicBucketCfgs := make(map[string]*pb.Bucket)
 	// Check buckets to see if they support dynamically scheduling builds for builders which are not pre-defined.
 	for _, b := range bcks {
 		if b.Proto.GetName() == "" {
@@ -396,7 +396,7 @@ func fetchBuilderConfigs(ctx context.Context, builderIDs []*pb.BuilderID) (map[s
 			if (*bckCfgs[bucket]).GetSwarming() == nil {
 				delete(bldrCfgs[bucket], b.ID)
 				if (*bckCfgs[bucket]).GetDynamicBuilderTemplate() != nil {
-					dynamicBuckets.Add(bucket)
+					dynamicBucketCfgs[bucket] = *bckCfgs[bucket]
 				}
 				continue
 			}
@@ -418,9 +418,9 @@ func fetchBuilderConfigs(ctx context.Context, builderIDs []*pb.BuilderID) (map[s
 
 	// doesn't contain any errors.
 	if merr.First() == nil {
-		return ret, dynamicBuckets, nil
+		return ret, dynamicBucketCfgs, nil
 	}
-	return ret, dynamicBuckets, merr.AsError()
+	return ret, dynamicBucketCfgs, merr.AsError()
 }
 
 // builderMatches returns whether or not the given builder matches the given
@@ -1191,7 +1191,7 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 	for _, req := range reqs {
 		bldrIDs = append(bldrIDs, req.Builder)
 	}
-	cfgs, dynamicBuckets, err := fetchBuilderConfigs(ctx, bldrIDs)
+	cfgs, dynamicBucketCfgs, err := fetchBuilderConfigs(ctx, bldrIDs)
 	if me, ok := err.(errors.MultiError); ok {
 		merr = mergeErrs(merr, me, "error fetching builders", func(i int) int { return i })
 	} else if err != nil {
@@ -1243,7 +1243,7 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 		}
 
 		setExperimentsFromProto(blds[i])
-		blds[i].IsLuci = cfg != nil || dynamicBuckets.Has(bucket)
+		blds[i].IsLuci = cfg != nil || dynamicBucketCfgs[bucket] != nil
 		blds[i].PubSubCallback.Topic = validReq[i].GetNotify().GetPubsubTopic()
 		blds[i].PubSubCallback.UserData = validReq[i].GetNotify().GetUserData()
 		// Tags are stored in the outer struct (see model/build.go).
@@ -1273,13 +1273,13 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 		reqIDs = append(reqIDs, req.RequestId)
 	}
 	bc := &buildCreator{
-		globalCfg:      globalCfg,
-		blds:           blds,
-		cfgs:           cfgs,
-		dynamicBuckets: dynamicBuckets,
-		idxMapBldToReq: idxMapBlds,
-		reqIDs:         reqIDs,
-		merr:           merr,
+		globalCfg:         globalCfg,
+		blds:              blds,
+		cfgs:              cfgs,
+		dynamicBucketCfgs: dynamicBucketCfgs,
+		idxMapBldToReq:    idxMapBlds,
+		reqIDs:            reqIDs,
+		merr:              merr,
 	}
 	return bc.createBuilds(ctx)
 }

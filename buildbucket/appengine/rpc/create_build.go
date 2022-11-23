@@ -458,8 +458,9 @@ type buildCreator struct {
 	// Builder configs referenced by the given requests in a map of
 	// Bucket ID -> Builder name -> *pb.BuilderConfig.
 	cfgs map[string]map[string]*pb.BuilderConfig
-	// dynamicBuckets contains dynamic buckets.
-	dynamicBuckets stringset.Set
+	// Dynamic bucket configs referenced by the given requests in a map of
+	// Bucket ID -> *pb.Bucket.
+	dynamicBucketCfgs map[string]*pb.Bucket
 	// idxMapBldToReq is an index map of index of blds -> index of reqIDs.
 	idxMapBldToReq []int
 	// RequestIDs of each request.
@@ -513,7 +514,9 @@ func (bc *buildCreator) createBuilds(ctx context.Context) ([]*model.Build, error
 	err := parallel.FanOutIn(func(work chan<- func() error) {
 		work <- func() error { return model.UpdateBuilderStat(ctx, validBlds, now) }
 		if rdbHost := bc.globalCfg.GetResultdb().GetHostname(); rdbHost != "" {
-			work <- func() error { return resultdb.CreateInvocations(ctx, validBlds, bc.cfgs, rdbHost) }
+			work <- func() error {
+				return resultdb.CreateInvocations(ctx, validBlds, bc.cfgs, bc.dynamicBucketCfgs, rdbHost)
+			}
 		}
 		work <- func() error { return search.UpdateTagIndex(ctx, validBlds) }
 	})
@@ -589,7 +592,7 @@ func (bc *buildCreator) createBuilds(ctx context.Context) ([]*model.Build, error
 						return errors.Annotate(err, "failed to store build: %d", b.ID).Err()
 					}
 
-					if !bc.dynamicBuckets.Has(bucket) && cfg == nil {
+					if bc.dynamicBucketCfgs[bucket] == nil && cfg == nil {
 						return nil
 					}
 
@@ -713,7 +716,7 @@ func (*Builds) CreateBuild(ctx context.Context, req *pb.CreateBuildRequest) (*pb
 	}
 
 	// Bucket -> Builder -> *pb.BuilderConfig.
-	cfgs, dynamicBuckets, err := fetchBuilderConfigs(ctx, []*pb.BuilderID{req.Build.Builder})
+	cfgs, dynamicBucketCfgs, err := fetchBuilderConfigs(ctx, []*pb.BuilderID{req.Build.Builder})
 	if err != nil {
 		return nil, errors.Annotate(err, "error fetching builder config").Err()
 	}
@@ -722,13 +725,13 @@ func (*Builds) CreateBuild(ctx context.Context, req *pb.CreateBuildRequest) (*pb
 		Proto: req.Build,
 	}
 	bc := &buildCreator{
-		globalCfg:      globalCfg,
-		blds:           []*model.Build{bld},
-		cfgs:           cfgs,
-		dynamicBuckets: dynamicBuckets,
-		idxMapBldToReq: []int{0},
-		reqIDs:         []string{req.RequestId},
-		merr:           make(errors.MultiError, 1),
+		globalCfg:         globalCfg,
+		blds:              []*model.Build{bld},
+		cfgs:              cfgs,
+		dynamicBucketCfgs: dynamicBucketCfgs,
+		idxMapBldToReq:    []int{0},
+		reqIDs:            []string{req.RequestId},
+		merr:              make(errors.MultiError, 1),
 	}
 	blds, err := bc.createBuilds(ctx)
 	if err != nil {
