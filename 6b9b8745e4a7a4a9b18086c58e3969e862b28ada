@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0ad3f6e9_74d4b052",
+        "filename": "bisection/util/linkconstructor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-24T05:46:38Z",
+      "side": 1,
+      "message": "Done, summary now uses review URL instead of commit ID.",
+      "parentUuid": "d74604f1_03f72d77",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 9
+      },
+      "revId": "6b9b8745e4a7a4a9b18086c58e3969e862b28ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "fd59ae57_f3fe2024",
         "filename": "bisection/util/linkconstructor.go",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "writtenOn": "2022-11-24T05:10:22Z",
       "side": 1,
       "message": "How about we create a Go link for it (e.g. go/luci-bisection-bug), then we can update the go link to Buganizer later without code change?\n\nBut I think Go link does not support dynamic argument though, so I don\u0027t have a strong opinion on this.",
+      "revId": "6b9b8745e4a7a4a9b18086c58e3969e862b28ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d657840_6a5f89aa",
+        "filename": "bisection/util/linkconstructor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-24T05:46:38Z",
+      "side": 1,
+      "message": "It doesn\u0027t look like go links support dynamic args, at least from my cursory look through the go link creation tool.",
+      "parentUuid": "fd59ae57_f3fe2024",
       "revId": "6b9b8745e4a7a4a9b18086c58e3969e862b28ada",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
