@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "784ca8a8_cd651919",
+        "filename": "milo/ui/src/pages/invocation_page/invocation_details_tab.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-11-24T03:24:16Z",
+      "side": 1,
+      "message": "nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 105,
+        "startChar": 29,
+        "endLine": 105,
+        "endChar": 31
+      },
+      "revId": "f14ae2660f084fcc010b3dc7e91d1b56a96fc627",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
