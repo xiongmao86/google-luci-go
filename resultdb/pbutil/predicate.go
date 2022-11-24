@@ -15,6 +15,7 @@
 package pbutil
 
 import (
+	"regexp"
 	"regexp/syntax"
 	"strings"
 
@@ -22,6 +23,26 @@ import (
 
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
+
+var (
+	// Unspecified is the error to be used when something is unpeicified when it's
+	// supposed to.
+	Unspecified = errors.Reason("unspecified").Err()
+
+	// DoesNotMatch is the error to be used when a string does not match a regex.
+	DoesNotMatch = errors.Reason("does not match").Err()
+)
+
+// ValidateWithRe validates a value matches the given re.
+func ValidateWithRe(re *regexp.Regexp, value string) error {
+	if value == "" {
+		return Unspecified
+	}
+	if !re.MatchString(value) {
+		return DoesNotMatch
+	}
+	return nil
+}
 
 // testObjectPredicate is implemented by both *pb.TestResultPredicate
 // and *pb.TestExonerationPredicate.
