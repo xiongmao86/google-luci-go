@@ -20,6 +20,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c78dde6b_a725bf01",
+        "filename": "resultdb/internal/config/placeholder_projectconfig_creator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T03:07:11Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "d017222e_dc374ace",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "5208ecd7baa5a0754bcd479b466595a4a667b506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09360b63_ac5f3664",
         "filename": "resultdb/internal/config/validate.go",
         "patchSetId": 2
