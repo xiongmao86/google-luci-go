@@ -16,6 +16,24 @@
       "message": "Nits: Perhaps put a TODO to move this to config?",
       "revId": "2d48583f3cb9139cdb9498f19ecaf4daeccfaf4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f52fad4_89b74ccd",
+        "filename": "bisection/culpritaction/revertculprit/irrevertibleauthor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-24T02:59:51Z",
+      "side": 1,
+      "message": "Added TODO",
+      "parentUuid": "a419426f_61d2beea",
+      "revId": "2d48583f3cb9139cdb9498f19ecaf4daeccfaf4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
