@@ -3,6 +3,132 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ce8f6b8_022df082",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T04:49:18Z",
+      "side": 1,
+      "message": "I believe the interface requires this to return a string, so maybe convert the bug ID to a string when returning",
+      "range": {
+        "startLine": 81,
+        "startChar": 80,
+        "endLine": 81,
+        "endChar": 85
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37edf1b3_a8d2f84c",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T04:49:18Z",
+      "side": 1,
+      "message": "copy/paste error?",
+      "range": {
+        "startLine": 101,
+        "startChar": 36,
+        "endLine": 101,
+        "endChar": 44
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd615d91_f1da595f",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T04:49:18Z",
+      "side": 1,
+      "message": "Can we assert `request.Bug.System \u003d\u003d bugs.BuganizerSystem`? (see monorail manager)",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262094ae_ee33a518",
+        "filename": "analysis/internal/bugs/commentary.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T04:49:18Z",
+      "side": 1,
+      "message": "is this used elsewhere? Maybe inline into the calling method",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 40
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08e05267_19f7ff8f",
+        "filename": "analysis/internal/bugs/commentary.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T04:49:18Z",
+      "side": 1,
+      "message": "If you are going to merge commentaries in GenerateInitialIssueDescription, maybe break this feedback line out into a separate Commentary as well.",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de4837d_79092cca",
+        "filename": "analysis/internal/bugs/commentary.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T04:49:18Z",
+      "side": 1,
+      "message": "is this used elsewhere? Maybe inline into the calling method",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "92724baf_4d7cfe80",
         "filename": "analysis/proto/config/project_config.proto",
         "patchSetId": 3
@@ -14,6 +140,64 @@
       "writtenOn": "2022-11-24T04:17:31Z",
       "side": 1,
       "message": "Better to follow\nhttps://developers.google.com/protocol-buffers/docs/style#enums\n?",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d7f02f_19fdfaa1",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T04:49:18Z",
+      "side": 1,
+      "message": "Please follow https://google.aip.dev/126.\n\nThis is largely the same as the above, but it recommends enum values (except for UNSPECIFIED) should not be prefixed by the name of the enum itself unless it is really needed.\n\nSo basically we just want to add:\n\n// The bug system is not specified. This value must not be used.\nBUG_SYSTEM_UNSPECIFIED \u003d 0;\n\nand renumber the other enum values accordingly.",
+      "parentUuid": "92724baf_4d7cfe80",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bfb8957_66933d2f",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T04:49:18Z",
+      "side": 1,
+      "message": "Please add a brief comment to this field and each field below.",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d941de3_68f9804b",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T04:49:18Z",
+      "side": 1,
+      "message": "nit: prefer \u0027buganizer\u0027, to be consistent with the field above. (This is a configuration message, so it should be fairly clear already that everything is config.)",
+      "range": {
+        "startLine": 42,
+        "startChar": 18,
+        "endLine": 42,
+        "endChar": 34
+      },
       "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +232,109 @@
       "writtenOn": "2022-11-24T04:17:31Z",
       "side": 1,
       "message": "No need to move position of this message?",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "143a694b_e2036683",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T04:49:18Z",
+      "side": 1,
+      "message": "prefer: \"The priority is not specified. Do not use this value.\"",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21268605_a528a14f",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T04:49:18Z",
+      "side": 1,
+      "message": "nit: BUGANIZER_PRIORITY_UNSPECIFIED",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 22
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c1470b_bd0fd7d0",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T04:49:18Z",
+      "side": 1,
+      "message": "Maybe \"Priority 0 (i.e. the highest priority)\"? The comments don\u0027t add anything right now.",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65c99090_9b9fdb6f",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T04:49:18Z",
+      "side": 1,
+      "message": "cluster?",
+      "range": {
+        "startLine": 385,
+        "startChar": 23,
+        "endLine": 385,
+        "endChar": 27
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1104c63f_2050562b",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T04:49:18Z",
+      "side": 1,
+      "message": "as discussed in design, I think it would be better to relax this.\n\nAnd if we are following the approach for monorail, I think we should require people to keep these in sorted order with no duplicates. And make clear that to meet P1 criteria, the bug must first meet the criteria for P2 (and any lower levels of priority that were defined).",
+      "range": {
+        "startLine": 416,
+        "startChar": 4,
+        "endLine": 416,
+        "endChar": 19
+      },
       "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
