@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92724baf_4d7cfe80",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-11-24T04:17:31Z",
+      "side": 1,
+      "message": "Better to follow\nhttps://developers.google.com/protocol-buffers/docs/style#enums\n?",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e225a4_cd771550",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-11-24T04:17:31Z",
+      "side": 1,
+      "message": "I prefer the style found in https://yaqs.corp.google.com/eng/q/7164079117007060992#a1n1",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f44f1bd_4777bfd4",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-11-24T04:17:31Z",
+      "side": 1,
+      "message": "No need to move position of this message?",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8bf45c_0b8f9d48",
+        "filename": "third_party/google.golang.org/genproto/googleapis/devtools/issuetracker/v1/issuetracker_service.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-11-24T04:17:31Z",
+      "side": 1,
+      "message": "Could you add README.md explains how do you import this?",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e087a88c_2365319e",
+        "filename": "third_party/google.golang.org/google/devtools/issuetracker/v1/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2022-11-24T04:17:31Z",
+      "side": 1,
+      "message": "Could you add README.md explains how do you import this?",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
