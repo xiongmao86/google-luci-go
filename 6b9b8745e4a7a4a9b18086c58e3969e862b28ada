@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d74604f1_03f72d77",
+        "filename": "bisection/util/linkconstructor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-24T05:10:22Z",
+      "side": 1,
+      "message": "Perhaps instead of commitID (which is not unique across all repo), we can include the reviewURL of the culprit here, which is easier for us to see what\u0027s going on.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 9
+      },
+      "revId": "6b9b8745e4a7a4a9b18086c58e3969e862b28ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd59ae57_f3fe2024",
+        "filename": "bisection/util/linkconstructor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-24T05:10:22Z",
+      "side": 1,
+      "message": "How about we create a Go link for it (e.g. go/luci-bisection-bug), then we can update the go link to Buganizer later without code change?\n\nBut I think Go link does not support dynamic argument though, so I don\u0027t have a strong opinion on this.",
+      "revId": "6b9b8745e4a7a4a9b18086c58e3969e862b28ada",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
