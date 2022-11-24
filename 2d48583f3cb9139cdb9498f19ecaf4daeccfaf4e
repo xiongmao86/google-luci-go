@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a419426f_61d2beea",
+        "filename": "bisection/culpritaction/revertculprit/irrevertibleauthor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-24T02:52:14Z",
+      "side": 1,
+      "message": "Nits: Perhaps put a TODO to move this to config?",
+      "revId": "2d48583f3cb9139cdb9498f19ecaf4daeccfaf4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
