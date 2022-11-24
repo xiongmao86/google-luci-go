@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa141ca1_da2771b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T03:06:43Z",
+      "side": 1,
+      "message": "Nice work!",
+      "revId": "5208ecd7baa5a0754bcd479b466595a4a667b506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09360b63_ac5f3664",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T03:06:43Z",
+      "side": 1,
+      "message": "Prefer to use ValidateRealm() https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/auth/realms/realms.go;l\u003d103?q\u003dValidateRealm\n\nProbably you copied this from LUCI Analysis ... sorry for setting a bad example, only later learned of the existance of this method 😊",
+      "revId": "5208ecd7baa5a0754bcd479b466595a4a667b506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86287f1c_b5abb859",
+        "filename": "resultdb/pbutil/predicate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-24T03:06:43Z",
+      "side": 1,
+      "message": "I\u0027m not quite clear why this method is defined over here in pbutil. Suggest inlining this into validateStringConfig\n\n(and deleting the constant added to this file)",
+      "revId": "5208ecd7baa5a0754bcd479b466595a4a667b506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
