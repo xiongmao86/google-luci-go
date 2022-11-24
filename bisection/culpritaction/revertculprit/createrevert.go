@@ -127,8 +127,9 @@ func generateRevertDescription(ctx context.Context, culpritModel *model.Suspect,
 			fmt.Sprintf("Revert \"%s~%d\"", culprit.Project, culprit.Number))
 	}
 
+	commitID := culpritModel.GitilesCommit.Id
 	paragraphs = append(paragraphs,
-		fmt.Sprintf("This reverts commit %s.", culpritModel.GitilesCommit.Id))
+		fmt.Sprintf("This reverts commit %s.", commitID))
 
 	// Add link to LUCI Bisection failure analysis details and failed build
 	bbid, err := datastoreutil.GetAssociatedBuildID(ctx, culpritModel)
@@ -145,8 +146,9 @@ func generateRevertDescription(ctx context.Context, culpritModel *model.Suspect,
 	paragraphs = append(paragraphs, fmt.Sprintf("Sample failed build: %s",
 		buildURL))
 
-	// TODO (aredulla): add link to file bug for LUCI Bisection if it's a
-	// false positive
+	paragraphs = append(paragraphs,
+		fmt.Sprintf("If this is a false positive, please report it at %s",
+			util.ConstructLUCIBisectionBugURL(ctx, analysisURL, commitID)))
 
 	// Set CQ flags in the last paragraph, i.e. footer of the CL description
 	//

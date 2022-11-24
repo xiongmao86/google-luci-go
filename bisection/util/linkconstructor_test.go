@@ -43,3 +43,18 @@ func TestConstructBuildURL(t *testing.T) {
 			"https://ci.chromium.org/b/123456789876543")
 	})
 }
+
+func TestConstructLUCIBisectionBugURL(t *testing.T) {
+	ctx := context.Background()
+
+	Convey("construct bug URL", t, func() {
+		bugURL := ConstructLUCIBisectionBugURL(ctx,
+			"https://luci-bisection.appspot.com/analysis/b/123456789876543",
+			"deadbeef123456789")
+		expectedBugURL := "https://bugs.chromium.org/p/chromium/issues/entry?" +
+			"comment=Analysis%3A+https%3A%2F%2Fluci-bisection.appspot.com%2Fanalysis%2Fb%2F123456789876543&" +
+			"components=Tools%3ETest%3EFindit&labels=LUCI-Bisection-Wrong&" +
+			"status=Available&summary=Wrongly+blamed+deadbeef123456789"
+		So(bugURL, ShouldEqual, expectedBugURL)
+	})
+}
