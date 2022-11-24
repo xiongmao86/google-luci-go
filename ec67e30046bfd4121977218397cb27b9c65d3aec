@@ -16,6 +16,24 @@
       "message": "If you go to the URL:\n\nhttps://bugs.chromium.org/p/chromium/issues/entry?comment\u003dAnalysis%3A+https%3A%2F%2Fluci-bisection.appspot.com%2Fanalysis%2Fb%2F123456789876543\u0026components\u003dTools%3ETest%3EFindit\u0026labels\u003dLUCI-Bisection-Wrong\u0026status\u003dAvailable\u0026summary\u003dWrongly+blamed+%22%20+%20%22https%3A%2F%2Fchromium-test-review.googlesource.com%2Fc%2Fchromium%2Ftest%2Fsrc%2F%2B%2F1234567\n\nand click submit, the Pri and Type fields are required. I think we should also pre-set those fields.",
       "revId": "ec67e30046bfd4121977218397cb27b9c65d3aec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c4110c9_2ee77caf",
+        "filename": "bisection/util/linkconstructor_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-24T06:18:58Z",
+      "side": 1,
+      "message": "Done, set default priority to `3: Not time critical` and type to `Bug`",
+      "parentUuid": "979246a0_7f3984b0",
+      "revId": "ec67e30046bfd4121977218397cb27b9c65d3aec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
