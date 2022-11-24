@@ -15,9 +15,8 @@
 package bugs
 
 import (
-	"errors"
-
 	"go.chromium.org/luci/analysis/internal/clustering"
+	"go.chromium.org/luci/common/errors"
 )
 
 type BugUpdateRequest struct {
@@ -32,6 +31,9 @@ type BugUpdateRequest struct {
 	// If this if false, the BugUpdateRequest is only made to determine if the
 	// bug is the duplicate of another bug and if the rule should be archived.
 	IsManagingBug bool
+	// Whether the user enabled priority updates for the Bug.
+	// If this is false, the bug priority will not change.
+	IsManagingBugPriority bool
 	// The identity of the rule associated with the bug.
 	RuleID string
 }
