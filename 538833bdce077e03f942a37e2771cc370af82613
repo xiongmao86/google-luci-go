@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "049af041_3ee91729",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-24T03:13:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "95e852d7_8e56378c",
+      "revId": "538833bdce077e03f942a37e2771cc370af82613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "777661c4_19b5be3f",
@@ -190,6 +208,24 @@
       "side": 1,
       "message": "I think we use third_party dir even if that is owned by google but imported from other place.",
       "parentUuid": "62b8ec43_f7e7c2a0",
+      "revId": "538833bdce077e03f942a37e2771cc370af82613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7213c3a7_9bc42c25",
+        "filename": "go.mod",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-24T03:13:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08ef7c4c_d0bfe071",
       "revId": "538833bdce077e03f942a37e2771cc370af82613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
