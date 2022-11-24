@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df839bc2_5d00197d",
+        "filename": "resultdb/configs/projects/chromeos/luci-resultdb-dev-template.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-11-24T01:26:15Z",
+      "side": 1,
+      "message": "Copied from https://chrome-internal-review.googlesource.com/c/infradata/config/+/4830865/4/configs/luci-resultdb/config.cfg",
+      "revId": "9b3a848e9a5eff790293e77be407ce400a92e431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
