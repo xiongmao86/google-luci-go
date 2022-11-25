@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3179f2be_6e089dbe",
+        "filename": "bisection/internal/oncallrotation/chromium/chromium.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-25T05:15:30Z",
+      "side": 1,
+      "message": "(forgot to click Resolved when commenting previously)",
+      "parentUuid": "cb3acf06_c4495eb4",
+      "revId": "a8c0e0d77f97486d2f880c33a25fc3c4d74d00e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8617fbc5_2ed0dff4",
