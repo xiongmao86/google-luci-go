@@ -18,6 +18,7 @@ import (
 	"context"
 
 	"go.chromium.org/luci/bisection/internal/gerrit"
+	"go.chromium.org/luci/bisection/internal/oncallrotation"
 	"go.chromium.org/luci/bisection/model"
 
 	"go.chromium.org/luci/common/clock"
@@ -36,13 +37,15 @@ import (
 //   - the culprit is not yet older than the maximum revertible culprit age
 func commitRevert(ctx context.Context, gerritClient *gerrit.Client,
 	culpritModel *model.Suspect, revert *gerritpb.ChangeInfo) (bool, error) {
-	// TODO (aredulla): CC sheriffs on rotation
-	_, err := gerritClient.CommitRevert(
-		ctx,
-		revert,
-		"LUCI Bisection is automatically submitting this revert.",
-		[]*gerritpb.AccountInfo{},
-	)
+	// CC on-call arborists
+	ccEmails, err := oncallrotation.GetOnCallRotation(ctx,
+		culpritModel.GitilesCommit.Project)
+	if err != nil {
+		return false, errors.Annotate(err, "failed getting accounts to CC on bot-commit").Err()
+	}
+
+	_, err = gerritClient.CommitRevert(ctx, revert,
+		"LUCI Bisection is automatically submitting this revert.", ccEmails)
 	if err != nil {
 		return false, err
 	}

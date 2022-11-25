@@ -26,7 +26,7 @@ import (
 )
 
 func SendHttpRequest(c context.Context, req *http.Request, timeout time.Duration) (string, error) {
-	c, cancel := context.WithTimeout(c, 30*time.Second)
+	c, cancel := context.WithTimeout(c, timeout)
 	defer cancel()
 
 	transport, err := auth.GetRPCTransport(c, auth.AsProject)
