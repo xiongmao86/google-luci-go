@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a12ebc8_0918d124",
+        "filename": "bisection/culpritaction/revertculprit/commitrevert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-25T05:08:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e4501b8_ceab3eeb",
+      "revId": "a8c0e0d77f97486d2f880c33a25fc3c4d74d00e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbf1b8f7_65762b39",
@@ -37,6 +55,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb3acf06_c4495eb4",
+        "filename": "bisection/internal/oncallrotation/chromium/chromium.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-25T05:08:44Z",
+      "side": 1,
+      "message": "I have",
+      "parentUuid": "bbf1b8f7_65762b39",
+      "revId": "a8c0e0d77f97486d2f880c33a25fc3c4d74d00e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7658d252_274a1ccb",
+        "filename": "bisection/internal/oncallrotation/chromium/chromium.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-25T05:08:44Z",
+      "side": 1,
+      "message": "I have refactored this to be package `rotationproxy`, and have removed `Chromium` specific things, other than the switch to get the rotation proxy name based on the project.",
+      "parentUuid": "bbf1b8f7_65762b39",
+      "revId": "a8c0e0d77f97486d2f880c33a25fc3c4d74d00e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8617fbc5_2ed0dff4",
         "filename": "bisection/internal/oncallrotation/rotation.go",
         "patchSetId": 1
@@ -48,6 +102,30 @@
       "writtenOn": "2022-11-25T02:50:43Z",
       "side": 1,
       "message": "Perhaps we should rename this to \"GetOnCallEmails\" or similar.\n\n\"GetOnCallRotation\" sounds like it would return the rotation name.",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "a8c0e0d77f97486d2f880c33a25fc3c4d74d00e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf1578b_7dda07b1",
+        "filename": "bisection/internal/oncallrotation/rotation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-11-25T05:08:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8617fbc5_2ed0dff4",
       "range": {
         "startLine": 27,
         "startChar": 5,
