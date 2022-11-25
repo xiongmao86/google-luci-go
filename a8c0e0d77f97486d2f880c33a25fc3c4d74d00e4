@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e4501b8_ceab3eeb",
+        "filename": "bisection/culpritaction/revertculprit/commitrevert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-25T02:50:43Z",
+      "side": 1,
+      "message": "I am not sure if we should abort the whole flow only because we failed to get the emails to CC. Maybe logging an error and continue would make more sense.",
+      "revId": "a8c0e0d77f97486d2f880c33a25fc3c4d74d00e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf1b8f7_65762b39",
+        "filename": "bisection/internal/oncallrotation/chromium/chromium.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-25T02:50:43Z",
+      "side": 1,
+      "message": "I would probably won\u0027t name this file as \"chromium\", because:\n\n1. chrome-ops-rotation-proxy is not only for chromium. See https://source.corp.google.com/piper///depot/google3/googleclient/chrome/infra/rotation_exporter/rotation_config.gcl, and we don\u0027t want to be chromium-specific.\n\n2. I would expect all the rotations we care about will be handled by the rotation proxy, if not, it is easy to put them in.\n\nSo I would suggest we can make a general service to call the rotation proxy, and in the function GetOnCallRotation, we can have something like\n\n```\ncase \"chromium/src\":\n\t\treturn rotationproxy.GetCurrentOncalls(ctx, \"chrome-build-sheriff\")\n\t\t\n```",
+      "revId": "a8c0e0d77f97486d2f880c33a25fc3c4d74d00e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8617fbc5_2ed0dff4",
+        "filename": "bisection/internal/oncallrotation/rotation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-25T02:50:43Z",
+      "side": 1,
+      "message": "Perhaps we should rename this to \"GetOnCallEmails\" or similar.\n\n\"GetOnCallRotation\" sounds like it would return the rotation name.",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "a8c0e0d77f97486d2f880c33a25fc3c4d74d00e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
