@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80b31963_b7322394",
+        "filename": "resultdb/internal/config/project_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-11-28T23:56:33Z",
+      "side": 1,
+      "message": "I think we cannot use `${appid}` since RDB is not running in GAE. Is the project available in flags as per https://chrome-internal.googlesource.com/infradata/k8s/+/f25b4798b1433630630a9c27f4813b2255843e45/projects/luci-resultdb/prod/generated/stable.gen.yaml#58? Or how could we differentiate between `luci-resultdb.cfg` and `luci-resultdb-dev.cfg`?",
+      "revId": "ec61b0baac687bfaca05183fe6974ffa0e26e1ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
