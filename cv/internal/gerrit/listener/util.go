@@ -16,7 +16,6 @@ package listener
 
 import (
 	"context"
-	"regexp"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry/transient"
@@ -36,33 +35,9 @@ func IsPubsubEnabled(ctx context.Context, prj string) (bool, error) {
 	if err != nil {
 		return false, transient.Tag.Apply(err)
 	}
-
-	res, err := anchorRegexps(cfg.GetEnabledProjectRegexps())
+	chk, err := MakeListenerProjectChecker(ctx, cfg)
 	if err != nil {
-		// The config validation shouldn't allow this to happen.
-		return false, err
+		return false, errors.Annotate(err, "MakeListenerProjectChecker").Err()
 	}
-	for _, re := range res {
-		if re.Match([]byte(prj)) {
-			return true, nil
-		}
-	}
-	return false, nil
-}
-
-// anchorRegexps converts partial match regexs to full matches.
-//
-// Returns compiled regexps of them.
-func anchorRegexps(partials []string) ([]*regexp.Regexp, error) {
-	var me errors.MultiError
-	var res []*regexp.Regexp
-	for _, p := range partials {
-		re, err := regexp.Compile("^" + p + "$")
-		me.MaybeAdd(err)
-		res = append(res, re)
-	}
-	if me.AsError() == nil {
-		return res, nil
-	}
-	return nil, me
+	return chk(prj)
 }
