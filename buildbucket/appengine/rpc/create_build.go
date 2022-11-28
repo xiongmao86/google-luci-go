@@ -513,7 +513,9 @@ func (bc *buildCreator) createBuilds(ctx context.Context) ([]*model.Build, error
 	err := parallel.FanOutIn(func(work chan<- func() error) {
 		work <- func() error { return model.UpdateBuilderStat(ctx, validBlds, now) }
 		if rdbHost := bc.globalCfg.GetResultdb().GetHostname(); rdbHost != "" {
-			work <- func() error { return resultdb.CreateInvocations(ctx, validBlds, bc.cfgs, rdbHost) }
+			work <- func() error {
+				return resultdb.CreateInvocations(ctx, validBlds, bc.cfgs, rdbHost)
+			}
 		}
 		work <- func() error { return search.UpdateTagIndex(ctx, validBlds) }
 	})
@@ -712,8 +714,12 @@ func (*Builds) CreateBuild(ctx context.Context, req *pb.CreateBuildRequest) (*pb
 		return nil, appstatus.BadRequest(err)
 	}
 
-	// Bucket -> Builder -> *pb.BuilderConfig.
-	cfgs, dynamicBuckets, err := fetchBuilderConfigs(ctx, []*pb.BuilderID{req.Build.Builder})
+	// Bucket -> Builder -> *pb.BuilderConfig and Bucket -> *pb.Bucket.
+	bldrIDs := []*pb.BuilderID{req.Build.Builder}
+	if req.Build.GetInfra().GetBuildbucket().GetBuilderTemplate() != nil {
+		bldrIDs = append(bldrIDs, req.Build.Infra.Buildbucket.BuilderTemplate)
+	}
+	cfgs, dynamicBuckets, err := fetchBuilderConfigs(ctx, bldrIDs)
 	if err != nil {
 		return nil, errors.Annotate(err, "error fetching builder config").Err()
 	}
