@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64a173ff_80f181eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-28T23:31:53Z",
+      "side": 1,
+      "message": "I confess I still don\u0027t fully grok what is going on, but as long as tests are comprehensive, it is ok. My main concern is os.Stat vs os.Lstat.",
+      "revId": "bec53a320c843a3ef545809db9c30807b03c8409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be982ae_caea62c5",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-28T23:31:53Z",
+      "side": 1,
+      "message": "is this unicode-safe? Are there utf-8 rune byte encodings that have \u0027/\u0027 inside?",
+      "range": {
+        "startLine": 466,
+        "startChar": 2,
+        "endLine": 466,
+        "endChar": 50
+      },
+      "revId": "bec53a320c843a3ef545809db9c30807b03c8409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c373d3_289db773",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-28T23:31:53Z",
+      "side": 1,
+      "message": "contain",
+      "range": {
+        "startLine": 513,
+        "startChar": 9,
+        "endLine": 513,
+        "endChar": 16
+      },
+      "revId": "bec53a320c843a3ef545809db9c30807b03c8409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452b5199_4c78e38e",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-28T23:31:53Z",
+      "side": 1,
+      "message": "you forgot the dot, unacceptable",
+      "range": {
+        "startLine": 513,
+        "startChar": 40,
+        "endLine": 513,
+        "endChar": 41
+      },
+      "revId": "bec53a320c843a3ef545809db9c30807b03c8409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26924423_dadf2232",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-28T23:31:53Z",
+      "side": 1,
+      "message": "I think we should use Lstat here everywhere, otherwise using symlinks somewhere in paths would result in weird shit",
+      "range": {
+        "startLine": 529,
+        "startChar": 16,
+        "endLine": 529,
+        "endChar": 20
+      },
+      "revId": "bec53a320c843a3ef545809db9c30807b03c8409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2009d303_c3d656d2",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-28T23:31:53Z",
+      "side": 1,
+      "message": "should this be whichSlash+i? I don\u0027t understand the offset here.",
+      "range": {
+        "startLine": 573,
+        "startChar": 20,
+        "endLine": 573,
+        "endChar": 21
+      },
+      "revId": "bec53a320c843a3ef545809db9c30807b03c8409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff798c7_d24a2876",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-28T23:31:53Z",
+      "side": 1,
+      "message": "this looks misplaced",
+      "range": {
+        "startLine": 590,
+        "startChar": 2,
+        "endLine": 590,
+        "endChar": 55
+      },
+      "revId": "bec53a320c843a3ef545809db9c30807b03c8409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
