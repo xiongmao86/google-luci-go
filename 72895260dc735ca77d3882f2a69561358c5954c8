@@ -412,6 +412,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d2f4f1_b542ab5d",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-28T20:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "912cee8d_2fd24022",
+      "range": {
+        "startLine": 606,
+        "startChar": 3,
+        "endLine": 608,
+        "endChar": 4
+      },
+      "revId": "72895260dc735ca77d3882f2a69561358c5954c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f356e637_a92aa3eb",
@@ -449,6 +473,30 @@
       "side": 1,
       "message": "I thought of this... I thought that all those extra stats would be worse that what\u0027s here, but I think you\u0027re right that it would be more robust. I\u0027ll fix this.",
       "parentUuid": "f356e637_a92aa3eb",
+      "range": {
+        "startLine": 612,
+        "startChar": 0,
+        "endLine": 620,
+        "endChar": 2
+      },
+      "revId": "72895260dc735ca77d3882f2a69561358c5954c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94b89ece_57a6d42e",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-28T20:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c18f883_d3c86f80",
       "range": {
         "startLine": 612,
         "startChar": 0,
