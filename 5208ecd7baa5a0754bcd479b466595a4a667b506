@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "512ec54d_4a9112ba",
+        "filename": "resultdb/internal/config/placeholder_projectconfig_creator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-11-28T18:26:17Z",
+      "side": 1,
+      "message": "Ack. Will add in next CL",
+      "parentUuid": "c78dde6b_a725bf01",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "5208ecd7baa5a0754bcd479b466595a4a667b506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09360b63_ac5f3664",
@@ -59,6 +83,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "decc8d24_d5830841",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-11-28T18:26:17Z",
+      "side": 1,
+      "message": "Nice. Updated to use that, thanks!",
+      "parentUuid": "09360b63_ac5f3664",
+      "revId": "5208ecd7baa5a0754bcd479b466595a4a667b506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86287f1c_b5abb859",
@@ -72,6 +114,24 @@
       "writtenOn": "2022-11-24T03:06:43Z",
       "side": 1,
       "message": "I\u0027m not quite clear why this method is defined over here in pbutil. Suggest inlining this into validateStringConfig\n\n(and deleting the constant added to this file)",
+      "revId": "5208ecd7baa5a0754bcd479b466595a4a667b506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41957a5b_14be40f2",
+        "filename": "resultdb/pbutil/predicate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-11-28T18:26:17Z",
+      "side": 1,
+      "message": "Done.\n\nI was following the example in LUCI Analysis: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/pbutil/predicate.go;l\u003d59\n\nBut right now I think it\u0027s cleaner to inline it in the validateStringConfig func, so I did it as you suggested",
+      "parentUuid": "86287f1c_b5abb859",
       "revId": "5208ecd7baa5a0754bcd479b466595a4a667b506",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
