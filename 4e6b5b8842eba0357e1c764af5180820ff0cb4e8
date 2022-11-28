@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28a44d62_95d81bf3",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 48
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-28T20:08:02Z",
+      "side": 1,
+      "message": "please don\u0027t pull in a new testing library just for this test; either use convey (look at all other tests in this repo) or just do the assertion code directly yourself",
+      "range": {
+        "startLine": 21,
+        "startChar": 9,
+        "endLine": 21,
+        "endChar": 12
+      },
+      "revId": "4e6b5b8842eba0357e1c764af5180820ff0cb4e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
