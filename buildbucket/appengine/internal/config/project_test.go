@@ -31,6 +31,7 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
 
@@ -565,6 +566,82 @@ func TestValidateProject(t *testing.T) {
 			allErrs := fmt.Sprintf("%s\n%s", ve.Errors[0].Error(), ve.Errors[1].Error())
 			So(allErrs, ShouldContainSubstring, `key "is_luci": reserved key`)
 			So(allErrs, ShouldContainSubstring, `key "is_experimental": reserved key`)
+		})
+	})
+
+	Convey("validate builds_notification_topics", t, func() {
+		ctx, psserver, psclient, err := clients.SetupTestPubsub(context.Background(), "cloud-project-1")
+		defer psserver.Close()
+		vctx := &validation.Context{Context:ctx}
+		So(err, ShouldBeNil)
+		_, err = psclient.CreateTopic(ctx, "topic1")
+		So(err, ShouldBeNil)
+
+		Convey("wrong topic format", func() {
+			Convey("wrong topic name", func() {
+				validateBuildNotifyTopics(vctx, []*pb.BuildbucketCfgTopic{{Name: "projects/adsf/"}}, "")
+				ve, ok := vctx.Finalize().(*validation.Error)
+				So(ok, ShouldEqual, true)
+				So(len(ve.Errors), ShouldEqual, 1)
+				So(ve.Errors[0].Error(), ShouldContainSubstring, `topic "projects/adsf/" does not match "^projects/(.*)/topics/(.*)$"`)
+			})
+			Convey("wrong topic id prefix", func() {
+				validateBuildNotifyTopics(vctx, []*pb.BuildbucketCfgTopic{{Name: "projects/proj/topics/goog11"}}, "")
+				ve, ok := vctx.Finalize().(*validation.Error)
+				So(ok, ShouldEqual, true)
+				So(len(ve.Errors), ShouldEqual, 1)
+				So(ve.Errors[0].Error(), ShouldContainSubstring, `topic id "goog11" shouldn't begin with the string goog`)
+			})
+			Convey("wrong topic id format", func() {
+				validateBuildNotifyTopics(vctx, []*pb.BuildbucketCfgTopic{{Name: "projects/proj/topics/abc##"}}, "")
+				ve, ok := vctx.Finalize().(*validation.Error)
+				So(ok, ShouldEqual, true)
+				So(len(ve.Errors), ShouldEqual, 1)
+				So(ve.Errors[0].Error(), ShouldContainSubstring, `topic id "abc##" does not match "^[A-Za-z]([0-9A-Za-z\\._\\-~+%]){3,255}$"`)
+			})
+		})
+
+		Convey("one topic", func() {
+			Convey("not exists", func() {
+				validateBuildNotifyTopics(vctx, []*pb.BuildbucketCfgTopic{{Name: "projects/cloud-project-1/topics/topic100"}},"")
+				ve, ok := vctx.Finalize().(*validation.Error)
+				So(ok, ShouldEqual, true)
+				So(len(ve.Errors), ShouldEqual, 1)
+				So(ve.Errors[0].Error(), ShouldContainSubstring, "builds_notification_topics: topic projects/cloud-project-1/topics/topic100 doesn't exist")
+			})
+			Convey("exists", func() {
+				validateBuildNotifyTopics(vctx, []*pb.BuildbucketCfgTopic{{Name: "projects/cloud-project-1/topics/topic1"}}, "")
+				So(vctx.Finalize(), ShouldBeNil)
+			})
+		})
+
+		Convey("more topics", func() {
+			ctx, psserver2, psclient2, err := clients.SetupTestPubsub(vctx.Context, "cloud-project-2")
+			defer psserver2.Close()
+			So(err, ShouldBeNil)
+			_, err = psclient2.CreateTopic(ctx, "topic2")
+			So(err, ShouldBeNil)
+			Convey("some non exists", func() {
+				validateBuildNotifyTopics(vctx, []*pb.BuildbucketCfgTopic{
+					{Name: "projects/cloud-project-1/topics/topic1"},
+					{Name: "projects/cloud-project-1/topics/non-exist"},
+					{Name: "projects/cloud-project-2/topics/topic2"},
+					{Name: "projects/cloud-project-2/topics/non-exist"},
+				}, "")
+				ve, ok := vctx.Finalize().(*validation.Error)
+				So(ok, ShouldEqual, true)
+				So(len(ve.Errors), ShouldEqual, 2)
+				allErrs := fmt.Sprintf("%s\n%s", ve.Errors[0].Error(), ve.Errors[1].Error())
+				So(allErrs, ShouldContainSubstring, "topic projects/cloud-project-1/topics/non-exist doesn't exist")
+				So(allErrs, ShouldContainSubstring, "topic projects/cloud-project-2/topics/non-exist doesn't exist")
+			})
+			Convey("all exists", func() {
+				validateBuildNotifyTopics(vctx, []*pb.BuildbucketCfgTopic{
+					{Name: "projects/cloud-project-1/topics/topic1"},
+					{Name: "projects/cloud-project-2/topics/topic2"},
+				}, "")
+				So(vctx.Finalize(), ShouldBeNil)
+			})
 		})
 	})
 }
