@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cede2d0_4b06d69b",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-28T23:42:32Z",
+      "side": 1,
+      "message": "do we need to validate project name according to https://cloud.google.com/resource-manager/docs/creating-managing-projects#before_you_begin?",
+      "range": {
+        "startLine": 82,
+        "startChar": 45,
+        "endLine": 82,
+        "endChar": 49
+      },
+      "revId": "9750df0434571c414b5f78d01f037df1871058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a463a73e_fb9ebb5b",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-28T23:42:32Z",
+      "side": 1,
+      "message": "Why do we need to validate the existence of pubsub topic during config validation? I\u0027d assume we only need to do that during publish?",
+      "range": {
+        "startLine": 443,
+        "startChar": 3,
+        "endLine": 456,
+        "endChar": 3
+      },
+      "revId": "9750df0434571c414b5f78d01f037df1871058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
