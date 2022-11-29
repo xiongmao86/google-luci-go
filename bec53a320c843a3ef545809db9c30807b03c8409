@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fae6eb3b_b6c0fec5",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T00:24:32Z",
+      "side": 1,
+      "message": "Yes, I checked; this is actually unicode safe (well, utf8 safe; we won\u0027t see utfXX here though)",
+      "parentUuid": "5be982ae_caea62c5",
+      "range": {
+        "startLine": 466,
+        "startChar": 2,
+        "endLine": 466,
+        "endChar": 50
+      },
+      "revId": "bec53a320c843a3ef545809db9c30807b03c8409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50c373d3_289db773",
@@ -87,6 +111,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23c08273_cdf85124",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T00:24:32Z",
+      "side": 1,
+      "message": "👍",
+      "parentUuid": "452b5199_4c78e38e",
+      "range": {
+        "startLine": 513,
+        "startChar": 40,
+        "endLine": 513,
+        "endChar": 41
+      },
+      "revId": "bec53a320c843a3ef545809db9c30807b03c8409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae53217e_070496c7",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T00:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50c373d3_289db773",
+      "range": {
+        "startLine": 513,
+        "startChar": 9,
+        "endLine": 513,
+        "endChar": 16
+      },
+      "revId": "bec53a320c843a3ef545809db9c30807b03c8409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26924423_dadf2232",
@@ -100,6 +172,30 @@
       "writtenOn": "2022-11-28T23:31:53Z",
       "side": 1,
       "message": "I think we should use Lstat here everywhere, otherwise using symlinks somewhere in paths would result in weird shit",
+      "range": {
+        "startLine": 529,
+        "startChar": 16,
+        "endLine": 529,
+        "endChar": 20
+      },
+      "revId": "bec53a320c843a3ef545809db9c30807b03c8409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f90963d_4e6f9c36",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 529,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T00:24:32Z",
+      "side": 1,
+      "message": "Good point; done.",
+      "parentUuid": "26924423_dadf2232",
       "range": {
         "startLine": 529,
         "startChar": 16,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8112d8_b058c8b5",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T00:24:32Z",
+      "side": 1,
+      "message": "no, it\u0027s worse than that; it should have been `whichSlash:` above :/",
+      "parentUuid": "2009d303_c3d656d2",
+      "range": {
+        "startLine": 573,
+        "startChar": 20,
+        "endLine": 573,
+        "endChar": 21
+      },
+      "revId": "bec53a320c843a3ef545809db9c30807b03c8409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eff798c7_d24a2876",
@@ -146,6 +266,30 @@
       "writtenOn": "2022-11-28T23:31:53Z",
       "side": 1,
       "message": "this looks misplaced",
+      "range": {
+        "startLine": 590,
+        "startChar": 2,
+        "endLine": 590,
+        "endChar": 55
+      },
+      "revId": "bec53a320c843a3ef545809db9c30807b03c8409",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68aba6d9_58cc2c1a",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T00:24:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff798c7_d24a2876",
       "range": {
         "startLine": 590,
         "startChar": 2,
