@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ef17dc_4c0bf251",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-29T23:35:50Z",
+      "side": 0,
+      "message": "Since bb go only serves v2 build, I think we could skip this check",
+      "range": {
+        "startLine": 622,
+        "startChar": 0,
+        "endLine": 624,
+        "endChar": 6
+      },
+      "revId": "5afc8ef0de4979d8946688e6035010dcf32791b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
