@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d52bad43_9db80104",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-29T05:44:48Z",
+      "side": 1,
+      "message": "Do not agree -- I think the desired message is \"empty gcs_bucket_name is not allowed\"?",
+      "parentUuid": "bb33832d_49c874d1",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "857d4e11_824e6748",
         "filename": "resultdb/internal/config/validate.go",
         "patchSetId": 3
@@ -131,6 +149,29 @@
       "side": 1,
       "message": "In our other validation routines we do not prepend validate or validating. I think in general it is clear this is inside a validation context so I think this is fine as-is.",
       "parentUuid": "8395c35a_39301f20",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "369d6fb3_1a0ad112",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-29T05:44:48Z",
+      "side": 1,
+      "message": "The context here should be \"allowed_prefixes[\u003coffset\u003e]\" (i.e. the proto field path should be kept as the context)\n\nNote that the final error the user sees will be of the form:\n( context1 / context2 / contextN ): error_message",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 41
+      },
       "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -205,6 +246,70 @@
         "endLine": 65,
         "endChar": 48
       },
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f922f587_38d76225",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-29T05:44:48Z",
+      "side": 1,
+      "message": "In this case that is \"realm_gcs_allowlist[\u003cindex\u003e]\" or \"realm_gcs_allowlist[\u003crealm\u003e]\" if you prefer.\n\nNote that the final error the user sees will be of the form:\n( context1 / context2 / contextN ): error_message",
+      "parentUuid": "a938cbd7_3cbef38c",
+      "range": {
+        "startLine": 65,
+        "startChar": 25,
+        "endLine": 65,
+        "endChar": 48
+      },
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0220271c_28a6ec2d",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-29T05:44:48Z",
+      "side": 1,
+      "message": "nit: bucket (use proto field name)",
+      "range": {
+        "startLine": 73,
+        "startChar": 29,
+        "endLine": 73,
+        "endChar": 44
+      },
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76f4482b_0f3dd93a",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-29T05:44:48Z",
+      "side": 1,
+      "message": "Do we need to validate that the realm names in the Allowlist entries are distinct (that we don\u0027t have two entries for the same realm?)",
       "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
