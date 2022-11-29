@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94d0d5bb_10496a59",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T23:38:03Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "86d3c824_a3f8459e",
+      "revId": "353c5386101abea93535ffbb12e93f9f2f8a7b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43543df7_c80ad048",
