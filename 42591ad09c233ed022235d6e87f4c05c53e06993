@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "377674dd_c4ad2b28",
+        "filename": "cv/internal/configs/srvcfg/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-29T01:49:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ecf2ab16_19ece27d",
+      "range": {
+        "startLine": 90,
+        "startChar": 30,
+        "endLine": 90,
+        "endChar": 55
+      },
+      "revId": "42591ad09c233ed022235d6e87f4c05c53e06993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d70a3004_999b43fd",
