@@ -26,6 +26,123 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "307e1bf9_51f53777",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T00:38:43Z",
+      "side": 1,
+      "message": "(at the very least, I would recommend excluding \u0027/\u0027 in this section from the regex, and the other section, too)",
+      "parentUuid": "3cede2d0_4b06d69b",
+      "range": {
+        "startLine": 82,
+        "startChar": 45,
+        "endLine": 82,
+        "endChar": 49
+      },
+      "revId": "9750df0434571c414b5f78d01f037df1871058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43495c0f_7adcb8c6",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T00:38:43Z",
+      "side": 1,
+      "message": "is this regex derived? I would reference the doc you used to derive it.",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "9750df0434571c414b5f78d01f037df1871058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee616766_5e92e895",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T00:38:43Z",
+      "side": 1,
+      "message": "\u003e S1009: should omit nil check; len() for []*go.chromium.org/luci/buildbucket/proto.BuildbucketCfgTopic is defined as zero\n\nPlease fix.",
+      "parentUuid": "339e00d4_7d237867",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 0
+      },
+      "revId": "9750df0434571c414b5f78d01f037df1871058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d353581_00363524",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T00:38:43Z",
+      "side": 1,
+      "message": "recommend using %q in format strings for user provided values",
+      "range": {
+        "startLine": 446,
+        "startChar": 75,
+        "endLine": 446,
+        "endChar": 76
+      },
+      "revId": "9750df0434571c414b5f78d01f037df1871058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c689289_e9d9e450",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T00:38:43Z",
+      "side": 1,
+      "message": "I wonder if, instead (or in addition), we should do an IAM check here to see if the luci project account also has permission to publish messages to this topic?",
+      "range": {
+        "startLine": 448,
+        "startChar": 33,
+        "endLine": 448,
+        "endChar": 38
+      },
+      "revId": "9750df0434571c414b5f78d01f037df1871058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a463a73e_fb9ebb5b",
         "filename": "buildbucket/appengine/internal/config/project.go",
         "patchSetId": 2
@@ -90,6 +207,29 @@
         "startChar": 3,
         "endLine": 456,
         "endChar": 3
+      },
+      "revId": "9750df0434571c414b5f78d01f037df1871058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea147743_05db5e15",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T00:38:43Z",
+      "side": 1,
+      "message": "since we\u0027re actually checking w/ real cloud APIs; I would actually probably skip the regex here. at best it duplicates what cloud actually does, but at worse it\u0027s out of sync and will cause errors. I would expect the client returned error above to actually have enough information for this?",
+      "range": {
+        "startLine": 467,
+        "startChar": 5,
+        "endLine": 467,
+        "endChar": 22
       },
       "revId": "9750df0434571c414b5f78d01f037df1871058b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
