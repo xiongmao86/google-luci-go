@@ -125,6 +125,9 @@ func TestQueryAnalysis(t *testing.T) {
 				IsRevertCommitted: true,
 				RevertCommitTime:  (&timestamppb.Timestamp{Seconds: 200}).AsTime(),
 			},
+			VerificationStatus: model.SuspectVerificationStatus_ConfirmedCulprit,
+			Score:              100,
+			Justification:      "Justification",
 		}
 		So(datastore.Put(c, suspect), ShouldBeNil)
 		datastore.GetTestable(c).CatchupIndexes()
@@ -296,6 +299,20 @@ func TestQueryAnalysis(t *testing.T) {
 					},
 				},
 			},
+		}), ShouldBeTrue)
+		So(len(analysis.HeuristicResult.Suspects), ShouldEqual, 1)
+		So(proto.Equal(analysis.HeuristicResult.Suspects[0], &pb.HeuristicSuspect{
+			GitilesCommit: &buildbucketpb.GitilesCommit{
+				Host:    "host1",
+				Project: "proj1",
+				Id:      "123xyz",
+			},
+			ReviewUrl:          "http://this/is/review/url",
+			ReviewTitle:        "This is review title",
+			VerificationStatus: pb.VerificationStatus_VERIFICATION_STATUS_CONFIRMED_CULPRIT,
+			Score:              100,
+			Justification:      "Justification",
+			ConfidenceLevel:    pb.SuspectConfidenceLevel_HIGH,
 		}), ShouldBeTrue)
 	})
 

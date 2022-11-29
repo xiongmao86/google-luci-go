@@ -158,11 +158,12 @@ func GetAnalysisResult(c context.Context, analysis *model.CompileFailureAnalysis
 	pbSuspects := make([]*pb.HeuristicSuspect, len(suspects))
 	for i, suspect := range suspects {
 		pbSuspects[i] = &pb.HeuristicSuspect{
-			GitilesCommit:   &suspect.GitilesCommit,
-			ReviewUrl:       suspect.ReviewUrl,
-			Score:           int32(suspect.Score),
-			Justification:   suspect.Justification,
-			ConfidenceLevel: heuristic.GetConfidenceLevel(suspect.Score),
+			GitilesCommit:      &suspect.GitilesCommit,
+			ReviewUrl:          suspect.ReviewUrl,
+			Score:              int32(suspect.Score),
+			Justification:      suspect.Justification,
+			ConfidenceLevel:    heuristic.GetConfidenceLevel(suspect.Score),
+			VerificationStatus: toPbVerificationStatus(suspect.VerificationStatus),
 		}
 
 		// TODO: check access permissions before including the review title.
@@ -381,6 +382,21 @@ func validateListAnalysesRequest(req *pb.ListAnalysesRequest) error {
 	if req.PageSize < 0 {
 		return status.Errorf(codes.InvalidArgument, "Page size can't be negative")
 	}
-
 	return nil
+}
+
+func toPbVerificationStatus(status model.SuspectVerificationStatus) pb.VerificationStatus {
+	switch status {
+	case model.SuspectVerificationStatus_Unverified:
+		return pb.VerificationStatus_VERIFICATION_STATUS_UNVERIFIED
+	case model.SuspectVerificationStatus_UnderVerification:
+		return pb.VerificationStatus_VERIFICATION_STATUS_UNDER_VERIFICATION
+	case model.SuspectVerificationStatus_Vindicated:
+		return pb.VerificationStatus_VERIFICATION_STATUS_VINDICATED
+	case model.SuspectVerificationStatus_ConfirmedCulprit:
+		return pb.VerificationStatus_VERIFICATION_STATUS_CONFIRMED_CULPRIT
+	case model.SuspectVerificationStatus_VerificationError:
+		return pb.VerificationStatus_VERIFICATION_STATUS_ERROR
+	}
+	return pb.VerificationStatus_VERIFICATION_STATUS_UNSPECIFIED
 }
