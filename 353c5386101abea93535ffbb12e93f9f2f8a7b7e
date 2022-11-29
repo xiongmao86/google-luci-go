@@ -16,6 +16,29 @@
       "message": "Changed this cause it\u0027s supposed to stop at currentDir not original path",
       "revId": "353c5386101abea93535ffbb12e93f9f2f8a7b7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43543df7_c80ad048",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T23:07:17Z",
+      "side": 1,
+      "message": "is this a protobuf message? If so, we need to use another comparison other than ShouldResemble (for annoying technical reasons)",
+      "range": {
+        "startLine": 95,
+        "startChar": 18,
+        "endLine": 95,
+        "endChar": 32
+      },
+      "revId": "353c5386101abea93535ffbb12e93f9f2f8a7b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
