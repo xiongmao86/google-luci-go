@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ecf2ab16_19ece27d",
+        "filename": "cv/internal/configs/srvcfg/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-29T01:16:43Z",
+      "side": 1,
+      "message": "No, but https://crrev.com/i/5060342 is in review, and a follow-up CL will update internal/gerrit/listener to use this field instead of enabled_project_regexps.\n\nThis CL itself only affects the service config validator. Here is my plan\n\n1) Land https://crrev.com/i/5060342 first\n2) Land this CL and rollout a new binary\n3) Create a CL with a noop change in settings.cfg, and trigger a dry-run to ensure that all WAI.\n4) Land the next CL, which will train listener to use disabled_project_regexps instead.\n5) Deploy (4) and repeat (3) to ensure that everything WAI.",
+      "parentUuid": "f656267e_0993e410",
+      "range": {
+        "startLine": 90,
+        "startChar": 30,
+        "endLine": 90,
+        "endChar": 55
+      },
+      "revId": "42591ad09c233ed022235d6e87f4c05c53e06993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d70a3004_999b43fd",
         "filename": "cv/internal/configs/validation/service.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-29T00:50:14Z",
       "side": 1,
       "message": "nit: I\u0027d rename to `isGerritListenerEnabled`. isProjEnabled reads to me as whether this project has setup CQ config.",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 98,
+        "endChar": 17
+      },
+      "revId": "42591ad09c233ed022235d6e87f4c05c53e06993",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77c8601_9760d8c9",
+        "filename": "cv/internal/configs/validation/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-29T01:16:43Z",
+      "side": 1,
+      "message": "renamed with isListenerEnabled.",
+      "parentUuid": "d70a3004_999b43fd",
       "range": {
         "startLine": 98,
         "startChar": 4,
