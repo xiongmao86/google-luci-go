@@ -238,6 +238,8 @@ message HeuristicSuspect {
   SuspectConfidenceLevel confidence_level = 6;
   // Title of the review for the commit
   string reviewTitle = 7;
+  // The verification status of the suspect.
+  VerificationStatus verificationStatus = 8;
 }
 
 message NthSectionAnalysisResult {
@@ -277,6 +279,20 @@ message BlameListSingleCommit {
   string commit = 1;
   string reviewUrl = 2;
   string reviewTitle = 3;
+}
+
+enum VerificationStatus {
+  VERIFICATION_STATUS_UNSPECIFIED = 0;
+  // The suspect is unverified, and no verification is running
+  VERIFICATION_STATUS_UNVERIFIED = 1;
+  // The suspect is under verification
+  VERIFICATION_STATUS_UNDER_VERIFICATION = 2;
+  // The suspect is confirmed to be culprit
+  VERIFICATION_STATUS_CONFIRMED_CULPRIT = 3;
+  // This is a false positive - the suspect is not the culprit
+  VERIFICATION_STATUS_VINDICATED = 4;
+  // Some error happened during verification
+  VERIFICATION_STATUS_ERROR = 5;
 }
 
 // AnalysisStatus represents the result status of an analysis
