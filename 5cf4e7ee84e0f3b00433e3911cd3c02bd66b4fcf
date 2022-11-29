@@ -184,6 +184,29 @@
       "message": "nit: I think Go prefers GCS to Gcs?",
       "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a938cbd7_3cbef38c",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-29T05:33:38Z",
+      "side": 1,
+      "message": "prefer to stick with the proto field names as that is easier when folks see the error and that is what we are doing elsewhere",
+      "range": {
+        "startLine": 65,
+        "startChar": 25,
+        "endLine": 65,
+        "endChar": 48
+      },
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
