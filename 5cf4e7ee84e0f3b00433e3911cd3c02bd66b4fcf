@@ -202,6 +202,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "116abf1b_9a32fb71",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-29T22:27:58Z",
+      "side": 1,
+      "message": "I think Jason\u0027s suggestion was good, but I think this ObjectHandle.validate is more effort than it is worth.\n\nGiven the string type in proto should already guarantee valid UTF-8, I don\u0027t think there is much point calling utf8.ValidString directly either:\ngo/textformat-spec#value",
+      "parentUuid": "e1db898c_6a311278",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8395c35a_39301f20",
@@ -280,6 +298,24 @@
         "endLine": 45,
         "endChar": 41
       },
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4de03b9_4b94446a",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-29T22:27:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dcdecd1_bcd245a2",
       "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
