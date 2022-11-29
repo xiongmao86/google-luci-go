@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "086569e4_a61213fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T23:07:31Z",
+      "side": 1,
+      "message": "lgtm w/ question 😊",
+      "revId": "353c5386101abea93535ffbb12e93f9f2f8a7b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "86d3c824_a3f8459e",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 51
