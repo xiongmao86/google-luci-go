@@ -35,6 +35,64 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9af2d3f_7a357c17",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T19:11:05Z",
+      "side": 1,
+      "message": "This function is taking a list of paths in; The user has likely provided these paths. If they specify \"C:\\\\some\\\\file\" and \"D:\\\\other\\\\file\", the code now will error out because there is no possible common ancestor for these paths.",
+      "parentUuid": "92ef0dda_79ed8f64",
+      "revId": "6014d1007b68903c2af020a9799614b2fd7df706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbb9af18_a6f1c4d2",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T19:11:05Z",
+      "side": 1,
+      "message": "note: this is the comment for one of the bugs.",
+      "revId": "6014d1007b68903c2af020a9799614b2fd7df706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f7d8a3_e93a2f57",
+        "filename": "common/system/filesystem/filesystem.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T19:11:05Z",
+      "side": 1,
+      "message": "previously we were evaluating \"/\" when we got to root; but in this case all paths are already guaranteed to be the same. Though I just realized this rationale is ALSO wrong, because \"/.git/\" could exist, and we should return the root sentinel error.\n\nFixed in next patchset.",
+      "range": {
+        "startLine": 637,
+        "startChar": 57,
+        "endLine": 637,
+        "endChar": 58
+      },
+      "revId": "6014d1007b68903c2af020a9799614b2fd7df706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e20847a_61ce6008",
@@ -48,6 +106,24 @@
       "writtenOn": "2022-11-29T16:08:48Z",
       "side": 1,
       "message": "is this being used?",
+      "revId": "6014d1007b68903c2af020a9799614b2fd7df706",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae197346_e2fd9d3f",
+        "filename": "common/system/filesystem/filesystem_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T19:11:05Z",
+      "side": 1,
+      "message": "Yep (for ShouldErrLike). Note that this won\u0027t compile if it\u0027s unused.",
+      "parentUuid": "5e20847a_61ce6008",
       "revId": "6014d1007b68903c2af020a9799614b2fd7df706",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
