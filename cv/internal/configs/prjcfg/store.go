@@ -226,7 +226,7 @@ func (c *ConfigGroup) ProjectString() string {
 // projects.
 func GetAllGerritHosts(ctx context.Context) (map[string]stringset.Set, error) {
 	var prjs []*ProjectConfig
-	q := datastore.NewQuery(projectConfigKind).Eq("Enabled", true)
+	q := datastore.NewQuery(projectConfigKind)
 	if err := datastore.GetAll(ctx, q, &prjs); err != nil {
 		return nil, transient.Tag.Apply(err)
 	}
@@ -234,8 +234,12 @@ func GetAllGerritHosts(ctx context.Context) (map[string]stringset.Set, error) {
 	ret := make(map[string]stringset.Set)
 	err := parallel.WorkPool(32, func(work chan<- func() error) {
 		for _, p := range prjs {
+			if !p.Enabled {
+				continue
+			}
 			hosts := stringset.New(4)
 			ret[p.Project] = hosts
+
 			p := p
 			work <- func() error {
 				err := addGerritHosts(ctx, p, hosts)
