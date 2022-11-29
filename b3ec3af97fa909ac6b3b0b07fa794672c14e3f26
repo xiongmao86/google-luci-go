@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea8cb136_90a4ba81",
+        "filename": "cv/internal/configs/prjcfg/store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-29T00:37:29Z",
+      "side": 1,
+      "message": "nit-nit: `Enabled` is an [indexed property](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/configs/prjcfg/store.go;l\u003d57-61;drc\u003d1422a59b7708ce0f5e64925576fd00d0db27748c). Therefore, I think we can just add a filter to the query to load enabled Projects from datastore only.",
+      "range": {
+        "startLine": 237,
+        "startChar": 7,
+        "endLine": 237,
+        "endChar": 16
+      },
+      "revId": "b3ec3af97fa909ac6b3b0b07fa794672c14e3f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52fc200_2af5566a",
+        "filename": "cv/internal/configs/prjcfg/store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-29T00:37:29Z",
+      "side": 1,
+      "message": "👍",
+      "revId": "b3ec3af97fa909ac6b3b0b07fa794672c14e3f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29642793_18e35372",
+        "filename": "cv/internal/configs/prjcfg/store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-29T00:37:29Z",
+      "side": 1,
+      "message": "nit: add \"in Project %q\" as config group name may not contain project information.",
+      "range": {
+        "startLine": 272,
+        "startChar": 60,
+        "endLine": 272,
+        "endChar": 62
+      },
+      "revId": "b3ec3af97fa909ac6b3b0b07fa794672c14e3f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
