@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1d283fad_71051356",
+        "filename": "cv/internal/configs/prjcfg/store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-29T01:06:49Z",
+      "side": 1,
+      "message": "👍 done.",
+      "parentUuid": "ea8cb136_90a4ba81",
+      "range": {
+        "startLine": 237,
+        "startChar": 7,
+        "endLine": 237,
+        "endChar": 16
+      },
+      "revId": "b3ec3af97fa909ac6b3b0b07fa794672c14e3f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a52fc200_2af5566a",
         "filename": "cv/internal/configs/prjcfg/store.go",
         "patchSetId": 8
@@ -54,6 +78,30 @@
       "writtenOn": "2022-11-29T00:37:29Z",
       "side": 1,
       "message": "nit: add \"in Project %q\" as config group name may not contain project information.",
+      "range": {
+        "startLine": 272,
+        "startChar": 60,
+        "endLine": 272,
+        "endChar": 62
+      },
+      "revId": "b3ec3af97fa909ac6b3b0b07fa794672c14e3f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "880d19ca_8f41a92e",
+        "filename": "cv/internal/configs/prjcfg/store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-11-29T01:06:49Z",
+      "side": 1,
+      "message": "L246 annotates the error with the project name.\n\n--------\nMy intent is to annotate an error with such information that the parent cannot find easily.\n\nIn this context, the parent call knows the entire ConfigGroupNames, but wouldn\u0027t have an idea for which chunk(size\u003d16) a given datastore.Get() failed. That\u0027s why this L272 annotates the error with the names in the chunk. However, it should be the caller\u0027s responsibility to annotate the error with the project name, if necessary. That\u0027s why L246 annotates the error with the project name.",
+      "parentUuid": "29642793_18e35372",
       "range": {
         "startLine": 272,
         "startChar": 60,
