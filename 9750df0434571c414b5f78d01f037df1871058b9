@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e42551_ca92a972",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-29T18:42:03Z",
+      "side": 1,
+      "message": "Added the project identifier regex check.",
+      "parentUuid": "3cede2d0_4b06d69b",
+      "range": {
+        "startLine": 82,
+        "startChar": 45,
+        "endLine": 82,
+        "endChar": 49
+      },
+      "revId": "9750df0434571c414b5f78d01f037df1871058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43495c0f_7adcb8c6",
@@ -61,6 +85,30 @@
       "writtenOn": "2022-11-29T00:38:43Z",
       "side": 1,
       "message": "is this regex derived? I would reference the doc you used to derive it.",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "9750df0434571c414b5f78d01f037df1871058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a018fbd8_143ab9af",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-29T18:42:03Z",
+      "side": 1,
+      "message": "Done. added the doc.",
+      "parentUuid": "43495c0f_7adcb8c6",
       "range": {
         "startLine": 83,
         "startChar": 1,
@@ -95,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e258fa_bb9e7ce1",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-29T18:42:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee616766_5e92e895",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 426,
+        "endChar": 0
+      },
+      "revId": "9750df0434571c414b5f78d01f037df1871058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d353581_00363524",
@@ -118,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4466535_210a17b6",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-29T18:42:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d353581_00363524",
+      "range": {
+        "startLine": 446,
+        "startChar": 75,
+        "endLine": 446,
+        "endChar": 76
+      },
+      "revId": "9750df0434571c414b5f78d01f037df1871058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c689289_e9d9e450",
@@ -131,6 +227,30 @@
       "writtenOn": "2022-11-29T00:38:43Z",
       "side": 1,
       "message": "I wonder if, instead (or in addition), we should do an IAM check here to see if the luci project account also has permission to publish messages to this topic?",
+      "range": {
+        "startLine": 448,
+        "startChar": 33,
+        "endLine": 448,
+        "endChar": 38
+      },
+      "revId": "9750df0434571c414b5f78d01f037df1871058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70c4f002_f5da25f1",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-29T18:42:03Z",
+      "side": 1,
+      "message": "Yeah, it does provide a function to do IAM check on per Topic level - `cTopic.IAM().TestPermissions()`.  Since it directly check the publish perm on `topic` level. We don\u0027t need the code to check the topic existence anymore. \n\nBTW, one downside of using the IAM check is there is no way to do the unit tests. Cloud libs provides a way to mock pubsub lib. But their mock pubsub doesn\u0027t implement the `topic.IAM().TestPermissions()` where it returns an IAM handler. I\u0027ve already wasted a few hours but it\u0027s hard/impossible to inject a mock IAM handler inside their fake pubsub client 😞  It\u0027s not worth spending more hours. It\u0027s also a relatively simple logic. I\u0027ll skip unit tests for this part. \n\nI did the E2E testing on Dev, it works well.\n\n(I\u0027ll keep the fakepubsub.go file since it\u0027ll be useful when I write code in BB actually publish msg to external topic.)",
+      "parentUuid": "7c689289_e9d9e450",
       "range": {
         "startLine": 448,
         "startChar": 33,
@@ -225,6 +345,30 @@
       "writtenOn": "2022-11-29T00:38:43Z",
       "side": 1,
       "message": "since we\u0027re actually checking w/ real cloud APIs; I would actually probably skip the regex here. at best it duplicates what cloud actually does, but at worse it\u0027s out of sync and will cause errors. I would expect the client returned error above to actually have enough information for this?",
+      "range": {
+        "startLine": 467,
+        "startChar": 5,
+        "endLine": 467,
+        "endChar": 22
+      },
+      "revId": "9750df0434571c414b5f78d01f037df1871058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a8d1927_ae552745",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-11-29T18:42:03Z",
+      "side": 1,
+      "message": "If checking this before, we can catch some basics errors earlier before to save use to send an API call.",
+      "parentUuid": "ea147743_05db5e15",
       "range": {
         "startLine": 467,
         "startChar": 5,
