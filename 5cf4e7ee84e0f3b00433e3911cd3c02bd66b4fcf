@@ -1,0 +1,171 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06a8985c_375dfcbc",
+        "filename": "resultdb/configs/projects/chromeos/luci-resultdb-dev-template.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-11-29T04:49:03Z",
+      "side": 1,
+      "message": "Since this design pre-dates the partner realm ACL design, wonder if this needs to be a list instead. As we\u0027d have board realms and board/model realms so this list would grow quite substantially and would need to be maintained with each addition of new realms (to capture new devices).\n@mwarton@google.com",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8aec874_f4f59237",
+        "filename": "resultdb/internal/config/placeholder_projectconfig_creator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-11-29T04:49:03Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "0314a2f5_94f11eef",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93fbac1b_192de255",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-11-29T04:49:03Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "430cae76_7333adda",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb33832d_49c874d1",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-11-29T04:49:03Z",
+      "side": 1,
+      "message": "nit: add \u0027:\u0027 after empty",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857d4e11_824e6748",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-11-29T04:49:03Z",
+      "side": 1,
+      "message": "The client doesn\u0027t have validation method we can delegate to?",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8395c35a_39301f20",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-11-29T04:49:03Z",
+      "side": 1,
+      "message": "nit: validate or validating ...",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b2b0990_bd83cfe7",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-11-29T04:49:03Z",
+      "side": 1,
+      "message": "We don\u0027t allow empty prefix?",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1551ed2d_4c6cd872",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-11-29T04:49:03Z",
+      "side": 1,
+      "message": "nit: add bytes.\n\nThough if the prefix already takes up that much space, there\u0027s no room for the actual obj but that\u0027s probably harder to detect.",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e914a595_402bd2eb",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-11-29T04:49:03Z",
+      "side": 1,
+      "message": "nit: I think Go prefers GCS to Gcs?",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
