@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da369f33_e294300f",
+        "filename": "resultdb/internal/config/placeholder_projectconfig_creator.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-11-29T22:03:35Z",
+      "side": 1,
+      "message": "Ack. Adding in next CL",
+      "parentUuid": "f8aec874_f4f59237",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93fbac1b_192de255",
@@ -56,6 +80,30 @@
       "side": 1,
       "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
       "parentUuid": "430cae76_7333adda",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7babbd75_e93082c5",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-11-29T22:03:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "93fbac1b_192de255",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -101,6 +149,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8f20b2_d34af840",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-11-29T22:03:35Z",
+      "side": 1,
+      "message": "I think it\u0027s clearer as it is since we are referring to the context name, not the value of the configuration. Conversely, using \u0027:\u0027 below as in that case we are formatting the error with the actual value.",
+      "parentUuid": "d52bad43_9db80104",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "857d4e11_824e6748",
@@ -114,6 +180,24 @@
       "writtenOn": "2022-11-29T04:49:03Z",
       "side": 1,
       "message": "The client doesn\u0027t have validation method we can delegate to?",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1db898c_6a311278",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-11-29T22:03:35Z",
+      "side": 1,
+      "message": "It has this basic validation method: https://github.com/googleapis/google-cloud-go/blob/b4a0dd281d1e221393547c4330957533b9c1f74e/storage/storage.go#L1028 (checks the string is UTF-8 valid and not empty) and we would need to create a `ObjectHandle` for each prefix, wdyt?",
+      "parentUuid": "857d4e11_824e6748",
       "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -176,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e06ab1_12847455",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-11-29T22:03:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "369d6fb3_1a0ad112",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 41
+      },
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b2b0990_bd83cfe7",
@@ -212,6 +320,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78ae453a_c8895ad7",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-11-29T22:03:35Z",
+      "side": 1,
+      "message": "What would an empty prefix mean?",
+      "parentUuid": "9b2b0990_bd83cfe7",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce3898d_b1de18c4",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-11-29T22:03:35Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "1551ed2d_4c6cd872",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e914a595_402bd2eb",
         "filename": "resultdb/internal/config/validate.go",
         "patchSetId": 3
@@ -223,6 +367,24 @@
       "writtenOn": "2022-11-29T04:49:03Z",
       "side": 1,
       "message": "nit: I think Go prefers GCS to Gcs?",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95ee1bb_90bd88f5",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-11-29T22:03:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e914a595_402bd2eb",
       "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -274,6 +436,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc2cf881_2194574b",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-11-29T22:03:35Z",
+      "side": 1,
+      "message": "Going with the first suggestion",
+      "parentUuid": "f922f587_38d76225",
+      "range": {
+        "startLine": 65,
+        "startChar": 25,
+        "endLine": 65,
+        "endChar": 48
+      },
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0220271c_28a6ec2d",
@@ -297,6 +483,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "884709cc_5e2b229d",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-11-29T22:03:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0220271c_28a6ec2d",
+      "range": {
+        "startLine": 73,
+        "startChar": 29,
+        "endLine": 73,
+        "endChar": 44
+      },
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76f4482b_0f3dd93a",
@@ -310,6 +520,24 @@
       "writtenOn": "2022-11-29T05:44:48Z",
       "side": 1,
       "message": "Do we need to validate that the realm names in the Allowlist entries are distinct (that we don\u0027t have two entries for the same realm?)",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a035339b_1e03cf19",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-11-29T22:03:35Z",
+      "side": 1,
+      "message": "Yes, I think so, validating. @jkusuma@google.com let us know if you think otherwise",
+      "parentUuid": "76f4482b_0f3dd93a",
       "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
