@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c260e5_f31293aa",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-29T03:48:58Z",
+      "side": 1,
+      "message": "fixed! Added a keyword search to look for unwanted keywords like http or rpc.",
+      "parentUuid": "e2528747_40e4640e",
+      "range": {
+        "startLine": 292,
+        "startChar": 1,
+        "endLine": 295,
+        "endChar": 2
+      },
+      "revId": "7280ee45ce4d2cc072fc1d8e566a47f10d59283c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e85e3a09_6adb91d0",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-28T22:03:51Z",
       "side": 1,
       "message": "Nit: You can combine these 2 lines:\nreturn validateInfraBackendTaskTarget(ib.GetTask().GetId().GetTarget())",
+      "range": {
+        "startLine": 303,
+        "startChar": 1,
+        "endLine": 304,
+        "endChar": 11
+      },
+      "revId": "7280ee45ce4d2cc072fc1d8e566a47f10d59283c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a448ed_95959330",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-29T03:48:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e85e3a09_6adb91d0",
       "range": {
         "startLine": 303,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa6676c_df62de57",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 753,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-29T03:48:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0ffc17f5_87a3f27b",
+      "range": {
+        "startLine": 750,
+        "startChar": 0,
+        "endLine": 753,
+        "endChar": 2
+      },
+      "revId": "7280ee45ce4d2cc072fc1d8e566a47f10d59283c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e947fd2_e269b705",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-11-28T22:03:51Z",
       "side": 1,
       "message": "Nit: Id should be empty?\n\nMaybe we should add the field_option to it, i.e. (buildbucket.v2.create_build_field_option).field_behavior \u003d OUTPUT_ONLY",
+      "range": {
+        "startLine": 533,
+        "startChar": 9,
+        "endLine": 533,
+        "endChar": 20
+      },
+      "revId": "7280ee45ce4d2cc072fc1d8e566a47f10d59283c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c052f8_7d73a8f8",
+        "filename": "buildbucket/appengine/rpc/create_build_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-29T03:48:58Z",
+      "side": 1,
+      "message": "you\u0027re right ID should be empty",
+      "parentUuid": "8e947fd2_e269b705",
       "range": {
         "startLine": 533,
         "startChar": 9,
