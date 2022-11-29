@@ -16,6 +16,24 @@
       "message": "Wow, that \u0027luci-g-try-win\u0027 build error message / stdout is not helpful at locating the build failure at all",
       "revId": "e2a1a54aefb9f5a23c2d8d5b33f84799219e8125",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "609f235c_a76f4512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-29T19:52:54Z",
+      "side": 1,
+      "message": "Never mind above comment.",
+      "parentUuid": "1429c97b_06f78cc2",
+      "revId": "e2a1a54aefb9f5a23c2d8d5b33f84799219e8125",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
