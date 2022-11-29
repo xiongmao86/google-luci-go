@@ -119,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4dcdecd1_bcd245a2",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-11-29T05:31:44Z",
+      "side": 1,
+      "message": "In our other validation routines we do not prepend validate or validating. I think in general it is clear this is inside a validation context so I think this is fine as-is.",
+      "parentUuid": "8395c35a_39301f20",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b2b0990_bd83cfe7",
         "filename": "resultdb/internal/config/validate.go",
         "patchSetId": 3
