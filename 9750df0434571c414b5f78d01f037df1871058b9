@@ -45,6 +45,30 @@
       },
       "revId": "9750df0434571c414b5f78d01f037df1871058b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a92e11d_59303e80",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-29T00:25:56Z",
+      "side": 1,
+      "message": "FWIW, if we can check the ACLs at this point, I think this would be greatly beneficial to projects trying to set it up; Config presubmit is one of the few times users can check to see misconfiguration.",
+      "parentUuid": "a463a73e_fb9ebb5b",
+      "range": {
+        "startLine": 443,
+        "startChar": 3,
+        "endLine": 456,
+        "endChar": 3
+      },
+      "revId": "9750df0434571c414b5f78d01f037df1871058b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
