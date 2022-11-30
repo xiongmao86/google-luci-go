@@ -16,6 +16,24 @@
       "message": "Vadim expressed concerns that we would hit the signed URL quota with this on ListArtifact responses.  The quota appears to be 60,000 signatures per minute if the signBlob API needs to be used.\n\nHave you done any experiments to see if the private key is available when running on GKE, or will this fall back to the API?  if it is falling back it is going to be both slow, and subject to quota limits.  If it is using the API, can we add a metric here so that we can monitor and rework the code if we start getting close to the limit?",
       "revId": "c74a1e0fe5374fb5edd882427713eeea8dab7050",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d28089_d37e6965",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-11-30T19:37:41Z",
+      "side": 1,
+      "message": "On GKE it does not need the private key, so I assume that\u0027s what you meant by falling back to the API? Can we request for quota increase if needed?\nBut we can add metrics to monitor if desired. What sort of metrics are you looking for e.g. mainly # requests or # errors?",
+      "parentUuid": "c80b54e3_7daf5cee",
+      "revId": "c74a1e0fe5374fb5edd882427713eeea8dab7050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
