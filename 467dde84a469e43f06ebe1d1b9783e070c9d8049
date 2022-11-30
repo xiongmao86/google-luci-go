@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe7ce629_a0c02c10",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/backend.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-30T22:38:43Z",
+      "side": 1,
+      "message": "fixed!",
+      "parentUuid": "baf98b2a_18c40eb7",
+      "range": {
+        "startLine": 44,
+        "startChar": 52,
+        "endLine": 44,
+        "endChar": 60
+      },
+      "revId": "467dde84a469e43f06ebe1d1b9783e070c9d8049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27a88020_e3b2cd91",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d29f25_eb922f6e",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/backend.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-30T22:38:43Z",
+      "side": 1,
+      "message": "wow I thought I was being careful lol! fixed",
+      "parentUuid": "27a88020_e3b2cd91",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 8
+      },
+      "revId": "467dde84a469e43f06ebe1d1b9783e070c9d8049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bfbd2ec_3bfaf2fa",
@@ -60,6 +108,24 @@
       "writtenOn": "2022-11-30T22:34:28Z",
       "side": 1,
       "message": "I think you\u0027ll need to load the backend.star here",
+      "revId": "467dde84a469e43f06ebe1d1b9783e070c9d8049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c92a9a45_344428ce",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-11-30T22:38:43Z",
+      "side": 1,
+      "message": "ah that was what was causing errors. fixed!",
+      "parentUuid": "0bfbd2ec_3bfaf2fa",
       "revId": "467dde84a469e43f06ebe1d1b9783e070c9d8049",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
