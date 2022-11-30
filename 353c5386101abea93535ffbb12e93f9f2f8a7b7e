@@ -74,6 +74,30 @@
       },
       "revId": "353c5386101abea93535ffbb12e93f9f2f8a7b7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbfc473a_7ba9a51b",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 51
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-11-30T03:52:36Z",
+      "side": 1,
+      "message": "No, this is just a Go Object",
+      "parentUuid": "43543df7_c80ad048",
+      "range": {
+        "startLine": 95,
+        "startChar": 18,
+        "endLine": 95,
+        "endChar": 32
+      },
+      "revId": "353c5386101abea93535ffbb12e93f9f2f8a7b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
