@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17bc3f0d_18fc3581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-11-30T06:50:52Z",
+      "side": 1,
+      "message": "Look like I\u0027ve left some unused import when addressing the comments. Sent https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4060596 to fix it",
+      "revId": "ae54eff8a372a60d7eba32489a6b6f2d466b1269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
