@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "684b49d0b7f8bac64a0750c8efc2795577217b77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e76c5bb_e71217ff",
+        "filename": "cv/internal/cvtesting/e2e/e2e.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-11-30T22:49:57Z",
+      "side": 1,
+      "message": "Is it safe to ignore the cancel func returned by this call? Or should we add it to cleanupFns?",
+      "range": {
+        "startLine": 180,
+        "startChar": 1,
+        "endLine": 180,
+        "endChar": 54
+      },
+      "revId": "684b49d0b7f8bac64a0750c8efc2795577217b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
