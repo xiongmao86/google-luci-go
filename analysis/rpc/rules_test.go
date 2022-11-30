@@ -164,9 +164,10 @@ func TestRules(t *testing.T) {
 							LinkText: "mybug.com/111",
 							Url:      "https://monorailhost.com/p/monorailproject/issues/detail?id=111",
 						},
-						IsActive:              true,
-						IsManagingBug:         true,
-						IsManagingBugPriority: true,
+						IsActive:                         true,
+						IsManagingBug:                    true,
+						IsManagingBugPriority:            true,
+						IsManagingBugPriorityLastUpdated: timestamppb.New(ruleManaged.IsManagingBugPriorityLastUpdated),
 						SourceCluster: &pb.ClusterId{
 							Algorithm: ruleManaged.SourceCluster.Algorithm,
 							Id:        ruleManaged.SourceCluster.ID,
@@ -235,9 +236,10 @@ func TestRules(t *testing.T) {
 							LinkText: "b/666",
 							Url:      "https://issuetracker.google.com/issues/666",
 						},
-						IsActive:              true,
-						IsManagingBug:         true,
-						IsManagingBugPriority: true,
+						IsActive:                         true,
+						IsManagingBug:                    true,
+						IsManagingBugPriority:            true,
+						IsManagingBugPriorityLastUpdated: timestamppb.New(ruleBuganizer.IsManagingBugPriorityLastUpdated),
 						SourceCluster: &pb.ClusterId{
 							Algorithm: ruleBuganizer.SourceCluster.Algorithm,
 							Id:        ruleBuganizer.SourceCluster.ID,
@@ -371,7 +373,7 @@ func TestRules(t *testing.T) {
 						Id:     "monorailproject/2",
 					},
 					IsManagingBug:         false,
-					IsManagingBugPriority: false,
+					//IsManagingBugPriority: false,
 					IsActive:              false,
 				},
 				UpdateMask: &fieldmaskpb.FieldMask{
@@ -412,6 +414,7 @@ func TestRules(t *testing.T) {
 						WithActive(false).
 						WithBugManaged(false).
 						WithBugPriorityManaged(false).
+						WithBugPriorityManagedLastUpdated(storedRule.LastUpdated).
 						// Accept whatever the new last updated time is.
 						WithLastUpdated(storedRule.LastUpdated).
 						WithLastUpdatedUser("someone@example.com").
@@ -627,6 +630,7 @@ func TestRules(t *testing.T) {
 						WithCreationTime(storedRule.CreationTime).
 						WithLastUpdated(storedRule.CreationTime).
 						WithPredicateLastUpdated(storedRule.CreationTime).
+						WithBugPriorityManagedLastUpdated(storedRule.CreationTime).
 						Build()
 
 					// Verify the rule was correctly created in the database.
@@ -660,6 +664,7 @@ func TestRules(t *testing.T) {
 						WithCreationTime(storedRule.CreationTime).
 						WithLastUpdated(storedRule.CreationTime).
 						WithPredicateLastUpdated(storedRule.CreationTime).
+						WithBugPriorityManagedLastUpdated(storedRule.CreationTime).
 						Build()
 
 					// Verify the rule was correctly created in the database.
@@ -691,6 +696,7 @@ func TestRules(t *testing.T) {
 						WithCreationTime(storedRule.CreationTime).
 						WithLastUpdated(storedRule.CreationTime).
 						WithPredicateLastUpdated(storedRule.CreationTime).
+						WithBugPriorityManagedLastUpdated(storedRule.CreationTime).
 						Build()
 
 					// Verify the rule was correctly created in the database.
