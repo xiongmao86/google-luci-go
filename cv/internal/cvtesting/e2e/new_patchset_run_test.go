@@ -50,6 +50,7 @@ func TestNewPatchsetUploadRun(t *testing.T) {
 		const gRef = "refs/heads/main"
 		const gChangeFirst = 1001
 
+		ct.DisableProjectInListener(ctx, lProject)
 		cfg := MakeCfgSingular("cg0", gHost, gRepo, gRef)
 		cfg.ConfigGroups[0].Verifiers.Tryjob = &cfgpb.Verifiers_Tryjob{Builders: []*cfgpb.Verifiers_Tryjob_Builder{
 			{

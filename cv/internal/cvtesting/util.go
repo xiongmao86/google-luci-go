@@ -233,7 +233,7 @@ func (t *Test) SetUp() (context.Context, func()) {
 	if err := srvcfg.SetTestMigrationConfig(ctx, proto.Clone(t.InitialMigrationSettings).(*migrationpb.Settings)); err != nil {
 		panic(err)
 	}
-	if err := srvcfg.SetTestListenerConfig(ctx, &listenerpb.Settings{}); err != nil {
+	if err := srvcfg.SetTestListenerConfig(ctx, &listenerpb.Settings{}, nil); err != nil {
 		panic(err)
 	}
 
@@ -285,6 +285,19 @@ func (t *Test) UpdateMigrationConfig(ctx context.Context, cfg *migrationpb.Setti
 		panic(err)
 	}
 	t.Clock.Add(time.Minute)
+}
+
+// DisableProjectInListener updates the cached config to disable a given LUCI
+// project in Listener.
+func (t *Test) DisableProjectInListener(ctx context.Context, project string) {
+	cfg, err := srvcfg.GetListenerConfig(ctx, nil)
+	if err != nil {
+		panic(err)
+	}
+	cfg.DisabledProjectRegexps = append(cfg.DisabledProjectRegexps, project)
+	if err := srvcfg.SetTestListenerConfig(ctx, cfg, nil); err != nil {
+		panic(err)
+	}
 }
 
 func (t *Test) setMaxDuration() {

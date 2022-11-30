@@ -316,6 +316,11 @@ func TestDiscoversCLs(t *testing.T) {
 		})
 
 		Convey("Discover most recently modified CLs only in case of an incremental query", func() {
+			// disable chromium in listener config to activate incremental polls.
+			So(srvcfg.SetTestListenerConfig(ctx, &listenerpb.Settings{
+				DisabledProjectRegexps: []string{lProject},
+			}, nil), ShouldBeNil)
+
 			s := mustLoadState()
 			s.QueryStates.GetStates()[0].LastFullTime = timestamppb.New(ct.Clock.Now()) // Force incremental fetch
 			So(datastore.Put(ctx, s), ShouldBeNil)
@@ -343,9 +348,7 @@ func TestDiscoversCLs(t *testing.T) {
 			})
 
 			Convey("Unless the pubsub is enabled", func() {
-				settings := &listenerpb.Settings{EnabledProjectRegexps: []string{lProject}}
-				So(srvcfg.SetTestListenerConfig(ctx, settings), ShouldBeNil)
-
+				So(srvcfg.SetTestListenerConfig(ctx, &listenerpb.Settings{}, nil), ShouldBeNil)
 				So(p.poll(ctx, lProject, ct.Clock.Now()), ShouldBeNil)
 				So(clUpdater.peekScheduledChanges(), ShouldBeEmpty)
 				qs := mustLoadState().QueryStates.GetStates()[0]
