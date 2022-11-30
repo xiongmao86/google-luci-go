@@ -16,6 +16,23 @@
       "message": "Look like I\u0027ve left some unused import when addressing the comments. Sent https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4060596 to fix it",
       "revId": "ae54eff8a372a60d7eba32489a6b6f2d466b1269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54291182_55c0f44b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-30T18:52:07Z",
+      "side": 1,
+      "message": "Looks like it broke \"make release\": https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8796091944433789249/+/u/cloudbuildhelper_upload_luci-bisection/stdout\n\n(I wonder is it possible to run all the checks that \"make release\" runs during presubmit? It appears to be some lint that is checked only in \"make release\").",
+      "revId": "ae54eff8a372a60d7eba32489a6b6f2d466b1269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
