@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c99b0659_544ab1b5",
+        "filename": "cv/internal/gerrit/listener/listener.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-11-30T23:49:09Z",
+      "side": 1,
+      "message": "nit: to be defensive, I\u0027d make a new variable everytime in the for loop instead of reusing a shared one. In the current way, we will always pass meta with information returned in previous call and I\u0027m afraid any bug may cause stale information getting returned.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "2c6daebaf7ddb7e995a2efbcc2104336b827f1ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
