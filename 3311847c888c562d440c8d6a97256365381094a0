@@ -16,6 +16,63 @@
       "message": "Screenshot:\nhttps://screenshot.googleplex.com/6AmDhsR9keFVHir",
       "revId": "3311847c888c562d440c8d6a97256365381094a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83c1211d_6783e6a5",
+        "filename": "bisection/frontend/ui/src/components/culprit_verification_table/culprit_verification_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-30T06:06:30Z",
+      "side": 1,
+      "message": "Usually you would just replace the whole table with this message rather than having it be a row in an otherwise empty table.\n\n\"ui pattern empty table\" search gives several references, e.g. https://www.toptal.com/designers/ux/empty-state-ux-design",
+      "revId": "3311847c888c562d440c8d6a97256365381094a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4152c4_3fe02da5",
+        "filename": "bisection/frontend/ui/src/components/culprit_verification_table/culprit_verification_table_row/culprit_verification_table_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-30T06:06:30Z",
+      "side": 1,
+      "message": "optional nit: since this component is so simple, I would prefer it in the other file so I can see the whole table source at once.  However it is only personal preference, it is your call.",
+      "revId": "3311847c888c562d440c8d6a97256365381094a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d4b669_7574149a",
+        "filename": "bisection/frontend/ui/src/components/culprits_table/culprits_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-11-30T06:06:30Z",
+      "side": 1,
+      "message": "super nit: whitespace",
+      "range": {
+        "startLine": 241,
+        "startChar": 23,
+        "endLine": 241,
+        "endChar": 27
+      },
+      "revId": "3311847c888c562d440c8d6a97256365381094a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
