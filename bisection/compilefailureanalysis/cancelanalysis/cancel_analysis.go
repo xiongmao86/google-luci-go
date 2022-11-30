@@ -157,6 +157,29 @@ func updateCancelStatusForRerun(c context.Context, rerun *model.SingleRerun) err
 		}
 		rerunBuild.EndTime = clock.Now(c)
 		rerunBuild.Status = bbpb.Status_CANCELED
-		return datastore.Put(c, rerunBuild)
+		e = datastore.Put(c, rerunBuild)
+		if e != nil {
+			return e
+		}
+
+		// Also if the rerun is for culprit verification, set the status of the suspect
+		if rerun.Suspect != nil {
+			suspect := &model.Suspect{
+				Id:             rerun.Suspect.IntID(),
+				ParentAnalysis: rerun.Suspect.Parent(),
+			}
+			e = datastore.Get(c, suspect)
+			if e != nil {
+				return errors.Annotate(e, "couldn't get suspect for rerun").Err()
+			}
+
+			suspect.VerificationStatus = model.SuspectVerificationStatus_Canceled
+			e = datastore.Put(c, suspect)
+
+			if e != nil {
+				return errors.Annotate(e, "couldn't update suspect status").Err()
+			}
+		}
+		return nil
 	}, nil)
 }
