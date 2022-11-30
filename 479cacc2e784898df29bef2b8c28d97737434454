@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbbda867_3fc52989",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-11-30T22:53:20Z",
+      "side": 1,
+      "message": "This needs at a least a minimal test. E.g add some builder that uses this field to https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/testdata/full_example.star. You will also notice that there\u0027s no way to instantiate Backend settings without importing internal code (which is not really allowed in user-facing configs).",
+      "revId": "479cacc2e784898df29bef2b8c28d97737434454",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
