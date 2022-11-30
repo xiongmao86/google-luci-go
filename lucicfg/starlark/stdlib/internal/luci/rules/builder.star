@@ -68,6 +68,9 @@ def _builder(
         resultdb_settings = None,
         test_presentation = None,
 
+        # TaskBackend.
+        backend_settings = None,
+
         # Relations.
         triggers = None,
         triggered_by = None,
@@ -223,6 +226,8 @@ def _builder(
       test_presentation: A resultdb.test_presentation(...) struct. A
         configuration that defines how tests should be rendered in the UI.
 
+      backend_settings: a buildbucket_pb.BuilderConfig.Backend
+
       triggers: builders this builder triggers.
       triggered_by: builders or pollers this builder is triggered by.
       notifies: list of luci.notifier(...) or luci.tree_closer(...) the builder
@@ -263,6 +268,7 @@ def _builder(
         "repo": validate.repo_url("repo", repo, required = False),
         "resultdb": resultdb.validate_settings("settings", resultdb_settings),
         "test_presentation": resultdb.validate_test_presentation("test_presentation", test_presentation),
+        "backend": backend.validate_settings("settings", backend_settings),
     }
 
     # Merge explicitly passed properties with the module-scoped defaults.
@@ -430,5 +436,6 @@ builder = lucicfg.rule(
         "task_template_canary_percentage": lambda attr, val: validate.int(attr, val, min = 0, max = 100),
         "resultdb": resultdb.validate_settings,
         "test_presentation": resultdb.validate_test_presentation,
+        "backend": backend.validate_settings,
     }),
 )
