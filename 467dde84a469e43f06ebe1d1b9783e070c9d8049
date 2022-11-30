@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e3ba808_29d839ae",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/backend.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-30T22:43:09Z",
+      "side": 1,
+      "message": "validate.string(\"target\", target)",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "467dde84a469e43f06ebe1d1b9783e070c9d8049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8668a6e_59eb6b3c",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/backend.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-11-30T22:43:09Z",
+      "side": 1,
+      "message": "validate.string(\"config_json\", config_json,  required \u003d False)",
+      "range": {
+        "startLine": 36,
+        "startChar": 22,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "467dde84a469e43f06ebe1d1b9783e070c9d8049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baf98b2a_18c40eb7",
         "filename": "lucicfg/starlark/stdlib/internal/luci/lib/backend.star",
         "patchSetId": 1
