@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35fee71_17310c01",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-30T00:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ce8f6b8_022df082",
+      "range": {
+        "startLine": 81,
+        "startChar": 80,
+        "endLine": 81,
+        "endChar": 85
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37edf1b3_a8d2f84c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-24T04:49:18Z",
       "side": 1,
       "message": "copy/paste error?",
+      "range": {
+        "startLine": 101,
+        "startChar": 36,
+        "endLine": 101,
+        "endChar": 44
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c20919f5_964f60a0",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-30T00:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37edf1b3_a8d2f84c",
       "range": {
         "startLine": 101,
         "startChar": 36,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6454c0f9_858f64ba",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-30T00:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd615d91_f1da595f",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "262094ae_ee33a518",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-11-24T04:49:18Z",
       "side": 1,
       "message": "is this used elsewhere? Maybe inline into the calling method",
+      "range": {
+        "startLine": 60,
+        "startChar": 5,
+        "endLine": 60,
+        "endChar": 40
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "783f3019_19ae5d70",
+        "filename": "analysis/internal/bugs/commentary.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-30T00:48:11Z",
+      "side": 1,
+      "message": "no, it was my initial refactor then I merged everything into one method.",
+      "parentUuid": "262094ae_ee33a518",
       "range": {
         "startLine": 60,
         "startChar": 5,
@@ -127,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60a226e5_7a2412b5",
+        "filename": "analysis/internal/bugs/commentary.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-30T00:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9de4837d_79092cca",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92724baf_4d7cfe80",
@@ -162,6 +276,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c631f3_683a7cbc",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-30T00:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2d7f02f_19fdfaa1",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6bfb8957_66933d2f",
@@ -175,6 +307,24 @@
       "writtenOn": "2022-11-24T04:49:18Z",
       "side": 1,
       "message": "Please add a brief comment to this field and each field below.",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31ef8962_b54f0bf7",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-30T00:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bfb8957_66933d2f",
       "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -202,6 +352,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce1fa120_90d23179",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-30T00:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d941de3_68f9804b",
+      "range": {
+        "startLine": 42,
+        "startChar": 18,
+        "endLine": 42,
+        "endChar": 34
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0e225a4_cd771550",
@@ -215,6 +389,24 @@
       "writtenOn": "2022-11-24T04:17:31Z",
       "side": 1,
       "message": "I prefer the style found in https://yaqs.corp.google.com/eng/q/7164079117007060992#a1n1",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce9cf130_985da2d9",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-30T00:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0e225a4_cd771550",
       "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -253,6 +445,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06b64600_bde9389b",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-30T00:48:11Z",
+      "side": 1,
+      "message": "This was copied from issuetracker documentation as is, but I will modify it for us.",
+      "parentUuid": "143a694b_e2036683",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21268605_a528a14f",
@@ -266,6 +476,30 @@
       "writtenOn": "2022-11-24T04:49:18Z",
       "side": 1,
       "message": "nit: BUGANIZER_PRIORITY_UNSPECIFIED",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 22
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "700c1fd2_7fb4b408",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-30T00:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21268605_a528a14f",
       "range": {
         "startLine": 357,
         "startChar": 2,
@@ -293,6 +527,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36fb7310_3b86326a",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-30T00:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98c1470b_bd0fd7d0",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65c99090_9b9fdb6f",
@@ -316,6 +568,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e30a758_5311399d",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-30T00:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65c99090_9b9fdb6f",
+      "range": {
+        "startLine": 385,
+        "startChar": 23,
+        "endLine": 385,
+        "endChar": 27
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1104c63f_2050562b",
@@ -329,6 +605,30 @@
       "writtenOn": "2022-11-24T04:49:18Z",
       "side": 1,
       "message": "as discussed in design, I think it would be better to relax this.\n\nAnd if we are following the approach for monorail, I think we should require people to keep these in sorted order with no duplicates. And make clear that to meet P1 criteria, the bug must first meet the criteria for P2 (and any lower levels of priority that were defined).",
+      "range": {
+        "startLine": 416,
+        "startChar": 4,
+        "endLine": 416,
+        "endChar": 19
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2866aefd_75ff7839",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-11-30T00:48:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1104c63f_2050562b",
       "range": {
         "startLine": 416,
         "startChar": 4,
