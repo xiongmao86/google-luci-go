@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9887385_09af06db",
+        "filename": "resultdb/configs/projects/chromeos/luci-resultdb-dev-template.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-11-30T23:45:50Z",
+      "side": 1,
+      "message": "Ack. Can punt this for now.",
+      "parentUuid": "06a8985c_375dfcbc",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8aec874_f4f59237",
@@ -163,6 +181,24 @@
       "side": 1,
       "message": "I think it\u0027s clearer as it is since we are referring to the context name, not the value of the configuration. Conversely, using \u0027:\u0027 below as in that case we are formatting the error with the actual value.",
       "parentUuid": "d52bad43_9db80104",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71a0ad7b_0dd2fc2e",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-11-30T23:45:50Z",
+      "side": 1,
+      "message": "I see. Usually I suggest adding \u0027:\u0027 style before value that might be dynamic for ease of scanning but happy to follow ResultDB convention.",
+      "parentUuid": "5a8f20b2_d34af840",
       "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -386,6 +422,24 @@
       "side": 1,
       "message": "Done.",
       "parentUuid": "1551ed2d_4c6cd872",
+      "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec9c70d8_33d00e55",
+        "filename": "resultdb/internal/config/validate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-11-30T23:45:50Z",
+      "side": 1,
+      "message": "Prefix where value is set to \u0027\u0027? Presumably only \u0027*\u0027 is allowed and it can\u0027t be empty for the entry?",
+      "parentUuid": "78ae453a_c8895ad7",
       "revId": "5cf4e7ee84e0f3b00433e3911cd3c02bd66b4fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
