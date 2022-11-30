@@ -46,7 +46,7 @@ func (s *resultDBServer) QueryTestResultStatistics(ctx context.Context, in *pb.Q
 		return nil, err
 	}
 
-	totalNum, err := resultcount.ReadTestResultCount(ctx, invs)
+	totalNum, err := resultcount.ReadTestResultCount(ctx, invs.IDSet())
 	if err != nil {
 		return nil, err
 	}

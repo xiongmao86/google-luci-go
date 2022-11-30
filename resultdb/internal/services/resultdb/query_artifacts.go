@@ -60,7 +60,7 @@ func (s *resultDBServer) QueryArtifacts(ctx context.Context, in *pb.QueryArtifac
 
 	// Query artifacts.
 	q := artifacts.Query{
-		InvocationIDs:       invs,
+		InvocationIDs:       invs.IDSet(),
 		TestResultPredicate: in.GetPredicate().GetTestResultPredicate(),
 		PageSize:            pagination.AdjustPageSize(in.PageSize),
 		PageToken:           in.PageToken,

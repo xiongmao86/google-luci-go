@@ -64,7 +64,7 @@ func (s *resultDBServer) QueryTestExonerations(ctx context.Context, in *pb.Query
 		Predicate:     in.Predicate,
 		PageSize:      pagination.AdjustPageSize(in.PageSize),
 		PageToken:     in.PageToken,
-		InvocationIDs: invs,
+		InvocationIDs: invs.WithExonerationsIDSet(),
 	}
 	tes, token, err := q.Fetch(ctx)
 	if err != nil {

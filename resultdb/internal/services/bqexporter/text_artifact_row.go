@@ -177,13 +177,13 @@ func (b *bqExporter) queryTextArtifacts(ctx context.Context, exportedID invocati
 		return errors.Annotate(err, "error reading exported invocation").Err()
 	}
 
-	exportInvocationBatch := func(ctx context.Context, invIDs invocations.IDSet) error {
+	exportInvocationBatch := func(ctx context.Context, reachableInvs invocations.ReachableInvocations) error {
 		contentTypeRegexp := bqExport.GetTextArtifacts().GetPredicate().GetContentTypeRegexp()
 		if contentTypeRegexp == "" {
 			contentTypeRegexp = "text/.*"
 		}
 		q := artifacts.Query{
-			InvocationIDs:       invIDs,
+			InvocationIDs:       reachableInvs.IDSet(),
 			TestResultPredicate: bqExport.GetTextArtifacts().GetPredicate().GetTestResultPredicate(),
 			ContentTypeRegexp:   contentTypeRegexp,
 			ArtifactIDRegexp:    bqExport.GetTextArtifacts().GetPredicate().GetArtifactIdRegexp(),

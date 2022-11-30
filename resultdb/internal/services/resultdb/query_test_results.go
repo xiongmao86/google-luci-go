@@ -102,7 +102,7 @@ func (s *resultDBServer) QueryTestResults(ctx context.Context, in *pb.QueryTestR
 		Predicate:     in.Predicate,
 		PageSize:      pagination.AdjustPageSize(in.PageSize),
 		PageToken:     in.PageToken,
-		InvocationIDs: invs,
+		InvocationIDs: invs.IDSet(),
 		Mask:          readMask,
 	}
 	trs, token, err := q.Fetch(ctx)

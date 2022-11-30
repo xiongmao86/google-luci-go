@@ -43,7 +43,7 @@ func generateSchema(fdset *desc.FileDescriptorSet, message string) (schema bigqu
 	return schema, err
 }
 
-func getInvocationIDSet(ctx context.Context, invID invocations.ID, processor func(context.Context, invocations.IDSet) error) error {
+func getInvocationIDSet(ctx context.Context, invID invocations.ID, processor func(context.Context, invocations.ReachableInvocations) error) error {
 	inv, err := invocations.Read(ctx, invID)
 	if err != nil {
 		return err
