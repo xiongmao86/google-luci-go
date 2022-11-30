@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acbd8e5d_f997a45b",
+        "filename": "lucicfg/version.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-11-30T18:30:58Z",
+      "side": 1,
+      "message": "lets set bug # to 0 too (we\u0027re inconsistent with this)",
+      "revId": "f07297150c1c3586bbb20ab63ebb4e1af4078bc4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
