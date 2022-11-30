@@ -39,6 +39,7 @@ func TestGerritCLDeleted(t *testing.T) {
 		const gRef = "refs/heads/main"
 		const gChange = 404
 
+		ct.DisableProjectInListener(ctx, lProject)
 		cfg := MakeCfgSingular("cg0", gHost, gRepo, gRef)
 		prjcfgtest.Create(ctx, lProject, cfg)
 		So(ct.PMNotifier.UpdateConfig(ctx, lProject), ShouldBeNil)

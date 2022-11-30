@@ -33,10 +33,8 @@ import (
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
-	"go.chromium.org/luci/cv/internal/configs/srvcfg"
 	"go.chromium.org/luci/cv/internal/cvtesting"
 	gf "go.chromium.org/luci/cv/internal/gerrit/gerritfake"
-	listenerpb "go.chromium.org/luci/cv/settings/listener"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -316,6 +314,7 @@ func TestDiscoversCLs(t *testing.T) {
 		})
 
 		Convey("Discover most recently modified CLs only in case of an incremental query", func() {
+			ct.DisableProjectInListener(ctx, lProject) // disable chromium in listener conf
 			s := mustLoadState()
 			s.QueryStates.GetStates()[0].LastFullTime = timestamppb.New(ct.Clock.Now()) // Force incremental fetch
 			So(datastore.Put(ctx, s), ShouldBeNil)
@@ -343,9 +342,7 @@ func TestDiscoversCLs(t *testing.T) {
 			})
 
 			Convey("Unless the pubsub is enabled", func() {
-				settings := &listenerpb.Settings{EnabledProjectRegexps: []string{lProject}}
-				So(srvcfg.SetTestListenerConfig(ctx, settings, nil), ShouldBeNil)
-
+				ct.EnableProjectInListener(ctx, lProject)
 				So(p.poll(ctx, lProject, ct.Clock.Now()), ShouldBeNil)
 				So(clUpdater.peekScheduledChanges(), ShouldBeEmpty)
 				qs := mustLoadState().QueryStates.GetStates()[0]
