@@ -16,6 +16,52 @@
       "message": "I\u0027ve did some e2e testing with Dev. All works.",
       "revId": "d04cba12c0b726766d6cbb2d694b3215630c7f5b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "990e649d_056c90fa",
+        "filename": "buildbucket/cli/collect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-01T18:43:08Z",
+      "side": 1,
+      "message": "I feel this delay is too long...\n\nLooks like prpc DefaultOptions has 1s delay, maybe we use the same delay here?",
+      "range": {
+        "startLine": 82,
+        "startChar": 13,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "d04cba12c0b726766d6cbb2d694b3215630c7f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43e41ee8_21af8248",
+        "filename": "buildbucket/cli/collect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-01T18:43:08Z",
+      "side": 1,
+      "message": "Nit:\n\nbuild, err \u003d r.buildsClient.GetBuild(ctx, req)\nreturn err",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "d04cba12c0b726766d6cbb2d694b3215630c7f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
