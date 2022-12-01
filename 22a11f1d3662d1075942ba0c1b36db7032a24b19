@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16f5152_c7fa33e8",
+        "filename": "cv/internal/cvtesting/e2e/gerrit_quirks_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-01T00:14:01Z",
+      "side": 1,
+      "message": "Move this line into [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/cvtesting/e2e/e2e.go;l\u003d140;drc\u003de14c3f2c557877d85ed894f12a464076eb6dc675). None of the e2e test can now enable the Gerrit listener.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "22a11f1d3662d1075942ba0c1b36db7032a24b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c5e6a78_3806b9f6",
+        "filename": "cv/internal/cvtesting/util.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-01T00:14:01Z",
+      "side": 1,
+      "message": "I\u0027d `InGerritListener` to distinguish it from Buildbucket Listener",
+      "range": {
+        "startLine": 292,
+        "startChar": 30,
+        "endLine": 292,
+        "endChar": 38
+      },
+      "revId": "22a11f1d3662d1075942ba0c1b36db7032a24b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
