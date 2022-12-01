@@ -616,7 +616,7 @@ func (bc *buildCreator) createBuilds(ctx context.Context) ([]*model.Build, error
 						return nil
 					}
 
-					if stringset.NewFromSlice(b.Proto.Input.Experiments...).Has(bb.ExperimentBackendGo) {
+					if stringset.NewFromSlice(b.Proto.Input.Experiments...).Has(bb.ExperimentBackendGo) && b.Proto.Infra.GetSwarming().GetHostname() != "" {
 						if err := tasks.CreateSwarmingBuildTask(ctx, &taskdefs.CreateSwarmingBuildTask{
 							BuildId: b.ID,
 						}); err != nil {

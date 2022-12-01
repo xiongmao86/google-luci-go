@@ -5026,6 +5026,7 @@ func TestScheduleBuild(t *testing.T) {
 							BuildNumbers: pb.Toggle_YES,
 							Name:         "builder",
 							Experiments:  map[string]int32{bb.ExperimentBackendGo: 100},
+							SwarmingHost: "swarming-host",
 						},
 					}), ShouldBeNil)
 
