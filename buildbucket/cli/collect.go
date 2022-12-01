@@ -19,14 +19,11 @@ import (
 	"time"
 
 	"github.com/maruel/subcommands"
-	"google.golang.org/grpc/codes"
-
+	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/grpc/grpcutil"
-
-	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/retry"
 )
 
 func cmdCollect(p Params) *subcommands.Command {
@@ -78,20 +75,36 @@ func (r *collectRun) Run(a subcommands.Application, args []string, env subcomman
 		}
 		req.Fields = fields
 
+		alwaysRetry := func() retry.Iterator {
+			return &retry.ExponentialBackoff{
+				Limited: retry.Limited{
+					Delay:   2 * time.Second,
+					Retries: -1, // infinite retry
+				},
+				MaxDelay:   2 * time.Minute,
+				Multiplier: 2,
+			}
+		}
+		var build *pb.Build
 		for {
-			build, err := r.buildsClient.GetBuild(ctx, req)
-			switch code := grpcutil.Code(err); {
-			case grpcutil.IsTransientCode(code):
-				logging.Warningf(ctx, "transient error: %s", err)
+			// `bb collect` should always retry on any types of GetBuild errors until
+			// it's explicitly killed or gets an ended build status.
+			_ = retry.Retry(ctx, alwaysRetry, func() (err error) {
+				if build, err = r.buildsClient.GetBuild(ctx, req); err != nil {
+					return err
+				}
+				return nil
+			}, func(err error, sleepTime time.Duration) {
+				logging.Fields{
+					logging.ErrorKey: err,
+					"sleepTime":      sleepTime,
+				}.Warningf(ctx, "bb collect will retry GetBuild in %s", sleepTime)
+			})
 
-			case code != codes.OK:
-				return nil, err
-
-			case build.Status&pb.Status_ENDED_MASK == 0:
+			if build.Status&pb.Status_ENDED_MASK == 0 {
 				logging.Infof(ctx, "build %d is still %s; sleeping for %s", build.Id, build.Status, r.intervalArg)
 				time.Sleep(r.intervalArg)
-
-			default:
+			} else {
 				return build, nil
 			}
 		}
