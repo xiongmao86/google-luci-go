@@ -33,6 +33,24 @@
       "message": "Looks like it broke \"make release\": https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8796091944433789249/+/u/cloudbuildhelper_upload_luci-bisection/stdout\n\n(I wonder is it possible to run all the checks that \"make release\" runs during presubmit? It appears to be some lint that is checked only in \"make release\").",
       "revId": "ae54eff8a372a60d7eba32489a6b6f2d466b1269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "839bf574_8dbb1ec5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-01T00:37:36Z",
+      "side": 1,
+      "message": "SGTM. I\u0027ve created https://bugs.chromium.org/p/chromium/issues/detail?id\u003d1394905 to track this.",
+      "parentUuid": "54291182_55c0f44b",
+      "revId": "ae54eff8a372a60d7eba32489a6b6f2d466b1269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
