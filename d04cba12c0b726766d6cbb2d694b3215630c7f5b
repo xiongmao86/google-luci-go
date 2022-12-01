@@ -43,6 +43,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5fa28e5f_1d9f639c",
+        "filename": "buildbucket/cli/collect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-01T18:49:49Z",
+      "side": 1,
+      "message": "This is just the delay for the first retry. I think it should be at least one second, 2 doesn\u0027t sound too bad to me (recall that this is only in an error case, anyway). This is handy: https://exponentialbackoffcalculator.com/",
+      "parentUuid": "990e649d_056c90fa",
+      "range": {
+        "startLine": 82,
+        "startChar": 13,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "d04cba12c0b726766d6cbb2d694b3215630c7f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c7e0501_dc7a1e6e",
+        "filename": "buildbucket/cli/collect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-01T18:49:49Z",
+      "side": 1,
+      "message": "still need to handle the case where the build doesn\u0027t exist or we don\u0027t have permission though? Should fail right away, I think?",
+      "range": {
+        "startLine": 92,
+        "startChar": 11,
+        "endLine": 92,
+        "endChar": 59
+      },
+      "revId": "d04cba12c0b726766d6cbb2d694b3215630c7f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43e41ee8_21af8248",
         "filename": "buildbucket/cli/collect.go",
         "patchSetId": 2
