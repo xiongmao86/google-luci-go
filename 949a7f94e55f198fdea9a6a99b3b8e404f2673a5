@@ -1,0 +1,98 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a0da06_0247214b",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-12-01T02:02:25Z",
+      "side": 1,
+      "message": "doesn\u0027t matter too much, but is TestResultCounts faster?",
+      "range": {
+        "startLine": 53,
+        "startChar": 35,
+        "endLine": 53,
+        "endChar": 46
+      },
+      "revId": "949a7f94e55f198fdea9a6a99b3b8e404f2673a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81c73ae3_0e3dc998",
+        "filename": "resultdb/internal/invocations/graph/graph_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-12-01T02:02:25Z",
+      "side": 1,
+      "message": "\u003e Error return value of `c.Send` is not checked\n\nPlease fix.",
+      "parentUuid": "72bdca6c_266df314",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 0
+      },
+      "revId": "949a7f94e55f198fdea9a6a99b3b8e404f2673a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1492565b_450dd333",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-12-01T02:02:25Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "ef8fbce2_c15c9454",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "949a7f94e55f198fdea9a6a99b3b8e404f2673a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5309a17d_621de610",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-12-01T02:02:25Z",
+      "side": 1,
+      "message": "should be s?  or probably the others should be changed to r?",
+      "range": {
+        "startLine": 115,
+        "startChar": 6,
+        "endLine": 115,
+        "endChar": 7
+      },
+      "revId": "949a7f94e55f198fdea9a6a99b3b8e404f2673a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
