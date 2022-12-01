@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d4f893d_9e8e6482",
+        "filename": "buildbucket/cli/collect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-01T18:58:30Z",
+      "side": 1,
+      "message": "IIUC the Delay is also the base of the exponential back offs?",
+      "parentUuid": "5fa28e5f_1d9f639c",
+      "range": {
+        "startLine": 82,
+        "startChar": 13,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "d04cba12c0b726766d6cbb2d694b3215630c7f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c7e0501_dc7a1e6e",
         "filename": "buildbucket/cli/collect.go",
         "patchSetId": 2
