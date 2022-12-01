@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dcd8e48_25e17bc9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-01T21:37:33Z",
+      "side": 1,
+      "message": "I\u0027m worried there may be some side effects due to non-instant rollout of this change (even though we deploy it as a single operation, GAE updates servers non-atomically). We may need to flush the cache after it rolls out.",
+      "revId": "ec3363e3a5cd2c4ccdab3aa21c95c9561c087890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
