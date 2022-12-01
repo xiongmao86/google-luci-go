@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51728733_2dcbd1cb",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-01T02:24:27Z",
+      "side": 1,
+      "message": "I ran a few experiments (SELECT ... LIMIT 1) and it made no difference if the table is TestResultCounts or TestResults. The queries are around ~10ms a pop, it seems.\n\nI originally started with TestResultCounts but I switched to the TestResults table as it made the testing easier. Many of the existing tests (e.g. for QueryTestVariants, QueryTestResults, etc.) do not set up the TestResultCounts table, whereas obviously they do populate the TestResults table.",
+      "parentUuid": "11a0da06_0247214b",
+      "range": {
+        "startLine": 53,
+        "startChar": 35,
+        "endLine": 53,
+        "endChar": 46
+      },
+      "revId": "949a7f94e55f198fdea9a6a99b3b8e404f2673a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81c73ae3_0e3dc998",
@@ -38,6 +62,30 @@
       "side": 1,
       "message": "\u003e Error return value of `c.Send` is not checked\n\nPlease fix.",
       "parentUuid": "72bdca6c_266df314",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 0
+      },
+      "revId": "949a7f94e55f198fdea9a6a99b3b8e404f2673a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "831ea412_1fb3f90c",
+        "filename": "resultdb/internal/invocations/graph/graph_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-01T02:24:27Z",
+      "side": 1,
+      "message": "Already fixed in patchset 7.",
+      "parentUuid": "81c73ae3_0e3dc998",
       "range": {
         "startLine": 284,
         "startChar": 0,
@@ -72,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "035b3ca2_e10f47f5",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-01T02:24:27Z",
+      "side": 1,
+      "message": "Already fixed in patchset 7.",
+      "parentUuid": "1492565b_450dd333",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "949a7f94e55f198fdea9a6a99b3b8e404f2673a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5309a17d_621de610",
@@ -85,6 +157,30 @@
       "writtenOn": "2022-12-01T02:02:25Z",
       "side": 1,
       "message": "should be s?  or probably the others should be changed to r?",
+      "range": {
+        "startLine": 115,
+        "startChar": 6,
+        "endLine": 115,
+        "endChar": 7
+      },
+      "revId": "949a7f94e55f198fdea9a6a99b3b8e404f2673a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf376ffc_4eea56bc",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-01T02:24:27Z",
+      "side": 1,
+      "message": "Already fixed in patchset 7.",
+      "parentUuid": "5309a17d_621de610",
       "range": {
         "startLine": 115,
         "startChar": 6,
