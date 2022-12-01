@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0677b01_921e3dd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-01T18:56:11Z",
+      "side": 1,
+      "message": "Retrying PermissionDenied will be a waste of time. Same for InvalidArgument and many other errors.\n\nDoes deployed `bb` package has https://chromium.googlesource.com/infra/luci/luci-go/+/3472e50479921a903fca9f3adcedac412edd8b89 picked up? This commit added retries on DeadlineExceeded errors.",
+      "revId": "d04cba12c0b726766d6cbb2d694b3215630c7f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "990e649d_056c90fa",
