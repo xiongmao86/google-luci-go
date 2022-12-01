@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "479ca8c5_fb0dc161",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-01T20:36:50Z",
+      "side": 1,
+      "message": "Yeah, I noticed the new grpc client change. Very helpful! Thanks Vadim. I made a cl to roll bb yesterday - https://crrev.com/i/5156713.\n\nI just looked into all grpc codes. Only retrying transient and DeadlineExceeded should be sufficient. Added an infinite retry for them. \n\nfyi, All grpc codes:\n\n```\n`\"OK\"`: OK,\n`\"CANCELLED\"`:/* [sic] */ Canceled,\n`\"UNKNOWN\"`:             Unknown,\n`\"INVALID_ARGUMENT\"`:    InvalidArgument,\n`\"DEADLINE_EXCEEDED\"`:   DeadlineExceeded,\n`\"NOT_FOUND\"`:           NotFound,\n`\"ALREADY_EXISTS\"`:      AlreadyExists,\n`\"PERMISSION_DENIED\"`:   PermissionDenied,\n`\"RESOURCE_EXHAUSTED\"`:  ResourceExhausted,\n`\"FAILED_PRECONDITION\"`: FailedPrecondition,\n`\"ABORTED\"`:             Aborted,\n`\"OUT_OF_RANGE\"`:        OutOfRange,\n`\"UNIMPLEMENTED\"`:       Unimplemented,\n`\"INTERNAL\"`:            Internal,\n`\"UNAVAILABLE\"`:         Unavailable,\n`\"DATA_LOSS\"`:           DataLoss,\n`\"UNAUTHENTICATED\"`:     Unauthenticated,\n```",
+      "parentUuid": "e7f7a0df_04e53f06",
+      "revId": "d04cba12c0b726766d6cbb2d694b3215630c7f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "990e649d_056c90fa",
@@ -124,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76d5ddf4_1085de43",
+        "filename": "buildbucket/cli/collect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-01T20:36:50Z",
+      "side": 1,
+      "message": "changed the code. For more details, pleased see my reply on Vadim\u0027s comment.",
+      "parentUuid": "5d4f893d_9e8e6482",
+      "range": {
+        "startLine": 82,
+        "startChar": 13,
+        "endLine": 82,
+        "endChar": 29
+      },
+      "revId": "d04cba12c0b726766d6cbb2d694b3215630c7f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c7e0501_dc7a1e6e",
@@ -147,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b53fef9a_6ec49468",
+        "filename": "buildbucket/cli/collect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-01T20:36:50Z",
+      "side": 1,
+      "message": "right. shouldn\u0027t retry on these errors.",
+      "parentUuid": "9c7e0501_dc7a1e6e",
+      "range": {
+        "startLine": 92,
+        "startChar": 11,
+        "endLine": 92,
+        "endChar": 59
+      },
+      "revId": "d04cba12c0b726766d6cbb2d694b3215630c7f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43e41ee8_21af8248",
@@ -160,6 +226,30 @@
       "writtenOn": "2022-12-01T18:43:08Z",
       "side": 1,
       "message": "Nit:\n\nbuild, err \u003d r.buildsClient.GetBuild(ctx, req)\nreturn err",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 14
+      },
+      "revId": "d04cba12c0b726766d6cbb2d694b3215630c7f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "856d19bb_bbd23d5f",
+        "filename": "buildbucket/cli/collect.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-01T20:36:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43e41ee8_21af8248",
       "range": {
         "startLine": 94,
         "startChar": 0,
