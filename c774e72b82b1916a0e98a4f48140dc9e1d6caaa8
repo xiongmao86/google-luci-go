@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7f9b21_7b2e522b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-01T21:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38283a55_56b4894e",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "c774e72b82b1916a0e98a4f48140dc9e1d6caaa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "142711a1_a03bcb56",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa64ad97_0f36c066",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-01T21:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "142711a1_a03bcb56",
+      "range": {
+        "startLine": 16,
+        "startChar": 32,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "c774e72b82b1916a0e98a4f48140dc9e1d6caaa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d99da3e5_d4f9f8d9",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-01T19:34:09Z",
       "side": 1,
       "message": "that",
+      "range": {
+        "startLine": 19,
+        "startChar": 45,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "c774e72b82b1916a0e98a4f48140dc9e1d6caaa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06a79f7_855d6f55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-01T21:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d99da3e5_d4f9f8d9",
       "range": {
         "startLine": 19,
         "startChar": 45,
@@ -95,6 +167,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "cb422557_19268a0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-01T21:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fedee5d_5499dfde",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 7
+      },
+      "revId": "c774e72b82b1916a0e98a4f48140dc9e1d6caaa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0714b319_f449bc53",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -106,6 +202,24 @@
       "writtenOn": "2022-12-01T19:34:09Z",
       "side": 1,
       "message": "Code LGTM, commit message could be clearer",
+      "revId": "c774e72b82b1916a0e98a4f48140dc9e1d6caaa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eeb40d4_99fd2d59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-01T21:20:03Z",
+      "side": 1,
+      "message": "Thanks, Roberto!",
+      "parentUuid": "0714b319_f449bc53",
       "revId": "c774e72b82b1916a0e98a4f48140dc9e1d6caaa8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
