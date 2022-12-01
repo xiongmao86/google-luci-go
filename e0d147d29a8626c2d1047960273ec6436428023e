@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b4f73a0_85dad56f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-01T21:51:31Z",
+      "side": 1,
+      "message": "What happens after we do the canary release?  Or should we do a one-off direct-to-prod release for this?",
+      "revId": "e0d147d29a8626c2d1047960273ec6436428023e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
