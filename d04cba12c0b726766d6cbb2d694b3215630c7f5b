@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f7a0df_04e53f06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-01T18:59:10Z",
+      "side": 1,
+      "message": "This version is deployed https://chrome-infra-packages.appspot.com/p/infra/tools/bb/linux-amd64/+/git_revision:ae156ccd89328cf1130925338e13184e6bbdf655\n\nIt doesn\u0027t have DeadlineExceeded fix yet.\n\nI think just updating `bb` package will be sufficient to fix DeadlineExceeded error retries.",
+      "parentUuid": "a0677b01_921e3dd8",
+      "revId": "d04cba12c0b726766d6cbb2d694b3215630c7f5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "990e649d_056c90fa",
