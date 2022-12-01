@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f8b895_3feab47f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-01T22:42:37Z",
+      "side": 1,
+      "message": "I feel like there is still need to verify duplicate IDs. like is it possible for users to upload an invalid config as below? Would the listener be okay with that?\n\n```\nsubscription {\n  id: \"abc\"\n  host: \"a-review.googlesource.com\"\n}\nsubscription {\n  id: \"abc\"\n  host: \"b-review.googlesource.com\"\n}\nsubscription {\n  id: \"abc\"\n  host: \"c-review.googlesource.com\"\n}\n```",
+      "revId": "2d27e21f27e7d638449f2f3f709a3aac79495488",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
