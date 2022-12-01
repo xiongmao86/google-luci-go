@@ -98,11 +98,12 @@ func init() {
 // components.
 //
 // Typical use:
-//   ct := Test{CVDev: true}
-//   ctx, cancel := ct.SetUp()
-//   defer cancel()
-//   ...
-//   ct.RunUntil(ctx, func() bool { return len(ct.LoadRunsOf("project")) > 0 })
+//
+//	ct := Test{CVDev: true}
+//	ctx, cancel := ct.SetUp()
+//	defer cancel()
+//	...
+//	ct.RunUntil(ctx, func() bool { return len(ct.LoadRunsOf("project")) > 0 })
 type Test struct {
 	*cvtesting.Test // auto-initialized if nil
 
@@ -143,6 +144,7 @@ func (t *Test) SetUp() (ctx context.Context, deferme func()) {
 
 	// Delegate most setup to cvtesting.Test.
 	ctx, ctxCancel := t.Test.SetUp()
+	t.Test.DisableProjectInGerritListener(ctx, ".*")
 	deferme = ctxCancel
 
 	if (*dsFlakinessFlag) != 0 {
