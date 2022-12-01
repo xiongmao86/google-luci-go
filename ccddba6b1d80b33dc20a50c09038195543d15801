@@ -1,5 +1,46 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a62c7b1_c5527711",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-12-01T03:53:43Z",
+      "side": 1,
+      "message": "It\u0027s good to think about copybara it or reimplement the inner logic in the code instead of proto. Network proxy should be simple enough and anyway needs to be broken down.",
+      "revId": "ccddba6b1d80b33dc20a50c09038195543d15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9db8ba_541b2d31",
+        "filename": "provenance/api/spikepb/ids/network_proxy.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1404667
+      },
+      "writtenOn": "2022-12-01T03:53:43Z",
+      "side": 1,
+      "message": "Maybe you wanna add optional package name to match it with the BCID package for making RPCs successful.\n\nI imagine you wanna use it with Matthew\u0027s proxy bins which will be using BCID\u0027s copy.",
+      "range": {
+        "startLine": 19,
+        "startChar": 7,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "ccddba6b1d80b33dc20a50c09038195543d15801",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
