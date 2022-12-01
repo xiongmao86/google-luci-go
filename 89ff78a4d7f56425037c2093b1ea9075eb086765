@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dbbc1dd_86594039",
+        "filename": "cv/internal/cvtesting/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-01T22:34:11Z",
+      "side": 1,
+      "message": "nit: I\u0027d remove this API because this API will be easily misused. If I don\u0027t read the content of the function. I may easily write following code\n\n```\nDisableProjectInGerritListener(ctx, \".*\")\n//...\nEnableProjectInGerritListener(ctx, \"chromium\")\n//...\n```\n\nWith the expectation that all projects have been disabled except for \"chromium\". But I don\u0027t think the reality is like this. I\u0027d instead change to either of the followings.\n\n1. directly set the test listener config at the call site, since only one place requires this functionality so far.\n2. Expose `ModifyGerritListnerConfig`, the function signature could be `ModifyGerritListnerSettings(ctx context.Context, cb func(*listenerpb.Settings)` where cb is a callback to change the listener settings.",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 22
+      },
+      "revId": "89ff78a4d7f56425037c2093b1ea9075eb086765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f77589f8_276c05a5",
+        "filename": "cv/internal/cvtesting/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-01T22:34:11Z",
+      "side": 1,
+      "message": "I\u0027d rename it to `projectRE` to indicate regular expression is accepted here.",
+      "range": {
+        "startLine": 307,
+        "startChar": 67,
+        "endLine": 307,
+        "endChar": 74
+      },
+      "revId": "89ff78a4d7f56425037c2093b1ea9075eb086765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
