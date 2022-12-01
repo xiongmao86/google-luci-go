@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a16b4aa6_d0b97c61",
+        "filename": "bisection/compilefailureanalysis/cancelanalysis/cancel_analysis.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-12-01T07:05:13Z",
+      "side": 1,
+      "message": "Is there a reason you are using e instead of err in this function?",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 3
+      },
+      "revId": "a18fb66767aab9b72b48a327ce44c93b103a7fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
