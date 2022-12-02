@@ -141,6 +141,17 @@ func Lint(loader interpreter.Loader, paths []string, lintChecks []string, rewrit
 				})
 			}
 		}
+		if rewriter == nil {
+			rewriter = &build.Rewriter{
+				RewriteSet: []string{
+					"listsort",
+					"loadsort",
+					"formatdocstrings",
+					"reorderarguments",
+					"editoctal",
+				},
+			}
+		}
 		if checkFmt && !bytes.Equal(build.FormatWithRewriter(rewriter, f), body) {
 			merr = append(merr, &Finding{
 				Path:       path,
