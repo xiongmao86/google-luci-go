@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de657483_bacdf284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-02T22:23:27Z",
+      "side": 1,
+      "message": "lgtm w/ nit 😊",
+      "revId": "c25740a0523872a607c09a85f1d0caf8a8cf60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81f5769_15a7abf3",
+        "filename": "lucicfg/vars/vars.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-02T22:23:27Z",
+      "side": 1,
+      "message": "is build.Rewriter stateful? If not, I would just make a `var DefaultRewriter \u003d ...` (cursory glance at the bazeltools code looks like it is)",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "c25740a0523872a607c09a85f1d0caf8a8cf60c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
