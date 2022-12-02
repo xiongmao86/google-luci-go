@@ -17,6 +17,7 @@
 package validation
 
 import (
+	"context"
 	"fmt"
 	"net/url"
 	"regexp"
@@ -24,13 +25,16 @@ import (
 	"time"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/data/caching/lru"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/config"
 	luciconfig "go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/validation"
 	"google.golang.org/protobuf/encoding/prototext"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	"go.chromium.org/luci/cv/internal/configs/srvcfg"
 )
 
 const (
@@ -41,12 +45,17 @@ const (
 )
 
 var limitNameRe = regexp.MustCompile(`^[0-9A-Za-z][0-9A-Za-z.\-@_+]{0,511}$`)
+var listenerCheckerCache = lru.New(16)
 
 // ValidateProject validates project config and returns error only on blocking
 // errors (ie ignores problems with warning severity).
-func ValidateProject(cfg *cfgpb.Config) error {
-	ctx := validation.Context{}
-	validateProjectConfig(&ctx, cfg)
+func ValidateProject(ctx *validation.Context, cfg *cfgpb.Config, configSet string) error {
+	subscribedGerritHosts, err := getSubscribedGerritHosts(ctx.Context, configSet)
+	if err != nil {
+		return errors.Annotate(err, "getSubscribedGerritHosts").Err()
+	}
+
+	validateProjectConfig(ctx, cfg, subscribedGerritHosts)
 	switch verr, ok := ctx.Finalize().(*validation.Error); {
 	case !ok:
 		return nil
@@ -65,12 +74,16 @@ func validateProject(ctx *validation.Context, configSet, path string, content []
 	if err := prototext.Unmarshal(content, &cfg); err != nil {
 		ctx.Error(err)
 	} else {
-		validateProjectConfig(ctx, &cfg)
+		subscribedGerritHosts, err := getSubscribedGerritHosts(ctx.Context, configSet)
+		if err != nil {
+			return errors.Annotate(err, "getSubscribedGerritHosts").Err()
+		}
+		validateProjectConfig(ctx, &cfg, subscribedGerritHosts)
 	}
 	return nil
 }
 
-func validateProjectConfig(ctx *validation.Context, cfg *cfgpb.Config) {
+func validateProjectConfig(ctx *validation.Context, cfg *cfgpb.Config, subscribedGerritHosts stringset.Set) {
 	if cfg.ProjectScopedAccount != cfgpb.Toggle_UNSET {
 		ctx.Errorf("project_scoped_account for just CQ isn't supported. " +
 			"Use project-wide config for all LUCI services in luci-config/projects.cfg")
@@ -106,7 +119,7 @@ func validateProjectConfig(ctx *validation.Context, cfg *cfgpb.Config) {
 	fallbackGroupIdx := -1
 	for i, g := range cfg.ConfigGroups {
 		enter(ctx, "config_group", i, g.Name)
-		validateConfigGroup(ctx, g, knownNames)
+		validateConfigGroup(ctx, g, knownNames, subscribedGerritHosts)
 		switch {
 		case g.Fallback == cfgpb.Toggle_YES && fallbackGroupIdx == -1:
 			fallbackGroupIdx = i
@@ -126,7 +139,7 @@ var (
 	analyzerLocationReRegexp = regexp.MustCompile(`^(https://([a-z\-]+)\-review\.googlesource\.com/([a-z0-9_\-/]+)+/\[\+\]/)?\.\+(\\\.[a-z]+)?$`)
 )
 
-func validateConfigGroup(ctx *validation.Context, group *cfgpb.ConfigGroup, knownNames stringset.Set) {
+func validateConfigGroup(ctx *validation.Context, group *cfgpb.ConfigGroup, knownNames, subscribedGerritHosts stringset.Set) {
 	switch {
 	case group.Name == "":
 		ctx.Errorf("name is required")
@@ -144,7 +157,7 @@ func validateConfigGroup(ctx *validation.Context, group *cfgpb.ConfigGroup, know
 	gerritURLs := stringset.Set{}
 	for i, g := range group.Gerrit {
 		enter(ctx, "gerrit", i, g.Url)
-		validateGerrit(ctx, g)
+		validateGerrit(ctx, g, subscribedGerritHosts)
 		if g.Url != "" && !gerritURLs.Add(g.Url) {
 			ctx.Errorf("duplicate gerrit url in the same config_group: %q", g.Url)
 		}
@@ -207,8 +220,8 @@ func validateConfigGroup(ctx *validation.Context, group *cfgpb.ConfigGroup, know
 	validateUserLimits(ctx, group.GetUserLimits(), group.GetUserLimitDefault())
 }
 
-func validateGerrit(ctx *validation.Context, g *cfgpb.ConfigGroup_Gerrit) {
-	validateGerritURL(ctx, g.Url)
+func validateGerrit(ctx *validation.Context, g *cfgpb.ConfigGroup_Gerrit, subscribedGerritHosts stringset.Set) {
+	validateGerritURL(ctx, g.Url, subscribedGerritHosts)
 	if len(g.Projects) == 0 {
 		ctx.Errorf("at least 1 project is required")
 	}
@@ -230,7 +243,7 @@ func validateGerrit(ctx *validation.Context, g *cfgpb.ConfigGroup_Gerrit) {
 	}
 }
 
-func validateGerritURL(ctx *validation.Context, gURL string) {
+func validateGerritURL(ctx *validation.Context, gURL string, subscribedGerritHosts stringset.Set) {
 	if gURL == "" {
 		ctx.Errorf("url is required")
 		return
@@ -255,6 +268,9 @@ func validateGerritURL(ctx *validation.Context, gURL string) {
 	if !strings.HasSuffix(u.Host, ".googlesource.com") {
 		// TODO(tandrii): relax this.
 		ctx.Errorf("only *.googlesource.com hosts supported for now (%q specified)", u.Host)
+	}
+	if subscribedGerritHosts != nil && !subscribedGerritHosts.Has(u.Host) {
+		ctx.Errorf("Gerrit pub/sub for %q is not configured; please file a bug at go/luci-cv-bug", u.Host)
 	}
 }
 
@@ -789,4 +805,31 @@ func validateLimit(l *cfgpb.UserLimit_Limit) error {
 		return errors.Reason("unknown limit type %T", l.GetLimit()).Err()
 	}
 	return nil
+}
+
+// getSubscribedGerritHosts returns a list of the gerrit hosts configured in
+// the listener settings.
+//
+// Returns nil if the LUCI project is disabled in listener settings.
+func getSubscribedGerritHosts(ctx context.Context, configSet string) (stringset.Set, error) {
+	project := config.Set(configSet).Project()
+	if project == "" {
+		return nil, errors.Reason("invalid config-set %q", configSet).Err()
+	}
+	lCfg, err := srvcfg.GetListenerConfig(ctx, nil)
+	if err != nil {
+		return nil, errors.Annotate(err, "GetListenerConfig").Err()
+	}
+	isEnabled, err := srvcfg.MakeListenerProjectChecker(lCfg)
+	if err != nil {
+		return nil, errors.Annotate(err, "MakeListenerProjectChecker").Err()
+	}
+	if !isEnabled(project) {
+		return nil, nil
+	}
+	ret := stringset.New(len(lCfg.GetGerritSubscriptions()))
+	for _, sub := range lCfg.GetGerritSubscriptions() {
+		ret.Add(sub.GetHost())
+	}
+	return ret, nil
 }
