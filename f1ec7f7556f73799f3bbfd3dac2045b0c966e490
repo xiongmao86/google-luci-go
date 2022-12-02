@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4e60812_4be9419a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-02T05:27:18Z",
+      "side": 1,
+      "message": "Looks great!",
+      "revId": "f1ec7f7556f73799f3bbfd3dac2045b0c966e490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ac9e07a_aad777dc",
+        "filename": "analysis/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-02T05:27:18Z",
+      "side": 1,
+      "message": "nit: These are exported members, a few comments might be nice.\n\nE.g. \"PredicateUpdated should be set if IsActive and/or RuleDefinition have been updated. If set, these new values of these fields will be saved and PredicateLastUpdated will be updated.\"",
+      "revId": "f1ec7f7556f73799f3bbfd3dac2045b0c966e490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68af57d8_d5b85ad5",
+        "filename": "analysis/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-02T05:27:18Z",
+      "side": 1,
+      "message": "nit: odd spacing here (need double space instead of tab?)",
+      "range": {
+        "startLine": 250,
+        "startChar": 2,
+        "endLine": 250,
+        "endChar": 3
+      },
+      "revId": "f1ec7f7556f73799f3bbfd3dac2045b0c966e490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e1a544_e4491fc0",
+        "filename": "analysis/proto/v1/rules.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-02T05:27:18Z",
+      "side": 1,
+      "message": "Maybe: \"The time is_managing_bug_priority was last updated.\"?",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 97,
+        "endChar": 64
+      },
+      "revId": "f1ec7f7556f73799f3bbfd3dac2045b0c966e490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c691858_8c72c2e6",
+        "filename": "analysis/rpc/rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-02T05:27:18Z",
+      "side": 1,
+      "message": "is this deliberate?\n\nEither comment back in or delete.",
+      "revId": "f1ec7f7556f73799f3bbfd3dac2045b0c966e490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56471736_e4b39e5d",
+        "filename": "analysis/rpc/rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-02T05:27:18Z",
+      "side": 1,
+      "message": "A test case for the IsBugPriorityManaged updated/not updated would be good.\n\nE.g.\nTest case 1: Predicate Updated\nTest case 2: IsBugPriorityManaged Updated\nTest case 3: Neither updated",
+      "revId": "f1ec7f7556f73799f3bbfd3dac2045b0c966e490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
