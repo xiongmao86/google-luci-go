@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78b48809_f9455524",
+        "filename": "buildbucket/appengine/model/project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-02T04:02:22Z",
+      "side": 1,
+      "message": "Will there be consequence of adding parent entity for existing entities?",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "4eec6332d1ae2a26dfacd1090cf0332e740cb621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3077489_9c6741ab",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-02T04:02:22Z",
+      "side": 1,
+      "message": "I wonder if CommonConfig is a better name than GlobalConfig",
+      "range": {
+        "startLine": 519,
+        "startChar": 10,
+        "endLine": 519,
+        "endChar": 22
+      },
+      "revId": "4eec6332d1ae2a26dfacd1090cf0332e740cb621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e007df04_1ec642db",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-02T04:02:22Z",
+      "side": 1,
+      "message": "nit: move it after message topic?",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 3
+      },
+      "revId": "4eec6332d1ae2a26dfacd1090cf0332e740cb621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46231c39_8da7a9a4",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-02T04:02:22Z",
+      "side": 1,
+      "message": "Nit: Topic?",
+      "range": {
+        "startLine": 536,
+        "startChar": 10,
+        "endLine": 536,
+        "endChar": 15
+      },
+      "revId": "4eec6332d1ae2a26dfacd1090cf0332e740cb621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
