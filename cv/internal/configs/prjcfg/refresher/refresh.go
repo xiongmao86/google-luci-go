@@ -23,6 +23,7 @@ import (
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/cfgclient"
+	luciconfigv "go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/gae/service/datastore"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
@@ -62,7 +63,8 @@ func UpdateProject(ctx context.Context, project string, notify NotifyCallback) e
 	if err != nil {
 		return err
 	}
-	if err := validation.ValidateProject(cfg); err != nil {
+	vctx := &luciconfigv.Context{Context: ctx}
+	if err := validation.ValidateProject(vctx, cfg, string(config.ProjectSet(project))); err != nil {
 		// TODO(tandrii): hard fail.
 		// return errors.Annotate(err, "new project config is not valid").Err()
 		logging.Errorf(ctx, "UpdateProject %q on invalid config: %s", project, err)
