@@ -287,6 +287,22 @@ func (t *Test) UpdateMigrationConfig(ctx context.Context, cfg *migrationpb.Setti
 	t.Clock.Add(time.Minute)
 }
 
+// DisableProjectInGerritListener updates the cached config to disable LUCI
+// projects matching with a givne regexp.
+// project in Listener.
+func (t *Test) DisableProjectInGerritListener(ctx context.Context, projectRE string) {
+	cfg, err := srvcfg.GetListenerConfig(ctx, nil)
+	if err != nil {
+		panic(err)
+	}
+	existing := stringset.NewFromSlice(cfg.DisabledProjectRegexps...)
+	existing.Add(projectRE)
+	cfg.DisabledProjectRegexps = existing.ToSortedSlice()
+	if err := srvcfg.SetTestListenerConfig(ctx, cfg, nil); err != nil {
+		panic(err)
+	}
+}
+
 func (t *Test) setMaxDuration() {
 	// Can't use Go's test timeout because it is per TestXYZ func,
 	// which typically instantiates & runs several `cvtesting.Test`s.
