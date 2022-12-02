@@ -3,6 +3,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66935b67_6c4098f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-02T05:13:57Z",
+      "side": 1,
+      "message": "Is there a version you forgot to upload? The patchset hasn\u0027t been updated since the comments were made but they say \"done\"",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39d8c16_1b535b06",
+        "filename": "analysis/internal/bugs/buganizer/fake_store.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-02T05:13:57Z",
+      "side": 1,
+      "message": "nice!",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 18
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ce8f6b8_022df082",
         "filename": "analysis/internal/bugs/buganizer/manager.go",
         "patchSetId": 3
@@ -38,6 +78,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "4ce8f6b8_022df082",
+      "range": {
+        "startLine": 81,
+        "startChar": 80,
+        "endLine": 81,
+        "endChar": 85
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74802597_9f44d9ef",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-02T05:13:57Z",
+      "side": 1,
+      "message": "Not done?",
+      "parentUuid": "d35fee71_17310c01",
       "range": {
         "startLine": 81,
         "startChar": 80,
@@ -126,6 +190,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "fd615d91_f1da595f",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55afdf9c_c7ddbbf7",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-02T05:13:57Z",
+      "side": 1,
+      "message": "Not done?",
+      "parentUuid": "6454c0f9_858f64ba",
       "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -231,6 +313,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "9de4837d_79092cca",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 68,
+        "endChar": 37
+      },
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "debea396_3207209e",
+        "filename": "analysis/internal/bugs/commentary.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-02T05:13:57Z",
+      "side": 1,
+      "message": "Not done",
+      "parentUuid": "60a226e5_7a2412b5",
       "range": {
         "startLine": 68,
         "startChar": 5,
