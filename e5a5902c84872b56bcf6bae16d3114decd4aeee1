@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f142a0d_e659cde0",
+        "filename": "luciexe/build/cq/cq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-02T20:22:47Z",
+      "side": 1,
+      "message": "\u003e ST1000: package comment should be of the form \"Package cq ...\"\n\nPlease fix.\n\nActually while we are at it, can we call this package \u0027cv\u0027?\n\n\nMaybe:\n\n```\nPackage cv exposes properties of the LUCI CV (formerly LUCI CQ) which is the change\nverification service in LUCI.\n\nMethods and properties exposed in this package allow the LUCI CV service to communicate to the current build (the process using this package) and allow this process to communicate back to the LUCI CV service.\n```",
+      "parentUuid": "e95a1b08_4412378a",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "e5a5902c84872b56bcf6bae16d3114decd4aeee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f257ef7_60d935c7",
+        "filename": "luciexe/build/cq/cq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-02T20:22:47Z",
+      "side": 1,
+      "message": "put yiwzhang (current CV pod lead) here 😊",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "e5a5902c84872b56bcf6bae16d3114decd4aeee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76243519_b530965f",
+        "filename": "luciexe/build/cq/cq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-02T20:22:47Z",
+      "side": 1,
+      "message": "yay immutable return values 😊",
+      "revId": "e5a5902c84872b56bcf6bae16d3114decd4aeee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3722c62_9f7f65d8",
+        "filename": "luciexe/build/cq/cq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-02T20:22:47Z",
+      "side": 1,
+      "message": "document what happens if IsActive is false?\n\nedit: boo.... run_mode is a string in the proto and has undocumented values 😞.\n\nSince this RunMode doesn\u0027t make sense if IsActive is false, wdyt about making this\n\n```\nvar ErrNotActive \u003d errors.New(\"LUCI CV is not active for this build.\")\nfunc RunMode(ctx) (string, error) {\n  if !isActive {\n    return \"\", ErrNotActive\n  }\n  return ...\n}\n```\n\nand dropping IsActive?",
+      "revId": "e5a5902c84872b56bcf6bae16d3114decd4aeee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
