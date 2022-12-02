@@ -16,6 +16,24 @@
       "message": "couple things:\n  1) please document that Lint accepts a nil rewriter and provides a \u0027default configuration\u0027 instead\n  2) please put the default configuration as a module level var w/ docstring, refer to this in the Lint docstring.\n  3) please have Lint immediately fix rewriter at the top, so that any additional rewriter references added to the function prior to line 143 won\u0027t break in the future.",
       "revId": "d30e569ed2daabfeaaf3c6e7a5bd11727626d2f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de53cdc8_9a07adcb",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-12-02T21:45:25Z",
+      "side": 1,
+      "message": "Added the documentation for lint and also created a new vars function that returns a new copy of the default rewriter object. Also updated areas where we would use the default rewriter",
+      "parentUuid": "218fc667_502978bf",
+      "revId": "d30e569ed2daabfeaaf3c6e7a5bd11727626d2f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
