@@ -32,6 +32,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/common/sync/parallel"
+	luciconfigv "go.chromium.org/luci/config/validation"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
@@ -192,7 +193,8 @@ func loadAndValidateConfig(ctx context.Context, cfgPath string) (*cfgpb.Config, 
 	if err != nil {
 		return nil, err
 	}
-	return ret, validation.ValidateProject(ret)
+	// TODO(ddoman): add a command line option to specify the LUCI project
+	return ret, validation.ValidateProject(&luciconfigv.Context{Context: ctx}, ret, "projects/chromium")
 }
 
 func (r *matchConfigRun) newGerritClient(ctx context.Context, host string) (gerritpb.GerritClient, error) {
