@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "165b1c16_8fec2328",
+        "filename": "cv/internal/cvtesting/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-02T00:03:33Z",
+      "side": 1,
+      "message": "good point. wdyt of simply removing this w/ ModifyGerritListenerSettings? PTAL the latest patchset.",
+      "parentUuid": "0dbbc1dd_86594039",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 22
+      },
+      "revId": "89ff78a4d7f56425037c2093b1ea9075eb086765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f77589f8_276c05a5",
         "filename": "cv/internal/cvtesting/util.go",
         "patchSetId": 6
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-01T22:34:11Z",
       "side": 1,
       "message": "I\u0027d rename it to `projectRE` to indicate regular expression is accepted here.",
+      "range": {
+        "startLine": 307,
+        "startChar": 67,
+        "endLine": 307,
+        "endChar": 74
+      },
+      "revId": "89ff78a4d7f56425037c2093b1ea9075eb086765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d8435ad_1f2c9e09",
+        "filename": "cv/internal/cvtesting/util.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-02T00:03:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f77589f8_276c05a5",
       "range": {
         "startLine": 307,
         "startChar": 67,
