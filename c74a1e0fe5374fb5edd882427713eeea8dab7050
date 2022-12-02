@@ -34,6 +34,24 @@
       "parentUuid": "c80b54e3_7daf5cee",
       "revId": "c74a1e0fe5374fb5edd882427713eeea8dab7050",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6db4747a_f879f5f9",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-12-02T04:19:44Z",
+      "side": 1,
+      "message": "Per offline discussion, we\u0027ll rely on the GCP monitoring to see if the API is used and whether prod usage patterns is near the quota limit.",
+      "parentUuid": "16d28089_d37e6965",
+      "revId": "c74a1e0fe5374fb5edd882427713eeea8dab7050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
