@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f34003d6_3c22e0a6",
+        "filename": "cv/cli/matchconfig.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-03T01:01:28Z",
+      "side": 1,
+      "message": "This might be problematic because if the command line is running locally, the user may not have the privilege to access the service config. I think ValidateProject should probably have another arg to tell whether it should cross-validate the Project config with the service config. We should disable cross-validation in cli mode.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 197,
+        "endChar": 101
+      },
+      "revId": "ea0201b801092e79c7d2b27a67492a4e41155cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b756a7_9a5c25cf",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-03T01:01:28Z",
+      "side": 1,
+      "message": "Can we accept regular context and initialize the validation context within this function instead? I don\u0027t think caller needs to directly depends on the validation.Context.",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 49,
+        "endChar": 44
+      },
+      "revId": "ea0201b801092e79c7d2b27a67492a4e41155cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b0385de_9d90fcdc",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-03T01:01:28Z",
+      "side": 1,
+      "message": "I think we should just take project string. I don\u0027t see benefit for caller to construct the config set at the callsite.",
+      "range": {
+        "startLine": 49,
+        "startChar": 65,
+        "endLine": 49,
+        "endChar": 81
+      },
+      "revId": "ea0201b801092e79c7d2b27a67492a4e41155cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59bc50b3_d0168840",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-03T01:01:28Z",
+      "side": 1,
+      "message": "I\u0027m not a big fan of giving nil value special meaning (i.e. I don\u0027t think it\u0027s easy to understand this line without understanding the return value of `getSubscribedGerritHosts` method). WDYT of the following?\n```\n\ntype validator struct {\n\tsubscribedHosts                stringset.Set\n\tprojectEnabledInGerritListener bool\n}\n\nfunc makeValidator(ctx context.Context, project string) (*validator, error) {\n\tlCfg, err :\u003d srvcfg.GetListenerConfig(ctx, nil)\n\tif err !\u003d nil {\n\t\treturn nil, errors.Annotate(err, \"GetListenerConfig\").Err()\n\t}\n\tisEnabled, err :\u003d srvcfg.MakeListenerProjectChecker(lCfg)\n\tif err !\u003d nil {\n\t\treturn nil, errors.Annotate(err, \"MakeListenerProjectChecker\").Err()\n\t}\n\tret :\u003d \u0026validator{\n\t\tsubscribedHosts:                stringset.New(len(lCfg.GetGerritSubscriptions())),\n\t\tprojectEnabledInGerritListener: isEnabled(project),\n\t}\n\tfor _, sub :\u003d range lCfg.GetGerritSubscriptions() {\n\t\tret.subscribedHosts.Add(sub.GetHost())\n\t}\n\treturn ret, nil\n}\n\n\nfunc ValidateProject(ctx context.Context, cfg *cfgpb.Config, project string) error {\n  v, err :\u003d makeValidator(ctx, project)\n  if err !\u003d nil {\n    return err\n  }\n  ctx :\u003d validation.Context{}\n  v.validateProjectConfig(ctx, cfg)\n  //...\n}\n\n\nfunc (v *validator) validateProjectConfig(ctx *validation.Context, cfg *cfgpb.Config) {\n  // ...\n}\n\n\nfunc (v *validator) validateConfigGroup(ctx *validation.Context,  group *cfgpb.ConfigGroup, knownNames stringset.Set) {\n  // ...\n}\n\n\nfunc (v *validator) validateGerritURL(ctx *validation.Context, gURL string stringset.Set) {\n  if v.projectEnabledInGerritListener \u0026\u0026 !v.subscribedGerritHosts.Has(u.Host) {\n    // ...\n  }\n}\n\n```\n\nWould be even better to move validation.Context into the validator ;D",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 32
+      },
+      "revId": "ea0201b801092e79c7d2b27a67492a4e41155cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
