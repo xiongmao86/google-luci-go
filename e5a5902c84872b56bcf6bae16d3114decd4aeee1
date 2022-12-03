@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea4b8d8_17ec0267",
+        "filename": "luciexe/build/cq/cq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-03T01:22:00Z",
+      "side": 1,
+      "message": "yep, it\u0027s likely CV will plumb more detailed data in a separate namespace in the future. so encapsulating everything behind a package really helps with migration in the future.",
+      "parentUuid": "0f257ef7_60d935c7",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "e5a5902c84872b56bcf6bae16d3114decd4aeee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "76243519_b530965f",
@@ -78,6 +102,24 @@
       "writtenOn": "2022-12-02T20:22:47Z",
       "side": 1,
       "message": "document what happens if IsActive is false?\n\nedit: boo.... run_mode is a string in the proto and has undocumented values 😞.\n\nSince this RunMode doesn\u0027t make sense if IsActive is false, wdyt about making this\n\n```\nvar ErrNotActive \u003d errors.New(\"LUCI CV is not active for this build.\")\nfunc RunMode(ctx) (string, error) {\n  if !isActive {\n    return \"\", ErrNotActive\n  }\n  return ...\n}\n```\n\nand dropping IsActive?",
+      "revId": "e5a5902c84872b56bcf6bae16d3114decd4aeee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405c5003_2ff01a13",
+        "filename": "luciexe/build/cq/cq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-03T01:22:00Z",
+      "side": 1,
+      "message": "free form string is chosen by design. But I can expose standard run modes that LUCI CV supports to help with comparison.",
+      "parentUuid": "d3722c62_9f7f65d8",
       "revId": "e5a5902c84872b56bcf6bae16d3114decd4aeee1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
