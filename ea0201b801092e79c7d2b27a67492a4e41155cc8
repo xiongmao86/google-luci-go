@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41c70764_a6da4914",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-03T04:13:33Z",
+      "side": 1,
+      "message": "The primary reason for taking validation.Context and configSet was to make the following functions similar to each other as much as possible.\n\n1) ValidateProject() which is called by refresher to validate the config fetched from luci-config.\n2) validateProject() which is called by server/cfgmodule to validate the config fetched from luci-config.\n\nIdeally, I think L56-L60 should be moved to the caller, so that the caller can handle validation errors from any other errors differently. For example, it would return 4xx for validation errors, whereas 5xx for any others, like datastore failures. I think L67 describes the same intention.\n\nThat said, the existing logic is kinda broken already. Validation functions shouldn\u0027t return nil for non-validation errors, like L58. It should be the caller\u0027s decision to ignore any non-validation related errors, if necessary. (and log it)\n\nI can change it, as you proposed, but I don\u0027t think it\u0027s bad that the caller depends on validation.Context directly. WDYT?",
+      "parentUuid": "23b756a7_9a5c25cf",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 49,
+        "endChar": 44
+      },
+      "revId": "ea0201b801092e79c7d2b27a67492a4e41155cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59bc50b3_d0168840",
         "filename": "cv/internal/configs/validation/project.go",
         "patchSetId": 4
