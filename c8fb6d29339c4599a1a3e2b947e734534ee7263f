@@ -16,6 +16,24 @@
       "message": "Are the `EndTime` and `StartTime` values always valid? Or is there a case where one hasn\u0027t been populated correctly, so we may have negative durations?",
       "revId": "c8fb6d29339c4599a1a3e2b947e734534ee7263f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "094355e1_57d2e5b9",
+        "filename": "bisection/rerun/priority.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-05T23:28:12Z",
+      "side": 1,
+      "message": "I think so. We only ingest failed build (with failed compile step) from pubsub, so the build should be guaranteed to be started and ended. Looking at datastore, those fields seem to be ok https://screenshot.googleplex.com/4x2oWbgkp6VvEbW",
+      "parentUuid": "1e3b8a58_b4715f64",
+      "revId": "c8fb6d29339c4599a1a3e2b947e734534ee7263f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
