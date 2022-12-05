@@ -96,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "680e55d2_0d2fb955",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-05T23:52:16Z",
+      "side": 1,
+      "message": "I think I am with you on \n\n\u003e L56-L60 should be moved to the caller,\n\nI think it\u0027s totally reasonable for the caller to depends on validation.Context if error handling is moved to the caller. But right now, I feel somewhat useless for the caller to depend on validation.Context since the caller won\u0027t do anything to the context after validation is done. Therefore, why not encapsulate it within the function until we start to move L56-60 out?",
+      "parentUuid": "41c70764_a6da4914",
+      "range": {
+        "startLine": 49,
+        "startChar": 21,
+        "endLine": 49,
+        "endChar": 44
+      },
+      "revId": "ea0201b801092e79c7d2b27a67492a4e41155cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59bc50b3_d0168840",
         "filename": "cv/internal/configs/validation/project.go",
         "patchSetId": 4
