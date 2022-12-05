@@ -35,4 +35,8 @@ message LucicfgFmtConfig {
   // argument will appear in lexicographic order after any arguments that
   // are specified in the list.
   repeated string argument_name_ordering = 1;
+  // Ignore directory will provide a list of directories that are relative
+  // to the path of this config. Any files that are recursively in that directory
+  // will be ignored and no formatting will be performed on that file
+  repeated string ignore_directory = 2;
 }
