@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb06034e_d5fde044",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-05T04:01:59Z",
+      "side": 1,
+      "message": "See linked bug for more analysis, we need some chrome official builders to fix up how they are populating changelists before we roll this out as otherwise they will stop working.\n\nRelated python change:\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4075220",
+      "revId": "cd8f935d51e0528c09d41e2bdb0c334b9fc8187f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
