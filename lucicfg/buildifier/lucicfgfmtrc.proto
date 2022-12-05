@@ -18,7 +18,7 @@ package lucicfgfmtconfig;
 option go_package = "go.chromium.org/luci/lucicfg/buildifier";
 
 message LucicfgFmtConfig {
-  // Argument names in the order they should appear in calls.
+   // Argument names in the order they should appear in calls.
   //
   // The ordering of an argument can be specific to a function by
   // specifying the argument name as <function-name>.<arg-name>, where
@@ -34,5 +34,9 @@ message LucicfgFmtConfig {
   // <function-name>.<arg-name> nor <arg-name> are present, then the
   // argument will appear in lexicographic order after any arguments that
   // are specified in the list.
+  // Ignore directory will provide a list of directories that are relative 
+  // to the path of the config. Any files that fall within that directory 
+  // will be ignored and no formatting will be performed on that file
   repeated string argument_name_ordering = 1;
+  repeated string ignore_directory = 2;
 }
