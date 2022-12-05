@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed2efe5_e6a332e3",
+        "filename": "buildbucket/appengine/model/project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-05T19:35:56Z",
+      "side": 1,
+      "message": "No, there shouldn\u0027t be any consequences. The child entities can even be retrieved when their parent entity doesn\u0027t exist.  I\u0027ll double check by manually changing a config file and see if it works after this code got merged into Dev.",
+      "parentUuid": "78b48809_f9455524",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 31
+      },
+      "revId": "4eec6332d1ae2a26dfacd1090cf0332e740cb621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3077489_9c6741ab",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-02T04:02:22Z",
       "side": 1,
       "message": "I wonder if CommonConfig is a better name than GlobalConfig",
+      "range": {
+        "startLine": 519,
+        "startChar": 10,
+        "endLine": 519,
+        "endChar": 22
+      },
+      "revId": "4eec6332d1ae2a26dfacd1090cf0332e740cb621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63890717_253c1afc",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-05T19:35:56Z",
+      "side": 1,
+      "message": "Not seeing much difference between these two names. But CommonConfig might sound better in terms of it\u0027s project-level.",
+      "parentUuid": "c3077489_9c6741ab",
       "range": {
         "startLine": 519,
         "startChar": 10,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30d6c71b_d9f36609",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-05T19:35:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e007df04_1ec642db",
+      "range": {
+        "startLine": 519,
+        "startChar": 0,
+        "endLine": 534,
+        "endChar": 3
+      },
+      "revId": "4eec6332d1ae2a26dfacd1090cf0332e740cb621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46231c39_8da7a9a4",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-12-02T04:02:22Z",
       "side": 1,
       "message": "Nit: Topic?",
+      "range": {
+        "startLine": 536,
+        "startChar": 10,
+        "endLine": 536,
+        "endChar": 15
+      },
+      "revId": "4eec6332d1ae2a26dfacd1090cf0332e740cb621",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a94ffb8_d11d5499",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-05T19:35:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46231c39_8da7a9a4",
       "range": {
         "startLine": 536,
         "startChar": 10,
