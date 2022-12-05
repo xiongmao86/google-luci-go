@@ -16,6 +16,24 @@
       "message": "Fill in or delete?",
       "revId": "c21bb7f547e0706f0d3992ab782330baf4752d68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe04ea72_d4d87d96",
+        "filename": "analysis/rpc/rules_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-05T04:16:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94d73fd0_e83993e6",
+      "revId": "c21bb7f547e0706f0d3992ab782330baf4752d68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
