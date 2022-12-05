@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c1181e4_cdaebded",
+        "filename": "analysis/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-05T04:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37089e1f_7b19dac2",
+      "range": {
+        "startLine": 250,
+        "startChar": 2,
+        "endLine": 250,
+        "endChar": 3
+      },
+      "revId": "f1ec7f7556f73799f3bbfd3dac2045b0c966e490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4e1a544_e4491fc0",
@@ -213,6 +237,24 @@
       "side": 1,
       "message": "Added a case for 2, 3 is kind of implied from the negative of 2, meaning that 2 only makes sense for when it is updated, by default it is not updated.",
       "parentUuid": "56471736_e4b39e5d",
+      "revId": "f1ec7f7556f73799f3bbfd3dac2045b0c966e490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a14be52_c2881bb3",
+        "filename": "analysis/rpc/rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-05T04:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7c0e3c7_bd1b5a0b",
       "revId": "f1ec7f7556f73799f3bbfd3dac2045b0c966e490",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
