@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb3d614_b6e2a348",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-05T23:36:41Z",
+      "side": 1,
+      "message": "do we need to delete(projsToDelete, project) here?",
+      "revId": "8fd0b44b9b9b6e75e3c02f92d9dd152a581fd6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a787d1_00b0c44e",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-05T23:36:41Z",
+      "side": 1,
+      "message": "Common?",
+      "range": {
+        "startLine": 180,
+        "startChar": 23,
+        "endLine": 180,
+        "endChar": 29
+      },
+      "revId": "8fd0b44b9b9b6e75e3c02f92d9dd152a581fd6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d8b07cb_09f05bcf",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-05T23:36:41Z",
+      "side": 1,
+      "message": "put?",
+      "range": {
+        "startLine": 325,
+        "startChar": 62,
+        "endLine": 325,
+        "endChar": 68
+      },
+      "revId": "8fd0b44b9b9b6e75e3c02f92d9dd152a581fd6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0928a47c_edb4186e",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-05T23:36:41Z",
+      "side": 1,
+      "message": "I wonder if putting projects should be before deleting entities.",
+      "range": {
+        "startLine": 339,
+        "startChar": 8,
+        "endLine": 339,
+        "endChar": 38
+      },
+      "revId": "8fd0b44b9b9b6e75e3c02f92d9dd152a581fd6d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
