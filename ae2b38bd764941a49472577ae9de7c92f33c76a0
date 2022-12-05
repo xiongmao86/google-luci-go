@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dccf61d_8ebbfbf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-05T04:17:13Z",
+      "side": 1,
+      "message": "In this CL:\n* added functions to check Gerrit configs in `internal/config/gerrit.go`\n* refactored `createRevert` to only deal with attempting to create a revert\n* checking for existing reverts, and checking for dependent CLs, is now in `RevertHeuristicCulprit`, prior to calling `createRevert`\n* checking Gerrit configs, for both `create` and `submit` actions, is now done just before each action is attempted\n    * this allows more valuable reasons to be identified and returned, than the config setting, e.g. a revert already existed when LUCI Bisection commented on https://chromium-review.googlesource.com/c/chromium/src/+/4051991",
+      "revId": "ae2b38bd764941a49472577ae9de7c92f33c76a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
