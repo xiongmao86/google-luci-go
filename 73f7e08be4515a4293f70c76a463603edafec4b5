@@ -33,6 +33,24 @@
       "message": "needs doc; I assume these are directory paths relative to this cfg file? Would/should globs be supported?",
       "revId": "73f7e08be4515a4293f70c76a463603edafec4b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d1c385c_d15869d1",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-12-05T15:53:54Z",
+      "side": 1,
+      "message": "Yes, they will be relative to the cfg file. By globs do you mean pattern matching for the directory files? One vote for not needing it because if we are given directories we don\u0027t want changed, the files within that directory can just be checked with a string match function which won\u0027t need blobs.",
+      "parentUuid": "4f807631_d71a7e10",
+      "revId": "73f7e08be4515a4293f70c76a463603edafec4b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
