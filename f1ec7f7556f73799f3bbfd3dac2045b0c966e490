@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd972c94_627eee13",
+        "filename": "analysis/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-05T03:38:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ac9e07a_aad777dc",
+      "revId": "f1ec7f7556f73799f3bbfd3dac2045b0c966e490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68af57d8_d5b85ad5",
@@ -48,6 +66,30 @@
       "writtenOn": "2022-12-02T05:27:18Z",
       "side": 1,
       "message": "nit: odd spacing here (need double space instead of tab?)",
+      "range": {
+        "startLine": 250,
+        "startChar": 2,
+        "endLine": 250,
+        "endChar": 3
+      },
+      "revId": "f1ec7f7556f73799f3bbfd3dac2045b0c966e490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37089e1f_7b19dac2",
+        "filename": "analysis/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-05T03:38:50Z",
+      "side": 1,
+      "message": "doesn\u0027t look like that locally for me, not sure where this is coming from",
+      "parentUuid": "68af57d8_d5b85ad5",
       "range": {
         "startLine": 250,
         "startChar": 2,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70fafa3c_c00b67b0",
+        "filename": "analysis/proto/v1/rules.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-05T03:38:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4e1a544_e4491fc0",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 97,
+        "endChar": 64
+      },
+      "revId": "f1ec7f7556f73799f3bbfd3dac2045b0c966e490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c691858_8c72c2e6",
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8d61e9_fe7010e3",
+        "filename": "analysis/rpc/rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-05T03:38:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c691858_8c72c2e6",
+      "revId": "f1ec7f7556f73799f3bbfd3dac2045b0c966e490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56471736_e4b39e5d",
@@ -111,6 +195,24 @@
       "writtenOn": "2022-12-02T05:27:18Z",
       "side": 1,
       "message": "A test case for the IsBugPriorityManaged updated/not updated would be good.\n\nE.g.\nTest case 1: Predicate Updated\nTest case 2: IsBugPriorityManaged Updated\nTest case 3: Neither updated",
+      "revId": "f1ec7f7556f73799f3bbfd3dac2045b0c966e490",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7c0e3c7_bd1b5a0b",
+        "filename": "analysis/rpc/rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-05T03:38:50Z",
+      "side": 1,
+      "message": "Added a case for 2, 3 is kind of implied from the negative of 2, meaning that 2 only makes sense for when it is updated, by default it is not updated.",
+      "parentUuid": "56471736_e4b39e5d",
       "revId": "f1ec7f7556f73799f3bbfd3dac2045b0c966e490",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
