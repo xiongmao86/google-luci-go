@@ -201,8 +201,7 @@ type SingleRerun struct {
 
 // RevertDetails encapsulate the details of revert-related actions.
 type RevertDetails struct {
-	// URL to the code review of the revert created by LUCI Bisection.
-	// Empty if no revert has been created.
+	// URL to the code review of the revert.
 	RevertURL string `gae:"revert_url"`
 
 	// Whether LUCI Bisection has created the revert
@@ -216,6 +215,12 @@ type RevertDetails struct {
 
 	// Time when the revert for the suspect was bot-committed
 	RevertCommitTime time.Time `gae:"revert_commit_time"`
+
+	// Whether LUCI Bisection has added a supporting comment to an existing revert
+	HasSupportRevertComment bool `gae:"has_support_revert_comment"`
+
+	// Time when LUCI Bisection added a supporting comment to an existing revert
+	SupportRevertCommentTime time.Time `gae:"support_revert_comment_time"`
 }
 
 // Suspect is the suspect of heuristic analysis.
@@ -258,6 +263,12 @@ type Suspect struct {
 
 	// Key to the CompileRerunBuild of the parent commit of the suspect, for culprit verification purpose.
 	ParentRerunBuild *datastore.Key `gae:"parent_rerun_build"`
+
+	// Whether LUCI Bisection has added a comment to the culprit CL
+	HasCulpritComment bool `gae:"has_culprit_comment"`
+
+	// Time when LUCI Bisection commented on the culprit
+	CulpritCommentTime time.Time `gae:"culprit_comment_time"`
 
 	// Details of revert actions for this suspect
 	RevertDetails
