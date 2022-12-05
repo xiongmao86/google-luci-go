@@ -34,6 +34,24 @@
       "parentUuid": "9975f7cb_48543da8",
       "revId": "4860f24df9a9ceb469631f94bdbf695c4b779238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "492b6e83_14847c21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-05T22:47:25Z",
+      "side": 1,
+      "message": "That example failed.\n\nNew examples:\nhttps://chromium-swarm.appspot.com/task?id\u003d5efd445687999f10\nhttps://chromium-swarm.appspot.com/task?id\u003d5efd45c74b599710",
+      "parentUuid": "8ff1c130_9ca19fe4",
+      "revId": "4860f24df9a9ceb469631f94bdbf695c4b779238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
