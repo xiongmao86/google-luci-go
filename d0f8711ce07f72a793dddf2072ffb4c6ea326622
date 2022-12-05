@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61b495a0_f21a67a3",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-05T19:30:10Z",
+      "side": 1,
+      "message": "extra space?",
+      "revId": "d0f8711ce07f72a793dddf2072ffb4c6ea326622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc88968a_444dd700",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-05T19:30:10Z",
+      "side": 1,
+      "message": "please put the docstring for this on the ignore_directory field instead of the argument_name_ordering field",
+      "revId": "d0f8711ce07f72a793dddf2072ffb4c6ea326622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea21036f_e471bb34",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-05T19:30:10Z",
+      "side": 1,
+      "message": "recursively?",
+      "range": {
+        "startLine": 38,
+        "startChar": 52,
+        "endLine": 38,
+        "endChar": 58
+      },
+      "revId": "d0f8711ce07f72a793dddf2072ffb4c6ea326622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44198c7e_5e276555",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-05T19:30:10Z",
+      "side": 1,
+      "message": "this config file",
+      "range": {
+        "startLine": 38,
+        "startChar": 20,
+        "endLine": 38,
+        "endChar": 23
+      },
+      "revId": "d0f8711ce07f72a793dddf2072ffb4c6ea326622",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
