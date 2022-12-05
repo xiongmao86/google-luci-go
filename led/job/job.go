@@ -320,6 +320,13 @@ func (jd *Definition) generateCIPDInputs() (cipdInputs []*swarmingpb.CIPDPackage
 				Version:     cipdSource.Version,
 			})
 		}
+		return
+	}
+	for _, pkg := range bb.CipdPackages {
+		if pkg.DestPath != "." {
+			continue
+		}
+		cipdInputs = append(cipdInputs, pkg)
 	}
 	return
 }
