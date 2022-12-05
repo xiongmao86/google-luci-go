@@ -170,8 +170,13 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				heuristicSuspect.Id, heuristicSuspect.ParentAnalysis)
 			So(err, ShouldBeNil)
 			So(suspect, ShouldNotBeNil)
-			So(suspect.RevertDetails.IsRevertCreated, ShouldEqual, false)
-			So(suspect.RevertDetails.IsRevertCommitted, ShouldEqual, false)
+			So(suspect.HasCulpritComment, ShouldEqual, false)
+			So(suspect.RevertDetails, ShouldResemble, model.RevertDetails{
+				RevertURL:               "",
+				IsRevertCreated:         false,
+				IsRevertCommitted:       false,
+				HasSupportRevertComment: false,
+			})
 		})
 
 		Convey("all Gerrit actions disabled", func() {
@@ -217,8 +222,13 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				heuristicSuspect.Id, heuristicSuspect.ParentAnalysis)
 			So(err, ShouldBeNil)
 			So(suspect, ShouldNotBeNil)
-			So(suspect.RevertDetails.IsRevertCreated, ShouldEqual, false)
-			So(suspect.RevertDetails.IsRevertCommitted, ShouldEqual, false)
+			So(suspect.HasCulpritComment, ShouldEqual, false)
+			So(suspect.RevertDetails, ShouldResemble, model.RevertDetails{
+				RevertURL:               "",
+				IsRevertCreated:         false,
+				IsRevertCommitted:       false,
+				HasSupportRevertComment: false,
+			})
 		})
 
 		Convey("already reverted", func() {
@@ -297,8 +307,13 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				heuristicSuspect.Id, heuristicSuspect.ParentAnalysis)
 			So(err, ShouldBeNil)
 			So(suspect, ShouldNotBeNil)
-			So(suspect.RevertDetails.IsRevertCreated, ShouldEqual, false)
-			So(suspect.RevertDetails.IsRevertCommitted, ShouldEqual, false)
+			So(suspect.HasCulpritComment, ShouldEqual, false)
+			So(suspect.RevertDetails, ShouldResemble, model.RevertDetails{
+				RevertURL:               "",
+				IsRevertCreated:         false,
+				IsRevertCommitted:       false,
+				HasSupportRevertComment: false,
+			})
 		})
 
 		Convey("revert exists", func() {
@@ -389,8 +404,14 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				heuristicSuspect.Id, heuristicSuspect.ParentAnalysis)
 			So(err, ShouldBeNil)
 			So(suspect, ShouldNotBeNil)
-			So(suspect.RevertDetails.IsRevertCreated, ShouldEqual, false)
-			So(suspect.RevertDetails.IsRevertCommitted, ShouldEqual, false)
+			So(suspect.HasCulpritComment, ShouldEqual, false)
+			So(suspect.RevertDetails, ShouldResemble, model.RevertDetails{
+				RevertURL:                "https://test-review.googlesource.com/c/chromium/src/+/876549",
+				IsRevertCreated:          false,
+				IsRevertCommitted:        false,
+				HasSupportRevertComment:  true,
+				SupportRevertCommentTime: testclock.TestTimeUTC.Round(time.Second),
+			})
 		})
 
 		Convey("revert has auto-revert off flag set", func() {
@@ -475,8 +496,15 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				heuristicSuspect.Id, heuristicSuspect.ParentAnalysis)
 			So(err, ShouldBeNil)
 			So(suspect, ShouldNotBeNil)
-			So(suspect.RevertDetails.IsRevertCreated, ShouldEqual, false)
-			So(suspect.RevertDetails.IsRevertCommitted, ShouldEqual, false)
+			So(suspect.HasCulpritComment, ShouldEqual, true)
+			So(suspect.CulpritCommentTime, ShouldEqual,
+				testclock.TestTimeUTC.Round(time.Second))
+			So(suspect.RevertDetails, ShouldResemble, model.RevertDetails{
+				RevertURL:               "",
+				IsRevertCreated:         false,
+				IsRevertCommitted:       false,
+				HasSupportRevertComment: false,
+			})
 		})
 
 		Convey("revert was from an irrevertible author", func() {
@@ -561,8 +589,15 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				heuristicSuspect.Id, heuristicSuspect.ParentAnalysis)
 			So(err, ShouldBeNil)
 			So(suspect, ShouldNotBeNil)
-			So(suspect.RevertDetails.IsRevertCreated, ShouldEqual, false)
-			So(suspect.RevertDetails.IsRevertCommitted, ShouldEqual, false)
+			So(suspect.HasCulpritComment, ShouldEqual, true)
+			So(suspect.CulpritCommentTime, ShouldEqual,
+				testclock.TestTimeUTC.Round(time.Second))
+			So(suspect.RevertDetails, ShouldResemble, model.RevertDetails{
+				RevertURL:               "",
+				IsRevertCreated:         false,
+				IsRevertCommitted:       false,
+				HasSupportRevertComment: false,
+			})
 		})
 
 		Convey("culprit has a downstream dependency", func() {
@@ -666,8 +701,15 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				heuristicSuspect.Id, heuristicSuspect.ParentAnalysis)
 			So(err, ShouldBeNil)
 			So(suspect, ShouldNotBeNil)
-			So(suspect.RevertDetails.IsRevertCreated, ShouldEqual, false)
-			So(suspect.RevertDetails.IsRevertCommitted, ShouldEqual, false)
+			So(suspect.HasCulpritComment, ShouldEqual, true)
+			So(suspect.CulpritCommentTime, ShouldEqual,
+				testclock.TestTimeUTC.Round(time.Second))
+			So(suspect.RevertDetails, ShouldResemble, model.RevertDetails{
+				RevertURL:               "",
+				IsRevertCreated:         false,
+				IsRevertCommitted:       false,
+				HasSupportRevertComment: false,
+			})
 		})
 
 		Convey("revert creation is disabled", func() {
@@ -754,8 +796,15 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				heuristicSuspect.Id, heuristicSuspect.ParentAnalysis)
 			So(err, ShouldBeNil)
 			So(suspect, ShouldNotBeNil)
-			So(suspect.RevertDetails.IsRevertCreated, ShouldEqual, false)
-			So(suspect.RevertDetails.IsRevertCommitted, ShouldEqual, false)
+			So(suspect.HasCulpritComment, ShouldEqual, true)
+			So(suspect.CulpritCommentTime, ShouldEqual,
+				testclock.TestTimeUTC.Round(time.Second))
+			So(suspect.RevertDetails, ShouldResemble, model.RevertDetails{
+				RevertURL:               "",
+				IsRevertCreated:         false,
+				IsRevertCommitted:       false,
+				HasSupportRevertComment: false,
+			})
 		})
 
 		Convey("culprit was committed too long ago", func() {
@@ -855,8 +904,14 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				heuristicSuspect.Id, heuristicSuspect.ParentAnalysis)
 			So(err, ShouldBeNil)
 			So(suspect, ShouldNotBeNil)
-			So(suspect.RevertDetails.IsRevertCreated, ShouldEqual, true)
-			So(suspect.RevertDetails.IsRevertCommitted, ShouldEqual, false)
+			So(suspect.HasCulpritComment, ShouldEqual, false)
+			So(suspect.RevertDetails, ShouldResemble, model.RevertDetails{
+				RevertURL:               "https://test-review.googlesource.com/c/chromium/src/+/876549",
+				IsRevertCreated:         true,
+				RevertCreateTime:        testclock.TestTimeUTC.Round(time.Second),
+				IsRevertCommitted:       false,
+				HasSupportRevertComment: false,
+			})
 		})
 
 		Convey("revert commit is disabled", func() {
@@ -956,8 +1011,14 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				heuristicSuspect.Id, heuristicSuspect.ParentAnalysis)
 			So(err, ShouldBeNil)
 			So(suspect, ShouldNotBeNil)
-			So(suspect.RevertDetails.IsRevertCreated, ShouldEqual, true)
-			So(suspect.RevertDetails.IsRevertCommitted, ShouldEqual, false)
+			So(suspect.HasCulpritComment, ShouldEqual, false)
+			So(suspect.RevertDetails, ShouldResemble, model.RevertDetails{
+				RevertURL:               "https://test-review.googlesource.com/c/chromium/src/+/876549",
+				IsRevertCreated:         true,
+				RevertCreateTime:        testclock.TestTimeUTC.Round(time.Second),
+				IsRevertCommitted:       false,
+				HasSupportRevertComment: false,
+			})
 		})
 
 		Convey("revert for culprit is created and bot-committed", func() {
@@ -1066,8 +1127,15 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				heuristicSuspect.Id, heuristicSuspect.ParentAnalysis)
 			So(err, ShouldBeNil)
 			So(suspect, ShouldNotBeNil)
-			So(suspect.RevertDetails.IsRevertCreated, ShouldEqual, true)
-			So(suspect.RevertDetails.IsRevertCommitted, ShouldEqual, true)
+			So(suspect.HasCulpritComment, ShouldEqual, false)
+			So(suspect.RevertDetails, ShouldResemble, model.RevertDetails{
+				RevertURL:               "https://test-review.googlesource.com/c/chromium/src/+/876549",
+				IsRevertCreated:         true,
+				RevertCreateTime:        testclock.TestTimeUTC.Round(time.Second),
+				IsRevertCommitted:       true,
+				RevertCommitTime:        testclock.TestTimeUTC.Round(time.Second),
+				HasSupportRevertComment: false,
+			})
 		})
 	})
 }
