@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eeb8ec7_1db2d543",
+        "filename": "server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-06T19:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cecc9b96_95911523",
+      "range": {
+        "startLine": 105,
+        "startChar": 51,
+        "endLine": 105,
+        "endChar": 55
+      },
+      "revId": "4c99c44739344be1a6af3c660949cbd280476287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f452c2df_a0060c9c",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-06T18:27:47Z",
       "side": 1,
       "message": "should we also do this for bb?",
+      "range": {
+        "startLine": 478,
+        "startChar": 3,
+        "endLine": 478,
+        "endChar": 8
+      },
+      "revId": "4c99c44739344be1a6af3c660949cbd280476287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a20a6f_613cb8b6",
+        "filename": "server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-06T19:00:52Z",
+      "side": 1,
+      "message": "As mentioned in the doc string, it is \"Ignored on GAE\". GAE makes the sampling decision itself.",
+      "parentUuid": "f452c2df_a0060c9c",
       "range": {
         "startLine": 478,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f153b4_44f46d5d",
+        "filename": "server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2074,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-06T19:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "979d6eac_754aa817",
+      "range": {
+        "startLine": 2074,
+        "startChar": 23,
+        "endLine": 2074,
+        "endChar": 30
+      },
+      "revId": "4c99c44739344be1a6af3c660949cbd280476287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e32948fb_d87bfea4",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-12-06T18:27:47Z",
       "side": 1,
       "message": "Set up?\n\n(since I think at this point setup is done?)",
+      "range": {
+        "startLine": 2105,
+        "startChar": 27,
+        "endLine": 2105,
+        "endChar": 34
+      },
+      "revId": "4c99c44739344be1a6af3c660949cbd280476287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf350e9_323d5449",
+        "filename": "server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 2105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-06T19:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e32948fb_d87bfea4",
       "range": {
         "startLine": 2105,
         "startChar": 27,
