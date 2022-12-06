@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df730e50_a891da65",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/backend.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-06T00:47:37Z",
+      "side": 1,
+      "message": "I think we might be adding more fields in the future",
+      "parentUuid": "392ef1af_21c6a2ba",
+      "range": {
+        "startLine": 23,
+        "startChar": 4,
+        "endLine": 23,
+        "endChar": 13
+      },
+      "revId": "c08cf6f2a994fa318aa8fa59e6e4719defa90175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "395dacd7_b86af93d",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-11-30T22:57:59Z",
       "side": 1,
       "message": "why not accept a dict and serialize it to string using https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#json.encode internally?",
+      "range": {
+        "startLine": 28,
+        "startChar": 19,
+        "endLine": 28,
+        "endChar": 47
+      },
+      "revId": "c08cf6f2a994fa318aa8fa59e6e4719defa90175",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9337ef39_4c700b55",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/backend.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-06T00:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "395dacd7_b86af93d",
       "range": {
         "startLine": 28,
         "startChar": 19,
