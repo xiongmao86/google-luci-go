@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5503d8a1_01be3abc",
+        "filename": "server/gaeemulation/rediscache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-06T22:38:51Z",
+      "side": 1,
+      "message": "It may return an error, but it is \"sticky\" connection-level error which will eventually be discovered in conn.Do(...).",
+      "parentUuid": "85ae186f_e1b25142",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 0
+      },
+      "revId": "da5808350c4333cfca844350176ab98120e5c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b53b519_c157e374",
@@ -48,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6127401_2b701f9a",
+        "filename": "server/gaeemulation/rediscache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-06T22:38:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b53b519_c157e374",
+      "range": {
+        "startLine": 176,
+        "startChar": 42,
+        "endLine": 176,
+        "endChar": 45
+      },
+      "revId": "da5808350c4333cfca844350176ab98120e5c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "126293ca_4416916b",
@@ -61,6 +109,24 @@
       "writtenOn": "2022-12-06T22:29:36Z",
       "side": 1,
       "message": "nit:\n\n```\nreplies, err :\u003d redis.Values(conn.Do(\"\"))\n```",
+      "revId": "da5808350c4333cfca844350176ab98120e5c5f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbae10e_5a96d8bd",
+        "filename": "server/gaeemulation/rediscache.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-06T22:38:51Z",
+      "side": 1,
+      "message": "Then I\u0027ll need to rename `replies` below. Considering the type of this value is interface{} and type of `replies` below is `[]interface{}`, I\u0027d rather use `replies` for `[]interface{}`. Renamed this to batchReply.",
+      "parentUuid": "126293ca_4416916b",
       "revId": "da5808350c4333cfca844350176ab98120e5c5f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
