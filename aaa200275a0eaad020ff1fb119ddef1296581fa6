@@ -16,6 +16,24 @@
       "message": "It\u0027s a bit strange to have the fields HasCulpritComment and CulpritCommentTime here where the rest of the actions are in the RevertDetails. It would be nice to group the actions together.",
       "revId": "aaa200275a0eaad020ff1fb119ddef1296581fa6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "017ee837_09b20e06",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-06T04:30:09Z",
+      "side": 1,
+      "message": "Done. I have renamed `RevertDetails` to `ActionDetails`, and moved `HasCulpritComment` and `CulpritCommentTime` into there instead.",
+      "parentUuid": "e6421ba4_99946ec7",
+      "revId": "aaa200275a0eaad020ff1fb119ddef1296581fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
