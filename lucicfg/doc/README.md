@@ -194,11 +194,11 @@ to other rules as an input in place of a string identifiers. This allows to
 ```python
 luci.console_view(
     ...
-    entries = [
-        luci.console_view_entry(...),
-        luci.console_view_entry(...),
-        ...
-    ],
+entries = [
+              luci.console_view_entry(...),
+              luci.console_view_entry(...),
+              ...
+          ],
 )
 ```
 
@@ -214,10 +214,10 @@ internally referred to as "idempotent nodes"). It allows following usage style:
 
 ```python
 def my_recipe(name):
-    return luci.recipe(
-        name = name,
-        cipd_package = 'my/recipe/bundle',
-    )
+  return luci.recipe(
+      name = name,
+      cipd_package = 'my/recipe/bundle',
+  )
 
 luci.builder(
     name = 'builder 1',
@@ -240,36 +240,36 @@ rules to see whether they allow such redefinitions.
 
 There are 3 stages of `lucicfg gen` execution:
 
-  1. **Building the state** by executing the given entry `main.star` code and
-     all modules it exec's. This builds a graph in memory (via calls to rules),
-     and registers a bunch of generator callbacks (via [lucicfg.generator(...)](#lucicfg.generator)) that
-     will traverse this graph in the stage 3.
-       - Validation of the format of parameters happens during this stage (e.g.
-         checking types, ranges, regexps, etc). This is done by rules'
-         implementations. A frozen copy of validated parameters is put into
-         the added graph nodes to be used from the stage 3.
-       - Rules can mutate the graph, but **may not** examine or traverse it.
-       - Nodes and edges can be added out of order, e.g. an edge may be added
-         before the nodes it connects. Together with the previous constraint, it
-         makes most lucicfg statements position independent.
-       - The stage ends after reaching the end of the entry `main.star` code. At
-         this point we have a (potentially incomplete) graph and a list of
-         registered generator callbacks.
-  2. **Checking the referential consistency** by verifying all edges of the
-     graph actually connect existing nodes. Since we have a lot of information
-     about the graph structure, we can emit helpful error messages here, e.g
-     `luci.builder("name") refers to undefined luci.bucket("bucket") at <stack
-     trace of the corresponding luci.builder(...) definition>`.
-       - This stage is performed purely by `lucicfg` core code, not touching
-         Starlark at all. It doesn't need to understand the semantics of graph
-         nodes, and thus used for all sorts of configs (LUCI configs are just
-         one specific application).
-       - At the end of the stage we have a consistent graph with no dangling
-         edges. It still may be semantically wrong.
-  3. **Checking the semantics and generating actual configs** by calling all
-     registered generator callbacks sequentially. They can examine and traverse
-     the graph in whatever way they want and either emit errors or emit
-     generated configs. They **may not** modify the graph at this stage.
+1. **Building the state** by executing the given entry `main.star` code and
+   all modules it exec's. This builds a graph in memory (via calls to rules),
+   and registers a bunch of generator callbacks (via [lucicfg.generator(...)](#lucicfg.generator)) that
+   will traverse this graph in the stage 3.
+    - Validation of the format of parameters happens during this stage (e.g.
+      checking types, ranges, regexps, etc). This is done by rules'
+      implementations. A frozen copy of validated parameters is put into
+      the added graph nodes to be used from the stage 3.
+    - Rules can mutate the graph, but **may not** examine or traverse it.
+    - Nodes and edges can be added out of order, e.g. an edge may be added
+      before the nodes it connects. Together with the previous constraint, it
+      makes most lucicfg statements position independent.
+    - The stage ends after reaching the end of the entry `main.star` code. At
+      this point we have a (potentially incomplete) graph and a list of
+      registered generator callbacks.
+2. **Checking the referential consistency** by verifying all edges of the
+   graph actually connect existing nodes. Since we have a lot of information
+   about the graph structure, we can emit helpful error messages here, e.g
+   `luci.builder("name") refers to undefined luci.bucket("bucket") at <stack
+   trace of the corresponding luci.builder(...) definition>`.
+    - This stage is performed purely by `lucicfg` core code, not touching
+      Starlark at all. It doesn't need to understand the semantics of graph
+      nodes, and thus used for all sorts of configs (LUCI configs are just
+      one specific application).
+    - At the end of the stage we have a consistent graph with no dangling
+      edges. It still may be semantically wrong.
+3. **Checking the semantics and generating actual configs** by calling all
+   registered generator callbacks sequentially. They can examine and traverse
+   the graph in whatever way they want and either emit errors or emit
+   generated configs. They **may not** modify the graph at this stage.
 
 Presently all this machinery is mostly hidden from the end user. It will become
 available in future versions of `lucicfg` as an API for **extending**
@@ -358,39 +358,39 @@ luci.console_view_entry(
 defines how often the builder or poller should run. Schedules are given as
 strings. Supported kinds of schedules (illustrated via examples):
 
-  - `* 0 * * * *`: a crontab expression, in a syntax supported by
-    https://github.com/gorhill/cronexpr (see its docs for full reference).
-    LUCI will attempt to start the job at specified moments in time (based on
-    **UTC clock**). Some examples:
-      - `0 */3 * * * *` - every 3 hours: at 12:00 AM UTC, 3:00 AM UTC, ...
-      - `0 */3 * * *` - the exact same thing (the last field is optional).
-      - `0 1/3 * * *` - every 3 hours but starting 1:00 AM UTC.
-      - `0 2,10,18 * * *` - at 2 AM UTC, 10 AM UTC, 6 PM UTC.
-      - `0 7 * * *` - at 7 AM UTC, once a day.
+- `* 0 * * * *`: a crontab expression, in a syntax supported by
+  https://github.com/gorhill/cronexpr (see its docs for full reference).
+  LUCI will attempt to start the job at specified moments in time (based on
+  **UTC clock**). Some examples:
+    - `0 */3 * * * *` - every 3 hours: at 12:00 AM UTC, 3:00 AM UTC, ...
+    - `0 */3 * * *` - the exact same thing (the last field is optional).
+    - `0 1/3 * * *` - every 3 hours but starting 1:00 AM UTC.
+    - `0 2,10,18 * * *` - at 2 AM UTC, 10 AM UTC, 6 PM UTC.
+    - `0 7 * * *` - at 7 AM UTC, once a day.
 
-    If a previous invocation is still running when triggering a new one,
-    an overrun is recorded and the new scheduled invocation is skipped. The next
-    attempt to start the job happens based on the schedule (not when the
-    currently running invocation finishes).
+  If a previous invocation is still running when triggering a new one,
+  an overrun is recorded and the new scheduled invocation is skipped. The next
+  attempt to start the job happens based on the schedule (not when the
+  currently running invocation finishes).
 
-  - `with 10s interval`: run the job in a loop, waiting 10s after finishing
-     an invocation before starting a new one. Moments when the job starts aren't
-     synchronized with the wall clock at all.
+- `with 10s interval`: run the job in a loop, waiting 10s after finishing
+  an invocation before starting a new one. Moments when the job starts aren't
+  synchronized with the wall clock at all.
 
-  - `with 1m interval`, `with 1h interval`: same format, just using minutes and
-    hours instead of seconds.
+- `with 1m interval`, `with 1h interval`: same format, just using minutes and
+  hours instead of seconds.
 
-  - `continuously` is alias for `with 0s interval`, meaning to run the job in
-    a loop without any pauses at all.
+- `continuously` is alias for `with 0s interval`, meaning to run the job in
+  a loop without any pauses at all.
 
-  - `triggered` schedule indicates that the job is only started via some
-    external triggering event (e.g. via LUCI Scheduler API), not periodically.
-      - in [luci.builder(...)](#luci.builder) this schedule is useful to make lucicfg setup a
-        scheduler job associated with the builder (even if the builder is not
-        triggered by anything else in the configs). This exposes the builder in
-        LUCI Scheduler API.
-      - in [luci.gitiles_poller(...)](#luci.gitiles-poller) this is useful to setup a poller that polls
-        only on manual requests, not periodically.
+- `triggered` schedule indicates that the job is only started via some
+  external triggering event (e.g. via LUCI Scheduler API), not periodically.
+    - in [luci.builder(...)](#luci.builder) this schedule is useful to make lucicfg setup a
+      scheduler job associated with the builder (even if the builder is not
+      triggered by anything else in the configs). This exposes the builder in
+      LUCI Scheduler API.
+    - in [luci.gitiles_poller(...)](#luci.gitiles-poller) this is useful to setup a poller that polls
+      only on manual requests, not periodically.
 
 
 ## Formatting and linting Starlark code {#formatting-linting}
@@ -404,16 +404,16 @@ To format a single Starlark file use `lucicfg fmt path.star`. To format all
 
 There are two ways to run lint checks:
 
-  1. Per-file or directory using `lucicfg lint <path>`. What set of checks to
-     perform can be specified via `-check <set>` argument, where `<set>` is
-     a special comma-delimited string that identifies what checks to apply. See
-     below for how to construct it.
-  2. As part of `lucicfg validate <entry point>.star`. It will check only files
-     loaded while executing the entry point script. This is the recommended way.
-     The set of checks to apply can be specified via `lint_checks` argument in
-     [lucicfg.config(...)](#lucicfg.config), see below for examples. Note that **all checks (including
-     formatting checks) are disabled by default for now**. This will change in
-     the future.
+1. Per-file or directory using `lucicfg lint <path>`. What set of checks to
+   perform can be specified via `-check <set>` argument, where `<set>` is
+   a special comma-delimited string that identifies what checks to apply. See
+   below for how to construct it.
+2. As part of `lucicfg validate <entry point>.star`. It will check only files
+   loaded while executing the entry point script. This is the recommended way.
+   The set of checks to apply can be specified via `lint_checks` argument in
+   [lucicfg.config(...)](#lucicfg.config), see below for examples. Note that **all checks (including
+   formatting checks) are disabled by default for now**. This will change in
+   the future.
 
 Checking that files are properly formatted is a special kind of a lint check
 called `formatting`.
@@ -427,15 +427,15 @@ Both `lucicfg lint -check ...` CLI argument and `lint_checks` in [lucicfg.config
 accept a list of strings that looks like `[<initial set>], +warn1, +warn2,
 -warn3, -warn4, ... `, where
 
-  * `<initial set>` can be one of `default`, `none` or `all` and it
-    identifies a set of linter checks to use as a base:
+* `<initial set>` can be one of `default`, `none` or `all` and it
+  identifies a set of linter checks to use as a base:
     * `default` is a set of checks that are known to work well with lucicfg
       Starlark code. If `<initial set>` is omitted, `default` is used.
     * `none` is an empty set.
     * `all` is all checks known to buildifier. Note that some of them may be
       incompatible with lucicfg Starlark code.
-  * `+warn` adds some specific check to the set of checks to apply.
-  * `-warn` removes some specific check from the set of checks to apply.
+* `+warn` adds some specific check to the set of checks to apply.
+* `-warn` removes some specific check from the set of checks to apply.
 
 See [buildifier warnings list] for identifiers and meanings of all possible
 checks. Note that many of them are specific to Bazel not applicable to lucicfg
@@ -456,7 +456,7 @@ To apply all default checks when running `lucicfg validate` use:
 ```python
 lucicfg.config(
     ...
-    lint_checks = ["default"],
+lint_checks = ["default"],
 )
 ```
 
@@ -468,7 +468,7 @@ To check formatting only:
 ```python
 lucicfg.config(
     ...
-    lint_checks = ["none", "+formatting"],
+lint_checks = ["none", "+formatting"],
 )
 ```
 
@@ -479,7 +479,7 @@ To disable some single default check (e.g. `function-docstring`) globally:
 ```python
 lucicfg.config(
     ...
-    lint_checks = ["-function-docstring"],
+lint_checks = ["-function-docstring"],
 )
 ```
 
@@ -494,18 +494,18 @@ To suppress a specific occurrence of a linter warning add a special comment
 ```python
 # buildifier: disable=function-docstring
 def update_submodules_mirror(
-        name,
-        short_name,
-        source_repo,
-        target_repo,
-        extra_submodules = None,
-        triggered_by = None,
-        refs = None):
-    properties = {
-        "source_repo": source_repo,
-        "target_repo": target_repo,
-    }
-    ...
+    name,
+    short_name,
+    source_repo,
+    target_repo,
+    extra_submodules = None,
+    triggered_by = None,
+    refs = None):
+  properties = {
+      "source_repo": source_repo,
+      "target_repo": target_repo,
+  }
+  ...
 ```
 
 To suppress formatting changes (and thus formatting check) use
@@ -657,14 +657,14 @@ modify/append/delete generated configs in an arbitrary way.
 The callback accepts single argument `ctx` which is a struct with the
 following fields and methods:
 
-  * **output**: a dict `{config file name -> (str | proto)}`. The callback
-    is free to modify `ctx.output` in whatever way it wants, e.g. by adding
-    new values there or mutating/deleting existing ones.
+* **output**: a dict `{config file name -> (str | proto)}`. The callback
+  is free to modify `ctx.output` in whatever way it wants, e.g. by adding
+  new values there or mutating/deleting existing ones.
 
-  * **declare_config_set(name, root)**: proclaims that generated configs
-    under the given root (relative to `config_dir`) belong to the given
-    config set. Safe to call multiple times with exact same arguments, but
-    changing an existing root to something else is an error.
+* **declare_config_set(name, root)**: proclaims that generated configs
+  under the given root (relative to `config_dir`) belong to the given
+  config set. Safe to call multiple times with exact same arguments, but
+  changing an existing root to something else is an error.
 
 #### Arguments {#lucicfg.generator-args}
 
@@ -751,9 +751,9 @@ A variable is a slot that can hold some frozen value. Initially this slot is
 usually empty. [lucicfg.var(...)](#lucicfg.var) returns a struct with methods to manipulate
 it:
 
-  * `set(value)`: sets the variable's value if it's unset, fails otherwise.
-  * `get()`: returns the current value, auto-setting it to `default` if it
-    was unset.
+* `set(value)`: sets the variable's value if it's unset, fails otherwise.
+* `get()`: returns the current value, auto-setting it to `default` if it
+  was unset.
 
 Note the auto-setting the value in `get()` means once `get()` is called on
 an unset variable, this variable can't be changed anymore, since it becomes
@@ -788,12 +788,12 @@ necessary.
 The most common application for [lucicfg.var(...)](#lucicfg.var) is to "configure" library
 modules with default values pertaining to some concrete executing script:
 
-  * A library declares variables while it loads and exposes them in its
-    public API either directly or via wrapping setter functions.
-  * An executing script uses library's public API to set variables' values
-    to values relating to what this script does.
-  * All calls made to the library from the executing script (or any scripts
-    it includes with [exec(...)](#exec)) can access variables' values now.
+* A library declares variables while it loads and exposes them in its
+  public API either directly or via wrapping setter functions.
+* An executing script uses library's public API to set variables' values
+  to values relating to what this script does.
+* All calls made to the library from the executing script (or any scripts
+  it includes with [exec(...)](#exec)) can access variables' values now.
 
 This is more magical but less wordy alternative to either passing specific
 default values in every call to library functions, or wrapping all library
@@ -849,7 +849,7 @@ the first positional argument).
 
 `ctx` is a struct with the following fields:
 
-  * `defaults`: a struct with module-scoped defaults for the rule.
+* `defaults`: a struct with module-scoped defaults for the rule.
 
 The callback is expected to return a graph.keyset(...) with the set of graph
 keys that represent the added node (or nodes). Other rules use such keysets
@@ -1019,6 +1019,7 @@ luci.project(
     bindings = None,
     enforce_realms_in = None,
     omit_lucicfg_metadata = None,
+    bb_common_config = None,
 )
 ```
 
@@ -1048,7 +1049,7 @@ be used to setup permissions that apply to all resources in the project. See
 * **bindings**: a list of [luci.binding(...)](#luci.binding) to add to the root realm. They will be inherited by all realms in the project. Will eventually replace `acls`.
 * **enforce_realms_in**: a list of LUCI service IDs that should enforce realms permissions across all realms. Used only during Realms migration to gradually roll out the enforcement. Can also be enabled realm-by-realm via `enforce_in` in [luci.realm(...)](#luci.realm).
 * **omit_lucicfg_metadata**: if True, do not generate `lucicfg {...}` block with lucicfg invocation details in `project.cfg`. This may be useful if you pass frequently changing `-var ...` when generating configs and the resulting generated `lucicfg { vars {...} }` metadata causes frequent merge conflicts. This option is **strongly discouraged** as it makes it impossible to reproducibly regenerate project configs in the LUCI automation (it doesn't know what var values to use). If you use this option, your project may be left out of automatic config migrations. If this happens, you'll need to manually complete the migration on-schedule in order to have your LUCI project continue to function.
-
+* **bb_common_config**: a buildbucket.common_config(...) proto which will be added into common_config entry on the top-level of cr-buildbucket.cfg
 
 
 
@@ -1567,29 +1568,29 @@ Defines a gitiles poller which can trigger builders on git commits.
 It periodically examines the state of watched refs in the git repository. On
 each iteration it triggers builders if either:
 
-  * A watched ref's tip has changed since the last iteration (e.g. a new
-    commit landed on a ref). Each new detected commit results in a separate
-    triggering request, so if for example 10 new commits landed on a ref
-    since the last poll, 10 new triggering requests will be submitted to the
-    builders triggered by this poller. How they are converted to actual
-    builds depends on `triggering_policy` of a builder. For example, some
-    builders may want to have one build per commit, others don't care and
-    just want to test the latest commit. See [luci.builder(...)](#luci.builder) and
-    [scheduler.policy(...)](#scheduler.policy) for more details.
+* A watched ref's tip has changed since the last iteration (e.g. a new
+  commit landed on a ref). Each new detected commit results in a separate
+  triggering request, so if for example 10 new commits landed on a ref
+  since the last poll, 10 new triggering requests will be submitted to the
+  builders triggered by this poller. How they are converted to actual
+  builds depends on `triggering_policy` of a builder. For example, some
+  builders may want to have one build per commit, others don't care and
+  just want to test the latest commit. See [luci.builder(...)](#luci.builder) and
+  [scheduler.policy(...)](#scheduler.policy) for more details.
 
-    *** note
-    **Caveat**: When a large number of commits are pushed on the ref between
-    iterations of the poller, only the most recent 50 commits will result in
-    triggering requests. Everything older is silently ignored. This is a
-    safeguard against mistaken or deliberate but unusual git push actions,
-    which typically don't have the intent of triggering a build for each
-    such commit.
-    ***
+  *** note
+  **Caveat**: When a large number of commits are pushed on the ref between
+  iterations of the poller, only the most recent 50 commits will result in
+  triggering requests. Everything older is silently ignored. This is a
+  safeguard against mistaken or deliberate but unusual git push actions,
+  which typically don't have the intent of triggering a build for each
+  such commit.
+  ***
 
-  * A ref belonging to the watched set has just been created. This produces
-    a single triggering request for the commit at the ref's tip.
-    This also applies right after a configuration change which instructs the
-    scheduler to watch a new ref.
+* A ref belonging to the watched set has just been created. This produces
+  a single triggering request for the commit at the ref's tip.
+  This also applies right after a configuration change which instructs the
+  scheduler to watch a new ref.
 
 Commits that trigger builders can also optionally be filtered by file paths
 they touch. These conditions are specified via `path_regexps` and
@@ -1603,11 +1604,11 @@ A triggering request is emitted for a commit if only if at least one touched
 file is *not* matched by any `path_regexps_exclude` *and* simultaneously
 matched by some `path_regexps`, subject to following caveats:
 
-  * `path_regexps = [".+"]` will *not* match commits which modify no files
-    (aka empty commits) and as such this situation differs from the default
-    case of not specifying any `path_regexps`.
-  * As mentioned above, if a ref fast-forwards >=50 commits, only the last
-    50 commits are checked. The rest are ignored.
+* `path_regexps = [".+"]` will *not* match commits which modify no files
+  (aka empty commits) and as such this situation differs from the default
+  case of not specifying any `path_regexps`.
+* As mentioned above, if a ref fast-forwards >=50 commits, only the last
+  50 commits are checked. The rest are ignored.
 
 A [luci.gitiles_poller(...)](#luci.gitiles-poller) with some particular name can be redeclared many
 times as long as all fields in all declaration are identical. This is
@@ -1649,11 +1650,11 @@ domains (see [Project.bug_url_template] for details).
 
 The template is interpreted as a [mustache] template and the following
 variables are available:
-  * {{{ build.builder.project }}}
-  * {{{ build.builder.bucket }}}
-  * {{{ build.builder.builder }}}
-  * {{{ milo_build_url }}}
-  * {{{ milo_builder_url }}}
+* {{{ build.builder.project }}}
+* {{{ build.builder.bucket }}}
+* {{{ build.builder.builder }}}
+* {{{ milo_build_url }}}
+* {{{ milo_builder_url }}}
 
 All variables are URL component encoded. Additionally, use `{{{ ... }}}` to
 disable HTML escaping. If the template does not satisfy the requirements
@@ -1864,30 +1865,30 @@ Each oncall and links group take up a row.
 Header definitions are based on `Header` message in Milo's [project.proto].
 There are two way to supply this message via `header` field:
 
-  * Pass an appropriately structured dict. Useful for defining small headers
-    inline:
+* Pass an appropriately structured dict. Useful for defining small headers
+  inline:
 
-        luci.console_view(
-            ...
-            header = {
-                'links': [
-                    {'name': '...', 'links': [...]},
-                    ...
-                ],
-            },
-            ...
-        )
+      luci.console_view(
+          ...
+          header = {
+              'links': [
+                  {'name': '...', 'links': [...]},
+                  ...
+              ],
+          },
+          ...
+      )
 
-  * Pass a string. It is treated as a path to a file with serialized
-    `Header` message. Depending on its extension, it is loaded ether as
-    JSONPB-encoded message (`*.json` and `*.jsonpb` paths), or as
-    TextPB-encoded message (everything else):
+* Pass a string. It is treated as a path to a file with serialized
+  `Header` message. Depending on its extension, it is loaded ether as
+  JSONPB-encoded message (`*.json` and `*.jsonpb` paths), or as
+  TextPB-encoded message (everything else):
 
-        luci.console_view(
-            ...
-            header = '//consoles/main_header.textpb',
-            ...
-        )
+      luci.console_view(
+          ...
+          header = '//consoles/main_header.textpb',
+          ...
+      )
 
 [project.proto]: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/milo/api/config/project.proto
 
@@ -2382,14 +2383,14 @@ Note that `location_regexp` and `location_regexp_exclude` is the deprecated
 way to perform filtering. You may continue to use them but they are
 mutually exclusive with `location_filter`. See crbug.com/1171945.
 
-  * If `location_regexp` is specified and no file in a CL matches any of the
-    `location_regexp`, then the CQ will not care about this verifier.
-  * If a file in a CL matches any `location_regexp_exclude`, then this file
-    won't be considered when matching `location_regexp`.
-  * If `location_regexp_exclude` is specified, but `location_regexp` is not,
-    `location_regexp` is implied to be `.*`.
-  * If neither `location_regexp` nor `location_regexp_exclude` are specified
-    (default), the verifier will be used on all CLs.
+* If `location_regexp` is specified and no file in a CL matches any of the
+  `location_regexp`, then the CQ will not care about this verifier.
+* If a file in a CL matches any `location_regexp_exclude`, then this file
+  won't be considered when matching `location_regexp`.
+* If `location_regexp_exclude` is specified, but `location_regexp` is not,
+  `location_regexp` is implied to be `.*`.
+* If neither `location_regexp` nor `location_regexp_exclude` are specified
+  (default), the verifier will be used on all CLs.
 
 The matches are done against the following string:
 
@@ -2405,7 +2406,7 @@ here](https://github.com/google/re2/wiki/Syntax).
 
 This filtering currently cannot be used in any of the following cases:
 
-  * For verifiers in CQ groups with `allow_submit_with_open_deps = True`.
+* For verifiers in CQ groups with `allow_submit_with_open_deps = True`.
 
 Please talk to CQ owners if these restrictions are limiting you.
 
@@ -3059,12 +3060,12 @@ when using dimensions that expire:
 ```python
 luci.builder(
     ...
-    dimensions = {
-        ...
-        'device': swarming.dimension('preferred', expiration=5*time.minute),
-        ...
-    },
+dimensions = {
     ...
+'device': swarming.dimension('preferred', expiration=5*time.minute),
+...
+},
+...
 )
 ```
 
@@ -3196,15 +3197,15 @@ EmitTriggers RPC call.
 
 The following batching strategies are supported:
 
-  * `scheduler.GREEDY_BATCHING_KIND`: use a greedy batching function that
-    takes all pending triggering requests (up to `max_batch_size` limit) and
-    collapses them into one new build. It doesn't wait for a full batch, nor
-    tries to batch evenly.
-  * `scheduler.LOGARITHMIC_BATCHING_KIND`: use a logarithmic batching
-    function that takes `floor(log(base,N))` pending triggers (at least 1
-    and up to `max_batch_size` limit) and collapses them into one new build,
-    where N is the total number of pending triggers. The base of the
-    logarithm is defined by `log_base`.
+* `scheduler.GREEDY_BATCHING_KIND`: use a greedy batching function that
+  takes all pending triggering requests (up to `max_batch_size` limit) and
+  collapses them into one new build. It doesn't wait for a full batch, nor
+  tries to batch evenly.
+* `scheduler.LOGARITHMIC_BATCHING_KIND`: use a logarithmic batching
+  function that takes `floor(log(base,N))` pending triggers (at least 1
+  and up to `max_batch_size` limit) and collapses them into one new build,
+  where N is the total number of pending triggers. The base of the
+  logarithm is defined by `log_base`.
 
 #### Arguments {#scheduler.policy-args}
 
@@ -3271,48 +3272,48 @@ entities.
 `cq.ACTION_*` constants define possible values for
 `allow_owner_if_submittable` field of [luci.cq_group(...)](#luci.cq-group):
 
-  * **cq.ACTION_NONE**: don't grant additional rights to CL owners beyond
-    permissions granted based on owner's roles `CQ_COMMITTER` or
-    `CQ_DRY_RUNNER` (if any).
-  * **cq.ACTION_DRY_RUN** grants the CL owner dry run permission, even if they
-    don't have `CQ_DRY_RUNNER` role.
-  * **cq.ACTION_COMMIT** grants the CL owner commit and dry run permissions,
-    even if they don't have `CQ_COMMITTER` role.
+* **cq.ACTION_NONE**: don't grant additional rights to CL owners beyond
+  permissions granted based on owner's roles `CQ_COMMITTER` or
+  `CQ_DRY_RUNNER` (if any).
+* **cq.ACTION_DRY_RUN** grants the CL owner dry run permission, even if they
+  don't have `CQ_DRY_RUNNER` role.
+* **cq.ACTION_COMMIT** grants the CL owner commit and dry run permissions,
+  even if they don't have `CQ_COMMITTER` role.
 
 `cq.RETRY_*` constants define some commonly used values for `retry_config`
 field of [luci.cq_group(...)](#luci.cq-group):
 
-  * **cq.RETRY_NONE**: never retry any failures.
-  * **cq.RETRY_TRANSIENT_FAILURES**: retry only transient (aka "infra")
-    failures. Do at most 2 retries across all builders. Each individual
-    builder is retried at most once. This is the default.
-  * **cq.RETRY_ALL_FAILURES**: retry all failures: transient (aka "infra")
-    failures, real test breakages, and timeouts due to lack of available bots.
-    For non-timeout failures, do at most 2 retries across all builders. Each
-    individual builder is retried at most once. Timeout failures are
-    considered "twice as heavy" as non-timeout failures (e.g. one retried
-    timeout failure immediately exhausts all retry quota for the CQ attempt).
-    This is to avoid adding more requests to an already overloaded system.
+* **cq.RETRY_NONE**: never retry any failures.
+* **cq.RETRY_TRANSIENT_FAILURES**: retry only transient (aka "infra")
+  failures. Do at most 2 retries across all builders. Each individual
+  builder is retried at most once. This is the default.
+* **cq.RETRY_ALL_FAILURES**: retry all failures: transient (aka "infra")
+  failures, real test breakages, and timeouts due to lack of available bots.
+  For non-timeout failures, do at most 2 retries across all builders. Each
+  individual builder is retried at most once. Timeout failures are
+  considered "twice as heavy" as non-timeout failures (e.g. one retried
+  timeout failure immediately exhausts all retry quota for the CQ attempt).
+  This is to avoid adding more requests to an already overloaded system.
 
 `cq.COMMENT_LEVEL_*` constants define possible values for `result_visibility`
 field of [luci.cq_group(...)](#luci.cq-group):
-  * **cq.COMMENT_LEVEL_UNSET**: Equivalent to cq.COMMENT_LEVEL_FULL for now.
-  * **cq.COMMENT_LEVEL_FULL**: The CQ reports the summary markdown and a link
-    to the buildbucket build id in Milo with the builder name in the URL in a
-    Gerrit comment.
-  * **cq.COMMENT_LEVEL_RESTRICTED**: The CQ reports a generic "Build failed:
-    https://ci.chromium.org/b/1234" with no summary markdown.
+* **cq.COMMENT_LEVEL_UNSET**: Equivalent to cq.COMMENT_LEVEL_FULL for now.
+* **cq.COMMENT_LEVEL_FULL**: The CQ reports the summary markdown and a link
+  to the buildbucket build id in Milo with the builder name in the URL in a
+  Gerrit comment.
+* **cq.COMMENT_LEVEL_RESTRICTED**: The CQ reports a generic "Build failed:
+  https://ci.chromium.org/b/1234" with no summary markdown.
 
 `cq.MODE_*` constants define common values for cq run modes.
-  * **cq.MODE_DRY_RUN**: Run all tests but do not submit.
-  * **cq.MODE_QUICK_DRY_RUN**: Run some tests but do not submit.
-    See https://crbug.com/1189817. To show Quick Run status in Gerrit, set the
-    `rts_was_used` output property to true. For more, see the
-    [Gerrit plugin](https://chromium.googlesource.com/infra/gerrit-plugins/buildbucket/+/refs/heads/main/README.md).
-  * **cq.MODE_FULL_RUN**: Run all tests and potentially submit.
-  * **cq.MODE_ANALYZER_RUN**: Run code analyzers on patchset upload.
-    As of April 2021, all such runs are launched by Tricium. Eventually,
-    Change Verifier(CV) will launch and manage all analyzer runs.
+* **cq.MODE_DRY_RUN**: Run all tests but do not submit.
+* **cq.MODE_QUICK_DRY_RUN**: Run some tests but do not submit.
+  See https://crbug.com/1189817. To show Quick Run status in Gerrit, set the
+  `rts_was_used` output property to true. For more, see the
+  [Gerrit plugin](https://chromium.googlesource.com/infra/gerrit-plugins/buildbucket/+/refs/heads/main/README.md).
+* **cq.MODE_FULL_RUN**: Run all tests and potentially submit.
+* **cq.MODE_ANALYZER_RUN**: Run code analyzers on patchset upload.
+  As of April 2021, all such runs are launched by Tricium. Eventually,
+  Change Verifier(CV) will launch and manage all analyzer runs.
 
 
 ### cq.refset {#cq.refset}
@@ -3658,10 +3659,10 @@ Can be used to define namespaces, for example:
 
 ```python
 def _func1():
-    ...
+  ...
 
 def _func2():
-    ...
+  ...
 
 exported = struct(
     func1 = _func1,
@@ -3722,20 +3723,20 @@ Encodes a value into a JSON string.
 Accepts one required positional argument, which it converts to JSON by
 cases:
 
-  - None, True, and False are converted to null, true, and false,
-    respectively.
-  - Starlark int values, no matter how large, are encoded as decimal
-    integers. Some decoders may not be able to decode very large integers.
-  - Starlark float values are encoded using decimal point notation, even if
-    the value is an integer. It is an error to encode a non-finite
-    floating-point value.
-  - Starlark strings are encoded as JSON strings, using UTF-16 escapes.
-  - a Starlark IterableMapping (e.g. dict) is encoded as a JSON object.
-    It is an error if any key is not a string. The order of keys is
-    retained.
-  - any other Starlark Iterable (e.g. list, tuple) is encoded as a JSON
-    array.
-  - a Starlark HasAttrs (e.g. struct) is encoded as a JSON object.
+- None, True, and False are converted to null, true, and false,
+  respectively.
+- Starlark int values, no matter how large, are encoded as decimal
+  integers. Some decoders may not be able to decode very large integers.
+- Starlark float values are encoded using decimal point notation, even if
+  the value is an integer. It is an error to encode a non-finite
+  floating-point value.
+- Starlark strings are encoded as JSON strings, using UTF-16 escapes.
+- a Starlark IterableMapping (e.g. dict) is encoded as a JSON object.
+  It is an error if any key is not a string. The order of keys is
+  retained.
+- any other Starlark Iterable (e.g. list, tuple) is encoded as a JSON
+  array.
+- a Starlark HasAttrs (e.g. struct) is encoded as a JSON object.
 
 Encoding any other value yields an error.
 
@@ -3759,10 +3760,10 @@ Decodes a JSON string.
 Accepts one positional parameter, a JSON string. It returns the Starlark
 value that the string denotes:
 
-  - Numbers are parsed as int or float, depending on whether they contain
-    a decimal point.
-  - JSON objects are parsed as new unfrozen Starlark dicts.
-  - JSON arrays are parsed as new unfrozen Starlark lists.
+- Numbers are parsed as int or float, depending on whether they contain
+  a decimal point.
+- JSON objects are parsed as new unfrozen Starlark dicts.
+- JSON arrays are parsed as new unfrozen Starlark lists.
 
 Decoding fails if `str` is not a valid JSON string.
 
@@ -3982,15 +3983,15 @@ Checks if a proto message has the given optional field set.
 
 Following rules apply:
 
-  * Fields that are not defined in the `*.proto` file are always unset.
-  * Singular fields of primitive types (e.g. `int64`), repeated and map
-    fields (even empty ones) are always set. There's no way to distinguish
-    zero values of such fields from unset fields.
-  * Singular fields of message types are set only if they were explicitly
-    initialized (e.g. by writing to such field or reading a default value
-    from it).
-  * Alternatives of a `oneof` field (regardless of their type) are
-    initialized only when they are explicitly "picked".
+* Fields that are not defined in the `*.proto` file are always unset.
+* Singular fields of primitive types (e.g. `int64`), repeated and map
+  fields (even empty ones) are always set. There's no way to distinguish
+  zero values of such fields from unset fields.
+* Singular fields of message types are set only if they were explicitly
+  initialized (e.g. by writing to such field or reading a default value
+  from it).
+* Alternatives of a `oneof` field (regardless of their type) are
+  initialized only when they are explicitly "picked".
 
 #### Arguments {#proto.has-args}
 
