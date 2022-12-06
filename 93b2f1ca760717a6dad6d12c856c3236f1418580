@@ -16,6 +16,24 @@
       "message": "I am not sure if this can successfully load the existing records in datastore (that was saved with RevertDetails). I suspect it can, because in datastore they were saved by the field name (e.g. `revert_url` instead of `RevertDetails.revert_url` - at least it\u0027s what\u0027s being shown from the UI). But just to be sure, may be we can add \"_ datastore.PropertyMap `gae:\"-,extra\"`\" (like in line 164)?",
       "revId": "93b2f1ca760717a6dad6d12c856c3236f1418580",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "155a1c21_f45f218e",
+        "filename": "bisection/model/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-06T05:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbf0aa12_aef0530b",
+      "revId": "93b2f1ca760717a6dad6d12c856c3236f1418580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
