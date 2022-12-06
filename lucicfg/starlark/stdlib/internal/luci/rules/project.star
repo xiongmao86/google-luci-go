@@ -19,6 +19,7 @@ load("@stdlib//internal/lucicfg.star", "lucicfg")
 load("@stdlib//internal/validate.star", "validate")
 load("@stdlib//internal/luci/common.star", "keys")
 load("@stdlib//internal/luci/lib/acl.star", "aclimpl")
+load("@stdlib//internal/luci/lib/buildbucket.star", _buildbucket = "buildbucket")
 load("@stdlib//internal/luci/lib/service.star", "service")
 load("@stdlib//internal/luci/rules/binding.star", "binding")
 load("@stdlib//internal/luci/rules/realm.star", "realm")
@@ -39,7 +40,8 @@ def _project(
         acls = None,
         bindings = None,
         enforce_realms_in = None,
-        omit_lucicfg_metadata = False):
+        omit_lucicfg_metadata = False,
+        bb_common_config = None):
     """Defines a LUCI project.
 
     There should be exactly one such definition in the top-level config file.
@@ -86,6 +88,8 @@ def _project(
         migrations. If this happens, you'll need to manually complete the
         migration on-schedule in order to have your LUCI project continue to
         function.
+      bb_common_config: a buildbucket.common_config(...) proto which will be
+      added into common_config entry on the top-level of cr-buildbucket.cfg
     """
     key = keys.project()
     graph.add_node(key, props = {
@@ -101,6 +105,7 @@ def _project(
         "tricium": service.from_host("tricium", tricium),
         "acls": aclimpl.validate_acls(acls, project_level = True),
         "omit_lucicfg_metadata": validate.bool("omit_lucicfg_metadata", omit_lucicfg_metadata, required = False, default = False),
+        "bb_common_config": _buildbucket.validate_common_config(bb_common_config),
     })
 
     # Convert legacy `acls` entries into binding(...) too.

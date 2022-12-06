@@ -12,4 +12,4 @@ luci.bucket(name = "ci")
 # Traceback (most recent call last):
 #   //testdata/errors/bucket_without_service.star: in <toplevel>
 #   ...
-# Error: missing "buildbucket" in luci.project(...), it is required for defining buckets
+# Error: missing "buildbucket" in luci.project(...), it is required for defining buckets or common_config
