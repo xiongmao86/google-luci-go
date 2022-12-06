@@ -16,6 +16,23 @@
       "message": "Separated `jest` and `cypress` test commands as part of setting up UI tests in CV (go/chops-ui-ci-tester-guide)",
       "revId": "92eac60bb4e2d2cfd371b2ca950b0a977ac2e68c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a631c8_4400cb4d",
+        "filename": "bisection/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-06T06:29:56Z",
+      "side": 1,
+      "message": "Does `npm run test`run both jest and cypress tests?",
+      "revId": "92eac60bb4e2d2cfd371b2ca950b0a977ac2e68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
