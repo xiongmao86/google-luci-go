@@ -68,6 +68,9 @@ def _builder(
         resultdb_settings = None,
         test_presentation = None,
 
+        # TaskBackend.
+        task_backend = None,
+
         # Relations.
         triggers = None,
         triggered_by = None,
@@ -223,6 +226,8 @@ def _builder(
       test_presentation: A resultdb.test_presentation(...) struct. A
         configuration that defines how tests should be rendered in the UI.
 
+      task_backend: the name of the task backend defined via luci.task_backend
+
       triggers: builders this builder triggers.
       triggered_by: builders or pollers this builder is triggered by.
       notifies: list of luci.notifier(...) or luci.tree_closer(...) the builder
@@ -264,6 +269,10 @@ def _builder(
         "resultdb": resultdb.validate_settings("settings", resultdb_settings),
         "test_presentation": resultdb.validate_test_presentation("test_presentation", test_presentation),
     }
+
+    if task_backend:
+        task_backend_key = keys.task_backend(task_backend)
+        props["task_backend"] = task_backend_key.id
 
     # Merge explicitly passed properties with the module-scoped defaults.
     for k, prop_val in props.items():
@@ -314,6 +323,8 @@ def _builder(
     graph.add_node(builder_key, props = props)
     graph.add_edge(bucket_key, builder_key)
     graph.add_edge(builder_key, executable_key)
+    if task_backend:
+        graph.add_edge(builder_key, task_backend_key)
 
     # Allow this builder to be referenced from other nodes via its bucket-scoped
     # name and via a global (perhaps ambiguous) name. See builder_ref.add(...).
