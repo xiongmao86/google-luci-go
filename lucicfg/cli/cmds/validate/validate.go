@@ -221,7 +221,7 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 	}
 
 	// Initialize and return
-	rewriter, err := base.LoadRewriterFromConfig(filepath.Join(entryPath, base.ConfigName))
+	rewriter, err := base.LoadRewriterFromConfigAndCleanPaths(filepath.Join(entryPath, base.ConfigName), []string{})
 	if err != nil {
 		return nil, err
 	}

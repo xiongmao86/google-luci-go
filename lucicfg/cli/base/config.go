@@ -43,7 +43,7 @@ func GuessRewriterConfig(paths []string) (*build.Rewriter, error) {
 	commonAncestorPath, err := filesystem.GetCommonAncestor(paths, []string{".git"})
 	if errors.Is(err, filesystem.ErrRootSentinel) {
 		// we hit the repo root, just return the default rewriter
-		return LoadRewriterFromConfig("")
+		return LoadRewriterFromConfigAndCleanPaths("", paths)
 	}
 	if err != nil {
 		// other errors are fatal
@@ -63,7 +63,7 @@ func GuessRewriterConfig(paths []string) (*build.Rewriter, error) {
 	if path != "" {
 		fmt.Printf("\nConfig file found at %s\n", path)
 	}
-	return LoadRewriterFromConfig(path)
+	return LoadRewriterFromConfigAndCleanPaths(path, paths)
 }
 
 // CheckForBogusConfig will look for any config files contained in a subdirectory of entryPath
@@ -146,7 +146,7 @@ func rewriterFromConfig(nameOrdering map[string]int) *build.Rewriter {
 // config file.
 //
 // Note - if path is an empty string, we will return a default rewriter object
-func LoadRewriterFromConfig(path string) (*build.Rewriter, error) {
+func LoadRewriterFromConfigAndCleanPaths(path string, paths []string) (*build.Rewriter, error) {
 	var rewriter = rewriterFromConfig(nil)
 	if path != "" {
 		contents, err := os.ReadFile(path)
@@ -167,6 +167,30 @@ func LoadRewriterFromConfig(path string) (*build.Rewriter, error) {
 			rewriter = rewriterFromConfig(convertOrderingToTable(
 				luci.ArgumentNameOrdering),
 			)
+			// Do logic to remove paths we don't want to process
+			ignorePaths := luci.IgnoreDirectory
+			for _, ignorePath := range ignorePaths {
+				fullIgnorePath := filepath.Join(path[:len(path)-len(ConfigName)], ignorePath)
+				for possibleRejectedPathIndex, possibleRejectedPath := range paths {
+
+					commonAnc, err := filesystem.GetCommonAncestor([]string{fullIgnorePath, possibleRejectedPath}, []string{".git"})
+					if err != nil {
+						return nil, err
+					}
+					commonAnc, err = filepath.Abs(commonAnc)
+					if err != nil {
+						return nil, err
+					}
+					fullIgnorePath, err = filepath.Abs(fullIgnorePath)
+					if err != nil {
+						return nil, err
+					}
+
+					if commonAnc == fullIgnorePath {
+						paths = append(paths[:possibleRejectedPathIndex], paths[possibleRejectedPathIndex+1:]...)
+					}
+				}
+			}
 		}
 		fmt.Printf("\nFound config at %s\n", path)
 	}
