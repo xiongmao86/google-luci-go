@@ -167,6 +167,7 @@ kinds = struct(
     SHADOWED_BUCKET = "luci.shadowed_bucket",
     SHADOW_OF = "luci.shadow_of",
     BUCKET_CONSTRAINTS = "luci.bucket_constraints",
+    TASK_BACKEND = "luci.task_backend",
 
     # Internal nodes (declared internally as dependency of other nodes).
     BUILDER_REF = "luci.builder_ref",
@@ -206,6 +207,7 @@ keys = struct(
     notifier_template = lambda ref: _project_scoped_key(kinds.NOTIFIER_TEMPLATE, "template", ref),
     shadowed_bucket = lambda bucket_key: _namespaced_key(kinds.SHADOWED_BUCKET, bucket_key.id),
     shadow_of = lambda bucket_key: _namespaced_key(kinds.SHADOW_OF, bucket_key.id),
+    task_backend = lambda ref: _project_scoped_key(kinds.TASK_BACKEND, "task_backend", ref),
 
     # Internal nodes (declared internally as dependency of other nodes).
     builder_ref = _builder_ref_key,
