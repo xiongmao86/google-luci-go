@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5697b553_fa0c838c",
+        "filename": "analysis/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-06T00:08:59Z",
+      "side": 1,
+      "message": "nit: delete?",
+      "range": {
+        "startLine": 129,
+        "startChar": 41,
+        "endLine": 129,
+        "endChar": 42
+      },
+      "revId": "4d1820dbe014d0299476ed0eaa66677d49a8e58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33a2dbab_784ae2cd",
+        "filename": "analysis/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-06T00:08:59Z",
+      "side": 1,
+      "message": "can you pull this into the options.IsManagingBugPriorityUpdated block?\n\nSo that the update to this field always occurs in conjunction with updating IsManagingBugPriorityLastUpdated?",
+      "range": {
+        "startLine": 456,
+        "startChar": 2,
+        "endLine": 456,
+        "endChar": 55
+      },
+      "revId": "4d1820dbe014d0299476ed0eaa66677d49a8e58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b68eb9d2_0859d654",
+        "filename": "analysis/internal/clustering/rules/testutils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-06T00:08:59Z",
+      "side": 1,
+      "message": "nit: it would be good to make the time different from PredicateLastUpdated to ensure the test verifies the fields don\u0027t accidentally get mixed up",
+      "range": {
+        "startLine": 59,
+        "startChar": 64,
+        "endLine": 59,
+        "endChar": 65
+      },
+      "revId": "4d1820dbe014d0299476ed0eaa66677d49a8e58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de05fbd1_8e5272a0",
+        "filename": "analysis/rpc/rules_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-06T00:08:59Z",
+      "side": 1,
+      "message": "I would like to see a test case where we write NULL to the database, so that we  test the null handling.\n\nExample:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/testresults/span_test.go;l\u003d131?q\u003d%22with%20legacy%20test%20results%20data%22\u0026type\u003dcs",
+      "revId": "4d1820dbe014d0299476ed0eaa66677d49a8e58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
