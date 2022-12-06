@@ -35,4 +35,5 @@ message LucicfgFmtConfig {
   // argument will appear in lexicographic order after any arguments that
   // are specified in the list.
   repeated string argument_name_ordering = 1;
+  repeated string ignore_directory = 2;
 }
