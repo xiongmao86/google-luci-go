@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd4d192_10930fe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2022-12-06T03:41:06Z",
+      "side": 1,
+      "message": "Friendly ping. I will work with jlcruz@ next to integrate the bucket filtering from the project config.",
+      "revId": "c74a1e0fe5374fb5edd882427713eeea8dab7050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c80b54e3_7daf5cee",
