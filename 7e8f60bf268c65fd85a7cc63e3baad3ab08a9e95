@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64b3581b_6449f9eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-12-06T22:09:21Z",
+      "side": 1,
+      "message": "Hey! Can you guys take a look at the logic and tell me if I\u0027m approaching this correctly? It doesn\u0027t work fully yet, and I need to fix up the code so that it\u0027s more production ready but the backbone of the logic is there. \n\nBasically, I am going to loop through the ignore_directory paths and then compare that to the paths we are supposed to process. And I will use the get commonAncestor to return an ancestor. If that ancestor matches the ignore_directory path, I will remove that from being processed.",
+      "revId": "7e8f60bf268c65fd85a7cc63e3baad3ab08a9e95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
