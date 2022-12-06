@@ -1001,25 +1001,7 @@ A list of 1-based day indexes. Monday is 1.
 ### luci.project {#luci.project}
 
 ```python
-luci.project(
-    # Required arguments.
-    name,
-
-    # Optional arguments.
-    config_dir = None,
-    dev = None,
-    buildbucket = None,
-    logdog = None,
-    milo = None,
-    notify = None,
-    scheduler = None,
-    swarming = None,
-    tricium = None,
-    acls = None,
-    bindings = None,
-    enforce_realms_in = None,
-    omit_lucicfg_metadata = None,
-)
+luci.project()
 ```
 
 
@@ -1032,22 +1014,6 @@ This rule also implicitly defines the `@root` realm of the project. It can
 be used to setup permissions that apply to all resources in the project. See
 [luci.realm(...)](#luci.realm).
 
-#### Arguments {#luci.project-args}
-
-* **name**: full name of the project. Required.
-* **config_dir**: a subdirectory of the config output directory (see `config_dir` in [lucicfg.config(...)](#lucicfg.config)) to place generated LUCI configs under. Default is `.`. A custom value is useful when using `lucicfg` to generate LUCI and non-LUCI configs at the same time.
-* **dev**: set to True if this project belongs to a development or a staging LUCI deployment. This is rare. Default is False.
-* **buildbucket**: appspot hostname of a Buildbucket service to use (if any).
-* **logdog**: appspot hostname of a LogDog service to use (if any).
-* **milo**: appspot hostname of a Milo service to use (if any).
-* **notify**: appspot hostname of a LUCI Notify service to use (if any).
-* **scheduler**: appspot hostname of a LUCI Scheduler service to use (if any).
-* **swarming**: appspot hostname of a Swarming service to use by default (if any).
-* **tricium**: appspot hostname of a Tricium service to use by default (if any).
-* **acls**: list of [acl.entry(...)](#acl.entry) objects, will be inherited by all buckets. Being gradually replaced by [luci.binding(...)](#luci.binding) in `bindings`.
-* **bindings**: a list of [luci.binding(...)](#luci.binding) to add to the root realm. They will be inherited by all realms in the project. Will eventually replace `acls`.
-* **enforce_realms_in**: a list of LUCI service IDs that should enforce realms permissions across all realms. Used only during Realms migration to gradually roll out the enforcement. Can also be enabled realm-by-realm via `enforce_in` in [luci.realm(...)](#luci.realm).
-* **omit_lucicfg_metadata**: if True, do not generate `lucicfg {...}` block with lucicfg invocation details in `project.cfg`. This may be useful if you pass frequently changing `-var ...` when generating configs and the resulting generated `lucicfg { vars {...} }` metadata causes frequent merge conflicts. This option is **strongly discouraged** as it makes it impossible to reproducibly regenerate project configs in the LUCI automation (it doesn't know what var values to use). If you use this option, your project may be left out of automatic config migrations. If this happens, you'll need to manually complete the migration on-schedule in order to have your LUCI project continue to function.
 
 
 
@@ -2380,7 +2346,7 @@ included if the first rule is an exclude rule; else the file is excluded.
 
 Note that `location_regexp` and `location_regexp_exclude` is the deprecated
 way to perform filtering. You may continue to use them but they are
-mutually exclusive with `location_filter`. See crbug.com/1171945.
+mutually exclusive with `location_filters`. See crbug.com/1171945.
 
   * If `location_regexp` is specified and no file in a CL matches any of the
     `location_regexp`, then the CQ will not care about this verifier.

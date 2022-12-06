@@ -123,6 +123,17 @@ def get_service(kind, why):
         )
     return svc
 
+def get_bb_common_config():
+    """Returns buildbucket common_config bound to the current project, if any.
+
+    Returns:
+        The buildbucket_pb.BuildbucketCfg.CommonConfig() proto
+    """
+    proj = get_project(required = False)
+    if not proj:
+        return None
+    return proj.props.bb_common_config
+
 def get_buckets():
     """Returns all defined bucket() nodes, if any."""
     return graph.children(keys.project(), kinds.BUCKET)
@@ -306,14 +317,18 @@ def gen_buildbucket_cfg(ctx):
     Args:
       ctx: the generator context.
     """
+    common_config = get_bb_common_config()
     buckets = get_buckets()
-    if not buckets:
+    if not buckets and not common_config:
         return
 
     cfg = buildbucket_pb.BuildbucketCfg()
-    buildbucket = get_service("buildbucket", "defining buckets")
+
+    buildbucket = get_service("buildbucket", "defining buckets or common_config")
     set_config(ctx, buildbucket.cfg_file, cfg)
     _buildbucket_check_connections()
+
+    cfg.common_config = common_config
 
     for bucket in buckets:
         swarming = _buildbucket_builders(bucket)
