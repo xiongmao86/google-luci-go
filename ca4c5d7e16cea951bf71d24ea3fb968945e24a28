@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6320c87_4154ff4b",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-07T18:08:10Z",
+      "side": 1,
+      "message": "Answered in another comment.",
+      "parentUuid": "de8f3be9_51df93a2",
+      "range": {
+        "startLine": 51,
+        "startChar": 9,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "ca4c5d7e16cea951bf71d24ea3fb968945e24a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8eed77cc_64320138",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-07T12:47:36Z",
       "side": 1,
       "message": "It looks weird to me that we log new error to the validation context after we finalize the context. I\u0027m wondering what\u0027s the intention here.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "ca4c5d7e16cea951bf71d24ea3fb968945e24a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "298e9add_337de5df",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-07T18:08:10Z",
+      "side": 1,
+      "message": "It was removed, but I forgot to upload my latest patchset. The existing error handling is very broken.\n\n(1) It returns validation errors at L59.\nIt implies that returned errors will be returned to the requester, possibly a Gerrit CL w/ project config changes. Then, this function shouldn\u0027t return any internal errors.\n(2) verr.WithSeverity() at L59 unwraps the error.\nHence, the caller won\u0027t be able to find if it\u0027s *validation.Error or not.\n(3) That\u0027s why L52 in the existing implementation silently ignores internal errors.\nThere is no context given by the caller, and we cannot even log the error.\n(4) an error from makeProjectConfigValidator() should be treated as an internal error. Hence, it should return nil.\n(5) refresher.UpdateProject() ignores the returned error, by the way.\nThis function shouldn\u0027t assume that the caller will ignore the error, but these all together look wrong.\n\nI decided not to fix these in this CL to keep this CL as mechanical as possible.",
+      "parentUuid": "8eed77cc_64320138",
       "range": {
         "startLine": 56,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae6022f6_8826d83c",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-07T18:08:10Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "0f024ff6_35462aa9",
+      "range": {
+        "startLine": 73,
+        "startChar": 59,
+        "endLine": 73,
+        "endChar": 63
+      },
+      "revId": "ca4c5d7e16cea951bf71d24ea3fb968945e24a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e301cd02_0c320ade",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-12-07T12:47:36Z",
       "side": 1,
       "message": "`err`",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 12
+      },
+      "revId": "ca4c5d7e16cea951bf71d24ea3fb968945e24a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "400989a0_d9ec9f04",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-07T18:08:10Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "e301cd02_0c320ade",
       "range": {
         "startLine": 75,
         "startChar": 9,
