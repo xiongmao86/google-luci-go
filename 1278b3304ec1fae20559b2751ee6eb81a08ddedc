@@ -22,6 +22,30 @@
       },
       "revId": "1278b3304ec1fae20559b2751ee6eb81a08ddedc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4f91d9_fd33326d",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-07T04:26:43Z",
+      "side": 1,
+      "message": "nvm. ctx is vctx. non validation errors should not be reported to the validation context; removed.\n\nAs I mentioned in the other CL, this function should just return an error so that the caller can decide what to do (e.g., logging) for internal errors.",
+      "parentUuid": "39efb3f1_6c4a78ef",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 57,
+        "endChar": 16
+      },
+      "revId": "1278b3304ec1fae20559b2751ee6eb81a08ddedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
