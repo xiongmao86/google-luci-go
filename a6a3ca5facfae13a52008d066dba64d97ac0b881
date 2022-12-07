@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c25fc57_ba1b24ca",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-12-07T19:28:23Z",
+      "side": 1,
+      "message": "Updated the docstring to reflect that.",
+      "parentUuid": "a81104f8_2ec1719c",
+      "range": {
+        "startLine": 40,
+        "startChar": 25,
+        "endLine": 40,
+        "endChar": 69
+      },
+      "revId": "a6a3ca5facfae13a52008d066dba64d97ac0b881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f5b43a1_9b028015",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-07T19:15:00Z",
       "side": 1,
       "message": "This is an implementation detail and shouldn\u0027t be mentioned in the documentation.",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 46,
+        "endChar": 10
+      },
+      "revId": "a6a3ca5facfae13a52008d066dba64d97ac0b881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5aa3388_1206c5a1",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-12-07T19:28:23Z",
+      "side": 1,
+      "message": "Gotcha. I removed all the implementation details within the docstring",
+      "parentUuid": "2f5b43a1_9b028015",
       "range": {
         "startLine": 44,
         "startChar": 37,
