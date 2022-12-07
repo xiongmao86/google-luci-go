@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dc6eed7_a245764a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-07T20:13:04Z",
+      "side": 1,
+      "message": "I recreated this CL in https://crrev.com/c/4084214, as there were too many merge conflicts. PTAL https://crrev.com/c/4084214 instead. I will abandon this.",
+      "revId": "ea0201b801092e79c7d2b27a67492a4e41155cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f34003d6_3c22e0a6",
@@ -131,6 +148,30 @@
       "writtenOn": "2022-12-03T01:01:28Z",
       "side": 1,
       "message": "I\u0027m not a big fan of giving nil value special meaning (i.e. I don\u0027t think it\u0027s easy to understand this line without understanding the return value of `getSubscribedGerritHosts` method). WDYT of the following?\n```\n\ntype validator struct {\n\tsubscribedHosts                stringset.Set\n\tprojectEnabledInGerritListener bool\n}\n\nfunc makeValidator(ctx context.Context, project string) (*validator, error) {\n\tlCfg, err :\u003d srvcfg.GetListenerConfig(ctx, nil)\n\tif err !\u003d nil {\n\t\treturn nil, errors.Annotate(err, \"GetListenerConfig\").Err()\n\t}\n\tisEnabled, err :\u003d srvcfg.MakeListenerProjectChecker(lCfg)\n\tif err !\u003d nil {\n\t\treturn nil, errors.Annotate(err, \"MakeListenerProjectChecker\").Err()\n\t}\n\tret :\u003d \u0026validator{\n\t\tsubscribedHosts:                stringset.New(len(lCfg.GetGerritSubscriptions())),\n\t\tprojectEnabledInGerritListener: isEnabled(project),\n\t}\n\tfor _, sub :\u003d range lCfg.GetGerritSubscriptions() {\n\t\tret.subscribedHosts.Add(sub.GetHost())\n\t}\n\treturn ret, nil\n}\n\n\nfunc ValidateProject(ctx context.Context, cfg *cfgpb.Config, project string) error {\n  v, err :\u003d makeValidator(ctx, project)\n  if err !\u003d nil {\n    return err\n  }\n  ctx :\u003d validation.Context{}\n  v.validateProjectConfig(ctx, cfg)\n  //...\n}\n\n\nfunc (v *validator) validateProjectConfig(ctx *validation.Context, cfg *cfgpb.Config) {\n  // ...\n}\n\n\nfunc (v *validator) validateConfigGroup(ctx *validation.Context,  group *cfgpb.ConfigGroup, knownNames stringset.Set) {\n  // ...\n}\n\n\nfunc (v *validator) validateGerritURL(ctx *validation.Context, gURL string stringset.Set) {\n  if v.projectEnabledInGerritListener \u0026\u0026 !v.subscribedGerritHosts.Has(u.Host) {\n    // ...\n  }\n}\n\n```\n\nWould be even better to move validation.Context into the validator ;D",
+      "range": {
+        "startLine": 269,
+        "startChar": 4,
+        "endLine": 269,
+        "endChar": 32
+      },
+      "revId": "ea0201b801092e79c7d2b27a67492a4e41155cc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fecabef8_959a5f48",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-07T20:13:04Z",
+      "side": 1,
+      "message": "sgtm; done in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4084213. PTAL",
+      "parentUuid": "59bc50b3_d0168840",
       "range": {
         "startLine": 269,
         "startChar": 4,
