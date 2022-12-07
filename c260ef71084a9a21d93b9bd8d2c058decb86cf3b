@@ -16,6 +16,52 @@
       "message": "friendly ping",
       "revId": "c260ef71084a9a21d93b9bd8d2c058decb86cf3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2003e29c_aec7086b",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-07T19:07:54Z",
+      "side": 1,
+      "message": "I don\u0027t think we need this change? I think buckets are required, but not common_config.",
+      "range": {
+        "startLine": 322,
+        "startChar": 19,
+        "endLine": 322,
+        "endChar": 40
+      },
+      "revId": "c260ef71084a9a21d93b9bd8d2c058decb86cf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5f24c12_d188babf",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/buildbucket.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-07T19:07:54Z",
+      "side": 1,
+      "message": "can we run validate.type on topics in a loop?",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 78
+      },
+      "revId": "c260ef71084a9a21d93b9bd8d2c058decb86cf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
