@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c369e1df_77288f01",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-07T23:52:55Z",
+      "side": 1,
+      "message": "nit: should we move these after L108 then?",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 2
+      },
+      "revId": "5c2c01d36aedc50e0a0c3deafc8e99ae2b6a532d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
