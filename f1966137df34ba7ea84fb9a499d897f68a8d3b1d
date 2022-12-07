@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d5e748_a88487b9",
+        "filename": "luci_notify/api/service/v1/rpc.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-07T06:14:08Z",
+      "side": 0,
+      "message": "This endpoint is not used, so I removed it.",
+      "revId": "f1966137df34ba7ea84fb9a499d897f68a8d3b1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
