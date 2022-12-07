@@ -394,17 +394,6 @@ func validateTryjobVerifier(ctx *validation.Context, v *cfgpb.Verifiers, support
 	visitBuilders(func(b *cfgpb.Verifiers_Tryjob_Builder) {
 		validateBuilderName(ctx, b.Name, names)
 		cfgByName[b.Name] = b
-		if b.TriggeredBy != "" {
-			// Don't validate TriggeredBy as builder name, it should just match
-			// another main builder name, which will be validated anyway.
-			triggersMap[b.TriggeredBy] = append(triggersMap[b.TriggeredBy], b.Name)
-			if b.ExperimentPercentage != 0 {
-				ctx.Errorf("experiment_percentage is not combinable with triggered_by")
-			}
-			if b.EquivalentTo != nil {
-				ctx.Errorf("equivalent_to is not combinable with triggered_by")
-			}
-		}
 		if b.EquivalentTo != nil {
 			validateEquivalentBuilder(ctx, b.EquivalentTo, equi)
 			if b.ExperimentPercentage != 0 {
@@ -476,14 +465,11 @@ func validateTryjobVerifier(ctx *validation.Context, v *cfgpb.Verifiers, support
 				}
 			}
 			// TODO(crbug/1191855): See if CV should loosen the following restrictions.
-			if b.TriggeredBy != "" {
-				ctx.Errorf("triggered_by is not combinable with mode_allowlist")
-			}
 			if b.IncludableOnly {
 				ctx.Errorf("includable_only is not combinable with mode_allowlist")
 			}
 		}
-		if b.ExperimentPercentage == 0 && b.TriggeredBy == "" && b.EquivalentTo == nil {
+		if b.ExperimentPercentage == 0 && b.EquivalentTo == nil {
 			canStartTriggeringTree = append(canStartTriggeringTree, b.Name)
 		}
 	})
@@ -507,27 +493,6 @@ func validateTryjobVerifier(ctx *validation.Context, v *cfgpb.Verifiers, support
 	// Corollary: all builders with triggered_by but not in canBeTriggered set
 	// are not properly configured, either referring to non-existing builder OR
 	// forming a loop.
-
-	// Pass 2, global: verify builder relationships.
-	visitBuilders(func(b *cfgpb.Verifiers_Tryjob_Builder) {
-		switch {
-		case b.EquivalentTo != nil && b.EquivalentTo.Name != "" && names.Has(b.EquivalentTo.Name):
-			ctx.Errorf("equivalent_to.name must not refer to already defined %q builder", b.EquivalentTo.Name)
-		case b.TriggeredBy != "" && !names.Has(b.TriggeredBy):
-			ctx.Errorf("triggered_by must refer to an existing builder, but %q given", b.TriggeredBy)
-		case b.TriggeredBy != "" && !canBeTriggered.Has(b.TriggeredBy):
-			// Although we can detect actual loops and emit better errors,
-			// this happens so rarely, it's not yet worth the time.
-			ctx.Errorf("triggered_by must refer to an existing builder without "+
-				"equivalent_to or experiment_percentage options. triggered_by "+
-				"relationships must also not form a loop (given: %q)",
-				b.TriggeredBy)
-		case b.TriggeredBy != "":
-			// Reaching here means parent exists in config.
-			parent := cfgByName[b.TriggeredBy]
-			validateParentLocationRegexp(ctx, b, parent)
-		}
-	})
 }
 
 func validateBuilderName(ctx *validation.Context, name string, knownNames stringset.Set) {
@@ -605,29 +570,6 @@ func locationRegexpHeuristic(ctx *validation.Context, field string, r *regexp.Re
 	}
 	exp := value[:idx] + "-review" + value[idx:]
 	ctx.Warningf("%s %q is probably missing '-review' suffix; did you mean %q?", field, value, exp)
-}
-
-func validateParentLocationRegexp(ctx *validation.Context, child, parent *cfgpb.Verifiers_Tryjob_Builder) {
-	// Child's regexps shouldn't be less restrictive than parent.
-	// While general check is not possible, in known so far use-cases, ensuring
-	// the regexps are exact same expressions suffices and will prevent
-	// accidentally incorrect configs.
-	c := stringset.NewFromSlice(child.LocationRegexp...)
-	p := stringset.NewFromSlice(parent.LocationRegexp...)
-	if !p.Contains(c) {
-		// This func is called in the context of a child.
-		ctx.Errorf("location_regexp of a triggered builder must be a subset of its parent %q,"+
-			" but these are not in parent: %s",
-			parent.Name, strings.Join(c.Difference(p).ToSortedSlice(), ", "))
-	}
-	c = stringset.NewFromSlice(child.LocationRegexpExclude...)
-	p = stringset.NewFromSlice(parent.LocationRegexpExclude...)
-	if !c.Contains(p) {
-		// This func is called in the context of a child.
-		ctx.Errorf("location_regexp_exclude of a triggered builder must contain all those of its parent %q,"+
-			" but these are only in parent: %s",
-			parent.Name, strings.Join(p.Difference(c).ToSortedSlice(), ", "))
-	}
 }
 
 func validateLocationFilters(ctx *validation.Context, filters []*cfgpb.Verifiers_Tryjob_Builder_LocationFilter) {
