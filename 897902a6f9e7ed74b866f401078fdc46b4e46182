@@ -175,6 +175,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8c9cc98_f80e0812",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-12-07T18:41:29Z",
+      "side": 1,
+      "message": "I think I misunderstood this initially. Authenticated Googlers don\u0027t use a Milo domain that\u0027s different from anonymous users, do they?",
+      "revId": "897902a6f9e7ed74b866f401078fdc46b4e46182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e58fafcd_883d3636",
         "filename": "buildbucket/proto/project_config.proto",
         "patchSetId": 1
@@ -312,6 +329,23 @@
         "endLine": 434,
         "endChar": 43
       },
+      "revId": "897902a6f9e7ed74b866f401078fdc46b4e46182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f95a79_05651b9c",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2022-12-07T18:41:29Z",
+      "side": 1,
+      "message": "Additional request: can we have a health_description string field as well? That would allow us to put a human readable summary of why the health is the way it is, without the user having to go to the dashboard to find it themselves. E.g. \n\"the p90 pending time has been greater than 50 minutes for at least 3 of the last 7 days\"",
       "revId": "897902a6f9e7ed74b866f401078fdc46b4e46182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
