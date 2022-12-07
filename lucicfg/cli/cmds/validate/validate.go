@@ -149,7 +149,7 @@ func (vr *validateRun) validateExisting(ctx context.Context, dir string) (*valid
 		Output:        configSet.AsOutput("."),
 		Meta:          vr.Meta,
 		ConfigService: vr.ConfigService,
-	}, nil)
+	}, nil, nil)
 	return &validateResult{Validation: res}, err
 }
 
@@ -221,7 +221,7 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 	}
 
 	// Initialize and return
-	rewriter, err := base.LoadRewriterFromConfig(filepath.Join(entryPath, base.ConfigName))
+	rewriter, ignoreNameOrderingPaths, err := base.LoadRewriterAndIngoreNameOrderingDirectoriesFromConfig(filepath.Join(entryPath, base.ConfigName), state.Visited, true)
 	if err != nil {
 		return nil, err
 	}
@@ -234,6 +234,6 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 		Output:        output,
 		Meta:          meta,
 		ConfigService: vr.ConfigService,
-	}, rewriter)
+	}, rewriter, ignoreNameOrderingPaths)
 	return result, err
 }

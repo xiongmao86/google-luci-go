@@ -514,6 +514,9 @@ func GetCommonAncestor(paths []string, rootSentinels []string) (string, error) {
 		return "", nil
 	}
 
+	// fmt.Println("this the paths to compare")
+	// fmt.Println(paths)
+
 	const sep = string(os.PathSeparator)
 
 	type cleanPath struct {
