@@ -32,38 +32,40 @@ import (
 // ConfigName is the file name we will be used for lucicfg formatting
 const ConfigName = ".lucicfgfmtrc"
 
+var sentinel = []string{".git"}
+
 // GuessRewriterConfig walks up the filesystem from the common ancestor of `paths` to find a
 // .lucicfgfmtrc file, parses it and returns a Rewriter from it.
 //
 // If no config file exists, this returns a default Rewriter.
 //
 // This function also calls CheckBogusConfig and will return an error if one is found.
-func GuessRewriterConfig(paths []string) (*build.Rewriter, error) {
+func GuessRewriterConfig(paths []string) (*build.Rewriter, []string, error) {
 	// Find the common ancestor
-	commonAncestorPath, err := filesystem.GetCommonAncestor(paths, []string{".git"})
+	commonAncestorPath, err := filesystem.GetCommonAncestor(paths, sentinel)
 	if errors.Is(err, filesystem.ErrRootSentinel) {
 		// we hit the repo root, just return the default rewriter
-		return LoadRewriterFromConfig("")
+		return LoadRewriterAndIngoreNameOrderingDirectoriesFromConfig("", paths, false)
 	}
 	if err != nil {
 		// other errors are fatal
-		return nil, err
+		return nil, nil, err
 	}
 
 	if err := CheckForBogusConfig(commonAncestorPath); err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 
 	path, err := findConfigPathUpwards(commonAncestorPath)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 
 	// Notify users that a config file was found
 	if path != "" {
 		fmt.Printf("\nConfig file found at %s\n", path)
 	}
-	return LoadRewriterFromConfig(path)
+	return LoadRewriterAndIngoreNameOrderingDirectoriesFromConfig(path, paths, false)
 }
 
 // CheckForBogusConfig will look for any config files contained in a subdirectory of entryPath
@@ -143,32 +145,69 @@ func rewriterFromConfig(nameOrdering map[string]int) *build.Rewriter {
 }
 
 // LoadRewriterFromConfig will return a rewriter given the path of the
-// config file.
+// config file. This funciton will also return the filePaths that will only use
+// the default rewriter
 //
+// needToFixPath variable is used for validate and lint. The bool will be set to
+// true for these. The function will append the dir of the config file to those
+// paths for processesing.
 // Note - if path is an empty string, we will return a default rewriter object
-func LoadRewriterFromConfig(path string) (*build.Rewriter, error) {
+func LoadRewriterAndIngoreNameOrderingDirectoriesFromConfig(configPath string, filePaths []string, needToFixPath bool) (*build.Rewriter, []string, error) {
 	var rewriter = rewriterFromConfig(nil)
-	if path != "" {
-		contents, err := os.ReadFile(path)
+	var ignoreNameOrderingFiles = []string{}
+	if configPath != "" {
+		contents, err := os.ReadFile(configPath)
 		if err != nil {
 			if !errors.Is(err, os.ErrNotExist) {
-				fmt.Printf("Failed on reading file - %s", path)
-				return nil, err
+				fmt.Printf("Failed on reading file - %s", configPath)
+				return nil, nil, err
 				// Return empty rewriter if file does not exist
 			} else {
-				return rewriter, nil
+				return rewriter, nil, nil
 			}
 		}
 
 		luci := &buildifier.LucicfgFmtConfig{}
 		if err := protojson.Unmarshal(contents, luci); err != nil {
-			return nil, err
+			return nil, nil, err
 		} else {
 			rewriter = rewriterFromConfig(convertOrderingToTable(
 				luci.ArgumentNameOrdering),
 			)
+			// Do logic to find file paths we want to use default Rewriter on
+			ignorePaths := luci.IgnoreDirectory
+
+			if needToFixPath {
+				var temp []string
+				for _, filePathToManipulate := range filePaths {
+					temp = append(temp, filepath.Join(configPath[:len(configPath)-len(ConfigName)], filePathToManipulate))
+				}
+				filePaths = temp
+			}
+			for _, ignorePath := range ignorePaths {
+				fullIgnorePath := filepath.Join(configPath[:len(configPath)-len(ConfigName)], ignorePath)
+				for _, possibleRejectedPath := range filePaths {
+
+					commonAnc, err := filesystem.GetCommonAncestor([]string{fullIgnorePath, possibleRejectedPath}, sentinel)
+					if err != nil {
+						return nil, nil, err
+					}
+					commonAnc, err = filepath.Abs(commonAnc)
+					if err != nil {
+						return nil, nil, err
+					}
+					fullIgnorePath, err = filepath.Abs(fullIgnorePath)
+					if err != nil {
+						return nil, nil, err
+					}
+
+					if commonAnc == fullIgnorePath {
+						ignoreNameOrderingFiles = append(ignoreNameOrderingFiles, possibleRejectedPath)
+					}
+				}
+			}
 		}
-		fmt.Printf("\nFound config at %s\n", path)
+		fmt.Printf("\nFound config at %s\n", configPath)
 	}
-	return rewriter, nil
+	return rewriter, ignoreNameOrderingFiles, nil
 }

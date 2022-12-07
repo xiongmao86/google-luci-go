@@ -93,7 +93,7 @@ func (f *Finding) Format() string {
 // If a nil Rewriter is accepted, we will use default rewriter in vars package
 // Returns all findings and a non-nil error (usually a MultiError) if some
 // findings are blocking.
-func Lint(loader interpreter.Loader, paths []string, lintChecks []string, rewriter *build.Rewriter) (findings []*Finding, err error) {
+func Lint(loader interpreter.Loader, paths []string, lintChecks []string, rewriter *build.Rewriter, ignoreNameOrderingPaths []string) (findings []*Finding, err error) {
 	checks, err := normalizeLintChecks(lintChecks)
 	if err != nil {
 		return nil, err
@@ -147,7 +147,22 @@ func Lint(loader interpreter.Loader, paths []string, lintChecks []string, rewrit
 				})
 			}
 		}
-		if checkFmt && !bytes.Equal(build.FormatWithRewriter(rewriter, f), body) {
+		var formattedBody []byte
+		var useDefaultRewriter bool
+
+		for _, ignoreNameOrderingPath := range ignoreNameOrderingPaths {
+			if strings.Contains(ignoreNameOrderingPath, f.Path) {
+				useDefaultRewriter = true
+			}
+		}
+
+		if useDefaultRewriter {
+			formattedBody = build.FormatWithRewriter(vars.GetDefaultRewriter(), f)
+		} else {
+			formattedBody = build.FormatWithRewriter(rewriter, f)
+		}
+
+		if checkFmt && !bytes.Equal(formattedBody, body) {
 			merr = append(merr, &Finding{
 				Path:       path,
 				Category:   formattingCategory,
