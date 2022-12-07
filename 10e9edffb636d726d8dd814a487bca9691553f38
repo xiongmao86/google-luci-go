@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94294ce9_7390ebca",
+        "filename": "cv/internal/configs/prjcfg/refresher/refresh.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-07T22:40:23Z",
+      "side": 1,
+      "message": "I\u0027d log all errors instead cuz why not?",
+      "revId": "10e9edffb636d726d8dd814a487bca9691553f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa06b6fa_f8bd1121",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-07T22:40:23Z",
+      "side": 1,
+      "message": "I think this is just `ValidateProject(ctx, cfg,  luciconfig.Set(configSet).Project())`",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 11
+      },
+      "revId": "10e9edffb636d726d8dd814a487bca9691553f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
