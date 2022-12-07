@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98b2d55e_a099709f",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-07T23:23:51Z",
+      "side": 1,
+      "message": "Oops; PTAL",
+      "parentUuid": "62ec43b4_a26cd843",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 2
+      },
+      "revId": "388e372fd07e1b2492b8cd24fee5792af63baf86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ad7be59_733f127d",
         "filename": "cv/internal/configs/validation/project.go",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-07T22:55:37Z",
       "side": 1,
       "message": "Filing a bug may not be the best UX. We should point the user to a doc explaining how to fix this.  The doc should \n1. briefly explain what Gerrit Pub/Sub is used for\n2. how to set up Gerrit Pub/Sub and enable the subscription in the listener\n3. If the user wants to opt-in to this feature later, how to opt-out currently.\n\nWDYT? filing a bug would require someone from our team explaining the above three points in the but and I don\u0027t think anyone except for you and me has the knowledge about this.",
+      "range": {
+        "startLine": 308,
+        "startChar": 57,
+        "endLine": 308,
+        "endChar": 93
+      },
+      "revId": "388e372fd07e1b2492b8cd24fee5792af63baf86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c5777f5_3dfcb8e8",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-07T23:23:51Z",
+      "side": 1,
+      "message": "Thanks for a great point. PTAL. Will link a doc to the go link separately.",
+      "parentUuid": "8ad7be59_733f127d",
       "range": {
         "startLine": 308,
         "startChar": 57,
@@ -93,6 +141,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eaf00d8_de9b2ab8",
+        "filename": "cv/internal/cvtesting/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-07T23:23:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfbb86fc_b7d2e45a",
+      "range": {
+        "startLine": 311,
+        "startChar": 28,
+        "endLine": 311,
+        "endChar": 33
+      },
+      "revId": "388e372fd07e1b2492b8cd24fee5792af63baf86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db456975_fd1ad13b",
+        "filename": "cv/internal/cvtesting/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-07T23:23:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fee3a902_492619f4",
+      "range": {
+        "startLine": 311,
+        "startChar": 21,
+        "endLine": 311,
+        "endChar": 25
+      },
+      "revId": "388e372fd07e1b2492b8cd24fee5792af63baf86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b7d3a81_a618e481",
@@ -106,6 +202,30 @@
       "writtenOn": "2022-12-07T22:55:37Z",
       "side": 1,
       "message": "del",
+      "range": {
+        "startLine": 311,
+        "startChar": 40,
+        "endLine": 312,
+        "endChar": 10
+      },
+      "revId": "388e372fd07e1b2492b8cd24fee5792af63baf86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6690e2d_4ead34cf",
+        "filename": "cv/internal/cvtesting/util.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-07T23:23:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b7d3a81_a618e481",
       "range": {
         "startLine": 311,
         "startChar": 40,
