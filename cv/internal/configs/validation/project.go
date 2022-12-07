@@ -31,6 +31,7 @@ import (
 	"google.golang.org/protobuf/encoding/prototext"
 
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
+	"go.chromium.org/luci/cv/internal/configs/srvcfg"
 )
 
 const (
@@ -75,11 +76,32 @@ func validateProject(ctx *validation.Context, configSet, path string, content []
 }
 
 type projectConfigValidator struct {
-	ctx *validation.Context
+	ctx                            *validation.Context
+	subscribedGerritHosts          stringset.Set
+	projectEnabledInGerritListener bool
 }
 
 func makeProjectConfigValidator(ctx *validation.Context, project string) (*projectConfigValidator, error) {
-	return &projectConfigValidator{ctx: ctx}, nil
+	if project == "" {
+		return nil, errors.Reason("empty project").Err()
+	}
+	lCfg, err := srvcfg.GetListenerConfig(ctx.Context, nil)
+	if err != nil {
+		return nil, errors.Annotate(err, "GetListenerConfig").Err()
+	}
+	isEnabled, err := srvcfg.MakeListenerProjectChecker(lCfg)
+	if err != nil {
+		return nil, errors.Annotate(err, "MakeListenerProjectChecker").Err()
+	}
+	ret := &projectConfigValidator{
+		ctx:                            ctx,
+		subscribedGerritHosts:          stringset.New(len(lCfg.GetGerritSubscriptions())),
+		projectEnabledInGerritListener: isEnabled(project),
+	}
+	for _, sub := range lCfg.GetGerritSubscriptions() {
+		ret.subscribedGerritHosts.Add(sub.GetHost())
+	}
+	return ret, nil
 }
 
 func (vd *projectConfigValidator) validateProjectConfig(cfg *cfgpb.Config) {
@@ -267,6 +289,9 @@ func (vd *projectConfigValidator) validateGerritURL(gURL string) {
 	if !strings.HasSuffix(u.Host, ".googlesource.com") {
 		// TODO(tandrii): relax this.
 		vd.ctx.Errorf("only *.googlesource.com hosts supported for now (%q specified)", u.Host)
+	}
+	if vd.projectEnabledInGerritListener && !vd.subscribedGerritHosts.Has(u.Host) {
+		vd.ctx.Errorf("Gerrit pub/sub for %q is not configured; please file a bug at go/luci-cv-bug", u.Host)
 	}
 }
 
