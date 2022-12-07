@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "530c3e9f_9284a7e1",
+        "filename": "cv/internal/configs/validation/project_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-07T21:41:34Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "251acb1f_73190870",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 0
+      },
+      "revId": "6ea7ff7af4671770d93ed7c6ff1e7252842eee8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
