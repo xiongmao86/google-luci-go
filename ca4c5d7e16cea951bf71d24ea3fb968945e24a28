@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de8f3be9_51df93a2",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-07T12:47:36Z",
+      "side": 1,
+      "message": "should this be `err`?",
+      "range": {
+        "startLine": 51,
+        "startChar": 9,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "ca4c5d7e16cea951bf71d24ea3fb968945e24a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eed77cc_64320138",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-07T12:47:36Z",
+      "side": 1,
+      "message": "It looks weird to me that we log new error to the validation context after we finalize the context. I\u0027m wondering what\u0027s the intention here.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "ca4c5d7e16cea951bf71d24ea3fb968945e24a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f024ff6_35462aa9",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-07T12:47:36Z",
+      "side": 1,
+      "message": "configSet?",
+      "range": {
+        "startLine": 73,
+        "startChar": 59,
+        "endLine": 73,
+        "endChar": 63
+      },
+      "revId": "ca4c5d7e16cea951bf71d24ea3fb968945e24a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e301cd02_0c320ade",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-07T12:47:36Z",
+      "side": 1,
+      "message": "`err`",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 12
+      },
+      "revId": "ca4c5d7e16cea951bf71d24ea3fb968945e24a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
