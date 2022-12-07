@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f82f24_761c1030",
+        "filename": "luci_notify/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-07T06:22:02Z",
+      "side": 1,
+      "message": "This is needed because of the proto code gen",
+      "revId": "c642edaa540e4621b8556939e91be3d1ee2f772f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
