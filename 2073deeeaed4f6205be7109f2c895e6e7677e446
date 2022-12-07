@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9298d8e7_6f121946",
+        "filename": "buildbucket/appengine/internal/compression/compression.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-07T21:12:17Z",
+      "side": 1,
+      "message": "nit: new line after this. It should be in a different import group form the one below.",
+      "revId": "2073deeeaed4f6205be7109f2c895e6e7677e446",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
