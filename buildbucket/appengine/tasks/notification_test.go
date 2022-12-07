@@ -15,12 +15,10 @@
 package tasks
 
 import (
-	"bytes"
-	"compress/zlib"
 	"context"
-	"io"
 	"testing"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/compression"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
 
@@ -286,15 +284,8 @@ func TestNotification(t *testing.T) {
 }
 
 func zlibUncompressBuild(compressed []byte) (*pb.Build, error) {
-	r, err := zlib.NewReader(bytes.NewReader(compressed))
+	originalData, err := compression.ZlibDecompress(compressed)
 	if err != nil {
-		return nil, err
-	}
-	originalData, err := io.ReadAll(r)
-	if err != nil {
-		return nil, err
-	}
-	if err := r.Close(); err != nil {
 		return nil, err
 	}
 	b := &pb.Build{}
