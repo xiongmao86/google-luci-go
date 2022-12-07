@@ -69,12 +69,12 @@ func (lr *lintRun) run(ctx context.Context, inputs []string) (*lintResult, error
 		return nil, err
 	}
 
-	rewriter, err := base.GuessRewriterConfig(files)
+	rewriter, ignoreNameOrderingPaths, err := base.GuessRewriterConfig(files)
 	if err != nil {
 		return nil, err
 	}
 
-	findings, err := buildifier.Lint(base.PathLoader, files, lr.checks, rewriter)
+	findings, err := buildifier.Lint(base.PathLoader, files, lr.checks, rewriter, ignoreNameOrderingPaths)
 	for _, f := range findings {
 		if text := f.Format(); text != "" {
 			fmt.Fprintf(os.Stderr, "%s", text)

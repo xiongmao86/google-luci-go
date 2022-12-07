@@ -30,6 +30,7 @@ import (
 
 	"go.chromium.org/luci/lucicfg/buildifier"
 	"go.chromium.org/luci/lucicfg/cli/base"
+	"go.chromium.org/luci/lucicfg/vars"
 )
 
 // Cmd is 'fmt' subcommand.
@@ -111,14 +112,27 @@ func (fr *fmtRun) run(ctx context.Context, inputs []string) (*fmtResult, error) 
 		l.Unlock()
 	}
 
-	rewriter, err := base.GuessRewriterConfig(files)
+	rewriter, ignoreNameOrderingPaths, err := base.GuessRewriterConfig(files)
 	if err != nil {
 		return nil, err
 	}
 
 	// The visit method will track down all the wanted files within the directory
 	errs := buildifier.Visit(base.PathLoader, files, func(path string, body []byte, f *build.File) errors.MultiError {
-		formatted := build.FormatWithRewriter(rewriter, f)
+		var formatted []byte
+		var useDefaultRewriter bool
+
+		for _, fileThatShouldUseRegularFormatter := range ignoreNameOrderingPaths {
+			if fileThatShouldUseRegularFormatter == f.Path {
+				useDefaultRewriter = true
+			}
+		}
+
+		if useDefaultRewriter {
+			formatted = build.FormatWithRewriter(vars.GetDefaultRewriter(), f)
+		} else {
+			formatted = build.FormatWithRewriter(rewriter, f)
+		}
 
 		if bytes.Equal(body, formatted) {
 			outcome(path, outcomeGood, nil)
