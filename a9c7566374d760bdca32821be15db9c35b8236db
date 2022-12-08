@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3e395ae_3cdda1bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-08T22:38:39Z",
+      "side": 1,
+      "message": "Added `luci.buildbucket_notification_topic()`. PTAL, thanks!",
+      "revId": "a9c7566374d760bdca32821be15db9c35b8236db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
