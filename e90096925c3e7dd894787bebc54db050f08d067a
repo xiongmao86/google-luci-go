@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd2dec4_08991901",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-12-08T05:56:45Z",
+      "side": 1,
+      "message": "no saveRevertURL for this case?",
+      "revId": "e90096925c3e7dd894787bebc54db050f08d067a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d7b0237_8fedce8a",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-12-08T05:56:45Z",
+      "side": 1,
+      "message": "Should we comment on the abandoned revert as well?",
+      "revId": "e90096925c3e7dd894787bebc54db050f08d067a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87481578_c034c630",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-12-08T05:56:45Z",
+      "side": 1,
+      "message": "might want to change to \"an abandoned revert already exists\"",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 27
+      },
+      "revId": "e90096925c3e7dd894787bebc54db050f08d067a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
