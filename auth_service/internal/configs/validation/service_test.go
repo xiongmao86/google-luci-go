@@ -333,3 +333,64 @@ func TestSecurityConfigValidation(t *testing.T) {
 
 	})
 }
+
+func TestImportsConfigValidation(t *testing.T) {
+	t.Parallel()
+
+	ctx := context.Background()
+
+	Convey("validate imports.cfg", t, func() {
+		vctx := &validation.Context{Context: ctx}
+		path := "imports.cfg"
+		configSet := ""
+
+		Convey("Loading bad proto", func() {
+			content := []byte(` bad: "config" `)
+			So(validateImportsCfg(vctx, configSet, path, content), ShouldBeNil)
+			So(vctx.Finalize().Error(), ShouldContainSubstring, "unknown field")
+		})
+
+		Convey("Bad config structure", func() {
+			Convey("url field required in plainlist entry", func() {
+				content := []byte(`
+					plainlist {
+						group: "test-group"
+					}
+				`)
+				So(validateImportsCfg(vctx, configSet, path, content), ShouldBeNil)
+				So(vctx.Finalize().Error(), ShouldContainSubstring, "url field required")
+			})
+
+			Convey("url field required in tarball entry", func() {
+				content := []byte(`
+					tarball {
+						systems: "s1"
+					}
+				`)
+				So(validateImportsCfg(vctx, configSet, path, content), ShouldBeNil)
+				So(vctx.Finalize().Error(), ShouldContainSubstring, "url field required")
+			})
+		})
+
+		const okCfg = `
+			# Realistic config.
+			tarball_upload {
+				name: "should be ignored"
+				authorized_uploader: "example-service-account@example.com"
+				systems: "zzz"
+		  	}
+			tarball {
+				url: "https://fake_tarball"
+				groups: "ldap/new"
+				oauth_scopes: "scope"
+				authorized_uploader: "example-service-account@example.com"
+				systems: "ldap"
+			}
+			plainlist {
+				url: "example.com"
+				group: "test-group"
+			}
+		`
+
+	})
+}

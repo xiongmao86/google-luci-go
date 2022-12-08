@@ -18,8 +18,11 @@ import (
 	"context"
 	"time"
 
+	"go.chromium.org/luci/auth_service/api/configspb"
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth"
 )
 
 // Imports groups from some external tar.gz bundle or plain text list.
@@ -91,5 +94,30 @@ func GetGroupImporterConfig(ctx context.Context) (*GroupImporterConfig, error) {
 		return nil, err
 	default:
 		return nil, errors.Annotate(err, "error getting GroupImporterConfig").Err()
+	}
+}
+
+func UpdateGroupImporterConfig(ctx context.Context, groupscfg *configspb.GroupImporterConfig) error {
+	return runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
+		rootGroupImporterCfg, err := GetGroupImporterConfig(ctx)
+		if err != nil && err != datastore.ErrNoSuchEntity {
+			return err
+		}
+
+		if rootGroupImporterCfg == nil {
+			rootGroupImporterCfg = makeGroupImporterConfig()
+		}
+
+		if err := commitEntity(nil, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), false); err != nil {
+			return err
+		}
+		return nil
+	})
+}
+
+func makeGroupImporterConfig() *GroupImporterConfig {
+	return &GroupImporterConfig{
+		Kind: "GroupImporterConfig",
+		ID:   "config",
 	}
 }
