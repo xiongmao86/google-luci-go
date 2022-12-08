@@ -78,6 +78,35 @@ def _hostname(attr, val, *, default = None, required = True):
 
     return val
 
+def _backend_target(attr, val, *, default = None, required = True):
+    """Valdiates that the value is the specified backend target format required.
+    e.g. swarming://chromium-swarm
+    
+    attr: field name with this value, for error messages.
+    val: a value to validate.
+    default: a value to use if 'val' is None, ignored if required is True.
+    required: if False, allow 'val' to be None, return 'default' in this case.
+    """
+    if val == None:
+        if required:
+            fail("missing required field %r" % attr)
+        if default == None:
+            return None
+        val = default
+    
+    if type(val) != "string":
+        fail("bad %r: got %s, want string" % (attr, type(val)))
+    if not val:
+        fail("bad %r: must not be empty" % (attr,))
+    
+    invalid_keywords = ["http", "rpc"]
+    for word in invalid_keywords:
+        if word in val:
+            fail("bad %r: found invaid word: %s in value: %s", (attr, word, val))
+    if len(val.split("://")) != 2:
+        fail("bad %r: invalid format for %s", (attr, val))
+    return val
+
 def _int(attr, val, *, min = None, max = None, default = None, required = True):
     """Validates that the value is an integer and returns it.
 
@@ -476,4 +505,5 @@ validate = struct(
     str_list = _str_list,
     var_with_validator = _var_with_validator,
     vars_with_validators = _vars_with_validators,
+    backend_target = _backend_target
 )
