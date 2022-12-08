@@ -46,6 +46,30 @@
       },
       "revId": "f0a58300a7855d2889bf79c455d3bd432fe74b0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d700ced_e9aa0cc5",
+        "filename": "lucicfg/testdata/full_example.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-08T01:14:15Z",
+      "side": 1,
+      "message": "emmm, I see. `luci.buildbucket_notification_topic()` can generate buildbucket_notification_topic nodes and point to the `project` node.  In the assembling stage, lucicfg will put them in the `common_config` field. But this field isn\u0027t necessary visible to users.",
+      "parentUuid": "bd5e5e64_638a50e8",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 124
+      },
+      "revId": "f0a58300a7855d2889bf79c455d3bd432fe74b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
