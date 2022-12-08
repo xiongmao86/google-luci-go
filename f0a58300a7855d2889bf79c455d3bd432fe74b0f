@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bab9c63_c4ab29c9",
+        "filename": "lucicfg/testdata/full_example.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-08T00:53:58Z",
+      "side": 1,
+      "message": "How about just:\n\n```\nluci.project(...)\n\nluci.buildbucket_notification_topic(\n   name \u003d \"my-topic\",\n   compression \u003d \"ZLIB\",\n)\n```\n\nand let lucicfg assemble bb_common_config itself based on all defined topics (and whatever else there might be).\n\n?",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 124
+      },
+      "revId": "f0a58300a7855d2889bf79c455d3bd432fe74b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
