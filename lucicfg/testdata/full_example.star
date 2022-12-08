@@ -60,6 +60,12 @@ luci.executable(
     cmd = ["cmd"],
 )
 
+# Task Backend
+luci.task_backend(
+    target = "swarming://chromium",
+    config_json = {"key": "value"},
+)
+
 # CI bucket.
 
 luci.bucket(
@@ -465,7 +471,8 @@ luci.cq_group(
                     gerrit_host_regexp = "example.com",
                     gerrit_project_regexp = "repo",
                     path_regexp = "all/one.txt",
-                    exclude = True),
+                    exclude = True,
+                ),
             ],
             mode_allowlist = [cq.MODE_DRY_RUN, cq.MODE_QUICK_DRY_RUN],
         ),
@@ -477,7 +484,8 @@ luci.cq_group(
                     gerrit_host_regexp = "example.com",
                     gerrit_project_regexp = "repo",
                     path_regexp = "all/two.txt",
-                    exclude = True)
+                    exclude = True,
+                ),
             ],
             experiment_percentage = 50,
         ),
