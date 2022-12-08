@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0914a33f_f2257f62",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-08T23:18:53Z",
+      "side": 1,
+      "message": "L52 enqueues tasks to Python task queue. NotifyPubSubGo task should go to a Go task queue. I\u0027ll remove L52 once we convert all subscribers to Go.",
+      "parentUuid": "8aad21fa_c02d4f93",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 71
+      },
+      "revId": "0ce9681d04dc622fa0be17490a8f52f4a17f444e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed2ecd6d_c0a12166",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "850eef73_d9ad4b55",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-08T23:18:53Z",
+      "side": 1,
+      "message": "added the default case for unsupported compression.\n\n\nNote, the return value of topic.GetCompression() will never be nil (Proto generated go code handle them). if topic is nil, it return the pb.Compression_ZLIB",
+      "parentUuid": "3f03006b_983a5cae",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 55
+      },
+      "revId": "0ce9681d04dc622fa0be17490a8f52f4a17f444e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a3e3c8a_023639b9",
@@ -84,6 +132,24 @@
       "writtenOn": "2022-12-08T18:59:39Z",
       "side": 1,
       "message": "I think it\u0027d be better if we always set Compression here? So that the subscribers can know how to decompress the BuildLargeFields.",
+      "revId": "0ce9681d04dc622fa0be17490a8f52f4a17f444e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51b808c6_0d377f19",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-08T23:18:53Z",
+      "side": 1,
+      "message": "thanks for the reminder. Actually, The compression field was added into BuildsV2PubSub proto. I forgot to populate it here.",
+      "parentUuid": "2a3e3c8a_023639b9",
       "revId": "0ce9681d04dc622fa0be17490a8f52f4a17f444e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8276910f_c81e3621",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-08T23:18:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8210fadc_25efc954",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 1
+      },
+      "revId": "0ce9681d04dc622fa0be17490a8f52f4a17f444e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c46d362a_efb757f8",
@@ -124,6 +214,24 @@
       "writtenOn": "2022-12-08T18:59:39Z",
       "side": 1,
       "message": "defer topic.Stop()\n\nReference: https://pkg.go.dev/cloud.google.com/go/pubsub#Topic.Publish",
+      "revId": "0ce9681d04dc622fa0be17490a8f52f4a17f444e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46d56778_41b12116",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-08T23:18:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c46d362a_efb757f8",
       "revId": "0ce9681d04dc622fa0be17490a8f52f4a17f444e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
