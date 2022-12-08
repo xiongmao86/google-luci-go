@@ -30,6 +30,7 @@ luci.project(
             groups = ["admins"],
         ),
     ],
+    bb_common_config = buildbucket.common_config(notification_topics = [buildbucket.notification_topic(name = "my-topic")]),
 )
 
 luci.logdog(
@@ -465,7 +466,8 @@ luci.cq_group(
                     gerrit_host_regexp = "example.com",
                     gerrit_project_regexp = "repo",
                     path_regexp = "all/one.txt",
-                    exclude = True),
+                    exclude = True,
+                ),
             ],
             mode_allowlist = [cq.MODE_DRY_RUN, cq.MODE_QUICK_DRY_RUN],
         ),
@@ -477,7 +479,8 @@ luci.cq_group(
                     gerrit_host_regexp = "example.com",
                     gerrit_project_regexp = "repo",
                     path_regexp = "all/two.txt",
-                    exclude = True)
+                    exclude = True,
+                ),
             ],
             experiment_percentage = 50,
         ),
@@ -1202,6 +1205,11 @@ lucicfg.emit(
 #         value: 100
 #       }
 #     }
+#   }
+# }
+# common_config {
+#   builds_notification_topics {
+#     name: "my-topic"
 #   }
 # }
 # ===
