@@ -714,7 +714,7 @@ func mainImpl() int {
 	}
 
 	retcode = finalizeBuild(cctx, bbclientInput.bbclient, finalBuild, updateMask)
-
+	logging.Infof(cctx, "Temp logging final build status: %s", finalBuild.Status.String())
 	if retcode == 0 && subprocErr != nil {
 		errors.Walk(subprocErr, func(err error) bool {
 			exit, ok := err.(*exec.ExitError)
