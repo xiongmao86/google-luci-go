@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a30652cb_117d6806",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-08T23:55:18Z",
+      "side": 1,
+      "message": "I also don\u0027t have a strong preference on this. I think it is reasonable to just commenting on the culprit.",
+      "parentUuid": "a2231cc6_a182c986",
+      "revId": "e90096925c3e7dd894787bebc54db050f08d067a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87481578_c034c630",
         "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
         "patchSetId": 1
