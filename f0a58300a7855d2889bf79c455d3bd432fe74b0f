@@ -22,6 +22,30 @@
       },
       "revId": "f0a58300a7855d2889bf79c455d3bd432fe74b0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd5e5e64_638a50e8",
+        "filename": "lucicfg/testdata/full_example.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-08T00:59:47Z",
+      "side": 1,
+      "message": "Just in general the public lucicfg API is declarative and formulated primary in terms of high-level config entities. Each call declares an entity. How it maps to protobufs is not very important. The public lucicfg API should come first (this is what end-users work with, they don\u0027t write protos themselves).\n\nIn this case the entity is \"pubsub topic for build notifications\". It doesn\u0027t matter that it is in `common_config` proto field.",
+      "parentUuid": "5bab9c63_c4ab29c9",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 124
+      },
+      "revId": "f0a58300a7855d2889bf79c455d3bd432fe74b0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
