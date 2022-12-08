@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "928bdaea_bc064ce0",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-08T23:30:38Z",
+      "side": 1,
+      "message": "Refactored to save the revert URL separately to when attempting to comment support for the revert to be submitted (it was previously set when saving the support comment fields for the `Suspect`).",
+      "parentUuid": "8cd2dec4_08991901",
+      "revId": "e90096925c3e7dd894787bebc54db050f08d067a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d7b0237_8fedce8a",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2231cc6_a182c986",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-08T23:30:38Z",
+      "side": 1,
+      "message": "My preference is to not interact with abandoned reverts. The change was abandoned for a reason and adding to the chain of reasoning after a revert has already been abandoned may end in confusion.\n\nI don\u0027t feel strongly about this though, happy to also comment on the abandoned reverts if that makes sense in the case that a culprit has only abandoned reverts. What do you think, @nqmtuan@google.com?",
+      "parentUuid": "4d7b0237_8fedce8a",
+      "revId": "e90096925c3e7dd894787bebc54db050f08d067a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87481578_c034c630",
         "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
         "patchSetId": 1
@@ -48,6 +84,30 @@
       "writtenOn": "2022-12-08T05:56:45Z",
       "side": 1,
       "message": "might want to change to \"an abandoned revert already exists\"",
+      "range": {
+        "startLine": 213,
+        "startChar": 4,
+        "endLine": 213,
+        "endChar": 27
+      },
+      "revId": "e90096925c3e7dd894787bebc54db050f08d067a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a4a727_e6389d42",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-08T23:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87481578_c034c630",
       "range": {
         "startLine": 213,
         "startChar": 4,
