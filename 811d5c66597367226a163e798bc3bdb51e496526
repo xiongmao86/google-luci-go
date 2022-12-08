@@ -16,6 +16,24 @@
       "message": "Question, did you run the tests following the instructions in https://chromium.googlesource.com/infra/luci/luci-go/+/28b9f99dbd906a95193ec24477b0e5af64e45d41/lucicfg/README.md#making-changes-to-the-starlark-portion-of-the-code ?",
       "revId": "811d5c66597367226a163e798bc3bdb51e496526",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f06ea3_6e2dd3e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-08T18:57:38Z",
+      "side": 1,
+      "message": "yes I did",
+      "parentUuid": "de32f2c0_06e2ded1",
+      "revId": "811d5c66597367226a163e798bc3bdb51e496526",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
