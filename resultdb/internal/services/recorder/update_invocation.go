@@ -16,12 +16,14 @@ package recorder
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/span"
+	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
@@ -54,6 +56,11 @@ func validateUpdateInvocationRequest(req *pb.UpdateInvocationRequest, now time.T
 				if err := pbutil.ValidateBigQueryExport(bqExport); err != nil {
 					return errors.Annotate(err, "bigquery_export[%d]", i).Err()
 				}
+			}
+
+		case "properties":
+			if err := pbutil.ValidateProperties(req.Invocation.Properties); err != nil {
+				return errors.Annotate(err, "invocation: properties").Err()
 			}
 
 		default:
@@ -97,6 +104,14 @@ func (s *recorderServer) UpdateInvocation(ctx context.Context, in *pb.UpdateInvo
 				bqExports := in.Invocation.BigqueryExports
 				values["BigQueryExports"] = bqExports
 				ret.BigqueryExports = bqExports
+
+			case "properties":
+				if properties, err := proto.Marshal(in.Invocation.Properties); err != nil {
+					panic(fmt.Sprintf("failed to marshal Properties to bytes: %q", err))
+				} else {
+					values["Properties"] = spanutil.Compressed(properties)
+					ret.Properties = in.Invocation.Properties
+				}
 
 			default:
 				panic("impossible")
