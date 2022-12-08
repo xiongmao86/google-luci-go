@@ -173,13 +173,24 @@ func RevertHeuristicCulprit(ctx context.Context, culpritModel *model.Suspect) er
 		return err
 	}
 	activeReverts := []*gerritpb.ChangeInfo{}
+	abandonedReverts := []*gerritpb.ChangeInfo{}
 	for _, revert := range reverts {
-		if revert.Status == gerritpb.ChangeStatus_MERGED {
-			// there is a merged revert - no further action required
-			return nil
-		}
+		logging.Debugf(ctx, "Existing revert found for culprit %s~%d - revert is %s~%d",
+			culprit.Project, culprit.Number, revert.Project, revert.Number)
 
-		if revert.Status == gerritpb.ChangeStatus_NEW {
+		switch revert.Status {
+		case gerritpb.ChangeStatus_MERGED:
+			// there is a merged revert - no further action required
+			err = saveRevertURL(ctx, gerritClient, culpritModel, revert)
+			if err != nil {
+				// not critical - just log the error
+				logging.Errorf(ctx, err.Error())
+			}
+
+			return nil
+		case gerritpb.ChangeStatus_ABANDONED:
+			abandonedReverts = append(abandonedReverts, revert)
+		case gerritpb.ChangeStatus_NEW:
 			activeReverts = append(activeReverts, revert)
 		}
 	}
@@ -191,6 +202,24 @@ func RevertHeuristicCulprit(ctx context.Context, culpritModel *model.Suspect) er
 		if err != nil {
 			logging.Errorf(ctx, err.Error())
 			return err
+		}
+
+		return nil
+	}
+
+	if len(abandonedReverts) > 0 {
+		// there is an abandoned revert; add a comment to the culprit
+		err = commentReasonOnCulprit(ctx, gerritClient, culpritModel, culprit,
+			"a revert already exists")
+		if err != nil {
+			logging.Errorf(ctx, err.Error())
+			return err
+		}
+
+		err = saveRevertURL(ctx, gerritClient, culpritModel, abandonedReverts[0])
+		if err != nil {
+			// not critical - just log the error
+			logging.Errorf(ctx, err.Error())
 		}
 
 		return nil
@@ -500,4 +529,27 @@ func sendRevertForReview(ctx context.Context, gerritClient *gerrit.Client,
 	_, err = gerritClient.SendForReview(ctx, revert, message,
 		reviewerEmails, ccEmails)
 	return err
+}
+
+// saveRevertURL updates the revert URL for the given Suspect
+func saveRevertURL(ctx context.Context, gerritClient *gerrit.Client,
+	culpritModel *model.Suspect, revert *gerritpb.ChangeInfo) error {
+	err := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		e := datastore.Get(ctx, culpritModel)
+		if e != nil {
+			return e
+		}
+		// set the revert CL URL
+		culpritModel.RevertURL = fmt.Sprintf("https://%s/c/%s/+/%d",
+			gerritClient.Host(ctx), revert.Project, revert.Number)
+		return datastore.Put(ctx, culpritModel)
+	}, nil)
+
+	if err != nil {
+		err = errors.Annotate(err,
+			"couldn't update suspect details for culprit with existing revert").Err()
+		return err
+	}
+
+	return nil
 }
