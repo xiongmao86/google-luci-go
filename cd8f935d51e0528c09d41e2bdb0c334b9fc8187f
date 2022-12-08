@@ -51,6 +51,24 @@
       "parentUuid": "eb06034e_d5fde044",
       "revId": "cd8f935d51e0528c09d41e2bdb0c334b9fc8187f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc54223_0dbe40e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-08T04:55:03Z",
+      "side": 1,
+      "message": "The output is a Gittiles commit (as opposed to gerrit changelist), the hostname of which is currently not interpreted by LUCI Analysis.\nHowever, I agree that validating the gittiles commit hostnames on both the input + output would be a good thing. I don\u0027t have the cycles right now to invest into upgrading buildbucket\u0027s validation strategy generally but the PGV approach sounds good to me too.",
+      "parentUuid": "90394b08_3d6e354e",
+      "revId": "cd8f935d51e0528c09d41e2bdb0c334b9fc8187f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
