@@ -34,7 +34,9 @@ import (
 	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg/prjcfgtest"
+	"go.chromium.org/luci/cv/internal/configs/srvcfg"
 	"go.chromium.org/luci/cv/internal/cvtesting"
+	listenerpb "go.chromium.org/luci/cv/settings/listener"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -53,6 +55,9 @@ func TestGobMapUpdateAndLookup(t *testing.T) {
 	// First set up an example project with two config groups to show basic
 	// regular usage; there is a "main" group which matches a main ref, and
 	// another fallback group that matches many other refs, but not all.
+	if err := srvcfg.SetTestListenerConfig(ctx, &listenerpb.Settings{}, nil); err != nil {
+		panic(err)
+	}
 	prjcfgtest.Create(ctx, "chromium", &cfgpb.Config{
 		ConfigGroups: []*cfgpb.ConfigGroup{
 			{
