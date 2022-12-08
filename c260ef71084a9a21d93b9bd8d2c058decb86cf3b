@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c37550e0_581048d5",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-08T00:48:29Z",
+      "side": 1,
+      "message": "make sense. If there are no buckets, the common_config is pointless. The cr-buildbucket.cfg shouldn\u0027t be generated.",
+      "parentUuid": "2003e29c_aec7086b",
+      "range": {
+        "startLine": 322,
+        "startChar": 19,
+        "endLine": 322,
+        "endChar": 40
+      },
+      "revId": "c260ef71084a9a21d93b9bd8d2c058decb86cf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5f24c12_d188babf",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-07T19:07:54Z",
       "side": 1,
       "message": "can we run validate.type on topics in a loop?",
+      "range": {
+        "startLine": 73,
+        "startChar": 7,
+        "endLine": 73,
+        "endChar": 78
+      },
+      "revId": "c260ef71084a9a21d93b9bd8d2c058decb86cf3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed2ab95_f48febc7",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/buildbucket.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-08T00:48:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5f24c12_d188babf",
       "range": {
         "startLine": 73,
         "startChar": 7,
