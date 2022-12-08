@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed2ecd6d_c0a12166",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-08T15:49:17Z",
+      "side": 1,
+      "message": "shouldn\u0027t there be a default case then? if `topic.GetCompression()` is nil, then `compressed` doesn\u0027t get populated.",
+      "range": {
+        "startLine": 112,
+        "startChar": 4,
+        "endLine": 112,
+        "endChar": 55
+      },
+      "revId": "0ce9681d04dc622fa0be17490a8f52f4a17f444e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8210fadc_25efc954",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-08T15:49:17Z",
+      "side": 1,
+      "message": "nit: the else isn\u0027t needed. You can just return after the if statement.",
+      "range": {
+        "startLine": 134,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 1
+      },
+      "revId": "0ce9681d04dc622fa0be17490a8f52f4a17f444e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
