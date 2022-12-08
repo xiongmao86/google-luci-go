@@ -70,6 +70,30 @@
       },
       "revId": "b55a44dd13f1a92db138cdb0e4f5474408513a59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f9706aa_411e6f60",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 640,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-08T17:12:24Z",
+      "side": 0,
+      "message": "(but more generally, this is one of the experiments we need to go through and clean up... actually I\u0027ll make the omit py2 experiment imply this here)",
+      "parentUuid": "6085f398_cbaaa31d",
+      "range": {
+        "startLine": 640,
+        "startChar": 81,
+        "endLine": 640,
+        "endChar": 105
+      },
+      "revId": "b55a44dd13f1a92db138cdb0e4f5474408513a59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
