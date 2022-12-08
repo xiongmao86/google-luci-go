@@ -16,6 +16,40 @@
       "message": "Added `luci.buildbucket_notification_topic()`. PTAL, thanks!",
       "revId": "a9c7566374d760bdca32821be15db9c35b8236db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ea5b86_1f11b95c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-08T23:39:35Z",
+      "side": 1,
+      "message": "LGTM.\n\nBut please wait for Vadim\u0027s review.",
+      "revId": "a9c7566374d760bdca32821be15db9c35b8236db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea7d1600_ad54a090",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-08T23:39:35Z",
+      "side": 1,
+      "message": "Nit: was this empty line added intentionally?",
+      "revId": "a9c7566374d760bdca32821be15db9c35b8236db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
