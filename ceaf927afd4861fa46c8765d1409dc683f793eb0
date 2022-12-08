@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6a37011_1a45104a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-08T02:10:25Z",
+      "side": 1,
+      "message": "vadim fyi",
+      "revId": "ceaf927afd4861fa46c8765d1409dc683f793eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b4ba9a_78f46444",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-08T02:10:25Z",
+      "side": 1,
+      "message": "this now seems incongruous with passing rewriter? I would instead expect two separate calls to Lint; one with the fancy rewriter, and one with the normal rewriter?",
+      "range": {
+        "startLine": 96,
+        "startChar": 125,
+        "endLine": 96,
+        "endChar": 126
+      },
+      "revId": "ceaf927afd4861fa46c8765d1409dc683f793eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c3b523_5ba04f96",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-08T02:10:25Z",
+      "side": 1,
+      "message": "This still needs its own docstring.",
+      "revId": "ceaf927afd4861fa46c8765d1409dc683f793eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fd6dd6e_0f6a4917",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-08T02:10:25Z",
+      "side": 1,
+      "message": "can this change to instead return a rewrite function which takes the target file path and returns the correct rewriter?",
+      "revId": "ceaf927afd4861fa46c8765d1409dc683f793eb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
