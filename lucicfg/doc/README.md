@@ -2656,6 +2656,32 @@ the bucket declaration. In particular useful in functions. For example:
 
 
 
+### luci.buildbucket_notification_topic {#luci.buildbucket-notification-topic}
+
+```python
+luci.buildbucket_notification_topic(name = None, compression = None)
+```
+
+
+
+Define a buildbucket notification topic.
+
+This topic will be added into the project level config in cr-buildbucket.cfg
+and Buildbucket will publish a notification to this topic everytime when a
+build status changes.
+
+#### Arguments {#luci.buildbucket-notification-topic-args}
+
+* **name**: a full topic name. e.g. 'projects/my-cloud-project/topics/my-topic'
+* **compression**: specify a compression method. The default is "ZLIB".
+
+
+#### Returns  {#luci.buildbucket-notification-topic-returns}
+
+The graph keyset which has the added notification topic key.
+
+
+
 
 
 ## ACLs
