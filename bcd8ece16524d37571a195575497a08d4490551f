@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82698ea4_572dce7d",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-12-09T20:53:33Z",
+      "side": 1,
+      "message": "My mistake, Fixed",
+      "parentUuid": "1fa8ffe3_11e37c6b",
+      "range": {
+        "startLine": 124,
+        "startChar": 10,
+        "endLine": 124,
+        "endChar": 40
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "262d2d2f_4edc8bf0",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f3b7aed_77600a93",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-12-09T20:53:33Z",
+      "side": 1,
+      "message": "This function should only intake a direct prospective path to . lucicfgfmtrc file. Where did you see it used as a dir? I might have missed something.",
+      "parentUuid": "262d2d2f_4edc8bf0",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 63
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "022c4a1b_26e0a4d6",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 6
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-09T19:12:46Z",
       "side": 1,
       "message": "There\u0027s no need to initialize this since it\u0027s either going to be immediately returned or not actually used, you can just do `return vars.GetDefaultRewriter(), nil` in the if block",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 42
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1d31ee_47c4fe76",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-12-09T20:53:33Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "022c4a1b_26e0a4d6",
       "range": {
         "startLine": 154,
         "startChar": 2,
@@ -188,6 +260,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5183ec0a_b0140693",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-12-09T20:53:33Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "7b3b2110_53440b17",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7deeca84_5a5c6a8e",
@@ -201,6 +297,30 @@
       "writtenOn": "2022-12-09T19:12:46Z",
       "side": 1,
       "message": "It\u0027s better to use the path library for doing file path manipulation: filepath.Join(filepath.Dir(luciConfigPath), path)",
+      "range": {
+        "startLine": 176,
+        "startChar": 10,
+        "endLine": 176,
+        "endChar": 69
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d9120d6_073fdb94",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-12-09T20:53:33Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "7deeca84_5a5c6a8e",
       "range": {
         "startLine": 176,
         "startChar": 10,
@@ -234,6 +354,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83daf6b_9a208f76",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-12-09T20:53:33Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "79206f65_67093ef5",
+      "range": {
+        "startLine": 181,
+        "startChar": 35,
+        "endLine": 181,
+        "endChar": 87
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f587c98_06959d84",
@@ -247,6 +391,30 @@
       "writtenOn": "2022-12-09T19:12:46Z",
       "side": 1,
       "message": "The path returned by GetCommonAncestor is absolute, so this is unnecessary",
+      "range": {
+        "startLine": 187,
+        "startChar": 3,
+        "endLine": 187,
+        "endChar": 43
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98746bb9_4b040862",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-12-09T20:53:33Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "8f587c98_06959d84",
       "range": {
         "startLine": 187,
         "startChar": 3,
