@@ -34,6 +34,24 @@
       "parentUuid": "8696990d_a5553569",
       "revId": "3e276ce4d1c80cb573df483e56de302a19bdb285",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "176ac39b_7e739bb8",
+        "filename": "bisection/server/gofindit_server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-09T03:38:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "381a8503_2becfcaa",
+      "revId": "3e276ce4d1c80cb573df483e56de302a19bdb285",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
