@@ -18,8 +18,11 @@ import (
 	"context"
 	"time"
 
+	"go.chromium.org/luci/auth_service/api/configspb"
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth"
 )
 
 // Imports groups from some external tar.gz bundle or plain text list.
@@ -73,6 +76,13 @@ type GroupImporterConfig struct {
 	ModifiedTS time.Time `gae:"modified_ts"`
 }
 
+func makeGroupImporterConfig() *GroupImporterConfig {
+	return &GroupImporterConfig{
+		Kind: "GroupImporterConfig",
+		ID:   "config",
+	}
+}
+
 // GetGroupImporterConfig fetches the GroupImporterConfig entity from the datastore.
 //
 //	Returns GroupImporterConfig entity if present.
@@ -92,4 +102,24 @@ func GetGroupImporterConfig(ctx context.Context) (*GroupImporterConfig, error) {
 	default:
 		return nil, errors.Annotate(err, "error getting GroupImporterConfig").Err()
 	}
+}
+
+// UpdateGroupImporterConfig updates the GroupImporterConfig entity in datastore. If entity
+// is not present it will create a GroupImporterConfig entity.
+func UpdateGroupImporterConfig(ctx context.Context, groupscfg *configspb.GroupImporterConfig) error {
+	return runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
+		rootGroupImporterCfg, err := GetGroupImporterConfig(ctx)
+		if err != nil && err != datastore.ErrNoSuchEntity {
+			return err
+		}
+
+		if rootGroupImporterCfg == nil {
+			rootGroupImporterCfg = makeGroupImporterConfig()
+		}
+
+		if err := commitEntity(rootGroupImporterCfg, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), false); err != nil {
+			return err
+		}
+		return nil
+	})
 }
