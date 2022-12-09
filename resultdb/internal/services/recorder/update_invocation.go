@@ -56,6 +56,11 @@ func validateUpdateInvocationRequest(req *pb.UpdateInvocationRequest, now time.T
 				}
 			}
 
+		case "properties":
+			if err := pbutil.ValidateProperties(req.Invocation.Properties); err != nil {
+				return errors.Annotate(err, "invocation: properties").Err()
+			}
+
 		default:
 			return errors.Reason("update_mask: unsupported path %q", path).Err()
 		}
@@ -97,6 +102,10 @@ func (s *recorderServer) UpdateInvocation(ctx context.Context, in *pb.UpdateInvo
 				bqExports := in.Invocation.BigqueryExports
 				values["BigQueryExports"] = bqExports
 				ret.BigqueryExports = bqExports
+
+			case "properties":
+				values["Properties"] = spanutil.Compressed(pbutil.MustMarshal(in.Invocation.Properties))
+				ret.Properties = in.Invocation.Properties
 
 			default:
 				panic("impossible")
