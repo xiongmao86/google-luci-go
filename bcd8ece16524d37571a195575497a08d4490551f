@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fa8ffe3_11e37c6b",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-12-09T19:12:46Z",
+      "side": 1,
+      "message": "Why is the function returning non-nil LucicfgFmtConfig when returning non-nil errors?",
+      "range": {
+        "startLine": 124,
+        "startChar": 10,
+        "endLine": 124,
+        "endChar": 40
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "262d2d2f_4edc8bf0",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-12-09T19:12:46Z",
+      "side": 1,
+      "message": "There\u0027s no actual description of what luciConfigPath is here and it\u0027s a pretty awkward interface that it is sometimes just a directory and sometimes it\u0027s a path to the .lucicfgfmtrc file and you need to pass needToFixPath as true. That also seems like it\u0027s just going to error on a directory because when LoadLucicfgFmtConfig attempts to read a directory, it\u0027s not going to have a NotExist error.\n\nThe interface would be better if it was consistent in taking either a directory or the prospective path to the .lucicfgfmtrc file.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 63
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022c4a1b_26e0a4d6",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-12-09T19:12:46Z",
+      "side": 1,
+      "message": "There\u0027s no need to initialize this since it\u0027s either going to be immediately returned or not actually used, you can just do `return vars.GetDefaultRewriter(), nil` in the if block",
+      "range": {
+        "startLine": 154,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 42
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b3b2110_53440b17",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-12-09T19:12:46Z",
+      "side": 1,
+      "message": "There\u0027s no need to intiialize rewriter or check the length of IgnoreArgumentOrderingDirectory, the rewriter can be computed after the loop since if an ignore path was matched it will already have returned a default rewriter. If the length of IgnoreArgumentOrderingDirectory is 0, then the loop just ends with 0 iterations:\n\n```\nfor _, ignorePath :\u003d range luci.IgnoreArgumentOrderingDirectory {\n   ...\n}\nrewturn rewriterFromConfig(convertOrderingToTable(luci.ArgumentNameOrdering)), nil\n```",
+      "range": {
+        "startLine": 161,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 53
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7deeca84_5a5c6a8e",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-12-09T19:12:46Z",
+      "side": 1,
+      "message": "It\u0027s better to use the path library for doing file path manipulation: filepath.Join(filepath.Dir(luciConfigPath), path)",
+      "range": {
+        "startLine": 176,
+        "startChar": 10,
+        "endLine": 176,
+        "endChar": 69
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79206f65_67093ef5",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-12-09T19:12:46Z",
+      "side": 1,
+      "message": "filepath.Dir(luciConfigPath)",
+      "range": {
+        "startLine": 181,
+        "startChar": 35,
+        "endLine": 181,
+        "endChar": 87
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f587c98_06959d84",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-12-09T19:12:46Z",
+      "side": 1,
+      "message": "The path returned by GetCommonAncestor is absolute, so this is unnecessary",
+      "range": {
+        "startLine": 187,
+        "startChar": 3,
+        "endLine": 187,
+        "endChar": 43
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84a32944_132b0ccd",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-12-09T19:12:46Z",
+      "side": 1,
+      "message": "If luciConfigPath is made absolute at the beginning of the function, then it won\u0027t be necessary to make this absolute because it will already be absolute when initialized.",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 4
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d4ba7c_1c6e07dc",
+        "filename": "lucicfg/cli/cmds/fmt/fmt.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-12-09T19:12:46Z",
+      "side": 1,
+      "message": "Why is this being declare ahead of time instead of just using :\u003d like previously?",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 22
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
