@@ -39,6 +39,30 @@
       },
       "revId": "1479e9bb6f690c819d8a631cbf1fdc7cfbef58e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f2b1c3f_cf2f9648",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/buildbucket_notification_topic.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-09T22:49:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e962c808_beb0cf06",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 80
+      },
+      "revId": "1479e9bb6f690c819d8a631cbf1fdc7cfbef58e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
