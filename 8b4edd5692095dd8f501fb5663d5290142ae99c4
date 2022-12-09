@@ -22,6 +22,30 @@
       },
       "revId": "8b4edd5692095dd8f501fb5663d5290142ae99c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d56cfaf3_20474551",
+        "filename": "swarming/server/botsrv/botsrv.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-09T20:10:23Z",
+      "side": 1,
+      "message": "This code only checks PollState, but not other credentials reported by the bot (GCE VM identity tokens, LUCI machine tokens, OAuth tokens, etc). This is done in follow up CLs.",
+      "parentUuid": "d55034c6_d33481a5",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 55
+      },
+      "revId": "8b4edd5692095dd8f501fb5663d5290142ae99c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
