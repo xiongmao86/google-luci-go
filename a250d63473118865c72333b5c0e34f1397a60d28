@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "799c8cba_b26cf77c",
+        "filename": "resultdb/proto/bq/common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-09T05:50:34Z",
+      "side": 1,
+      "message": "Hi @vadimsh@google.com, could you confirm if this will work?\n\nFor running the bigquery table migrations, do I just need to run the command for every BQ export table?",
+      "range": {
+        "startLine": 36,
+        "startChar": 40,
+        "endLine": 36,
+        "endChar": 77
+      },
+      "revId": "a250d63473118865c72333b5c0e34f1397a60d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
