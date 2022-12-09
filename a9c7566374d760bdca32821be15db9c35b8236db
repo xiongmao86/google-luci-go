@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85780144_58dee329",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-09T01:48:55Z",
+      "side": 1,
+      "message": "uh, no.. by accident.",
+      "parentUuid": "ea7d1600_ad54a090",
+      "revId": "a9c7566374d760bdca32821be15db9c35b8236db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d1fb573_7670ab4d",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0026ba_ea9adb57",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-09T01:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d1fb573_7670ab4d",
+      "range": {
+        "startLine": 337,
+        "startChar": 4,
+        "endLine": 339,
+        "endChar": 114
+      },
+      "revId": "a9c7566374d760bdca32821be15db9c35b8236db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef05ad2d_2b35ca68",
@@ -88,6 +130,30 @@
       "writtenOn": "2022-12-09T00:11:16Z",
       "side": 1,
       "message": "nit: `if topics:`",
+      "range": {
+        "startLine": 340,
+        "startChar": 4,
+        "endLine": 340,
+        "endChar": 23
+      },
+      "revId": "a9c7566374d760bdca32821be15db9c35b8236db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fed334d_7dc200d0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-09T01:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef05ad2d_2b35ca68",
       "range": {
         "startLine": 340,
         "startChar": 4,
@@ -167,6 +233,78 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da266a9_6625789d",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/buildbucket_notification_topic.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-09T01:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b0ae260_09ef54f3",
+      "range": {
+        "startLine": 37,
+        "startChar": 62,
+        "endLine": 37,
+        "endChar": 71
+      },
+      "revId": "a9c7566374d760bdca32821be15db9c35b8236db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb17433_f648d0a1",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/buildbucket_notification_topic.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-09T01:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c6593b7_7ff72cd8",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 8
+      },
+      "revId": "a9c7566374d760bdca32821be15db9c35b8236db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a41876_417e7b52",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/buildbucket_notification_topic.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-09T01:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2f42e7b_2c22f8a8",
+      "range": {
+        "startLine": 37,
+        "startChar": 25,
+        "endLine": 37,
+        "endChar": 61
+      },
+      "revId": "a9c7566374d760bdca32821be15db9c35b8236db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fdecc30_e56cbbeb",
@@ -180,6 +318,24 @@
       "writtenOn": "2022-12-09T00:11:16Z",
       "side": 1,
       "message": "It would be nice to link to docs or code that describe the format of the notification.",
+      "revId": "a9c7566374d760bdca32821be15db9c35b8236db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a791769_4fdfd87f",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/buildbucket_notification_topic.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-09T01:48:55Z",
+      "side": 1,
+      "message": "Added the related doc.",
+      "parentUuid": "6fdecc30_e56cbbeb",
       "revId": "a9c7566374d760bdca32821be15db9c35b8236db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -207,6 +363,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4490c0cd_f0f4af67",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/buildbucket_notification_topic.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-09T01:48:55Z",
+      "side": 1,
+      "message": "I was thinking the `lucicfg valdiate ...` will validate the whole stuff. Yeah, It can also have a basic format validation here.",
+      "parentUuid": "045bebb5_683c4aa9",
+      "range": {
+        "startLine": 42,
+        "startChar": 36,
+        "endLine": 42,
+        "endChar": 80
+      },
+      "revId": "a9c7566374d760bdca32821be15db9c35b8236db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01bc3ea3_4b04b63a",
@@ -220,6 +400,30 @@
       "writtenOn": "2022-12-09T00:11:16Z",
       "side": 1,
       "message": "nit: del, this is implicit for all rules, and it shows up in public documentation, where it looks confusing for end-users.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 65
+      },
+      "revId": "a9c7566374d760bdca32821be15db9c35b8236db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba4934d1_817ae484",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/buildbucket_notification_topic.star",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-09T01:48:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01bc3ea3_4b04b63a",
       "range": {
         "startLine": 44,
         "startChar": 0,
