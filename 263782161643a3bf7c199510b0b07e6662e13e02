@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "391c3eb0_4bb1f2eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2022-12-09T20:55:30Z",
+      "side": 1,
+      "message": "LGTM - but I am very new to golang!",
+      "revId": "263782161643a3bf7c199510b0b07e6662e13e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97f57511_403e7fe0",
@@ -43,6 +60,29 @@
         "startChar": 16,
         "endLine": 42,
         "endChar": 22
+      },
+      "revId": "263782161643a3bf7c199510b0b07e6662e13e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4066d7dd_bbdeb5b9",
+        "filename": "server/auth/openid/gcevm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2022-12-09T20:55:30Z",
+      "side": 1,
+      "message": "This might be my ignorance of golang but it seems like the method is actually returning three nils instead of two?",
+      "range": {
+        "startLine": 85,
+        "startChar": 7,
+        "endLine": 85,
+        "endChar": 17
       },
       "revId": "263782161643a3bf7c199510b0b07e6662e13e02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
