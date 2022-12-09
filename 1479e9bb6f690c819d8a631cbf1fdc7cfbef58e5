@@ -16,6 +16,29 @@
       "message": "@vadimsh@chromium.org addressed your comments. PTAL, thanks!",
       "revId": "1479e9bb6f690c819d8a631cbf1fdc7cfbef58e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e962c808_beb0cf06",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/buildbucket_notification_topic.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-09T22:11:27Z",
+      "side": 1,
+      "message": "nit:\n\n```\n  name: a full topic name. e.g. `projects/my-cloud-project/topics/my-topic`. \n    Required.\n```\n\nEnding it with \"Required\" is a signal for the doc generator to mark the argument as required in the doc (it will remove this `\u003d None` https://screenshot.googleplex.com/BRJTDt24LhxsmPE)",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 80
+      },
+      "revId": "1479e9bb6f690c819d8a631cbf1fdc7cfbef58e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
