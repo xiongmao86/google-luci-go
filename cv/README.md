@@ -6,12 +6,6 @@ CQDaemon, while providing the same or better functionality.
 CV is already responsible for starting and completing the Runs, which includes
 CL Submission.
 
-As of August 2021, CV work group is working on second milestone moving the
-remaining functionalities off CQDaemon and onto CV (tracking bug
-https://crbug.com/1225047).
-
-TODO(crbug.com/1225047): update this doc.
-
 ## What's here?
 
  - [api](./api): Protobuf files specifying the public API of CV,
