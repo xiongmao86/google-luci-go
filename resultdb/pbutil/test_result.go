@@ -23,7 +23,9 @@ import (
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
+	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/durationpb"
+	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/errors"
@@ -35,6 +37,7 @@ const (
 	resultIDPattern           = `[a-z0-9\-_.]{1,32}`
 	maxLenSummaryHTML         = 4 * 1024
 	maxLenPrimaryErrorMessage = 1024
+	MaxSizeProperties         = 4 * 1024
 	// clockSkew is the maxmium amount of time that clocks could have been out of sync for.
 	clockSkew = 10 * time.Minute
 )
@@ -128,6 +131,7 @@ func ValidateTestResult(now time.Time, msg *pb.TestResult) (err error) {
 	case ec.isErr(ValidateStringPairs(msg.Tags), "tags"):
 	case msg.TestMetadata != nil && ec.isErr(ValidateTestMetadata(msg.TestMetadata), "test_metadata"):
 	case msg.FailureReason != nil && ec.isErr(ValidateFailureReason(msg.FailureReason), "failure_reason"):
+	case msg.Properties != nil && ec.isErr(ValidateProperties(msg.Properties), "properties"):
 	}
 	return err
 }
@@ -197,6 +201,18 @@ func validateFileName(name string) error {
 func ValidateFailureReason(fr *pb.FailureReason) error {
 	if len(fr.PrimaryErrorMessage) > maxLenPrimaryErrorMessage {
 		return errors.Reason("primary_error_message exceeds the maximum size of %d bytes", maxLenPrimaryErrorMessage).Err()
+	}
+	return nil
+}
+
+// ValidateProperties returns a non-nil error if properties is invalid.
+func ValidateProperties(properties *structpb.Struct) error {
+	propertiesBytes, err := proto.Marshal(properties)
+	if err != nil {
+		return errors.Reason("failed to marshal").Err()
+	}
+	if len(propertiesBytes) > MaxSizeProperties {
+		return errors.Reason("exceeds the maximum size of %d bytes", MaxSizeProperties).Err()
 	}
 	return nil
 }

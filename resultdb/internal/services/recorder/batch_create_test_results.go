@@ -197,6 +197,13 @@ func insertTestResult(ctx context.Context, invID invocations.ID, requestID strin
 			row["FailureReason"] = spanutil.Compressed(fr)
 		}
 	}
+	if ret.Properties != nil {
+		if properties, err := proto.Marshal(ret.Properties); err != nil {
+			panic(fmt.Sprintf("failed to marshal Properties to bytes: %q", err))
+		} else {
+			row["Properties"] = spanutil.Compressed(properties)
+		}
+	}
 	mutation := spanner.InsertOrUpdateMap("TestResults", spanutil.ToSpannerMap(row))
 	return ret, mutation
 }
