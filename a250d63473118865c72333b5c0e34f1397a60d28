@@ -22,6 +22,30 @@
       },
       "revId": "a250d63473118865c72333b5c0e34f1397a60d28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "649705c4_480976eb",
+        "filename": "resultdb/proto/bq/common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-09T18:20:02Z",
+      "side": 1,
+      "message": "\u003e Hi @vadimsh@google.com, could you confirm if this will work?\n\u003e \n\nI\u0027m not sure, it wasn\u0027t tested. It will probably work for defining the schema, but the upload itself may fail. Please test on dev first.\n\n\u003e For running the bigquery table migrations, do I just need to run the command for every BQ export table?\n\nThere\u0027s usually a script like https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/tokenserver/push_bq_schema.sh that encodes all the parameters. I can\u0027t find it for ResultDB though. \n\nRunning bqschemaupdater will show a diff of what it wants to do. Verify it just adds new columns and doesn\u0027t change anything else.",
+      "parentUuid": "799c8cba_b26cf77c",
+      "range": {
+        "startLine": 36,
+        "startChar": 40,
+        "endLine": 36,
+        "endChar": 77
+      },
+      "revId": "a250d63473118865c72333b5c0e34f1397a60d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
