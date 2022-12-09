@@ -47,7 +47,7 @@ describe('Test AnalysisTableRow component', () => {
 
     // Check the start time is displayed
     const startTimeFormat = new RegExp(
-      '^\\d{2}:[0-5]\\d:[0-5]\\d [A-Z][a-z]{2}, [A-Z][a-z]{2} [0-3]\\d \\d{4} [A-Z]+\\+\\d{2}$'
+      '^\\d{2}:[0-5]\\d:[0-5]\\d [A-Z][a-z]{2}, [A-Z][a-z]{2} [0-3]\\d \\d{4} [A-Z]+((\\+|\\-)\\d{2})*$'
     );
     expect(screen.queryAllByText(startTimeFormat)).toHaveLength(1);
 
