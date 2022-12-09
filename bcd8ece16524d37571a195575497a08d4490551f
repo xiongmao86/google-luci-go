@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "725e67d6_35c11ef8",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-12-09T21:03:07Z",
+      "side": 1,
+      "message": "The needToFixPath flag is for validate because that one doesn\u0027t have the relative path of luciConfigPath attached to it.",
+      "parentUuid": "7f3b7aed_77600a93",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 63
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "022c4a1b_26e0a4d6",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 6
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "Or we could just change the config now to map directories to rules? Since we have the factory function now, this would be pretty straightforward.",
       "parentUuid": "8722f14a_99970652",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 3
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d866e7_153aa4fc",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-12-09T21:03:07Z",
+      "side": 1,
+      "message": "Either works imo, we don\u0027t have multiple directories that map to different rules at the moment so this function won\u0027t be used. If you think it\u0027ll be useful in the future I say we go for it?",
+      "parentUuid": "4d1a1b51_2225e804",
       "range": {
         "startLine": 157,
         "startChar": 0,
