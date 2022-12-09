@@ -72,6 +72,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e12bba97_960911d2",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-12-09T19:39:12Z",
+      "side": 1,
+      "message": "I think this should only be returning a default rewriter if there isn\u0027t a .lucicfgfmtrc. If one is present but doesn\u0027t specify an argument name ordering, it will just get the default callsort behavior: entirely alphabetical.",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 3
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b3b2110_53440b17",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 6
