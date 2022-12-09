@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c6412a_279e0380",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-09T04:05:44Z",
+      "side": 1,
+      "message": "nit: unindent the normal flow (by dropping the else) in this case and the cases above.\ngo/go-style/decisions#indent-error-flow",
+      "revId": "fafe946ccc15d4b48acebd9dff8b243dce5fdca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "070b78f2_361a8ace",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-09T04:05:44Z",
+      "side": 1,
+      "message": "nit/optional: change to \"invocation: bigquery_exports[%d]\" for consistency (note the \"invocation: \" and the \"s\" after exports)?",
+      "range": {
+        "startLine": 57,
+        "startChar": 34,
+        "endLine": 57,
+        "endChar": 49
+      },
+      "revId": "fafe946ccc15d4b48acebd9dff8b243dce5fdca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd62492d_80be2140",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-09T04:05:44Z",
+      "side": 1,
+      "message": "nit: prefer to only indent the error path, drop the else statement\ngo/go-style/decisions#indent-error-flow",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 12
+      },
+      "revId": "fafe946ccc15d4b48acebd9dff8b243dce5fdca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
