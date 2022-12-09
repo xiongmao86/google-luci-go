@@ -19,11 +19,15 @@ import (
 	"regexp"
 	"time"
 
+	"github.com/golang/protobuf/proto"
+	structpb "github.com/golang/protobuf/ptypes/struct"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/errors"
 )
+
+const MaxSizeProperties = 4 * 1024
 
 var requestIDRe = regexp.MustCompile(`^[[:ascii:]]{0,36}$`)
 
@@ -104,4 +108,12 @@ func MustDuration(du *durationpb.Duration) time.Duration {
 	}
 	d := du.AsDuration()
 	return d
+}
+
+// ValidateProperties returns a non-nil error if properties is invalid.
+func ValidateProperties(properties *structpb.Struct) error {
+	if proto.Size(properties) > MaxSizeProperties {
+		return errors.Reason("exceeds the maximum size of %d bytes", MaxSizeProperties).Err()
+	}
+	return nil
 }
