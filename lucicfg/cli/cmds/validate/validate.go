@@ -220,12 +220,6 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 		return nil, err
 	}
 
-	// Initialize and return
-	rewriter, err := base.LoadRewriterFromConfig(filepath.Join(entryPath, base.ConfigName))
-	if err != nil {
-		return nil, err
-	}
-
 	// Apply local linters and validate outputs via LUCI Config RPC. This silently
 	// skips configs not belonging to any config sets.
 	result.LinterFindings, result.Validation, err = base.Validate(ctx, base.ValidateParams{
@@ -234,6 +228,6 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 		Output:        output,
 		Meta:          meta,
 		ConfigService: vr.ConfigService,
-	}, rewriter)
+	}, base.GetRewriterFunc(filepath.Join(entryPath, base.ConfigName), true))
 	return result, err
 }
