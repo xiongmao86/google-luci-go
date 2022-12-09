@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13fd5a2_bcee4e54",
+        "filename": "resultdb/internal/services/recorder/batch_create_test_results.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-09T04:32:08Z",
+      "side": 1,
+      "message": "Added a utility function pbutil.MustMarshal to simplify this.",
+      "parentUuid": "e9c6412a_279e0380",
+      "revId": "fafe946ccc15d4b48acebd9dff8b243dce5fdca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "070b78f2_361a8ace",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1176548b_3185f574",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-09T04:32:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "070b78f2_361a8ace",
+      "range": {
+        "startLine": 57,
+        "startChar": 34,
+        "endLine": 57,
+        "endChar": 49
+      },
+      "revId": "fafe946ccc15d4b48acebd9dff8b243dce5fdca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd62492d_80be2140",
@@ -54,6 +96,30 @@
       "writtenOn": "2022-12-09T04:05:44Z",
       "side": 1,
       "message": "nit: prefer to only indent the error path, drop the else statement\ngo/go-style/decisions#indent-error-flow",
+      "range": {
+        "startLine": 111,
+        "startChar": 6,
+        "endLine": 111,
+        "endChar": 12
+      },
+      "revId": "fafe946ccc15d4b48acebd9dff8b243dce5fdca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65145819_0e38875f",
+        "filename": "resultdb/internal/services/recorder/update_invocation.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-09T04:32:08Z",
+      "side": 1,
+      "message": "Added a utility function pbutil.MustMarshal to simplify this.",
+      "parentUuid": "dd62492d_80be2140",
       "range": {
         "startLine": 111,
         "startChar": 6,
