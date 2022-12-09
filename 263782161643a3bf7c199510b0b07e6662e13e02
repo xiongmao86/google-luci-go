@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23fa486e_9ffbfa8c",
+        "filename": "server/auth/openid/gcevm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-09T20:55:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97f57511_403e7fe0",
+      "range": {
+        "startLine": 42,
+        "startChar": 16,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "263782161643a3bf7c199510b0b07e6662e13e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56cd9493_5bbcba17",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-09T20:45:21Z",
       "side": 1,
       "message": "general nit: You could have `auth.SkipMethod()` which returns `nil, nil, nil`, which might make this interface/comment/docstring a bit sturdier.",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 22
+      },
+      "revId": "263782161643a3bf7c199510b0b07e6662e13e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b24dcb6_3a9a3665",
+        "filename": "server/auth/openid/gcevm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-09T20:55:13Z",
+      "side": 1,
+      "message": "Maybe when I\u0027ll be refactoring this not to depend on *http.Request.",
+      "parentUuid": "56cd9493_5bbcba17",
       "range": {
         "startLine": 90,
         "startChar": 9,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c7101d_f1fe1eb2",
+        "filename": "server/auth/openid/gcevm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-09T20:55:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4e0e8e84_6483ea30",
+      "range": {
+        "startLine": 99,
+        "startChar": 10,
+        "endLine": 99,
+        "endChar": 23
+      },
+      "revId": "263782161643a3bf7c199510b0b07e6662e13e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d11c394f_e5237080",
@@ -83,6 +155,24 @@
       "writtenOn": "2022-12-09T20:45:21Z",
       "side": 1,
       "message": "same general comment",
+      "revId": "263782161643a3bf7c199510b0b07e6662e13e02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce22f49_2dfa8959",
+        "filename": "server/auth/openid/gcevm.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-09T20:55:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d11c394f_e5237080",
       "revId": "263782161643a3bf7c199510b0b07e6662e13e02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
