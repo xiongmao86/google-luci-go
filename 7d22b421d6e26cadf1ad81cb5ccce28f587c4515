@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa19e522_6282556d",
+        "filename": "swarming/server/botsrv/botsrv.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-10T00:22:45Z",
+      "side": 1,
+      "message": "ew",
+      "revId": "7d22b421d6e26cadf1ad81cb5ccce28f587c4515",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
