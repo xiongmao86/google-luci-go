@@ -70,6 +70,30 @@
       },
       "revId": "a250d63473118865c72333b5c0e34f1397a60d28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd4b822_1260d03b",
+        "filename": "resultdb/proto/bq/common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-11T23:27:05Z",
+      "side": 1,
+      "message": "Thanks.\n\n\u003e I can\u0027t find it for ResultDB though.\nMaybe it\u0027s because the BQ export is configured on the invocation, so it\u0027s hard to write a script for that.\n\n\u003e We should also consider making JSON default for google.protobuf.Struct fields, not that it exists\n\nThat\u0027s already implemented here.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/bq/eventupload.go;l\u003d332",
+      "parentUuid": "9c8f3b01_19e3e167",
+      "range": {
+        "startLine": 36,
+        "startChar": 40,
+        "endLine": 36,
+        "endChar": 77
+      },
+      "revId": "a250d63473118865c72333b5c0e34f1397a60d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
