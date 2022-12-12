@@ -94,6 +94,30 @@
       },
       "revId": "a250d63473118865c72333b5c0e34f1397a60d28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a012210e_de344b51",
+        "filename": "resultdb/proto/bq/common.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-12T01:25:05Z",
+      "side": 1,
+      "message": "Actually, rdb ensures the schema is up-to-date at the start of the bq export task.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/services/bqexporter/bqexporter.go;l\u003d305;drc\u003ddadc001331f2e8aa8a37df204a39db978cc0f89c\n\nSo we don\u0027t need to use bqschemaupdater.",
+      "parentUuid": "8dd4b822_1260d03b",
+      "range": {
+        "startLine": 36,
+        "startChar": 40,
+        "endLine": 36,
+        "endChar": 77
+      },
+      "revId": "a250d63473118865c72333b5c0e34f1397a60d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
