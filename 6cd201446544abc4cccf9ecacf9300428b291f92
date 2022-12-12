@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d93c4259_ee517132",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-12T23:33:50Z",
+      "side": 1,
+      "message": "See also https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/#making-changes-to-the-starlark-portion-of-the-code in particular step 2 and 3.",
+      "revId": "6cd201446544abc4cccf9ecacf9300428b291f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "864ab7df_e3e17d06",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/task_backend.star",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-12T23:33:50Z",
+      "side": 1,
+      "message": "nit: \"name of the task backend. Required.\"\n\nAlso, is it just some local identifier or it shows up in generated configs? If it is local, worth mentioning it so people don\u0027s stress about coming up with good names.",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "6cd201446544abc4cccf9ecacf9300428b291f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1001a7e9_70d2a3ad",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/task_backend.star",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-12T23:33:50Z",
+      "side": 1,
+      "message": "It is not used. It probably should be used as the identifier instead of `target. I think it is possible to have multiple different backend configurations with the same target (but different `config`).",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "6cd201446544abc4cccf9ecacf9300428b291f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c28cd3_74312d09",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/task_backend.star",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-12T23:33:50Z",
+      "side": 1,
+      "message": "just \"config\", JSON is unimportant",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "6cd201446544abc4cccf9ecacf9300428b291f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "646fee19_7a4213f3",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/task_backend.star",
+        "patchSetId": 16
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-12T23:33:50Z",
+      "side": 1,
+      "message": "I think it would also be a good idea to accept proto messages too here, since at the end of the day all configs have proto schemas. This will help when writing concrete implementations for concrete backends.\n\nSomething like:\n\n```\n  if not config:\n    config_blob \u003d None\n  elif type(config) \u003d\u003d \"dict\":\n    config_blob \u003d json.encode(validate.str_dict(\"config\", config))\n  elif type(config).startswith(\"proto.Message\"):\n    config_blob \u003d proto.to_jsonpb(config)\n  ...\n```",
+      "range": {
+        "startLine": 31,
+        "startChar": 19,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "6cd201446544abc4cccf9ecacf9300428b291f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b541f8d9_e5da889b",
+        "filename": "lucicfg/starlark/stdlib/internal/validate.star",
+        "patchSetId": 16
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-12T23:33:50Z",
+      "side": 1,
+      "message": "stdlib/internal/validate.star is for generic functions independent of LUCI. Better to move this function to luci/rules/task_backend.star. No need to export it either.",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "6cd201446544abc4cccf9ecacf9300428b291f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26ab6002_302ae808",
+        "filename": "lucicfg/starlark/stdlib/internal/validate.star",
+        "patchSetId": 16
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-12T23:33:50Z",
+      "side": 1,
+      "message": "this can just call validate.string(...)",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 51
+      },
+      "revId": "6cd201446544abc4cccf9ecacf9300428b291f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5130ea49_1ddeaaf5",
+        "filename": "lucicfg/testdata/errors/bad_task_backend.star",
+        "patchSetId": 16
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-12T23:33:50Z",
+      "side": 1,
+      "message": "This doesn\u0027t look right, you probably forgot % somewhere",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 75
+      },
+      "revId": "6cd201446544abc4cccf9ecacf9300428b291f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
