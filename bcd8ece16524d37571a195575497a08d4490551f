@@ -503,6 +503,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "04e965ba_5f48ddc3",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-12-12T18:09:07Z",
+      "side": 1,
+      "message": "I was thinking that if we don\u0027t specific a nameOrdering for the dir_object it would default to the first nameOrdering pair. It would be the same thing as if fmt picked up something we didn\u0027t include in the directory list, we would also default to the first nameOrdering. \n\nIgnore_dir would be more intentional.",
+      "parentUuid": "702b86d7_c2e589fd",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 3
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b3b2110_53440b17",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 6
