@@ -68,6 +68,12 @@ luci.executable(
     cmd = ["cmd"],
 )
 
+# Task Backend
+luci.task_backend(
+    target = "swarming://chromium",
+    config_json = {"key": "value"},
+)
+
 # CI bucket.
 
 luci.bucket(
