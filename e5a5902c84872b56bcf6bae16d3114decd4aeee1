@@ -42,6 +42,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "479f0888_ce4dd2ac",
+        "filename": "luciexe/build/cq/cq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2022-12-12T23:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f142a0d_e659cde0",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "e5a5902c84872b56bcf6bae16d3114decd4aeee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f257ef7_60d935c7",
@@ -79,6 +103,30 @@
       "side": 1,
       "message": "yep, it\u0027s likely CV will plumb more detailed data in a separate namespace in the future. so encapsulating everything behind a package really helps with migration in the future.",
       "parentUuid": "0f257ef7_60d935c7",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "e5a5902c84872b56bcf6bae16d3114decd4aeee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ae9a4d3_a4267a27",
+        "filename": "luciexe/build/cq/cq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2022-12-12T23:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ea4b8d8_17ec0267",
       "range": {
         "startLine": 29,
         "startChar": 9,
@@ -137,6 +185,24 @@
       "side": 1,
       "message": "free form string is chosen by design. But I can expose standard run modes that LUCI CV supports to help with comparison.",
       "parentUuid": "d3722c62_9f7f65d8",
+      "revId": "e5a5902c84872b56bcf6bae16d3114decd4aeee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "150e34ef_3b730a30",
+        "filename": "luciexe/build/cq/cq.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2022-12-12T23:21:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "405c5003_2ff01a13",
       "revId": "e5a5902c84872b56bcf6bae16d3114decd4aeee1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
