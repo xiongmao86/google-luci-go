@@ -186,17 +186,6 @@ func TestRunManager(t *testing.T) {
 			},
 			{
 				&eventpb.Event{
-					Event: &eventpb.Event_CqdTryjobsUpdated{
-						CqdTryjobsUpdated: &eventpb.CQDTryjobsUpdated{},
-					},
-				},
-				func(ctx context.Context) error {
-					return notifier.NotifyCQDTryjobsUpdated(ctx, runID)
-				},
-				"OnCQDTryjobsUpdated",
-			},
-			{
-				&eventpb.Event{
 					Event: &eventpb.Event_CqdVerificationCompleted{
 						CqdVerificationCompleted: &eventpb.CQDVerificationCompleted{},
 					},
