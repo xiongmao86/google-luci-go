@@ -455,6 +455,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7a2d36c_11405150",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2022-12-12T16:00:36Z",
+      "side": 1,
+      "message": "Something like this ? \nKey - NameOrderingKey(Some sort of identifier for NameOrdering) \nValue - A list of names ordering that we had before\n\nDirectory object with a value that corresponds to a Key for the ordering\nNo specification will default no name ordering\n\nIgnore Dir\n\nA config might look like this \n\n{ \n   NameOrdering \u003d {[ \n         NameOrderingKey \u003d \"Sample1\",\n         argument_name_ordering \u003d [\"name\", \"tree_closing\", \"branch_selector\"],\n         NameOrderingKey \u003d \"Sample2\",\n         argument_name_ordering \u003d [\"tree_closing\", \"branch_selector\", \"name\"] \n     ]\n  }\n  Directory \u003d [\n         Dir_object \u003d {name:\"a/b/c\", nameOrdering \u003d \"Sample1\"},\n         Dir_object \u003d {name:\"a/b/c\", nameOrdering \u003d \"\"}\n  ]\n  Ignore_dir(same as we have it now) \n}",
+      "parentUuid": "b23f2b1f_a7aaf231",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 3
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b3b2110_53440b17",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 6
