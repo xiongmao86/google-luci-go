@@ -21,6 +21,7 @@ import (
 	"flag"
 	"io"
 	"os"
+	"path/filepath"
 	"runtime/debug"
 	"time"
 
@@ -34,6 +35,7 @@ import (
 	"go.chromium.org/luci/common/system/environ"
 	"go.chromium.org/luci/logdog/client/butlerlib/bootstrap"
 	"go.chromium.org/luci/logdog/client/butlerlib/streamclient"
+	"go.chromium.org/luci/lucictx"
 	"go.chromium.org/luci/luciexe"
 )
 
@@ -42,13 +44,13 @@ var errNonSuccess = errors.New("build state != SUCCESS")
 // Main implements all the 'command-line' behaviors of the luciexe 'exe'
 // protocol, including:
 //
-//   * parsing command line for "--output", "--help", etc.
-//   * parsing stdin (as appropriate) for the incoming Build message
-//   * creating and configuring a logdog client to send State evolutions.
-//   * Configuring a logdog client from the environment.
-//   * Writing Build state updates to the logdog "build.proto" stream.
-//   * Start'ing the build in this process.
-//   * End'ing the build with the returned error from your function
+//   - parsing command line for "--output", "--help", etc.
+//   - parsing stdin (as appropriate) for the incoming Build message
+//   - creating and configuring a logdog client to send State evolutions.
+//   - Configuring a logdog client from the environment.
+//   - Writing Build state updates to the logdog "build.proto" stream.
+//   - Start'ing the build in this process.
+//   - End'ing the build with the returned error from your function
 //
 // If `inputMsg` is nil, the top-level properties will be ignored.
 //
@@ -56,28 +58,28 @@ var errNonSuccess = errors.New("build state != SUCCESS")
 // they work as they would for MakePropertyModifier.
 //
 // CLI Arguments parsed:
-//   * -h / --help : Print help for this binary (including input/output
+//   - -h / --help : Print help for this binary (including input/output
 //     property type info)
-//   * --strict-input : Enable strict property parsing (see OptStrictInputProperties)
-//   * --output : luciexe "output" flag; See
+//   - --strict-input : Enable strict property parsing (see OptStrictInputProperties)
+//   - --output : luciexe "output" flag; See
 //     https://pkg.go.dev/go.chromium.org/luci/luciexe#hdr-Recursive_Invocation
-//   * -- : Any extra arguments after a "--" token are passed to your callback
+//   - -- : Any extra arguments after a "--" token are passed to your callback
 //     as-is.
 //
 // Example:
 //
-//    func main() {
-//      input := *MyInputProps{}
-//      var writeOutputProps func(*MyOutputProps)
-//      var mergeOutputProps func(*MyOutputProps)
+//	func main() {
+//	  input := *MyInputProps{}
+//	  var writeOutputProps func(*MyOutputProps)
+//	  var mergeOutputProps func(*MyOutputProps)
 //
-//      Main(input, &writeOutputProps, &mergeOutputProps, func(ctx context.Context, args []string, st *build.State) error {
-//        // actual build code here, build is already Start'd
-//        // input was parsed from build.Input.Properties
-//        writeOutputProps(&MyOutputProps{...})
-//        return nil // will mark the Build as SUCCESS
-//      })
-//    }
+//	  Main(input, &writeOutputProps, &mergeOutputProps, func(ctx context.Context, args []string, st *build.State) error {
+//	    // actual build code here, build is already Start'd
+//	    // input was parsed from build.Input.Properties
+//	    writeOutputProps(&MyOutputProps{...})
+//	    return nil // will mark the Build as SUCCESS
+//	  })
+//	}
 //
 // NOTE: These types are pretty bad; There's significant opportunity to improve
 // them with Go2 generics.
@@ -134,7 +136,7 @@ func main(ctx context.Context, args []string, stdin io.Reader, inputMsg proto.Me
 
 	if !help {
 		var moreOpts []StartOption
-		initial, moreOpts, err = prepOptsFromLuciexeEnv(ctx, stdin, &lastBuild)
+		ctx, initial, moreOpts, err = prepOptsFromLuciexeEnv(ctx, stdin, &lastBuild)
 		if err != nil {
 			return err
 		}
@@ -166,13 +168,60 @@ func main(ctx context.Context, args []string, stdin io.Reader, inputMsg proto.Me
 // overridden in tests
 var mainSendRate = rate.Every(time.Second)
 
-func prepOptsFromLuciexeEnv(ctx context.Context, stdin io.Reader, lastBuild **bbpb.Build) (initial *bbpb.Build, opts []StartOption, err error) {
-	initial, err = readStdinBuild(stdin)
-	if err != nil {
-		return
+const luciexeFakeVar = "LUCIEXE_FAKEBUILD"
+
+func prepOptsFromLuciexeEnv(ctx context.Context, stdin io.Reader, lastBuild **bbpb.Build) (newCtx context.Context, initial *bbpb.Build, opts []StartOption, err error) {
+	newCtx = ctx
+	env := environ.FromCtx(ctx)
+	if name := env.Get(luciexeFakeVar); name != "" {
+		// This is a fake build.
+		//
+		// Pull the Build proto from the path in the environment variable and
+		// set up the environment according to the LUCI User Code Contract.
+
+		// Defensively clear the environment variable so it doesn't propagate to subtasks.
+		os.Setenv(luciexeFakeVar, "")
+		env.Remove(luciexeFakeVar)
+
+		// Read the Build proto.
+		initial, err = readLuciexeFakeBuild(name)
+		if err != nil {
+			return
+		}
+
+		// Create working directory heirarchy.
+		var wd string
+		wd, err = os.Getwd()
+		if err != nil {
+			return
+		}
+		tmpDir := filepath.Join(wd, "tmp")
+		if err = os.MkdirAll(tmpDir); err != nil {
+			return
+		}
+		cacheDir := filepath.Join(wd, "cache")
+		if err = os.MkdirAll(cacheDir); err != nil {
+			return
+		}
+
+		// Set up environment and LUCI_CONTEXT.
+		env.Set("TMP", tmpDir)
+		env.Set("TEMP", tmpDir)
+		env.Set("TEMPDIR", tmpDir)
+		env.Set("TMPDIR", tmpDir)
+		newCtx = env.SetInCtx(newCtx)
+		newCtx = lucictx.SetLUCIExe(newCtx, &lucictx.LUCIExe{
+			CacheDir: cacheDir,
+		})
+	} else {
+		// Read the Build proto.
+		initial, err = readStdinBuild(stdin)
+		if err != nil {
+			return
+		}
 	}
 
-	bs, err := bootstrap.GetFromEnv(environ.FromCtx(ctx))
+	bs, err := bootstrap.GetFromEnv(env)
 	if err != nil {
 		return
 	}
@@ -235,6 +284,17 @@ func readStdinBuild(stdin io.Reader) (*bbpb.Build, error) {
 	ret := &bbpb.Build{}
 	err = proto.Unmarshal(data, ret)
 	return ret, err
+}
+
+func readLuciexeFakeBuild(filename string) (*bbpb.Build, error) {
+	// N.B. This proto is JSON-encoded.
+	data, err := os.ReadFile(inputFilename)
+	if err != nil {
+		return nil, errors.Annotate(err, "reading *Build from %s=%s", luciexeFakeVar, filename).Err()
+	}
+	ret := &bbpb.Build{}
+	err = jsonpb.Unmarshal(data, ret)
+	return ret, errors.Annotate(err, "decoding *Build from %s=%s", luciexeFakeVar, filename).Err()
 }
 
 func parseArgs(args []string) (output string, strict bool, help bool) {
