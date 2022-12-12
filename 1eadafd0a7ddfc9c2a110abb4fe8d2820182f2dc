@@ -16,6 +16,24 @@
       "message": "Perhaps not for this CL - but before we turn on submission. When we decide to submit a revert, are we currently doing all the checks again? Because given that there is (possibly) 10 mins delay between revert creation and revert submission - there may be a lot of things that can happen - the culprit may already been reverted, or the sheriffs may see our revert CL and go ahead and commit it.",
       "revId": "1eadafd0a7ddfc9c2a110abb4fe8d2820182f2dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9d3e856_51de1d50",
+        "filename": "bisection/internal/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-12T23:24:41Z",
+      "side": 1,
+      "message": "Good point. I\u0027ll make those changes in a separate CL before we turn on submission.",
+      "parentUuid": "c6e9507f_f3bd9d96",
+      "revId": "1eadafd0a7ddfc9c2a110abb4fe8d2820182f2dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
