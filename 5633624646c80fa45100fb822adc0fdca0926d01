@@ -179,6 +179,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a884a69_b553cefe",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-13T03:22:02Z",
+      "side": 1,
+      "message": "\u003e but I believe the \u0027return nil, nil\u0027 is more problematic in that case.\n\nCould you elaborate a bit futher?\n\n\u003e Or are you trying to handle presence detection here?\n\nYes.\n\n\u003e How does the UnmarshalText respond if text \u003d nil \n\nIt returns an empty array. When running `rdb stream -help`, you will see that there\u0027s no default value for `-inv-properties` (rather than `\"{}\"` if we use `\u0026structpb.Struct{}` here).",
+      "parentUuid": "9612c8d5_bdf711ed",
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79e2088a_7b62742e",
         "filename": "resultdb/cli/cmd_stream.go",
         "patchSetId": 4
@@ -379,6 +397,30 @@
       "side": 1,
       "message": "Not fixed?",
       "parentUuid": "c06e6cab_d2194bb1",
+      "range": {
+        "startLine": 413,
+        "startChar": 20,
+        "endLine": 413,
+        "endChar": 24
+      },
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c173d59_af5806eb",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-13T03:22:02Z",
+      "side": 1,
+      "message": "removed the `get` prefix.",
+      "parentUuid": "fb04336f_214f0587",
       "range": {
         "startLine": 413,
         "startChar": 20,
