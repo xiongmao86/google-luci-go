@@ -86,9 +86,7 @@ func TestLua(t *testing.T) {
 		t.Fatalf("could not glob: %s", err)
 	}
 	if len(matches) == 0 {
-		// TODO(iannucci) - make this fatal in subsequent CL
-		t.Log("found no lua tests")
-		return
+		t.Fatal("found no lua tests")
 	}
 
 	Convey(`lua`, t, func() {
