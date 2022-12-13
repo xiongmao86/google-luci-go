@@ -1,0 +1,724 @@
+// Copyright 2022 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+//go:build !luagentest
+
+// Package luagen implements a lua code generator for proto code.
+//
+// This is NOT a protoc-gen plugin, because its output format is intentionally
+// quite different. Instead of generating a 1:1 proto:lua output, where you run
+// the generator for all required protos, then import all the generated lua,
+// instead this is intended to be used to generate a single, wholly standalone,
+// lua file which includes all serialization logic for a set of specific,
+// provided proto messages, and all transitively included proto messages.
+//
+// Use it by adding a file e.g. `luagen.go` which looks like:
+//
+//	// (See NOTE below for what this build tag means)
+//	//go:build luagen
+//
+//	package main
+//
+//	import (
+//		"go.chromium.org/luci/common/proto/msgpackpb/luagen"
+//
+//		yours "your/package/with/protos"
+//	)
+//
+//	func main() {
+//		luagen.Main(
+//			// Here you can include any proto messages or enums you want to
+//			// specifically in the output.
+//			&yours.YourMessage{},
+//		  yours.ENUM_VALUE,
+//		)
+//	}
+//
+// You can then generate code for it in a go:generate comment in a normal
+// package .go file like:
+//
+//	//go:generate go run luagen.go output.lua
+//
+// NOTE: The `//go:build luagen` directive in the file allows it to exist as
+// a `packge main` in the same directory as other .go files. You can of course
+// opt to instead put the generator snippet in a different directory, if you
+// choose.
+package luagen
+
+import (
+	"fmt"
+	"io"
+	"log"
+	"math"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/iotools"
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/reflect/protoreflect"
+)
+
+const luaMaxInt = 2<<52 - 1
+const luaMinInt = -2 << 52
+
+// Main will parse the program args for a write a single output lua module path,
+// and generate its contents, then exit.
+//
+// This function accepts a list of proto.Message instances as well as proto
+// typed Enum values (i.e. which conform to the protoreflect.Enum interface).
+// Order of these arguments does not matter.
+//
+// # Generated File Contents
+//
+// A non-exported `M` table, which maps from the proto message FullName
+// to the codec table. So "google.protobuf.spam.Spam.Subspam" => codec table.
+//
+// An exported `E` table, which contains tables for supplied enums. The tables
+// encode both value-to-name and name-to-value. The tables look like:
+//
+//	{
+//	  ["full.Path.To.Enum"] = {
+//	    ["ENUM_VALUE_NAME"] = 10,
+//	    [10] = "ENUM_VALUE_NAME",
+//	  }
+//	}
+//
+// An exported `unmarshal(codec, string) => object` function. The returned
+// `object` is a table with keys corresponding to the protobuf field names.
+// Fields which were absent from the encoded string will be populated with the
+// proto3 default (zero) value. This object also contains an `$type` field,
+// and may also contain unknown fields in the `$unknown` field.
+//
+// An exported `marshal(object) => string` function. The returned string is
+// a msgpack value suitable for passing to `unmarshal`. The generated lua code
+// does NOT support deterministic encoding (because it relies on cmsgpack for
+// performance reasons, which doesn't support this).
+//
+// # Codec tables
+//
+// Codec tables look like the following:
+//
+//	{
+//	  ["marshal"]   = encodeFn,
+//	  ["unmarshal"] = decodeFn,
+//	  ["keys"] = set of valid field names,
+//	}
+//
+// Where these functions will directly embed per-field bounds checking/decoding
+// for the specific message, and will refer back to M when handling
+// fields which are message types.
+//
+// If other fields are added to the object which aren't in the codec functions,
+// they are ignored. If a field covered by the codec has the wrong type (i.e.
+// float value number vs. an integer field). Additionally, this implementation
+// will raise an error if an integer number would overflow a field, even though
+// this is TECHNICALLY allowed in the wire format. This should hopefully prevent
+// silent data loss (and the remedy would be to use e.g. int64 instead of
+// a narrower int type).
+func Main(objects ...interface{}) {
+	if len(objects) == 0 {
+		log.Fatal("luagen.Main: No proto messages or enums provided.")
+	}
+
+	if len(os.Args) < 2 {
+		log.Fatal("luagen.Main: Expected output file as first argument.")
+	}
+	outFile := os.Args[1]
+	if !strings.HasSuffix(outFile, ".lua") {
+		log.Fatalf("luagen.Main: Output file does not end with `.lua`: %q", outFile)
+	}
+	outFile, err := filepath.Abs(outFile)
+	if err != nil {
+		log.Fatalf("luagen.Main: failed to calculate absolute path to outfile: %s", err)
+	}
+
+	var msgs []protoreflect.MessageDescriptor
+	var enums []protoreflect.EnumDescriptor
+
+	for _, obj := range objects {
+		switch x := obj.(type) {
+		case proto.Message:
+			msgs = append(msgs, x.ProtoReflect().Descriptor())
+		case protoreflect.MessageDescriptor:
+			msgs = append(msgs, x)
+		case protoreflect.Enum:
+			enums = append(enums, x.Descriptor())
+		case protoreflect.EnumType:
+			enums = append(enums, x.Descriptor())
+		case protoreflect.EnumDescriptor:
+			enums = append(enums, x)
+		default:
+			log.Fatalf("luagen.Main: unknown object type %T", obj)
+		}
+	}
+
+	if err := generate(outFile, msgs, enums); err != nil {
+		log.Fatal(err)
+	}
+}
+
+type printer struct {
+	w      io.Writer
+	indent string
+}
+
+func (p *printer) p(fmtS string, args ...interface{}) {
+	fmt.Fprintf(p.w, p.indent+fmtS, args...)
+}
+
+func (p *printer) pl(fmtS string, args ...interface{}) {
+	p.p(fmtS+"\n", args...)
+}
+
+func (p *printer) nl() {
+	p.w.Write([]byte("\n"))
+}
+
+func (p *printer) suite(cb func(), end string) {
+	p.indent += "  "
+	cb()
+	p.indent = p.indent[:len(p.indent)-2]
+	p.pl(end)
+}
+
+func (p *printer) curly(fmtS string, args ...interface{}) func(cb func(), end ...string) {
+	return func(f func(), end ...string) {
+		if !strings.Contains(fmtS, "{") {
+			fmtS = fmtS + " {"
+		}
+		p.pl(fmtS, args...)
+		p.suite(f, strings.Join(append([]string{"}"}, end...), ""))
+	}
+}
+
+func (p *printer) cond(fmtS string, args ...interface{}) func(func()) {
+	return func(f func()) {
+		p.pl("if "+fmtS+" then", args...)
+		p.suite(f, "end")
+	}
+}
+
+func emitMarshalTypecheck(p *printer, valName string, field protoreflect.FieldDescriptor, fieldName, assignTo string) {
+	pl := p.pl
+	cond := p.cond
+	suite := p.suite
+
+	if assignTo == "" {
+		assignTo = valName
+	}
+
+	pl("local T = type(%s)", valName)
+
+	exType := func(luaType string) {
+		cond(`T ~= "%s"`, luaType)(func() {
+			pl(`error("field %s: expected %s, but got "..T)`, fieldName, luaType)
+		})
+	}
+
+	switch kind := field.Kind(); kind {
+	case protoreflect.BytesKind, protoreflect.StringKind:
+		exType("string")
+	case protoreflect.Int32Kind, protoreflect.Sint32Kind, protoreflect.Sfixed32Kind:
+		exType("number")
+		cond(`%s > %d`, valName, math.MaxInt32)(func() { pl(`error("field %s: overflows int32")`, fieldName) })
+		cond(`%s < %d`, valName, math.MinInt32)(func() { pl(`error("field %s: underflows int32")`, fieldName) })
+	case protoreflect.Int64Kind, protoreflect.Sint64Kind, protoreflect.Sfixed64Kind:
+		exType("number")
+		cond(`%s > %d`, valName, luaMaxInt)(func() { pl(`error("field %s: overflows lua max integer")`, fieldName) })
+		cond(`%s < %d`, valName, luaMinInt)(func() { pl(`error("field %s: underflows lua min integer")`, fieldName) })
+	case protoreflect.Uint32Kind, protoreflect.Fixed32Kind:
+		exType("number")
+		cond(`%s < 0`, valName)(func() { pl(`error("field %s: negative")`, fieldName) })
+		cond(`%s > %d`, valName, math.MaxUint32)(func() { pl(`error("field %s: overflows max uint32")`, fieldName) })
+	case protoreflect.Uint64Kind, protoreflect.Fixed64Kind:
+		exType("number")
+		cond(`%s < 0`, valName)(func() { pl(`error("field %s: negative")`, fieldName) })
+		cond(`%s > %d`, valName, luaMaxInt)(func() { pl(`error("field %s: overflows lua max integer")`, fieldName) })
+	case protoreflect.FloatKind, protoreflect.DoubleKind:
+		exType("number")
+	case protoreflect.BoolKind:
+		exType("boolean")
+	case protoreflect.MessageKind:
+		exType("table")
+		fullName := field.Message().FullName()
+		cond(`not %s["$type"]`, valName)(func() {
+			pl(`error("field %s: missing type")`, fieldName)
+		})
+		cond(`%s["$type"] ~= %q`, valName, fullName)(func() {
+			pl(`error("field %s: expected message type '%s', but got "..%s["$type"])`, fieldName, fullName, valName)
+		})
+		pl(`%s = PB.M[%q].marshal(%s)`, assignTo, fullName, valName)
+	case protoreflect.EnumKind:
+		pl("local origval = %s", valName)
+		pl(`if T == "string" then`)
+		suite(func() {
+			pl("%s = PB.E[%q][%s]", assignTo, field.Enum().FullName(), valName)
+			cond(`%s == nil`, assignTo)(func() {
+				pl(`error("field %s: bad string enum value "..origval)`, fieldName)
+			})
+		}, fmt.Sprintf(`elseif T == "number" then`))
+		suite(func() {
+			cond(`PB.E[%q][%s] == nil`, field.Enum().FullName(), valName)(func() {
+				pl(`error("field %s: bad numeric enum value "..origval)`, fieldName)
+			})
+		}, "else")
+		suite(func() {
+			pl(`error("field %s: expected number or string, but got "..T)`, fieldName)
+		}, "end")
+	default:
+		panic(fmt.Sprintf("unsupported field kind %s", kind))
+	}
+	return
+}
+
+func emitUnmarshalTypeCheck(p *printer, valName string, field protoreflect.FieldDescriptor, fieldName, assignTo string) {
+	cond := p.cond
+	pl := p.pl
+	kind := field.Kind()
+
+	if assignTo == "" {
+		assignTo = valName
+	}
+
+	exType := func(luaType string, displayname ...string) {
+		dname := luaType
+		if len(displayname) > 0 {
+			dname = displayname[0]
+		}
+		cond(`T ~= "%s"`, luaType)(func() {
+			pl(`error("field %s: expected %s, but got "..T)`, fieldName, dname)
+		})
+	}
+
+	pl("local T = type(%s)", valName)
+
+	switch kind {
+	case protoreflect.BytesKind, protoreflect.StringKind:
+		cond(`T == "number"`)(func() {
+			cond(`not PB.internUnmarshalTable`)(func() {
+				pl(`error("field %s: failed to look up interned string: intern table not set")`, fieldName)
+			})
+			pl("local origval = %s", valName)
+			pl("local newval = PB.internUnmarshalTable[%s]", valName)
+			cond(`newval == nil`)(func() {
+				pl(`error("field %s: failed to look up interned string: "..origval)`, fieldName)
+			})
+			pl("%s = newval", assignTo)
+			pl("T = type(newval)")
+		})
+		exType("string")
+		pl("%s = val", assignTo)
+	case protoreflect.Int32Kind, protoreflect.Sint32Kind, protoreflect.Sfixed32Kind,
+		protoreflect.Int64Kind, protoreflect.Sint64Kind, protoreflect.Sfixed64Kind,
+		protoreflect.Uint32Kind, protoreflect.Fixed32Kind,
+		protoreflect.Uint64Kind, protoreflect.Fixed64Kind,
+		protoreflect.FloatKind, protoreflect.DoubleKind:
+		exType("number")
+		pl("%s = val", assignTo)
+	case protoreflect.BoolKind:
+		exType("boolean")
+		pl("%s = val", assignTo)
+	case protoreflect.MessageKind:
+		exType("table")
+		pl("%s = PB.M[%q].unmarshal(%s)", assignTo, field.Message().FullName(), valName)
+	case protoreflect.EnumKind:
+		exType("number", "numeric enum")
+		pl("local origval = %s", valName)
+		pl("local newval = PB.E[%q][%s]", field.Enum().FullName(), valName)
+		cond(`newval == nil`)(func() {
+			pl(`error("field %s: bad enum value "..origval)`, fieldName)
+		})
+		pl("%s = newval", assignTo)
+	default:
+		panic(fmt.Sprintf("unsupported field kind %s", kind))
+	}
+	return
+}
+
+func kindString(fd protoreflect.FieldDescriptor) (kindString string) {
+	singular := func(fd protoreflect.FieldDescriptor) (ret string) {
+		kind := fd.Kind()
+		if kind == protoreflect.MessageKind {
+			ret = string(fd.Message().FullName())
+		} else if kind == protoreflect.EnumKind {
+			ret = "enum " + string(fd.Enum().FullName())
+		} else {
+			ret = kind.String()
+		}
+		if fd.IsList() {
+			ret = "repeated " + ret
+		}
+		return
+	}
+
+	if fd.IsMap() {
+		keyKind := fd.MapKey().Kind()
+		return fmt.Sprintf("map<%s, %s>", keyKind, singular(fd.MapValue()))
+	}
+	return singular(fd)
+}
+
+func zeroValue(field protoreflect.FieldDescriptor) string {
+	kind := field.Kind()
+	switch kind {
+	case protoreflect.BytesKind, protoreflect.StringKind:
+		return `""`
+	case protoreflect.Int32Kind, protoreflect.Sint32Kind, protoreflect.Sfixed32Kind,
+		protoreflect.Int64Kind, protoreflect.Sint64Kind, protoreflect.Sfixed64Kind,
+		protoreflect.Uint32Kind, protoreflect.Fixed32Kind,
+		protoreflect.Uint64Kind, protoreflect.Fixed64Kind,
+		protoreflect.FloatKind, protoreflect.DoubleKind:
+		return `0`
+	case protoreflect.BoolKind:
+		return `false`
+	case protoreflect.MessageKind:
+		return `nil`
+	case protoreflect.EnumKind:
+		return fmt.Sprintf("%q", field.Enum().Values().ByNumber(0).Name())
+	default:
+		panic(fmt.Sprintf("unsupported field kind %s", kind))
+	}
+}
+
+func generate(outFile string, msgs []protoreflect.MessageDescriptor, enums []protoreflect.EnumDescriptor) error {
+	allEnumsMap := map[string]protoreflect.EnumDescriptor{}
+
+	var addEnums func(enum protoreflect.EnumDescriptor)
+	addEnums = func(enum protoreflect.EnumDescriptor) {
+		key := string(enum.FullName())
+		if _, ok := allEnumsMap[key]; !ok {
+			allEnumsMap[key] = enum
+		}
+	}
+	for _, enum := range enums {
+		addEnums(enum)
+	}
+
+	allMsgMap := map[string]protoreflect.MessageDescriptor{}
+
+	var addMsgs func(msg protoreflect.MessageDescriptor)
+	addMsgs = func(msg protoreflect.MessageDescriptor) {
+		key := string(msg.FullName())
+		if _, ok := allMsgMap[key]; !ok {
+			allMsgMap[key] = msg
+			fields := msg.Fields()
+			for i := 0; i < fields.Len(); i++ {
+				field := fields.Get(i)
+				if field.IsMap() {
+					field = field.MapValue()
+				}
+				if field.Kind() == protoreflect.MessageKind {
+					addMsgs(field.Message())
+				} else if field.Kind() == protoreflect.EnumKind {
+					addEnums(field.Enum())
+				}
+			}
+		}
+	}
+	for _, msg := range msgs {
+		addMsgs(msg)
+	}
+
+	allMsgNames := make([]string, 0, len(allMsgMap))
+	for k := range allMsgMap {
+		allMsgNames = append(allMsgNames, k)
+	}
+	sort.Strings(allMsgNames)
+	allEnumNames := make([]string, 0, len(allEnumsMap))
+	for k := range allEnumsMap {
+		allEnumNames = append(allEnumNames, k)
+	}
+	sort.Strings(allEnumNames)
+
+	of, err := os.Create(outFile)
+	if err != nil {
+		return errors.Annotate(err, "opening output file").Err()
+	}
+	defer of.Close()
+
+	_, err = iotools.WriteTracker(of, func(w io.Writer) error {
+		printerState := printer{w, ""}
+		cond := printerState.cond
+		curly := printerState.curly
+		nl := printerState.nl
+		p := printerState.p
+		pl := printerState.pl
+		suite := printerState.suite
+
+		p("local PB = {}")
+		nl()
+		nl()
+
+		curly("PB.E =")(func() {
+			var needNl bool
+			for _, key := range allEnumNames {
+				enum := allEnumsMap[key]
+				if needNl {
+					nl()
+				}
+				needNl = true
+
+				curly(`[%q] =`, key)(func() {
+					vals := enum.Values()
+					for i := 0; i < vals.Len(); i++ {
+						val := vals.Get(i)
+						pl(`[%q] = %d,`, val.Name(), val.Number())
+						pl(`[%d] = %q,`, val.Number(), val.Name())
+					}
+				}, ",")
+			}
+		})
+
+		nl()
+		curly("PB.M =")(func() {
+			var needNl bool
+			for _, fullName := range allMsgNames {
+				desc := allMsgMap[fullName]
+				if needNl {
+					nl()
+				}
+				needNl = true
+
+				curly(`["%s"] =`, fullName)(func() {
+					pl("marshal = function(obj)")
+					suite(func() {
+						pl("local acc, val, T = {}, nil, nil, nil")
+
+						fields := desc.Fields()
+						for i := 0; i < fields.Len(); i++ {
+							field := fields.Get(i)
+							name := field.Name()
+							num := field.Number()
+							kind := field.Kind()
+
+							nl()
+							pl("val = obj[%q] -- %d: %s", name, num, kindString(field))
+							if field.IsList() {
+								cond("#val > 0")(func() {
+									pl("local T = type(val)")
+									cond(`T ~= "table"`)(func() {
+										pl(`error("field %s: expected list[%s], but got "..T)`, name, kind)
+									})
+
+									pl("local lastIdx = 0")
+									pl("for i, v in ipairs(val) do")
+									suite(func() {
+										emitMarshalTypecheck(&printerState, "v", field, fmt.Sprintf(`%s["..(i-1).."]`, name), "val[i]")
+										pl("lastIdx = i")
+									}, "end")
+									cond(`#t ~= lastIdx`)(func() {
+										pl(`error("field %s: expected list[%s], but got table")`, name, kind)
+									})
+									pl("acc[%d] = val", num)
+								})
+							} else if field.IsMap() {
+								cond("#val > 0")(func() {
+									pl("local T = type(val)")
+									cond(`T ~= "table"`)(func() {
+										pl(`error("field %s: expected map<%s, %s>, but got "..T)`, name, field.MapKey().Kind(), field.MapValue().Kind())
+									})
+
+									pl("local i = 0")
+									pl("for k, v in pairs(val) do")
+									suite(func() {
+										emitMarshalTypecheck(&printerState, "k", field.MapKey(), fmt.Sprintf(`%s["..i.."th entry]`, name), "")
+										emitMarshalTypecheck(&printerState, "v", field.MapValue(), fmt.Sprintf(`%s["..k.."]`, name), "val[k]")
+										pl("i = i + 1")
+									}, "end")
+									pl("acc[%d] = val", num)
+								})
+							} else {
+								var condStr string
+								if field.Kind() == protoreflect.EnumKind {
+									condStr = `val ~= 0 and val ~= %s`
+								} else {
+									condStr = `val ~= %s`
+								}
+								cond(condStr, zeroValue(field))(func() {
+									emitMarshalTypecheck(&printerState, "val", field, string(name), "")
+									pl("acc[%d] = val", num)
+								})
+							}
+
+						}
+
+						nl()
+						pl(`local unknown = obj["$unknown"]`)
+						cond(`unknown ~= nil`)(func() {
+							pl(`for k, v in pairs(unknown) do acc[k] = v end`)
+						})
+
+						pl("return acc")
+					}, "end,")
+
+					nl()
+					pl("unmarshal = function(raw)")
+					suite(func() {
+						pl("local defaults = {}")
+						curly("local ret = ")(func() {
+							pl(`["$unknown"] = {},`)
+							pl(`["$type"] = %q,`, fullName)
+							fields := desc.Fields()
+							for i := 0; i < fields.Len(); i++ {
+								field := fields.Get(i)
+								var def string
+								if field.IsList() || field.IsMap() {
+									def = `{}`
+								} else {
+									def = zeroValue(field)
+								}
+								pl(`[%q] = %s,`, field.Name(), def)
+							}
+						})
+
+						// generate the decoding table
+						curly("local dec =")(func() {
+							fields := desc.Fields()
+							for i := 0; i < fields.Len(); i++ {
+								field := fields.Get(i)
+								name := field.Name()
+								kind := field.Kind()
+
+								pl("[%d] = function(val) -- %s: %s", field.Number(), name, kindString(field))
+								suite(func() {
+									if field.IsList() {
+										pl("local T = type(val)")
+										cond(`T ~= "table"`)(func() {
+											pl(`error("field %s: expected list[%s], but got "..T)`, name, kind)
+										})
+
+										pl("local lastIdx = 0")
+										pl("for i, v in ipairs(val) do")
+										suite(func() {
+											emitUnmarshalTypeCheck(&printerState, "v", field, fmt.Sprintf(`%s["..(i-1).."]`, name), "val[i]")
+											pl("lastIdx = i")
+										}, "end")
+										cond(`#t ~= lastIdx`)(func() {
+											pl(`error("field %s: expected list[%s], but got table")`, name, kind)
+										})
+										pl("ret[%q] = val", name)
+									} else if field.IsMap() {
+										pl("local T = type(val)")
+										cond(`T ~= "table"`)(func() {
+											pl(`error("field %s: expected map<%s, %s>, but got "..T)`, name, field.MapKey().Kind(), field.MapValue().Kind())
+										})
+
+										pl("local i = 0")
+										pl("for k, v in pairs(val) do")
+										suite(func() {
+											emitUnmarshalTypeCheck(&printerState, "k", field.MapKey(), fmt.Sprintf(`%s["..i.."th entry]`, name), "")
+											emitUnmarshalTypeCheck(&printerState, "v", field.MapValue(), fmt.Sprintf(`%s["..k.."]`, name), "val[k]")
+											pl("i = i + 1")
+										}, "end")
+										pl("ret[%q] = val", name)
+									} else {
+										emitUnmarshalTypeCheck(&printerState, "val", field, string(name), fmt.Sprintf("ret[%q]", name))
+									}
+
+									if oneof := field.ContainingOneof(); oneof != nil {
+										// this is tricky; we would need to introduce setters at the
+										// very least, but probably also interrogators. Just panic
+										// for now.
+										panic(fmt.Sprintf("oneof currently not supported"))
+									}
+								}, "end,")
+							}
+						})
+
+						// next, t is a tad more efficient than `pairs(raw)` because it
+						// avoids the extra function call, which just returns
+						// `next, raw, nil` anyway.
+						pl("for k, v in next, raw do")
+						suite(func() {
+							pl("local fn = dec[k]")
+							pl("if fn ~= nil then")
+							suite(func() {
+								pl("fn(v)")
+							}, "else")
+							suite(func() {
+								pl(`ret["$unknown"][k] = v`)
+							}, "end")
+						}, "end")
+
+						pl("return ret")
+					}, "end,")
+
+					pl(`keys = {`)
+					suite(func() {
+						fields := desc.Fields()
+						for i := 0; i < fields.Len(); i++ {
+							pl(`[%q] = true,`, fields.Get(i).Name())
+						}
+					}, `},`)
+				}, ",")
+			}
+		})
+
+		nl()
+		pl("local cmsgpack_pack = cmsgpack.pack")
+		pl("local cmsgpack_unpack = cmsgpack.unpack")
+
+		pl("function PB.setInternTable(t)")
+		suite(func() {
+			cond("PB.internUnmarshalTable")(func() {
+				pl(`error("cannot set intern table twice")`)
+			})
+			cond(`type(t) ~= "table"`)(func() {
+				pl(`error("must call PB.setInternTable with a table (got "..type(t)..")")`)
+			})
+			pl("PB.internUnmarshalTable = {}")
+			pl("for i, v in ipairs(t) do")
+			suite(func() {
+				pl("PB.internUnmarshalTable[i-1] = v")
+			}, "end")
+		}, "end")
+
+		pl("function PB.marshal(obj)")
+		suite(func() {
+			pl(`return cmsgpack_pack(PB.M[obj["$type"]].marshal(obj))`)
+		}, "end")
+
+		pl("function PB.unmarshal(messageName, msgpackpb)")
+		suite(func() {
+			pl(`return PB.M[messageName].unmarshal(cmsgpack_unpack(msgpackpb))`)
+		}, "end")
+
+		pl("function PB.new(messageName, defaults)")
+		suite(func() {
+			pl(`local m = PB.M[messageName]`)
+			pl(`local ret = m.unmarshal({})`)
+			cond(`defaults ~= nil`)(func() {
+				pl(`for k, v in pairs(defaults) do`)
+				suite(func() {
+					cond(`k[0] ~= "$"`)(func() {
+						cond(`not m.keys[k]`)(func() {
+							pl(`error("invalid property name: "..k)`)
+						})
+						pl(`ret[k] = v`)
+					})
+				}, "end")
+			})
+			pl(`return ret`)
+		}, "end")
+
+		pl("return PB")
+
+		return nil
+	})
+
+	return err
+}
