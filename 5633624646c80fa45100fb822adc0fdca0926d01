@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd28a6cd_b94a7a0d",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-13T03:03:21Z",
+      "side": 1,
+      "message": "Added (NOT ENFORCED YET).\nI still want to have the statement here because adding the rule later is a breaking change.\nIf we later decide not to enforce it, removing it is not a breaking change.",
+      "parentUuid": "0d1da741_8fe8d7eb",
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73f4974f_6e9d0be0",
         "filename": "resultdb/cli/cmd_stream.go",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2022-12-13T02:36:37Z",
       "side": 1,
       "message": "Maybe add a comment:\n// Implements encoding.TextUnmarshaler.",
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6e8a52_de4a7e67",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-13T03:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73f4974f_6e9d0be0",
       "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de504673_0e72d1dc",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-13T03:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddc94c66_6e134815",
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3addef87_72d38373",
@@ -65,6 +119,24 @@
       "writtenOn": "2022-12-13T02:36:37Z",
       "side": 1,
       "message": "This implementation reads a bit funny to me. At the very least, to make sense, it requires the user to know that an empty byte array is a valid marshaled representation of an empty protobuf.\n\nSomething like this would be more readable to me, as it does not rely on the reader knowing that fact:\n```\nmsg :\u003d s.Struct\nif msg \u003d\u003d nil {\n  msg \u003d \u0026structpb.Struct{}\n}\nreturn protojson.Marshal(msg)\n```",
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd3b388_eb98dcea",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-13T03:03:21Z",
+      "side": 1,
+      "message": "`\u0026structpb.Struct{}` will be serialized to `{}`, that\u0027s an object with no values.\nIt\u0027s not quite the same as nil.\n\nThis is consistent with how the value is handled on the service side.",
+      "parentUuid": "3addef87_72d38373",
       "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +164,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f81c9f2_9748c2cc",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-13T03:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79e2088a_7b62742e",
+      "range": {
+        "startLine": 176,
+        "startChar": 26,
+        "endLine": 176,
+        "endChar": 27
+      },
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b1c2e10_79c88753",
@@ -105,6 +201,30 @@
       "writtenOn": "2022-12-13T02:36:37Z",
       "side": 1,
       "message": "nit: see below, this makes me think it is getting the invocation properties of the current invocation, rather than the value to set it to.",
+      "range": {
+        "startLine": 284,
+        "startChar": 38,
+        "endLine": 284,
+        "endChar": 41
+      },
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81fa6201_bc5e68e1",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-13T03:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b1c2e10_79c88753",
       "range": {
         "startLine": 284,
         "startChar": 38,
@@ -156,6 +276,54 @@
         "startChar": 20,
         "endLine": 413,
         "endChar": 36
+      },
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4993da_47a21bb5",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-13T03:03:21Z",
+      "side": 1,
+      "message": "Renamed to getInvPropertiesFromArgs.",
+      "parentUuid": "c2815800_e8235099",
+      "range": {
+        "startLine": 413,
+        "startChar": 20,
+        "endLine": 413,
+        "endChar": 36
+      },
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c06e6cab_d2194bb1",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-13T03:03:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c74a9a8d_c5a72af0",
+      "range": {
+        "startLine": 413,
+        "startChar": 20,
+        "endLine": 413,
+        "endChar": 24
       },
       "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
