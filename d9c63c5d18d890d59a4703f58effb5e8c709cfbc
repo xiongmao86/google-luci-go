@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5870883_7bccdceb",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 18
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T21:23:15Z",
+      "side": 1,
+      "message": "had to add this so that `props[\"task_backend\"] becomes a key since I made it a key above to improve speed.",
+      "range": {
+        "startLine": 290,
+        "startChar": 8,
+        "endLine": 291,
+        "endChar": 49
+      },
+      "revId": "d9c63c5d18d890d59a4703f58effb5e8c709cfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

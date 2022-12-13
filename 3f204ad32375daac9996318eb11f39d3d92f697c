@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e4a5a2_3a86d22d",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 17
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T21:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b43fb59_06eee9e4",
+      "range": {
+        "startLine": 418,
+        "startChar": 44,
+        "endLine": 418,
+        "endChar": 86
+      },
+      "revId": "3f204ad32375daac9996318eb11f39d3d92f697c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14d3f013_479438b2",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-13T20:31:38Z",
       "side": 1,
       "message": "nit: `luci.task_backend(...)`\n\n`(...)` makes the doc generator linkify this symbol, since this is how it recognizes it is a reference to a function.\n\nAlso append \"Supports the module-scoped default.\" This is because it is in `lucicfg.rule(..., defaults \u003d {...})` below.\n\nThis also needs a test (and this test will reveal a bug):\n\n```\nluci.builder.defaults.task_backend.set(\"some-backend\")\n\nluci.task_backend(\n    name \u003d \"some-backend\",\n    ...\n)\n \nluci.builder(\n   ...  # do not explicitly pass `task_backend`\n)\n\n# The generated config should use `some-backend`.\n```\n\nAn error test is the same, but NOT defining luci.task_backend(...) at all. It should fail with unknown reference error.",
+      "range": {
+        "startLine": 229,
+        "startChar": 61,
+        "endLine": 229,
+        "endChar": 78
+      },
+      "revId": "3f204ad32375daac9996318eb11f39d3d92f697c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd5c8a6_29b94511",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 17
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T21:23:15Z",
+      "side": 1,
+      "message": "understood. Added both tests and fixed the code.",
+      "parentUuid": "14d3f013_479438b2",
       "range": {
         "startLine": 229,
         "startChar": 61,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f26c0d_08c7d305",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 17
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T21:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06f5de80_996ed9a9",
+      "range": {
+        "startLine": 274,
+        "startChar": 1,
+        "endLine": 276,
+        "endChar": 51
+      },
+      "revId": "3f204ad32375daac9996318eb11f39d3d92f697c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28c152e0_1934ee7e",
@@ -83,6 +155,30 @@
       "writtenOn": "2022-12-13T20:31:38Z",
       "side": 1,
       "message": "After this point it can be converted to a key:\n\n```\nif props[\"task_backend\"] !\u003d None:\n    props[\"task_backend\"] \u003d keys.task_backend(props[\"task_backend\"])\n```",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 0
+      },
+      "revId": "3f204ad32375daac9996318eb11f39d3d92f697c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "562ff7ae_95c7d8b8",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 17
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T21:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28c152e0_1934ee7e",
       "range": {
         "startLine": 290,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f95cf05_02a682c0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/task_backend.star",
+        "patchSetId": 17
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T21:23:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc89366_027b11c4",
+      "range": {
+        "startLine": 36,
+        "startChar": 47,
+        "endLine": 36,
+        "endChar": 55
+      },
+      "revId": "3f204ad32375daac9996318eb11f39d3d92f697c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59162434_ff8f2f87",
@@ -129,6 +249,30 @@
       "writtenOn": "2022-12-13T20:31:38Z",
       "side": 1,
       "message": "or a proto message\n\nAlso the proto message part needs a test.",
+      "range": {
+        "startLine": 68,
+        "startChar": 14,
+        "endLine": 68,
+        "endChar": 24
+      },
+      "revId": "3f204ad32375daac9996318eb11f39d3d92f697c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bdbd7ed_80015570",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/task_backend.star",
+        "patchSetId": 17
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T21:23:15Z",
+      "side": 1,
+      "message": "added a test for this.",
+      "parentUuid": "59162434_ff8f2f87",
       "range": {
         "startLine": 68,
         "startChar": 14,
