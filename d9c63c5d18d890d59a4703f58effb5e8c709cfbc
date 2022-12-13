@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0178f7c7_8dd52db8",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 18
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-13T21:59:12Z",
+      "side": 1,
+      "message": "nit:\n\n```\nprops \u003d {\n   \"task_backend\": keys.task_backend(task_backend) if task_backend !\u003d None else None,\n}\n```\n\nGrabbing `task_backend_key` here is incorrect, since it may change in the loop below.",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 278,
+        "endChar": 36
+      },
+      "revId": "d9c63c5d18d890d59a4703f58effb5e8c709cfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b5870883_7bccdceb",
@@ -19,6 +42,145 @@
         "startChar": 8,
         "endLine": 291,
         "endChar": 49
+      },
+      "revId": "d9c63c5d18d890d59a4703f58effb5e8c709cfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf03ba77_d39aeba2",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 18
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-13T21:59:12Z",
+      "side": 1,
+      "message": "Actually, just replace `\"task_backend\": validate.string,` in the rule definition below with `keys.task_backend` and it should make `def_val` be a key here as well.",
+      "parentUuid": "b5870883_7bccdceb",
+      "range": {
+        "startLine": 290,
+        "startChar": 8,
+        "endLine": 291,
+        "endChar": 49
+      },
+      "revId": "d9c63c5d18d890d59a4703f58effb5e8c709cfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40342a7f_d370eac9",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 18
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-13T21:59:12Z",
+      "side": 1,
+      "message": "`props[\"task_backend\"]`",
+      "range": {
+        "startLine": 331,
+        "startChar": 7,
+        "endLine": 331,
+        "endChar": 19
+      },
+      "revId": "d9c63c5d18d890d59a4703f58effb5e8c709cfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e7c6530_6826c887",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 18
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-13T21:59:12Z",
+      "side": 1,
+      "message": "`props[\"task_backend\"]`",
+      "range": {
+        "startLine": 332,
+        "startChar": 36,
+        "endLine": 332,
+        "endChar": 52
+      },
+      "revId": "d9c63c5d18d890d59a4703f58effb5e8c709cfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08c64eec_43843e4b",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/task_backend.star",
+        "patchSetId": 18
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-13T21:59:12Z",
+      "side": 1,
+      "message": "1. This is not really useful (especially for `config`).\n2. This just populates `ctx.defaults`. The rule implementation still needs to use it.\n\n\nLet\u0027s not do it for now. It is easier to add later than to remove.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 7
+      },
+      "revId": "d9c63c5d18d890d59a4703f58effb5e8c709cfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01187bb1_fe5eb840",
+        "filename": "lucicfg/testdata/errors/bad_task_backend_default.star",
+        "patchSetId": 18
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-13T21:59:12Z",
+      "side": 1,
+      "message": "This doesn\u0027t look like a user-friendly error message",
+      "range": {
+        "startLine": 31,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 47
+      },
+      "revId": "d9c63c5d18d890d59a4703f58effb5e8c709cfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724a7963_ac348e0c",
+        "filename": "lucicfg/testdata/misc/task_backend.star",
+        "patchSetId": 18
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-13T21:59:12Z",
+      "side": 1,
+      "message": "For large configs this will actually look like crap (a giant unreadable single-line string). `config_json` proto fields needs to be annotated like https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_proto/go.chromium.org/luci/buildbucket/proto/project_config.proto;l\u003d268\n\nIt will make the serializer produce a nicer-looking multi-line string literal.",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 44
       },
       "revId": "d9c63c5d18d890d59a4703f58effb5e8c709cfbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
