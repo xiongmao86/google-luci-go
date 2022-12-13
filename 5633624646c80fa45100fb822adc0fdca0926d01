@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d1da741_8fe8d7eb",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-13T02:36:37Z",
+      "side": 1,
+      "message": "Not currently implemented?",
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73f4974f_6e9d0be0",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-13T02:36:37Z",
+      "side": 1,
+      "message": "Maybe add a comment:\n// Implements encoding.TextUnmarshaler.",
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddc94c66_6e134815",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-13T02:36:37Z",
+      "side": 1,
+      "message": "Maybe add a comment:\n// Implements encoding.TextMarshaler.",
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3addef87_72d38373",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-13T02:36:37Z",
+      "side": 1,
+      "message": "This implementation reads a bit funny to me. At the very least, to make sense, it requires the user to know that an empty byte array is a valid marshaled representation of an empty protobuf.\n\nSomething like this would be more readable to me, as it does not rely on the reader knowing that fact:\n```\nmsg :\u003d s.Struct\nif msg \u003d\u003d nil {\n  msg \u003d \u0026structpb.Struct{}\n}\nreturn protojson.Marshal(msg)\n```",
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79e2088a_7b62742e",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-13T02:36:37Z",
+      "side": 1,
+      "message": "This is marshaling the struct you have defined, not the protocol buffer?",
+      "range": {
+        "startLine": 176,
+        "startChar": 26,
+        "endLine": 176,
+        "endChar": 27
+      },
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b1c2e10_79c88753",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-13T02:36:37Z",
+      "side": 1,
+      "message": "nit: see below, this makes me think it is getting the invocation properties of the current invocation, rather than the value to set it to.",
+      "range": {
+        "startLine": 284,
+        "startChar": 38,
+        "endLine": 284,
+        "endChar": 41
+      },
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74a9a8d_c5a72af0",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-13T02:36:37Z",
+      "side": 1,
+      "message": "nit: naming a method get...() is not idiomatic go unless the underlying concept is called \u0027get\u0027 (e.g. HTTP GET).",
+      "range": {
+        "startLine": 413,
+        "startChar": 20,
+        "endLine": 413,
+        "endChar": 24
+      },
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2815800_e8235099",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-13T02:36:37Z",
+      "side": 1,
+      "message": "nit: maybe invPropertiesToSet? (this method name made me think it got the current properties of the invocation)\n\nA brief comment that this may return \u0027nil\u0027 if there is nothing to set would be good too.",
+      "range": {
+        "startLine": 413,
+        "startChar": 20,
+        "endLine": 413,
+        "endChar": 36
+      },
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
