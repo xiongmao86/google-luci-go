@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6e6d2ae_0c520db9",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-13T03:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd28a6cd_b94a7a0d",
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73f4974f_6e9d0be0",
@@ -191,6 +209,24 @@
       "side": 1,
       "message": "\u003e but I believe the \u0027return nil, nil\u0027 is more problematic in that case.\n\nCould you elaborate a bit futher?\n\n\u003e Or are you trying to handle presence detection here?\n\nYes.\n\n\u003e How does the UnmarshalText respond if text \u003d nil \n\nIt returns an empty array. When running `rdb stream -help`, you will see that there\u0027s no default value for `-inv-properties` (rather than `\"{}\"` if we use `\u0026structpb.Struct{}` here).",
       "parentUuid": "9612c8d5_bdf711ed",
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bda6c61_f346d8ee",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-13T03:26:43Z",
+      "side": 1,
+      "message": "\u003e Could you elaborate a bit further?\n\nNo longer required, the bit about presence detection makes sense and negates my comment. Maybe you can add a comment to that effect.\n\nAs for\n\u003e It returns an empty array. \n\nWhat do you mean by this?\n\nWouldn\u0027t protojson.Unmarshal(nil, properties) still leave properties !\u003d nil (probably as an empty struct like \u0026structpb.Struct{})?\nThus if we pass no value for -inv-properties and accept the default value, we are going to try and set the invocation properties to this empty struct.",
+      "parentUuid": "3a884a69_b553cefe",
       "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
