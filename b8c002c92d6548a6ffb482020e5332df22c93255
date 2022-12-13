@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f085722_f4090057",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-13T21:39:05Z",
+      "side": 1,
+      "message": "Talked offline, currently no user is expected to receive the internal builds_v2 notifications yet (the plan is to migration CV in the near future).\n\nLet\u0027s hold on sending internal builds_v2 notifications for now until we\u0027re ready to migrate CV.",
+      "revId": "b8c002c92d6548a6ffb482020e5332df22c93255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
