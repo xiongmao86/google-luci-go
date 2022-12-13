@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c366e60a_32416780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-13T23:01:25Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4506d57e7ec891c67813d233a5ada73b0037a777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "710a9c4e_58cfe0b3",
+        "filename": "buildbucket/appengine/frontend/service-default-go.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-13T23:01:25Z",
+      "side": 1,
+      "message": "I would put this in a separate CL",
+      "revId": "4506d57e7ec891c67813d233a5ada73b0037a777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
