@@ -448,6 +448,30 @@
       },
       "revId": "d9c63c5d18d890d59a4703f58effb5e8c709cfbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ba922f0_b42f4239",
+        "filename": "lucicfg/testdata/misc/task_backend.star",
+        "patchSetId": 18
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T23:37:57Z",
+      "side": 1,
+      "message": "updated. looks better now.",
+      "parentUuid": "cb2e4d54_18d06f65",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "d9c63c5d18d890d59a4703f58effb5e8c709cfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
