@@ -109,6 +109,7 @@ function redis.call(method, ...)
 end
 
 Utils = loadfile('../../lua/utils.lua')(PB, policyNames)
+Policy = loadfile('../../lua/policy.lua')(PB, Utils)
 Account = loadfile('../../lua/account.lua')(PB, Utils)
 
 -- This is a hack; we hook the output to reset global state.
@@ -119,6 +120,7 @@ lu.LuaUnit.outputType.startTest = function( self, testName )
   redis.DATA = {}
   redis.TTL = {}
 
+  Policy.CACHE = {}
   Account.CACHE = {}
   Utils.NOW = PB.new("google.protobuf.Timestamp", {
     seconds = T0_SEC,
