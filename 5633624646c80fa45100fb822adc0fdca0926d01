@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "adb3a170_0b6216d9",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-13T03:09:11Z",
+      "side": 1,
+      "message": "In that is the case, \u0027nil\u0027 is an invalid serialization, no?",
+      "parentUuid": "dbd3b388_eb98dcea",
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79e2088a_7b62742e",
         "filename": "resultdb/cli/cmd_stream.go",
         "patchSetId": 4
