@@ -327,6 +327,30 @@
       },
       "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb04336f_214f0587",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-13T03:06:24Z",
+      "side": 1,
+      "message": "Not fixed?",
+      "parentUuid": "c06e6cab_d2194bb1",
+      "range": {
+        "startLine": 413,
+        "startChar": 20,
+        "endLine": 413,
+        "endChar": 24
+      },
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
