@@ -233,6 +233,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6730ad2e_9ad94ba2",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-13T03:44:39Z",
+      "side": 1,
+      "message": "\u003e Maybe you can add a comment to that effect.\nAdded.\n\n\u003e Wouldn\u0027t protojson.Unmarshal(nil, properties) still leave properties !\u003d nil (probably as an empty struct like \u0026structpb.Struct{})?\n\n`protojson.Unmarshal(nil, properties)` will fail.\n\n\u003e Thus if we pass no value for -inv-properties and accept the default value, we are going to try and set the invocation properties to this empty struct.\n\nThis won\u0027t happen because the parsing logic won\u0027t be triggered when no value is provided. It just uses the default value directly (it won\u0027t serialized the default value then deserialized it).\n\nBut you are right, for the completeness of the implementation, it\u0027s probably better to make `UnmarshalText` matches `MarshalText`. Updated `UnmarshalText` to fix that.",
+      "parentUuid": "0bda6c61_f346d8ee",
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79e2088a_7b62742e",
         "filename": "resultdb/cli/cmd_stream.go",
         "patchSetId": 4
