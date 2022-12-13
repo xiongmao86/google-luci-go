@@ -46,6 +46,30 @@
       },
       "revId": "c734a32065be3c394626d616511f95953a963d3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b12f3bb9_256e8115",
+        "filename": "swarming/proto/api_v2/swarming.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2022-12-13T19:47:29Z",
+      "side": 1,
+      "message": "Sounds good - I will leave as is.",
+      "parentUuid": "63f5cb4b_ab5461a9",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "c734a32065be3c394626d616511f95953a963d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
