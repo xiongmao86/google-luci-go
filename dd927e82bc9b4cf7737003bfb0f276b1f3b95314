@@ -16,6 +16,24 @@
       "message": "I may miss some context, could you tell me why do we need it?",
       "revId": "dd927e82bc9b4cf7737003bfb0f276b1f3b95314",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d9086e6_2da5645f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T23:21:57Z",
+      "side": 1,
+      "message": "oh yes! vadim pointed out that this would look bad for large configs. \n\nSee comments here https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4068619/18/lucicfg/testdata/misc/task_backend.star#35",
+      "parentUuid": "5a6e44a7_e152b779",
+      "revId": "dd927e82bc9b4cf7737003bfb0f276b1f3b95314",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
