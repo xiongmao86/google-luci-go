@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf029519_dbe96bda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T20:16:25Z",
+      "side": 1,
+      "message": "that helped!",
+      "parentUuid": "d93c4259_ee517132",
+      "revId": "6cd201446544abc4cccf9ecacf9300428b291f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "864ab7df_e3e17d06",
@@ -64,6 +82,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8a02bed_4c765629",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/task_backend.star",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T20:16:25Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "1001a7e9_70d2a3ad",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "6cd201446544abc4cccf9ecacf9300428b291f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dac98f0c_91ac8149",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/task_backend.star",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T20:16:25Z",
+      "side": 1,
+      "message": "I think it will just be local so that a user creates a `luci.task_backend(name\u003d\"abc\", target\u003d\"xyz\")` and then in the actual generated config we only see the target and not the name.",
+      "parentUuid": "864ab7df_e3e17d06",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "6cd201446544abc4cccf9ecacf9300428b291f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46c28cd3_74312d09",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-12-12T23:33:50Z",
       "side": 1,
       "message": "just \"config\", JSON is unimportant",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "6cd201446544abc4cccf9ecacf9300428b291f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e84a49b_e606d40f",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/task_backend.star",
+        "patchSetId": 16
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T20:16:25Z",
+      "side": 1,
+      "message": "ok sgtm. I was just following what the proto has https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/project_config.proto;l\u003d187\n\nI changed the fields to config.",
+      "parentUuid": "46c28cd3_74312d09",
       "range": {
         "startLine": 31,
         "startChar": 6,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c820f0d2_f34ef66b",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/task_backend.star",
+        "patchSetId": 16
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T20:16:25Z",
+      "side": 1,
+      "message": "sgtm. I created a new `_validate_config` function to implement this.",
+      "parentUuid": "646fee19_7a4213f3",
+      "range": {
+        "startLine": 31,
+        "startChar": 19,
+        "endLine": 32,
+        "endChar": 25
+      },
+      "revId": "6cd201446544abc4cccf9ecacf9300428b291f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b541f8d9_e5da889b",
@@ -123,6 +237,30 @@
       "writtenOn": "2022-12-12T23:33:50Z",
       "side": 1,
       "message": "stdlib/internal/validate.star is for generic functions independent of LUCI. Better to move this function to luci/rules/task_backend.star. No need to export it either.",
+      "range": {
+        "startLine": 81,
+        "startChar": 4,
+        "endLine": 81,
+        "endChar": 19
+      },
+      "revId": "6cd201446544abc4cccf9ecacf9300428b291f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f41d943_be2eae44",
+        "filename": "lucicfg/starlark/stdlib/internal/validate.star",
+        "patchSetId": 16
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T20:16:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b541f8d9_e5da889b",
       "range": {
         "startLine": 81,
         "startChar": 4,
@@ -156,6 +294,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe1e5053_6349ec18",
+        "filename": "lucicfg/starlark/stdlib/internal/validate.star",
+        "patchSetId": 16
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T20:16:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26ab6002_302ae808",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 51
+      },
+      "revId": "6cd201446544abc4cccf9ecacf9300428b291f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5130ea49_1ddeaaf5",
@@ -169,6 +331,30 @@
       "writtenOn": "2022-12-12T23:33:50Z",
       "side": 1,
       "message": "This doesn\u0027t look right, you probably forgot % somewhere",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 75
+      },
+      "revId": "6cd201446544abc4cccf9ecacf9300428b291f92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "387f9c40_b8c60038",
+        "filename": "lucicfg/testdata/errors/bad_task_backend.star",
+        "patchSetId": 16
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T20:16:25Z",
+      "side": 1,
+      "message": "yup I did. thanks for pointing it out!",
+      "parentUuid": "5130ea49_1ddeaaf5",
       "range": {
         "startLine": 30,
         "startChar": 2,
