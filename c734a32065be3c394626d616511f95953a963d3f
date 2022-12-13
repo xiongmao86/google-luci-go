@@ -22,6 +22,30 @@
       },
       "revId": "c734a32065be3c394626d616511f95953a963d3f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63f5cb4b_ab5461a9",
+        "filename": "swarming/proto/api_v2/swarming.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-13T19:05:44Z",
+      "side": 1,
+      "message": "No, this is fine. Package name matching directory name is a convention, not a requirement. And for proto packages specifically it is very often not followed. I think keeping the package name \"apipb\" would be cleaner.",
+      "parentUuid": "ebaa3918_ffb45b95",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 13
+      },
+      "revId": "c734a32065be3c394626d616511f95953a963d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
