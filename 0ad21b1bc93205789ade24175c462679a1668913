@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32bc9bac_20844729",
+        "filename": "swarming/proto/README.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2022-12-13T22:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb56a884_180bdccc",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "0ad21b1bc93205789ade24175c462679a1668913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "562dcd02_a9239370",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-13T22:49:38Z",
       "side": 1,
       "message": "nit: \"contains swarming.v2 protos.\"\n\n(v1 is actually in a different package)",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 62
+      },
+      "revId": "0ad21b1bc93205789ade24175c462679a1668913",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f67cdd9_c8e9a250",
+        "filename": "swarming/proto/api_v2/gen.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2022-12-13T22:54:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "562dcd02_a9239370",
       "range": {
         "startLine": 15,
         "startChar": 17,
