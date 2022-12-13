@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81916364_50699d5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-13T23:14:24Z",
+      "side": 1,
+      "message": "As suggested in https://crrev.com/c/4103903, separate them into a different CL.",
+      "revId": "bb17a0d10d9df800c7c7e3ae27603322d249e0be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
