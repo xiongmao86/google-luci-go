@@ -143,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b187dca4_bf184dd3",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 18
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T23:20:18Z",
+      "side": 1,
+      "message": "oh nice. ok changed the default and removed this code.",
+      "parentUuid": "1d18804c_c18bc9f1",
+      "range": {
+        "startLine": 290,
+        "startChar": 8,
+        "endLine": 291,
+        "endChar": 49
+      },
+      "revId": "d9c63c5d18d890d59a4703f58effb5e8c709cfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40342a7f_d370eac9",
@@ -368,6 +392,30 @@
       "side": 1,
       "message": "good call. will make a CL for adding that.",
       "parentUuid": "724a7963_ac348e0c",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "d9c63c5d18d890d59a4703f58effb5e8c709cfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bfdb5ae_0da26572",
+        "filename": "lucicfg/testdata/misc/task_backend.star",
+        "patchSetId": 18
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T23:20:18Z",
+      "side": 1,
+      "message": "CL: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4103463",
+      "parentUuid": "5bad3f49_7370cb69",
       "range": {
         "startLine": 35,
         "startChar": 10,

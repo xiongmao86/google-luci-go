@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54b08543_8d28bd92",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 19
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T23:20:18Z",
+      "side": 1,
+      "message": "ah I see. Done.",
+      "parentUuid": "5d0fb1a6_42744021",
+      "range": {
+        "startLine": 274,
+        "startChar": 4,
+        "endLine": 274,
+        "endChar": 93
+      },
+      "revId": "eb96091ee3b3e7cf7955ed2da76f32660bcea55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2df4e08_0eea0842",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-13T23:14:40Z",
       "side": 1,
       "message": "nit: is typo intentional?",
+      "range": {
+        "startLine": 1,
+        "startChar": 40,
+        "endLine": 1,
+        "endChar": 47
+      },
+      "revId": "eb96091ee3b3e7cf7955ed2da76f32660bcea55b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d0cbb4_15c441ff",
+        "filename": "lucicfg/testdata/errors/bad_task_backend_default.star",
+        "patchSetId": 19
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T23:20:18Z",
+      "side": 1,
+      "message": "nope I just cant spell!",
+      "parentUuid": "c2df4e08_0eea0842",
       "range": {
         "startLine": 1,
         "startChar": 40,
