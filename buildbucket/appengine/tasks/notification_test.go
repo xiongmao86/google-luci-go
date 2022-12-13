@@ -16,8 +16,10 @@ package tasks
 
 import (
 	"context"
+	"sort"
 	"testing"
 
+	"go.chromium.org/luci/server/tq/tqtesting"
 	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/structpb"
@@ -50,16 +52,35 @@ func TestNotification(t *testing.T) {
 		ctx, sch := tq.TestingContext(ctx, nil)
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
+		So(datastore.Put(ctx, &model.Project{
+			ID: "project_with_external_topics",
+			CommonConfig: &pb.BuildbucketCfg_CommonConfig{
+				BuildsNotificationTopics: []*pb.BuildbucketCfg_Topic{
+					{
+						Name: "projects/my-cloud-project/topics/my-topic",
+					},
+				},
+			},
+		}), ShouldBeNil)
+
+		sortTasksByClassName := func(tasks tqtesting.TaskList) {
+			sort.Slice(tasks, func(i, j int) bool {
+				return tasks[i].Class < tasks[j].Class
+			})
+		}
 
 		Convey("w/o callback", func() {
 			txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
-				return NotifyPubSub(ctx, &model.Build{ID: 123})
+				return NotifyPubSub(ctx, &model.Build{ID: 123, Project: "project_no_external_topics"})
 			}, nil)
 			So(txErr, ShouldBeNil)
 			tasks := sch.Tasks()
-			So(tasks, ShouldHaveLength, 1)
+			sortTasksByClassName(tasks)
+			So(tasks, ShouldHaveLength, 2)
 			So(tasks[0].Payload.(*taskdefs.NotifyPubSub).GetBuildId(), ShouldEqual, 123)
 			So(tasks[0].Payload.(*taskdefs.NotifyPubSub).GetCallback(), ShouldBeFalse)
+			So(tasks[1].Payload.(*taskdefs.NotifyPubSubGo).GetBuildId(), ShouldEqual, 123)
+			So(tasks[1].Payload.(*taskdefs.NotifyPubSubGo).Topic, ShouldBeNil)
 		})
 
 		Convey("w/ callback", func() {
@@ -69,11 +90,12 @@ func TestNotification(t *testing.T) {
 					Topic:     "topic",
 					UserData:  []byte("user_data"),
 				}
-				return NotifyPubSub(ctx, &model.Build{ID: 123, PubSubCallback: cb})
+				return NotifyPubSub(ctx, &model.Build{ID: 123, PubSubCallback: cb, Project: "project_no_external_topics"})
 			}, nil)
 			So(txErr, ShouldBeNil)
 			tasks := sch.Tasks()
-			So(tasks, ShouldHaveLength, 2)
+			sortTasksByClassName(tasks)
+			So(tasks, ShouldHaveLength, 3)
 
 			n1 := tasks[0].Payload.(*taskdefs.NotifyPubSub)
 			n2 := tasks[1].Payload.(*taskdefs.NotifyPubSub)
@@ -81,6 +103,47 @@ func TestNotification(t *testing.T) {
 			So(n2.GetBuildId(), ShouldEqual, 123)
 			// One w/ callback and one w/o callback.
 			So(n1.GetCallback() != n2.GetCallback(), ShouldBeTrue)
+
+			So(tasks[2].Payload.(*taskdefs.NotifyPubSubGo).GetBuildId(), ShouldEqual, 123)
+			So(tasks[2].Payload.(*taskdefs.NotifyPubSubGo).Topic, ShouldBeNil)
+		})
+
+		Convey("has external topics", func() {
+			txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+				return NotifyPubSub(ctx, &model.Build{ID: 123, Project: "project_with_external_topics"})
+			}, nil)
+			So(txErr, ShouldBeNil)
+			tasks := sch.Tasks()
+			sortTasksByClassName(tasks)
+			So(tasks, ShouldHaveLength, 3)
+			So(tasks[0].Payload.(*taskdefs.NotifyPubSub).GetBuildId(), ShouldEqual, 123)
+			So(tasks[0].Payload.(*taskdefs.NotifyPubSub).GetCallback(), ShouldBeFalse)
+			taskGo1 := tasks[1].Payload.(*taskdefs.NotifyPubSubGo)
+			taskGo2 := tasks[2].Payload.(*taskdefs.NotifyPubSubGo)
+			So(taskGo1.BuildId, ShouldEqual, 123)
+			So(taskGo2.BuildId, ShouldEqual, 123)
+
+			// one task should have the topic field.
+			hasTopicField := taskGo1.Topic != nil || taskGo2.Topic != nil
+			So(hasTopicField, ShouldBeTrue)
+		})
+
+		Convey("empty project.common_config", func() {
+			So(datastore.Put(ctx, &model.Project{
+				ID: "project_empty",
+				CommonConfig: &pb.BuildbucketCfg_CommonConfig{},
+			}), ShouldBeNil)
+			txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+				return NotifyPubSub(ctx, &model.Build{ID: 123, Project: "project_empty"})
+			}, nil)
+			So(txErr, ShouldBeNil)
+			tasks := sch.Tasks()
+			sortTasksByClassName(tasks)
+			So(tasks, ShouldHaveLength, 2)
+			So(tasks[0].Payload.(*taskdefs.NotifyPubSub).GetBuildId(), ShouldEqual, 123)
+			So(tasks[0].Payload.(*taskdefs.NotifyPubSub).GetCallback(), ShouldBeFalse)
+			So(tasks[1].Payload.(*taskdefs.NotifyPubSubGo).GetBuildId(), ShouldEqual, 123)
+			So(tasks[1].Payload.(*taskdefs.NotifyPubSubGo).Topic, ShouldBeNil)
 		})
 	})
 
