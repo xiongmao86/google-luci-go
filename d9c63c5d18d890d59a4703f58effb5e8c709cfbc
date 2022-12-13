@@ -424,6 +424,30 @@
       },
       "revId": "d9c63c5d18d890d59a4703f58effb5e8c709cfbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb2e4d54_18d06f65",
+        "filename": "lucicfg/testdata/misc/task_backend.star",
+        "patchSetId": 18
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-13T23:25:06Z",
+      "side": 1,
+      "message": "Let\u0027s wait until it lands, then rebase and confirm generated JSON field looks nice now.",
+      "parentUuid": "9bfdb5ae_0da26572",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 44
+      },
+      "revId": "d9c63c5d18d890d59a4703f58effb5e8c709cfbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

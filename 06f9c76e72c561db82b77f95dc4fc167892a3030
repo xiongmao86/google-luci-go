@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12cb1dbb_a106b224",
+        "filename": "lucicfg/testdata/errors/bad_task_backend_default.star",
+        "patchSetId": 20
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-13T23:25:06Z",
+      "side": 1,
+      "message": "looks like you need to regenerate tests (and also run fmt-lint.sh)",
+      "range": {
+        "startLine": 31,
+        "startChar": 76,
+        "endLine": 31,
+        "endChar": 83
+      },
+      "revId": "06f9c76e72c561db82b77f95dc4fc167892a3030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
