@@ -28,6 +28,8 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/server/bqlog"
+	"go.chromium.org/luci/server/secrets"
+	"go.chromium.org/luci/server/secrets/testsecrets"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/model"
@@ -277,8 +279,10 @@ func TestValidateBuildToken(t *testing.T) {
 	Convey("validateBuildToken", t, func() {
 		ctx := memory.Use(context.Background())
 		ctx, _ = testclock.UseTime(ctx, time.Unix(1444945245, 0))
-		tk1, _ := buildtoken.GenerateToken(1, pb.TokenBody_BUILD)
-		tk2, _ := buildtoken.GenerateToken(1, pb.TokenBody_BUILD)
+		ctx = secrets.Use(ctx, &testsecrets.Store{})
+
+		tk1, _ := buildtoken.GenerateToken(ctx, 1, pb.TokenBody_BUILD)
+		tk2, _ := buildtoken.GenerateToken(ctx, 1, pb.TokenBody_BUILD)
 		build := &model.Build{
 			ID: 1,
 			Proto: &pb.Build{
@@ -296,24 +300,24 @@ func TestValidateBuildToken(t *testing.T) {
 
 		Convey("Works", func() {
 			ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, tk1))
-			_, _, err := validateBuildToken(ctx, 1, true)
+			_, _, err := validateBuildTokenAndMaybeGetBuild(ctx, 1, true)
 			So(err, ShouldBeNil)
 		})
 
 		Convey("BuildTokenHeader", func() {
 			ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildTokenHeader, tk1))
-			_, _, err := validateBuildToken(ctx, 1, true)
+			_, _, err := validateBuildTokenAndMaybeGetBuild(ctx, 1, true)
 			So(err, ShouldBeNil)
 		})
 
 		Convey("Fails", func() {
 			Convey("if unmatched", func() {
 				ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, tk2))
-				_, _, err := validateBuildToken(ctx, 1, true)
+				_, _, err := validateBuildTokenAndMaybeGetBuild(ctx, 1, true)
 				So(err, ShouldNotBeNil)
 			})
 			Convey("if missing", func() {
-				_, _, err := validateBuildToken(ctx, 1, true)
+				_, _, err := validateBuildTokenAndMaybeGetBuild(ctx, 1, true)
 				So(err, ShouldNotBeNil)
 			})
 		})
@@ -326,8 +330,11 @@ func TestValidateBuildTaskToken(t *testing.T) {
 	Convey("validateBuildTaskToken", t, func() {
 		ctx := memory.Use(context.Background())
 		ctx, _ = testclock.UseTime(ctx, time.Unix(1444945245, 0))
-		tk1, _ := buildtoken.GenerateToken(1, pb.TokenBody_TASK)
-		tk2, _ := buildtoken.GenerateToken(1, pb.TokenBody_TASK)
+		tk1, err := buildtoken.GenerateToken(ctx, 1, pb.TokenBody_TASK)
+		So(err, ShouldBeNil)
+		tk2, err := buildtoken.GenerateToken(ctx, 1, pb.TokenBody_TASK)
+		So(err, ShouldBeNil)
+
 		build := &model.Build{
 			ID: 1,
 			Proto: &pb.Build{

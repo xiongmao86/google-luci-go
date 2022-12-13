@@ -17,12 +17,15 @@
 package buildtoken
 
 import (
+	"context"
 	"encoding/base64"
 	"testing"
 
 	"google.golang.org/protobuf/proto"
 
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/server/secrets"
+	"go.chromium.org/luci/server/secrets/testsecrets"
 
 	. "github.com/smartystreets/goconvey/convey"
 
@@ -33,24 +36,45 @@ func TestBuildToken(t *testing.T) {
 	t.Parallel()
 
 	Convey("build token", t, func() {
-		Convey("success", func() {
+		secretStore := &testsecrets.Store{
+			Secrets: map[string]secrets.Secret{
+				"somekey": {Active: []byte("i r key")},
+			},
+		}
+		ctx := secrets.Use(context.Background(), secretStore)
+		ctx = secrets.GeneratePrimaryTinkAEADForTest(ctx)
+
+		Convey("success (plaintext)", func() {
 			bID := int64(123)
-			token, err := GenerateToken(bID, pb.TokenBody_BUILD)
+			token, err := GenerateToken(ctx, bID, pb.TokenBody_BUILD)
 			So(err, ShouldBeNil)
-			tBody, err := ParseToTokenBody(token)
+			tBody, authenticated, err := ParseToTokenBody(ctx, token)
 			So(err, ShouldBeNil)
+			So(authenticated, ShouldBeFalse)
+			So(tBody.BuildId, ShouldEqual, bID)
+			So(tBody.Purpose, ShouldEqual, pb.TokenBody_BUILD)
+			So(len(tBody.State), ShouldNotEqual, 0)
+		})
+
+		Convey("success (encrypted)", func() {
+			bID := int64(123)
+			token, err := generateEncryptedToken(ctx, bID, pb.TokenBody_BUILD)
+			So(err, ShouldBeNil)
+			tBody, authenticated, err := ParseToTokenBody(ctx, token)
+			So(err, ShouldBeNil)
+			So(authenticated, ShouldBeTrue)
 			So(tBody.BuildId, ShouldEqual, bID)
 			So(tBody.Purpose, ShouldEqual, pb.TokenBody_BUILD)
 			So(len(tBody.State), ShouldNotEqual, 0)
 		})
 
 		Convey("not base64 encoded token", func() {
-			_, err := ParseToTokenBody("invalid token")
+			_, _, err := ParseToTokenBody(ctx, "invalid token")
 			So(err, ShouldErrLike, "error decoding token")
 		})
 
 		Convey("bad base64 encoded token", func() {
-			_, err := ParseToTokenBody("abckish")
+			_, _, err := ParseToTokenBody(ctx, "abckish")
 			So(err, ShouldErrLike, "error unmarshalling token")
 		})
 
@@ -67,7 +91,7 @@ func TestBuildToken(t *testing.T) {
 			}
 			tkeBytes, err := proto.Marshal(tkEnvelop)
 			So(err, ShouldBeNil)
-			_, err = ParseToTokenBody(base64.RawURLEncoding.EncodeToString(tkeBytes))
+			_, _, err = ParseToTokenBody(ctx, base64.RawURLEncoding.EncodeToString(tkeBytes))
 			So(err, ShouldErrLike, "token with version 0 is not supported")
 		})
 	})

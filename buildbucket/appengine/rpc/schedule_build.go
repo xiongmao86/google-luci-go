@@ -193,7 +193,7 @@ func validateProperties(p *structpb.Struct) error {
 
 // validateParent validates the given parent build.
 func validateParent(ctx context.Context) (*model.Build, error) {
-	_, pBld, err := validateBuildToken(ctx, 0, false)
+	_, pBld, err := validateBuildTokenAndMaybeGetBuild(ctx, 0, false)
 	switch {
 	case err != nil:
 		return nil, err
@@ -1224,7 +1224,7 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 	validReq, idxMapBlds := getValidReqs(reqs, merr)
 	blds := make([]*model.Build, len(validReq))
 
-	_, pBld, err := validateBuildToken(ctx, 0, false)
+	_, pBld, err := validateBuildTokenAndMaybeGetBuild(ctx, 0, false)
 	if err != nil {
 		return nil, err
 	}

@@ -312,6 +312,8 @@ func valdiateTokenPurposeMatchesHeader(purpose pb.TokenBody_Purpose, header stri
 //
 // tokenHeader should be one of a token constant defined in
 // infra/go/src/go.chromium.org/luci/buildbucket/proto.go
+//
+// If the token was encrypted, this will not return the Build.
 func validateToken(ctx context.Context, bID int64, requireToken bool, tokenHeader string) (*pb.TokenBody, *model.Build, error) {
 	md, _ := metadata.FromIncomingContext(ctx)
 	buildToks := md.Get(tokenHeader)
@@ -336,10 +338,15 @@ func validateToken(ctx context.Context, bID int64, requireToken bool, tokenHeade
 	}
 
 	bldTok := buildToks[0]
-	tokBody, err := buildtoken.ParseToTokenBody(bldTok)
+	tokBody, authenticated, err := buildtoken.ParseToTokenBody(ctx, bldTok)
 	// There's something wrong with the build token itself.
 	if err != nil {
 		return nil, nil, err
+	}
+
+	if authenticated {
+		// This token is verified already; no need to fetch build.
+		return tokBody, nil, nil
 	}
 
 	if tokBody != nil {
@@ -373,9 +380,23 @@ func validateToken(ctx context.Context, bID int64, requireToken bool, tokenHeade
 	return nil, nil, perm.NotFoundErr(ctx)
 }
 
-// validateBuildToken validates the update token for the UpdateBuild RPC.
-func validateBuildToken(ctx context.Context, bID int64, requireToken bool) (*pb.TokenBody, *model.Build, error) {
+// validateBuildTokenWithoutBuild validates the update token for the UpdateBuild RPC.
+//
+// May return token with nil build if token was encrypted and so there was no
+// need to fetch the build.
+func validateBuildTokenWithoutBuild(ctx context.Context, bID int64, requireToken bool) (*pb.TokenBody, *model.Build, error) {
 	return validateToken(ctx, bID, requireToken, buildbucket.BuildbucketTokenHeader)
+}
+
+// validateBuildTokenWithBuild validates the update token for the UpdateBuild RPC.
+//
+// This will always return a populated `build`.
+func validateBuildTokenAndMaybeGetBuild(ctx context.Context, bID int64, requireToken bool) (*pb.TokenBody, *model.Build, error) {
+	tok, bld, err := validateToken(ctx, bID, requireToken, buildbucket.BuildbucketTokenHeader)
+	if err == nil && bld == nil && tok != nil {
+		bld, err = getBuild(ctx, tok.BuildId)
+	}
+	return tok, bld, err
 }
 
 // validateBuildTaskToken validates the update token for the UpdateBuildTask RPC.

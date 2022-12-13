@@ -585,10 +585,20 @@ func (*Builds) UpdateBuild(ctx context.Context, req *pb.UpdateBuildRequest) (*pb
 		return nil, appstatus.BadRequest(errors.Annotate(err, "invalid mask").Err())
 	}
 
-	// TODO(crbug.com/1152628) - Use Cloud Secret Manager to validate build update tokens.
-	_, build, err := validateBuildToken(ctx, req.Build.Id, true)
+	// TODO(crbug.com/1286550) - Move this up to the top, remove 'build' from the
+	// returned signature, and and remove CanUpdateBuild once all update tokens
+	// are encrypted.
+	//
+	// This TODO is the reason this uses validateBuildTokenWithoutBuild rather
+	// than validateBuildTokenAndMaybeGetBuild.
+	token, build, err := validateBuildTokenWithoutBuild(ctx, req.Build.Id, true)
 	if err != nil {
 		return nil, err
+	}
+	if build == nil {
+		if build, err = getBuild(ctx, token.BuildId); err != nil {
+			return nil, err
+		}
 	}
 
 	// pre-check if the build can be updated before updating it with a transaction.
@@ -600,9 +610,8 @@ func (*Builds) UpdateBuild(ctx context.Context, req *pb.UpdateBuildRequest) (*pb
 	if err != nil {
 		if _, isAppStatusErr := appstatus.Get(err); isAppStatusErr {
 			return nil, err
-		} else {
-			return nil, appstatus.Errorf(codes.Internal, "failed to update the build entity: %s", err)
 		}
+		return nil, appstatus.Errorf(codes.Internal, "failed to update the build entity: %s", err)
 	}
 
 	// We don't need to redact the build details here, because this can only be called
