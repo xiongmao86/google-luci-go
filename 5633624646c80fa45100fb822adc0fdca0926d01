@@ -161,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9612c8d5_bdf711ed",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-13T03:12:33Z",
+      "side": 1,
+      "message": "(I missed the fact that this is serialising to json instead of protobuf binary format but I believe the \u0027return nil, nil\u0027 is more problematic in that case...)\n\nOr are you trying to handle presence detection here? (i.e. if no value is passed, the *structpb.Struct is nil instead of empty to indicate properties should not be updated.)\n\nHow does the UnmarshalText respond if text \u003d nil (i.e. the default value for the command line arg)?",
+      "parentUuid": "adb3a170_0b6216d9",
+      "revId": "5633624646c80fa45100fb822adc0fdca0926d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79e2088a_7b62742e",
         "filename": "resultdb/cli/cmd_stream.go",
         "patchSetId": 4
