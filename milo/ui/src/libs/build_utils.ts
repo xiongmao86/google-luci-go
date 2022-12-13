@@ -108,7 +108,7 @@ export function getLogdogRawUrl(logdogURL: string): string | null {
   return `https://${match[2]}/logs/${match[3]}?format=raw`;
 }
 
-export function getSafeUrlFromBuildset(buildset: string): string | null {
+export function getSafeUrlFromTagValue(buildset: string): string | null {
   {
     const match = buildset.match(/^patch\/gerrit\/([\w-]+\.googlesource\.com)\/(\d+\/\d+)$/);
     if (match) {
@@ -123,6 +123,18 @@ export function getSafeUrlFromBuildset(buildset: string): string | null {
       return `https://${url}`;
     }
   }
+  {
+    const match = buildset.match(/^milo\/build\/([\w\-\_]+)\/([\w\-\_]+)\/([\w\-\_]+)\/(\d+)$/);
+    if (match) {
+      const [, project, bucket, builder_name, build_number] = match as string[];
+      return router.urlForName('build', {
+        project: project,
+        bucket: bucket,
+        builder: builder_name,
+        build_num_or_id: build_number,
+      });
+    }
+  }  
   return null;
 }
 
