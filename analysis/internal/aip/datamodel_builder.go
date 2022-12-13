@@ -14,8 +14,6 @@
 
 package aip
 
-import "strings"
-
 type ColumnBuilder struct {
 	column Column
 }
@@ -25,9 +23,11 @@ func NewColumn() *ColumnBuilder {
 	return &ColumnBuilder{Column{columnType: ColumnTypeString}}
 }
 
-// WithName specifies the user-visible name of the column.
-func (c *ColumnBuilder) WithName(name string) *ColumnBuilder {
-	c.column.name = name
+// WithFieldPath specifies the user-visible field path of the column.
+// This is a field path in the resource protocol buffer that the AIP-132
+// List RPC is over.
+func (c *ColumnBuilder) WithFieldPath(segments ...string) *ColumnBuilder {
+	c.column.fieldPath = NewFieldPath(segments...)
 	return c
 }
 
@@ -102,17 +102,16 @@ func (t *TableBuilder) WithColumns(columns ...*Column) *TableBuilder {
 
 // Build returns the built table.
 func (t *TableBuilder) Build() *Table {
-	columnByName := make(map[string]*Column)
+	columnByFieldPath := make(map[string]*Column)
 	for _, c := range t.columns {
-		lowerName := strings.ToLower(c.name)
-		if _, ok := columnByName[lowerName]; ok {
-			panic("multiple columns with the same name: " + lowerName)
+		if _, ok := columnByFieldPath[c.fieldPath.String()]; ok {
+			panic("multiple columns with the same field path: " + c.fieldPath.String())
 		}
-		columnByName[strings.ToLower(c.name)] = c
+		columnByFieldPath[c.fieldPath.String()] = c
 	}
 
 	return &Table{
-		columns:      t.columns,
-		columnByName: columnByName,
+		columns:           t.columns,
+		columnByFieldPath: columnByFieldPath,
 	}
 }
