@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d76c637_9b82f1e5",
+        "filename": "swarming/proto/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2022-12-13T21:07:33Z",
+      "side": 1,
+      "message": "`update.sh` seems to take the head of current git repo. If there are multiple revisions to a non merged cl it will just use wrong commit. I manually set it to actual main from which protos are derived.",
+      "parentUuid": "dd81665e_64d68c58",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "c734a32065be3c394626d616511f95953a963d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8422146e_43fcd403",
@@ -48,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff03c390_a12ca2fd",
+        "filename": "swarming/proto/api_v2/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2022-12-13T21:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8422146e_43fcd403",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "c734a32065be3c394626d616511f95953a963d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "952d8232_729695bc",
@@ -61,6 +109,30 @@
       "writtenOn": "2022-12-13T20:40:59Z",
       "side": 1,
       "message": "Let\u0027s use \"go:generate cproto -use-grpc-plugin\" here for better future compatibility. It will generate code that doesn\u0027t import prpc library. It is still compatible with prpc server.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "c734a32065be3c394626d616511f95953a963d3f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e13026_8d8f631b",
+        "filename": "swarming/proto/api_v2/gen.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2022-12-13T21:07:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "952d8232_729695bc",
       "range": {
         "startLine": 18,
         "startChar": 0,
