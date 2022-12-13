@@ -22,6 +22,30 @@
       },
       "revId": "06f9c76e72c561db82b77f95dc4fc167892a3030",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3256c9_6656fb22",
+        "filename": "lucicfg/testdata/errors/bad_task_backend_default.star",
+        "patchSetId": 20
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-13T23:26:24Z",
+      "side": 1,
+      "message": "yup just caught that and uploaded new patch. ran fmt-lint, go generate, and go test to make sure.",
+      "parentUuid": "12cb1dbb_a106b224",
+      "range": {
+        "startLine": 31,
+        "startChar": 76,
+        "endLine": 31,
+        "endChar": 83
+      },
+      "revId": "06f9c76e72c561db82b77f95dc4fc167892a3030",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
