@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59259f94_155e229b",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-14T00:00:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03360590_275d1ac4",
+      "revId": "13c61efa9d750adaceca0fd0960c6241defacb5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8391c7af_a2b6086c",
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e2673e7_dd648577",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-14T00:00:47Z",
+      "side": 1,
+      "message": "That makes sense.\n\nSo I started to do this but I see that adding builder names to the set as it is done now involves calling validateBuilderName which also does validation; so in the latest patchset there are still two visitBuilders, but the first one just accumulates builder names (and validates them) and the second one does everything else. WDYT?",
+      "parentUuid": "8391c7af_a2b6086c",
+      "range": {
+        "startLine": 432,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 51
+      },
+      "revId": "13c61efa9d750adaceca0fd0960c6241defacb5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e1f3ddff_c095d2de",
         "filename": "cv/internal/configs/validation/project.go",
         "patchSetId": 2
@@ -54,6 +96,30 @@
       "writtenOn": "2022-12-13T01:16:51Z",
       "side": 1,
       "message": "This is no longer needed",
+      "range": {
+        "startLine": 436,
+        "startChar": 0,
+        "endLine": 437,
+        "endChar": 80
+      },
+      "revId": "13c61efa9d750adaceca0fd0960c6241defacb5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da20f2c_f6456dfc",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-14T00:00:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1f3ddff_c095d2de",
       "range": {
         "startLine": 436,
         "startChar": 0,
