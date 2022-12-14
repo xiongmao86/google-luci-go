@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21e1d351_8b3fa598",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-14T06:45:29Z",
+      "side": 1,
+      "message": "Yup, I saw that part. But why in the case we failed to save the creation details, we choose to send the revert for review instead of committing it? Is there a reason for that?",
+      "parentUuid": "8dc3de44_15071eb2",
+      "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "244e0e1e_9bdb6546",
         "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
         "patchSetId": 1
