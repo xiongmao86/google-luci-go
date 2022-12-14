@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5818747_28b753e8",
+        "filename": "buildbucket/appengine/internal/buildtoken/buildtoken.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-14T00:02:14Z",
+      "side": 1,
+      "message": "Eh, plaintext will be deleted in the next CL",
+      "parentUuid": "ee0f24ca_c2866c28",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 27
+      },
+      "revId": "e4fa33b5ff430fb61e4e1d83f5e95219f5b85824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b38960c5_72da1084",
         "filename": "buildbucket/appengine/rpc/update_build.go",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2022-12-13T23:51:01Z",
       "side": 1,
       "message": "I don\u0027t get this. What will be wrong if we use validateBuildTokenAndMaybeGetBuild here?",
+      "range": {
+        "startLine": 592,
+        "startChar": 0,
+        "endLine": 593,
+        "endChar": 44
+      },
+      "revId": "e4fa33b5ff430fb61e4e1d83f5e95219f5b85824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e522515_dd77b242",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-14T00:02:14Z",
+      "side": 1,
+      "message": "Hm... actually this is true; I can change this to just return an error if the token is invalid before fetching the build, which will avoid the issue I was anticipating, which is that getBuild would happen before the token was verified.",
+      "parentUuid": "4908b053_d8d0ae70",
       "range": {
         "startLine": 592,
         "startChar": 0,
