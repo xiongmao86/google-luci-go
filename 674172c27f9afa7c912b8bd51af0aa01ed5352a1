@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b534dd9_974c77f6",
+        "filename": "bisection/culpritaction/revertculprit/commitrevert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-14T04:35:48Z",
+      "side": 1,
+      "message": "nits: seems like `gerritClient` and `culpritModel` is not being used in this function?",
+      "range": {
+        "startLine": 33,
+        "startChar": 46,
+        "endLine": 33,
+        "endChar": 58
+      },
+      "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72be2a23_d8b59c36",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-14T04:35:48Z",
+      "side": 1,
+      "message": "Maybe we have discussed it before, but would you remind me again why do we have 2 different flows for the case:\n- `err !\u003d nil` and `revert !\u003d nil` (this case)\nand\n- `err \u003d\u003d nil` (start from line 270)\n\nIn the first case, we don\u0027t commit the revert CL but only send it for review. In the 2nd case we try to commit the revert CL.\n\nI cannot remember if there are specific reasons for that. Could we treat 2 cases similarly?",
+      "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "244e0e1e_9bdb6546",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-14T04:35:48Z",
+      "side": 1,
+      "message": "Perhaps move this comment down to line 258?",
+      "range": {
+        "startLine": 241,
+        "startChar": 3,
+        "endLine": 241,
+        "endChar": 66
+      },
+      "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3faac6a2_2d69b35b",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-14T04:35:48Z",
+      "side": 1,
+      "message": "I think we should explain why we should do this: because the creation time may take long",
+      "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1a358b9_2c78e757",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-14T04:35:48Z",
+      "side": 1,
+      "message": "This and the part from line 244-257 look similar. Should we have a common function for them?",
+      "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe29674c_6d567a35",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-14T04:35:48Z",
+      "side": 1,
+      "message": "Just a small nits: Perhaps this doesn\u0027t need to be a slice, we can just use a single `var activeRevert *gerritpb.ChangeInfo \u003d nil` here, and we can just assign to this variable when we see an active revert.",
+      "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
