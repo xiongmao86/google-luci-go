@@ -539,6 +539,7 @@ func TestCreatesSingularRunWithDeps(t *testing.T) {
 
 		ct.LogPhase(ctx, "CV starts dry Run on just the 13")
 		So(ct.PMNotifier.UpdateConfig(ctx, lProject), ShouldBeNil)
+		ct.Clock.Add(2 * time.Minute)
 		var r13 *run.Run
 		ct.RunUntil(ctx, func() bool {
 			r13 = ct.EarliestCreatedRunOf(ctx, lProject)
