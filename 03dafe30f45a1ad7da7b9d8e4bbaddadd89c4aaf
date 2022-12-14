@@ -135,6 +135,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f09af957_70c575f5",
+        "filename": "web/rpcexplorer2/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-14T20:55:30Z",
+      "side": 1,
+      "message": "I\u0027d say start by removing things unused by `index.ts` and that aren\u0027t typescript or linter related. \n\nI feel like these can be deleted? but might break the build. \n\n\"css-loader\": \"^6.7.1\"\n\"cypress\": \"^10.6.0\"\n\"node-fetch\": \"^3.2.10\"\n\"react-test-renderer\": \"^18.2.0\"\n\"sass-loader\": \"^13.0.2\"\n\"style-loader\": \"^3.3.1\"\n\nyou can delete then run `npm prune` then `npm build` to ensure it builds",
+      "parentUuid": "2bd1143c_36deaf82",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "03dafe30f45a1ad7da7b9d8e4bbaddadd89c4aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "144a98ac_a7b7b195",
         "filename": "web/rpcexplorer2/src/index.tsx",
         "patchSetId": 1
