@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724a0007_d932b7a4",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-14T03:20:27Z",
+      "side": 1,
+      "message": "I think it would be cleaner (and make calling code more readable) to wrap this up into a single return type.\n\nYou could use graph.ReachableInvocations for this purpose (just add an extra field to ReachableInvocation for HasArtifacts or defer the HasArtifacts part until a later CL when you need it).",
+      "range": {
+        "startLine": 83,
+        "startChar": 66,
+        "endLine": 83,
+        "endChar": 121
+      },
+      "revId": "fc39a4e08f5a5bd8d61ccbc2c95c467824ea29fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
