@@ -16,6 +16,108 @@
       "message": "Assigning mwarton@ for the backend, mdraz@ for the frontend",
       "revId": "b81afab12cb5ee1200b58e7ffd5ca6be1cd92112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4275f171_9bdf2c50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-14T02:07:22Z",
+      "side": 1,
+      "message": "s",
+      "revId": "b81afab12cb5ee1200b58e7ffd5ca6be1cd92112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f42a17b_eefe24c7",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/impact_table/impact_table.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-14T02:07:22Z",
+      "side": 1,
+      "message": "nit: define a type for this variable.",
+      "revId": "b81afab12cb5ee1200b58e7ffd5ca6be1cd92112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a163de2a_decafafd",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-14T02:07:22Z",
+      "side": 1,
+      "message": "This means that we cannot go back to the previous filter with the back button?",
+      "revId": "b81afab12cb5ee1200b58e7ffd5ca6be1cd92112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f55dc252_67a7b7ed",
+        "filename": "analysis/frontend/ui/src/hooks/use_fetch_cluster_and_metrics.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-14T02:07:22Z",
+      "side": 1,
+      "message": "what if you have both? This should be an object with both as optional attributes.",
+      "revId": "b81afab12cb5ee1200b58e7ffd5ca6be1cd92112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31a9401_8fbe199e",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-14T02:07:22Z",
+      "side": 1,
+      "message": "Ditto here",
+      "revId": "b81afab12cb5ee1200b58e7ffd5ca6be1cd92112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "532d1166_a0d33a87",
+        "filename": "analysis/proto/v1/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-14T02:07:22Z",
+      "side": 1,
+      "message": "Add `Next ID:`",
+      "revId": "b81afab12cb5ee1200b58e7ffd5ca6be1cd92112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
