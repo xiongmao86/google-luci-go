@@ -32,6 +32,73 @@ import (
 	"go.chromium.org/luci/server/span"
 )
 
+func TestReachableWith(t *testing.T) {
+	Convey(`ReachableWith`, t, func() {
+		ctx := testutil.SpannerTestContext(t)
+
+		read := func(root invocations.ID) (invocations.IDSet, invocations.IDSet, invocations.IDSet, error) {
+			ctx, cancel := span.ReadOnlyTransaction(ctx)
+			defer cancel()
+			return ReachableWith(ctx, invocations.NewIDSet(root))
+		}
+
+		mustRead := func(root invocations.ID) (invocations.IDSet, invocations.IDSet, invocations.IDSet) {
+			invsWithTestResults, invsWithExonerations, invsWithArtifacts, err := read(root)
+			So(err, ShouldBeNil)
+			return invsWithTestResults, invsWithExonerations, invsWithArtifacts
+		}
+
+		Convey(`returns nodes if asked`, func() {
+			testutil.MustApply(ctx, testutil.CombineMutations(
+				node("a"),
+				testResult("a"),
+				exoneration("a"),
+				artifact("a"),
+			)...)
+			invsWithTestResults, invsWithExonerations, invsWithArtifacts := mustRead("a")
+			So(invsWithTestResults, ShouldResemble, invocations.NewIDSet("a"))
+			So(invsWithExonerations, ShouldResemble, invocations.NewIDSet("a"))
+			So(invsWithArtifacts, ShouldResemble, invocations.NewIDSet("a"))
+		})
+
+		Convey(`does not return node if no testresults, exonerations, artifacts`, func() {
+			testutil.MustApply(ctx, node("a")...)
+			invsWithTestResults, invsWithExonerations, invsWithArtifacts := mustRead("a")
+			So(invsWithTestResults, ShouldResemble, invocations.NewIDSet())
+			So(invsWithExonerations, ShouldResemble, invocations.NewIDSet())
+			So(invsWithArtifacts, ShouldResemble, invocations.NewIDSet())
+		})
+
+		Convey(`finds invocations at multiple levels`, func() {
+			testutil.MustApply(ctx, testutil.CombineMutations(
+				node("a", "b", "c"),
+				node("b", "d"),
+				node("c"),
+				node("d"),
+				testResult("b"),
+				exoneration("d"),
+				artifact("c"),
+			)...)
+			invsWithTestResults, invsWithExonerations, invsWithArtifacts := mustRead("a")
+			So(invsWithTestResults, ShouldResemble, invocations.NewIDSet("b"))
+			So(invsWithExonerations, ShouldResemble, invocations.NewIDSet("d"))
+			So(invsWithArtifacts, ShouldResemble, invocations.NewIDSet("c"))
+		})
+
+		Convey(`terminates if there are invocation graph cycles`, func() {
+			testutil.MustApply(ctx, testutil.CombineMutations(
+				node("a", "b"),
+				node("b", "a"),
+				testResult("b"),
+			)...)
+			invsWithTestResults, invsWithExonerations, invsWithArtifacts := mustRead("a")
+			So(invsWithTestResults, ShouldResemble, invocations.NewIDSet("b"))
+			So(invsWithExonerations, ShouldResemble, invocations.NewIDSet())
+			So(invsWithArtifacts, ShouldResemble, invocations.NewIDSet())
+		})
+	})
+}
+
 func TestReachable(t *testing.T) {
 	Convey(`Reachable`, t, func() {
 		ctx := testutil.SpannerTestContext(t)
@@ -104,6 +171,30 @@ func TestReachable(t *testing.T) {
 
 func node(id invocations.ID, included ...invocations.ID) []*spanner.Mutation {
 	return insert.InvocationWithInclusions(id, pb.Invocation_ACTIVE, nil, included...)
+}
+
+func testResult(id invocations.ID) []*spanner.Mutation {
+	return insert.TestResults(string(id), "test_a", nil, pb.TestStatus_FAIL)
+}
+
+func exoneration(id invocations.ID) []*spanner.Mutation {
+	return insert.TestExonerations(id, "test_a", nil, pb.ExonerationReason_OCCURS_ON_MAINLINE)
+}
+
+func artifact(id invocations.ID) []*spanner.Mutation {
+	return []*spanner.Mutation{insert.Artifact(id, "", "artifact_a", nil)}
+}
+
+func dumpAll(ctx context.Context, table string, columns interface{}) error {
+	ctx, cancel := span.ReadOnlyTransaction(ctx)
+	defer cancel()
+	stmt := spanner.NewStatement(fmt.Sprintf("SELECT * FROM %v", table))
+	it := span.Query(ctx, stmt)
+	return it.Do(func(r *spanner.Row) error {
+		r.ToStructLenient(columns)
+		fmt.Printf("%s: %+v\n\n", table, columns)
+		return nil
+	})
 }
 
 func TestBatchedReachable(t *testing.T) {

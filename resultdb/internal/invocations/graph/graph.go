@@ -29,6 +29,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/trace"
 	"go.chromium.org/luci/resultdb/internal/invocations"
+	"go.chromium.org/luci/resultdb/internal/spanutil"
 	resultpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server/redisconn"
 	"go.chromium.org/luci/server/span"
@@ -77,6 +78,77 @@ func readReachableInvocation(ctx context.Context, id invocations.ID) (ReachableI
 // matched a condition.
 var TooManyTag = errors.BoolTag{
 	Key: errors.NewTagKey("too many matching invocations matched the condition"),
+}
+
+func ReachableWith(ctx context.Context, roots invocations.IDSet) (invocations.IDSet, invocations.IDSet, invocations.IDSet, error) {
+	withTestResults := invocations.NewIDSet()
+	withExonerations := invocations.NewIDSet()
+	withArtifacts := invocations.NewIDSet()
+	nextLevel := invocations.NewIDSet()
+	visited := invocations.NewIDSet()
+
+	var b spanutil.Buffer
+	processRow := func(row *spanner.Row) error {
+		var invocationID invocations.ID
+		var hasTestResults bool
+		var hasExonerations bool
+		var hasArtifacts bool
+		if err := b.FromSpanner(row, &invocationID, &hasTestResults, &hasExonerations, &hasArtifacts); err != nil {
+			return err
+		}
+		if visited.Has(invocationID) {
+			return nil
+		}
+		if hasTestResults {
+			withTestResults.Add(invocationID)
+		}
+		if hasExonerations {
+			withExonerations.Add(invocationID)
+		}
+		if hasArtifacts {
+			withArtifacts.Add(invocationID)
+		}
+		nextLevel.Add(invocationID)
+		visited.Add(invocationID)
+		return nil
+	}
+
+	// Find any interesting invocations in the root set
+	st := spanner.NewStatement(`
+			SELECT
+				inv as invocationID,
+				COALESCE((SELECT TRUE FROM TestResults tr WHERE tr.InvocationId = inv LIMIT 1), FALSE) AS hasTestResults,
+				COALESCE((SELECT TRUE FROM TestExonerations e WHERE e.InvocationId = inv LIMIT 1), FALSE) AS hasExonerations,
+				COALESCE((SELECT TRUE FROM Artifacts a WHERE a.InvocationId = inv LIMIT 1), FALSE) AS hasArtifacts,
+			FROM UNNEST(@invocations) inv`)
+	st.Params = spanutil.ToSpannerMap(map[string]interface{}{
+		"invocations": roots,
+	})
+	if err := span.Query(ctx, st).Do(processRow); err != nil {
+		return nil, nil, nil, err
+	}
+
+	// Find any interesting invocations in the next level.
+	for len(nextLevel) > 0 {
+		thisLevel := nextLevel
+		nextLevel = invocations.NewIDSet()
+		st := spanner.NewStatement(`
+				SELECT
+					ii.IncludedInvocationID,
+					COALESCE((SELECT TRUE FROM TestResults tr WHERE tr.invocationid = ii.IncludedInvocationID LIMIT 1), FALSE) AS has_test_results,
+					COALESCE((SELECT TRUE FROM TestExonerations e WHERE e.invocationid = ii.IncludedInvocationID LIMIT 1), FALSE) AS has_exonerations,
+					COALESCE((SELECT TRUE FROM Artifacts a WHERE a.invocationid = ii.IncludedInvocationID LIMIT 1), FALSE) AS has_artifacts,
+				FROM
+					UNNEST(@invocations) inv
+					JOIN IncludedInvocations ii ON inv = ii.InvocationID`)
+		st.Params = spanutil.ToSpannerMap(map[string]interface{}{
+			"invocations": thisLevel,
+		})
+		if err := span.Query(ctx, st).Do(processRow); err != nil {
+			return nil, nil, nil, err
+		}
+	}
+	return withTestResults, withExonerations, withArtifacts, nil
 }
 
 // Reachable returns all invocations reachable from roots along the inclusion

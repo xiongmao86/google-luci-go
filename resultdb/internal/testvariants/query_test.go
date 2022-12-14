@@ -31,7 +31,6 @@ import (
 	"go.chromium.org/luci/common/proto/mask"
 	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/resultdb/internal/invocations"
-	"go.chromium.org/luci/resultdb/internal/invocations/graph"
 	"go.chromium.org/luci/resultdb/internal/pagination"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/testutil"
@@ -45,23 +44,15 @@ func TestQueryTestVariants(t *testing.T) {
 	Convey(`QueryTestVariants`, t, func() {
 		ctx := testutil.SpannerTestContext(t)
 
-		reachableInvs := make(graph.ReachableInvocations)
-		reachableInvs["inv0"] = graph.ReachableInvocation{
-			HasTestResults:      true,
-			HasTestExonerations: true,
-		}
-		reachableInvs["inv1"] = graph.ReachableInvocation{
-			HasTestResults: true,
-		}
-		reachableInvs["inv2"] = graph.ReachableInvocation{
-			HasTestExonerations: true,
-		}
+		reachableInvsWithTestResults := invocations.NewIDSet("inv0", "inv1")
+		reachableInvsWithExonerations := invocations.NewIDSet("inv0", "inv2")
 
 		q := &Query{
-			ReachableInvocations: reachableInvs,
-			PageSize:             100,
-			ResultLimit:          10,
-			ResponseLimitBytes:   DefaultResponseLimitBytes,
+			ReachableInvocationsWithTestResults:  reachableInvsWithTestResults,
+			ReachableInvocationsWithExonerations: reachableInvsWithExonerations,
+			PageSize:                             100,
+			ResultLimit:                          10,
+			ResponseLimitBytes:                   DefaultResponseLimitBytes,
 		}
 
 		fetch := func(q *Query) (tvs []*pb.TestVariant, token string, err error) {
@@ -577,9 +568,8 @@ func TestQueryTestVariants(t *testing.T) {
 		})
 
 		Convey(`Empty Invocation works`, func() {
-			reachableInvs := make(graph.ReachableInvocations)
-			reachableInvs["invnotexists"] = graph.ReachableInvocation{}
-			q.ReachableInvocations = reachableInvs
+			reachableInvsWithTestResults = invocations.NewIDSet("invnotexists")
+			q.ReachableInvocationsWithTestResults = reachableInvsWithTestResults
 
 			var allTVs []*pb.TestVariant
 			fetchAll(q, func(tvs []*pb.TestVariant) {

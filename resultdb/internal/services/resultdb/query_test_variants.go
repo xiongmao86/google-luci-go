@@ -50,20 +50,21 @@ func (s *resultDBServer) QueryTestVariants(ctx context.Context, in *pb.QueryTest
 	defer cancel()
 
 	// Get the transitive closure.
-	invs, err := graph.Reachable(ctx, invocations.MustParseNames(in.Invocations))
+	invsWithTestResults, invsWithExonerations, _, err := graph.ReachableWith(ctx, invocations.MustParseNames(in.Invocations))
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to read the reach").Err()
 	}
 
 	// Query test variants.
 	q := testvariants.Query{
-		ReachableInvocations: invs,
-		Predicate:            in.Predicate,
-		ResultLimit:          testvariants.AdjustResultLimit(in.ResultLimit),
-		PageSize:             pagination.AdjustPageSize(in.PageSize),
-		ResponseLimitBytes:   testvariants.DefaultResponseLimitBytes,
-		PageToken:            in.PageToken,
-		Mask:                 readMask,
+		ReachableInvocationsWithTestResults:  invsWithTestResults,
+		ReachableInvocationsWithExonerations: invsWithExonerations,
+		Predicate:                            in.Predicate,
+		ResultLimit:                          testvariants.AdjustResultLimit(in.ResultLimit),
+		PageSize:                             pagination.AdjustPageSize(in.PageSize),
+		ResponseLimitBytes:                   testvariants.DefaultResponseLimitBytes,
+		PageToken:                            in.PageToken,
+		Mask:                                 readMask,
 	}
 
 	var tvs []*pb.TestVariant

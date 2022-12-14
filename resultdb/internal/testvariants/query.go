@@ -28,7 +28,6 @@ import (
 	"go.chromium.org/luci/common/proto/mask"
 	"go.chromium.org/luci/common/trace"
 	"go.chromium.org/luci/resultdb/internal/invocations"
-	"go.chromium.org/luci/resultdb/internal/invocations/graph"
 	"go.chromium.org/luci/resultdb/internal/pagination"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/testresults"
@@ -84,8 +83,9 @@ func ValidateResultLimit(resultLimit int32) error {
 
 // Query specifies test variants to fetch.
 type Query struct {
-	ReachableInvocations graph.ReachableInvocations
-	Predicate            *pb.TestVariantPredicate
+	ReachableInvocationsWithTestResults  invocations.IDSet
+	ReachableInvocationsWithExonerations invocations.IDSet
+	Predicate                            *pb.TestVariantPredicate
 	// ResultLimit is a limit on the number of test results returned
 	// per test variant. Must be postiive.
 	ResultLimit int
@@ -238,7 +238,7 @@ func (q *Query) toTestResultProto(r *tvResult, testID string) (*pb.TestResult, e
 
 func (q *Query) queryTestVariantsWithUnexpectedResults(ctx context.Context, f func(*pb.TestVariant) error) (err error) {
 	ctx, ts := trace.StartSpan(ctx, "testvariants.Query.run")
-	ts.Attribute("cr.dev/invocations", len(q.ReachableInvocations))
+	ts.Attribute("cr.dev/invocations", len(q.ReachableInvocationsWithTestResults))
 	defer func() { ts.End(err) }()
 
 	if q.PageSize < 0 {
@@ -360,7 +360,7 @@ func (q *Query) fetchTestVariantsWithUnexpectedResults(ctx context.Context) (tvs
 // Within each test variant, unexpected results are returned first.
 func (q *Query) queryTestResults(ctx context.Context, limit int, f func(testId, variantHash string, variant *pb.Variant, tmd spanutil.Compressed, tvr *tvResult) error) (err error) {
 	ctx, ts := trace.StartSpan(ctx, "testvariants.Query.queryTestResults")
-	ts.Attribute("cr.dev/invocations", len(q.ReachableInvocations))
+	ts.Attribute("cr.dev/invocations", len(q.ReachableInvocationsWithTestResults))
 	defer func() { ts.End(err) }()
 	st, err := spanutil.GenerateStatement(allTestResultsSQLTmpl, map[string]interface{}{
 		"ResultColumns": strings.Join(q.resultSelectColumns(), ", "),
@@ -566,8 +566,8 @@ func (q *Query) Fetch(ctx context.Context) (tvs []*pb.TestVariant, nextPageToken
 	}
 
 	q.params = map[string]interface{}{
-		"testResultInvIDs":      q.ReachableInvocations.WithTestResultsIDSet(),
-		"testExonerationInvIDs": q.ReachableInvocations.WithExonerationsIDSet(),
+		"testResultInvIDs":      q.ReachableInvocationsWithTestResults,
+		"testExonerationInvIDs": q.ReachableInvocationsWithExonerations,
 		"testIDs":               q.TestIDs,
 		"skipStatus":            int(pb.TestStatus_SKIP),
 		"unexpected":            int(pb.TestVariantStatus_UNEXPECTED),
