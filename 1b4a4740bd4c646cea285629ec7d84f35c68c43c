@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9017b856_a27e9ca2",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-14T05:17:53Z",
+      "side": 1,
+      "message": "equiBuilderNames isn\u0027t consumed by anything else, but it is used to check duplicate equivalent_to builder names -- I\u0027m not 100% sure whether it\u0027s necessary to check that, but there\u0027s a test for this behavior, and removing this duplicate checking causes that test to fail.\n\nSince the purpose of this CL is to remove TriggeredBy validation, if we want to also remove equivalent_to builder name duplicate checking it could potentially be done in a separate CL?",
+      "parentUuid": "4763e981_261a9eef",
+      "range": {
+        "startLine": 442,
+        "startChar": 48,
+        "endLine": 442,
+        "endChar": 64
+      },
+      "revId": "1b4a4740bd4c646cea285629ec7d84f35c68c43c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd449f66_e6ffea48",
         "filename": "cv/internal/configs/validation/project.go",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-14T00:07:22Z",
       "side": 1,
       "message": "This could be part of the very first if block(i.e. checking equivalent builder) in the callback function",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 3
+      },
+      "revId": "1b4a4740bd4c646cea285629ec7d84f35c68c43c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a99dab03_4db9fa7b",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-14T05:17:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd449f66_e6ffea48",
       "range": {
         "startLine": 515,
         "startChar": 0,
