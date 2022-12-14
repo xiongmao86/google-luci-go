@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4763e981_261a9eef",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-14T00:07:22Z",
+      "side": 1,
+      "message": "I think you can pass nil here as equiBuilderNames is never consumed and I don\u0027t think we need to check duplicate equivalent builder.",
+      "range": {
+        "startLine": 442,
+        "startChar": 48,
+        "endLine": 442,
+        "endChar": 64
+      },
+      "revId": "1b4a4740bd4c646cea285629ec7d84f35c68c43c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd449f66_e6ffea48",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-14T00:07:22Z",
+      "side": 1,
+      "message": "This could be part of the very first if block(i.e. checking equivalent builder) in the callback function",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 517,
+        "endChar": 3
+      },
+      "revId": "1b4a4740bd4c646cea285629ec7d84f35c68c43c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

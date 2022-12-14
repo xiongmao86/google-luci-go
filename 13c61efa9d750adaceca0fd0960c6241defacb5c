@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e7c1c1f_a2c4611d",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-14T00:07:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8e2673e7_dd648577",
+      "range": {
+        "startLine": 432,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 51
+      },
+      "revId": "13c61efa9d750adaceca0fd0960c6241defacb5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e1f3ddff_c095d2de",
