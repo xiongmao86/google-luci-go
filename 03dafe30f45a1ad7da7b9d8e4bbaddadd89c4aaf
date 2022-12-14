@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d572662f_9e7ccc54",
+        "filename": "web/gowrappers/rpcexplorer2/rpcexplorer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-14T20:36:54Z",
+      "side": 1,
+      "message": "this is just a copy of existing rpcexplorer wrapper package (just using rpcexplorer2 build)",
+      "revId": "03dafe30f45a1ad7da7b9d8e4bbaddadd89c4aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f325b15b_92abec5f",
+        "filename": "web/rpcexplorer2/.eslintrc.cjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-14T20:36:54Z",
+      "side": 1,
+      "message": "copied from the example\n\nI suspect it can be trimmed, but whatever",
+      "revId": "03dafe30f45a1ad7da7b9d8e4bbaddadd89c4aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec75f84_cef16951",
+        "filename": "web/rpcexplorer2/dist/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-14T20:36:54Z",
+      "side": 1,
+      "message": "I need all final distributed files to be in a single directory so they can be converted into Go assets packages. Apparently having an index.html in the root and copying it to dist/ requires extra esbuild plugin or something. So I just put it into dist/ directly...\n\nAlso the existing react example we have doesn\u0027t have index.html at all which breaks my understanding of how it is supposed to be deployed at all... Instead of trying to figure out the magic, I decided just to add the HTML entry point. Seems to be working fine even when running locally with \"npm run watch\",",
+      "revId": "03dafe30f45a1ad7da7b9d8e4bbaddadd89c4aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0005ce08_59fceef6",
+        "filename": "web/rpcexplorer2/esbuild.mjs",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-14T20:36:54Z",
+      "side": 1,
+      "message": "The original example has \"index.tsx\" here instead of src/index.tsx: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/examples/reactjs/example_app/esbuild.mjs#20\n\nIt looked inconsistent to me, since as far as I can tell, index.tsx is not covered by Typescript complier https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/examples/reactjs/example_app/tsconfig.json#20 🤷‍♂️\n\nMaybe I misunderstood tsconfig.json, but placing index.tsx into src/... seems to be working fine and resolves this apparent inconsistency.",
+      "range": {
+        "startLine": 20,
+        "startChar": 17,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "03dafe30f45a1ad7da7b9d8e4bbaddadd89c4aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bd1143c_36deaf82",
+        "filename": "web/rpcexplorer2/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-14T20:36:54Z",
+      "side": 1,
+      "message": "half of this stuff is probably unnecessary, but I\u0027m not sure which half exactly :D",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 20
+      },
+      "revId": "03dafe30f45a1ad7da7b9d8e4bbaddadd89c4aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "144a98ac_a7b7b195",
+        "filename": "web/rpcexplorer2/src/index.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-14T20:36:54Z",
+      "side": 1,
+      "message": "I removed \"import React from \u0027react\u0027;\" since linter was complaining about it (unused imported symbol). IIUC, it is not necessary in the version of react we are using.",
+      "revId": "03dafe30f45a1ad7da7b9d8e4bbaddadd89c4aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96681fdb_75d1c503",
+        "filename": "web/rpcexplorer2/src/index.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-14T20:36:54Z",
+      "side": 1,
+      "message": "This is the actual content of this CL 😄",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "03dafe30f45a1ad7da7b9d8e4bbaddadd89c4aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
