@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4746c4b_d019dded",
+        "filename": "bisection/culpritaction/revertculprit/commitrevert.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-14T06:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b534dd9_974c77f6",
+      "range": {
+        "startLine": 33,
+        "startChar": 46,
+        "endLine": 33,
+        "endChar": 58
+      },
+      "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72be2a23_d8b59c36",
@@ -37,6 +61,24 @@
       "writtenOn": "2022-12-14T04:35:48Z",
       "side": 1,
       "message": "Maybe we have discussed it before, but would you remind me again why do we have 2 different flows for the case:\n- `err !\u003d nil` and `revert !\u003d nil` (this case)\nand\n- `err \u003d\u003d nil` (start from line 270)\n\nIn the first case, we don\u0027t commit the revert CL but only send it for review. In the 2nd case we try to commit the revert CL.\n\nI cannot remember if there are specific reasons for that. Could we treat 2 cases similarly?",
+      "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dc3de44_15071eb2",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-14T06:34:48Z",
+      "side": 1,
+      "message": "The case where `revert !\u003d nil` and `err !\u003d nil` can happen if there was an error when saving creation details.\n\nI have refactored so that saving creation details is separate to creating the revert.",
+      "parentUuid": "72be2a23_d8b59c36",
       "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e62e94fb_6dc71486",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-14T06:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "244e0e1e_9bdb6546",
+      "range": {
+        "startLine": 241,
+        "startChar": 3,
+        "endLine": 241,
+        "endChar": 66
+      },
+      "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3faac6a2_2d69b35b",
@@ -77,6 +143,24 @@
       "writtenOn": "2022-12-14T04:35:48Z",
       "side": 1,
       "message": "I think we should explain why we should do this: because the creation time may take long",
+      "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c47a2173_b653fb08",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-14T06:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3faac6a2_2d69b35b",
       "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98dd2b32_0f23c158",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-14T06:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1a358b9_2c78e757",
+      "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe29674c_6d567a35",
@@ -111,6 +213,24 @@
       "writtenOn": "2022-12-14T04:35:48Z",
       "side": 1,
       "message": "Just a small nits: Perhaps this doesn\u0027t need to be a slice, we can just use a single `var activeRevert *gerritpb.ChangeInfo \u003d nil` here, and we can just assign to this variable when we see an active revert.",
+      "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c1d181_03471eab",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-14T06:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe29674c_6d567a35",
       "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
