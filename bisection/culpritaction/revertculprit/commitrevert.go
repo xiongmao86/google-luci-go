@@ -16,7 +16,9 @@ package revertculprit
 
 import (
 	"context"
+	"time"
 
+	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/internal/gerrit"
 	"go.chromium.org/luci/bisection/internal/rotationproxy"
 	"go.chromium.org/luci/bisection/model"
@@ -27,6 +29,34 @@ import (
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/gae/service/datastore"
 )
+
+func isRevertCommittable(ctx context.Context, gerritClient *gerrit.Client,
+	culpritModel *model.Suspect, culprit *gerritpb.ChangeInfo, revert *gerritpb.ChangeInfo) (bool, string, error) {
+	cfg, err := config.Get(ctx)
+	if err != nil {
+		return false, "", errors.Annotate(err, "error fetching configs").Err()
+	}
+
+	// Check if the culprit was committed recently
+	maxAge := time.Duration(cfg.GerritConfig.MaxRevertibleCulpritAge) * time.Second
+	if !gerrit.IsRecentSubmit(ctx, culprit, maxAge) {
+		// culprit was not submitted recently, so the revert should not be
+		// automatically submitted
+		return false, "the target of this revert was not committed recently", nil
+	}
+
+	// Check if LUCI Bisection's Gerrit config allows revert submission
+	canSubmit, reason, err := config.CanSubmitRevert(ctx, cfg.GerritConfig)
+	if err != nil {
+		return false, "", errors.Annotate(err, "error checking Submit Revert configs").Err()
+	}
+	if !canSubmit {
+		// cannot submit revert based on config
+		return false, reason, nil
+	}
+
+	return true, "", nil
+}
 
 // commitRevert attempts to bot-commit the given revert.
 // Returns whether the revert was successfully committed.
