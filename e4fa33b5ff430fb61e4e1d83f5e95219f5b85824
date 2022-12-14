@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d86bbd_a49cc703",
+        "filename": "buildbucket/appengine/internal/buildtoken/buildtoken.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-14T00:11:06Z",
+      "side": 1,
+      "message": "Oh yes. NVM then.",
+      "parentUuid": "d5818747_28b753e8",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 27
+      },
+      "revId": "e4fa33b5ff430fb61e4e1d83f5e95219f5b85824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b38960c5_72da1084",
