@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f195e741_faf87369",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-14T20:41:47Z",
+      "side": 1,
+      "message": "Huh... package-lock.json is in gitignore somewhere for some reason.",
+      "revId": "03dafe30f45a1ad7da7b9d8e4bbaddadd89c4aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d572662f_9e7ccc54",
         "filename": "web/gowrappers/rpcexplorer2/rpcexplorer.go",
         "patchSetId": 1
