@@ -71,6 +71,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "92635ca4_0dd4ffc5",
+        "filename": "web/rpcexplorer2/dist/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-14T20:48:21Z",
+      "side": 1,
+      "message": "so when you run `npm build` it should create a build file that contains all the assets needed. You could then modify the make file to copy those over?",
+      "parentUuid": "4ec75f84_cef16951",
+      "revId": "03dafe30f45a1ad7da7b9d8e4bbaddadd89c4aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0005ce08_59fceef6",
         "filename": "web/rpcexplorer2/esbuild.mjs",
         "patchSetId": 1
