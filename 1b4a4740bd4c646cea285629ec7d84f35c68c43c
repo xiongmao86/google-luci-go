@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e057d48_634ef4b6",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-14T14:08:34Z",
+      "side": 1,
+      "message": "fair enough, if there\u0027s already an test checking duplicate equivalent builder, then let\u0027s leave it as is.",
+      "parentUuid": "9017b856_a27e9ca2",
+      "range": {
+        "startLine": 442,
+        "startChar": 48,
+        "endLine": 442,
+        "endChar": 64
+      },
+      "revId": "1b4a4740bd4c646cea285629ec7d84f35c68c43c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd449f66_e6ffea48",
