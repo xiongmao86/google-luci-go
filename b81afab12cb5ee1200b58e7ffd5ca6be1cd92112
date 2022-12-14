@@ -107,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "513ecde5_0ce3dda3",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-14T05:59:02Z",
+      "side": 1,
+      "message": "This limits the ability of users to cycle through their search queries and filters, worst case scenario if they want to go the previous page is that they will just click on the link to go back, but the browser history should normally keep all the queries it had.\nThis functionality is good when you want users to not be able to go back to certain state, for example, from a logged in to a non-logged state.",
+      "parentUuid": "f3e5cc24_da3c0443",
+      "revId": "b81afab12cb5ee1200b58e7ffd5ca6be1cd92112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f55dc252_67a7b7ed",
         "filename": "analysis/frontend/ui/src/hooks/use_fetch_cluster_and_metrics.ts",
         "patchSetId": 6
