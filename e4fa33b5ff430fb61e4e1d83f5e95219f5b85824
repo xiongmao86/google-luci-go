@@ -157,6 +157,30 @@
       },
       "revId": "e4fa33b5ff430fb61e4e1d83f5e95219f5b85824",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec5901ec_5d495c2c",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-14T00:20:50Z",
+      "side": 1,
+      "message": "Actually I think this is still right; currently we:\n  * check group membership\n  * validate request\n  * fetch build\n  * validate token\n\nbut I think we will want to change this to:\n  * validate token\n  * validate request\n  * fetch build",
+      "parentUuid": "1e522515_dd77b242",
+      "range": {
+        "startLine": 592,
+        "startChar": 0,
+        "endLine": 593,
+        "endChar": 44
+      },
+      "revId": "e4fa33b5ff430fb61e4e1d83f5e95219f5b85824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
