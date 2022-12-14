@@ -101,6 +101,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a43bb9e_e8f80381",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-14T07:07:41Z",
+      "side": 1,
+      "message": "Not particularly. I was erring on the side of caution - if an unexpected error occurs, then auto-committing should not be attempted.\n\nI suppose it could be treated as a non-critical error. I can just log the error and continue?",
+      "parentUuid": "21e1d351_8b3fa598",
+      "revId": "674172c27f9afa7c912b8bd51af0aa01ed5352a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "244e0e1e_9bdb6546",
