@@ -16,6 +16,24 @@
       "message": "optional: There may be some merit to parallelising these two statements. In my benchmarks, they take 5-10 seconds to run for the 15k invocation graphs.",
       "revId": "bc4fe619b19777740a704e2f8a5d530fcd5c85df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d4c1515_6d061fe2",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2022-12-15T01:18:19Z",
+      "side": 1,
+      "message": "Leaving for later CL",
+      "parentUuid": "04f05afa_3fc5b210",
+      "revId": "bc4fe619b19777740a704e2f8a5d530fcd5c85df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
