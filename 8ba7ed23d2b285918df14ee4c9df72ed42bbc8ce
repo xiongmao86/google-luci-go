@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "974e2365_e3f0eb95",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-15T23:26:26Z",
+      "side": 1,
+      "message": "Oh, thanks, that\u0027s much better! I\u0027ve updated the change to use this instead.",
+      "parentUuid": "b151bb5e_fb77bd61",
+      "revId": "8ba7ed23d2b285918df14ee4c9df72ed42bbc8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3494e25_675ab1df",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd62aab2_43d53c73",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-15T23:26:26Z",
+      "side": 1,
+      "message": "This was to check if the returned revert was actually for this specific `Suspect`, as a lot of different failure analyses can have the same culprit CL, so LUCI Bisection owning the revert would not be sufficient.",
+      "parentUuid": "a3494e25_675ab1df",
+      "revId": "8ba7ed23d2b285918df14ee4c9df72ed42bbc8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "42f65b40_4cdd00ce",
         "filename": "bisection/internal/gerrit/utils.go",
         "patchSetId": 1
@@ -48,6 +84,30 @@
       "writtenOn": "2022-12-15T06:25:35Z",
       "side": 1,
       "message": "Perhaps `ServiceAccountEmail`?",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 8
+      },
+      "revId": "8ba7ed23d2b285918df14ee4c9df72ed42bbc8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "429fab68_ac057a17",
+        "filename": "bisection/internal/gerrit/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-15T23:26:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42f65b40_4cdd00ce",
       "range": {
         "startLine": 32,
         "startChar": 5,
