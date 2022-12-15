@@ -14,6 +14,8 @@
 
 import { Outlet, Link, useParams } from 'react-router-dom';
 
+import { GlobalsWaiter } from './context/globals';
+
 const Layout = () => {
   const { serviceName, methodName } = useParams();
 
@@ -21,9 +23,15 @@ const Layout = () => {
     <>
       <h1>Hello</h1>
       <Link to='/services/'>Home</Link>
-      {serviceName && <Link to={`/services/${serviceName}`}>{serviceName}</Link>}
-      {methodName && <Link to={`/services/${serviceName}/${methodName}`}>{methodName}</Link>}
-      <Outlet />
+      {serviceName &&
+        <Link to={`/services/${serviceName}`}>{serviceName}</Link>
+      }
+      {methodName &&
+        <Link to={`/services/${serviceName}/${methodName}`}>{methodName}</Link>
+      }
+      <GlobalsWaiter>
+        <Outlet />
+      </GlobalsWaiter>
     </>
   );
 };

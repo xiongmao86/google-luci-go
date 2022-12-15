@@ -14,15 +14,26 @@
 
 import { Link, useParams } from 'react-router-dom';
 
+import { useGlobals } from '../context/globals';
+
 const MethodsList = () => {
   const { serviceName } = useParams();
+  const { descriptors } = useGlobals();
+
+  const methods = descriptors.methods(serviceName ?? 'unknown');
+  if (methods === null) {
+    return <p>No such service</p>;
+  }
 
   return (
     <>
       <p>List of methods of {serviceName}:</p>
       <ul>
-        <li><Link to="method1">Method 1</Link></li>
-        <li><Link to="method2">Method 2</Link></li>
+        {methods.map((name) => {
+          return (
+            <li key={name}><Link to={name}>{name}</Link></li>
+          );
+        })}
       </ul>
     </>
   );

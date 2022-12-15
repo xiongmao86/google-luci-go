@@ -14,11 +14,25 @@
 
 import { useParams } from 'react-router-dom';
 
+import { useGlobals } from '../context/globals';
+
 const Method = () => {
   const { serviceName, methodName } = useParams();
+  const { descriptors, oauthClientId } = useGlobals();
+
+  const method = descriptors.method(
+      serviceName ?? 'unknown',
+      methodName ?? 'unknown',
+  );
+  if (method === null) {
+    return <p>No such method</p>;
+  }
 
   return (
-    <p>A method {methodName} of {serviceName}</p>
+    <>
+      <p>A method {methodName} of {serviceName}</p>
+      <p>OAuth client: {oauthClientId}</p>
+    </>
   );
 };
 

@@ -14,13 +14,20 @@
 
 import { Link } from 'react-router-dom';
 
+import { useGlobals } from '../context/globals';
+
 const ServicesList = () => {
+  const { descriptors } = useGlobals();
+
   return (
     <>
       <p>List of services:</p>
       <ul>
-        <li><Link to="service1">Service 1</Link></li>
-        <li><Link to="service2">Service 2</Link></li>
+        {descriptors.services().map((name) => {
+          return (
+            <li key={name}><Link to={name}>{name}</Link></li>
+          );
+        })}
       </ul>
     </>
   );
