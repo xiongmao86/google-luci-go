@@ -663,6 +663,15 @@ func mainImpl() int {
 			}
 		}()
 		defer close(invokeErr)
+
+		if experiments.Has("luci.debug.fatal_do_not_use_big_scary") {
+			// To debug the race issue with bbagent and UpdateBuild
+			// we are going to put bbagent to sleep for 10 min.
+			// Manual calls of UpdateBuild will be done via CLI
+			// during this time.
+			time.Sleep(time.Duration(time.Duration.Minutes(10)))
+		}
+
 		subp, err := invoke.Start(dctx, exeArgs, bbclientInput.input.Build, invokeOpts)
 		if err != nil {
 			invokeErr <- err
