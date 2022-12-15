@@ -22,7 +22,6 @@ import (
 	"math"
 	"math/rand"
 	"strings"
-	"sync"
 	"time"
 
 	"cloud.google.com/go/pubsub"
@@ -61,7 +60,6 @@ import (
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
 	gerritupdater "go.chromium.org/luci/cv/internal/gerrit/updater"
 	"go.chromium.org/luci/cv/internal/migration"
-	"go.chromium.org/luci/cv/internal/migration/cqdfake"
 	"go.chromium.org/luci/cv/internal/prjmanager"
 	pmimpl "go.chromium.org/luci/cv/internal/prjmanager/manager"
 	"go.chromium.org/luci/cv/internal/rpc/admin"
@@ -128,10 +126,6 @@ type Test struct {
 	dsFlakiness     float64
 	dsFlakinessRand rand.Source
 	tqSweepChannel  dispatcher.Channel
-
-	cqdsMu sync.Mutex
-	// cqds are fake CQDaemons indexed by LUCI project name.
-	cqds map[string]*cqdfake.CQDFake
 }
 
 // SetUp sets up the end to end test.
@@ -288,27 +282,6 @@ func (t *Test) RunUntilT(ctx context.Context, targetTasksCount int, stopIf func(
 	if err := ctx.Err(); err != nil {
 		panic(err)
 	}
-}
-
-// MustCQD returns a CQDaemon fake for the given project, starting a new one if
-// necessary, in which case it's lifetime is limited by the given context.
-func (t *Test) MustCQD(ctx context.Context, luciProject string) *cqdfake.CQDFake {
-	t.cqdsMu.Lock()
-	defer t.cqdsMu.Unlock()
-	if cqd, exists := t.cqds[luciProject]; exists {
-		return cqd
-	}
-	cqd := &cqdfake.CQDFake{
-		LUCIProject: luciProject,
-		CV:          t.MigrationServer,
-		GFake:       t.GFake,
-	}
-	cqd.Start(ctx)
-	if t.cqds == nil {
-		t.cqds = make(map[string]*cqdfake.CQDFake, 1)
-	}
-	t.cqds[luciProject] = cqd
-	return cqd
 }
 
 ///////////////////////////////////////////////////////////////////////////////
