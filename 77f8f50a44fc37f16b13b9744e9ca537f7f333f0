@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2165ffad_41ec7dc5",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-15T23:47:44Z",
+      "side": 1,
+      "message": "This doesn\u0027t read very clear to me. How about.\n\n```\n`location_filters` must specify either both host_regexp and project_regexp or neither. For path_regexp, it must match file extension only (e.g. `.+\\\\.py`) or everything.\n```",
+      "range": {
+        "startLine": 189,
+        "startChar": 10,
+        "endLine": 190,
+        "endChar": 52
+      },
+      "revId": "77f8f50a44fc37f16b13b9744e9ca537f7f333f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0693fc10_e72c4c09",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-15T23:47:44Z",
+      "side": 1,
+      "message": "nit: over 80 chars, please move to next line",
+      "range": {
+        "startLine": 196,
+        "startChar": 63,
+        "endLine": 196,
+        "endChar": 81
+      },
+      "revId": "77f8f50a44fc37f16b13b9744e9ca537f7f333f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a427c3_2cbf41e4",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-15T23:47:44Z",
+      "side": 1,
+      "message": "or `location_filter`?",
+      "range": {
+        "startLine": 264,
+        "startChar": 31,
+        "endLine": 264,
+        "endChar": 32
+      },
+      "revId": "77f8f50a44fc37f16b13b9744e9ca537f7f333f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
