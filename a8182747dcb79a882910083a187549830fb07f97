@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eec6df85_058cfbae",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-15T20:03:17Z",
+      "side": 1,
+      "message": "Only add the logs on the builds with this experiment SGTM.\n\nAlthough my question was originally for do we need the log on every update of a build? Should we only do this when the status of the build changes (e.g. STARTED -\u003e INFRA_FAILURE)?",
+      "parentUuid": "e81e326d_9637afe7",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 100
+      },
+      "revId": "a8182747dcb79a882910083a187549830fb07f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06bcc98b_1da2dd81",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 3
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "I think since it is just a temp one, that would be too much to add it to the proto? Or do I absolutely need to add it in order to use it? If so I can add it to this CL.",
       "parentUuid": "06bcc98b_1da2dd81",
+      "revId": "a8182747dcb79a882910083a187549830fb07f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3805ab_53af5772",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-15T20:03:17Z",
+      "side": 1,
+      "message": "Ack. It should be fine.",
+      "parentUuid": "c8a1a22b_6d4a4a01",
       "revId": "a8182747dcb79a882910083a187549830fb07f97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
