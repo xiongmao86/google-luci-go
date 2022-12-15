@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a88fe4_d1aba6b7",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-15T20:05:51Z",
+      "side": 1,
+      "message": "Oh sorry did not address that. No I think for now since I will be calling UpdateBuild manually via CLI, then every status should be logged to see timestamp and what the status is (and if it has been changed or not). I fear that status isn\u0027t changing or if it\u0027s changed then it changes back... so logging all should be a good start.",
+      "parentUuid": "eec6df85_058cfbae",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 100
+      },
+      "revId": "a8182747dcb79a882910083a187549830fb07f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06bcc98b_1da2dd81",
