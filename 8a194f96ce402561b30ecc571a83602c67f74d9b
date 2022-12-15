@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17293de7_37e7888d",
+        "filename": "bisection/frontend/ui/src/components/nthsection_analysis_table/nthsection_analysis_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-15T05:12:27Z",
+      "side": 1,
+      "message": "Good point. I\u0027ll do it.",
+      "parentUuid": "0a7b3c74_376a431a",
+      "revId": "8a194f96ce402561b30ecc571a83602c67f74d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74eaab3e_209f0572",
         "filename": "bisection/proto/gofindit.proto",
         "patchSetId": 4
@@ -48,6 +66,24 @@
       "writtenOn": "2022-12-15T05:04:01Z",
       "side": 1,
       "message": "I am not sure changing the type `int32 -\u003e string` is backward compatible (https://developers.google.com/protocol-buffers/docs/proto3#updating)\n\nThis might cause issues with any other tools that integrate with LUCI Bisection, namely SoM I believe.",
+      "revId": "8a194f96ce402561b30ecc571a83602c67f74d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f23eb7f_f6994196",
+        "filename": "bisection/proto/gofindit.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-15T05:12:27Z",
+      "side": 1,
+      "message": "No, it\u0027s not compatible, but the field index was just added yesterday (https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4099869), and nothing else is using it (actually I don\u0027t think it\u0027s even in prod).",
+      "parentUuid": "74eaab3e_209f0572",
       "revId": "8a194f96ce402561b30ecc571a83602c67f74d9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
