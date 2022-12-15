@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9207dd_00224a69",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-15T18:29:47Z",
+      "side": 1,
+      "message": "Do we need this log on every update? Or only on status changes?",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 100
+      },
+      "revId": "a8182747dcb79a882910083a187549830fb07f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06bcc98b_1da2dd81",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-15T18:29:47Z",
+      "side": 1,
+      "message": "Nit: Add this experiment to https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto.go;l\u003d57 ?",
+      "revId": "a8182747dcb79a882910083a187549830fb07f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
