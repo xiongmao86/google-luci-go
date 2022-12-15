@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b57c3e4_e4437f88",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-15T23:31:30Z",
+      "side": 1,
+      "message": "That\u0027s a good point. Perhaps we should put it as a comment, as it is not obvious to see why the description checking is necessary.",
+      "parentUuid": "dd62aab2_43d53c73",
+      "revId": "8ba7ed23d2b285918df14ee4c9df72ed42bbc8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42f65b40_4cdd00ce",
