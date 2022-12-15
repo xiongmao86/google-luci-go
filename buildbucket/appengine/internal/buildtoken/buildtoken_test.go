@@ -44,17 +44,6 @@ func TestBuildToken(t *testing.T) {
 		ctx := secrets.Use(context.Background(), secretStore)
 		ctx = secrets.GeneratePrimaryTinkAEADForTest(ctx)
 
-		Convey("success (plaintext)", func() {
-			bID := int64(123)
-			token, err := generatePlaintextToken(bID, pb.TokenBody_BUILD)
-			So(err, ShouldBeNil)
-			tBody, err := ParseToTokenBody(ctx, token, 123, pb.TokenBody_BUILD)
-			So(err, ShouldBeNil)
-			So(tBody.BuildId, ShouldEqual, bID)
-			So(tBody.Purpose, ShouldEqual, pb.TokenBody_BUILD)
-			So(len(tBody.State), ShouldNotEqual, 0)
-		})
-
 		Convey("success (encrypted)", func() {
 			bID := int64(123)
 			token, err := GenerateToken(ctx, bID, pb.TokenBody_BUILD)
@@ -68,7 +57,7 @@ func TestBuildToken(t *testing.T) {
 
 		Convey("wrong build", func() {
 			bID := int64(123)
-			token, err := generateEncryptedToken(ctx, bID, pb.TokenBody_BUILD)
+			token, err := GenerateToken(ctx, bID, pb.TokenBody_BUILD)
 			So(err, ShouldBeNil)
 			_, err = ParseToTokenBody(ctx, token, 321, pb.TokenBody_BUILD)
 			So(err, ShouldErrLike, "token is for build 123")
@@ -76,7 +65,7 @@ func TestBuildToken(t *testing.T) {
 
 		Convey("skip build check", func() {
 			bID := int64(123)
-			token, err := generateEncryptedToken(ctx, bID, pb.TokenBody_BUILD)
+			token, err := GenerateToken(ctx, bID, pb.TokenBody_BUILD)
 			So(err, ShouldBeNil)
 			tBody, err := ParseToTokenBody(ctx, token, 0, pb.TokenBody_BUILD)
 			So(err, ShouldBeNil)
@@ -85,7 +74,7 @@ func TestBuildToken(t *testing.T) {
 
 		Convey("wrong purpose", func() {
 			bID := int64(123)
-			token, err := generateEncryptedToken(ctx, bID, pb.TokenBody_BUILD)
+			token, err := GenerateToken(ctx, bID, pb.TokenBody_BUILD)
 			So(err, ShouldBeNil)
 			_, err = ParseToTokenBody(ctx, token, 123, pb.TokenBody_TASK)
 			So(err, ShouldErrLike, "token is for purpose BUILD")

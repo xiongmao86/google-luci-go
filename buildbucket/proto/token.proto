@@ -49,8 +49,9 @@ message TokenEnvelope {
     // The default value. This value is used if version is omitted.
     VERSION_UNSPECIFIED = 0;
 
-    // The token is saved in model.Build like a password.
-    UNENCRYPTED_PASSWORD_LIKE = 1;
+    // Previous versions included an unencrypted token, which is no longer
+    // supported.
+    // UNENCRYPTED_PASSWORD_LIKE = 1;
 
     // The token is encrypted using go.chromium.org/luci/server/secrets.
     ENCRYPTED = 2;

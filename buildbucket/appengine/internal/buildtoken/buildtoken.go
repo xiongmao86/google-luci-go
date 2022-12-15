@@ -23,7 +23,6 @@ import (
 	"google.golang.org/protobuf/proto"
 
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/secrets"
 
@@ -43,10 +42,6 @@ var additionalData = []byte("buildtoken")
 
 // GenerateToken generates base64 encoded byte string token for a build.
 func GenerateToken(ctx context.Context, buildID int64, purpose pb.TokenBody_Purpose) (string, error) {
-	return generateEncryptedToken(ctx, buildID, purpose)
-}
-
-func generateEncryptedToken(ctx context.Context, buildID int64, purpose pb.TokenBody_Purpose) (string, error) {
 	tkBody := &pb.TokenBody{
 		BuildId: buildID,
 		Purpose: purpose,
@@ -64,29 +59,6 @@ func generateEncryptedToken(ctx context.Context, buildID int64, purpose pb.Token
 	tkEnvelop := &pb.TokenEnvelope{
 		Version: pb.TokenEnvelope_ENCRYPTED,
 		Payload: encBytes,
-	}
-	tkeBytes, err := proto.Marshal(tkEnvelop)
-	if err != nil {
-		return "", err
-	}
-	token := base64.RawURLEncoding.EncodeToString(tkeBytes)
-	return token, nil
-}
-
-func generatePlaintextToken(buildID int64, purpose pb.TokenBody_Purpose) (string, error) {
-	tkBody := &pb.TokenBody{
-		BuildId: buildID,
-		Purpose: purpose,
-		State:   random.GetRandomBytes(16),
-	}
-
-	tkBytes, err := proto.Marshal(tkBody)
-	if err != nil {
-		return "", err
-	}
-	tkEnvelop := &pb.TokenEnvelope{
-		Version: pb.TokenEnvelope_UNENCRYPTED_PASSWORD_LIKE,
-		Payload: tkBytes,
 	}
 	tkeBytes, err := proto.Marshal(tkEnvelop)
 	if err != nil {
@@ -117,12 +89,7 @@ func ParseToTokenBody(ctx context.Context, bldTok string, buildID int64, purpose
 	var payload []byte
 
 	switch msg.Version {
-	case pb.TokenEnvelope_UNENCRYPTED_PASSWORD_LIKE:
-		logging.Infof(ctx, "buildtoken: unencrypted")
-		payload = msg.Payload
-
 	case pb.TokenEnvelope_ENCRYPTED:
-		logging.Infof(ctx, "buildtoken: encrypted")
 		if payload, err = secrets.Decrypt(ctx, msg.Payload, additionalData); err != nil {
 			return nil, errors.Annotate(err, "error decrypting token").Tag(grpcutil.PermissionDeniedTag).Err()
 		}

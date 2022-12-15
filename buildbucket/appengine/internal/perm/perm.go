@@ -45,10 +45,6 @@ import (
 )
 
 const (
-	// UpdateBuildAllowedUsers is a group of users allowed to update builds.
-	// They are expected to be robots.
-	UpdateBuildAllowedUsers = "buildbucket-update-build-users"
-
 	// Administrators is a group of users that have all permissions in all
 	// buckets.
 	Administrators = "administrators"
@@ -80,9 +76,10 @@ var bucketCache = layered.Cache{
 // the datastore.
 //
 // Returns:
-//   bucket, nil - on success.
-//   nil, nil - if the bucket is absent.
-//   nil, err - on internal errors.
+//
+//	bucket, nil - on success.
+//	nil, nil - if the bucket is absent.
+//	nil, err - on internal errors.
 func getBucket(ctx context.Context, project, bucket string) (*pb.Bucket, error) {
 	if project == "" {
 		return nil, errors.Reason("project name is empty").Err()
@@ -234,11 +231,6 @@ func BucketsByPerm(ctx context.Context, p realms.Permission, project string) (bu
 	return
 }
 
-// CanUpdateBuild returns whether the caller has a permission to update builds.
-func CanUpdateBuild(ctx context.Context) (bool, error) {
-	return auth.IsMember(ctx, UpdateBuildAllowedUsers)
-}
-
 // hasInBuilderBoolean is a wrapper around HasInBuilder that handles denied/not-found errors
 // and returns false instead of an error in those cases.
 func hasInBuilderBoolean(ctx context.Context, p realms.Permission, builderID *pb.BuilderID) (bool, error) {
@@ -297,9 +289,10 @@ func getCachedPerm(ctx context.Context, bucketPermCache map[string]realms.Permis
 // RedactBuild redacts fields from the given build based on whether the user has
 // appropriate permissions to see those fields.
 // The relevant permissions are:
-//   bbperms.BuildsGet: can see all fields
-//   bbperms.BuildsGetLimited: can see a limited set of fields excluding detailed builder output
-//   bbperms.BuildsList: can see only basic fields required to list builds
+//
+//	bbperms.BuildsGet: can see all fields
+//	bbperms.BuildsGetLimited: can see a limited set of fields excluding detailed builder output
+//	bbperms.BuildsList: can see only basic fields required to list builds
 //
 // Returns an error if the user does not have at least bbperms.BuildsList.
 //

@@ -302,11 +302,11 @@ var tokenHeaders = map[pb.TokenBody_Purpose][]string{
 // tokenHeader should be one of a token constant defined in
 // infra/go/src/go.chromium.org/luci/buildbucket/proto.go
 //
-// If the token is encrypted, this will early exit if the token encryption is
-// wrong, a non-zero bID doesn't match the token body, or if the token's purpose
-// doesn't match the expected `purpose`. Once all tokens are ecnrypted,
-// validateToken should move to the top of handler functions whcih require
-// a token.
+// This will early exit if the token encryption is wrong, a non-zero `bID`
+// doesn't match the token body, or if the token's purpose doesn't match the
+// expected `purpose`. You should use this function as early in your handler
+// as possible, assuming you are trying to process a required token (See
+// UpdateBuild and UpdateBuildTask).
 //
 // Finally, this compares the raw token in the header against the token recorded
 // in the Build entity, to ensure that Buildbucket didn't hand out two (or more)
