@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43eb8935_9fadf9fc",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-15T22:10:46Z",
+      "side": 1,
+      "message": "Well... Calling UpdateBuild manually will be a problem, since you don\u0027t know the buildbucket token.",
+      "parentUuid": "d1a88fe4_d1aba6b7",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 100
+      },
+      "revId": "a8182747dcb79a882910083a187549830fb07f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06bcc98b_1da2dd81",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 3
