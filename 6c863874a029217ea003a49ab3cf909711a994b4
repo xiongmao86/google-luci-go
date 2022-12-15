@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf52afc_04dd42fa",
+        "filename": "web/rpcexplorer2/dist/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-15T16:28:50Z",
+      "side": 1,
+      "message": "why this change?",
+      "range": {
+        "startLine": 14,
+        "startChar": 38,
+        "endLine": 14,
+        "endChar": 51
+      },
+      "revId": "6c863874a029217ea003a49ab3cf909711a994b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
