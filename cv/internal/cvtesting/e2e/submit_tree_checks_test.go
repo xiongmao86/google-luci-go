@@ -68,15 +68,6 @@ func TestSubmissionDuringClosedTree(t *testing.T) {
 			// Only a committer can trigger a FullRun for someone else's CL.
 			ct.AddCommitter("user-2")
 
-			// Start CQDaemon and make it succeed the Run immediately.
-			ct.MustCQD(ctx, lProject).SetVerifyClbk(
-				func(r *migrationpb.ReportedRun) *migrationpb.ReportedRun {
-					r = proto.Clone(r).(*migrationpb.ReportedRun)
-					r.Attempt.Status = cvbqpb.AttemptStatus_SUCCESS
-					r.Attempt.Substatus = cvbqpb.AttemptSubstatus_NO_SUBSTATUS
-					return r
-				},
-			)
 			ct.LogPhase(ctx, "CV starts Runs")
 			var r *run.Run
 			ct.RunUntil(ctx, func() bool {
