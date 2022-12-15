@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e73fb65c_c492b7eb",
+        "filename": "cv/internal/cvtesting/e2e/runs_with_verifiers_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-12-15T18:38:40Z",
+      "side": 1,
+      "message": "Actually we don\u0027t. This is a leftover. removed.",
+      "parentUuid": "0e9f637a_af5c06ba",
+      "revId": "ccf007fc55ce3e2b5f28747d60c611d01b8c18e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f2f358c_621e2ee1",
@@ -31,6 +49,30 @@
       "writtenOn": "2022-12-14T23:53:14Z",
       "side": 1,
       "message": "In CV, normally we name this type of field `UpdateTime`",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 11
+      },
+      "revId": "ccf007fc55ce3e2b5f28747d60c611d01b8c18e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a55f5e93_0d77213a",
+        "filename": "cv/internal/prjmanager/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-12-15T18:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f2f358c_621e2ee1",
       "range": {
         "startLine": 81,
         "startChar": 1,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f3af4d_64721222",
+        "filename": "cv/internal/run/runcreator/run.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-12-15T18:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "959828d9_ff82802e",
+      "range": {
+        "startLine": 302,
+        "startChar": 6,
+        "endLine": 302,
+        "endChar": 69
+      },
+      "revId": "ccf007fc55ce3e2b5f28747d60c611d01b8c18e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f23a3921_1771e309",
@@ -77,6 +143,30 @@
       "writtenOn": "2022-12-14T23:53:14Z",
       "side": 1,
       "message": "nit: be specific, `ct.Clock.Now().UTC()`",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 67
+      },
+      "revId": "ccf007fc55ce3e2b5f28747d60c611d01b8c18e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "842c1c5b_04764111",
+        "filename": "cv/internal/run/runcreator/run_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2022-12-15T18:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f23a3921_1771e309",
       "range": {
         "startLine": 222,
         "startChar": 0,
