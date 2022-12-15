@@ -160,6 +160,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a845ea_0f11b5f9",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-15T19:04:07Z",
+      "side": 1,
+      "message": "hm... my grep failed me. But also the comment below makes no sense now.",
+      "parentUuid": "b1672251_5cb50a7c",
+      "range": {
+        "startLine": 589,
+        "startChar": 28,
+        "endLine": 589,
+        "endChar": 31
+      },
+      "revId": "e4fa33b5ff430fb61e4e1d83f5e95219f5b85824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4908b053_d8d0ae70",
