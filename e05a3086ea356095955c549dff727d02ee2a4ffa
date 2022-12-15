@@ -22,6 +22,30 @@
       },
       "revId": "e05a3086ea356095955c549dff727d02ee2a4ffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25dac4bd_3f25c52d",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-15T05:02:40Z",
+      "side": 1,
+      "message": "Deleted. Copied another errgroup usage which did this but it seems we don\u0027t do this in most places and I can\u0027t see why it is needed.",
+      "parentUuid": "9ae7aad5_bc077f15",
+      "range": {
+        "startLine": 187,
+        "startChar": 1,
+        "endLine": 187,
+        "endChar": 16
+      },
+      "revId": "e05a3086ea356095955c549dff727d02ee2a4ffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
