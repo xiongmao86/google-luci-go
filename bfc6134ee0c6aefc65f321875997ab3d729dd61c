@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "113723cc_9ab2807f",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-15T22:48:47Z",
+      "side": 0,
+      "message": "This was apparently not used",
+      "revId": "bfc6134ee0c6aefc65f321875997ab3d729dd61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f147597_02f091c2",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-15T22:48:47Z",
+      "side": 0,
+      "message": "This is luckily not required anymore",
+      "revId": "bfc6134ee0c6aefc65f321875997ab3d729dd61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
