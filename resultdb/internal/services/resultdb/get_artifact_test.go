@@ -16,16 +16,26 @@ package resultdb
 
 import (
 	"context"
+	"fmt"
 	"net/url"
 	"testing"
 	"time"
 
 	"google.golang.org/grpc/codes"
+	"google.golang.org/protobuf/encoding/prototext"
 
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/clock/testclock"
+	"go.chromium.org/luci/config"
+	"go.chromium.org/luci/config/cfgclient"
+	cfgmem "go.chromium.org/luci/config/impl/memory"
+	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
+	"go.chromium.org/luci/server/caching"
 
+	rdbcfg "go.chromium.org/luci/resultdb/internal/config"
 	"go.chromium.org/luci/resultdb/internal/gsutil"
 	"go.chromium.org/luci/resultdb/internal/testutil"
 	"go.chromium.org/luci/resultdb/internal/testutil/insert"
@@ -36,6 +46,10 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
+
+var textPBMultiline = prototext.MarshalOptions{
+	Multiline: true,
+}
 
 func TestValidateGetArtifactRequest(t *testing.T) {
 	t.Parallel()
@@ -99,20 +113,93 @@ func TestGetArtifact(t *testing.T) {
 		})
 
 		Convey(`Exists with gcsURI`, func() {
-			// Insert a Artifact.
+			const realm = "testrealm"
+			const project = "testproject"
+			const bucket = "bucket1"
+			const object = "file1.txt"
+			// Insert an Artifact.
 			testutil.MustApply(ctx,
-				insert.Invocation("inv", pb.Invocation_ACTIVE, map[string]interface{}{"Realm": "testproject:testrealm"}),
-				insert.Artifact("inv", "", "a", map[string]interface{}{"GcsURI": "gs://bucket1/file1.txt"}),
+				insert.Invocation("inv", pb.Invocation_ACTIVE, map[string]interface{}{"Realm": fmt.Sprintf("%s:%s", project, realm)}),
+				insert.Artifact("inv", "", "a", map[string]interface{}{"GcsURI": fmt.Sprintf("gs://%s/%s", bucket, object)}),
 			)
 			const name = "invocations/inv/artifacts/a"
 			req := &pb.GetArtifactRequest{Name: name}
 			opts := testutil.GetSignedURLOptions(ctx)
 			ctx := context.WithValue(ctx, gsutil.Key("signedURLOpts"), opts)
-			art, err := srv.GetArtifact(ctx, req)
-			So(err, ShouldBeNil)
-			So(art.Name, ShouldEqual, name)
-			So(art.ArtifactId, ShouldEqual, "a")
-			So(art.FetchUrl, ShouldStartWith, "https://storage.googleapis.com/bucket1/file1.txt?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential")
+
+			// Set up project config.
+			ctx = memory.Use(ctx)
+			ctx = caching.WithEmptyProcessCache(ctx)
+			ctx, _ = testclock.UseTime(ctx, testclock.TestTimeUTC)
+			testProject := rdbcfg.CreatePlaceholderProjectConfig()
+			So(len(testProject.RealmGcsAllowlist), ShouldEqual, 1)
+			testProject.RealmGcsAllowlist[0].Realm = realm
+			So(len(testProject.RealmGcsAllowlist[0].GcsBucketPrefixes), ShouldEqual, 1)
+			testProject.RealmGcsAllowlist[0].GcsBucketPrefixes[0].Bucket = bucket
+			So(len(testProject.RealmGcsAllowlist[0].GcsBucketPrefixes[0].AllowedPrefixes), ShouldEqual, 1)
+			testProject.RealmGcsAllowlist[0].GcsBucketPrefixes[0].AllowedPrefixes[0] = object[:2]
+			cfgSet := config.Set(fmt.Sprintf("projects/%s", project))
+			configs := map[config.Set]cfgmem.Files{
+				cfgSet: {"${appid}.cfg": textPBMultiline.Format(testProject)},
+			}
+
+			initConfig := func() {
+				ctx = cfgclient.Use(ctx, cfgmem.New(configs))
+				err := rdbcfg.UpdateProjects(ctx)
+				So(err, ShouldBeNil)
+				datastore.GetTestable(ctx).CatchupIndexes()
+			}
+
+			Convey(`Realm GCS path allowed`, func() {
+				initConfig()
+
+				art, err := srv.GetArtifact(ctx, req)
+				So(err, ShouldBeNil)
+				So(art.Name, ShouldEqual, name)
+				So(art.ArtifactId, ShouldEqual, "a")
+				So(art.FetchUrl, ShouldStartWith,
+					fmt.Sprintf("https://storage.googleapis.com/%s/%s?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential", bucket, object))
+			})
+
+			Convey(`Realm GCS path wildcard allowed`, func() {
+				initConfig()
+				testProject.RealmGcsAllowlist[0].GcsBucketPrefixes[0].AllowedPrefixes[0] = "*"
+				configs[cfgSet]["${appid}.cfg"] = textPBMultiline.Format(testProject)
+				err := rdbcfg.UpdateProjects(ctx)
+				So(err, ShouldBeNil)
+
+				art, err := srv.GetArtifact(ctx, req)
+				So(art.Name, ShouldEqual, name)
+				So(art.ArtifactId, ShouldEqual, "a")
+				So(art.FetchUrl, ShouldStartWith,
+					fmt.Sprintf("https://storage.googleapis.com/%s/%s?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Credential", bucket, object))
+			})
+
+			Convey(`Realm GCS path not allowed`, func() {
+				initConfig()
+				testProject.RealmGcsAllowlist[0].GcsBucketPrefixes[0].AllowedPrefixes[0] = "other"
+				configs[cfgSet]["${appid}.cfg"] = textPBMultiline.Format(testProject)
+				err := rdbcfg.UpdateProjects(ctx)
+				So(err, ShouldBeNil)
+
+				art, err := srv.GetArtifact(ctx, req)
+				So(art, ShouldBeNil)
+				So(err, ShouldErrLike,
+					fmt.Sprintf("artifact: %s is not allowed to access object: %s in bucket: %s", name, object, bucket))
+			})
+
+			Convey(`Realm GCS no config not allowed`, func() {
+				initConfig()
+				testProject.RealmGcsAllowlist[0].GcsBucketPrefixes[0].AllowedPrefixes[0] = "other"
+				delete(configs[cfgSet], "${appid}.cfg")
+				err := rdbcfg.UpdateProjects(ctx)
+				So(err, ShouldBeNil)
+
+				art, err := srv.GetArtifact(ctx, req)
+				So(art, ShouldBeNil)
+				So(err, ShouldErrLike,
+					fmt.Sprintf("failed to get project config for project: %s", project))
+			})
 		})
 
 		Convey(`Does not exist`, func() {
