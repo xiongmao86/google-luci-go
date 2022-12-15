@@ -112,6 +112,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4fc42e_9dc37c53",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-15T06:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b38960c5_72da1084",
+      "range": {
+        "startLine": 589,
+        "startChar": 28,
+        "endLine": 589,
+        "endChar": 31
+      },
+      "revId": "e4fa33b5ff430fb61e4e1d83f5e95219f5b85824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4908b053_d8d0ae70",
@@ -197,6 +221,30 @@
       "side": 1,
       "message": "And, actually, I think I\u0027m still wrong again; We should still fetch the Build and compare against the UpdateToken to ensure that there isn\u0027t any second agent with a different valid token.\n\nI really wish we had an explicit start build handshake here...",
       "parentUuid": "ec5901ec_5d495c2c",
+      "range": {
+        "startLine": 592,
+        "startChar": 0,
+        "endLine": 593,
+        "endChar": 44
+      },
+      "revId": "e4fa33b5ff430fb61e4e1d83f5e95219f5b85824",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceda31b5_dd4eac56",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-15T06:55:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3a53c7f_2f8595d2",
       "range": {
         "startLine": 592,
         "startChar": 0,
