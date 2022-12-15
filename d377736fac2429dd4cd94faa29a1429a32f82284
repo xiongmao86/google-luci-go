@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fcf5f55_82e30462",
+        "filename": "cv/internal/prjmanager/model.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-15T23:52:36Z",
+      "side": 1,
+      "message": "Del",
+      "range": {
+        "startLine": 81,
+        "startChar": 28,
+        "endLine": 81,
+        "endChar": 39
+      },
+      "revId": "d377736fac2429dd4cd94faa29a1429a32f82284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
