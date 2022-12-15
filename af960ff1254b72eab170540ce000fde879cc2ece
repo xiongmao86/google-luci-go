@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6aac57_99e103e0",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-12-15T20:26:28Z",
+      "side": 1,
+      "message": "Not sure about these 3 nested levels for loops. Let me know if you think it could cause some performance issues",
+      "revId": "af960ff1254b72eab170540ce000fde879cc2ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
