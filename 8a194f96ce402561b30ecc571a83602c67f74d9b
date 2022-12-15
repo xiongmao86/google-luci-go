@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78e15330_84e90af8",
+        "filename": "bisection/frontend/ui/src/components/nthsection_analysis_table/nthsection_analysis_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-15T05:23:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17293de7_37e7888d",
+      "revId": "8a194f96ce402561b30ecc571a83602c67f74d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74eaab3e_209f0572",
