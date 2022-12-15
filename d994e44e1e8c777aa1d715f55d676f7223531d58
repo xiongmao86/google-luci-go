@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1112a2e_31bfc9d1",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-15T05:26:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d546b77_7c20fd85",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 29
+      },
+      "revId": "d994e44e1e8c777aa1d715f55d676f7223531d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5ba4f2b_8bb8a2e1",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-15T05:15:51Z",
       "side": 1,
       "message": "out of curiosity, why does plan A work well for large invocation graphs comparing to plan B?\nThis is because left joining is faster than checking `InvocationId in UNNEST(@testResultInvIDs)`?",
+      "range": {
+        "startLine": 632,
+        "startChar": 4,
+        "endLine": 632,
+        "endChar": 49
+      },
+      "revId": "d994e44e1e8c777aa1d715f55d676f7223531d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9953721_4dd77ea0",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-15T05:26:20Z",
+      "side": 1,
+      "message": "Yes, so the query pattern:\n```\nSELECT ...\nFROM (@testResultInvIDs) InvocationID\n\t\t\tJOIN@{FORCE_JOIN_ORDER\u003dTRUE, JOIN_METHOD\u003dAPPLY_JOIN} TestResults tr USING (InvocationID)\n```\n\nhas noticably better performance than the alternative:\n\n```\nSELECT ...\nFROM TestResults WHERE InvocationID IN UNNEST(@testResultInvIDs)\n```\n\nWhere @testResultInvIDs is large.\n\nExactly why this is I am unclear, but it does result in a different query plan (distributed/batched cross apply in place of table filter scan) and the emperical results show it to perform much better.\n\nA downside is that it does involve scanning all test results across all invocations because the UnexpectedTestResults index cannot be effectively used anymore in this query pattern.",
+      "parentUuid": "d5ba4f2b_8bb8a2e1",
       "range": {
         "startLine": 632,
         "startChar": 4,
