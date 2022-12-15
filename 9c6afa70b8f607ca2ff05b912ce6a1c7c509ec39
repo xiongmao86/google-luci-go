@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e39a82_69d554ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-15T22:47:57Z",
+      "side": 1,
+      "message": "This CL removes validation of LocationRegexp, but also adds validation of LocationFilters in the context of analyzer run mode, specifically validating that for analyzers, gerrit host and project or neither must be given, and the path part should only match an extension, and exclude should not be used. The existing tests were adapted.",
+      "revId": "9c6afa70b8f607ca2ff05b912ce6a1c7c509ec39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
