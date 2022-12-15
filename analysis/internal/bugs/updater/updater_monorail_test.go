@@ -582,7 +582,7 @@ func TestRun(t *testing.T) {
 					So(originalStatus, ShouldNotEqual, monorail.VerifiedStatus)
 
 					SetResidualImpact(
-						bugClusters[1], monorail.ChromiumClosureImpact())
+						bugClusters[1], bugs.ClosureImpact())
 					err = updateAnalysisAndBugsForProject(ctx, opts)
 					So(err, ShouldBeNil)
 
@@ -638,7 +638,7 @@ func TestRun(t *testing.T) {
 
 					// Set P0 impact on the cluster.
 					SetResidualImpact(
-						bugClusters[2], monorail.ChromiumP0Impact())
+						bugClusters[2], bugs.P0Impact())
 					err = updateAnalysisAndBugsForProject(ctx, opts)
 					So(err, ShouldBeNil)
 
@@ -655,7 +655,7 @@ func TestRun(t *testing.T) {
 					So(monorail.ChromiumTestIssuePriority(issue), ShouldNotEqual, "0")
 
 					SetResidualImpact(
-						bugClusters[2], monorail.ChromiumP0Impact())
+						bugClusters[2], bugs.P0Impact())
 					err = updateAnalysisAndBugsForProject(ctx, opts)
 					So(err, ShouldBeNil)
 
@@ -672,7 +672,7 @@ func TestRun(t *testing.T) {
 					So(monorail.ChromiumTestIssuePriority(issue), ShouldNotEqual, "3")
 
 					SetResidualImpact(
-						bugClusters[2], monorail.ChromiumP3Impact())
+						bugClusters[2], bugs.P3Impact())
 					err = updateAnalysisAndBugsForProject(ctx, opts)
 					So(err, ShouldBeNil)
 
