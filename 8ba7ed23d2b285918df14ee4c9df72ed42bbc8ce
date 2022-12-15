@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b151bb5e_fb77bd61",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-15T06:25:35Z",
+      "side": 1,
+      "message": "Did you try the \"Unwrap\" function? I did a quick test and looks like it works: https://paste.googleplex.com/5313390565130240",
+      "revId": "8ba7ed23d2b285918df14ee4c9df72ed42bbc8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3494e25_675ab1df",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-15T06:25:35Z",
+      "side": 1,
+      "message": "Is there any reasons that we should check for the description here? Are you worrying about the case of corrupted revert or something like that?\n\nI wouldn\u0027t worry too much about it, checking the description alone also wouldn\u0027t guarantee that the revert is not corrupted.",
+      "revId": "8ba7ed23d2b285918df14ee4c9df72ed42bbc8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42f65b40_4cdd00ce",
+        "filename": "bisection/internal/gerrit/utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2022-12-15T06:25:35Z",
+      "side": 1,
+      "message": "Perhaps `ServiceAccountEmail`?",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 8
+      },
+      "revId": "8ba7ed23d2b285918df14ee4c9df72ed42bbc8ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
