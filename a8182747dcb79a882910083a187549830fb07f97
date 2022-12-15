@@ -122,6 +122,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b756fa1e_e6078181",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-15T22:16:24Z",
+      "side": 1,
+      "message": "Saw Robbie\u0027s reply in the thread. So you could call UpdateBuild manually for the builds with the experiment.\n\nI assume you\u0027ll make that change to UpdateBuild in a separate CL?",
+      "parentUuid": "43eb8935_9fadf9fc",
+      "range": {
+        "startLine": 606,
+        "startChar": 0,
+        "endLine": 606,
+        "endChar": 100
+      },
+      "revId": "a8182747dcb79a882910083a187549830fb07f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06bcc98b_1da2dd81",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 3
