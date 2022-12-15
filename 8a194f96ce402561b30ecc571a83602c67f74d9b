@@ -16,6 +16,40 @@
       "message": "Screenshot: https://screenshot.googleplex.com/4PkGiAus3rSGRE3",
       "revId": "8a194f96ce402561b30ecc571a83602c67f74d9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a7b3c74_376a431a",
+        "filename": "bisection/frontend/ui/src/components/nthsection_analysis_table/nthsection_analysis_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-15T05:04:01Z",
+      "side": 1,
+      "message": "Maybe the status of the nth section analysis should be shown in this case? If one is in progress, seeing this message could confuse users on whether LUCI Bisection is currently working on it.",
+      "revId": "8a194f96ce402561b30ecc571a83602c67f74d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74eaab3e_209f0572",
+        "filename": "bisection/proto/gofindit.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-15T05:04:01Z",
+      "side": 1,
+      "message": "I am not sure changing the type `int32 -\u003e string` is backward compatible (https://developers.google.com/protocol-buffers/docs/proto3#updating)\n\nThis might cause issues with any other tools that integrate with LUCI Bisection, namely SoM I believe.",
+      "revId": "8a194f96ce402561b30ecc571a83602c67f74d9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
