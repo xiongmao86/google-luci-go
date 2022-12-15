@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d07cdb7a_e91bcced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-15T01:15:54Z",
+      "side": 1,
+      "message": "Blocked on https://chrome-internal-review.googlesource.com/c/devtools/devtools-internal/+/5100506.\n\nAfter that CL, there are no uses of location_regexp in projects\u0027 starlark configs or in generated files.",
+      "revId": "d258e0feae4deffb722dd5bb46e375bdefabfc42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
