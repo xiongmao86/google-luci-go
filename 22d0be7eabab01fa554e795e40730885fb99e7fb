@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "899697b5_acbea6ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-16T04:49:44Z",
+      "side": 1,
+      "message": "React Query is useful if you want to do component updates based on responses from the server, it makes it easier and you can add nice functionalities easily such as loading indicators and error handling.",
+      "revId": "22d0be7eabab01fa554e795e40730885fb99e7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
