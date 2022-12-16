@@ -16,6 +16,7 @@ package resultdb
 
 import (
 	"context"
+	"strings"
 	"time"
 
 	"cloud.google.com/go/storage"
@@ -26,12 +27,15 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/resultdb/internal/artifacts"
+	"go.chromium.org/luci/resultdb/internal/config"
 	"go.chromium.org/luci/resultdb/internal/gsutil"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/permissions"
 	"go.chromium.org/luci/resultdb/pbutil"
+	configpb "go.chromium.org/luci/resultdb/proto/config"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/resultdb/rdbperms"
+	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/span"
 )
 
@@ -50,6 +54,40 @@ func validateGetArtifactRequest(req *pb.GetArtifactRequest) error {
 	}
 
 	return nil
+}
+
+func verifyAllowedBucketPrefix(ctx context.Context, artName string, bucket string, object string, globalRealm string) error {
+	project, realm := realms.Split(globalRealm)
+	cfg, err := config.Project(ctx, project)
+	if err != nil {
+		return errors.Annotate(err, "failed to get project config for project: %s", project).Err()
+	}
+
+	var allowList *configpb.RealmGcsAllowList
+	for _, list := range cfg.RealmGcsAllowlist {
+		if list.Realm == realm {
+			allowList = list
+			break
+		}
+	}
+
+	var allowedPrefixes *configpb.GcsBucketPrefixes
+	for _, prefixes := range allowList.GcsBucketPrefixes {
+		if prefixes.Bucket == bucket {
+			allowedPrefixes = prefixes
+			break
+		}
+	}
+
+	for _, prefix := range allowedPrefixes.AllowedPrefixes {
+		if prefix == "*" {
+			return nil
+		}
+		if ok := strings.HasPrefix(object, prefix); ok {
+			return nil
+		}
+	}
+	return errors.Reason("artifact: %s is not allowed to access object: %s in bucket: %s", artName, object, bucket).Err()
 }
 
 // GetArtifact implements pb.ResultDBServer.
@@ -90,6 +128,26 @@ func (s *resultDBServer) populateFetchURLs(ctx context.Context, artifacts ...*pb
 		requestHost = val[0]
 	}
 
+	// Precalculate GCS artifact realms.
+	GCSArtifactInvIDMap := make(map[string]invocations.ID, 0)
+	for _, a := range artifacts {
+		if a.GcsUri != "" {
+			invIDStr, _, _, _, err := pbutil.ParseArtifactName(a.Name)
+			if err != nil {
+				return errors.Annotate(err, "failed to parse artifact name: %s", a.Name).Err()
+			}
+			GCSArtifactInvIDMap[a.Name] = invocations.ID(invIDStr)
+		}
+	}
+	invIDs := make([]invocations.ID, 0, len(GCSArtifactInvIDMap))
+	for _, invID := range GCSArtifactInvIDMap {
+		invIDs = append(invIDs, invID)
+	}
+	realmMap, err := invocations.ReadRealms(ctx, invocations.NewIDSet(invIDs...))
+	if err != nil {
+		return err
+	}
+
 	// Client to fetch from Google Storage
 	var gsClient *storage.Client
 
@@ -106,8 +164,12 @@ func (s *resultDBServer) populateFetchURLs(ctx context.Context, artifacts ...*pb
 				gsClient = client
 			}
 
-			// TODO: Validate whether the path belongs to the realm.
 			bucket, object := gsutil.Split(a.GcsUri)
+			err := verifyAllowedBucketPrefix(ctx, a.Name, bucket, object, realmMap[GCSArtifactInvIDMap[a.Name]])
+			if err != nil {
+				return err
+			}
+
 			exp := now.Add(7 * 24 * time.Hour)
 			var opts *storage.SignedURLOptions
 			ctxOpts := ctx.Value(gsutil.Key("signedURLOpts"))

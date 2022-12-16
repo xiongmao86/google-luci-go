@@ -34,7 +34,7 @@ func createPlaceholderRealmGcsAllowlist() []*configpb.RealmGcsAllowList {
 }
 
 // Creates a placeholder project config with default values.
-func createPlaceholderProjectConfig() *configpb.ProjectConfig {
+func CreatePlaceholderProjectConfig() *configpb.ProjectConfig {
 	return &configpb.ProjectConfig{
 		RealmGcsAllowlist: createPlaceholderRealmGcsAllowlist(),
 	}
