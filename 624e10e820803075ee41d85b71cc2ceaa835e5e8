@@ -16,6 +16,24 @@
       "message": "If this reads from Spanner, it would incur extra read which might add up if the caller is calling it from a loop.",
       "revId": "624e10e820803075ee41d85b71cc2ceaa835e5e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e97a737_51c18d8a",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-12-16T16:20:43Z",
+      "side": 1,
+      "message": "We have invocation IDs available in list_artifacts and query_artifacts, perhaps we can modify `populateFetchURLs()` to receive an `ArtifactInvocationIDs []invocations.ID` to use in an initial call to `invocations.ReadRealms()`, wdyt?\n\nAnother approach would be to cache the realms as we go, but since `invocations.ReadRealms()` accepts multiple invocation IDs, does a single db query and we can pass the IDs I prefer the first approach.",
+      "parentUuid": "7dbf3350_c1bc4082",
+      "revId": "624e10e820803075ee41d85b71cc2ceaa835e5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

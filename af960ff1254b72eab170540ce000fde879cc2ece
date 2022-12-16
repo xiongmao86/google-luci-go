@@ -70,6 +70,24 @@
       "parentUuid": "88e9b597_3d987f4c",
       "revId": "af960ff1254b72eab170540ce000fde879cc2ece",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f8fdacb_e949fb22",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-12-16T16:20:43Z",
+      "side": 1,
+      "message": "Unnested the loops. As the loops are expected to be short I think this solution works for now. Thank you!",
+      "parentUuid": "ccb59750_a11a08dc",
+      "revId": "af960ff1254b72eab170540ce000fde879cc2ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
