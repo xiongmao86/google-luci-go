@@ -16,6 +16,29 @@
       "message": "React Query is useful if you want to do component updates based on responses from the server, it makes it easier and you can add nice functionalities easily such as loading indicators and error handling.",
       "revId": "22d0be7eabab01fa554e795e40730885fb99e7fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de2be781_ad6a5c01",
+        "filename": "web/rpcexplorer2/esbuild.mjs",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-16T16:12:45Z",
+      "side": 1,
+      "message": "so this solves the \"put my build into dist/\" problem. nice!",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "22d0be7eabab01fa554e795e40730885fb99e7fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
