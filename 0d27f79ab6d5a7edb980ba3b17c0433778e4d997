@@ -16,6 +16,24 @@
       "message": "Nits: Perhaps use some functions here: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/bisection/util/testutil/testutil.go;l\u003d48 can make the test shorter a bit",
       "revId": "0d27f79ab6d5a7edb980ba3b17c0433778e4d997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "713a08ce_9fa7ae98",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1717,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2022-12-16T04:32:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e67c938_13dff69e",
+      "revId": "0d27f79ab6d5a7edb980ba3b17c0433778e4d997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
