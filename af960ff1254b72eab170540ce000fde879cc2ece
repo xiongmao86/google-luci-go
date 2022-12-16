@@ -52,6 +52,24 @@
       "parentUuid": "8684e7ac_b5ae49d2",
       "revId": "af960ff1254b72eab170540ce000fde879cc2ece",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccb59750_a11a08dc",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-16T04:00:49Z",
+      "side": 1,
+      "message": "Jason makes a good point. I think the code would be a bit more readable if we unnested these loops:\n\n```\nvar allowList\nfor _, list :\u003d range cfg.RealmGcsAllowlist {\n   if list.Realm \u003d\u003d realm {\n      allowList \u003d list\n      break\n   }\n}\n...\nvar prefixes\nfor _, pfx :\u003d range list.GcsBucketPrefixes {\n   ...\n}\n...\nfor _, prefix :\u003d range prefixes.AllowedPrefixes {\n   ...\n}\n```\n\nAssuming the set of AllowedPrefixes is only couple I don\u0027t think there too much concern doing this, even nested inside the loop over artifacts.\n\nThe project config is cached in memory IIRC so it should be pretty quick.",
+      "parentUuid": "88e9b597_3d987f4c",
+      "revId": "af960ff1254b72eab170540ce000fde879cc2ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
