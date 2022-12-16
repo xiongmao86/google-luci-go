@@ -16,6 +16,24 @@
       "message": "Not sure about these 3 nested levels for loops. Let me know if you think it could cause some performance issues",
       "revId": "af960ff1254b72eab170540ce000fde879cc2ece",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8684e7ac_b5ae49d2",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-16T01:01:43Z",
+      "side": 1,
+      "message": "Can you quantify the number of iterations we\u0027ll be doing through this (I see this function is itself called in a loop for each artifact) and the cost of the HasPrefix call?\n\nIf we need to optimise it, in LUCI Analysis we have an example of how we can maintain some data structures for a project configuration, with appropriate invalidation so that when the config is changed, the data structures are rebuilt:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/config/compiledcfg/config.go;l\u003d43?q\u003dluci%20analysis%20config\u0026sq\u003d\n\nIn this case, something like a map[realm]map[bucket]allowedPrefixes seems like it could help.",
+      "parentUuid": "fa6aac57_99e103e0",
+      "revId": "af960ff1254b72eab170540ce000fde879cc2ece",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
