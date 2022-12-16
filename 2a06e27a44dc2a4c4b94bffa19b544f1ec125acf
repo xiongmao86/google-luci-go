@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "821ac232_9fb8e62d",
+        "filename": "web/rpcexplorer2/src/data/oauth.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-16T16:48:32Z",
+      "side": 1,
+      "message": "is this safe?",
+      "revId": "2a06e27a44dc2a4c4b94bffa19b544f1ec125acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
