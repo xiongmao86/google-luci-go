@@ -18,6 +18,7 @@ import TableCell from '@mui/material/TableCell';
 import TableContainer from '@mui/material/TableContainer';
 import TableRow from '@mui/material/TableRow';
 
+
 import { PlainTable } from '../plain_table/plain_table';
 
 import { Analysis } from '../../services/luci_bisection';
@@ -30,6 +31,7 @@ import {
   linkToCommitRange,
 } from '../../tools/link_constructors';
 import { getFormattedTimestamp } from '../../tools/timestamp_formatters';
+import { AnalysisStatusInfo } from '../status_info/status_info';
 
 interface Props {
   analysis: Analysis;
@@ -157,7 +159,9 @@ export const AnalysisOverview = ({ analysis }: Props) => {
           </TableRow>
           <TableRow>
             <TableCell variant='head'>Status</TableCell>
-            <TableCell>{analysis.status}</TableCell>
+            <TableCell>
+              <AnalysisStatusInfo status={analysis.status}></AnalysisStatusInfo>
+            </TableCell>
           </TableRow>
           <TableRow>
             <TableCell variant='head'>Suspect range</TableCell>
