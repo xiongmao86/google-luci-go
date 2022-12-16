@@ -16,6 +16,24 @@
       "message": "is this safe?",
       "revId": "2a06e27a44dc2a4c4b94bffa19b544f1ec125acf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b35ac96_d3998998",
+        "filename": "web/rpcexplorer2/src/data/oauth.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-16T16:52:39Z",
+      "side": 1,
+      "message": "Yes. The existing code also does this and it is needed for backward compatbility. https://source.chromium.org/search?q\u003d446450136466-e77v49thuh5dculh78gumq3oncqe28m3.apps.googleusercontent.com\u0026sq\u003d\u0026ss\u003dchromium",
+      "parentUuid": "821ac232_9fb8e62d",
+      "revId": "2a06e27a44dc2a4c4b94bffa19b544f1ec125acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
