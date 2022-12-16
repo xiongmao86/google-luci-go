@@ -16,6 +16,7 @@ package config
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"testing"
 	"time"
@@ -132,13 +133,24 @@ func TestProjectConfigValidator(t *testing.T) {
 		So(validate(cfg), ShouldBeNil)
 	})
 
-	Convey("valid config is valid", t, func() {
-		cfg := CreatePlaceholderProjectConfig()
+	Convey("valid monorail config is valid", t, func() {
+		cfg := CreateMonorailPlaceholderProjectConfig()
+		So(validate(cfg), ShouldBeNil)
+	})
+
+	Convey("valid buganizer config is valid", t, func() {
+		cfg := CreateBuganizerPlaceholderProjectConfig()
+		So(validate(cfg), ShouldBeNil)
+	})
+
+	Convey("unspecified bug system defaults to monorail", t, func() {
+		cfg := CreateMonorailPlaceholderProjectConfig()
+		cfg.BugSystem = configpb.ProjectConfig_BUG_SYSTEM_UNSPECIFIED
 		So(validate(cfg), ShouldBeNil)
 	})
 
 	Convey("monorail", t, func() {
-		cfg := CreatePlaceholderProjectConfig()
+		cfg := CreateMonorailPlaceholderProjectConfig()
 		Convey("must be specified", func() {
 			cfg.Monorail = nil
 			So(validate(cfg), ShouldErrLike, "monorail must be specified")
@@ -184,7 +196,7 @@ func TestProjectConfigValidator(t *testing.T) {
 
 			Convey("threshold is not specified", func() {
 				priorities[0].Threshold = nil
-				So(validate(cfg), ShouldErrLike, "impact thresolds must be specified")
+				So(validate(cfg), ShouldErrLike, "impact thresholds must be specified")
 			})
 
 			Convey("last priority thresholds must be satisfied by the bug-filing threshold", func() {
@@ -289,17 +301,148 @@ func TestProjectConfigValidator(t *testing.T) {
 			So(validate(cfg), ShouldErrLike, "invalid display prefix")
 		})
 	})
-	Convey("bug filing threshold", t, func() {
-		cfg := CreatePlaceholderProjectConfig()
+
+	Convey("Buganizer", t, func() {
+		cfg := CreateBuganizerPlaceholderProjectConfig()
+
+		Convey("Must be specified", func() {
+			cfg.Buganizer = nil
+			So(validate(cfg), ShouldErrLike, "buganizer must be specified")
+		})
+
+		Convey("default component must be sepecified", func() {
+			cfg.Buganizer.DefaultComponent = nil
+			So(validate(cfg), ShouldErrLike, "default component must be specified")
+		})
+
+		Convey("invalid default component", func() {
+			cfg.Buganizer.DefaultComponent.Id = 0
+			So(validate(cfg), ShouldErrLike, "invalid buganizer default component id: 0")
+		})
+
+		Convey("priorities", func() {
+			priorityMappings := cfg.Buganizer.PriorityMappings
+			Convey("priority_mappings not specified", func() {
+				cfg.Buganizer.PriorityMappings = nil
+				So(validate(cfg), ShouldErrLike, "priority_mappings must be specified")
+			})
+
+			Convey("priority_mappings are zero length", func() {
+				cfg.Buganizer.PriorityMappings = []*configpb.BuganizerProject_PriorityMapping{}
+				So(validate(cfg), ShouldErrLike, "at least one buganizer priority mapping must be specified")
+			})
+
+			Convey("priority value is empty", func() {
+				priorityMappings[0].Priority = -1
+				So(validate(cfg), ShouldErrLike, "invalid priority: -1")
+			})
+
+			Convey("threshold is not specified", func() {
+				priorityMappings[0].Threshold = nil
+				So(validate(cfg), ShouldErrLike, "impact thresholds must be specified")
+			})
+
+			Convey("last priority thresholds must be satisfied by the bug-filing threshold", func() {
+				lastPriority := priorityMappings[len(priorityMappings)-1]
+				bugFilingThres := cfg.BugFilingThreshold
+
+				// Test validation applies to all metrics.
+				Convey("critical test failures exonerated", func() {
+					bugFilingThres.CriticalFailuresExonerated = &configpb.MetricThreshold{OneDay: proto.Int64(70)}
+					lastPriority.Threshold.CriticalFailuresExonerated = nil
+					So(validate(cfg), ShouldErrLike, "critical_failures_exonerated / one_day): one_day threshold must be set, with a value of at most 70")
+				})
+
+				Convey("test results failed", func() {
+					bugFilingThres.TestResultsFailed = &configpb.MetricThreshold{OneDay: proto.Int64(100)}
+					lastPriority.Threshold.TestResultsFailed = nil
+					So(validate(cfg), ShouldErrLike, "test_results_failed / one_day): one_day threshold must be set, with a value of at most 100")
+				})
+
+				Convey("test runs failed", func() {
+					bugFilingThres.TestRunsFailed = &configpb.MetricThreshold{OneDay: proto.Int64(50)}
+					lastPriority.Threshold.TestRunsFailed = nil
+					So(validate(cfg), ShouldErrLike, "test_runs_failed / one_day): one_day threshold must be set, with a value of at most 50")
+				})
+
+				Convey("presubmit runs failed", func() {
+					bugFilingThres.PresubmitRunsFailed = &configpb.MetricThreshold{OneDay: proto.Int64(10)}
+					lastPriority.Threshold.PresubmitRunsFailed = nil
+					So(validate(cfg), ShouldErrLike, "presubmit_runs_failed / one_day): one_day threshold must be set, with a value of at most 10")
+				})
+
+				// The following properties should hold for all metrics. We test
+				// on one metric as the code is re-used for all metrics.
+				Convey("one day threshold", func() {
+					bugFilingThres.TestResultsFailed = &configpb.MetricThreshold{OneDay: proto.Int64(100)}
+					lastPriority.Threshold.TestResultsFailed = &configpb.MetricThreshold{OneDay: proto.Int64(101)}
+					So(validate(cfg), ShouldErrLike, "test_results_failed / one_day): value must be at most 100")
+				})
+
+				Convey("three day threshold", func() {
+					bugFilingThres.TestResultsFailed = &configpb.MetricThreshold{ThreeDay: proto.Int64(300)}
+					lastPriority.Threshold.TestResultsFailed = &configpb.MetricThreshold{ThreeDay: proto.Int64(301)}
+					So(validate(cfg), ShouldErrLike, "test_results_failed / three_day): value must be at most 300")
+				})
+
+				Convey("seven day threshold", func() {
+					bugFilingThres.TestResultsFailed = &configpb.MetricThreshold{SevenDay: proto.Int64(700)}
+					lastPriority.Threshold.TestResultsFailed = &configpb.MetricThreshold{SevenDay: proto.Int64(701)}
+					So(validate(cfg), ShouldErrLike, "test_results_failed / seven_day): value must be at most 700")
+				})
+
+				Convey("one day-filing threshold implies seven-day keep open threshold", func() {
+					// Verify implications work across time.
+					bugFilingThres.TestResultsFailed = &configpb.MetricThreshold{OneDay: proto.Int64(100)}
+					lastPriority.Threshold.TestResultsFailed = &configpb.MetricThreshold{SevenDay: proto.Int64(100)}
+					So(validate(cfg), ShouldBeNil)
+				})
+
+				Convey("seven day-filing threshold does not imply one-day keep open threshold", func() {
+					// This implication does not work.
+					bugFilingThres.TestResultsFailed = &configpb.MetricThreshold{SevenDay: proto.Int64(700)}
+					lastPriority.Threshold.TestResultsFailed = &configpb.MetricThreshold{OneDay: proto.Int64(700)}
+					So(validate(cfg), ShouldErrLike, "test_results_failed / seven_day): seven_day threshold must be set, with a value of at most 700")
+				})
+
+				Convey("metric threshold nil", func() {
+					bugFilingThres.TestResultsFailed = &configpb.MetricThreshold{OneDay: proto.Int64(100)}
+					lastPriority.Threshold.TestResultsFailed = nil
+					So(validate(cfg), ShouldErrLike, "test_results_failed / one_day): one_day threshold must be set, with a value of at most 100")
+				})
+
+				Convey("metric threshold not set", func() {
+					bugFilingThres.TestResultsFailed = &configpb.MetricThreshold{OneDay: proto.Int64(100)}
+					lastPriority.Threshold.TestResultsFailed = &configpb.MetricThreshold{}
+					So(validate(cfg), ShouldErrLike, "test_results_failed / one_day): one_day threshold must be set, with a value of at most 100")
+				})
+			})
+			// Other thresholding validation cases tested under bug-filing threshold and are
+			// not repeated given the implementation is shared.
+		})
+
+		Convey("priority hysteresis", func() {
+			Convey("value too high", func() {
+				cfg.Buganizer.PriorityHysteresisPercent = 1001
+				So(validate(cfg), ShouldErrLike, "value must not exceed 1000 percent")
+			})
+			Convey("value is negative", func() {
+				cfg.Buganizer.PriorityHysteresisPercent = -1
+				So(validate(cfg), ShouldErrLike, "value must not be negative")
+			})
+		})
+	})
+
+	Convey("bug filing threshold", t, WithBothProjectConfigs(func(cfg *configpb.ProjectConfig, name string) {
 		threshold := cfg.BugFilingThreshold
 		So(threshold, ShouldNotBeNil)
 
-		Convey("must be specified", func() {
+		Convey(fmt.Sprintf("%s - must be specified", name), func() {
 			cfg.BugFilingThreshold = nil
-			So(validate(cfg), ShouldErrLike, "impact thresolds must be specified")
+			So(validate(cfg), ShouldErrLike, "impact thresholds must be specified")
 		})
 
-		Convey("handles unset metric thresholds", func() {
+		Convey(fmt.Sprintf("%s - handles unset metric thresholds", name), func() {
 			threshold := cfg.BugFilingThreshold
 			threshold.CriticalFailuresExonerated = nil
 			threshold.TestResultsFailed = nil
@@ -308,7 +451,7 @@ func TestProjectConfigValidator(t *testing.T) {
 			So(threshold, ShouldNotBeNil)
 		})
 
-		Convey("metric values are not negative", func() {
+		Convey(fmt.Sprintf("%s - metric values are not negative", name), func() {
 			// Test by threshold period.
 			Convey("one day", func() {
 				threshold.TestResultsFailed = &configpb.MetricThreshold{OneDay: proto.Int64(-1)}
@@ -346,14 +489,13 @@ func TestProjectConfigValidator(t *testing.T) {
 				So(validate(cfg), ShouldErrLike, "value must be non-negative")
 			})
 		})
-	})
+	}))
 
-	Convey("realm config", t, func() {
-		cfg := CreatePlaceholderProjectConfig()
+	Convey("realm config", t, WithBothProjectConfigs(func(cfg *configpb.ProjectConfig, name string) {
 		So(len(cfg.Realms), ShouldEqual, 1)
 		realm := cfg.Realms[0]
 
-		Convey("realm name", func() {
+		Convey(fmt.Sprintf("%s - realm name", name), func() {
 			Convey("must be specified", func() {
 				realm.Name = ""
 				So(validate(cfg), ShouldErrLike, "empty realm_name is not allowed")
@@ -368,7 +510,7 @@ func TestProjectConfigValidator(t *testing.T) {
 			})
 		})
 
-		Convey("TestVariantAnalysisConfig", func() {
+		Convey(fmt.Sprintf("%s - TestVariantAnalysisConfig", name), func() {
 			tvCfg := realm.TestVariantAnalysis
 			So(tvCfg, ShouldNotBeNil)
 			utCfg := tvCfg.UpdateTestVariantTask
@@ -448,17 +590,16 @@ func TestProjectConfigValidator(t *testing.T) {
 				})
 			})
 		})
-	})
+	}))
 
-	Convey("clustering", t, func() {
-		cfg := CreatePlaceholderProjectConfig()
+	Convey("clustering", t, WithBothProjectConfigs(func(cfg *configpb.ProjectConfig, name string) {
 		clustering := cfg.Clustering
 
-		Convey("may not be specified", func() {
+		Convey(fmt.Sprintf("%s - may not be specified", name), func() {
 			cfg.Clustering = nil
 			So(validate(cfg), ShouldBeNil)
 		})
-		Convey("rules must be valid", func() {
+		Convey(fmt.Sprintf("%s - rules must be valid", name), func() {
 			rule := clustering.TestNameRules[0]
 			Convey("name is not specified", func() {
 				rule.Name = ""
@@ -488,5 +629,14 @@ func TestProjectConfigValidator(t *testing.T) {
 				So(validate(cfg), ShouldErrLike, `invalid use of the $ operator at position 4 in "blah${broken"`)
 			})
 		})
-	})
+	}))
+}
+
+func WithBothProjectConfigs(f func(cfg *configpb.ProjectConfig, name string)) func() {
+	return func() {
+		monorailCfg := CreateMonorailPlaceholderProjectConfig()
+		buganizerCfg := CreateBuganizerPlaceholderProjectConfig()
+		f(monorailCfg, "monorail")
+		f(buganizerCfg, "buganizer")
+	}
 }

@@ -78,7 +78,7 @@ func TestProjects(t *testing.T) {
 
 			// Setup.
 			configs := make(map[string]*configpb.ProjectConfig)
-			projectTest := config.CreatePlaceholderProjectConfig()
+			projectTest := config.CreateMonorailPlaceholderProjectConfig()
 			projectTest.Monorail.Project = "monorailproject"
 			projectTest.Monorail.DisplayPrefix = "displayprefix.com"
 			configs["testproject"] = projectTest
@@ -141,9 +141,9 @@ func TestProjects(t *testing.T) {
 			}
 
 			// Setup
-			projectChromium := config.CreatePlaceholderProjectConfig()
-			projectChrome := config.CreatePlaceholderProjectConfig()
-			projectSecret := config.CreatePlaceholderProjectConfig()
+			projectChromium := config.CreateMonorailPlaceholderProjectConfig()
+			projectChrome := config.CreateMonorailPlaceholderProjectConfig()
+			projectSecret := config.CreateMonorailPlaceholderProjectConfig()
 
 			configs := make(map[string]*configpb.ProjectConfig)
 			configs["chromium"] = projectChromium

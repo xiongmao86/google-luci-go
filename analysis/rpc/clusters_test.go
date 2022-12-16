@@ -74,7 +74,7 @@ func TestClusters(t *testing.T) {
 		server := NewClustersServer(analysisClient)
 
 		configVersion := time.Date(2025, time.August, 12, 0, 1, 2, 3, time.UTC)
-		projectCfg := config.CreatePlaceholderProjectConfig()
+		projectCfg := config.CreateMonorailPlaceholderProjectConfig()
 		projectCfg.LastUpdated = timestamppb.New(configVersion)
 		projectCfg.Monorail.DisplayPrefix = "crbug.com"
 		projectCfg.Monorail.MonorailHostname = "bugs.chromium.org"
