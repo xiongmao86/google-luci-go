@@ -125,6 +125,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d0b6ef3a_a5438d03",
+        "filename": "web/rpcexplorer2/dist/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-16T00:01:58Z",
+      "side": 1,
+      "message": "Moved it to the top and used esbuild-plugin-copy to copy it to dist/.\n\nAlso removed esbuild-sass-plugin, since I don\u0027t think I\u0027ll need sass.",
+      "parentUuid": "75966134_0dec56c2",
+      "revId": "03dafe30f45a1ad7da7b9d8e4bbaddadd89c4aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0005ce08_59fceef6",
         "filename": "web/rpcexplorer2/esbuild.mjs",
         "patchSetId": 1
