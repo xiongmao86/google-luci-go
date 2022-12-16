@@ -34,6 +34,24 @@
       "parentUuid": "7dbf3350_c1bc4082",
       "revId": "624e10e820803075ee41d85b71cc2ceaa835e5e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4263567d_5bc27b12",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-12-16T18:31:33Z",
+      "side": 1,
+      "message": "Hmm, perhaps just precalculate these realms? Did so, lmkwyt",
+      "parentUuid": "6e97a737_51c18d8a",
+      "revId": "624e10e820803075ee41d85b71cc2ceaa835e5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
