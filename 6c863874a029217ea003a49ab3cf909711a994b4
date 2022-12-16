@@ -46,6 +46,30 @@
       },
       "revId": "6c863874a029217ea003a49ab3cf909711a994b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5950c9f3_c2e2b5c5",
+        "filename": "web/rpcexplorer2/dist/index.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-16T00:05:01Z",
+      "side": 1,
+      "message": "I moved this change into a previous CL.",
+      "parentUuid": "01d1b120_e905b048",
+      "range": {
+        "startLine": 14,
+        "startChar": 38,
+        "endLine": 14,
+        "endChar": 51
+      },
+      "revId": "6c863874a029217ea003a49ab3cf909711a994b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
