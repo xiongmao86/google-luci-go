@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b2192069_54df40cd",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-16T04:29:33Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ll update this once I make a further update to this patchset when Matthew\u0027s feedback comes back.",
+      "parentUuid": "513ecde5_0ce3dda3",
+      "revId": "b81afab12cb5ee1200b58e7ffd5ca6be1cd92112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f55dc252_67a7b7ed",
         "filename": "analysis/frontend/ui/src/hooks/use_fetch_cluster_and_metrics.ts",
         "patchSetId": 6
