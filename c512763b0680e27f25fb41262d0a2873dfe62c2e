@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ea7d1e_3adca0c2",
+        "filename": "web/rpcexplorer2/src/views/methods_list.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2022-12-16T16:53:46Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "df1e74ab_dbf11ad6",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 11
+      },
+      "revId": "c512763b0680e27f25fb41262d0a2873dfe62c2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49161202_77c4a7b5",
