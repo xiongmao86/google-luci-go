@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfeca0a3_cbb7480c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-17T02:32:35Z",
+      "side": 1,
+      "message": "PTAL.\n\nIt looks like this https://screenshot.googleplex.com/4acFsGHWKodmay3 \n\nGlorious. Almost ready to ship.",
+      "revId": "29a839b63da721b9472d76bade83558842d10fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cdd5465_8bbab3eb",
+        "filename": "web/rpcexplorer2/src/data/oauth.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-17T02:32:35Z",
+      "side": 1,
+      "message": "Date.now() returns milliseconds, oops",
+      "range": {
+        "startLine": 81,
+        "startChar": 64,
+        "endLine": 81,
+        "endChar": 70
+      },
+      "revId": "29a839b63da721b9472d76bade83558842d10fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80eb69a3_00ca4430",
+        "filename": "web/rpcexplorer2/src/data/prpc.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-17T02:32:35Z",
+      "side": 1,
+      "message": "I\u0027ll cover some of this with unit tests when implementing auto-complete and other features that require deeply traversing proto descriptors to extract type information.",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 16
+      },
+      "revId": "29a839b63da721b9472d76bade83558842d10fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "549017b2_ff6f497d",
+        "filename": "web/rpcexplorer2/src/data/prpc.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-17T02:32:35Z",
+      "side": 1,
+      "message": "there will be more functions that call this helper",
+      "range": {
+        "startLine": 132,
+        "startChar": 10,
+        "endLine": 132,
+        "endChar": 22
+      },
+      "revId": "29a839b63da721b9472d76bade83558842d10fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3ca7383_e7a8c849",
+        "filename": "web/rpcexplorer2/src/views/method.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-17T02:32:35Z",
+      "side": 1,
+      "message": "I\u0027m not sure why this is needed, I just copy-pasted from the doc. I assume it makes the bundler link to the corresponding bits of code that are referred to dynamically below in \u003cAceEditor /\u003e",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 54
+      },
+      "revId": "29a839b63da721b9472d76bade83558842d10fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da7f4fd_3ebb5c6a",
+        "filename": "web/rpcexplorer2/src/views/method.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-17T02:32:35Z",
+      "side": 1,
+      "message": "This is somewhat fishy, but appears to work as expected, i.e. React \"remembers\" instances of AceEditor even across rerenders, e.g. when clicking buttons and other stuff that calls useState(...) callbacks. It also correctly \"forgets\" instances of AceEditor when navigating away to another route in dom-router. Magic.\n\nAce Editor is not natively React. `react-ace` just wraps (a giant) raw Javascript library. My understanding is that useRef is the recommended method of interacting with it and it is impossible to do any non-trivial functionality (like registering auto-completion handlers) using only useState(...) react stuff and passing properties to AceEditor.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 49
+      },
+      "revId": "29a839b63da721b9472d76bade83558842d10fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db629ad0_10783ae7",
+        "filename": "web/rpcexplorer2/src/views/method.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2022-12-17T02:32:35Z",
+      "side": 1,
+      "message": "Setting it to true causes some mysterious errors. Seems to be working fine without it.",
+      "range": {
+        "startLine": 143,
+        "startChar": 12,
+        "endLine": 143,
+        "endChar": 29
+      },
+      "revId": "29a839b63da721b9472d76bade83558842d10fba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
