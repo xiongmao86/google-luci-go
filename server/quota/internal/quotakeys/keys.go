@@ -136,8 +136,8 @@ func PolicyConfigKey(id *quotapb.PolicyConfigID) string {
 
 // ParseRequestDedupKey parses a raw key string and extracts the userID and requestID
 // from the request key.
-func ParseRequestDedupKey(key string) (*quotapb.RequestDedupEntry, error) {
-	ret := &quotapb.RequestDedupEntry{}
+func ParseRequestDedupKey(key string) (*quotapb.RequestDedupKey, error) {
+	ret := &quotapb.RequestDedupKey{}
 	err := parseRedisKey(key, requestDedupKeyPrefix, ret)
 	return ret, err
 }
@@ -155,6 +155,6 @@ func ParseRequestDedupKey(key string) (*quotapb.RequestDedupEntry, error) {
 // Returns a request deduplication key.
 //
 // None of the arguments may contain "~".
-func RequestDedupKey(id *quotapb.RequestDedupEntry) string {
+func RequestDedupKey(id *quotapb.RequestDedupKey) string {
 	return serializeRedisKey(requestDedupKeyPrefix, id)
 }

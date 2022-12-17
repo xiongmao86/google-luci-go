@@ -30,7 +30,7 @@ message Op {
   // FAIL_MISSING_ACCOUNT.
   //
   // You can remove a Policy from an Account by using a PolicyRef of {"", ""}.
-  PolicyRef policy = 2;
+  PolicyRef policy_ref = 2;
 
   enum RelativeTo {
     // This will apply Delta by adding it to the Account's current balance.
@@ -128,7 +128,6 @@ message Op {
     // Mutually exclusive with IGNORE_POLICY_BOUNDS.
     // No-op for Ops with delta <= 0.
     POLICY_HARD_LIMIT = 2;
-
     // Next entry is 4.
   }
   // Bitwise-OR of Options values.

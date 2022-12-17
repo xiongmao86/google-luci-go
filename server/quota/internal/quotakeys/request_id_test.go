@@ -29,7 +29,7 @@ func TestRequestDedupKey(t *testing.T) {
 		So(err, ShouldBeNil)
 		requestID := "spam-in-a-can"
 
-		key := RequestDedupKey(&quotapb.RequestDedupEntry{
+		key := RequestDedupKey(&quotapb.RequestDedupKey{
 			Ident:     string(user),
 			RequestId: requestID,
 		})

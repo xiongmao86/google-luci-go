@@ -693,17 +693,17 @@ PB.M = {
         acc[1] = val
       end
 
-      val = obj["policy"] -- 2: go.chromium.org.luci.server.quota.quotapb.PolicyRef
+      val = obj["policy_ref"] -- 2: go.chromium.org.luci.server.quota.quotapb.PolicyRef
       if val ~= nil then
         local T = type(val)
         if T ~= "table" then
-          error("field policy: expected table, but got "..T)
+          error("field policy_ref: expected table, but got "..T)
         end
         if not val["$type"] then
-          error("field policy: missing type")
+          error("field policy_ref: missing type")
         end
         if val["$type"] ~= "go.chromium.org.luci.server.quota.quotapb.PolicyRef" then
-          error("field policy: expected message type 'go.chromium.org.luci.server.quota.quotapb.PolicyRef', but got "..val["$type"])
+          error("field policy_ref: expected message type 'go.chromium.org.luci.server.quota.quotapb.PolicyRef', but got "..val["$type"])
         end
         val = PB.M["go.chromium.org.luci.server.quota.quotapb.PolicyRef"].marshal(val)
         acc[2] = val
@@ -771,7 +771,7 @@ PB.M = {
         ["$unknown"] = {},
         ["$type"] = "go.chromium.org.luci.server.quota.quotapb.Op",
         ["account_ref"] = "",
-        ["policy"] = nil,
+        ["policy_ref"] = nil,
         ["relative_to"] = "CURRENT_BALANCE",
         ["delta"] = 0,
         ["options"] = 0,
@@ -796,12 +796,12 @@ PB.M = {
           end
           ret["account_ref"] = val
         end,
-        [2] = function(val) -- policy: go.chromium.org.luci.server.quota.quotapb.PolicyRef
+        [2] = function(val) -- policy_ref: go.chromium.org.luci.server.quota.quotapb.PolicyRef
           local T = type(val)
           if T ~= "table" then
-            error("field policy: expected table, but got "..T)
+            error("field policy_ref: expected table, but got "..T)
           end
-          ret["policy"] = PB.M["go.chromium.org.luci.server.quota.quotapb.PolicyRef"].unmarshal(val)
+          ret["policy_ref"] = PB.M["go.chromium.org.luci.server.quota.quotapb.PolicyRef"].unmarshal(val)
         end,
         [3] = function(val) -- relative_to: enum go.chromium.org.luci.server.quota.quotapb.Op.RelativeTo
           local T = type(val)
@@ -842,7 +842,7 @@ PB.M = {
     end,
     keys = {
       ["account_ref"] = true,
-      ["policy"] = true,
+      ["policy_ref"] = true,
       ["relative_to"] = true,
       ["delta"] = true,
       ["options"] = true,
