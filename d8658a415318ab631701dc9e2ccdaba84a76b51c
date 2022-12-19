@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b9b9bf_d4f7009c",
+        "filename": "common/proto/msgpackpb/deteministic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-19T23:40:55Z",
+      "side": 1,
+      "message": "remove L78-79?\n\n```\nprocess :\u003d func(...) error {\n  ...\n}\n```",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "d8658a415318ab631701dc9e2ccdaba84a76b51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d4d2579_71d52893",
+        "filename": "common/proto/msgpackpb/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-19T23:40:55Z",
+      "side": 1,
+      "message": "I\u0027d remove this sentence, if the author refers to smut@. We are from the same team, and it doesn\u0027t seem to be necessary to separate the author from this CL. I think it\u0027s ok to just state the previous attempt and the current w/o distinguishing the authors.\n\ni.e.,\n\"This is actually the initial approach, but there were concerns about having to worry about both ....\"",
+      "range": {
+        "startLine": 94,
+        "startChar": 56,
+        "endLine": 95,
+        "endChar": 74
+      },
+      "revId": "d8658a415318ab631701dc9e2ccdaba84a76b51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd781f1b_19e6697a",
+        "filename": "common/proto/msgpackpb/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-19T23:40:55Z",
+      "side": 1,
+      "message": "can this be removed? The meaning of this sentence seems clear enough w/o this word.",
+      "range": {
+        "startLine": 101,
+        "startChar": 59,
+        "endLine": 101,
+        "endChar": 68
+      },
+      "revId": "d8658a415318ab631701dc9e2ccdaba84a76b51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa74c6cb_a3af448f",
+        "filename": "common/proto/msgpackpb/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-19T23:40:55Z",
+      "side": 1,
+      "message": "\"It should also be possible .., but it would also require generating ... or falling back to reflection\"\n\nIf I read the above sentence correctly, it implies that we did not take the reflection based approach. (That\u0027s the reason why we didn\u0027t build a more efficient code generation.)\n\nNevertheless, the highlighted sentence states that the reflected based approach is the initial and sole approach for now.\n\nCan you clarify the sentences?",
+      "range": {
+        "startLine": 103,
+        "startChar": 52,
+        "endLine": 103,
+        "endChar": 73
+      },
+      "revId": "d8658a415318ab631701dc9e2ccdaba84a76b51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c7685c_47ab2ec7",
+        "filename": "common/proto/msgpackpb/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-19T23:40:55Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 116,
+        "startChar": 44,
+        "endLine": 117,
+        "endChar": 80
+      },
+      "revId": "d8658a415318ab631701dc9e2ccdaba84a76b51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd8ab69_42fcdea3",
+        "filename": "common/proto/msgpackpb/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-19T23:40:55Z",
+      "side": 1,
+      "message": "msgpack",
+      "range": {
+        "startLine": 120,
+        "startChar": 17,
+        "endLine": 120,
+        "endChar": 25
+      },
+      "revId": "d8658a415318ab631701dc9e2ccdaba84a76b51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89df7313_071116ac",
+        "filename": "common/proto/msgpackpb/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-19T23:40:55Z",
+      "side": 1,
+      "message": "Why are this and all the following options in doc.go?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 1
+      },
+      "revId": "d8658a415318ab631701dc9e2ccdaba84a76b51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b1a714_7d23e20a",
+        "filename": "common/proto/msgpackpb/marshal.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-19T23:40:55Z",
+      "side": 1,
+      "message": "IIUC, an instance of this struct represents a single field value, right?\n\nI\u0027d use a singular noun, \"field\", in L35 and L39.\nAlso, the code assumes that only either of them can be set. This is an internal struct, but it\u0027d be still helpful for readers, if a description is added.\n\ne.g.,\n```\n// internal type for mashalMessage\n//\n// This represents a single field Value,\n// and can have either (fd, v) or raw set, not both.\ntype fieldValue struct {\n    ...\n    // set, if the field is known\n    fd ...\n    v ...\n    \n    // set, if the field is unknown.\n    raw ...\n}\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 23
+      },
+      "revId": "d8658a415318ab631701dc9e2ccdaba84a76b51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79428c08_73a50cee",
+        "filename": "common/proto/msgpackpb/marshal.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-19T23:40:55Z",
+      "side": 1,
+      "message": "return errors.Annotate(...).Err()",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 264,
+        "endChar": 21
+      },
+      "revId": "d8658a415318ab631701dc9e2ccdaba84a76b51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89423695_0c505886",
+        "filename": "common/proto/msgpackpb/unmarshal.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-19T23:40:55Z",
+      "side": 1,
+      "message": "why does this symbol mean in this sentence?",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 10
+      },
+      "revId": "d8658a415318ab631701dc9e2ccdaba84a76b51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0482152a_a90bd098",
+        "filename": "common/proto/msgpackpb/unmarshal.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-19T23:40:55Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be better to explicitly check preserveUnknownFields, in case a new option will be added in the future?\n\n```\nelse if o.unknownFieldBehavior \u003d\u003d preserveUnknownFields {\n  ...\n} else {\n  panic(...)\n}\n```",
+      "range": {
+        "startLine": 198,
+        "startChar": 5,
+        "endLine": 198,
+        "endChar": 9
+      },
+      "revId": "d8658a415318ab631701dc9e2ccdaba84a76b51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
