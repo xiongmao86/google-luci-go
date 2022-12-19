@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import HelpOutline from '@mui/icons-material/HelpOutline';
 import Search from '@mui/icons-material/Search';
@@ -58,7 +58,8 @@ const ClustersTableFilter = ({
   failureFilter,
   setFailureFilter,
 }: Props) => {
-  const [filter, setFilter] = useState<string>(failureFilter);
+  const [isDirty, setDirty] = useState<boolean>(false);
+  const [filter, setFilter] = useState<string>('');
   const [filterHelpAnchorEl, setFilterHelpAnchorEl] = useState<HTMLButtonElement | null>(null);
 
   return (
@@ -67,17 +68,24 @@ const ClustersTableFilter = ({
         <FormControl fullWidth data-testid="failure_filter">
           <TextField
             id="failure_filter"
-            value={filter}
+            value={isDirty ? filter : failureFilter}
             variant='outlined'
             label='Filter failures'
             placeholder='Filter test failures used in clusters'
-            onChange={(e) => setFilter(e.target.value)}
+            onChange={(e) => {
+              setFilter(e.target.value);
+              setDirty(true);
+            }}
             onKeyUp={(e) => {
               if (e.key == 'Enter') {
                 setFailureFilter(filter);
+                setDirty(false);
               }
             }}
-            onBlur={()=> setFailureFilter(filter)}
+            onBlur={()=> {
+              setFailureFilter(filter);
+              setDirty(false);
+            }}
             InputProps={{
               startAdornment: (
                 <InputAdornment position="start">
