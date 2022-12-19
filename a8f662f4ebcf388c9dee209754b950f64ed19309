@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b05c5e2_54f85021",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-19T02:35:23Z",
+      "side": 1,
+      "message": "This method is also used from ListArtifacts and QueryArtifacts. It would be good to update the tests for those RPCs too.",
+      "range": {
+        "startLine": 122,
+        "startChar": 25,
+        "endLine": 122,
+        "endChar": 42
+      },
+      "revId": "a8f662f4ebcf388c9dee209754b950f64ed19309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6abba23_204fcf32",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-19T02:35:23Z",
+      "side": 1,
+      "message": "Do we have a design that covers the ACLing you are doing here? (if so, can you link me to it?)\n\nHistorically, ResultDB has done ACLing with respect to the realm of the queried invocation, not the invocation the test result/artifact is directly inside. We are looking to change this a bit for test results, as per go/resultdb-partner-access-proposal.\n\nNonetheless, this is a complicated space so I want to check we have thought through the implications of what we are doing for artifacts.\n\nThe implementation proposed here seems to lead to a behavior where if one of the artifacts in the page returned is not available, the user gets an error, but by changing the page size they might succeed. Or they may succeed getting the first page, but not the second page.",
+      "revId": "a8f662f4ebcf388c9dee209754b950f64ed19309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

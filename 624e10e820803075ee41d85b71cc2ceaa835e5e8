@@ -52,6 +52,24 @@
       "parentUuid": "6e97a737_51c18d8a",
       "revId": "624e10e820803075ee41d85b71cc2ceaa835e5e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f22af23_82ae8785",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-19T02:35:23Z",
+      "side": 1,
+      "message": "invocations.ReadRealms uses span.Read internally. I am concerned this may take a long time to return if many thousands of invocations are requested (e.g. 60s+ for for invocations with \u003e\u003d20,000 invocations, leading to RPC timeout?).\n\nSuggestion:\n- Instead of querying the realms here, extend the reachable invocation cache (this is something we will probably have to do for go/resultdb-partner-access-proposal anyway). This way, the query will have to be performed only once (on the first page) and on subsequent pages will be available in redis. The query can be performed in parallel with the other queries, so hopefully will not add meaningfully to the time to generate that cache.\n- Benchmark the performance of invocations.ReadRealms and other approaches. I suspect a query design along the following will work best:\nspan.Query(`\nSELECT i.InvocationID, i.Realm,\nFROM UNNEST(@invocations) inv JOIN Invocations i ON inv \u003d i.InvocationID\n`)^\n\n^ I know it is unintuitive that such a SQL would be faster than \n```\nSELECT i.InvocationID, i.Realm\nWHERE InvocationID in UNNEST(@invocations)\n```\nor a span.Read(...), but this has been our experience in similar cases. The difference is sometimes 5x or more, which really matters for invocations with large invocation graphs (e.g. 20,000 invocations).\n\nIf you don\u0027t know how to benchmark queries in ResultDB, I can provide some suggestions about how to do this.",
+      "parentUuid": "4263567d_5bc27b12",
+      "revId": "624e10e820803075ee41d85b71cc2ceaa835e5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
