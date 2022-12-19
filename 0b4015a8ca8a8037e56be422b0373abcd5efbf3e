@@ -22,6 +22,30 @@
       },
       "revId": "0b4015a8ca8a8037e56be422b0373abcd5efbf3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b42985_a5d10a82",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2022-12-19T23:31:38Z",
+      "side": 1,
+      "message": "Why?  NotifyPubsubGoProxy tasks don\u0027t need to be Transactional. Or actually they can\u0027t be, since they are triggered inside NotifyPubSub task.\n\nOTOH... Why not expand NotifyPubSub to enqueue NotifyPubSubGo tasks directly?",
+      "parentUuid": "0afda9c0_9c9a7205",
+      "range": {
+        "startLine": 96,
+        "startChar": 27,
+        "endLine": 96,
+        "endChar": 28
+      },
+      "revId": "0b4015a8ca8a8037e56be422b0373abcd5efbf3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
