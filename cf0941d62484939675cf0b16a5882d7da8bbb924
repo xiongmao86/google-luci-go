@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ad34ee_4c20a944",
+        "filename": "analysis/internal/analysis/metrics/metrics.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-19T00:10:51Z",
+      "side": 1,
+      "message": "Added comment. I wanted the ID to be a valid AIP-122 Resource ID segment (google.aip.dev/122). AIP-122 technically allows a broader range of characters than just letters and hyphens (`^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$`) so I have updated the code and documentation to allow that.",
+      "parentUuid": "cbe55175_7b7fc591",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 36
+      },
+      "revId": "cf0941d62484939675cf0b16a5882d7da8bbb924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22b5564e_34509dd4",
@@ -54,6 +78,30 @@
       "writtenOn": "2022-12-16T07:46:14Z",
       "side": 1,
       "message": "shouldn\u0027t this be f?  also other places in the same statement.",
+      "range": {
+        "startLine": 99,
+        "startChar": 21,
+        "endLine": 99,
+        "endChar": 22
+      },
+      "revId": "cf0941d62484939675cf0b16a5882d7da8bbb924",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1911613_cd2671e9",
+        "filename": "analysis/internal/analysis/metrics/metrics.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-19T00:10:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b5564e_34509dd4",
       "range": {
         "startLine": 99,
         "startChar": 21,
