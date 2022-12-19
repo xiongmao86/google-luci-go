@@ -672,6 +672,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33663c45_0638669f",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-19T23:19:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0136b949_4e31e213",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "143a694b_e2036683",
@@ -900,6 +918,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adfd6d24_a83c35c3",
+        "filename": "third_party/google.golang.org/genproto/googleapis/devtools/issuetracker/v1/issuetracker_service.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-19T23:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff8bf45c_0b8f9d48",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e087a88c_2365319e",
@@ -913,6 +949,24 @@
       "writtenOn": "2022-11-24T04:17:31Z",
       "side": 1,
       "message": "Could you add README.md explains how do you import this?",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b36fcac5_70c3967b",
+        "filename": "third_party/google.golang.org/google/devtools/issuetracker/v1/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-19T23:19:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e087a88c_2365319e",
       "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
