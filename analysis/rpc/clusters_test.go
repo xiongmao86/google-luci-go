@@ -17,6 +17,7 @@ package rpc
 import (
 	"context"
 	"encoding/hex"
+	"fmt"
 	"sort"
 	"testing"
 	"time"
@@ -55,7 +56,7 @@ import (
 )
 
 func TestClusters(t *testing.T) {
-	Convey("With a clusters server", t, func() {
+	Convey("With a clusters server", t, config.WithBothBugSystems(func(system configpb.ProjectConfig_BugSystem, name string) {
 		ctx := testutil.IntegrationTestContext(t)
 		ctx = caching.WithEmptyProcessCache(ctx)
 
@@ -74,11 +75,10 @@ func TestClusters(t *testing.T) {
 		server := NewClustersServer(analysisClient)
 
 		configVersion := time.Date(2025, time.August, 12, 0, 1, 2, 3, time.UTC)
-		projectCfg := config.CreatePlaceholderProjectConfig()
+		projectCfg := config.CreateConfigWithBothBuganizerAndMonorail(system)
 		projectCfg.LastUpdated = timestamppb.New(configVersion)
 		projectCfg.Monorail.DisplayPrefix = "crbug.com"
 		projectCfg.Monorail.MonorailHostname = "bugs.chromium.org"
-
 		configs := make(map[string]*configpb.ProjectConfig)
 		configs["testproject"] = projectCfg
 		err := config.SetTestProjectConfig(ctx, configs)
@@ -119,7 +119,7 @@ func TestClusters(t *testing.T) {
 		err = rules.SetRulesForTesting(ctx, rs)
 		So(err, ShouldBeNil)
 
-		Convey("Unauthorised requests are rejected", func() {
+		Convey(fmt.Sprintf("%s - requests are rejected", name), func() {
 			// Ensure no access to luci-analysis-access.
 			ctx = auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:someone@example.com",
@@ -137,7 +137,7 @@ func TestClusters(t *testing.T) {
 			So(err, ShouldBeRPCPermissionDenied, "not a member of luci-analysis-access")
 			So(rule, ShouldBeNil)
 		})
-		Convey("Cluster", func() {
+		Convey(fmt.Sprintf("%s - Cluster", name), func() {
 			authState.IdentityPermissions = []authtest.RealmPermission{
 				{
 					Realm:      "testproject:@root",
@@ -282,7 +282,7 @@ func TestClusters(t *testing.T) {
 				So(err, ShouldBeRPCFailedPrecondition, "project does not exist in LUCI Analysis")
 			})
 		})
-		Convey("BatchGet", func() {
+		Convey(fmt.Sprintf("%s - BatchGet", name), func() {
 			authState.IdentityPermissions = []authtest.RealmPermission{
 				{
 					Realm:      "testproject:@root",
@@ -610,7 +610,7 @@ func TestClusters(t *testing.T) {
 				})
 			})
 		})
-		Convey("QueryClusterSummaries", func() {
+		Convey(fmt.Sprintf("%s - QueryClusterSummaries", name), func() {
 			authState.IdentityPermissions = listTestResultsPermissions(
 				"testproject:realm1",
 				"testproject:realm2",
@@ -845,7 +845,7 @@ func TestClusters(t *testing.T) {
 				})
 			})
 		})
-		Convey("GetReclusteringProgress", func() {
+		Convey(fmt.Sprintf("%s - GetReclusteringProgress", name), func() {
 			authState.IdentityPermissions = []authtest.RealmPermission{{
 				Realm:      "testproject:@root",
 				Permission: perms.PermGetCluster,
@@ -927,7 +927,7 @@ func TestClusters(t *testing.T) {
 				})
 			})
 		})
-		Convey("QueryClusterFailures", func() {
+		Convey(fmt.Sprintf("%s - QueryClusterFailures", name), func() {
 			authState.IdentityPermissions = listTestResultsPermissions(
 				"testproject:realm1",
 				"testproject:realm2",
@@ -1157,7 +1157,7 @@ func TestClusters(t *testing.T) {
 			})
 		})
 
-		Convey("QueryExoneratedTestVariants", func() {
+		Convey(fmt.Sprintf("%s - QueryExoneratedTestVariants", name), func() {
 			authState.IdentityPermissions = listTestResultsPermissions(
 				"testproject:realm1",
 				"testproject:realm2",
@@ -1309,7 +1309,7 @@ func TestClusters(t *testing.T) {
 				})
 			})
 		})
-	})
+	}))
 }
 
 func bqString(value string) bigquery.NullString {

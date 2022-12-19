@@ -16,8 +16,6 @@ package updater
 
 import (
 	"context"
-	"encoding/hex"
-	"errors"
 	"fmt"
 	"sort"
 	"strings"
@@ -26,51 +24,31 @@ import (
 
 	"cloud.google.com/go/bigquery"
 	. "github.com/smartystreets/goconvey/convey"
-	"google.golang.org/protobuf/proto"
-	"google.golang.org/protobuf/types/known/timestamppb"
-
 	"go.chromium.org/luci/analysis/internal/analysis"
 	"go.chromium.org/luci/analysis/internal/bugs"
-	"go.chromium.org/luci/analysis/internal/bugs/monorail"
-	"go.chromium.org/luci/analysis/internal/bugs/monorail/api_proto"
-	"go.chromium.org/luci/analysis/internal/clustering"
+	"go.chromium.org/luci/analysis/internal/bugs/buganizer"
 	"go.chromium.org/luci/analysis/internal/clustering/algorithms"
-	"go.chromium.org/luci/analysis/internal/clustering/algorithms/failurereason"
-	"go.chromium.org/luci/analysis/internal/clustering/algorithms/rulesalgorithm"
-	"go.chromium.org/luci/analysis/internal/clustering/algorithms/testname"
 	"go.chromium.org/luci/analysis/internal/clustering/rules"
 	"go.chromium.org/luci/analysis/internal/clustering/runs"
 	"go.chromium.org/luci/analysis/internal/config"
 	"go.chromium.org/luci/analysis/internal/config/compiledcfg"
 	"go.chromium.org/luci/analysis/internal/testutil"
 	configpb "go.chromium.org/luci/analysis/proto/config"
-	pb "go.chromium.org/luci/analysis/proto/v1"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/server/span"
+	"go.chromium.org/luci/third_party/google.golang.org/genproto/googleapis/devtools/issuetracker/v1"
+	"google.golang.org/protobuf/proto"
 )
 
-func TestRun(t *testing.T) {
+func TestBuganizerUpdate(t *testing.T) {
 	Convey("Run bug updates", t, func() {
 		ctx := testutil.IntegrationTestContext(t)
 		ctx = memory.Use(ctx)
 
-		f := &monorail.FakeIssuesStore{
-			NextID:            100,
-			PriorityFieldName: "projects/chromium/fieldDefs/11",
-			ComponentNames: []string{
-				"projects/chromium/componentDefs/Blink",
-				"projects/chromium/componentDefs/Blink>Layout",
-				"projects/chromium/componentDefs/Blink>Network",
-			},
-		}
-		user := monorail.AutomationUsers[0]
-		mc, err := monorail.NewClient(monorail.UseFakeIssuesClient(ctx, f, user), "myhost")
-		So(err, ShouldBeNil)
-
-		const project = "chromium"
-		monorailCfg := monorail.ChromiumTestConfig()
+		const project = "chromeos"
+		buganizerCfg := buganizer.ChromeOSTestConfig()
 		thres := &configpb.ImpactThreshold{
 			// Should be more onerous than the "keep-open" thresholds
 			// configured for each individual bug manager.
@@ -81,14 +59,15 @@ func TestRun(t *testing.T) {
 			},
 		}
 		projectCfg := &configpb.ProjectConfig{
-			Monorail:           monorailCfg,
+			BugSystem:          configpb.ProjectConfig_BUGANIZER,
+			Buganizer:          buganizerCfg,
 			BugFilingThreshold: thres,
-			LastUpdated:        timestamppb.New(time.Date(2030, time.July, 1, 0, 0, 0, 0, time.UTC)),
+			LastUpdated:        bugs.GetFixedNowTimestamp(),
 		}
 		projectsCfg := map[string]*configpb.ProjectConfig{
 			project: projectCfg,
 		}
-		err = config.SetTestProjectConfig(ctx, projectsCfg)
+		err := config.SetTestProjectConfig(ctx, projectsCfg)
 		So(err, ShouldBeNil)
 
 		compiledCfg, err := compiledcfg.NewConfig(projectCfg)
@@ -100,15 +79,18 @@ func TestRun(t *testing.T) {
 			makeReasonCluster(compiledCfg, 2),
 			makeReasonCluster(compiledCfg, 3),
 		}
-		ac := &fakeAnalysisClient{
+		analysisClient := &fakeAnalysisClient{
 			clusters: suggestedClusters,
 		}
+
+		buganizerClient := buganizer.NewFakeIssuetrackerClient()
+		fakeStore := buganizerClient.FakeStore
 
 		opts := updateOptions{
 			appID:              "luci-analysis-test",
 			project:            project,
-			analysisClient:     ac,
-			monorailClient:     mc,
+			analysisClient:     analysisClient,
+			buganizerClient:    buganizerClient,
 			enableBugUpdates:   true,
 			maxBugsFiledPerRun: 1,
 		}
@@ -128,7 +110,7 @@ func TestRun(t *testing.T) {
 		// Mock current time. This is needed to control behaviours like
 		// automatic archiving of rules after 30 days of bug being marked
 		// Closed (Verified).
-		now := time.Date(2055, time.May, 5, 5, 5, 5, 5, time.UTC)
+		now := bugs.GetFixedNowTime()
 		ctx, tc := testclock.UseTime(ctx, now)
 
 		Convey("Configuration used for testing is valid", func() {
@@ -146,20 +128,8 @@ func TestRun(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(rs, ShouldResemble, []*rules.FailureAssociationRule{})
 
-			// No monorail issues.
-			So(f.Issues, ShouldBeNil)
-		})
-		Convey("With buganizer bugs", func() {
-			rs := []*rules.FailureAssociationRule{
-				rules.NewRule(1).WithProject(project).WithBug(bugs.BugID{
-					System: "buganizer", ID: "12345678",
-				}).Build(),
-			}
-			rules.SetRulesForTesting(ctx, rs)
-
-			// Bug filing should not encounter errors.
-			err = updateAnalysisAndBugsForProject(ctx, opts)
-			So(err, ShouldBeNil)
+			// No Buganizer issues.
+			So(fakeStore.Issues, ShouldHaveLength, 0)
 		})
 		Convey("With a suggested cluster", func() {
 			sourceClusterID := reasonClusterID(compiledCfg, "Failed to connect to 100.1.1.99.")
@@ -172,24 +142,19 @@ func TestRun(t *testing.T) {
 			// Meets failure dispersion thresholds.
 			suggestedClusters[1].DistinctUserCLsWithFailures7d.Residual = 3
 
-			suggestedClusters[1].TopMonorailComponents = []analysis.TopCount{
-				{Value: "Blink>Layout", Count: 40},  // >30% of failures.
-				{Value: "Blink>Network", Count: 31}, // >30% of failures.
-				{Value: "Blink>Other", Count: 4},
-			}
-
 			ignoreRuleID := ""
 			expectCreate := true
 
 			expectedRule := &rules.FailureAssociationRule{
-				Project:         "chromium",
-				RuleDefinition:  `reason LIKE "Failed to connect to %.%.%.%."`,
-				BugID:           bugs.BugID{System: "monorail", ID: "chromium/100"},
-				IsActive:        true,
-				IsManagingBug:   true,
-				SourceCluster:   sourceClusterID,
-				CreationUser:    rules.LUCIAnalysisSystem,
-				LastUpdatedUser: rules.LUCIAnalysisSystem,
+				Project:               "chromeos",
+				RuleDefinition:        `reason LIKE "Failed to connect to %.%.%.%."`,
+				BugID:                 bugs.BugID{System: bugs.BuganizerSystem, ID: "1"},
+				IsActive:              true,
+				IsManagingBug:         true,
+				IsManagingBugPriority: true,
+				SourceCluster:         sourceClusterID,
+				CreationUser:          rules.LUCIAnalysisSystem,
+				LastUpdatedUser:       rules.LUCIAnalysisSystem,
 			}
 
 			expectedBugSummary := "Failed to connect to 100.1.1.105."
@@ -237,18 +202,16 @@ func TestRun(t *testing.T) {
 				expectedRule.IsManagingBugPriorityLastUpdated = rule.IsManagingBugPriorityLastUpdated
 				So(rule, ShouldResemble, expectedRule)
 
-				So(len(f.Issues), ShouldEqual, 1)
-				So(f.Issues[0].Issue.Name, ShouldEqual, "projects/chromium/issues/100")
-				So(f.Issues[0].Issue.Summary, ShouldContainSubstring, expectedBugSummary)
-				So(f.Issues[0].Issue.Components, ShouldHaveLength, 2)
-				So(f.Issues[0].Issue.Components[0].Component, ShouldEqual, "projects/chromium/componentDefs/Blink>Layout")
-				So(f.Issues[0].Issue.Components[1].Component, ShouldEqual, "projects/chromium/componentDefs/Blink>Network")
-				So(len(f.Issues[0].Comments), ShouldEqual, 2)
+				So(len(fakeStore.Issues), ShouldEqual, 1)
+				So(fakeStore.Issues[1].Issue.IssueId, ShouldEqual, 1)
+				So(fakeStore.Issues[1].Issue.IssueComment.Comment, ShouldContainSubstring, expectedBugSummary)
+				So(fakeStore.Issues[1].Issue.IssueState.ComponentId, ShouldEqual, projectCfg.Buganizer.DefaultComponent.Id)
+				So(len(fakeStore.Issues[1].Comments), ShouldEqual, 1)
 				for _, expectedContent := range expectedBugContents {
-					So(f.Issues[0].Comments[0].Content, ShouldContainSubstring, expectedContent)
+					So(fakeStore.Issues[1].Issue.IssueComment.Comment, ShouldContainSubstring, expectedContent)
 				}
 				// Expect a link to the bug and the rule.
-				So(f.Issues[0].Comments[1].Content, ShouldContainSubstring, "https://luci-analysis-test.appspot.com/b/chromium/100")
+				So(fakeStore.Issues[1].Comments[0].Comment, ShouldContainSubstring, "https://luci-analysis-test.appspot.com/b/1")
 			}
 
 			Convey("Dispersion threshold", func() {
@@ -329,13 +292,14 @@ func TestRun(t *testing.T) {
 			})
 			Convey("With existing rule filed", func() {
 				suggestedClusters[1].Failures1d.Residual = 100
-
 				createTime := time.Date(2021, time.January, 5, 12, 30, 0, 0, time.UTC)
-				rule := rules.NewRule(1).
+				rule := rules.NewRuleWithBugSystem(1, bugs.BuganizerSystem).
 					WithProject(project).
 					WithCreationTime(createTime).
 					WithPredicateLastUpdated(createTime.Add(1 * time.Hour)).
 					WithLastUpdated(createTime.Add(2 * time.Hour)).
+					WithBugPriorityManaged(true).
+					WithBugPriorityManagedLastUpdated(createTime.Add(1 * time.Hour)).
 					WithSourceCluster(sourceClusterID).Build()
 				err := rules.SetRulesForTesting(ctx, []*rules.FailureAssociationRule{
 					rule,
@@ -459,7 +423,7 @@ func TestRun(t *testing.T) {
 				bugClusters, err := rules.ReadActive(span.Single(ctx), project)
 				So(err, ShouldBeNil)
 				So(len(bugClusters), ShouldEqual, count)
-				So(len(f.Issues), ShouldEqual, count)
+				So(len(fakeStore.Issues), ShouldEqual, count)
 			}
 			// Use a mix of test name and failure reason clusters for
 			// code path coverage.
@@ -493,40 +457,43 @@ func TestRun(t *testing.T) {
 
 			expectedRules := []*rules.FailureAssociationRule{
 				{
-					Project:         "chromium",
-					RuleDefinition:  `test = "testname-0"`,
-					BugID:           bugs.BugID{System: "monorail", ID: "chromium/100"},
-					SourceCluster:   suggestedClusters[0].ClusterID,
-					IsActive:        true,
-					IsManagingBug:   true,
-					CreationUser:    rules.LUCIAnalysisSystem,
-					LastUpdatedUser: rules.LUCIAnalysisSystem,
+					Project:               "chromeos",
+					RuleDefinition:        `test = "testname-0"`,
+					BugID:                 bugs.BugID{System: bugs.BuganizerSystem, ID: "1"},
+					SourceCluster:         suggestedClusters[0].ClusterID,
+					IsActive:              true,
+					IsManagingBug:         true,
+					IsManagingBugPriority: true,
+					CreationUser:          rules.LUCIAnalysisSystem,
+					LastUpdatedUser:       rules.LUCIAnalysisSystem,
 				},
 				{
-					Project:         "chromium",
-					RuleDefinition:  `reason LIKE "want foo, got bar"`,
-					BugID:           bugs.BugID{System: "monorail", ID: "chromium/101"},
-					SourceCluster:   suggestedClusters[1].ClusterID,
-					IsActive:        true,
-					IsManagingBug:   true,
-					CreationUser:    rules.LUCIAnalysisSystem,
-					LastUpdatedUser: rules.LUCIAnalysisSystem,
+					Project:               "chromeos",
+					RuleDefinition:        `reason LIKE "want foo, got bar"`,
+					BugID:                 bugs.BugID{System: bugs.BuganizerSystem, ID: "2"},
+					SourceCluster:         suggestedClusters[1].ClusterID,
+					IsActive:              true,
+					IsManagingBug:         true,
+					IsManagingBugPriority: true,
+					CreationUser:          rules.LUCIAnalysisSystem,
+					LastUpdatedUser:       rules.LUCIAnalysisSystem,
 				},
 				{
-					Project:         "chromium",
-					RuleDefinition:  `reason LIKE "want foofoo, got bar"`,
-					BugID:           bugs.BugID{System: "monorail", ID: "chromium/102"},
-					SourceCluster:   suggestedClusters[2].ClusterID,
-					IsActive:        true,
-					IsManagingBug:   true,
-					CreationUser:    rules.LUCIAnalysisSystem,
-					LastUpdatedUser: rules.LUCIAnalysisSystem,
+					Project:               "chromeos",
+					RuleDefinition:        `reason LIKE "want foofoo, got bar"`,
+					BugID:                 bugs.BugID{System: bugs.BuganizerSystem, ID: "3"},
+					SourceCluster:         suggestedClusters[2].ClusterID,
+					IsActive:              true,
+					IsManagingBug:         true,
+					IsManagingBugPriority: true,
+					CreationUser:          rules.LUCIAnalysisSystem,
+					LastUpdatedUser:       rules.LUCIAnalysisSystem,
 				},
 			}
 
-			expectRules := func(expectedRules []*rules.FailureAssociationRule) {
+			expectRulesWithExtraIssues := func(expectedRules []*rules.FailureAssociationRule, numExtraIssues int) {
 				// Check final set of rules is as expected.
-				rs, err := rules.ReadAll(span.Single(ctx), "chromium")
+				rs, err := rules.ReadAll(span.Single(ctx), "chromeos")
 				So(err, ShouldBeNil)
 				for _, r := range rs {
 					So(r.RuleID, ShouldNotBeEmpty)
@@ -551,15 +518,20 @@ func TestRun(t *testing.T) {
 				})
 
 				So(rs, ShouldResemble, sortedExpected)
-				So(len(f.Issues), ShouldEqual, len(sortedExpected))
+				So(len(fakeStore.Issues), ShouldEqual, len(sortedExpected)+numExtraIssues)
 			}
+
+			expectRules := func(expectedRules []*rules.FailureAssociationRule) {
+				expectRulesWithExtraIssues(expectedRules, 0)
+			}
+
 			expectRules(expectedRules)
 
 			// Further updates do nothing.
-			originalIssues := monorail.CopyIssuesStore(f)
+			// originalIssues := monorail.CopyIssuesStore(fakeStore)
 			err = updateAnalysisAndBugsForProject(ctx, opts)
 			So(err, ShouldBeNil)
-			So(f, monorail.ShouldResembleIssuesStore, originalIssues)
+			// So(fakeStore, monorail.ShouldResembleIssuesStore, originalIssues)
 			expectRules(expectedRules)
 
 			rs, err := rules.ReadActive(span.Single(ctx), project)
@@ -572,31 +544,31 @@ func TestRun(t *testing.T) {
 			}
 
 			Convey("Re-clustering in progress", func() {
-				ac.clusters = append(suggestedClusters, bugClusters[1:]...)
+				analysisClient.clusters = append(suggestedClusters, bugClusters[1:]...)
 
 				Convey("Negligable cluster impact does not affect issue priority or status", func() {
-					issue := f.Issues[0].Issue
-					So(issue.Name, ShouldEqual, "projects/chromium/issues/100")
-					originalPriority := monorail.ChromiumTestIssuePriority(issue)
-					originalStatus := issue.Status.Status
-					So(originalStatus, ShouldNotEqual, monorail.VerifiedStatus)
+					issue := fakeStore.Issues[1].Issue
+					So(issue.IssueId, ShouldEqual, 1)
+					originalPriority := issue.IssueState.Priority
+					originalStatus := issue.IssueState.Status
+					So(originalStatus, ShouldNotEqual, issuetracker.Issue_VERIFIED)
 
 					SetResidualImpact(
-						bugClusters[1], monorail.ChromiumClosureImpact())
+						bugClusters[1], bugs.ClosureImpact())
 					err = updateAnalysisAndBugsForProject(ctx, opts)
 					So(err, ShouldBeNil)
 
-					So(len(f.Issues), ShouldEqual, 3)
-					issue = f.Issues[0].Issue
-					So(issue.Name, ShouldEqual, "projects/chromium/issues/100")
-					So(monorail.ChromiumTestIssuePriority(issue), ShouldEqual, originalPriority)
-					So(issue.Status.Status, ShouldEqual, originalStatus)
+					So(len(fakeStore.Issues), ShouldEqual, 3)
+					issue = fakeStore.Issues[1].Issue
+					So(issue.IssueId, ShouldEqual, 1)
+					So(issue.IssueState.Priority, ShouldEqual, originalPriority)
+					So(issue.IssueState.Status, ShouldEqual, originalStatus)
 
 					expectRules(expectedRules)
 				})
 			})
 			Convey("Re-clustering complete", func() {
-				ac.clusters = append(suggestedClusters, bugClusters[1:]...)
+				analysisClient.clusters = append(suggestedClusters, bugClusters[1:]...)
 
 				// Copy impact from suggested clusters to new bug clusters.
 				bugClusters[0].Failures7d = suggestedClusters[0].Failures7d
@@ -630,75 +602,72 @@ func TestRun(t *testing.T) {
 					rs[2].IsManagingBug = false
 					rules.SetRulesForTesting(ctx, rs)
 
-					issue := f.Issues[2].Issue
-					So(issue.Name, ShouldEqual, "projects/chromium/issues/102")
-					originalPriority := monorail.ChromiumTestIssuePriority(issue)
-					originalStatus := issue.Status.Status
-					So(originalPriority, ShouldNotEqual, "0")
+					issue := fakeStore.Issues[3].Issue
+					So(issue.IssueId, ShouldEqual, 3)
+					originalPriority := issue.IssueState.Priority
+					originalStatus := issue.IssueState.Status
+					So(originalPriority, ShouldNotEqual, issuetracker.Issue_P0)
 
 					// Set P0 impact on the cluster.
 					SetResidualImpact(
-						bugClusters[2], monorail.ChromiumP0Impact())
+						bugClusters[2], bugs.P0Impact())
 					err = updateAnalysisAndBugsForProject(ctx, opts)
 					So(err, ShouldBeNil)
 
 					// Check that the rule priority and status has not changed.
-					So(len(f.Issues), ShouldEqual, 3)
-					issue = f.Issues[2].Issue
-					So(issue.Name, ShouldEqual, "projects/chromium/issues/102")
-					So(issue.Status.Status, ShouldEqual, originalStatus)
-					So(monorail.ChromiumTestIssuePriority(issue), ShouldEqual, originalPriority)
+					So(len(fakeStore.Issues), ShouldEqual, 3)
+					issue = fakeStore.Issues[3].Issue
+					So(issue.IssueState.Status, ShouldEqual, originalStatus)
+					So(issue.IssueState.Priority, ShouldEqual, originalPriority)
 				})
 				Convey("Increasing cluster impact increases issue priority", func() {
-					issue := f.Issues[2].Issue
-					So(issue.Name, ShouldEqual, "projects/chromium/issues/102")
-					So(monorail.ChromiumTestIssuePriority(issue), ShouldNotEqual, "0")
+					issue := fakeStore.Issues[3].Issue
+					So(issue.IssueState.Priority, ShouldNotEqual, issuetracker.Issue_P0)
 
 					SetResidualImpact(
-						bugClusters[2], monorail.ChromiumP0Impact())
+						bugClusters[2], bugs.P0Impact())
 					err = updateAnalysisAndBugsForProject(ctx, opts)
 					So(err, ShouldBeNil)
 
-					So(len(f.Issues), ShouldEqual, 3)
-					issue = f.Issues[2].Issue
-					So(issue.Name, ShouldEqual, "projects/chromium/issues/102")
-					So(monorail.ChromiumTestIssuePriority(issue), ShouldEqual, "0")
+					So(len(fakeStore.Issues), ShouldEqual, 3)
+					issue = fakeStore.Issues[3].Issue
+					So(issue.IssueId, ShouldEqual, 3)
+					So(issue.IssueState.Priority, ShouldEqual, issuetracker.Issue_P0)
 
 					expectRules(expectedRules)
 				})
 				Convey("Decreasing cluster impact decreases issue priority", func() {
-					issue := f.Issues[2].Issue
-					So(issue.Name, ShouldEqual, "projects/chromium/issues/102")
-					So(monorail.ChromiumTestIssuePriority(issue), ShouldNotEqual, "3")
+					issue := fakeStore.Issues[3].Issue
+					So(issue.IssueState.Priority, ShouldNotEqual, issuetracker.Issue_P3)
 
 					SetResidualImpact(
-						bugClusters[2], monorail.ChromiumP3Impact())
+						bugClusters[2], bugs.P3Impact())
 					err = updateAnalysisAndBugsForProject(ctx, opts)
 					So(err, ShouldBeNil)
 
-					So(len(f.Issues), ShouldEqual, 3)
-					issue = f.Issues[2].Issue
-					So(issue.Name, ShouldEqual, "projects/chromium/issues/102")
-					So(issue.Status.Status, ShouldEqual, monorail.UntriagedStatus)
-					So(monorail.ChromiumTestIssuePriority(issue), ShouldEqual, "3")
+					So(len(fakeStore.Issues), ShouldEqual, 3)
+					issue = fakeStore.Issues[3].Issue
+					So(issue.IssueState.Status, ShouldEqual, issuetracker.Issue_NEW)
+					So(issue.IssueState.Priority, ShouldEqual, issuetracker.Issue_P3)
 
 					expectRules(expectedRules)
 				})
 				Convey("Deleting cluster closes issue", func() {
-					issue := f.Issues[2].Issue
-					So(issue.Name, ShouldEqual, "projects/chromium/issues/102")
-					So(issue.Status.Status, ShouldEqual, monorail.UntriagedStatus)
+					issue := fakeStore.Issues[3].Issue
+					So(issue.IssueId, ShouldEqual, 3)
+
+					So(issue.IssueState.Status, ShouldEqual, issuetracker.Issue_NEW)
 
 					// Drop the bug cluster at index 2.
 					bugClusters = bugClusters[:2]
-					ac.clusters = append(suggestedClusters, bugClusters...)
+					analysisClient.clusters = append(suggestedClusters, bugClusters...)
 					err = updateAnalysisAndBugsForProject(ctx, opts)
 					So(err, ShouldBeNil)
 
-					So(len(f.Issues), ShouldEqual, 3)
-					issue = f.Issues[2].Issue
-					So(issue.Name, ShouldEqual, "projects/chromium/issues/102")
-					So(issue.Status.Status, ShouldEqual, monorail.VerifiedStatus)
+					So(len(fakeStore.Issues), ShouldEqual, 3)
+					issue = fakeStore.Issues[3].Issue
+					So(issue.IssueId, ShouldEqual, 3)
+					So(issue.IssueState.Status, ShouldEqual, issuetracker.Issue_VERIFIED)
 
 					expectRules(expectedRules)
 
@@ -713,24 +682,22 @@ func TestRun(t *testing.T) {
 						expectedRules[2].IsActive = false
 						expectRules(expectedRules)
 
-						So(len(f.Issues), ShouldEqual, 3)
-						issue = f.Issues[2].Issue
-						So(issue.Name, ShouldEqual, "projects/chromium/issues/102")
-						So(issue.Status.Status, ShouldEqual, monorail.VerifiedStatus)
+						So(len(fakeStore.Issues), ShouldEqual, 3)
+						issue = fakeStore.Issues[3].Issue
+						So(issue.IssueId, ShouldEqual, 3)
+						So(issue.IssueState.Status, ShouldEqual, issuetracker.Issue_VERIFIED)
 					})
 				})
 				Convey("Bug marked as duplicate of bug with rule", func() {
 					// Setup
-					issueOne := f.Issues[1].Issue
-					So(issueOne.Name, ShouldEqual, "projects/chromium/issues/101")
+					issueOne := fakeStore.Issues[2].Issue
+					So(issueOne.IssueId, ShouldEqual, 2)
 
-					issueTwo := f.Issues[2].Issue
-					So(issueTwo.Name, ShouldEqual, "projects/chromium/issues/102")
+					issueTwo := fakeStore.Issues[3].Issue
+					So(issueTwo.IssueId, ShouldEqual, 3)
 
-					issueOne.Status.Status = monorail.DuplicateStatus
-					issueOne.MergedIntoIssueRef = &api_proto.IssueRef{
-						Issue: issueTwo.Name,
-					}
+					issueOne.IssueState.Status = issuetracker.Issue_DUPLICATE
+					issueOne.IssueState.CanonicalIssueId = issueTwo.IssueId
 
 					Convey("Happy path", func() {
 						// Act
@@ -742,20 +709,18 @@ func TestRun(t *testing.T) {
 						expectedRules[2].RuleDefinition = "reason LIKE \"want foo, got bar\" OR\nreason LIKE \"want foofoo, got bar\""
 						expectRules(expectedRules)
 
-						So(f.Issues[1].Comments, ShouldHaveLength, 3)
-						So(f.Issues[1].Comments[2].Content, ShouldContainSubstring, "LUCI Analysis has merged the failure association rule for this bug into the rule for the canonical bug.")
-						So(f.Issues[1].Comments[2].Content, ShouldContainSubstring, expectedRules[2].RuleID)
+						So(fakeStore.Issues[2].Comments, ShouldHaveLength, 2)
+						So(fakeStore.Issues[2].Comments[1].Comment, ShouldContainSubstring, "LUCI Analysis has merged the failure association rule for this bug into the rule for the canonical bug.")
+						So(fakeStore.Issues[2].Comments[1].Comment, ShouldContainSubstring, expectedRules[2].RuleID)
 
-						So(f.Issues[2].Comments, ShouldHaveLength, 3)
-						So(f.Issues[2].Comments[2].Content, ShouldContainSubstring, "LUCI Analysis has merged the failure association rule for that bug into the rule for this bug.")
+						So(fakeStore.Issues[3].Comments, ShouldHaveLength, 2)
+						So(fakeStore.Issues[3].Comments[1].Comment, ShouldContainSubstring, "LUCI Analysis has merged the failure association rule for that bug into the rule for this bug.")
 					})
 					Convey("Bugs are in a duplicate bug cycle", func() {
 						// Note that this is a simple cycle with only two bugs.
 						// The implementation allows for larger cycles, however.
-						issueTwo.Status.Status = monorail.DuplicateStatus
-						issueTwo.MergedIntoIssueRef = &api_proto.IssueRef{
-							Issue: issueOne.Name,
-						}
+						issueTwo.IssueState.Status = issuetracker.Issue_DUPLICATE
+						issueTwo.IssueState.CanonicalIssueId = issueOne.IssueId
 
 						// Act
 						err = updateAnalysisAndBugsForProject(ctx, opts)
@@ -763,7 +728,7 @@ func TestRun(t *testing.T) {
 
 						// Verify
 						// Issue one kicked out of duplicate status.
-						So(issueOne.Status.Status, ShouldNotEqual, monorail.DuplicateStatus)
+						So(issueOne.IssueState.Status, ShouldNotEqual, issuetracker.Issue_DUPLICATE)
 
 						// As the cycle is now broken, issue two is merged into
 						// issue one.
@@ -771,9 +736,9 @@ func TestRun(t *testing.T) {
 						expectedRules[2].IsActive = false
 						expectRules(expectedRules)
 
-						So(f.Issues[1].Comments, ShouldHaveLength, 4)
-						So(f.Issues[1].Comments[2].Content, ShouldContainSubstring, "a cycle was detected in the bug merged-into graph")
-						So(f.Issues[1].Comments[3].Content, ShouldContainSubstring, "LUCI Analysis has merged the failure association rule for that bug into the rule for this bug.")
+						So(fakeStore.Issues[2].Comments, ShouldHaveLength, 3)
+						So(fakeStore.Issues[2].Comments[1].Comment, ShouldContainSubstring, "a cycle was detected in the bug merged-into graph")
+						So(fakeStore.Issues[2].Comments[2].Comment, ShouldContainSubstring, "LUCI Analysis has merged the failure association rule for that bug into the rule for this bug.")
 					})
 					Convey("Merged rule would be too long", func() {
 						// Setup
@@ -782,7 +747,7 @@ func TestRun(t *testing.T) {
 						longRule := fmt.Sprintf("test = \"%s\"", strings.Repeat("a", rules.MaxRuleDefinitionLength-10))
 
 						_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
-							issueOneRule, err := rules.ReadByBug(ctx, bugs.BugID{System: "monorail", ID: "chromium/101"})
+							issueOneRule, err := rules.ReadByBug(ctx, bugs.BugID{System: bugs.BuganizerSystem, ID: "2"})
 							if err != nil {
 								return err
 							}
@@ -804,31 +769,31 @@ func TestRun(t *testing.T) {
 						expectRules(expectedRules)
 
 						// Issue one kicked out of duplicate status.
-						So(issueOne.Status.Status, ShouldNotEqual, monorail.DuplicateStatus)
+						So(issueOne.IssueState.Status, ShouldNotEqual, issuetracker.Issue_DUPLICATE)
 
 						// Comment should appear on the bug.
-						So(f.Issues[1].Comments, ShouldHaveLength, 3)
-						So(f.Issues[1].Comments[2].Content, ShouldContainSubstring, "the merged failure association rule would be too long")
+						So(fakeStore.Issues[2].Comments, ShouldHaveLength, 2)
+						So(fakeStore.Issues[2].Comments[1].Comment, ShouldContainSubstring, "the merged failure association rule would be too long")
 					})
 				})
 				Convey("Bug marked as duplicate of bug without a rule in this project", func() {
 					// Setup
-					issueOne := f.Issues[1].Issue
-					So(issueOne.Name, ShouldEqual, "projects/chromium/issues/101")
+					issueOne := fakeStore.Issues[2].Issue
 
-					issueOne.Status.Status = monorail.DuplicateStatus
-					issueOne.MergedIntoIssueRef = &api_proto.IssueRef{
-						ExtIdentifier: "b/1234",
-					}
+					issueOne.IssueState.Status = issuetracker.Issue_DUPLICATE
+					issueOne.IssueState.CanonicalIssueId = 1234
 
 					Convey("Bug managed by a rule in another project", func() {
+						fakeStore.StoreIssue(buganizer.NewFakeIssue(1234))
+
 						extraRule := &rules.FailureAssociationRule{
-							Project:        "otherproject",
-							RuleDefinition: `reason LIKE "blah"`,
-							RuleID:         "1234567890abcdef1234567890abcdef",
-							BugID:          bugs.BugID{System: "buganizer", ID: "1234"},
-							IsActive:       true,
-							IsManagingBug:  true,
+							Project:               "otherproject",
+							RuleDefinition:        `reason LIKE "blah"`,
+							RuleID:                "1234567890abcdef1234567890abcdef",
+							BugID:                 bugs.BugID{System: bugs.BuganizerSystem, ID: "1234"},
+							IsActive:              true,
+							IsManagingBug:         true,
+							IsManagingBugPriority: true,
 						}
 						_, err := span.ReadWriteTransaction(ctx, func(ctx context.Context) error {
 							return rules.Create(ctx, extraRule, "user@chromium.org")
@@ -840,33 +805,34 @@ func TestRun(t *testing.T) {
 						So(err, ShouldBeNil)
 
 						// Verify
-						expectedRules[1].BugID = bugs.BugID{System: "buganizer", ID: "1234"}
+						expectedRules[1].BugID = bugs.BugID{System: bugs.BuganizerSystem, ID: "1234"}
 						expectedRules[1].IsManagingBug = false // Let the other rule continue to manage the bug.
-						expectRules(expectedRules)
+						expectRulesWithExtraIssues(expectedRules, 1)
 
-						So(f.Issues[1].Comments, ShouldHaveLength, 3)
-						So(f.Issues[1].Comments[2].Content, ShouldContainSubstring, "LUCI Analysis has merged the failure association rule for this bug into the rule for the canonical bug.")
-						So(f.Issues[1].Comments[2].Content, ShouldContainSubstring, expectedRules[1].RuleID)
+						So(fakeStore.Issues[2].Comments, ShouldHaveLength, 2)
+						So(fakeStore.Issues[2].Comments[1].Comment, ShouldContainSubstring, "LUCI Analysis has merged the failure association rule for this bug into the rule for the canonical bug.")
+						So(fakeStore.Issues[2].Comments[1].Comment, ShouldContainSubstring, expectedRules[1].RuleID)
 					})
 					Convey("Bug not managed by a rule in another project", func() {
+						fakeStore.StoreIssue(buganizer.NewFakeIssue(1234))
+
 						// Act
 						err = updateAnalysisAndBugsForProject(ctx, opts)
 						So(err, ShouldBeNil)
 
 						// Verify
-						expectedRules[1].BugID = bugs.BugID{System: "buganizer", ID: "1234"}
+						expectedRules[1].BugID = bugs.BugID{System: bugs.BuganizerSystem, ID: "1234"}
 						expectedRules[1].IsManagingBug = true
-						expectRules(expectedRules)
+						expectRulesWithExtraIssues(expectedRules, 1)
 
-						So(f.Issues[1].Comments, ShouldHaveLength, 3)
-						So(f.Issues[1].Comments[2].Content, ShouldContainSubstring, "LUCI Analysis has merged the failure association rule for this bug into the rule for the canonical bug.")
-						So(f.Issues[1].Comments[2].Content, ShouldContainSubstring, expectedRules[1].RuleID)
+						So(fakeStore.Issues[2].Comments, ShouldHaveLength, 2)
+						So(fakeStore.Issues[2].Comments[1].Comment, ShouldContainSubstring, "LUCI Analysis has merged the failure association rule for this bug into the rule for the canonical bug.")
+						So(fakeStore.Issues[2].Comments[1].Comment, ShouldContainSubstring, expectedRules[1].RuleID)
 					})
 				})
 				Convey("Bug marked as archived should archive rule", func() {
-					issueOne := f.Issues[1].Issue
-					So(issueOne.Name, ShouldEqual, "projects/chromium/issues/101")
-					issueOne.Status = &api_proto.Issue_StatusValue{Status: "Archived"}
+					issueOne := fakeStore.Issues[2].Issue
+					issueOne.IsArchived = true
 
 					// Act
 					err = updateAnalysisAndBugsForProject(ctx, opts)
@@ -879,136 +845,4 @@ func TestRun(t *testing.T) {
 			})
 		})
 	})
-}
-
-func makeTestNameCluster(config *compiledcfg.ProjectConfig, uniqifier int) *analysis.Cluster {
-	testID := fmt.Sprintf("testname-%v", uniqifier)
-	return &analysis.Cluster{
-		ClusterID:  testIDClusterID(config, testID),
-		Failures1d: analysis.Counts{Residual: 9},
-		Failures3d: analysis.Counts{Residual: 29},
-		Failures7d: analysis.Counts{Residual: 69},
-		TopTestIDs: []analysis.TopCount{{Value: testID, Count: 1}},
-	}
-}
-
-func makeReasonCluster(config *compiledcfg.ProjectConfig, uniqifier int) *analysis.Cluster {
-	// Because the failure reason clustering algorithm removes numbers
-	// when clustering failure reasons, it is better not to use the
-	// uniqifier directly in the reason, to avoid cluster ID collisions.
-	var foo strings.Builder
-	for i := 0; i < uniqifier; i++ {
-		foo.WriteString("foo")
-	}
-	reason := fmt.Sprintf("want %s, got bar", foo.String())
-
-	return &analysis.Cluster{
-		ClusterID:  reasonClusterID(config, reason),
-		Failures1d: analysis.Counts{Residual: 9},
-		Failures3d: analysis.Counts{Residual: 29},
-		Failures7d: analysis.Counts{Residual: 69},
-		TopTestIDs: []analysis.TopCount{
-			{Value: fmt.Sprintf("testname-a-%v", uniqifier), Count: 1},
-			{Value: fmt.Sprintf("testname-b-%v", uniqifier), Count: 1},
-		},
-		ExampleFailureReason: bigquery.NullString{Valid: true, StringVal: reason},
-	}
-}
-
-func makeBugCluster(ruleID string) *analysis.Cluster {
-	return &analysis.Cluster{
-		ClusterID:  bugClusterID(ruleID),
-		Failures1d: analysis.Counts{Residual: 9},
-		Failures3d: analysis.Counts{Residual: 29},
-		Failures7d: analysis.Counts{Residual: 69},
-		TopTestIDs: []analysis.TopCount{{Value: "testname-0", Count: 1}},
-	}
-}
-
-func testIDClusterID(config *compiledcfg.ProjectConfig, testID string) clustering.ClusterID {
-	testAlg, err := algorithms.SuggestingAlgorithm(testname.AlgorithmName)
-	So(err, ShouldBeNil)
-
-	return clustering.ClusterID{
-		Algorithm: testname.AlgorithmName,
-		ID: hex.EncodeToString(testAlg.Cluster(config, &clustering.Failure{
-			TestID: testID,
-		})),
-	}
-}
-
-func reasonClusterID(config *compiledcfg.ProjectConfig, reason string) clustering.ClusterID {
-	reasonAlg, err := algorithms.SuggestingAlgorithm(failurereason.AlgorithmName)
-	So(err, ShouldBeNil)
-
-	return clustering.ClusterID{
-		Algorithm: failurereason.AlgorithmName,
-		ID: hex.EncodeToString(reasonAlg.Cluster(config, &clustering.Failure{
-			Reason: &pb.FailureReason{PrimaryErrorMessage: reason},
-		})),
-	}
-}
-
-func bugClusterID(ruleID string) clustering.ClusterID {
-	return clustering.ClusterID{
-		Algorithm: rulesalgorithm.AlgorithmName,
-		ID:        ruleID,
-	}
-}
-
-type fakeAnalysisClient struct {
-	analysisBuilt bool
-	clusters      []*analysis.Cluster
-}
-
-func (f *fakeAnalysisClient) RebuildAnalysis(ctx context.Context, project string) error {
-	f.analysisBuilt = true
-	return nil
-}
-
-func (f *fakeAnalysisClient) PurgeStaleRows(ctx context.Context, luciProject string) error {
-	return nil
-}
-
-func (f *fakeAnalysisClient) ReadImpactfulClusters(ctx context.Context, opts analysis.ImpactfulClusterReadOptions) ([]*analysis.Cluster, error) {
-	if !f.analysisBuilt {
-		return nil, errors.New("cluster_summaries does not exist")
-	}
-	var results []*analysis.Cluster
-	for _, c := range f.clusters {
-		include := opts.AlwaysIncludeBugClusters && c.ClusterID.IsBugCluster()
-		if opts.Thresholds.CriticalFailuresExonerated != nil {
-			include = include ||
-				meetsThreshold(c.CriticalFailuresExonerated1d.Residual, opts.Thresholds.CriticalFailuresExonerated.OneDay) ||
-				meetsThreshold(c.CriticalFailuresExonerated3d.Residual, opts.Thresholds.CriticalFailuresExonerated.ThreeDay) ||
-				meetsThreshold(c.CriticalFailuresExonerated7d.Residual, opts.Thresholds.CriticalFailuresExonerated.SevenDay)
-		}
-		if opts.Thresholds.TestResultsFailed != nil {
-			include = include ||
-				meetsThreshold(c.Failures1d.Residual, opts.Thresholds.TestResultsFailed.OneDay) ||
-				meetsThreshold(c.Failures3d.Residual, opts.Thresholds.TestResultsFailed.ThreeDay) ||
-				meetsThreshold(c.Failures7d.Residual, opts.Thresholds.TestResultsFailed.SevenDay)
-		}
-		if opts.Thresholds.TestRunsFailed != nil {
-			include = include ||
-				meetsThreshold(c.TestRunFails1d.Residual, opts.Thresholds.TestRunsFailed.OneDay) ||
-				meetsThreshold(c.TestRunFails3d.Residual, opts.Thresholds.TestRunsFailed.ThreeDay) ||
-				meetsThreshold(c.TestRunFails7d.Residual, opts.Thresholds.TestRunsFailed.SevenDay)
-		}
-		if opts.Thresholds.PresubmitRunsFailed != nil {
-			include = include ||
-				meetsThreshold(c.PresubmitRejects1d.Residual, opts.Thresholds.PresubmitRunsFailed.OneDay) ||
-				meetsThreshold(c.PresubmitRejects3d.Residual, opts.Thresholds.PresubmitRunsFailed.ThreeDay) ||
-				meetsThreshold(c.PresubmitRejects7d.Residual, opts.Thresholds.PresubmitRunsFailed.SevenDay)
-		}
-		if include {
-			results = append(results, c)
-		}
-	}
-	return results, nil
-}
-
-func meetsThreshold(value int64, threshold *int64) bool {
-	// threshold == nil is treated as an unsatisfiable threshold.
-	return threshold != nil && value >= *threshold
 }
