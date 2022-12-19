@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c256aaa2_99842191",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-19T06:24:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2192069_54df40cd",
+      "revId": "b81afab12cb5ee1200b58e7ffd5ca6be1cd92112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f55dc252_67a7b7ed",

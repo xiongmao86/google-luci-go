@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "843c0042_548d7b97",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-19T06:24:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea443099_10054270",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 4
+      },
+      "revId": "82647a7e9454ed9b3032ede7de2f96452f4f96ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2b8ec0c_fa158bf0",
@@ -71,6 +95,30 @@
       "writtenOn": "2022-12-16T08:04:10Z",
       "side": 1,
       "message": "Is it an error for two metrics to have the same sort priority?",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 23
+      },
+      "revId": "82647a7e9454ed9b3032ede7de2f96452f4f96ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d8216c_e34c2188",
+        "filename": "analysis/proto/v1/metrics.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-19T06:24:42Z",
+      "side": 1,
+      "message": "Yes, as it makes the sort order non-deterministic.\nI have updated the doc to say metrics are guaranteed to have different sort priorities and added a test to the metric definitions to check this is true.",
+      "parentUuid": "e2b8ec0c_fa158bf0",
       "range": {
         "startLine": 71,
         "startChar": 10,
