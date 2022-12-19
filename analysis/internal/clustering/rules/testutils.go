@@ -40,12 +40,18 @@ type RuleBuilder struct {
 
 // NewRule starts building a new Rule.
 func NewRule(uniqifier int) *RuleBuilder {
+	return NewRuleWithBugSystem(uniqifier, bugs.BuganizerSystem)
+}
+
+func NewRuleWithBugSystem(uniqifier int, bugSystem string) *RuleBuilder {
 	ruleIDBytes := sha256.Sum256([]byte(fmt.Sprintf("rule-id%v", uniqifier)))
 	var bugID bugs.BugID
 	if uniqifier%2 == 0 {
-		bugID = bugs.BugID{System: "monorail", ID: fmt.Sprintf("chromium/%v", uniqifier)}
-	} else {
-		bugID = bugs.BugID{System: "buganizer", ID: fmt.Sprintf("%v", uniqifier)}
+		if bugSystem == bugs.MonorailSystem {
+			bugID = bugs.BugID{System: bugSystem, ID: fmt.Sprintf("chromium/%v", uniqifier)}
+		} else {
+			bugID = bugs.BugID{System: bugSystem, ID: fmt.Sprintf("%v", uniqifier)}
+		}
 	}
 
 	rule := FailureAssociationRule{
