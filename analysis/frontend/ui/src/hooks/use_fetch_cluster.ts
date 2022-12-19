@@ -12,35 +12,28 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { useQuery } from 'react-query';
+import { useQuery, UseQueryResult } from 'react-query';
 
 import {
-  BatchGetClustersRequest,
+  GetClusterRequest,
   getClustersService,
+  Cluster,
 } from '@/services/cluster';
 import { prpcRetrier } from '@/services/shared_models';
 
-type StringOrUndefined = string | undefined;
-
-
 const useFetchCluster = (
-    project: StringOrUndefined,
-    algorithm: StringOrUndefined,
-    id: StringOrUndefined,
-) => {
+    project: string,
+    algorithm: string,
+    id: string,
+): UseQueryResult<Cluster, Error> => {
   const clustersService = getClustersService();
   return useQuery(['cluster', project, algorithm, id], async () => {
-    const request: BatchGetClustersRequest = {
-      parent: `projects/${encodeURIComponent(project || '')}`,
-      names: [
-        `projects/${encodeURIComponent(project || '')}/clusters/${encodeURIComponent(algorithm || '')}/${encodeURIComponent(id || '')}`,
-      ],
+    const request: GetClusterRequest = {
+      name: `projects/${encodeURIComponent(project)}/clusters/${encodeURIComponent(algorithm)}/${encodeURIComponent(id)}`,
     };
 
-    const response = await clustersService.batchGet(request);
-
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-    return response.clusters![0];
+    const response = await clustersService.get(request);
+    return response;
   }, {
     retry: prpcRetrier,
   });
