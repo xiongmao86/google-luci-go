@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0afda9c0_9c9a7205",
+        "filename": "buildbucket/appengine/internal/buildcron/expired.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2022-12-19T23:04:40Z",
+      "side": 1,
+      "message": "The concurrency mode is still OPTIMISTIC_WITH_ENTITY_GROUPS after firestore migration which still conforms to the 25 entities limitation according to the doc. \nSince we add NotifyPubsubGoProxy in the flow, so the number of entities goes up by one.\n\n[1]https://cloud.google.com/datastore/docs/concepts/transactions#concurrency_modes",
+      "range": {
+        "startLine": 96,
+        "startChar": 27,
+        "endLine": 96,
+        "endChar": 28
+      },
+      "revId": "0b4015a8ca8a8037e56be422b0373abcd5efbf3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
