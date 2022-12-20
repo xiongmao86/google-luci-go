@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6024a245_88ab528e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-20T22:53:04Z",
+      "side": 1,
+      "message": "IIUC this CL is actually defunct because https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4084101 supersedes it?",
+      "revId": "6d0a679e01439e6650c61ea95901201fb90ca49d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
