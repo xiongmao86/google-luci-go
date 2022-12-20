@@ -33,6 +33,24 @@
       "message": "remove this func as well?",
       "revId": "d419cd323278fd9aea9a1d6e9f1cb8418b4f4346",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2810e7ae_98bc43bb",
+        "filename": "buildbucket/appengine/rpc/get_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2022-12-20T18:08:39Z",
+      "side": 1,
+      "message": "oops; done",
+      "parentUuid": "a6b6dfa6_930fa52f",
+      "revId": "d419cd323278fd9aea9a1d6e9f1cb8418b4f4346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
