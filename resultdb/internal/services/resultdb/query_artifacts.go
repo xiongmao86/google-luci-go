@@ -60,8 +60,9 @@ func (s *resultDBServer) QueryArtifacts(ctx context.Context, in *pb.QueryArtifac
 	}
 
 	// Query artifacts.
+	invsIDSet := invs.IDSet()
 	q := artifacts.Query{
-		InvocationIDs:       invs.IDSet(),
+		InvocationIDs:       invsIDSet,
 		TestResultPredicate: in.GetPredicate().GetTestResultPredicate(),
 		PageSize:            pagination.AdjustPageSize(in.PageSize),
 		PageToken:           in.PageToken,
@@ -75,7 +76,7 @@ func (s *resultDBServer) QueryArtifacts(ctx context.Context, in *pb.QueryArtifac
 		return nil, err
 	}
 
-	if err := s.populateFetchURLs(ctx, arts...); err != nil {
+	if err := s.populateFetchURLs(ctx, invsIDSet, arts...); err != nil {
 		return nil, err
 	}
 
