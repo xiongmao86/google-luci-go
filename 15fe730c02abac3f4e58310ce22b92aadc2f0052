@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff516bc_3dc67319",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-20T21:59:23Z",
+      "side": 1,
+      "message": "Works fine on my -dev instance. But could not find the metrics on monitoring/\nAre tsmon metrics on personal -dev instances recorded?",
+      "revId": "15fe730c02abac3f4e58310ce22b92aadc2f0052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
