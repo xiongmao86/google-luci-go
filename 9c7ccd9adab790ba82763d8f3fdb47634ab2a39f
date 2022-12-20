@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "873ca3d4_d67905d0",
+        "filename": "analysis/internal/bugs/buganizer/fake_data.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:38:22Z",
+      "side": 1,
+      "message": "Done (lastID)",
+      "parentUuid": "650b83e3_cad023a1",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24fc29a5_6a5f89f8",
