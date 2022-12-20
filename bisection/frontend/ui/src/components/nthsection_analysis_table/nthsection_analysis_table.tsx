@@ -34,6 +34,7 @@ import { NthSectionAnalysisTableRow } from './nthsection_analysis_table_row/nths
 import {
   NthSectionAnalysisResult,
   SingleRerun,
+  BlameList,
 } from '../../services/luci_bisection';
 
 interface Props {
@@ -42,15 +43,22 @@ interface Props {
 
 interface RerunProps {
   reruns: SingleRerun[];
+  blameList: BlameList;
 }
 
-function getRows(reruns: SingleRerun[]) {
-  return reruns.map((rerun) => (
-    <NthSectionAnalysisTableRow
+function getRows(reruns: SingleRerun[], blameList: BlameList) {
+  return reruns.map((rerun) => {
+    const idx = parseInt(rerun.index!)
+    var blameListCommit = undefined
+    if (blameList.commits.length > idx) {
+      blameListCommit = blameList.commits[idx]
+    }
+    return <NthSectionAnalysisTableRow
       key={rerun.commit.id}
       rerun={rerun}
+      blameListCommit={blameListCommit}
     />
-  ));
+  });
 }
 
 export const NthSectionAnalysisTable = ({ result }: Props) => {
@@ -63,7 +71,7 @@ export const NthSectionAnalysisTable = ({ result }: Props) => {
   return (
     <>
     <NthSectionAnalysisDetail result={result}></NthSectionAnalysisDetail>
-    <NthSectionAnalysisRerunsTable reruns={sortedReruns}></NthSectionAnalysisRerunsTable>
+    <NthSectionAnalysisRerunsTable reruns={sortedReruns} blameList={result.blameList}></NthSectionAnalysisRerunsTable>
     </>
   );
 };
@@ -113,13 +121,21 @@ export const NthSectionAnalysisDetail = ({ result }: Props) => {
   );
 };
 
-export const NthSectionAnalysisRerunsTable = ({ reruns }: RerunProps) => {
+export const NthSectionAnalysisRerunsTable = ({ reruns, blameList }: RerunProps) => {
   if (!reruns) {
     return <>Could not find any reruns</>;
   }
   return (
     <TableContainer component={Paper} className='nthsection-analysis-table-container'>
       <Table className='nthsection-analysis-table' size='small' data-testid='nthsection-analysis-rerun-table'>
+        <colgroup>
+          <col />
+          <col style={{ maxWidth: '300px' }} />
+          <col />
+          <col />
+          <col />
+          <col />
+        </colgroup>        
         <TableHead>
           <TableRow>
             <TableCell>Index</TableCell>
@@ -132,7 +148,7 @@ export const NthSectionAnalysisRerunsTable = ({ reruns }: RerunProps) => {
         </TableHead>
         <TableBody>
           {/* TODO (nqmtuan): Show the "anchors" (last passed, first failed, number of commits in between etc) */}
-          {getRows(reruns)}
+          {getRows(reruns, blameList)}
         </TableBody>
       </Table>
     </TableContainer>

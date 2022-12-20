@@ -21,13 +21,14 @@ import TableRow from '@mui/material/TableRow';
 import { linkToBuild, linkToCommit } from '../../../tools/link_constructors';
 import { getFormattedTimestamp } from '../../../tools/timestamp_formatters';
 import { RerunStatusInfo } from '../../status_info/status_info';
-import { SingleRerun } from '../../../services/luci_bisection';
+import { BlameListSingleCommit, SingleRerun } from '../../../services/luci_bisection';
 
 interface Props {
   rerun: SingleRerun;
+  blameListCommit: BlameListSingleCommit|undefined;
 }
 
-export const NthSectionAnalysisTableRow = ({ rerun }: Props) => {
+export const NthSectionAnalysisTableRow = ({ rerun, blameListCommit }: Props) => {
   const {
     startTime,
     endTime,
@@ -39,6 +40,11 @@ export const NthSectionAnalysisTableRow = ({ rerun }: Props) => {
 
   const buildLink = linkToBuild(bbid);
   const commitLink = linkToCommit(commit)
+  if (blameListCommit != undefined) {
+    commitLink.linkText = commitLink.linkText + ": " + blameListCommit.reviewTitle
+    commitLink.url = blameListCommit.reviewUrl
+  }
+  
   return (
     <>
       <TableRow data-testid='nthsection_analysis_table_row'>
