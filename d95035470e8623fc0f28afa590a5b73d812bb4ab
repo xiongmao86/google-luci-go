@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc10007_b7ea0529",
+        "filename": "third_party/google.golang.org/google/devtools/issuetracker/v1/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T05:12:24Z",
+      "side": 1,
+      "message": "I believe Takuto\u0027s question was not so much about how to import the package into a go file, but how one generates/imports/fetches a current version of the .pb.go files (i.e. whenever a new field or method is added.)\n\nIf we can\u0027t make this public, maybe add a go-link to a doc that explains it.",
+      "revId": "d95035470e8623fc0f28afa590a5b73d812bb4ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
