@@ -70,6 +70,24 @@
       "parentUuid": "4263567d_5bc27b12",
       "revId": "624e10e820803075ee41d85b71cc2ceaa835e5e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3705ec1f_2fc0940b",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2022-12-20T00:07:16Z",
+      "side": 1,
+      "message": "Gotcha. Yes, this can easily scale to a very large number of invocations. We will definitively need to do this when finer grained ACLs are needed. I\u0027d be happy to know your suggestions on how to perform the spanner benchmarking",
+      "parentUuid": "5f22af23_82ae8785",
+      "revId": "624e10e820803075ee41d85b71cc2ceaa835e5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
