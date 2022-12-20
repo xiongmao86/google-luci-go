@@ -1,0 +1,621 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e8e06f2_b53136ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "Reviewed analysis/internal/bugs/",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "650b83e3_cad023a1",
+        "filename": "analysis/internal/bugs/buganizer/fake_data.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "maybe: nextID ?\n\nnit: \u0027Id\u0027 should be capitalised as \u0027ID\u0027 not \u0027Id\u0027:\ngo/go-style/decisions#initialisms",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24fc29a5_6a5f89f8",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "nit: in one BatchGetIssues RPC?",
+      "range": {
+        "startLine": 30,
+        "startChar": 58,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "090a30ca_68a1aa27",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "small nit: creates (lowercase)",
+      "range": {
+        "startLine": 55,
+        "startChar": 17,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521e6e38_59efacf5",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "optional: I believe Buganizer allows issue updates, perhaps we should use that functionality to include the rule link in the issue comment?",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e799a394_2315c2f5",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "nit: use lowercase to be consistent with \u0027monorail\u0027 metric value (generally lowercase is used for )",
+      "range": {
+        "startLine": 108,
+        "startChar": 50,
+        "endLine": 108,
+        "endChar": 59
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b55d4ae_d37d6956",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "nit: issues",
+      "range": {
+        "startLine": 112,
+        "startChar": 18,
+        "endLine": 112,
+        "endChar": 27
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64399c8d_b3e67ec7",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "A brief comment for these public methods would be great",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e316f903_985f51fa",
+        "filename": "analysis/internal/bugs/buganizer/manager_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "Missing two test cases:\n- Rules archived immediately if bug archived\n- If issue does not exist, does nothing\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/bugs/monorail/manager_test.go;l\u003d543",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3577ec95_fa5ca403",
+        "filename": "analysis/internal/bugs/buganizer/manager_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "Note - this URL scheme currently does not work.\n\nCurrently it is https://luci-analysis-test.appspot.com/b/b/1 (here the first \u0027b\u0027 is to say we are linking to a bug and the second \u0027b\u0027 is for buganizer). I prefer this shorter scheme (/b/1) but if we are going to use it, we should update the frontend.",
+      "range": {
+        "startLine": 541,
+        "startChar": 43,
+        "endLine": 541,
+        "endChar": 47
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24170447_c05f2147",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "nit: IssueTracker (capital \u0027T\u0027)",
+      "range": {
+        "startLine": 41,
+        "startChar": 25,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c1e340_8effe2d5",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "nit: prefer TODOs with a bug, e.g. TODO(b/...):",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "723d4de8_eaf71230",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "Suggest renaming this \u0027MakeUpdateOptions\u0027 and moving its definition to be just above the MakeUpdate() method. You could include other parameters in it as well (except for context).",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85bd6553_7de5d809",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "I think this could be made private. A brief comment about disablePriorityUpdates would also be good (e.g. \"disablePriorityUpdates is set when the user has manually made a priority update since the last time automatic priority updates were enabled\").",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c6e9ea_c55cfdd5",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "looking through this file, I think it would be cleaner if we let this (and clusterPriority) return an issuetracker.Issue_Priority, so all the conversion was confined to methods directly touching the rg.buganizercfg.PriorityMappings",
+      "range": {
+        "startLine": 136,
+        "startChar": 118,
+        "endLine": 136,
+        "endChar": 144
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf887a6_18261282",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "with the given impact?",
+      "range": {
+        "startLine": 243,
+        "startChar": 46,
+        "endLine": 243,
+        "endChar": 77
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a80d1fed_fbebef36",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "nit: update",
+      "range": {
+        "startLine": 243,
+        "startChar": 26,
+        "endLine": 243,
+        "endChar": 33
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f175d7_53d8cb9e",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "observation: here the RequestGenerator is creating a request and also issuing it. I don\u0027t feel too strongly about it, but just wanted to mention that it does make it a little less where requests are being generated vs issued.",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a45645f_ecd93cc9",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "A comment describing this check would be good, i.e. that we are checking if the user has manually overridden the bug priority since the time the automatic priority updates were (re-) enabled.",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86f66eb7_a32e6878",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "micro nit: \u0027adds\u0027 (lowercase)",
+      "range": {
+        "startLine": 344,
+        "startChar": 28,
+        "endLine": 344,
+        "endChar": 32
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "539e377a_fc3d7e8b",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "nit: rg.buganizercfg?\n\nAlso, not sure why this is indented, maybe change the previous colon (:) to a comma to avoid this being formatted as a list.",
+      "range": {
+        "startLine": 420,
+        "startChar": 5,
+        "endLine": 420,
+        "endChar": 16
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf9df010_c9968892",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "nit: rg.buganizercfg?",
+      "range": {
+        "startLine": 422,
+        "startChar": 27,
+        "endLine": 422,
+        "endChar": 38
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "369a3de9_1a4b9ac5",
+        "filename": "analysis/internal/bugs/commentary.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "nit: generates (lowercase \u0027g\u0027, \u0027e\u0027 before \u0027s\u0027)",
+      "range": {
+        "startLine": 60,
+        "startChar": 35,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e434b21_cccde1df",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "Maybe add: \"This is used to determine if the user manually took control of the bug priority before or after automatic priority updates were (re-)enabled.\"",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79bc0829_014b228a",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "Maybe add: \"This is set when a user manually takes control of the priority of a bug.\"",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09a10f29_459e5d22",
+        "filename": "analysis/internal/bugs/thresholding.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "nit (optional): I know this method is just being moved, but it would be nice for it to have a comment.",
+      "range": {
+        "startLine": 278,
+        "startChar": 5,
+        "endLine": 278,
+        "endChar": 25
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "317aeecc_f8cd8809",
+        "filename": "analysis/internal/bugs/time_test_utils.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "Can we use clock.Now(ctx) (and the testclock library) instead?",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd12b11d_59e4a68b",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "The defaulting of ProjectConfig_BUG_SYSTEM_UNSPECIFIED to ProjectConfig_MONORAIL should also happen here. Suggest moving the `var system string` ... code up to here and making this if-statement driven by the value of `system`.",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "504a9673_4d1d957b",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "nit: a switch statement would probably be neater here\n\nswitch b.projectCfg.Config.BugSystem {\n  case BUGANIZER:\n    system \u003d bugs.BuganizerSystem\n  default:\n    system \u003d bugs.MonorailSystem\n}",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6393c5_80dde90d",
+        "filename": "analysis/internal/bugs/updater/updater_buganizer_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "Do we need a test here if the user sets the bug priority manually, that the updater sets IsManagingBugPriority to false as a result?\n\nSimilarly, if IsManagingBugPriority \u003d false on the rule, that this is passed correctly to the BugManager and stops priority updates?",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e7f3350_1c4d4e1b",
+        "filename": "analysis/internal/bugs/updater/updater_monorail_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "This file seems to revert some changes recently made, do you need to rebase or re-apply them?",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

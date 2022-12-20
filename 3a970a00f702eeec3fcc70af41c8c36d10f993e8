@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea6d571_d4b55a17",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "nit: capitalisation should be \u0027IssueTracker\u0027 not \u0027Issuetracker\u0027. See issuetracker_service.proto",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "3a970a00f702eeec3fcc70af41c8c36d10f993e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e73d710_48b66d15",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "nit: Ditto here",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "3a970a00f702eeec3fcc70af41c8c36d10f993e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6653f6a_e58bc217",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "Why do we need this? (does buganizer really do this change detection logic?)\n\nIf so, you can do:\n```\nvar isUpdated bool\n...\nif isUpdated {\n   issueData.Updates +\u003d 1\n}\n```\nI think this will be more readable.",
+      "revId": "3a970a00f702eeec3fcc70af41c8c36d10f993e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a31fd1fe_51e0a823",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "optional: Drop the change detection, and always set issue.ModifiedTime?\n\nUnless we know buganizer has this particular behavior, it seems to be more complicated than the above.",
+      "revId": "3a970a00f702eeec3fcc70af41c8c36d10f993e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16a2d869_37e90ffc",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "nit: use clock.Now(ctx)?\n\n(aside: Get...() is not idiomatic go, unless the underlying concept relates to get, e.g. \u0027HTTP GET\u0027)",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 52
+      },
+      "revId": "3a970a00f702eeec3fcc70af41c8c36d10f993e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98014379_fe2b8b72",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "nit: ditto here",
+      "range": {
+        "startLine": 99,
+        "startChar": 25,
+        "endLine": 99,
+        "endChar": 52
+      },
+      "revId": "3a970a00f702eeec3fcc70af41c8c36d10f993e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d952a59_8aea698f",
+        "filename": "analysis/internal/bugs/buganizer/fake_data.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T03:37:35Z",
+      "side": 1,
+      "message": "nit: \"How many times the issue has been updated.\"",
+      "revId": "3a970a00f702eeec3fcc70af41c8c36d10f993e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
