@@ -21,23 +21,13 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/tsmon/field"
-	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/grpc/appstatus"
-	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	"go.chromium.org/luci/buildbucket/bbperms"
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
-)
-
-var metricGetBuildCallers = metric.NewCounter(
-	"test/luci/buildbucket/get-build-callers",
-	"Counts GetBuild requests made by the specific caller",
-	nil,
-	field.String("caller"),
 )
 
 func categorizeCallerCrBug1186261(i identity.Identity) string {
@@ -84,7 +74,6 @@ func validateGet(req *pb.GetBuildRequest) error {
 
 // GetBuild handles a request to retrieve a build. Implements pb.BuildsServer.
 func (*Builds) GetBuild(ctx context.Context, req *pb.GetBuildRequest) (*pb.Build, error) {
-	metricGetBuildCallers.Add(ctx, 1, categorizeCallerCrBug1186261(auth.CurrentIdentity(ctx)))
 	if err := validateGet(req); err != nil {
 		return nil, appstatus.BadRequest(err)
 	}
