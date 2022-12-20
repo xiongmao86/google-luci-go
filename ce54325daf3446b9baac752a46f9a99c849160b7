@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98160c89_21af2a10",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_content/clusters_table_content.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-20T03:35:20Z",
+      "side": 1,
+      "message": "nit: use string literals ` `` `",
+      "revId": "ce54325daf3446b9baac752a46f9a99c849160b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daec6e5e_e195e65f",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_content/clusters_table_content.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-20T03:35:20Z",
+      "side": 1,
+      "message": "This would be a small list right?",
+      "revId": "ce54325daf3446b9baac752a46f9a99c849160b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "866925b2_1f9a08f4",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_content/clusters_table_content.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-20T03:35:20Z",
+      "side": 1,
+      "message": "ok so the `orderByClause` and the `metricsKey` can be memoized using `React.useMemo`:\n```ts\nconst metricsKeys \u003d useMemo(() \u003d\u003e generateMetricsKeys(metrics), [metrics]);\n\n```",
+      "revId": "ce54325daf3446b9baac752a46f9a99c849160b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf898e5e_3958b6e4",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_content/clusters_table_content.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-20T03:35:20Z",
+      "side": 1,
+      "message": "This `useQuery` should be extracted to a custom hook to reduce the size of this file and improve it\u0027s readability.",
+      "revId": "ce54325daf3446b9baac752a46f9a99c849160b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc6b96e_a9d7419a",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-20T03:35:20Z",
+      "side": 1,
+      "message": "nit: rename to an event handler method such as `handleFailureFilterChanged`",
+      "revId": "ce54325daf3446b9baac752a46f9a99c849160b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e78de72_99622074",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_head/clusters_table_head.tsx",
+        "patchSetId": 11
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-20T03:35:20Z",
+      "side": 1,
+      "message": "nit: no need for the `{}` or the `return`, you can simply wrap the component in `()`",
+      "revId": "ce54325daf3446b9baac752a46f9a99c849160b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
