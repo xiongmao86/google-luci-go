@@ -48,6 +48,10 @@ var (
 		field.String("project"), field.String("status"))
 )
 
+var (
+	ErrNotFoundProjectConfig = fmt.Errorf("no project config found")
+)
+
 type cachedProjectConfig struct {
 	_extra datastore.PropertyMap `gae:"-,extra"`
 	_kind  string                `gae:"$kind,resultdb.ProjectConfig"`
@@ -305,5 +309,5 @@ func Project(ctx context.Context, project string) (*configpb.ProjectConfig, erro
 	if c, ok := configs[project]; ok {
 		return c, nil
 	}
-	return nil, fmt.Errorf("no config found for project %s", project)
+	return nil, errors.Annotate(ErrNotFoundProjectConfig, "project: %s", project).Err()
 }
