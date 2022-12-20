@@ -88,6 +88,24 @@
       "parentUuid": "5f22af23_82ae8785",
       "revId": "624e10e820803075ee41d85b71cc2ceaa835e5e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f612573d_91643be5",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T05:56:13Z",
+      "side": 1,
+      "message": "Sounds like we\u0027re going to stick with ACLing based on the queried invocation for now, so this thread is now redundant.",
+      "parentUuid": "3705ec1f_2fc0940b",
+      "revId": "624e10e820803075ee41d85b71cc2ceaa835e5e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

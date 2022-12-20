@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded09757_d5ed97c7",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T05:56:13Z",
+      "side": 1,
+      "message": "In most cases there will only be only realm passed here. But if there are multiple, the \"correct\" behaviour would be verify the access is allowed in all realms.\n\nCan you add a comment on the method to this effect, as it might be unclear to future readers?",
+      "revId": "145f258b589992402cc3fad667d936205d5e75a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "666b13c8_92b4aeaf",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T05:56:13Z",
+      "side": 1,
+      "message": "This early return appears unsafe as it does not implement the logic mentioned in my comment above -- it avoids checking the permission is allowed in other realms if it is allowed in at least one of the queried invocations.",
+      "revId": "145f258b589992402cc3fad667d936205d5e75a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20c70501_c72d17e8",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-20T05:56:13Z",
+      "side": 1,
+      "message": "I think this error handling is not quite right:\n- If the error is that no project configuration is defined or the fetch URL is not allowed, then we should take this path.\n- If the error is that we could not fetch project configuration because of some other reason (e.g. can\u0027t talk to datastore as opposed to project-not-present), we should error out.\n\nPerhaps a verifyAllowedBucketPrefix that returns a (allowed bool, err error) would be better, where err is only set in the last case and allowed\u003dfalse is returned for the first case.",
+      "revId": "145f258b589992402cc3fad667d936205d5e75a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
