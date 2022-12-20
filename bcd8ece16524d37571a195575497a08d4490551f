@@ -551,6 +551,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efa26ff1_afaa059a",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2022-12-20T22:52:30Z",
+      "side": 1,
+      "message": "Late to reply here again, but in general (I think 😊) an empty config file (present, no values, or all zero values) should behave identically to an absent config file.\n\nWhat about\n\n```\n# First `dir` that matches the given file `wins`\n\ndir {\n  path: \"b\"\n  # no function_args_sort directive means no function sorting happens\n}\n\ndir {\n  path: \"a\"\n  function_args_sort { # sorts alphanumerically, after the following arg ordering\n    arg: \"some_arg\"\n    arg: \"other_thing\"\n  }\n}\n\ndir {\n  path: \"c\"\n  function_args_sort{}  # sorts alphanumerically\n}\n```\n\n?\n\nThis would mean that an empty config file \u003d\u003d same as today, you can \u0027ignore\u0027 a directory (by explicitly configuring an entry for it with no function_args_sort block), you can sort a directory alphanumerically w/o any manual ordering, and you can also do the manually-ordered-and-then-alphanumeric-ordering approach?\n\nFirst-to-match logic also makes evaluation of these files (both impl and also by eyeball) easy. I would also consider making `dir` a glob, but can take it or leave it 😊",
+      "parentUuid": "a3cca99f_71598094",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 3
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b3b2110_53440b17",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 6
