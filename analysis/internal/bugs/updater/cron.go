@@ -26,9 +26,11 @@ import (
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
+	"go.chromium.org/luci/third_party/google.golang.org/genproto/googleapis/devtools/issuetracker/v1"
 
 	"go.chromium.org/luci/analysis/internal/analysis"
 	"go.chromium.org/luci/analysis/internal/bugs"
+	"go.chromium.org/luci/analysis/internal/bugs/buganizer"
 	"go.chromium.org/luci/analysis/internal/bugs/monorail"
 	"go.chromium.org/luci/analysis/internal/clustering/runs"
 	"go.chromium.org/luci/analysis/internal/config"
@@ -223,6 +225,7 @@ type updateOptions struct {
 	project            string
 	analysisClient     AnalysisClient
 	monorailClient     *monorail.Client
+	buganizerClient    issuetracker.IssueTrackerClient
 	enableBugUpdates   bool
 	simulateBugUpdates bool
 	maxBugsFiledPerRun int
@@ -257,17 +260,33 @@ func updateAnalysisAndBugsForProject(ctx context.Context, opts updateOptions) (r
 	if opts.enableBugUpdates {
 		mgrs := make(map[string]BugManager)
 
-		mbm, err := monorail.NewBugManager(opts.monorailClient, opts.appID, opts.project, projectCfg.Config)
-		if err != nil {
-			return errors.Annotate(err, "create monorail bug manager").Err()
+		if projectCfg.Config.Monorail != nil {
+			// Create Monorail bug manager
+			monorailBugManager, err := monorail.NewBugManager(opts.monorailClient, opts.appID, opts.project, projectCfg.Config)
+			if err != nil {
+				return errors.Annotate(err, "create monorail bug manager").Err()
+			}
+
+			monorailBugManager.Simulate = opts.simulateBugUpdates
+			mgrs[bugs.MonorailSystem] = monorailBugManager
+
+		}
+		if projectCfg.Config.Buganizer != nil {
+			// Create Buganizer bug manager
+			buganizerBugManager := buganizer.NewBugManager(
+				opts.buganizerClient,
+				opts.appID,
+				opts.project,
+				projectCfg.Config,
+				opts.simulateBugUpdates,
+			)
+
+			mgrs[bugs.BuganizerSystem] = buganizerBugManager
 		}
 
-		mbm.Simulate = opts.simulateBugUpdates
-		mgrs[bugs.MonorailSystem] = mbm
-
-		bu := NewBugUpdater(opts.project, mgrs, opts.analysisClient, projectCfg)
-		bu.MaxBugsFiledPerRun = opts.maxBugsFiledPerRun
-		if err := bu.Run(ctx, progress); err != nil {
+		bugUpdater := NewBugUpdater(opts.project, mgrs, opts.analysisClient, projectCfg)
+		bugUpdater.MaxBugsFiledPerRun = opts.maxBugsFiledPerRun
+		if err := bugUpdater.Run(ctx, progress); err != nil {
 			return errors.Annotate(err, "update bugs").Err()
 		}
 	}
