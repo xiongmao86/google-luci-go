@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e55b2c2c_0cbf114f",
+        "filename": "analysis/internal/aip/orderby_parser.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T02:27:54Z",
+      "side": 1,
+      "message": "Can we add a guide like that in the frontend? We can use an `Accordion` that displays a guide beneath the filter to state how it can be used.",
+      "revId": "15de3c8da4c55ed3f5436ac7c45725d092ef789e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
