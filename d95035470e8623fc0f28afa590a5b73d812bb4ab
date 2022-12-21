@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3feb517c_f87c9b7c",
+        "filename": "analysis/rpc/projects.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "I will create a bug for this.",
+      "parentUuid": "fcb1bd46_5262fe10",
+      "revId": "d95035470e8623fc0f28afa590a5b73d812bb4ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dc10007_b7ea0529",
@@ -48,6 +66,24 @@
       "writtenOn": "2022-12-20T05:12:24Z",
       "side": 1,
       "message": "I believe Takuto\u0027s question was not so much about how to import the package into a go file, but how one generates/imports/fetches a current version of the .pb.go files (i.e. whenever a new field or method is added.)\n\nIf we can\u0027t make this public, maybe add a go-link to a doc that explains it.",
+      "revId": "d95035470e8623fc0f28afa590a5b73d812bb4ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12117140_bbc8efc1",
+        "filename": "third_party/google.golang.org/google/devtools/issuetracker/v1/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "in that case we don\u0027t even have a go link doc, it is mostly a manual process. But I will update protos doc to include how this process works.",
+      "parentUuid": "8dc10007_b7ea0529",
       "revId": "d95035470e8623fc0f28afa590a5b73d812bb4ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

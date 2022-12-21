@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c1e6124_853ac98e",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ea6d571_d4b55a17",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 21
+      },
+      "revId": "3a970a00f702eeec3fcc70af41c8c36d10f993e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e73d710_48b66d15",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-12-20T03:37:35Z",
       "side": 1,
       "message": "nit: Ditto here",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "3a970a00f702eeec3fcc70af41c8c36d10f993e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c484544a_e9c91a67",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e73d710_48b66d15",
       "range": {
         "startLine": 33,
         "startChar": 17,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb7e6bb1_9b9e884d",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6653f6a_e58bc217",
+      "revId": "3a970a00f702eeec3fcc70af41c8c36d10f993e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a31fd1fe_51e0a823",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c2811c_cedfb56a",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a31fd1fe_51e0a823",
+      "revId": "3a970a00f702eeec3fcc70af41c8c36d10f993e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16a2d869_37e90ffc",
@@ -94,6 +178,30 @@
       "writtenOn": "2022-12-20T03:37:35Z",
       "side": 1,
       "message": "nit: use clock.Now(ctx)?\n\n(aside: Get...() is not idiomatic go, unless the underlying concept relates to get, e.g. \u0027HTTP GET\u0027)",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 52
+      },
+      "revId": "3a970a00f702eeec3fcc70af41c8c36d10f993e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51ddd1b_6a3cbea2",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a2d869_37e90ffc",
       "range": {
         "startLine": 93,
         "startChar": 25,
@@ -127,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9297339_43c8aea9",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98014379_fe2b8b72",
+      "range": {
+        "startLine": 99,
+        "startChar": 25,
+        "endLine": 99,
+        "endChar": 52
+      },
+      "revId": "3a970a00f702eeec3fcc70af41c8c36d10f993e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d952a59_8aea698f",
@@ -140,6 +272,24 @@
       "writtenOn": "2022-12-20T03:37:35Z",
       "side": 1,
       "message": "nit: \"How many times the issue has been updated.\"",
+      "revId": "3a970a00f702eeec3fcc70af41c8c36d10f993e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2351b3e2_e085793a",
+        "filename": "analysis/internal/bugs/buganizer/fake_data.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d952a59_8aea698f",
       "revId": "3a970a00f702eeec3fcc70af41c8c36d10f993e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

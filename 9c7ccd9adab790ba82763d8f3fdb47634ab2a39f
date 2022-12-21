@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79db332_ad1c905e",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24fc29a5_6a5f89f8",
+      "range": {
+        "startLine": 30,
+        "startChar": 58,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "090a30ca_68a1aa27",
@@ -101,6 +125,30 @@
       "writtenOn": "2022-12-20T03:37:35Z",
       "side": 1,
       "message": "small nit: creates (lowercase)",
+      "range": {
+        "startLine": 55,
+        "startChar": 17,
+        "endLine": 55,
+        "endChar": 24
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45d0847_958e8479",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "090a30ca_68a1aa27",
       "range": {
         "startLine": 55,
         "startChar": 17,
@@ -128,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5336e5e4_f82a542d",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "I will do this in a follow up CL, created a bug for it: b/263320211",
+      "parentUuid": "521e6e38_59efacf5",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e799a394_2315c2f5",
@@ -141,6 +207,30 @@
       "writtenOn": "2022-12-20T03:37:35Z",
       "side": 1,
       "message": "nit: use lowercase to be consistent with \u0027monorail\u0027 metric value (generally lowercase is used for )",
+      "range": {
+        "startLine": 108,
+        "startChar": 50,
+        "endLine": 108,
+        "endChar": 59
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aae93ee_86037c50",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e799a394_2315c2f5",
       "range": {
         "startLine": 108,
         "startChar": 50,
@@ -174,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1a92bb_d8237803",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b55d4ae_d37d6956",
+      "range": {
+        "startLine": 112,
+        "startChar": 18,
+        "endLine": 112,
+        "endChar": 27
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64399c8d_b3e67ec7",
@@ -187,6 +301,24 @@
       "writtenOn": "2022-12-20T03:37:35Z",
       "side": 1,
       "message": "A brief comment for these public methods would be great",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "683fdf19_4f50226b",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64399c8d_b3e67ec7",
       "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -208,6 +340,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e39c4e01_c083a823",
+        "filename": "analysis/internal/bugs/buganizer/manager_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e316f903_985f51fa",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3577ec95_fa5ca403",
@@ -221,6 +371,30 @@
       "writtenOn": "2022-12-20T03:37:35Z",
       "side": 1,
       "message": "Note - this URL scheme currently does not work.\n\nCurrently it is https://luci-analysis-test.appspot.com/b/b/1 (here the first \u0027b\u0027 is to say we are linking to a bug and the second \u0027b\u0027 is for buganizer). I prefer this shorter scheme (/b/1) but if we are going to use it, we should update the frontend.",
+      "range": {
+        "startLine": 541,
+        "startChar": 43,
+        "endLine": 541,
+        "endChar": 47
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d277d3e0_7513ae33",
+        "filename": "analysis/internal/bugs/buganizer/manager_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "I will update the front end bug to include this: b/263308371",
+      "parentUuid": "3577ec95_fa5ca403",
       "range": {
         "startLine": 541,
         "startChar": 43,
@@ -254,6 +428,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce3edf5_19b6643b",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24170447_c05f2147",
+      "range": {
+        "startLine": 41,
+        "startChar": 25,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6c1e340_8effe2d5",
@@ -267,6 +465,24 @@
       "writtenOn": "2022-12-20T03:37:35Z",
       "side": 1,
       "message": "nit: prefer TODOs with a bug, e.g. TODO(b/...):",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9cde11b_928ef339",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6c1e340_8effe2d5",
       "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -288,6 +504,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb59120d_7acf9487",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "723d4de8_eaf71230",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85bd6553_7de5d809",
@@ -305,6 +539,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e97069b_e0c45896",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85bd6553_7de5d809",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6c6e9ea_c55cfdd5",
@@ -318,6 +570,30 @@
       "writtenOn": "2022-12-20T03:37:35Z",
       "side": 1,
       "message": "looking through this file, I think it would be cleaner if we let this (and clusterPriority) return an issuetracker.Issue_Priority, so all the conversion was confined to methods directly touching the rg.buganizercfg.PriorityMappings",
+      "range": {
+        "startLine": 136,
+        "startChar": 118,
+        "endLine": 136,
+        "endChar": 144
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eadbee93_2ba4caf7",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c6e9ea_c55cfdd5",
       "range": {
         "startLine": 136,
         "startChar": 118,
@@ -374,6 +650,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca24578_e6ff9b30",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a80d1fed_fbebef36",
+      "range": {
+        "startLine": 243,
+        "startChar": 26,
+        "endLine": 243,
+        "endChar": 33
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0331ebeb_ca5dfad0",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bf887a6_18261282",
+      "range": {
+        "startLine": 243,
+        "startChar": 46,
+        "endLine": 243,
+        "endChar": 77
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4f175d7_53d8cb9e",
@@ -387,6 +711,24 @@
       "writtenOn": "2022-12-20T03:37:35Z",
       "side": 1,
       "message": "observation: here the RequestGenerator is creating a request and also issuing it. I don\u0027t feel too strongly about it, but just wanted to mention that it does make it a little less where requests are being generated vs issued.",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d783bca6_6b686bbd",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "I think that request generation _can_ include request issuing as well, I don\u0027t see a reason to make this absolute.",
+      "parentUuid": "f4f175d7_53d8cb9e",
       "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -408,6 +750,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "130ae7cc_b3ecec20",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a45645f_ecd93cc9",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "86f66eb7_a32e6878",
@@ -421,6 +781,30 @@
       "writtenOn": "2022-12-20T03:37:35Z",
       "side": 1,
       "message": "micro nit: \u0027adds\u0027 (lowercase)",
+      "range": {
+        "startLine": 344,
+        "startChar": 28,
+        "endLine": 344,
+        "endChar": 32
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "675e1b00_15e28011",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86f66eb7_a32e6878",
       "range": {
         "startLine": 344,
         "startChar": 28,
@@ -454,6 +838,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "246456b6_6665f917",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "539e377a_fc3d7e8b",
+      "range": {
+        "startLine": 420,
+        "startChar": 5,
+        "endLine": 420,
+        "endChar": 16
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf9df010_c9968892",
@@ -467,6 +875,30 @@
       "writtenOn": "2022-12-20T03:37:35Z",
       "side": 1,
       "message": "nit: rg.buganizercfg?",
+      "range": {
+        "startLine": 422,
+        "startChar": 27,
+        "endLine": 422,
+        "endChar": 38
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "359340a9_f990de84",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf9df010_c9968892",
       "range": {
         "startLine": 422,
         "startChar": 27,
@@ -500,6 +932,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84efa366_804b1b90",
+        "filename": "analysis/internal/bugs/commentary.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "369a3de9_1a4b9ac5",
+      "range": {
+        "startLine": 60,
+        "startChar": 35,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e434b21_cccde1df",
@@ -517,6 +973,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac259a4c_f3644d77",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e434b21_cccde1df",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79bc0829_014b228a",
@@ -530,6 +1004,24 @@
       "writtenOn": "2022-12-20T03:37:35Z",
       "side": 1,
       "message": "Maybe add: \"This is set when a user manually takes control of the priority of a bug.\"",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d32e8be_44f7879b",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79bc0829_014b228a",
       "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -557,6 +1049,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7309f7_eb57b794",
+        "filename": "analysis/internal/bugs/thresholding.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09a10f29_459e5d22",
+      "range": {
+        "startLine": 278,
+        "startChar": 5,
+        "endLine": 278,
+        "endChar": 25
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "317aeecc_f8cd8809",
@@ -570,6 +1086,24 @@
       "writtenOn": "2022-12-20T03:37:35Z",
       "side": 1,
       "message": "Can we use clock.Now(ctx) (and the testclock library) instead?",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d703dd41_03df27ea",
+        "filename": "analysis/internal/bugs/time_test_utils.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "317aeecc_f8cd8809",
       "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -591,6 +1125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b127d9b_d29d87de",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd12b11d_59e4a68b",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "504a9673_4d1d957b",
@@ -608,6 +1160,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da98de51_b3b29f5a",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "I have simplified the if statement.",
+      "parentUuid": "504a9673_4d1d957b",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b6393c5_80dde90d",
@@ -621,6 +1191,24 @@
       "writtenOn": "2022-12-20T03:37:35Z",
       "side": 1,
       "message": "Do we need a test here if the user sets the bug priority manually, that the updater sets IsManagingBugPriority to false as a result?\n\nSimilarly, if IsManagingBugPriority \u003d false on the rule, that this is passed correctly to the BugManager and stops priority updates?",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "960d15a4_85ecec05",
+        "filename": "analysis/internal/bugs/updater/updater_buganizer_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "We already test this in lower levels but I have a test case.",
+      "parentUuid": "0b6393c5_80dde90d",
       "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -644,6 +1232,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fc7d55c_93ff3c7f",
+        "filename": "analysis/internal/bugs/updater/updater_monorail_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Which changes are these? The methods have been moved to another file.",
+      "parentUuid": "8e7f3350_1c4d4e1b",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a6f80ee7_f5e9fa8f",
         "filename": "analysis/internal/config/project_config_test.go",
         "patchSetId": 8
@@ -655,6 +1261,24 @@
       "writtenOn": "2022-12-20T05:12:24Z",
       "side": 1,
       "message": "None of the config fetching logic tested depends on the content of the configuration. I think it would be better to keep the test as-is and just test one set of config to avoid unnecessary complexity creeping into the tests.",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080170c8_4e1b7c4e",
+        "filename": "analysis/internal/config/project_config_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6f80ee7_f5e9fa8f",
       "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -682,6 +1306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d2eae8b_99ca65ef",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d428d202_9179fdd2",
+      "range": {
+        "startLine": 195,
+        "startChar": 13,
+        "endLine": 195,
+        "endChar": 40
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c7a2c38_0ffac17c",
@@ -699,6 +1347,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c8d2317_d11ef845",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "I am checking this already in all places.\nbut I have added a validation for the config that makes sure that if a bug system is chosen, the corresponding configuration must not be nil.",
+      "parentUuid": "7c7a2c38_0ffac17c",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45d5e483_93c31c67",
@@ -712,6 +1378,24 @@
       "writtenOn": "2022-12-20T05:12:24Z",
       "side": 1,
       "message": "need: defer ctx.Exit()",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3dc9292f_aa078140",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45d5e483_93c31c67",
       "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -739,6 +1423,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a83eb05_d5a28a82",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8089c901_49a7d3de",
+      "range": {
+        "startLine": 227,
+        "startChar": 12,
+        "endLine": 227,
+        "endChar": 29
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b883d55e_c468085e",
@@ -752,6 +1460,24 @@
       "writtenOn": "2022-12-20T05:12:24Z",
       "side": 1,
       "message": "need: defer ctx.Exit()",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d84617_5cbe05f5",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b883d55e_c468085e",
       "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -779,6 +1505,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d0f714e_0ef3f2a5",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4285d576_29f9647d",
+      "range": {
+        "startLine": 238,
+        "startChar": 12,
+        "endLine": 238,
+        "endChar": 29
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31f401a6_287780aa",
@@ -792,6 +1542,30 @@
       "writtenOn": "2022-12-20T05:12:24Z",
       "side": 1,
       "message": "As above, this should be the field path. Something like:\n\nctx.Enter(\"[%v]\") where %v is the index of the mapping entry (instead of its priority)\nctx.Enter(\"priority\")\n...\nctx.Exit()\nctx.Exit()\n\nwould be more idiomatic.",
+      "range": {
+        "startLine": 259,
+        "startChar": 13,
+        "endLine": 259,
+        "endChar": 31
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c7c6606_99d689cf",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31f401a6_287780aa",
       "range": {
         "startLine": 259,
         "startChar": 13,
@@ -848,6 +1622,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80c37f8_ea8062fd",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d5db1a7_dee9eeb4",
+      "range": {
+        "startLine": 262,
+        "startChar": 24,
+        "endLine": 262,
+        "endChar": 32
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f35b558_4bae9867",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e6eaf7a_f005fff5",
+      "range": {
+        "startLine": 262,
+        "startChar": 75,
+        "endLine": 262,
+        "endChar": 77
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cff3dfdb_59e2dea8",
@@ -861,6 +1683,30 @@
       "writtenOn": "2022-12-20T05:12:24Z",
       "side": 1,
       "message": "In validateBuganizerPriorityMappings you already set priority_mappings to be part of the field path you are validating. Here, you only need to add the index, i.e.\n\nctx.Enter(\"[%v]\", index_of_priority_mapping).\n\nNote that currently \u0027mapping\u0027 is being passed, which is a protocol buffer, not an index.",
+      "range": {
+        "startLine": 273,
+        "startChar": 12,
+        "endLine": 273,
+        "endChar": 19
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05c23308_770dadcd",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cff3dfdb_59e2dea8",
       "range": {
         "startLine": 273,
         "startChar": 12,
@@ -888,6 +1734,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b44bef8_f3ddada8",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7943a3b2_6a05e5fb",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42d8e9d2_ce75610f",
@@ -901,6 +1765,24 @@
       "writtenOn": "2022-12-20T05:12:24Z",
       "side": 1,
       "message": "Call validateImpactThreshold instead, this will validate existance of the threshold as well as its contents and setup the field path in the context correctly.",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee81e4b_84067a81",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42d8e9d2_ce75610f",
       "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -928,6 +1810,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f738a6e1_f121a5ab",
+        "filename": "analysis/internal/config/validate_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5b20a2d_5de9b6bf",
+      "range": {
+        "startLine": 311,
+        "startChar": 36,
+        "endLine": 311,
+        "endChar": 46
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1bf07e25_0bc53333",
@@ -941,6 +1847,24 @@
       "writtenOn": "2022-12-20T05:12:24Z",
       "side": 1,
       "message": "optional: it is probably not necessary to repeat all of these validation cases as you are using a common validation routine with monorail. I would leave just one test case to verify the common validation routine is in fact being called.",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10d1f037_c5d28b3b",
+        "filename": "analysis/internal/config/validate_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bf07e25_0bc53333",
       "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -962,6 +1886,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "262c797c_edcf6399",
+        "filename": "analysis/internal/config/validate_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67105476_9e110a0e",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06d8836b_492119a2",
@@ -975,6 +1917,24 @@
       "writtenOn": "2022-12-20T05:12:24Z",
       "side": 1,
       "message": "Ditto, the clustering configuration is totally unrelated to bug-filing, so I don\u0027t think there is a need to test this multiple times with different bug managers, in the same way we don\u0027t test this in the presence of different realm configuration.",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1a80f6_d4861b25",
+        "filename": "analysis/internal/config/validate_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06d8836b_492119a2",
       "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1002,6 +1962,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43ba762b_3e60a7b8",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "what if there is no configuration for the data we find? I mean at least for the initial release this might not be the case.",
+      "parentUuid": "342b1af4_a680c6e9",
+      "range": {
+        "startLine": 43,
+        "startChar": 12,
+        "endLine": 43,
+        "endChar": 22
+      },
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "652fc194_3e27160f",
@@ -1019,6 +2003,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f944fa7b_0d87d7a5",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "no we don\u0027t, we thought we did. I will remove it.",
+      "parentUuid": "652fc194_3e27160f",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f61d05d7_f864c32e",
@@ -1032,6 +2034,24 @@
       "writtenOn": "2022-12-20T05:12:24Z",
       "side": 1,
       "message": "optional: The dependency of this service on the bug-filing configuration is fairly limited (to projectCfg.Monorail.DisplayPrefix \u0026 MonorailHostname).\n\nThe key test is probably just checking createAssociatedBugPB (or QueryClusterSummaries + Cluster RPCs) behaves itself if the monorail config section is absent -- perhaps a test case more directly targeting this would be clearer.",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66eee00a_4bf13784",
+        "filename": "analysis/rpc/clusters_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-21T23:02:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f61d05d7_f864c32e",
       "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
