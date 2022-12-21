@@ -1472,9 +1472,7 @@ func (f *fakeAnalysisClient) QueryClusterSummaries(ctx context.Context, project 
 	}
 
 	var results []*analysis.ClusterSummary
-	for _, c := range clusters {
-		results = append(results, c)
-	}
+	results = append(results, clusters...)
 	return results, nil
 }
 
@@ -1504,4 +1502,8 @@ func (f *fakeAnalysisClient) ReadClusterExoneratedTestVariants(ctx context.Conte
 	}
 
 	return exoneratedTVsByCluster[options.ClusterID], nil
+}
+
+func (f *fakeAnalysisClient) ReadClusterHistory(ctx context.Context, options analysis.ReadClusterHistoryOptions) (ret []*analysis.ReadClusterHistoryDay, err error) {
+	return nil, nil
 }

@@ -55,6 +55,7 @@ type AnalysisClient interface {
 	ReadClusters(ctx context.Context, luciProject string, clusterIDs []clustering.ClusterID) ([]*analysis.Cluster, error)
 	ReadClusterFailures(ctx context.Context, options analysis.ReadClusterFailuresOptions) (cfs []*analysis.ClusterFailure, err error)
 	ReadClusterExoneratedTestVariants(ctx context.Context, options analysis.ReadClusterExoneratedTestVariantsOptions) (tvs []*analysis.ExoneratedTestVariant, err error)
+	ReadClusterHistory(ctx context.Context, options analysis.ReadClusterHistoryOptions) (ret []*analysis.ReadClusterHistoryDay, err error)
 	QueryClusterSummaries(ctx context.Context, luciProject string, options *analysis.QueryClusterSummariesOptions) ([]*analysis.ClusterSummary, error)
 }
 
@@ -709,4 +710,102 @@ func createClusterExoneratedTestVariant(tv *analysis.ExoneratedTestVariant) *pb.
 		CriticalFailuresExonerated: tv.CriticalFailuresExonerated,
 		LastExoneration:            timestamppb.New(tv.LastExoneration.Timestamp),
 	}
+}
+
+// Cluster clusters a list of test failures. See proto definition for more.
+func (c *clustersServer) ClusterHistory(ctx context.Context, req *pb.ClusterHistoryRequest) (*pb.ClusterHistoryResponse, error) {
+	project, clusterID, err := parseClusterHistoryName(req.Parent)
+	if err != nil {
+		return nil, invalidArgumentError(errors.Annotate(err, "parent").Err())
+	}
+
+	if err := perms.VerifyProjectPermissions(ctx, project, perms.PermGetCluster, perms.PermExpensiveClusterQueries); err != nil {
+		return nil, err
+	}
+
+	opts := analysis.ReadClusterHistoryOptions{
+		Project:   project,
+		ClusterID: clusterID,
+		Days:      req.Days,
+	}
+
+	realms, err := perms.QueryRealmsNonEmpty(ctx, project, nil, perms.ListTestResultsAndExonerations...)
+	if err != nil {
+		// If the user has permission in no realms, QueryRealmsNonEmpty
+		// will return an appstatus error PERMISSION_DENIED.
+		// Otherwise, e.g. in case AuthDB was unavailable, the error will
+		// not be an appstatus error and the client will get an internal
+		// server error.
+		return nil, err
+	}
+
+	days, err := c.analysisClient.ReadClusterHistory(ctx, opts)
+	if err != nil {
+		if err == analysis.ProjectNotExistsErr {
+			return nil, appstatus.Error(codes.NotFound,
+				"LUCI Analysis BigQuery dataset not provisioned for project or clustered failures not yet available")
+		}
+		return nil, errors.Annotate(err, "cluster history").Err()
+	}
+
+	// We allow fetching overall statistics for failure clusters as long as users have access to at least
+	// one failure in the cluster.  This prevents different users to see the same overall statistics regardless
+	// of permission differences, as otherwise this could be very confusing for users.
+	hasPermission := false
+	// hasResults handles the corner case of clusters with no results at all.
+	hasResults := false
+	realmSet := map[string]struct{}{}
+	for _, r := range realms {
+		realmSet[r] = struct{}{}
+	}
+	for _, day := range days {
+		for _, r := range day.Realms {
+			hasResults = true
+			if _, ok := realmSet[r]; ok {
+				hasPermission = true
+				continue
+			}
+		}
+	}
+	if hasResults && !hasPermission {
+		return nil, appstatus.Errorf(codes.PermissionDenied, `caller does not have permissions to view failures in the cluster`)
+	}
+
+	response := &pb.ClusterHistoryResponse{}
+	if len(days) == 0 {
+		return response, nil
+	}
+
+	dayMap := make(map[string]*analysis.ReadClusterHistoryDay)
+	for _, day := range days {
+		dayMap[day.Date.Format("2006-01-02")] = day
+	}
+	startDate := time.Now().UTC().AddDate(0, 0, -int(req.Days)+1)
+	if days[0].Date.Before(startDate) {
+		startDate = days[0].Date
+	}
+	endDate := time.Now().UTC()
+	if endDate.Before(days[len(days)-1].Date) {
+		endDate = days[len(days)-1].Date
+	}
+	for date := startDate; !date.After(endDate); date = date.AddDate(0, 0, 1) {
+		day, ok := dayMap[date.Format("2006-01-02")]
+		if ok {
+			response.Days = append(response.Days, &pb.ClusterHistoryDay{
+				PresubmitRejects:           day.PresubmitRejects,
+				CriticalFailuresExonerated: day.CriticalFailuresExonerated,
+				Failures:                   day.Failures,
+				Date:                       day.Date.Format("2006-01-02"),
+			})
+		} else {
+			response.Days = append(response.Days, &pb.ClusterHistoryDay{
+				PresubmitRejects:           0,
+				CriticalFailuresExonerated: 0,
+				Failures:                   0,
+				Date:                       date.Format("2006-01-02"),
+			})
+		}
+
+	}
+	return response, nil
 }
