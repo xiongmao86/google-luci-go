@@ -575,6 +575,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d5f28f2_23f72a55",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2022-12-21T17:33:45Z",
+      "side": 1,
+      "message": "I think probably the path should be a repeated field so that the same rules can be applied to multiple directories without having to duplicate the rest of the entry (I don\u0027t think we would need that functionality, but I could easily imagine that being something someone needs). Also, would someone apply the ordering at the root directory level by using an empty path?",
+      "parentUuid": "efa26ff1_afaa059a",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 3
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b3b2110_53440b17",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 6
