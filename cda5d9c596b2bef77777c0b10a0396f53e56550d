@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72afe358_2b167f2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-21T03:39:04Z",
+      "side": 1,
+      "message": "Heading off for holidays now, leaving a few comments before I go. Enjoy your Christmas! 😊",
+      "revId": "cda5d9c596b2bef77777c0b10a0396f53e56550d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5346e891_ac884bba",
+        "filename": "resultdb/internal/services/globalmetrics/metrics.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-21T03:39:04Z",
+      "side": 1,
+      "message": "Check how global metrics works in ResultDB, but you may need to define these guage metrics as \u0027global metrics\u0027 to ensure they are handled as service-wide guage metrics instead of per-instance/per-pod guage metrics.\n\nOtherwise as the job runs on different pods (if it does), tsmon will keep reporting an \u0027old\u0027 (stuck) metric value for the pods the job did not run on.\n\nIt may be that this is not relevant if there is exactly one globalmetrics pod running at a time.\n\nSee:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/metrics/cron.go;l\u003d113?q\u003dglobalmetrics\u0026type\u003dcs",
+      "revId": "cda5d9c596b2bef77777c0b10a0396f53e56550d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d519793_ff5cbb61",
+        "filename": "resultdb/internal/services/globalmetrics/metrics.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-21T03:39:04Z",
+      "side": 1,
+      "message": "I wouldn\u0027t bother trying to group chromium - projects here. They are distinct LUCI projects so I think it is fine to report them separately. If someone else sets up a project with a dash we\u0027ll also be left wondering where it went.",
+      "revId": "cda5d9c596b2bef77777c0b10a0396f53e56550d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51685e8d_37c01ca1",
+        "filename": "resultdb/internal/services/globalmetrics/metrics.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-21T03:39:04Z",
+      "side": 1,
+      "message": "As discussed -- testing suggested 0000 ~ 0001 and 0001 ~ 0002 had 25% difference in total bytes stored (sum of all projects + columns), which suggests the standard error of the estimate produced by the current sampling approach is quite high.\n\nSuggest reworking along the lines of the query I sent (i.e. sample over a larger key range, but not necessarily all test results within that key range).",
+      "revId": "cda5d9c596b2bef77777c0b10a0396f53e56550d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
