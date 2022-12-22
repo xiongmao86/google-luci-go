@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9a21639_446654e9",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2022-12-22T23:51:33Z",
+      "side": 1,
+      "message": "nit: %q same for further lines.",
+      "range": {
+        "startLine": 208,
+        "startChar": 49,
+        "endLine": 208,
+        "endChar": 53
+      },
+      "revId": "be13430ddbc4d9656481ea6ce8e799ef2e126176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
