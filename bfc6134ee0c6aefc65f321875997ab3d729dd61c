@@ -22,6 +22,30 @@
       },
       "revId": "bfc6134ee0c6aefc65f321875997ab3d729dd61c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c067f4d4_6ebe289f",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-22T22:54:06Z",
+      "side": 0,
+      "message": "Assuming you meant location_filters + includable_only, that makes sense, done.",
+      "parentUuid": "f1fe2aa2_0f6d03ff",
+      "range": {
+        "startLine": 421,
+        "startChar": 0,
+        "endLine": 424,
+        "endChar": 93
+      },
+      "revId": "bfc6134ee0c6aefc65f321875997ab3d729dd61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

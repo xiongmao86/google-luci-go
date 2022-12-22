@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c83058ac_2725284d",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-22T22:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2165ffad_41ec7dc5",
+      "range": {
+        "startLine": 189,
+        "startChar": 10,
+        "endLine": 190,
+        "endChar": 52
+      },
+      "revId": "77f8f50a44fc37f16b13b9744e9ca537f7f333f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0693fc10_e72c4c09",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "081b0b5f_787a427b",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-22T22:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0693fc10_e72c4c09",
+      "range": {
+        "startLine": 196,
+        "startChar": 63,
+        "endLine": 196,
+        "endChar": 81
+      },
+      "revId": "77f8f50a44fc37f16b13b9744e9ca537f7f333f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43a427c3_2cbf41e4",
@@ -60,6 +108,30 @@
       "writtenOn": "2022-12-15T23:47:44Z",
       "side": 1,
       "message": "or `location_filter`?",
+      "range": {
+        "startLine": 264,
+        "startChar": 31,
+        "endLine": 264,
+        "endChar": 32
+      },
+      "revId": "77f8f50a44fc37f16b13b9744e9ca537f7f333f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "211b5228_9e456625",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_tryjob_verifier.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-22T22:54:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43a427c3_2cbf41e4",
       "range": {
         "startLine": 264,
         "startChar": 31,
