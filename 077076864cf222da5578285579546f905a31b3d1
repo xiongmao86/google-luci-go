@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096861e5_195902cf",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-12-22T17:44:37Z",
+      "side": 1,
+      "message": "I\u0027m a bit concerned with returning on any sign of error inside subcontext, I don\u0027t want the validation context to remain open since I\u0027m returning before exiting the context.",
+      "range": {
+        "startLine": 164,
+        "startChar": 3,
+        "endLine": 164,
+        "endChar": 13
+      },
+      "revId": "077076864cf222da5578285579546f905a31b3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
