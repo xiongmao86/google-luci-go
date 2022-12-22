@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d2edbf_2130ac42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-12-22T20:35:54Z",
+      "side": 1,
+      "message": "Reference for how it was written in v1 https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/auth_service/importer.py#504\n\nI was trying to figure out whether or not to include support for gtempaccount, I\u0027m not sure if either of you have a more definitive answer on whether we still use gtempaccount. I couldn\u0027t find anything in the groups_push_cron config.yaml containing gtempaccount.",
+      "revId": "cfe83170f3d8dcf52bbb4a06c5ed65d2182ef1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
