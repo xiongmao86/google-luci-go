@@ -46,6 +46,30 @@
       },
       "revId": "077076864cf222da5578285579546f905a31b3d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31bb2ce2_94440715",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2022-12-22T17:48:24Z",
+      "side": 1,
+      "message": "Just changed it to not do this so I don\u0027t accidentally leave context open.",
+      "parentUuid": "7dae9635_b4e42af7",
+      "range": {
+        "startLine": 164,
+        "startChar": 3,
+        "endLine": 164,
+        "endChar": 13
+      },
+      "revId": "077076864cf222da5578285579546f905a31b3d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
