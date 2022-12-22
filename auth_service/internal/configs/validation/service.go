@@ -146,6 +146,119 @@ func validateSecurityCfg(ctx *validation.Context, configSet, path string, conten
 	return nil
 }
 
+func validateImportsCfg(ctx *validation.Context, configSet, path string, content []byte) error {
+	ctx.SetFile(path)
+	cfg := configspb.GroupImporterConfig{}
+	urlErr := errors.New("url field required")
+
+	if err := prototext.Unmarshal(content, &cfg); err != nil {
+		ctx.Error(err)
+		return nil
+	}
+
+	ctx.Enter("checking tarball URLs...")
+	for _, tb := range cfg.GetTarball() {
+		if tb.Url == "" {
+			ctx.Error(urlErr)
+			return nil
+		}
+	}
+	ctx.Exit()
+
+	ctx.Enter("checking plainlist URLs...")
+	for _, pl := range cfg.GetPlainlist() {
+		if pl.Url == "" {
+			ctx.Error(urlErr)
+			return nil
+		}
+	}
+	ctx.Exit()
+
+	ctx.Enter("validating tarball_upload names...")
+	tarballUploadNames := make(map[string]bool)
+	for _, entry := range cfg.GetTarballUpload() {
+		entryName := entry.GetName()
+		if entryName == "" {
+			ctx.Error(errors.New("Some tarball_upload entry doesn't have a name"))
+			return nil
+		}
+
+		if tarballUploadNames[entryName] {
+			ctx.Errorf("tarball_upload entry %s is specified twice", entryName)
+			return nil
+		}
+		tarballUploadNames[entryName] = true
+
+		authorizedUploader := entry.GetAuthorizedUploader()
+		if authorizedUploader == nil {
+			ctx.Errorf("authorized_uploader is required in tarball_upload entry %s", entryName)
+			return nil
+		}
+
+		for _, email := range authorizedUploader {
+			_, err := identity.MakeIdentity(fmt.Sprintf("user:%s", email))
+			if err != nil {
+				ctx.Error(err)
+				return nil
+			}
+		}
+	}
+	ctx.Exit()
+
+	ctx.Enter("validating systems")
+	seenSystems := make(map[string]bool)
+	seenSystems["external"] = true
+	for _, entry := range cfg.GetTarball() {
+		title := fmt.Sprintf(`"tarball" entry with URL "%s"`, entry.GetUrl())
+		if err := validateSystems(entry.GetSystems(), seenSystems, title); err != nil {
+			ctx.Error(err)
+		}
+	}
+	for _, entry := range cfg.GetTarballUpload() {
+		title := fmt.Sprintf(`"tarball_upload" entry with name "%s"`, entry.GetName())
+		if err := validateSystems(entry.GetSystems(), seenSystems, title); err != nil {
+			ctx.Error(err)
+		}
+	}
+	ctx.Exit()
+
+	ctx.Enter("validating plainlist groups")
+	seenGroups := make(map[string]bool)
+	for _, entry := range cfg.GetPlainlist() {
+		group := entry.GetGroup()
+		if group == "" {
+			ctx.Errorf(`"plainlist" entry "%s" needs a "group" field`, entry.GetUrl())
+			return nil
+		}
+		if seenGroups[group] {
+			ctx.Errorf(`the group "%s" is imported twice`, group)
+			return nil
+		}
+		seenGroups[group] = true
+	}
+	ctx.Exit()
+
+	return nil
+}
+
+func validateSystems(systems []string, seenSystems map[string]bool, title string) error {
+	if systems == nil {
+		return errors.New("systems must be declared")
+	}
+	twice := []string{}
+	for _, system := range systems {
+		if seenSystems[system] {
+			twice = append(twice, system)
+		} else {
+			seenSystems[system] = true
+		}
+	}
+	if len(twice) > 0 {
+		return errors.New(fmt.Sprintf("%s is specifying a duplicated system(s): %v", title, twice))
+	}
+	return nil
+}
+
 // GetSubnets validates the includes of all allowlists and generates a map {allowlistName: []subnets}.
 func GetSubnets(allowlists []*configspb.IPAllowlistConfig_IPAllowlist) (map[string][]string, error) {
 	allowlistsByName := make(map[string]*configspb.IPAllowlistConfig_IPAllowlist, len(allowlists))
