@@ -124,3 +124,20 @@ func (s *DecoratedClusters) QueryExoneratedTestVariants(ctx context.Context, req
 	}
 	return
 }
+
+func (s *DecoratedClusters) ClusterHistory(ctx context.Context, req *ClusterHistoryRequest) (rsp *ClusterHistoryResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "ClusterHistory", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.ClusterHistory(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "ClusterHistory", rsp, err)
+	}
+	return
+}

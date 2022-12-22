@@ -55,6 +55,16 @@ export class ClustersService {
   async queryExoneratedTestVariants(request: QueryClusterExoneratedTestVariantsRequest): Promise<QueryClusterExoneratedTestVariantsResponse> {
     return this.client.call(ClustersService.SERVICE, 'QueryExoneratedTestVariants', request);
   }
+  async clusterHistory(request: ClusterHistoryRequest): Promise<ClusterHistoryResponse> {
+    const clusterHistory: ClusterHistoryResponse = await this.client.call(ClustersService.SERVICE, 'ClusterHistory', request);
+    clusterHistory.days = clusterHistory.days.map(d => ({
+      presubmitRejects: d.presubmitRejects || 0,
+      criticalFailuresExonerated: d.criticalFailuresExonerated || 0,
+      failures: d.failures || 0,
+      date: d.date,
+    }));
+    return clusterHistory;
+  }
 }
 
 export interface BatchGetClustersRequest {
@@ -349,4 +359,20 @@ export interface ClusterExoneratedTestVariant {
   // critical failure.
   // RFC 3339 encoded date/time.
   lastExoneration: string;
+}
+
+export interface ClusterHistoryRequest {
+  parent: string;
+  days: number;
+}
+
+export interface ClusterHistoryResponse {
+  days: ClusterHistoryDay[];
+}
+
+export interface ClusterHistoryDay {
+  presubmitRejects: number;
+  criticalFailuresExonerated: number;
+  failures: number;
+  date: string;
 }
