@@ -33,6 +33,227 @@
       "message": "Demo at: https://mwarton-dot-luci-analysis-dev.appspot.com/p/chromium/rules/16021f49a93835f8a709cf8b78dcdbf6",
       "revId": "ecac7419b1a595bc346601963197a9894388aefc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee2a1b7f_6fefbe2c",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-22T00:40:02Z",
+      "side": 1,
+      "message": "nit: split these into multiple lines.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f1c0cc_cca046ee",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-22T00:40:02Z",
+      "side": 1,
+      "message": "ditto here.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c9ef8f9_89281307",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-22T00:40:02Z",
+      "side": 1,
+      "message": "nit extract the react-query stuff to a custom hook.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c764e07a_e55f8eec",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-22T00:40:02Z",
+      "side": 1,
+      "message": "This filtering part would better be moved to it\u0027s own component and it\u0027s own tests.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698813c0_c638f2ec",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-22T00:40:02Z",
+      "side": 1,
+      "message": "nit: move the style attribute to a class.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43bf5814_3fcb518b",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-22T00:40:02Z",
+      "side": 1,
+      "message": "nit: can the value can just be in quotes `\"\"`? that reduces the react evaluations.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "415b39fd_476a7b80",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-22T00:40:02Z",
+      "side": 1,
+      "message": "nit: use `sx` attribute or extract a class",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0cf7df6_9070ef64",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-22T00:40:02Z",
+      "side": 1,
+      "message": "A small description of what this chart represents would be good for UX.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b0ea8b7_1e23bfb5",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-22T00:40:02Z",
+      "side": 1,
+      "message": "Can we display what the x and y axis represents?",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d72dd293_81b6cabf",
+        "filename": "analysis/proto/v1/changelist.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-22T00:40:02Z",
+      "side": 1,
+      "message": "interesting, why did the proto compiler version decrease?",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d1543c_e7844904",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-22T00:40:02Z",
+      "side": 1,
+      "message": "A little comment about this would be good.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8374f89f_98019a32",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-22T00:40:02Z",
+      "side": 1,
+      "message": "nit add: `Next Id: 5`",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ad361f_ce7d22ce",
+        "filename": "analysis/rpc/clusters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2022-12-22T00:40:02Z",
+      "side": 1,
+      "message": "nit: type `ClusterHistory`.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
