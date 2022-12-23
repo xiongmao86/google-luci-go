@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdd93d3d_8e4a456e",
+        "filename": "lucicfg/version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-23T00:39:30Z",
+      "side": 1,
+      "message": "technically this should change minor version instead of patch version as this is a backwards incompatible change (though, we have made all the necessary client side change so that it won\u0027t break anything).\n\nSee: https://chromium.googlesource.com/infra/luci/luci-go/+/dee4402d77f06ea028555063b13204aa6413ccbb/lucicfg#updating-lucicfg-version",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "cf461e1fbf30b25b1518d362c06ee7853f477688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
