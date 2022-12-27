@@ -22,6 +22,30 @@
       },
       "revId": "cf461e1fbf30b25b1518d362c06ee7853f477688",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d6f3f19_b31429bc",
+        "filename": "lucicfg/version.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-27T22:03:59Z",
+      "side": 1,
+      "message": "That makes sense. It\u0027s true that it did require updating client configs, but as you note, that has now already been done.",
+      "parentUuid": "fdd93d3d_8e4a456e",
+      "range": {
+        "startLine": 27,
+        "startChar": 15,
+        "endLine": 27,
+        "endChar": 18
+      },
+      "revId": "cf461e1fbf30b25b1518d362c06ee7853f477688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
