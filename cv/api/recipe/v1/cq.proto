@@ -21,7 +21,7 @@ option go_package = "go.chromium.org/luci/cv/api/recipe/v1;recipe";
 // Input provides CQ metadata for CQ-triggered tryjob.
 message Input {
   // If true, CQ is active for the current build. CQ is considered "active" for
-  // a build if CQ triggered the build, either directly or indirectly.
+  // a build if CQ triggered the build.
   bool active = 1;
 
   // If false, CQ would try to submit CL(s) if all other checks pass.
@@ -34,14 +34,11 @@ message Input {
   // CL is good or not. See also `experiment_percentage` of CQ's config file.
   bool experimental = 3;
 
-  // If true, CQ triggered this build directly, otherwise typically indicates a
-  // child build triggered by a CQ triggered one (possibly indirectly).
+  // If true, CQ triggered this build directly.
   //
-  // Can be spoofed. *DO NOT USE FOR SECURITY CHECKS.*
-  //
-  // One possible use is to distinguish which builds must be cancelled manually,
-  // and which (top_level=True) CQ would cancel itself.
-  bool top_level = 4;
+  // This field used to be useful when CQ supported triggered_by
+  // in builder configs.
+  bool top_level = 4 [deprecated=true];
 
   // The mode of the CQ Run that triggers this Tryjob.
   string run_mode = 5;
@@ -58,9 +55,8 @@ message Input {
 // Output provides build-specific instructions back to CQ.
 //
 // Unless stated otherwise, each Output message field can be set even on builds
-// not triggered directly or indirectly by CQ itself. For example, `git cl try`
-// or Gerrit UI can be used to trigger a build directly, which can then instruct
-// CQ not to retry it.
+// not triggered by CQ. For example, `git cl try` or Gerrit UI can be used to
+// trigger a build directly, which can then instruct CQ not to retry it.
 //
 // CQ periodically checks the Output of still running builds, too,
 // and may act on the Output even before a build is completed.
@@ -68,14 +64,11 @@ message Output {
 
   // Buildbucket build IDs which this build has triggered for CQ to wait on.
   //
-  // Required when using triggered_by builders in project's CQ config.
-  // This is useful to allow the triggering builder to finish without waiting
-  // for its child builds, which can be efficiently done by CQ.
+  // This used to be required when using triggered_by builders in project's CQ
+  // config, but this feature is no longer supported.
   //
-  // This is equivalent to setting legacy top-level "triggered_build_ids" output
-  // property.
-  // TODO(tandrii): deprecate and remove the legacy property.
-  repeated int64 triggered_build_ids = 1;
+  // TODO(qyearsley): Remove the legacy property.
+  repeated int64 triggered_build_ids = 1 [deprecated=true];
 
   enum Retry {
     OUTPUT_RETRY_UNSPECIFIED = 0;
