@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6746411_3044a74d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2022-12-27T21:44:57Z",
+      "side": 1,
+      "message": "IMO this is safe to commit now as it only removes unused fields from the config proto. It shouldn\u0027t affect the running service or any actual configs.",
+      "revId": "388b6ffa69e2e1b0344f2fe98d3ac63c719dca5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
