@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893ebce6_2d707dbb",
+        "filename": "resultdb/sink/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2022-12-28T05:28:21Z",
+      "side": 1,
+      "message": "I think `msg.Properties` can be nil?",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "799f8a66e5db8293e382ec345c7a0245e2093182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
