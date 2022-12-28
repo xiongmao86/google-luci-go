@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a6713c_ec7b34b5",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2022-12-28T02:45:03Z",
+      "side": 1,
+      "message": "I wonder if we should just go ahead and delete the usage of this field in recipe",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "7b4348da6ed5cf95a55473cc69d2cd9df523c4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
