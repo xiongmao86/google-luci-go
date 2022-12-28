@@ -157,6 +157,24 @@
       "parentUuid": "6808bd27_244cb2f8",
       "revId": "cda5d9c596b2bef77777c0b10a0396f53e56550d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7532b916_ac07e061",
+        "filename": "resultdb/internal/services/globalmetrics/metrics.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-28T23:26:13Z",
+      "side": 1,
+      "message": "*as I don\u0027t think the latter (CommitTimestamp) adds meaningful entropy to the hash in the presence of the former (TestId):",
+      "parentUuid": "34aaa3c9_76713915",
+      "revId": "cda5d9c596b2bef77777c0b10a0396f53e56550d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
