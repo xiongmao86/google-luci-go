@@ -46,6 +46,30 @@
       },
       "revId": "799f8a66e5db8293e382ec345c7a0245e2093182",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74b3fac_4f69facf",
+        "filename": "resultdb/sink/validation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2022-12-28T05:53:33Z",
+      "side": 1,
+      "message": "Also `\u003d\u003d` and `||` would\u0027ve caused the rest of the checks to be skipped. (although there\u0027s none at the moment).",
+      "parentUuid": "49572cd5_f71e5418",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "799f8a66e5db8293e382ec345c7a0245e2093182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
