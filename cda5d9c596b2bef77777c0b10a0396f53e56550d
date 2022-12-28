@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04df878a_1abc3c11",
+        "filename": "resultdb/internal/services/globalmetrics/metrics.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-28T23:25:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28edad47_061f3ae4",
+      "revId": "cda5d9c596b2bef77777c0b10a0396f53e56550d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51685e8d_37c01ca1",
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Thanks the for advice!\nImproved the query accordingly.\nHowever, in the suggested query, the coefficent of variation can still be pretty large for smaller projects.\nSee https://screenshot.googleplex.com/9jZdyW8aJybDnu6\n\nI changed the sampling method to incorporate test ID as well.\nThis increases the query time from ~70s on a cold split to ~100s.\nBut it improves CoV for smaller projects greatly.\nSee https://screenshot.googleplex.com/9zaEPv97NACNUgb.\n\nThe CoV is similar to Bernoulli Sampling.\nhttps://screenshot.googleplex.com/6oZyrRdV9i7d7Zm\nBernoulli Sampling increase the query time on a cold split to ~150s.",
       "parentUuid": "51685e8d_37c01ca1",
+      "revId": "cda5d9c596b2bef77777c0b10a0396f53e56550d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34aaa3c9_76713915",
+        "filename": "resultdb/internal/services/globalmetrics/metrics.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-28T23:25:21Z",
+      "side": 1,
+      "message": "Good work.\n\nNow we have FARM_FINGERPRINT(TestId), let\u0027s drop the CommitTimestamp bit, as I don\u0027t think the former adds meaningful entropy to the hash in the presence of the latter:\nhttps://docs.google.com/spreadsheets/d/1IarNw9J6iBJG3rLZcX9lUmm6YRvscLyKJEHFfDknuTM",
+      "parentUuid": "6808bd27_244cb2f8",
       "revId": "cda5d9c596b2bef77777c0b10a0396f53e56550d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

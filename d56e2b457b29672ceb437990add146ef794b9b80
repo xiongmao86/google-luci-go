@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e0827be_49115bd1",
+        "filename": "resultdb/internal/services/globalmetrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-28T23:25:21Z",
+      "side": 1,
+      "message": "I think we need to revisit the question of metric cardinality:\nlooking at the data for the existing metrics (e.g. resultdb/expired_results/pending_invocations) I see we have cardinality ~14 already (for different hostnames reporting the results).\n\nMultiply that by 20 odd projects and 20 fields and we are already at the limit.",
+      "revId": "d56e2b457b29672ceb437990add146ef794b9b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "709245a2_06b72dc5",
+        "filename": "resultdb/internal/services/globalmetrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-28T23:25:21Z",
+      "side": 1,
+      "message": "This query does not work, this WHERE clause needs to be lifted into test_result_sizes above (CommitTimestamp and TestId columns not available) or the additional columns need to be queried in above query.",
+      "range": {
+        "startLine": 243,
+        "startChar": 2,
+        "endLine": 243,
+        "endChar": 7
+      },
+      "revId": "d56e2b457b29672ceb437990add146ef794b9b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b081634_99294d05",
+        "filename": "resultdb/internal/services/globalmetrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-28T23:25:21Z",
+      "side": 1,
+      "message": "nit: stale comment",
+      "range": {
+        "startLine": 257,
+        "startChar": 6,
+        "endLine": 257,
+        "endChar": 21
+      },
+      "revId": "d56e2b457b29672ceb437990add146ef794b9b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "342c4802_9dc49f2a",
+        "filename": "resultdb/internal/services/globalmetrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-28T23:25:21Z",
+      "side": 1,
+      "message": "This is selecting values with probability ~1/512 and not ~1/256.\n \nExplanation:\nFARM_FINGERPRINT may return a negative value, and MOD(x, 256) returns a value with the same sign as the input (i.e. negative if x is negative, with the caveat -0\u003d0). So this MOD function is returning values from -255 to 255.\n\nHence values in [-255,-1] and [1,255] are returned with ~1/512 probability, and the value 0 with probability ~1/256.",
+      "revId": "d56e2b457b29672ceb437990add146ef794b9b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
