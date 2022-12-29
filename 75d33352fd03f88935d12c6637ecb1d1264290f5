@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4feb2db1_0d013c94",
+        "filename": "resultdb/internal/config/project_config.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-29T01:02:35Z",
+      "side": 1,
+      "message": "I think it would be fine to just return \u0027ErrNotFoundProjectConfig\u0027 without wrapping it (this will make it slightly easier for callers to detect the error as they can use simple equality, and they can wrap it with the project themselves if they really want to).\n\nIn either case, we should add some documentation, e.g.:\n- to ErrNotFoundProjectConfig: returned if configuration for a given project does not exist.\n- to Project, add a comment: returns an ErrNotFoundProjectConfig error if project does not exist. Use errors.Is(err, ErrNotFoundProjectConfig) to check if such an error was returned.",
+      "range": {
+        "startLine": 312,
+        "startChar": 13,
+        "endLine": 312,
+        "endChar": 84
+      },
+      "revId": "75d33352fd03f88935d12c6637ecb1d1264290f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6569d91_01df2ee9",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-29T01:02:35Z",
+      "side": 1,
+      "message": "We should handle the case where allowList \u003d nil (no allowlist found for realm), otherwise we will get a nil reference exception here?\n\n(It would be good to also have a test for this somewhere...)",
+      "range": {
+        "startLine": 82,
+        "startChar": 27,
+        "endLine": 82,
+        "endChar": 54
+      },
+      "revId": "75d33352fd03f88935d12c6637ecb1d1264290f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63811d5_5f62103c",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-29T01:02:35Z",
+      "side": 1,
+      "message": "ditto here for allowedPrefixes \u003d nil",
+      "range": {
+        "startLine": 90,
+        "startChar": 25,
+        "endLine": 90,
+        "endChar": 57
+      },
+      "revId": "75d33352fd03f88935d12c6637ecb1d1264290f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa9e4d50_abe74ccd",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-29T01:02:35Z",
+      "side": 1,
+      "message": "can we move this check into verifyAllowedBucketPrefix?\n\nI.e. if project config not found -\u003e return isAllowed \u003d false, err \u003d nil?",
+      "range": {
+        "startLine": 175,
+        "startChar": 3,
+        "endLine": 175,
+        "endChar": 29
+      },
+      "revId": "75d33352fd03f88935d12c6637ecb1d1264290f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
