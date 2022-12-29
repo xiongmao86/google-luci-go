@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab4b0cb_844b749b",
+        "filename": "bisection/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-29T00:20:47Z",
+      "side": 1,
+      "message": "small nit: the first cron job uses imperative language: \"update config\"\n\nTo be consistent, this should be \"collect global metrics\" (not the passive \"global metrics collection\").",
+      "range": {
+        "startLine": 192,
+        "startChar": 24,
+        "endLine": 192,
+        "endChar": 49
+      },
+      "revId": "135fbc38024b0419eaec9a6bb2132a666a5ba374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7391f4_70f91b3b",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-29T00:20:47Z",
+      "side": 1,
+      "message": "This metric (and the one below) are not used? Covered by the TODO?",
+      "revId": "135fbc38024b0419eaec9a6bb2132a666a5ba374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22970484_544dd3a3",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-29T00:20:47Z",
+      "side": 1,
+      "message": "cardinality: will the product of project, status and platform exceed 250?\n(total cardinality limit is 5000, but a factor of ~20 usually is needed because hostname is part of the metric definition, and different appengine instances will report the metrics)",
+      "revId": "135fbc38024b0419eaec9a6bb2132a666a5ba374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bc55071_f622a8cf",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-29T00:20:47Z",
+      "side": 1,
+      "message": "nit: methods which start with get... are not idiomatic go unless the underlying concept relates to GET (e.g. HTTP GET)\ngo/go-style/decisions#getters",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 23
+      },
+      "revId": "135fbc38024b0419eaec9a6bb2132a666a5ba374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57bc4b36_ea7dc83f",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-29T00:20:47Z",
+      "side": 1,
+      "message": "What about:\nrunningCount[build.Project] \u003d runningCount[build.Project] + 1\n\nrunningCount[build.Project] returns 0 if the project does not exist, so there is no need for the if-statement here.",
+      "revId": "135fbc38024b0419eaec9a6bb2132a666a5ba374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e085d5a_0251f0bb",
+        "filename": "bisection/metrics/metrics_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-29T00:20:47Z",
+      "side": 1,
+      "message": "You can make your tests assert counter values.\n\nAugment ctx:\nctx, _ \u003d tsmon.WithDummyInMemory(ctx)\n\nCheck gauge value:\nSo(myGuage.Get(ctx, \"chromium\"), ShouldEqual, 2)",
+      "revId": "135fbc38024b0419eaec9a6bb2132a666a5ba374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
