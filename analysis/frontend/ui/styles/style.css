@@ -64,3 +64,8 @@ html {
   --font-size-default: 14px;
   --font-size-small: 12px;
 }
+
+.commit-row:hover {
+  font-weight: bold;
+  background-color: var(--light-active-color);
+}
