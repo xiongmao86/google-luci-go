@@ -86,7 +86,7 @@ func (c *Client) ReadClusterFailures(ctx context.Context, opts ReadClusterFailur
 	if err != nil {
 		return nil, errors.Annotate(err, "getting dataset").Err()
 	}
-	q := c.client.Query(`
+	q := c.Client.Query(`
 		WITH latest_failures_7d AS (
 			SELECT
 				cluster_algorithm,

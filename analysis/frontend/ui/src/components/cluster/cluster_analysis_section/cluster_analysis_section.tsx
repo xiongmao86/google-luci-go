@@ -32,6 +32,7 @@ import OverviewTab from '@/components/cluster/cluster_analysis_section/overview_
 import ExonerationsTab from '@/components/cluster/cluster_analysis_section/exonerations_tab/exonerations_tab';
 
 import { ClusterContext } from '../cluster_context';
+import TransitionsTab from './transitions_tab/transitions_tab';
 
 const ClusterAnalysisSection = () => {
   const {
@@ -51,7 +52,7 @@ const ClusterAnalysisSection = () => {
     // Cut off the leading '#'.
     value = value.slice(1);
   }
-  if (value != 'overview' && value != 'recent-failures' && (!exonerationsAvailable || value != 'exonerations')) {
+  if (value != 'overview' && value != 'recent-failures' && (!exonerationsAvailable || value != 'exonerations') && value != "transitions") {
     // Default to a tab we know.
     value = 'overview';
   }
@@ -65,6 +66,7 @@ const ClusterAnalysisSection = () => {
               <Tab label='Overview' value='overview' />
               <Tab label='Recent Failures' value='recent-failures' />
               <Tab label='Exonerations' value='exonerations' />
+              <Tab label='Transitions' value='transitions' />
             </TabList>
           </Box>
           <OverviewTab value='overview'/>
@@ -74,6 +76,7 @@ const ClusterAnalysisSection = () => {
               <ExonerationsTab value='exonerations'/>
             )
           }
+          <TransitionsTab value='transitions'/>
         </TabContext>
       </Container>
     </Paper>

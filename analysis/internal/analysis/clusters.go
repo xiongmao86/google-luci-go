@@ -87,7 +87,7 @@ func (c *Client) RebuildAnalysis(ctx context.Context, luciProject string) error 
 	if err != nil {
 		return errors.Annotate(err, "getting dataset").Err()
 	}
-	dataset := c.client.Dataset(datasetID)
+	dataset := c.Client.Dataset(datasetID)
 
 	dstTable := dataset.Table("cluster_summaries")
 
@@ -129,7 +129,7 @@ func (c *Client) RebuildAnalysis(ctx context.Context, luciProject string) error 
 		selectList = append(selectList, fmt.Sprintf("%s AS %s,", expr, columnName))
 	}
 
-	q := c.client.Query(`
+	q := c.Client.Query(`
 		WITH clustered_failures_latest AS (
 		  SELECT
 			cluster_algorithm,
@@ -222,14 +222,14 @@ func (c *Client) PurgeStaleRows(ctx context.Context, luciProject string) error {
 	if err != nil {
 		return errors.Annotate(err, "getting dataset").Err()
 	}
-	dataset := c.client.Dataset(datasetID)
+	dataset := c.Client.Dataset(datasetID)
 
 	// If something goes wrong with this statement it deletes everything
 	// for some reason, the system can be restored as follows:
 	// - Fix the statement.
 	// - Bump the algorithm version on all algorithms, to trigger a
 	//   re-clustering and re-export of all test results.
-	q := c.client.Query(`
+	q := c.Client.Query(`
 		DELETE FROM clustered_failures cf1
 		WHERE
 			cf1.partition_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY) AND
@@ -371,7 +371,7 @@ func (c *Client) readClustersWhere(ctx context.Context, project, whereClause str
 		return nil, errors.Annotate(err, "getting dataset").Err()
 	}
 
-	q := c.client.Query(`
+	q := c.Client.Query(`
 		SELECT
 			cluster_algorithm,
 			cluster_id,
