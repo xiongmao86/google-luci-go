@@ -124,3 +124,20 @@ func (s *DecoratedClusters) QueryExoneratedTestVariants(ctx context.Context, req
 	}
 	return
 }
+
+func (s *DecoratedClusters) TransitionPoints(ctx context.Context, req *TransitionPointsRequest) (rsp *TransitionPointsResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "TransitionPoints", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.TransitionPoints(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "TransitionPoints", rsp, err)
+	}
+	return
+}
