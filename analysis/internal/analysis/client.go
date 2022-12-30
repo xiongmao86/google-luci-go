@@ -20,11 +20,11 @@ import (
 	"context"
 
 	"cloud.google.com/go/bigquery"
-	"go.chromium.org/luci/common/errors"
 	"google.golang.org/api/googleapi"
 	"google.golang.org/api/iterator"
 
 	"go.chromium.org/luci/analysis/internal/bqutil"
+	"go.chromium.org/luci/common/errors"
 )
 
 // ProjectNotExistsErr is returned if the dataset for the given project
@@ -42,24 +42,24 @@ func NewClient(ctx context.Context, gcpProject string) (*Client, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Client{client: client}, nil
+	return &Client{Client: client}, nil
 }
 
 // Client may be used to read LUCI Analysis clusters.
 type Client struct {
-	client *bigquery.Client
+	Client *bigquery.Client
 }
 
 // Close releases any resources held by the client.
 func (c *Client) Close() error {
-	return c.client.Close()
+	return c.Client.Close()
 }
 
 // ProjectsWithDataset returns the set of LUCI projects which have
 // a BigQuery dataset created.
 func (c *Client) ProjectsWithDataset(ctx context.Context) (map[string]struct{}, error) {
 	result := make(map[string]struct{})
-	di := c.client.Datasets(ctx)
+	di := c.Client.Datasets(ctx)
 	for {
 		d, err := di.Next()
 		if err == iterator.Done {

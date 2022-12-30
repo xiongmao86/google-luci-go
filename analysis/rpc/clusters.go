@@ -20,12 +20,18 @@ import (
 	"fmt"
 	"time"
 
+	"cloud.google.com/go/bigquery"
+	"cloud.google.com/go/spanner"
+	"github.com/aclements/go-moremath/stats"
+	"google.golang.org/api/googleapi"
+	"google.golang.org/api/iterator"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/analysis/internal/aip"
 	"go.chromium.org/luci/analysis/internal/analysis"
 	"go.chromium.org/luci/analysis/internal/analysis/metrics"
+	"go.chromium.org/luci/analysis/internal/bqutil"
 	"go.chromium.org/luci/analysis/internal/clustering"
 	"go.chromium.org/luci/analysis/internal/clustering/algorithms"
 	"go.chromium.org/luci/analysis/internal/clustering/reclustering"
@@ -34,6 +40,7 @@ import (
 	"go.chromium.org/luci/analysis/internal/config"
 	"go.chromium.org/luci/analysis/internal/config/compiledcfg"
 	"go.chromium.org/luci/analysis/internal/perms"
+	spanutil "go.chromium.org/luci/analysis/internal/span"
 	pb "go.chromium.org/luci/analysis/proto/v1"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
@@ -41,6 +48,7 @@ import (
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/resultdb/rdbperms"
+	"go.chromium.org/luci/server/span"
 )
 
 // MaxClusterRequestSize is the maximum number of test results to cluster in
@@ -60,14 +68,283 @@ type AnalysisClient interface {
 
 type clustersServer struct {
 	analysisClient AnalysisClient
+	client         *analysis.Client
 }
 
-func NewClustersServer(analysisClient AnalysisClient) *pb.DecoratedClusters {
+func NewClustersServer(analysisClient *analysis.Client) *pb.DecoratedClusters {
 	return &pb.DecoratedClusters{
 		Prelude:  checkAllowedPrelude,
-		Service:  &clustersServer{analysisClient: analysisClient},
+		Service:  &clustersServer{analysisClient: analysisClient, client: analysisClient},
 		Postlude: gRPCifyAndLogPostlude,
 	}
+}
+
+type Result struct {
+	CommitPosition         *int64
+	NumExpected            int64
+	NumUnexpected          int64
+	NumUnexpectedInCluster int64
+	P                      float64
+}
+
+func (c *clustersServer) TransitionPoints(ctx context.Context, req *pb.TransitionPointsRequest) (*pb.TransitionPointsResponse, error) {
+	// project := "chromium"
+	// testId := "ninja://chrome/test:android_browsertests/PrivacyBudgetBrowserTestWithUkmRecording.UkmClientIdChangesResetStudyState"
+	// variantHash := "a08f5f2c0cbb5a90"
+	if err := validateTransisitionPointsRequest(req); err != nil {
+		return nil, err
+	}
+
+	algorithm := resolveAlgorithm(req.ClusterAlgorithm)
+	variants, err := clusterVariants(ctx, c.client, req.Project, algorithm, req.ClusterId)
+	if err != nil {
+		return nil, err
+	}
+
+	response := &pb.TransitionPointsResponse{}
+
+	for _, v := range variants {
+		var b spanutil.Buffer
+		var results []Result
+		clusterInvocations := map[string]int64{}
+		for _, f := range v.Failures {
+			clusterInvocations[f.InvocationID] = f.NumUnexpected
+		}
+
+		stmt := spanner.NewStatement(`
+			SELECT CommitPosition, ARRAY_AGG(IngestedInvocationId) AS InvocationIDs, COUNT(IsUnexpected IS NULL) AS NumExpected, COUNT(IsUnexpected) AS NumUnexpected
+			FROM TestResults
+			WHERE project=@Project AND TestId = @TestID AND VariantHash = @VariantHash
+			GROUP BY CommitPosition
+			ORDER BY CommitPosition DESC
+			LIMIT 10000`)
+		stmt.Params = map[string]interface{}{
+			"Project":     req.Project,
+			"TestID":      v.TestID,
+			"VariantHash": v.VariantHash,
+		}
+		spanCtx := span.Single(ctx)
+		err := span.Query(spanCtx, stmt).Do(func(row *spanner.Row) error {
+			var result Result
+			var invocations = []string{}
+			err := b.FromSpanner(
+				row,
+				&result.CommitPosition,
+				&invocations,
+				&result.NumExpected,
+				&result.NumUnexpected,
+			)
+			if err != nil {
+				return err
+			}
+			result.NumUnexpectedInCluster = 0
+			for _, i := range invocations {
+				result.NumUnexpectedInCluster = result.NumUnexpectedInCluster + clusterInvocations[i]
+			}
+			results = append(results, result)
+			return nil
+		})
+		if err != nil {
+			return nil, err
+		}
+		var currentTransition *pb.TransitionPoint
+		span := 10
+		for i := 1; i < len(results); i++ {
+			spanStart := i - span
+			if spanStart < 0 {
+				spanStart = 0
+			}
+			spanEnd := i + span
+			if spanEnd > len(results) {
+				spanEnd = len(results)
+			}
+			p, err := calculate(results[spanStart:i], results[i:spanEnd])
+			if err != nil {
+				return nil, err
+			}
+			results[i].P = p
+		}
+
+		for i := 1; i < len(results); i++ {
+			if results[i].P < req.PValueThreshold {
+				//  || (*results[i].CommitPosition > 1085230 && *results[i].CommitPosition < 1085260) {
+				// fmt.Printf("p %v at CommitPosition %v\n", results[i].P, *results[i].CommitPosition)
+				if currentTransition == nil {
+					spanStart := i - span
+					if spanStart < 0 {
+						spanStart = 0
+					}
+
+					currentTransition = &pb.TransitionPoint{PValue: results[i].P, TestId: v.TestID, VariantHash: v.VariantHash, StartPosition: *results[i].CommitPosition}
+					for j := spanStart; j <= i; j++ {
+						currentTransition.Commits = append(currentTransition.Commits, results[j].toCommit())
+					}
+				} else {
+					if currentTransition.PValue > results[i].P {
+						currentTransition.PValue = results[i].P
+					}
+					currentTransition.Commits = append(currentTransition.Commits, results[i].toCommit())
+				}
+			} else if currentTransition != nil {
+				spanEnd := i + span
+				if spanEnd > len(results) {
+					spanEnd = len(results)
+				}
+				for j := i; j < spanEnd; j++ {
+					currentTransition.Commits = append(currentTransition.Commits, results[j].toCommit())
+				}
+				currentTransition.EndPosition = *results[i-1].CommitPosition
+				response.TransitionPoints = append(response.TransitionPoints, currentTransition)
+				currentTransition = nil
+			}
+		}
+		if currentTransition != nil {
+			response.TransitionPoints = append(response.TransitionPoints, currentTransition)
+		}
+	}
+	return response, nil
+}
+
+type ClusterVariant struct {
+	TestID           string
+	VariantHash      string
+	Failures         []ClusterVariantFailure
+	MinPartitionTime time.Time
+}
+
+type ClusterVariantFailure struct {
+	InvocationID  string
+	NumUnexpected int64
+}
+
+func clusterVariants(ctx context.Context, client *analysis.Client, luciProject, clusterAlgorithm, clusterID string) ([]ClusterVariant, error) {
+	dataset, err := bqutil.DatasetForProject(luciProject)
+	if err != nil {
+		return nil, errors.Annotate(err, "getting dataset").Err()
+	}
+	sql := `
+		WITH invocations AS (
+			SELECT
+				test_id,
+				variant_hash,
+				ingested_invocation_id,
+				COUNT(DISTINCT test_result_id) as num_unexpected,
+				ANY_VALUE(partition_time) as partition_time,
+			FROM clustered_failures
+			WHERE
+				cluster_algorithm = @clusterAlgorithm AND
+				cluster_id = @clusterID
+			GROUP BY 1,2,3
+			LIMIT 10000
+		)
+		SELECT
+			test_id as TestID,
+			variant_hash as VariantHash,
+			ARRAY_AGG(struct(ingested_invocation_id as InvocationID, num_unexpected as NumUnexpected) ORDER BY partition_time DESC) AS Failures,
+			MIN(partition_time) as MinPartitionTime,
+		FROM
+			invocations
+		GROUP BY
+			1,2
+		ORDER BY ARRAY_LENGTH(Failures) DESC
+		LIMIT 20
+	`
+
+	q := client.Client.Query(sql)
+	q.DefaultDatasetID = dataset
+	q.Parameters = append(q.Parameters, bigquery.QueryParameter{
+		Name:  "clusterAlgorithm",
+		Value: clusterAlgorithm,
+	}, bigquery.QueryParameter{
+		Name:  "clusterID",
+		Value: clusterID,
+	})
+
+	job, err := q.Run(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "querying cluster failures").Err()
+	}
+	it, err := job.Read(ctx)
+	if err != nil {
+		return nil, handleJobReadError(err)
+	}
+	failures := []ClusterVariant{}
+	for {
+		row := ClusterVariant{}
+		err := it.Next(&row)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, errors.Annotate(err, "obtain next cluster failure row").Err()
+		}
+		failures = append(failures, row)
+	}
+	return failures, nil
+}
+
+func handleJobReadError(err error) error {
+	switch e := err.(type) {
+	case *googleapi.Error:
+		if e.Code == 404 {
+			return analysis.ProjectNotExistsErr
+		}
+	}
+	return errors.Annotate(err, "obtain result iterator").Err()
+}
+
+func (r Result) toCommit() *pb.TransitionPointCommit {
+	return &pb.TransitionPointCommit{
+		CommitPosition:         *r.CommitPosition,
+		PValue:                 r.P,
+		NumExpected:            int32(r.NumExpected),
+		NumUnexpected:          int32(r.NumUnexpected),
+		NumUnexpectedInCluster: int32(r.NumUnexpectedInCluster),
+	}
+}
+
+func calculate(results1, results2 []Result) (float64, error) {
+	floats1 := make([]float64, len(results1))
+	floats2 := make([]float64, len(results2))
+	for _, b := range results1 {
+		if b.NumUnexpectedInCluster > 0 {
+			floats1 = append(floats1, 1.0)
+		} else {
+			floats1 = append(floats1, -1.0)
+		}
+	}
+	for _, b := range results2 {
+		if b.NumUnexpectedInCluster > 0 {
+			floats2 = append(floats2, 1.0)
+		} else {
+			floats2 = append(floats2, -1.0)
+		}
+	}
+	mwuResult, err := stats.MannWhitneyUTest(floats1, floats2, stats.LocationDiffers)
+	if err == stats.ErrSamplesEqual {
+		// This is a common case (eg all passes, all failures) and is fine to ignore.  P-Value of
+		// 1 as it is definitely not a transition point.
+		return 1, nil
+	} else if err != nil {
+		return 1, err
+	}
+	return mwuResult.P, nil
+}
+
+func validateTransisitionPointsRequest(tr *pb.TransitionPointsRequest) error {
+	if tr.Project == "" {
+		return invalidArgumentError(fmt.Errorf("TransitionPointsRequest: project must not be empty"))
+	}
+	if tr.ClusterAlgorithm == "" {
+		return invalidArgumentError(fmt.Errorf("TransitionPointsRequest: cluster_algorithm must not be empty"))
+	}
+	if tr.ClusterId == "" {
+		return invalidArgumentError(fmt.Errorf("TransitionPointsRequest: cluster_id must not be empty"))
+	}
+	if tr.PValueThreshold <= 0 || tr.PValueThreshold > 0.1 {
+		return invalidArgumentError(fmt.Errorf("TransitionPointsRequest: p_value_threshold must be in the range (0, 0.1]"))
+	}
+	return nil
 }
 
 // Cluster clusters a list of test failures. See proto definition for more.

@@ -163,7 +163,7 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 		LIMIT 1000
 	`
 
-	q := c.client.Query(sql)
+	q := c.Client.Query(sql)
 	q.DefaultDatasetID = dataset
 	q.Parameters = toBigQueryParameters(parameters)
 	q.Parameters = append(q.Parameters, bigquery.QueryParameter{
