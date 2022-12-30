@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bd01b59_2c8ba0d8",
+        "filename": "resultdb/internal/services/globalmetrics/metrics.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2022-12-30T07:05:44Z",
+      "side": 1,
+      "message": "I had a chat with SRE about this. Apparently we should be concerned about cardinality of metric fields, and less about the target fields. So this is fine.",
+      "parentUuid": "3813af38_8754edea",
+      "revId": "d56e2b457b29672ceb437990add146ef794b9b80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "709245a2_06b72dc5",
