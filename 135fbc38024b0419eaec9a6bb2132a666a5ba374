@@ -118,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac5acb1_a8470fdf",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T03:50:35Z",
+      "side": 1,
+      "message": "(Aside: since I wrote this, I spoke to SRE, and they clarified the cardinality limit does not cover schema fields, only metric fields, so we are okay anyway. Sorry for the incorrect comment.)",
+      "parentUuid": "376c5b20_3cad0084",
+      "revId": "135fbc38024b0419eaec9a6bb2132a666a5ba374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bc55071_f622a8cf",
