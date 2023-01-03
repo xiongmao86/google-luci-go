@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a926b08_4289301d",
+        "filename": "bisection/pubsub/buildbucket.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-03T01:47:14Z",
+      "side": 1,
+      "message": "nit: would it be worth defining an `OutcomeType` type to use instead, so the different values are encapsulated?",
+      "range": {
+        "startLine": 96,
+        "startChar": 43,
+        "endLine": 96,
+        "endChar": 57
+      },
+      "revId": "ccde8935ad68a271cfe925aa2429f2bae20d86e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
