@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07832876_2294a7c4",
+        "filename": "bisection/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-03T03:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bab4b0cb_844b749b",
+      "range": {
+        "startLine": 192,
+        "startChar": 24,
+        "endLine": 192,
+        "endChar": 49
+      },
+      "revId": "135fbc38024b0419eaec9a6bb2132a666a5ba374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f7391f4_70f91b3b",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f4f323_610ad06e",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-03T03:42:12Z",
+      "side": 1,
+      "message": "Yes, it\u0027s covered by TODO",
+      "parentUuid": "1f7391f4_70f91b3b",
+      "revId": "135fbc38024b0419eaec9a6bb2132a666a5ba374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22970484_544dd3a3",
@@ -54,6 +96,24 @@
       "writtenOn": "2022-12-29T00:20:47Z",
       "side": 1,
       "message": "cardinality: will the product of project, status and platform exceed 250?\n(total cardinality limit is 5000, but a factor of ~20 usually is needed because hostname is part of the metric definition, and different appengine instances will report the metrics)",
+      "revId": "135fbc38024b0419eaec9a6bb2132a666a5ba374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "376c5b20_3cad0084",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-03T03:42:12Z",
+      "side": 1,
+      "message": "No, I don\u0027t think the number of combinations will exceed 250.\n\nCurrently we only support chromium, and there are only a few values for status and platform.",
+      "parentUuid": "22970484_544dd3a3",
       "revId": "135fbc38024b0419eaec9a6bb2132a666a5ba374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd5c181_1e2814cd",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-03T03:42:12Z",
+      "side": 1,
+      "message": "I changed it to `retrieveRunningAnalyses`",
+      "parentUuid": "7bc55071_f622a8cf",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 23
+      },
+      "revId": "135fbc38024b0419eaec9a6bb2132a666a5ba374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57bc4b36_ea7dc83f",
@@ -98,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54a54ec_b3ce8824",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-03T03:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57bc4b36_ea7dc83f",
+      "revId": "135fbc38024b0419eaec9a6bb2132a666a5ba374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e085d5a_0251f0bb",
@@ -111,6 +213,24 @@
       "writtenOn": "2022-12-29T00:20:47Z",
       "side": 1,
       "message": "You can make your tests assert counter values.\n\nAugment ctx:\nctx, _ \u003d tsmon.WithDummyInMemory(ctx)\n\nCheck gauge value:\nSo(myGuage.Get(ctx, \"chromium\"), ShouldEqual, 2)",
+      "revId": "135fbc38024b0419eaec9a6bb2132a666a5ba374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4dbefbf_44ab644b",
+        "filename": "bisection/metrics/metrics_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-03T03:42:12Z",
+      "side": 1,
+      "message": "Thank you. Updated the test.",
+      "parentUuid": "2e085d5a_0251f0bb",
       "revId": "135fbc38024b0419eaec9a6bb2132a666a5ba374",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
