@@ -1248,6 +1248,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0d2de9_84eb36e8",
+        "filename": "analysis/internal/bugs/updater/updater_monorail_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 918,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "Thanks, I missed that.",
+      "parentUuid": "9fc7d55c_93ff3c7f",
+      "revId": "9c7ccd9adab790ba82763d8f3fdb47634ab2a39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a6f80ee7_f5e9fa8f",

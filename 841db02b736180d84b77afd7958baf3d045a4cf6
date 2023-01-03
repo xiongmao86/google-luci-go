@@ -1,0 +1,427 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97ece158_f96d1839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "Mostly just a few mechanical style things to fix up.",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9277b0_1a2c5430",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "Can we rename the types as follows:\nClientWrapperInteface -\u003e Client\nClientWrapper -\u003e RPCClient\nFakeIssueTrackerClient -\u003e FakeClient\n\nWith NewClientWrapper renamed to NewRPCClient, and NewFakeIssueTrackerClient renamed to NewFakeClient?\n\nIn other contexts (e.g. monorail, buildbucket, ResultDB) where we have types that wrap the RPC client provided by the services, we have called the type \"Client\" but in this case it seems more appropriate to reserve that name for the interface and call the concrete implementation RPCClient.",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69646c3a_886732dc",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "being slightly pedantic here, but the wrapping is technically done by one of the concrete implementations, not the interface. Maybe change to (after renaming):\n\"Client represents the interface needed by the bug manager to manipulate issues in Google Issue Tracker.\"",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5df4ec6_b8c829c7",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "Can we move this definition (and the two associated iterator interfaces) to point of use, i.e. manager.go?",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85ab6ca_35fc51b5",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "This seems unnecessarily complex, what about returning IssueUpdateIteratorInterface here and deleting the delegate?",
+      "range": {
+        "startLine": 41,
+        "startChar": 82,
+        "endLine": 41,
+        "endChar": 109
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "688d05a2_c8f6f34f",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "Ditto. Return IssueCommentIteratorInterface and delete the delegate?",
+      "range": {
+        "startLine": 46,
+        "startChar": 84,
+        "endLine": 46,
+        "endChar": 112
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1135f559_65c7e506",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "rename to IssueCommentIterator, dropping \u0027Interface\u0027",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa519ec3_df9a3d38",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "rename to IssueUpdateIterator, dropping \u0027Interface\u0027",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 33
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1c6ba9_f18890e1",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "nit: rename to method NewFakeClient, type to FakeClient.\n\nbuganizer.FakeIssueTrackerClient leads to (effective) repetition of the type (IssueTracker and Buganizer)\n\ngo/go-style/decisions#repetition",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 30
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cac12028_4bdfd1ff",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "go/go-style/decisions#error-strings (do not capitalise or include trailing punctuation in errors)",
+      "range": {
+        "startLine": 79,
+        "startChar": 26,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0851358_b66304bf",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "go/go-style/decisions#error-strings (do not capitalise errors)",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64edfd1f_3fdca43b",
+        "filename": "analysis/internal/bugs/buganizer/manager_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "Rather than add this if-statement, which weakens this assertion, \nand call this from the \"If issue does not exist, does nothing\" test,\nsuggest removing this if-statement and asserting\nSo(fakeStore.Issues, ShouldBeNil) in the \"If issue does not exist, does nothing\" test instead.",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9519b89_590f4991",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "change to \u0027time-descending\u0027?\n(specifying ordering without specifying the value that is ordered is not very meaningful)",
+      "range": {
+        "startLine": 322,
+        "startChar": 64,
+        "endLine": 322,
+        "endChar": 68
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dbbbb5f_dea3c098",
+        "filename": "analysis/internal/bugs/updater/cron.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "It is unclear to me in what circumstances a fake store would be useful, as the issues are not persisted.\n\n- Any bug that is filed would immediately be found to not exist in subsequent bug-filing passes.\n- The issue IDs that are assigned would always be the same, which will cause DB key constraint violations.\n\nSuggestion: make this a boolean (enabled/disabled) switch. Alternatively, have the flag specify the issuetracker c2p endpoint, with buganizer integration only enabled if it is specified.",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9a1fec_120c3471",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "nit: lowercase \u0027either\u0027, remove full stop.\ngo/go-style/decisions#error-strings",
+      "range": {
+        "startLine": 195,
+        "startChar": 14,
+        "endLine": 195,
+        "endChar": 20
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5695430_7dae55fb",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "remove full stop\ngo/go-style/decisions#error-strings",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a50b549b_36f9c5d6",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "remove full stop\ngo/go-style/decisions#error-strings",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44f7aacf_678af545",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "nit: missing defer ctx.Exit() ?",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e812bb_c550b4da",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "nit: one too many \u0027]\u0027",
+      "range": {
+        "startLine": 270,
+        "startChar": 16,
+        "endLine": 270,
+        "endChar": 17
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bebe682_60557702",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "This exit should not be here, nor the two below, and there is one missing in the outer loop.\n\nCan you carefully review the ctx.Enter() and ctx.Exit() calls here and ensure they are matched exactly 1:1 in all possible code paths?",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e35ee9d_537b0d91",
+        "filename": "analysis/internal/config/validate_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:33:58Z",
+      "side": 1,
+      "message": "there should be no leading capital or full stop.\ngo/go-style/decisions#error-strings",
+      "range": {
+        "startLine": 156,
+        "startChar": 36,
+        "endLine": 156,
+        "endChar": 37
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
