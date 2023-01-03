@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb0e83e_a0512094",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d9277b0_1a2c5430",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69646c3a_886732dc",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-01-03T02:33:58Z",
       "side": 1,
       "message": "being slightly pedantic here, but the wrapping is technically done by one of the concrete implementations, not the interface. Maybe change to (after renaming):\n\"Client represents the interface needed by the bug manager to manipulate issues in Google Issue Tracker.\"",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81bd3d55_1eddca79",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69646c3a_886732dc",
       "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3006a78_81506e66",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5df4ec6_b8c829c7",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d85ab6ca_35fc51b5",
@@ -82,6 +136,30 @@
       "writtenOn": "2023-01-03T02:33:58Z",
       "side": 1,
       "message": "This seems unnecessarily complex, what about returning IssueUpdateIteratorInterface here and deleting the delegate?",
+      "range": {
+        "startLine": 41,
+        "startChar": 82,
+        "endLine": 41,
+        "endChar": 109
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc51c212_2f4c73de",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "What do you mean by delete the delegate? I still need to write the concrete delegate implementation.",
+      "parentUuid": "d85ab6ca_35fc51b5",
       "range": {
         "startLine": 41,
         "startChar": 82,
@@ -115,6 +193,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "581d6c2f_6951d9c9",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "688d05a2_c8f6f34f",
+      "range": {
+        "startLine": 46,
+        "startChar": 84,
+        "endLine": 46,
+        "endChar": 112
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1135f559_65c7e506",
@@ -128,6 +230,30 @@
       "writtenOn": "2023-01-03T02:33:58Z",
       "side": 1,
       "message": "rename to IssueCommentIterator, dropping \u0027Interface\u0027",
+      "range": {
+        "startLine": 50,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 34
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5b32a3_067a1d78",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1135f559_65c7e506",
       "range": {
         "startLine": 50,
         "startChar": 5,
@@ -161,6 +287,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2253ee3f_709e5502",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa519ec3_df9a3d38",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 33
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df1c6ba9_f18890e1",
@@ -174,6 +324,30 @@
       "writtenOn": "2023-01-03T02:33:58Z",
       "side": 1,
       "message": "nit: rename to method NewFakeClient, type to FakeClient.\n\nbuganizer.FakeIssueTrackerClient leads to (effective) repetition of the type (IssueTracker and Buganizer)\n\ngo/go-style/decisions#repetition",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 30
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80162ef9_6f227c7d",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df1c6ba9_f18890e1",
       "range": {
         "startLine": 35,
         "startChar": 5,
@@ -207,6 +381,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0422b4_085159ee",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cac12028_4bdfd1ff",
+      "range": {
+        "startLine": 79,
+        "startChar": 26,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0851358_b66304bf",
@@ -220,6 +418,30 @@
       "writtenOn": "2023-01-03T02:33:58Z",
       "side": 1,
       "message": "go/go-style/decisions#error-strings (do not capitalise errors)",
+      "range": {
+        "startLine": 97,
+        "startChar": 39,
+        "endLine": 97,
+        "endChar": 40
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e2fc88_7cc77d91",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0851358_b66304bf",
       "range": {
         "startLine": 97,
         "startChar": 39,
@@ -265,6 +487,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a8e95ba_dbdcb935",
+        "filename": "analysis/internal/bugs/buganizer/manager_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a73a48d_ae763e8d",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9519b89_590f4991",
@@ -278,6 +518,30 @@
       "writtenOn": "2023-01-03T02:33:58Z",
       "side": 1,
       "message": "change to \u0027time-descending\u0027?\n(specifying ordering without specifying the value that is ordered is not very meaningful)",
+      "range": {
+        "startLine": 322,
+        "startChar": 64,
+        "endLine": 322,
+        "endChar": 68
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "471c201d_6010e44e",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9519b89_590f4991",
       "range": {
         "startLine": 322,
         "startChar": 64,
@@ -307,6 +571,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1df44f3c_aaa3b2c2",
+        "filename": "analysis/internal/bugs/updater/cron.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "The issue tracker C2P modification will be added in a follow up CL.",
+      "parentUuid": "6dbbbb5f_dea3c098",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce9a1fec_120c3471",
         "filename": "analysis/internal/config/validate.go",
         "patchSetId": 13
@@ -318,6 +600,30 @@
       "writtenOn": "2023-01-03T02:33:58Z",
       "side": 1,
       "message": "nit: lowercase \u0027either\u0027, remove full stop.\ngo/go-style/decisions#error-strings",
+      "range": {
+        "startLine": 195,
+        "startChar": 14,
+        "endLine": 195,
+        "endChar": 20
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21b915c0_0ca8c748",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce9a1fec_120c3471",
       "range": {
         "startLine": 195,
         "startChar": 14,
@@ -345,6 +651,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d98cd8f9_1f44e8f1",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5695430_7dae55fb",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a50b549b_36f9c5d6",
@@ -362,6 +686,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfbdd86b_0be034a4",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a50b549b_36f9c5d6",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44f7aacf_678af545",
@@ -375,6 +717,24 @@
       "writtenOn": "2023-01-03T02:33:58Z",
       "side": 1,
       "message": "nit: missing defer ctx.Exit() ?",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4424c9_6ac0fce0",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44f7aacf_678af545",
       "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -402,6 +762,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29b22fe_c0817631",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e812bb_c550b4da",
+      "range": {
+        "startLine": 270,
+        "startChar": 16,
+        "endLine": 270,
+        "endChar": 17
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bebe682_60557702",
@@ -419,6 +803,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af559f4_a997524f",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bebe682_60557702",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e35ee9d_537b0d91",
@@ -432,6 +834,30 @@
       "writtenOn": "2023-01-03T02:33:58Z",
       "side": 1,
       "message": "there should be no leading capital or full stop.\ngo/go-style/decisions#error-strings",
+      "range": {
+        "startLine": 156,
+        "startChar": 36,
+        "endLine": 156,
+        "endChar": 37
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f85517a_0f33333e",
+        "filename": "analysis/internal/config/validate_test.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T04:07:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e35ee9d_537b0d91",
       "range": {
         "startLine": 156,
         "startChar": 36,
