@@ -18,9 +18,13 @@ package metrics
 import (
 	"context"
 	"fmt"
+	"strings"
+	"time"
 
 	"go.chromium.org/luci/bisection/model"
 	"go.chromium.org/luci/bisection/util/datastoreutil"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/tsmon"
@@ -138,7 +142,103 @@ func retrieveRunningAnalyses(c context.Context) (map[string]int, error) {
 }
 
 func collectMetricsForRunningReruns(c context.Context) error {
-	// TODO (nqmtuan): Implement metrics for running reruns
+	// Query all in-progress single reruns in the last 7 days.
+	// We set the limit to 7 days because there maybe cases that for some reasons
+	// (e.g. crashes) that a rerun status may not be updated.
+	// Any reruns more than 7 days are surely canceled by buildbucket, so it is
+	// safe to exclude them.
+	cutoffTime := clock.Now(c).Add(-time.Hour * 7 * 24)
+	q := datastore.NewQuery("SingleRerun").Eq("Status", pb.RerunStatus_RERUN_STATUS_IN_PROGRESS).Gt("create_time", cutoffTime)
+	reruns := []*model.SingleRerun{}
+	err := datastore.GetAll(c, q, &reruns)
+	if err != nil {
+		return errors.Annotate(err, "couldn't get running reruns").Err()
+	}
+
+	// Get the metrics for rerun count and rerun age
+	// Maps where each key is one project-status-platform combination
+	rerunCountMap := map[string]int64{}
+	rerunAgeMap := map[string]*distribution.Distribution{}
+	for _, rerun := range reruns {
+		proj, err := projectForRerun(c, rerun)
+		if err != nil {
+			return errors.Annotate(err, "projectForRerun %d", rerun.Id).Err()
+		}
+
+		rerunBuild := &model.CompileRerunBuild{
+			Id: rerun.RerunBuild.IntID(),
+		}
+		err = datastore.Get(c, rerunBuild)
+		if err != nil {
+			return errors.Annotate(err, "couldn't get rerun build %d", rerun.RerunBuild.IntID()).Err()
+		}
+
+		// TODO (nqmtuan): Populate the platform information for rerun in datastore,
+		// so we can send the real one to tsmon.
+		key := ""
+		if rerunBuild.Status == buildbucketpb.Status_STATUS_UNSPECIFIED || rerunBuild.Status == buildbucketpb.Status_SCHEDULED {
+			key = toMapKey(proj, "pending", "")
+		}
+		if rerunBuild.Status == buildbucketpb.Status_STARTED {
+			key = toMapKey(proj, "running", "")
+		}
+		if key != "" {
+			rerunCountMap[key] = rerunCountMap[key] + 1
+			if _, ok := rerunAgeMap[key]; !ok {
+				rerunAgeMap[key] = distribution.New(rerunAgeMetric.Bucketer())
+			}
+			rerunAgeMap[key].Add(rerunAgeInSeconds(c, rerun))
+		}
+	}
+
+	// Send metrics to tsmon
+	for k, count := range rerunCountMap {
+		proj, status, platform, err := fromMapKey(k)
+		if err != nil {
+			return err
+		}
+		runningRerunGauge.Set(c, count, proj, status, platform)
+	}
+
+	for k, dist := range rerunAgeMap {
+		proj, status, platform, err := fromMapKey(k)
+		if err != nil {
+			return err
+		}
+		rerunAgeMetric.Set(c, dist, proj, status, platform)
+	}
+
 	return nil
 }
 
+func projectForRerun(c context.Context, rerun *model.SingleRerun) (string, error) {
+	cfa, err := datastoreutil.GetCompileFailureAnalysis(c, rerun.Analysis.IntID())
+	if err != nil {
+		return "", err
+	}
+	build, err := datastoreutil.GetBuild(c, cfa.CompileFailure.Parent().IntID())
+	if err != nil {
+		return "", errors.Annotate(err, "getting build for analysis %d", cfa.Id).Err()
+	}
+	if build == nil {
+		return "", fmt.Errorf("getting build for analysis %d", cfa.Id)
+	}
+	return build.Project, nil
+}
+
+func rerunAgeInSeconds(c context.Context, rerun *model.SingleRerun) float64 {
+	dur := clock.Now(c).Sub(rerun.CreateTime)
+	return dur.Seconds()
+}
+
+func toMapKey(proj string, status string, platform string) string {
+	return fmt.Sprintf("%s__%s__%s", proj, status, platform)
+}
+
+func fromMapKey(key string) (string, string, string, error) {
+	chunks := strings.Split(key, "__")
+	if len(chunks) != 3 {
+		return "", "", "", fmt.Errorf("fromMapKey %s", key)
+	}
+	return chunks[0], chunks[1], chunks[2], nil
+}
