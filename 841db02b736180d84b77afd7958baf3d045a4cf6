@@ -172,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6423bd26_a8a76c10",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T23:06:50Z",
+      "side": 1,
+      "message": "It seems to me that the Delegate just forwards the call to an implementation of an interface. Can we delete it wherever it is used, and simply return whatever it was forwarding to instead?",
+      "parentUuid": "fc51c212_2f4c73de",
+      "range": {
+        "startLine": 41,
+        "startChar": 82,
+        "endLine": 41,
+        "endChar": 109
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "688d05a2_c8f6f34f",
         "filename": "analysis/internal/bugs/buganizer/client.go",
         "patchSetId": 13
@@ -587,6 +611,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d82f239_0e8dcf67",
+        "filename": "analysis/internal/bugs/updater/cron.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T23:06:50Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "1df44f3c_aaa3b2c2",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce9a1fec_120c3471",
@@ -817,6 +859,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "7bebe682_60557702",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "490a2bda_a354846e",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T23:06:50Z",
+      "side": 1,
+      "message": "This is still a problem.\n\nThis ctx.Exit() on line 279 (on patchset 14) is still not matched with a ctx.Enter(...).",
+      "parentUuid": "5af559f4_a997524f",
       "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

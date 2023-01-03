@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c956cc22_867d11bb",
+        "filename": "analysis/internal/bugs/buganizer/manager_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 466,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T23:06:50Z",
+      "side": 1,
+      "message": "Check the error returned by this is nil (and response is empty?).\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#handle-errors",
+      "revId": "405c0e049d823e4ce6c2ca66484a0fa6ff2a7b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f72a62_f7aa9852",
+        "filename": "analysis/internal/bugs/buganizer/module.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T23:06:50Z",
+      "side": 1,
+      "message": "nit: Delete?",
+      "revId": "405c0e049d823e4ce6c2ca66484a0fa6ff2a7b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3feac6e_e0a60e41",
+        "filename": "analysis/internal/bugs/buganizer/module.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T23:06:50Z",
+      "side": 1,
+      "message": "Please use MixedCaps, not Snake_Case for constants.\n\ngo.dev/doc/effective_go#mixed-caps\ngo/go-style/decisions#constant-names",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 13
+      },
+      "revId": "405c0e049d823e4ce6c2ca66484a0fa6ff2a7b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c77ba88a_126531e0",
+        "filename": "analysis/internal/bugs/updater/cron.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T23:06:50Z",
+      "side": 1,
+      "message": "small nit/FYI: curly braces not required in case statements",
+      "revId": "405c0e049d823e4ce6c2ca66484a0fa6ff2a7b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3acf4e77_007ebe8b",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T23:06:50Z",
+      "side": 1,
+      "message": "ctx.Enter() / ctx.Exit() is used to maintain the path of the protocol buffer field we are validating.\n\npriority_mappings[i].priority is a non-repeated field, so we cannot index further inside it (i.e. by [j]). If you want to mention the other index that validation failed with respect to, maybe include it in the error message (in ctx.Errorf?)\n\nSuggested action: delete this ctx.Enter() alongside the corresponding Exit() on line 282.",
+      "revId": "405c0e049d823e4ce6c2ca66484a0fa6ff2a7b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
