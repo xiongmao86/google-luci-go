@@ -16,6 +16,46 @@
       "message": "Not sure who else to add for reviews on this work. Feel free to suggest others.",
       "revId": "a1c6a22275052fb64b8862a128ffd941ffd48d09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08800719_b65a28a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-03T21:56:32Z",
+      "side": 1,
+      "message": "lgtm w/ a nit",
+      "revId": "a1c6a22275052fb64b8862a128ffd941ffd48d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56a704f_3c4f7e83",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-03T21:56:32Z",
+      "side": 1,
+      "message": "nit: remove this trailing space.",
+      "range": {
+        "startLine": 240,
+        "startChar": 49,
+        "endLine": 240,
+        "endChar": 50
+      },
+      "revId": "a1c6a22275052fb64b8862a128ffd941ffd48d09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
