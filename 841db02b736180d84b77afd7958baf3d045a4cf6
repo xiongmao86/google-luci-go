@@ -629,6 +629,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "645df991_2ee90e79",
+        "filename": "analysis/internal/bugs/updater/cron.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-03T23:20:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1df44f3c_aaa3b2c2",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce9a1fec_120c3471",
