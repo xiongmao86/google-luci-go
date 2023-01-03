@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b97dac1a_6c9b95fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-03T02:40:07Z",
+      "side": 1,
+      "message": "You may already be aware, but you will need to include these permissions in some roles in order to allow people to grant them:\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/auth_service/realms/permissions.py;l\u003d146?q\u003dresultdb.testExonerations.list\u0026type\u003dcs",
+      "revId": "f6c3cbb6923253093e07fe63d81f583f9fc749a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
