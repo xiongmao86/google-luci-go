@@ -57,6 +57,8 @@ func StartCancel(ctx context.Context, bID int64, summary string) (*model.Build, 
 		now := timestamppb.New(clock.Now(ctx).UTC())
 		bld.Proto.CancelTime = now
 		bld.Proto.UpdateTime = now
+		bld.Proto.CancellationMarkdown = summary
+		// TODO(https://crbug.com/1304964) remove this once milo changes are done
 		bld.Proto.SummaryMarkdown = summary
 		canceledBy := "buildbucket"
 		if auth.CurrentIdentity(ctx) != identity.AnonymousIdentity {

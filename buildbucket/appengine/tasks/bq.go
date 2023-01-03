@@ -17,6 +17,7 @@ package tasks
 import (
 	"context"
 	"strconv"
+	"strings"
 	"time"
 
 	"cloud.google.com/go/bigquery"
@@ -69,6 +70,19 @@ func ExportBuild(ctx context.Context, buildID int64) error {
 		}
 	}
 
+	if len(p.CancellationMarkdown) > 0 {
+		if len(p.SummaryMarkdown) > 0 {
+			combinedSummaryMarkdown := []string{
+				p.SummaryMarkdown,
+				p.CancellationMarkdown,
+			}
+
+			p.SummaryMarkdown = strings.Join(combinedSummaryMarkdown, "\n")
+		} else {
+			p.SummaryMarkdown = p.CancellationMarkdown
+		}
+	}
+
 	// Check if the cleaned Build too large.
 	pj, err := protojson.Marshal(p)
 	if err != nil {
@@ -91,7 +105,6 @@ func ExportBuild(ctx context.Context, buildID int64) error {
 			},
 		}
 	}
-
 	// Set timeout to avoid a hanging call.
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Minute)
 	defer cancel()
