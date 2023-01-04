@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb773647_043670f0",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-04T03:18:44Z",
+      "side": 1,
+      "message": "FYI: You can also use structs as keys into maps. Like so:\n```\ntype key struct {\n   project string\n   status string\n   platform string\n}\nsomeMap :\u003d map[key]int64{}\n```\n\nThis avoids the need for a serialisation + deserialisation method for your keys.",
+      "range": {
+        "startLine": 160,
+        "startChar": 22,
+        "endLine": 160,
+        "endChar": 28
+      },
+      "revId": "3bfa2117d301f8780781556086e050a4fccac16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23b1d0a7_2a267018",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-04T03:18:44Z",
+      "side": 1,
+      "message": "build for analysis %d does not exist?",
+      "range": {
+        "startLine": 224,
+        "startChar": 25,
+        "endLine": 224,
+        "endChar": 32
+      },
+      "revId": "3bfa2117d301f8780781556086e050a4fccac16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
