@@ -237,7 +237,7 @@ message Build {
   // BigQuery: excluded from rows.
   string summary_markdown = 20 [ (buildbucket.v2.create_build_field_option).field_behavior = OUTPUT_ONLY ];
 
-  // Markdown reasoning for cancelling the build.
+  // Markdown reasoning for cancelling the build. 
   // Human readable and should be following https://spec.commonmark.org/0.28/.
   string cancellation_markdown = 33 [ (buildbucket.v2.create_build_field_option).field_behavior = OUTPUT_ONLY ];
 
