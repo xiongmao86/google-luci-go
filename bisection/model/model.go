@@ -55,6 +55,15 @@ const (
 	SuspectType_NthSection SuspectType = "NthSection"
 )
 
+type Platform string
+
+const (
+	Platform_Unspecified Platform = "unspecified"
+	Platform_Windows     Platform = "win"
+	Platform_Mac         Platform = "mac"
+	Platform_Linux       Platform = "linux"
+)
+
 // LuciBuild represents one LUCI build
 type LuciBuild struct {
 	BuildId     int64  `gae:"build_id"`
@@ -77,6 +86,8 @@ type LuciFailedBuild struct {
 	FailureType string `gae:"failure_type"`
 	// Failure type for the build
 	BuildFailureType gofinditpb.BuildFailureType `gae:"build_failure_type"`
+	// The platform of the failure
+	Platform Platform `gae:"platform"`
 }
 
 // CompileFailure represents a compile failure in one or more targets.
