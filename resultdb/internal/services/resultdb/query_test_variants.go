@@ -20,6 +20,8 @@ import (
 
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/tsmon/metric"
+	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/invocations/graph"
@@ -29,6 +31,17 @@ import (
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/resultdb/rdbperms"
 	"go.chromium.org/luci/server/span"
+)
+
+var (
+	// queryTestVariants tracks the number of invocations provided in the request
+	// to QueryTestVariants
+	queryTestVariants = metric.NewCounter(
+		"resultdb/rpc/query_test_variants",
+		"The number of calls to QueryTestVariants",
+		nil,
+		field.Int("invocations_count"),
+	)
 )
 
 // QueryTestVariants implements pb.ResultDBServer.
@@ -44,6 +57,9 @@ func (s *resultDBServer) QueryTestVariants(ctx context.Context, in *pb.QueryTest
 	if err != nil {
 		return nil, appstatus.BadRequest(err)
 	}
+
+	// Query is valid - increment the queryTestVariants metric
+	queryTestVariants.Add(ctx, 1, len(in.Invocations))
 
 	// Open a transaction.
 	ctx, cancel := span.ReadOnlyTransaction(ctx)
