@@ -15,14 +15,20 @@
 package model
 
 import (
+	"archive/tar"
+	"compress/gzip"
 	"context"
 	"fmt"
+	"io"
+	"io/ioutil"
+	"regexp"
 	"sort"
 	"strings"
 	"time"
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 )
 
@@ -77,6 +83,8 @@ type GroupImporterConfig struct {
 	ModifiedTS time.Time `gae:"modified_ts"`
 }
 
+const GroupNameRE = `([a-z\-]+/)?[0-9a-z_\-\.@]{1,100}$`
+
 // GetGroupImporterConfig fetches the GroupImporterConfig entity from the datastore.
 //
 //	Returns GroupImporterConfig entity if present.
@@ -96,6 +104,44 @@ func GetGroupImporterConfig(ctx context.Context) (*GroupImporterConfig, error) {
 	default:
 		return nil, errors.Annotate(err, "error getting GroupImporterConfig").Err()
 	}
+}
+
+func loadTarball(ctx context.Context, content io.Reader, domain string, systems, groups []string) (map[string]map[string][]identity.Identity, error) {
+	// map looks like: K: system, V: { K: groupName, V: []identities }
+	bundles := make(map[string]map[string][]identity.Identity)
+	entries, err := extractTarArchive(content)
+	if err != nil {
+		return nil, err
+	}
+	re, err := regexp.Compile(`([a-z\-]+/)?[0-9a-z_\-\.@]{1,100}$`)
+	if err != nil {
+		return nil, err
+	}
+
+	for filename, fileobj := range entries {
+		chunks := strings.Split(filename, "/")
+		if len(chunks) != 2 || !re.Match([]byte(chunks[1])) {
+			logging.Warningf(ctx, "Skipping file %s, not a valid name", filename)
+			continue
+		}
+		if groups != nil && !contains(filename, groups) {
+			continue
+		}
+		system := chunks[0]
+		if !contains(system, systems) {
+			logging.Warningf(ctx, "Skipping file %s, not allowed", filename)
+			continue
+		}
+		identities, err := loadGroupFile(string(fileobj), domain)
+		if err != nil {
+			return nil, err
+		}
+		if _, ok := bundles[system]; !ok {
+			bundles[system] = make(map[string][]identity.Identity)
+		}
+		bundles[system][filename] = identities
+	}
+	return bundles, nil
 }
 
 func loadGroupFile(identities string, domain string) ([]identity.Identity, error) {
@@ -128,4 +174,44 @@ func loadGroupFile(identities string, domain string) ([]identity.Identity, error
 	})
 
 	return membersSorted, nil
+}
+
+func extractTarArchive(r io.Reader) (map[string][]byte, error) {
+	entries := make(map[string][]byte)
+	gzr, err := gzip.NewReader(r)
+	if err != nil {
+		return nil, err
+	}
+
+	tr := tar.NewReader(gzr)
+	for {
+		header, err := tr.Next()
+		if err == io.EOF {
+			break
+		}
+		if err != nil {
+			return nil, err
+		}
+		fileContents, err := ioutil.ReadAll(tr)
+		if err != nil {
+			return nil, err
+		}
+		entries[header.Name] = fileContents
+	}
+
+	if err := gzr.Close(); err != nil {
+		return nil, err
+	}
+	return entries, nil
+}
+
+// TODO(cjacomet): replace with slices.Contains when
+// gae runtime is confirmed 1.18+.
+func contains(key string, search []string) bool {
+	for _, val := range search {
+		if val == key {
+			return true
+		}
+	}
+	return false
 }
