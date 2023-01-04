@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75cf2a94_aa822167",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-04T04:26:53Z",
+      "side": 1,
+      "message": "Thank you. I didn\u0027t know that structs can be used as keys for maps.",
+      "parentUuid": "fb773647_043670f0",
+      "range": {
+        "startLine": 160,
+        "startChar": 22,
+        "endLine": 160,
+        "endChar": 28
+      },
+      "revId": "3bfa2117d301f8780781556086e050a4fccac16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23b1d0a7_2a267018",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-04T03:18:44Z",
       "side": 1,
       "message": "build for analysis %d does not exist?",
+      "range": {
+        "startLine": 224,
+        "startChar": 25,
+        "endLine": 224,
+        "endChar": 32
+      },
+      "revId": "3bfa2117d301f8780781556086e050a4fccac16e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "739de949_c1f71c73",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-04T04:26:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23b1d0a7_2a267018",
       "range": {
         "startLine": 224,
         "startChar": 25,
