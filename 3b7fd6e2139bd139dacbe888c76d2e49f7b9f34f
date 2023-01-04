@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ba9f2e_27dfa558",
+        "filename": "bisection/compilefailuredetection/failure_detection.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-04T23:19:46Z",
+      "side": 1,
+      "message": "Would it be worth potentially adding a `model.PlatformUnknown` for when the `\"os\"` key is provided but did not fall into any of the above cases? Maybe those values could also be logged.",
+      "revId": "3b7fd6e2139bd139dacbe888c76d2e49f7b9f34f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
