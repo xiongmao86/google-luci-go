@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea94778f_6a8f9fa9",
+        "filename": "auth_service/impl/model/importer_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-01-04T20:08:34Z",
+      "side": 1,
+      "message": "Normally I would defer the close but since closing the gzip writer doesn\u0027t write the footer it presented issues and I ended up just flushing and closing them in order like this since it\u0027s in the test file.",
+      "range": {
+        "startLine": 143,
+        "startChar": 1,
+        "endLine": 154,
+        "endChar": 2
+      },
+      "revId": "3e55d31d8bf8bc5ee1d91cd6f18585e12c774efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
