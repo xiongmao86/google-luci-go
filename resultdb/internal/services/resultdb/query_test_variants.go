@@ -33,8 +33,12 @@ import (
 
 // QueryTestVariants implements pb.ResultDBServer.
 func (s *resultDBServer) QueryTestVariants(ctx context.Context, in *pb.QueryTestVariantsRequest) (*pb.QueryTestVariantsResponse, error) {
+	limitedAccess := false
 	if err := permissions.VerifyInvocationsByName(ctx, in.Invocations, rdbperms.PermListTestResults, rdbperms.PermListTestExonerations); err != nil {
-		return nil, err
+		if err := permissions.VerifyInvocationsByName(ctx, in.Invocations, rdbperms.PermListLimitedTestResults, rdbperms.PermListLimitedTestExonerations); err != nil {
+			return nil, err
+		}
+		limitedAccess = true
 	}
 
 	if err := validateQueryTestVariantsRequest(in); err != nil {
@@ -64,6 +68,7 @@ func (s *resultDBServer) QueryTestVariants(ctx context.Context, in *pb.QueryTest
 		ResponseLimitBytes:   testvariants.DefaultResponseLimitBytes,
 		PageToken:            in.PageToken,
 		Mask:                 readMask,
+		ShouldRestrict:       limitedAccess,
 	}
 
 	var tvs []*pb.TestVariant
