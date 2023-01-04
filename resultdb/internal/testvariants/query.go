@@ -107,6 +107,10 @@ type Query struct {
 
 	decompressBuf []byte                 // buffer for decompressing blobs
 	params        map[string]interface{} // query parameters
+
+	// Whether the response should be restricted to SAL1 metadata due to the
+	// caller having limited access permissions.
+	ShouldRestrict bool
 }
 
 // trim is equivalent to q.Mask.Trim with the exception that "test_id",
