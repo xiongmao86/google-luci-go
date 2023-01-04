@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a93929f_ebdcc752",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-04T03:29:29Z",
+      "side": 1,
+      "message": "Hey Patrick, thought I would check if this is in line with what you were thinking for tsmon metrics to track whether the Query* RPCs were being called with multiple invocations. In the current patchset, I\u0027ve added it only for QueryTestVariants in case it wasn\u0027t what you had in mind.",
+      "revId": "4d2ad2280a2a9f1c7e7103cfc3f809f47316160d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
