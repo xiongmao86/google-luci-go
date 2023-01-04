@@ -194,6 +194,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e27f0dec_ce5dbe46",
+        "filename": "analysis/internal/bugs/buganizer/client.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-04T00:17:07Z",
+      "side": 1,
+      "message": "oh yeah you are right, I forgot that go lang doesn\u0027t require direct implementation of the interface.",
+      "parentUuid": "6423bd26_a8a76c10",
+      "range": {
+        "startLine": 41,
+        "startChar": 82,
+        "endLine": 41,
+        "endChar": 109
+      },
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "688d05a2_c8f6f34f",
@@ -895,6 +919,24 @@
       "side": 1,
       "message": "This is still a problem.\n\nThis ctx.Exit() on line 279 (on patchset 14) is still not matched with a ctx.Enter(...).",
       "parentUuid": "5af559f4_a997524f",
+      "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5111e521_837b89ce",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-04T00:17:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "490a2bda_a354846e",
       "revId": "841db02b736180d84b77afd7958baf3d045a4cf6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
