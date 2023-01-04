@@ -104,6 +104,8 @@ type Query struct {
 	PageToken string
 	Mask      *mask.Mask
 	TestIDs   []string
+	// Whether the response should be restricted to SAL1 metadata.
+	ShouldRestrict bool
 
 	decompressBuf []byte                 // buffer for decompressing blobs
 	params        map[string]interface{} // query parameters
