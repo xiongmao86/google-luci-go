@@ -956,6 +956,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "067e05d7_881c3694",
+        "filename": "third_party/google.golang.org/genproto/googleapis/devtools/issuetracker/v1/issuetracker_service.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-05T01:50:03Z",
+      "side": 1,
+      "message": "Oh I have added this to the documentation of the protos about how we check them in, unless you meant how to import them in code? go/luci-analysis-buganizer-protos",
+      "parentUuid": "1ddc5308_b7c70f08",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e087a88c_2365319e",
         "filename": "third_party/google.golang.org/google/devtools/issuetracker/v1/doc.go",
         "patchSetId": 3
@@ -1003,6 +1021,24 @@
       "side": 1,
       "message": "Seems not?",
       "parentUuid": "b36fcac5_70c3967b",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cef2c0e_aca7ed99",
+        "filename": "third_party/google.golang.org/google/devtools/issuetracker/v1/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-05T01:50:03Z",
+      "side": 1,
+      "message": "same as the comment above.",
+      "parentUuid": "cee008bd_61d076ee",
       "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
