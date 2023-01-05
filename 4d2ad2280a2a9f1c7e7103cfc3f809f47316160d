@@ -16,6 +16,40 @@
       "message": "Hey Patrick, thought I would check if this is in line with what you were thinking for tsmon metrics to track whether the Query* RPCs were being called with multiple invocations. In the current patchset, I\u0027ve added it only for QueryTestVariants in case it wasn\u0027t what you had in mind.",
       "revId": "4d2ad2280a2a9f1c7e7103cfc3f809f47316160d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa7e6930_c1797db0",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-05T01:07:27Z",
+      "side": 1,
+      "message": "This is fine, although it may be more efficient to define one metric for all the RPCs, e.g.:\n\n\"resultdb/rpc/query_invocations_count\",\nnil,\nfield.String(\"method\"),\nfield.Int(\"invocation_count\"),",
+      "revId": "4d2ad2280a2a9f1c7e7103cfc3f809f47316160d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddabcbf7_09e1915c",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-05T01:07:27Z",
+      "side": 1,
+      "message": "Can you check the tests for this RPC have a valid tsmon context setup:\n\nctx, _ :\u003d tsmon.WithDummyInMemory(ctx)\n\nIf it isn\u0027t setup, the tests will still pass, but we won\u0027t detect things like the .Add(...) call having an incorrect number/type of parameters.",
+      "revId": "4d2ad2280a2a9f1c7e7103cfc3f809f47316160d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
