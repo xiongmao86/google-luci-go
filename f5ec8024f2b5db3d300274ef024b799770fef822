@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7ecbe13_bbba6e5c",
+        "filename": "bisection/culpritaction/revertculprit/fallbackactions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-05T22:55:31Z",
+      "side": 1,
+      "message": "If the datastore transaction fails, the metric won\u0027t be updated, right? This could be moved up to line 82. Similar comment with the other culprit actions.",
+      "revId": "f5ec8024f2b5db3d300274ef024b799770fef822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "973e63d3_d603ebf3",
         "filename": "bisection/culpritaction/revertculprit/metrics.go",
         "patchSetId": 1
