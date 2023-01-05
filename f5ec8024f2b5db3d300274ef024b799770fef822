@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45f44193_0b0fdc4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-05T22:54:56Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "f5ec8024f2b5db3d300274ef024b799770fef822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "973e63d3_d603ebf3",
+        "filename": "bisection/culpritaction/revertculprit/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-05T22:54:56Z",
+      "side": 1,
+      "message": "optional: You can omit the type of the constant for subsequent constants as it will be inferred to be the same as the previous constant, e.g.\n\n```\nActionTypeCreateRevert ActionType \u003d \"create_revert\"\nActionTypeSubmitRevert \u003d \"submit_revert\"\n...\n```\n\nThis can reduce clutter slightly.",
+      "range": {
+        "startLine": 48,
+        "startChar": 24,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "f5ec8024f2b5db3d300274ef024b799770fef822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48ad7943_0f0f107b",
+        "filename": "bisection/culpritaction/revertculprit/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-05T22:54:56Z",
+      "side": 1,
+      "message": "It would be cleaner to have this method take an ActionType and do the string conversion in here rather than in the caller",
+      "range": {
+        "startLine": 55,
+        "startChar": 106,
+        "endLine": 55,
+        "endChar": 112
+      },
+      "revId": "f5ec8024f2b5db3d300274ef024b799770fef822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f5e5238_b2a4ba6c",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-05T22:54:56Z",
+      "side": 1,
+      "message": "Perhaps it would be cleaner to lift this up to around line 60, so it does not have to be repeated for each test case?",
+      "revId": "f5ec8024f2b5db3d300274ef024b799770fef822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82f972f6_ed5f5e5d",
+        "filename": "bisection/util/testutil/testutil.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-05T22:54:56Z",
+      "side": 1,
+      "message": "nit/preexisting: LUCI is an initialism, therefore should appear as \"LUCI\" or \"luci\" and not \"Luci\". In this case, \"LUCI\" would be most appropriate.\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#initialisms",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "f5ec8024f2b5db3d300274ef024b799770fef822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
