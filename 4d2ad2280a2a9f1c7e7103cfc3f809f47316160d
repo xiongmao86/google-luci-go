@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee950203_76f17947",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-05T03:23:23Z",
+      "side": 1,
+      "message": "Done - I have defined it in a new file `resultdb/internal/services/resultdb/metrics.go`.",
+      "parentUuid": "fa7e6930_c1797db0",
+      "revId": "4d2ad2280a2a9f1c7e7103cfc3f809f47316160d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddabcbf7_09e1915c",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-01-05T01:07:27Z",
       "side": 1,
       "message": "Can you check the tests for this RPC have a valid tsmon context setup:\n\nctx, _ :\u003d tsmon.WithDummyInMemory(ctx)\n\nIf it isn\u0027t setup, the tests will still pass, but we won\u0027t detect things like the .Add(...) call having an incorrect number/type of parameters.",
+      "revId": "4d2ad2280a2a9f1c7e7103cfc3f809f47316160d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8886d777_9b3c3530",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-05T03:23:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddabcbf7_09e1915c",
       "revId": "4d2ad2280a2a9f1c7e7103cfc3f809f47316160d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
