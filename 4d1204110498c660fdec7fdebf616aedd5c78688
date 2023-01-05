@@ -16,6 +16,40 @@
       "message": "Nice work 😊",
       "revId": "4d1204110498c660fdec7fdebf616aedd5c78688",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db991b48_9fd90733",
+        "filename": "third_party/google.golang.org/genproto/googleapis/devtools/issuetracker/v1/issuetracker_service.pb.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-01-05T01:36:52Z",
+      "side": 1,
+      "message": "It is better to add OWNERS file for this directory.",
+      "revId": "4d1204110498c660fdec7fdebf616aedd5c78688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14361565_3df1412f",
+        "filename": "third_party/google.golang.org/google/devtools/issuetracker/v1/doc.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-01-05T01:36:52Z",
+      "side": 1,
+      "message": "It is better to add OWNERS file for this directory.",
+      "revId": "4d1204110498c660fdec7fdebf616aedd5c78688",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
