@@ -39,6 +39,8 @@ func TestQueryTestVariants(t *testing.T) {
 			IdentityPermissions: []authtest.RealmPermission{
 				{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestResults},
 				{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestExonerations},
+				{Realm: "testproject:testlimitedrealm", Permission: rdbperms.PermListLimitedTestResults},
+				{Realm: "testproject:testlimitedrealm", Permission: rdbperms.PermListLimitedTestExonerations},
 			},
 		})
 
@@ -57,6 +59,13 @@ func TestQueryTestVariants(t *testing.T) {
 			insert.TestResults("inv1", "T1", pbutil.Variant("a", "b"), pb.TestStatus_FAIL, pb.TestStatus_PASS),
 			insert.TestExonerations("inv0", "T1", nil, pb.ExonerationReason_OCCURS_ON_OTHER_CLS),
 		)...)
+		testutil.MustApply(
+			ctx,
+			insert.Invocation("inv2", pb.Invocation_ACTIVE, map[string]interface{}{"Realm": "testproject:testlimitedrealm"}),
+		)
+		testutil.MustApply(ctx, testutil.CombineMutations(
+			insert.TestResults("inv2", "T4", nil, pb.TestStatus_PASS),
+		)...)
 
 		srv := &resultDBServer{}
 
@@ -64,27 +73,39 @@ func TestQueryTestVariants(t *testing.T) {
 			req := &pb.QueryTestVariantsRequest{
 				Invocations: []string{"invocations/inv0"},
 			}
-			// Test PermListTestResults is required.
-			ctx = auth.WithState(ctx, &authtest.FakeState{
-				Identity: "user:someone@example.com",
-				IdentityPermissions: []authtest.RealmPermission{
-					{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestExonerations},
-				},
-			})
-			_, err := srv.QueryTestVariants(ctx, req)
-			So(err, ShouldHaveAppStatus, codes.PermissionDenied)
-			So(err, ShouldErrLike, "resultdb.testResults.list")
-
-			// Test PermListTestExonerations is required.
+			// Test PermListLimitedTestResults is required if the user does not have
+			// both PermListTestResults and PermListTestExonerations.
 			ctx = auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:someone@example.com",
 				IdentityPermissions: []authtest.RealmPermission{
 					{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestResults},
+					{Realm: "testproject:testrealm", Permission: rdbperms.PermListLimitedTestExonerations},
+				},
+			})
+			_, err := srv.QueryTestVariants(ctx, req)
+			So(err, ShouldHaveAppStatus, codes.PermissionDenied)
+			So(err, ShouldErrLike, "resultdb.testResults.listLimited")
+
+			// Test PermListLimitedTestExonerations is required if the user does not
+			// have both PermListTestResults and PermListTestExonerations.
+			ctx = auth.WithState(ctx, &authtest.FakeState{
+				Identity: "user:someone@example.com",
+				IdentityPermissions: []authtest.RealmPermission{
+					{Realm: "testproject:testrealm", Permission: rdbperms.PermListTestExonerations},
+					{Realm: "testproject:testrealm", Permission: rdbperms.PermListLimitedTestResults},
 				},
 			})
 			_, err = srv.QueryTestVariants(ctx, req)
 			So(err, ShouldHaveAppStatus, codes.PermissionDenied)
-			So(err, ShouldErrLike, "resultdb.testExonerations.list")
+			So(err, ShouldErrLike, "resultdb.testExonerations.listLimited")
+		})
+
+		Convey(`Query succeeds with limited permissions`, func() {
+			res, err := srv.QueryTestVariants(ctx, &pb.QueryTestVariantsRequest{
+				Invocations: []string{"invocations/inv2"},
+			})
+			So(err, ShouldBeNil)
+			So(len(res.TestVariants), ShouldEqual, 1)
 		})
 
 		Convey(`Valid with included invocation`, func() {

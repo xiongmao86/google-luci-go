@@ -31,6 +31,7 @@ import (
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/invocations/graph"
 	"go.chromium.org/luci/resultdb/internal/pagination"
+	"go.chromium.org/luci/resultdb/internal/permissions"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
 	"go.chromium.org/luci/resultdb/internal/testresults"
 	"go.chromium.org/luci/resultdb/pbutil"
@@ -104,6 +105,9 @@ type Query struct {
 	PageToken string
 	Mask      *mask.Mask
 	TestIDs   []string
+	// The level of access the user has to test results and test exoneration data.
+	// TODO: use this to apply SAL1 metadata masks to the response.
+	AccessLevel permissions.AccessLevel
 
 	decompressBuf []byte                 // buffer for decompressing blobs
 	params        map[string]interface{} // query parameters

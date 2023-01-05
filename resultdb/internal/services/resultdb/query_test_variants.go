@@ -28,12 +28,17 @@ import (
 	"go.chromium.org/luci/resultdb/internal/testvariants"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/resultdb/rdbperms"
+	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/span"
 )
 
 // QueryTestVariants implements pb.ResultDBServer.
 func (s *resultDBServer) QueryTestVariants(ctx context.Context, in *pb.QueryTestVariantsRequest) (*pb.QueryTestVariantsResponse, error) {
-	if err := permissions.VerifyInvocationsByName(ctx, in.Invocations, rdbperms.PermListTestResults, rdbperms.PermListTestExonerations); err != nil {
+	accessLevel, err := permissions.DetermineAccessLevelByName(ctx, in.Invocations,
+		[]realms.Permission{rdbperms.PermListTestResults, rdbperms.PermListTestExonerations},
+		[]realms.Permission{rdbperms.PermListLimitedTestResults, rdbperms.PermListLimitedTestExonerations},
+	)
+	if err != nil {
 		return nil, err
 	}
 
@@ -64,6 +69,7 @@ func (s *resultDBServer) QueryTestVariants(ctx context.Context, in *pb.QueryTest
 		ResponseLimitBytes:   testvariants.DefaultResponseLimitBytes,
 		PageToken:            in.PageToken,
 		Mask:                 readMask,
+		AccessLevel:          accessLevel,
 	}
 
 	var tvs []*pb.TestVariant
