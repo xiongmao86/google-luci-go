@@ -98,6 +98,10 @@ func commentSupportOnExistingRevert(ctx context.Context, gerritClient *gerrit.Cl
 			"couldn't update suspect details when commenting support for existing revert").Err()
 	}
 
+	err = updateCulpritActionCounter(ctx, culpritModel, "compile", string(ActionTypeCommentRevert))
+	if err != nil {
+		logging.Errorf(ctx, errors.Annotate(err, "updateCulpritActionCounter").Err().Error())
+	}
 	return nil
 }
 
@@ -157,6 +161,10 @@ func commentReasonOnCulprit(ctx context.Context, gerritClient *gerrit.Client,
 	if err != nil {
 		return errors.Annotate(err,
 			"couldn't update suspect details when commenting on the culprit").Err()
+	}
+	err = updateCulpritActionCounter(ctx, culpritModel, "compile", string(ActionTypeCommentCulprit))
+	if err != nil {
+		logging.Errorf(ctx, errors.Annotate(err, "updateCulpritActionCounter").Err().Error())
 	}
 
 	return nil

@@ -528,6 +528,10 @@ func saveCreationDetails(ctx context.Context, gerritClient *gerrit.Client,
 		return errors.Annotate(err,
 			"couldn't update suspect revert creation details").Err()
 	}
+	err = updateCulpritActionCounter(ctx, culpritModel, "compile", string(ActionTypeCreateRevert))
+	if err != nil {
+		logging.Errorf(ctx, errors.Annotate(err, "updateCulpritActionCounter").Err().Error())
+	}
 
 	return nil
 }
@@ -548,6 +552,10 @@ func saveCommitDetails(ctx context.Context, culpritModel *model.Suspect) error {
 	if err != nil {
 		return errors.Annotate(err,
 			"couldn't update suspect revert commit details").Err()
+	}
+	err = updateCulpritActionCounter(ctx, culpritModel, "compile", string(ActionTypeSubmitRevert))
+	if err != nil {
+		logging.Errorf(ctx, errors.Annotate(err, "updateCulpritActionCounter").Err().Error())
 	}
 
 	return nil

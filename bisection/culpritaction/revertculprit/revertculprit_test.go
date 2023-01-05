@@ -41,6 +41,7 @@ import (
 	"go.chromium.org/luci/common/proto"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/common/tsmon"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 )
@@ -58,7 +59,7 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 
 		// Setup datastore
 		failedBuild, _, analysis := testutil.CreateCompileFailureAnalysisAnalysisChain(
-			ctx, 88128398584903, 444)
+			ctx, 88128398584903, "chromium", 444)
 		heuristicAnalysis := &model.CompileHeuristicAnalysis{
 			ParentAnalysis: datastore.KeyForObj(ctx, analysis),
 		}
@@ -279,6 +280,7 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 		})
 
 		Convey("only abandoned revert exists", func() {
+			ctx, _ = tsmon.WithDummyInMemory(ctx)
 			// Setup suspect in datastore
 			heuristicSuspect := &model.Suspect{
 				Id:             4,
@@ -375,9 +377,11 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				HasCulpritComment:       true,
 				CulpritCommentTime:      testclock.TestTimeUTC.Round(time.Second),
 			})
+			So(culpritActionCounter.Get(ctx, "chromium", "compile", "comment_culprit"), ShouldEqual, 1)
 		})
 
 		Convey("active revert exists", func() {
+			ctx, _ = tsmon.WithDummyInMemory(ctx)
 			// Setup suspect in datastore
 			heuristicSuspect := &model.Suspect{
 				Id:             5,
@@ -480,9 +484,11 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				SupportRevertCommentTime: testclock.TestTimeUTC.Round(time.Second),
 				HasCulpritComment:        false,
 			})
+			So(culpritActionCounter.Get(ctx, "chromium", "compile", "comment_revert"), ShouldEqual, 1)
 		})
 
 		Convey("revert has auto-revert off flag set", func() {
+			ctx, _ = tsmon.WithDummyInMemory(ctx)
 			// Setup suspect in datastore
 			heuristicSuspect := &model.Suspect{
 				Id:             6,
@@ -572,9 +578,11 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				HasCulpritComment:       true,
 				CulpritCommentTime:      testclock.TestTimeUTC.Round(time.Second),
 			})
+			So(culpritActionCounter.Get(ctx, "chromium", "compile", "comment_culprit"), ShouldEqual, 1)
 		})
 
 		Convey("revert was from an irrevertible author", func() {
+			ctx, _ = tsmon.WithDummyInMemory(ctx)
 			// Setup suspect in datastore
 			heuristicSuspect := &model.Suspect{
 				Id:             7,
@@ -664,9 +672,11 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				HasCulpritComment:       true,
 				CulpritCommentTime:      testclock.TestTimeUTC.Round(time.Second),
 			})
+			So(culpritActionCounter.Get(ctx, "chromium", "compile", "comment_culprit"), ShouldEqual, 1)
 		})
 
 		Convey("culprit has a downstream dependency", func() {
+			ctx, _ = tsmon.WithDummyInMemory(ctx)
 			// Setup suspect in datastore
 			heuristicSuspect := &model.Suspect{
 				Id:             8,
@@ -775,9 +785,11 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				HasCulpritComment:       true,
 				CulpritCommentTime:      testclock.TestTimeUTC.Round(time.Second),
 			})
+			So(culpritActionCounter.Get(ctx, "chromium", "compile", "comment_culprit"), ShouldEqual, 1)
 		})
 
 		Convey("revert creation is disabled", func() {
+			ctx, _ = tsmon.WithDummyInMemory(ctx)
 			// Setup suspect in datastore
 			heuristicSuspect := &model.Suspect{
 				Id:             9,
@@ -869,9 +881,11 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				HasCulpritComment:       true,
 				CulpritCommentTime:      testclock.TestTimeUTC.Round(time.Second),
 			})
+			So(culpritActionCounter.Get(ctx, "chromium", "compile", "comment_culprit"), ShouldEqual, 1)
 		})
 
 		Convey("culprit was committed too long ago", func() {
+			ctx, _ = tsmon.WithDummyInMemory(ctx)
 			// Setup suspect in datastore
 			heuristicSuspect := &model.Suspect{
 				Id:             10,
@@ -982,9 +996,11 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				HasSupportRevertComment: false,
 				HasCulpritComment:       false,
 			})
+			So(culpritActionCounter.Get(ctx, "chromium", "compile", "create_revert"), ShouldEqual, 1)
 		})
 
 		Convey("revert commit is disabled", func() {
+			ctx, _ = tsmon.WithDummyInMemory(ctx)
 			// Setup suspect in datastore
 			heuristicSuspect := &model.Suspect{
 				Id:             11,
@@ -1095,9 +1111,11 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				HasSupportRevertComment: false,
 				HasCulpritComment:       false,
 			})
+			So(culpritActionCounter.Get(ctx, "chromium", "compile", "create_revert"), ShouldEqual, 1)
 		})
 
 		Convey("revert for culprit is created and bot-committed", func() {
+			ctx, _ = tsmon.WithDummyInMemory(ctx)
 			// Setup suspect in datastore
 			heuristicSuspect := &model.Suspect{
 				Id:             12,
@@ -1218,9 +1236,12 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				HasSupportRevertComment: false,
 				HasCulpritComment:       false,
 			})
+			So(culpritActionCounter.Get(ctx, "chromium", "compile", "create_revert"), ShouldEqual, 1)
+			So(culpritActionCounter.Get(ctx, "chromium", "compile", "submit_revert"), ShouldEqual, 1)
 		})
 
 		Convey("revert for culprit is created then manually committed", func() {
+			ctx, _ = tsmon.WithDummyInMemory(ctx)
 			// Setup suspect in datastore
 			heuristicSuspect := &model.Suspect{
 				Id:             13,
@@ -1316,9 +1337,11 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				HasSupportRevertComment: false,
 				HasCulpritComment:       false,
 			})
+			So(culpritActionCounter.Get(ctx, "chromium", "compile", "create_revert"), ShouldEqual, 1)
 		})
 
 		Convey("revert for culprit is created but another revert was merged in the meantime", func() {
+			ctx, _ = tsmon.WithDummyInMemory(ctx)
 			// Setup suspect in datastore
 			heuristicSuspect := &model.Suspect{
 				Id:             14,
@@ -1419,9 +1442,11 @@ func TestRevertHeuristicCulprit(t *testing.T) {
 				HasSupportRevertComment: false,
 				HasCulpritComment:       false,
 			})
+			So(culpritActionCounter.Get(ctx, "chromium", "compile", "create_revert"), ShouldEqual, 1)
 		})
 
 		Convey("revert can be created and bot-committed even if creation request times out", func() {
+			ctx, _ = tsmon.WithDummyInMemory(ctx)
 			// Setup suspect in datastore
 			heuristicSuspect := &model.Suspect{
 				Id:             15,
@@ -1583,9 +1608,12 @@ No-Try: true`, analysisURL, buildURL, bugURL),
 				HasSupportRevertComment: false,
 				HasCulpritComment:       false,
 			})
+			So(culpritActionCounter.Get(ctx, "chromium", "compile", "create_revert"), ShouldEqual, 1)
+			So(culpritActionCounter.Get(ctx, "chromium", "compile", "submit_revert"), ShouldEqual, 1)
 		})
 
 		Convey("revert is not bot-committed for non-timeout error when creating a revert", func() {
+			ctx, _ = tsmon.WithDummyInMemory(ctx)
 			// Setup suspect in datastore
 			heuristicSuspect := &model.Suspect{
 				Id:             16,
@@ -1679,7 +1707,7 @@ func TestGenerateRevertDescription(t *testing.T) {
 
 		// Setup datastore
 		failedBuild, _, analysis := testutil.CreateCompileFailureAnalysisAnalysisChain(
-			ctx, 88128398584903, 444)
+			ctx, 88128398584903, "chromium", 444)
 		heuristicAnalysis := &model.CompileHeuristicAnalysis{
 			ParentAnalysis: datastore.KeyForObj(ctx, analysis),
 		}
