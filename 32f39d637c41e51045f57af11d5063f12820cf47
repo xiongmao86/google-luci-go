@@ -68,6 +68,24 @@
       "message": "Also note that because of the new field added to the build proto, we\u0027ll need to update our BQ table schemas using https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/update_tables.sh.\n\nI\u0027d suggest you to update dev first. Then we\u0027ll update prod when we\u0027re ready to release this.",
       "revId": "32f39d637c41e51045f57af11d5063f12820cf47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "accb2697_b8c2dc1d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-01-05T19:22:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c2d1e21_30840ce0",
+      "revId": "32f39d637c41e51045f57af11d5063f12820cf47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
