@@ -671,6 +671,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6b33b56_312ff695",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-05T21:06:32Z",
+      "side": 1,
+      "message": "It shouldn\u0027t be a repeated field, it should be a separate message that has a repeated field. Then it can easily be distinguished whether it was not set or if it was set to a message with out any of the repeated elements. That\u0027s standard behavior for protobufs where the absence of a message disables functionality.",
+      "parentUuid": "1f67ab96_e375a561",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 3
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b3b2110_53440b17",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 6
