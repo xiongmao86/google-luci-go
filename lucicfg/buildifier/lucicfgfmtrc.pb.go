@@ -39,23 +39,7 @@ type LucicfgFmtConfig struct {
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// Argument names in the order they should appear in calls.
-	//
-	// The ordering of an argument can be specific to a function by
-	// specifying the argument name as <function-name>.<arg-name>, where
-	// <function-name> is the name used at the callsite. The name the
-	// function is defined with is not considered. This means that loading a
-	// function with an alias will change which entries apply to calls to the
-	// function. When the ordering for an argument is determined, if
-	// <function-name>.<arg-name> is present, it will use the relative
-	// ordering of that entry to determine the order of the argument in the
-	// call. If <function-name>.<arg-name> is not present and <arg-name> is
-	// present, it will use the relative ordering of that entry to determine
-	// the order of the argument in the call. If neither
-	// <function-name>.<arg-name> nor <arg-name> are present, then the
-	// argument will appear in lexicographic order after any arguments that
-	// are specified in the list.
-	ArgumentNameOrdering []string `protobuf:"bytes,1,rep,name=argument_name_ordering,json=argumentNameOrdering,proto3" json:"argument_name_ordering,omitempty"`
+	NameOrderRules []*LucicfgFmtConfig_NameOrderRules `protobuf:"bytes,1,rep,name=nameOrderRules,proto3" json:"nameOrderRules,omitempty"`
 }
 
 func (x *LucicfgFmtConfig) Reset() {
@@ -90,7 +74,83 @@ func (*LucicfgFmtConfig) Descriptor() ([]byte, []int) {
 	return file_lucicfgfmtrc_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *LucicfgFmtConfig) GetArgumentNameOrdering() []string {
+func (x *LucicfgFmtConfig) GetNameOrderRules() []*LucicfgFmtConfig_NameOrderRules {
+	if x != nil {
+		return x.NameOrderRules
+	}
+	return nil
+}
+
+// NameOrderRules will contain paths that are associated with
+// a specific ordering rule
+type LucicfgFmtConfig_NameOrderRules struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Relative paths from the .lucicfgfmtrc file. This path is
+	// a repeated field to allow the same paths to share the
+	// same name ordering.
+	Path []string `protobuf:"bytes,1,rep,name=path,proto3" json:"path,omitempty"`
+	// Argument names in the order they should appear in calls.
+	//
+	// The ordering of an argument can be specific to a function by
+	// specifying the argument name as <function-name>.<arg-name>, where
+	// <function-name> is the name used at the callsite. The name the
+	// function is defined with is not considered. This means that loading a
+	// function with an alias will change which entries apply to calls to the
+	// function. When the ordering for an argument is determined, if
+	// <function-name>.<arg-name> is present, it will use the relative
+	// ordering of that entry to determine the order of the argument in the
+	// call. If <function-name>.<arg-name> is not present and <arg-name> is
+	// present, it will use the relative ordering of that entry to determine
+	// the order of the argument in the call. If neither
+	// <function-name>.<arg-name> nor <arg-name> are present, then the
+	// argument will appear in lexicographic order after any arguments that
+	// are specified in the list.
+	ArgumentNameOrdering []string `protobuf:"bytes,2,rep,name=argument_name_ordering,json=argumentNameOrdering,proto3" json:"argument_name_ordering,omitempty"`
+}
+
+func (x *LucicfgFmtConfig_NameOrderRules) Reset() {
+	*x = LucicfgFmtConfig_NameOrderRules{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_lucicfgfmtrc_proto_msgTypes[1]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *LucicfgFmtConfig_NameOrderRules) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*LucicfgFmtConfig_NameOrderRules) ProtoMessage() {}
+
+func (x *LucicfgFmtConfig_NameOrderRules) ProtoReflect() protoreflect.Message {
+	mi := &file_lucicfgfmtrc_proto_msgTypes[1]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use LucicfgFmtConfig_NameOrderRules.ProtoReflect.Descriptor instead.
+func (*LucicfgFmtConfig_NameOrderRules) Descriptor() ([]byte, []int) {
+	return file_lucicfgfmtrc_proto_rawDescGZIP(), []int{0, 0}
+}
+
+func (x *LucicfgFmtConfig_NameOrderRules) GetPath() []string {
+	if x != nil {
+		return x.Path
+	}
+	return nil
+}
+
+func (x *LucicfgFmtConfig_NameOrderRules) GetArgumentNameOrdering() []string {
 	if x != nil {
 		return x.ArgumentNameOrdering
 	}
@@ -102,15 +162,23 @@ var File_lucicfgfmtrc_proto protoreflect.FileDescriptor
 var file_lucicfgfmtrc_proto_rawDesc = []byte{
 	0x0a, 0x12, 0x6c, 0x75, 0x63, 0x69, 0x63, 0x66, 0x67, 0x66, 0x6d, 0x74, 0x72, 0x63, 0x2e, 0x70,
 	0x72, 0x6f, 0x74, 0x6f, 0x12, 0x10, 0x6c, 0x75, 0x63, 0x69, 0x63, 0x66, 0x67, 0x66, 0x6d, 0x74,
-	0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x22, 0x48, 0x0a, 0x10, 0x4c, 0x75, 0x63, 0x69, 0x63, 0x66,
-	0x67, 0x46, 0x6d, 0x74, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x34, 0x0a, 0x16, 0x61, 0x72,
-	0x67, 0x75, 0x6d, 0x65, 0x6e, 0x74, 0x5f, 0x6e, 0x61, 0x6d, 0x65, 0x5f, 0x6f, 0x72, 0x64, 0x65,
-	0x72, 0x69, 0x6e, 0x67, 0x18, 0x01, 0x20, 0x03, 0x28, 0x09, 0x52, 0x14, 0x61, 0x72, 0x67, 0x75,
-	0x6d, 0x65, 0x6e, 0x74, 0x4e, 0x61, 0x6d, 0x65, 0x4f, 0x72, 0x64, 0x65, 0x72, 0x69, 0x6e, 0x67,
-	0x42, 0x29, 0x5a, 0x27, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e,
-	0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x63, 0x66, 0x67,
-	0x2f, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x69, 0x66, 0x69, 0x65, 0x72, 0x62, 0x06, 0x70, 0x72, 0x6f,
-	0x74, 0x6f, 0x33,
+	0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x22, 0xc9, 0x01, 0x0a, 0x10, 0x4c, 0x75, 0x63, 0x69, 0x63,
+	0x66, 0x67, 0x46, 0x6d, 0x74, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x12, 0x59, 0x0a, 0x0e, 0x6e,
+	0x61, 0x6d, 0x65, 0x4f, 0x72, 0x64, 0x65, 0x72, 0x52, 0x75, 0x6c, 0x65, 0x73, 0x18, 0x01, 0x20,
+	0x03, 0x28, 0x0b, 0x32, 0x31, 0x2e, 0x6c, 0x75, 0x63, 0x69, 0x63, 0x66, 0x67, 0x66, 0x6d, 0x74,
+	0x63, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x2e, 0x4c, 0x75, 0x63, 0x69, 0x63, 0x66, 0x67, 0x46, 0x6d,
+	0x74, 0x43, 0x6f, 0x6e, 0x66, 0x69, 0x67, 0x2e, 0x4e, 0x61, 0x6d, 0x65, 0x4f, 0x72, 0x64, 0x65,
+	0x72, 0x52, 0x75, 0x6c, 0x65, 0x73, 0x52, 0x0e, 0x6e, 0x61, 0x6d, 0x65, 0x4f, 0x72, 0x64, 0x65,
+	0x72, 0x52, 0x75, 0x6c, 0x65, 0x73, 0x1a, 0x5a, 0x0a, 0x0e, 0x4e, 0x61, 0x6d, 0x65, 0x4f, 0x72,
+	0x64, 0x65, 0x72, 0x52, 0x75, 0x6c, 0x65, 0x73, 0x12, 0x12, 0x0a, 0x04, 0x70, 0x61, 0x74, 0x68,
+	0x18, 0x01, 0x20, 0x03, 0x28, 0x09, 0x52, 0x04, 0x70, 0x61, 0x74, 0x68, 0x12, 0x34, 0x0a, 0x16,
+	0x61, 0x72, 0x67, 0x75, 0x6d, 0x65, 0x6e, 0x74, 0x5f, 0x6e, 0x61, 0x6d, 0x65, 0x5f, 0x6f, 0x72,
+	0x64, 0x65, 0x72, 0x69, 0x6e, 0x67, 0x18, 0x02, 0x20, 0x03, 0x28, 0x09, 0x52, 0x14, 0x61, 0x72,
+	0x67, 0x75, 0x6d, 0x65, 0x6e, 0x74, 0x4e, 0x61, 0x6d, 0x65, 0x4f, 0x72, 0x64, 0x65, 0x72, 0x69,
+	0x6e, 0x67, 0x42, 0x29, 0x5a, 0x27, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75,
+	0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x63,
+	0x66, 0x67, 0x2f, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x69, 0x66, 0x69, 0x65, 0x72, 0x62, 0x06, 0x70,
+	0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -125,16 +193,18 @@ func file_lucicfgfmtrc_proto_rawDescGZIP() []byte {
 	return file_lucicfgfmtrc_proto_rawDescData
 }
 
-var file_lucicfgfmtrc_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_lucicfgfmtrc_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_lucicfgfmtrc_proto_goTypes = []interface{}{
-	(*LucicfgFmtConfig)(nil), // 0: lucicfgfmtconfig.LucicfgFmtConfig
+	(*LucicfgFmtConfig)(nil),                // 0: lucicfgfmtconfig.LucicfgFmtConfig
+	(*LucicfgFmtConfig_NameOrderRules)(nil), // 1: lucicfgfmtconfig.LucicfgFmtConfig.NameOrderRules
 }
 var file_lucicfgfmtrc_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1, // 0: lucicfgfmtconfig.LucicfgFmtConfig.nameOrderRules:type_name -> lucicfgfmtconfig.LucicfgFmtConfig.NameOrderRules
+	1, // [1:1] is the sub-list for method output_type
+	1, // [1:1] is the sub-list for method input_type
+	1, // [1:1] is the sub-list for extension type_name
+	1, // [1:1] is the sub-list for extension extendee
+	0, // [0:1] is the sub-list for field type_name
 }
 
 func init() { file_lucicfgfmtrc_proto_init() }
@@ -155,6 +225,18 @@ func file_lucicfgfmtrc_proto_init() {
 				return nil
 			}
 		}
+		file_lucicfgfmtrc_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*LucicfgFmtConfig_NameOrderRules); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -162,7 +244,7 @@ func file_lucicfgfmtrc_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_lucicfgfmtrc_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   1,
+			NumMessages:   2,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

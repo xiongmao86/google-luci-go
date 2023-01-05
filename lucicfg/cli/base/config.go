@@ -32,39 +32,7 @@ import (
 // ConfigName is the file name we will be used for lucicfg formatting
 const ConfigName = ".lucicfgfmtrc"
 
-// GuessRewriterConfig walks up the filesystem from the common ancestor of `paths` to find a
-// .lucicfgfmtrc file, parses it and returns a Rewriter from it.
-//
-// If no config file exists, this returns a default Rewriter.
-//
-// This function also calls CheckBogusConfig and will return an error if one is found.
-func GuessRewriterConfig(paths []string) (*build.Rewriter, error) {
-	// Find the common ancestor
-	commonAncestorPath, err := filesystem.GetCommonAncestor(paths, []string{".git"})
-	if errors.Is(err, filesystem.ErrRootSentinel) {
-		// we hit the repo root, just return the default rewriter
-		return LoadRewriterFromConfig("")
-	}
-	if err != nil {
-		// other errors are fatal
-		return nil, err
-	}
-
-	if err := CheckForBogusConfig(commonAncestorPath); err != nil {
-		return nil, err
-	}
-
-	path, err := findConfigPathUpwards(commonAncestorPath)
-	if err != nil {
-		return nil, err
-	}
-
-	// Notify users that a config file was found
-	if path != "" {
-		fmt.Printf("\nConfig file found at %s\n", path)
-	}
-	return LoadRewriterFromConfig(path)
-}
+var sentinel = []string{".git"}
 
 // CheckForBogusConfig will look for any config files contained in a subdirectory of entryPath
 // (recursively).
@@ -142,33 +110,126 @@ func rewriterFromConfig(nameOrdering map[string]int) *build.Rewriter {
 	return rewriter
 }
 
-// LoadRewriterFromConfig will return a rewriter given the path of the
-// config file.
+// LoadLucicfgFmtConfig will attempt to load a LucicfgFmtConfig
 //
-// Note - if path is an empty string, we will return a default rewriter object
-func LoadRewriterFromConfig(path string) (*build.Rewriter, error) {
-	var rewriter = rewriterFromConfig(nil)
-	if path != "" {
-		contents, err := os.ReadFile(path)
+// If file doesn't exist, we will give a default config that is empty
+func LoadLucicfgFmtConfig(configPath string) (*buildifier.LucicfgFmtConfig, error) {
+	if configPath == "" {
+		return &buildifier.LucicfgFmtConfig{}, nil
+	}
+	contents, err := os.ReadFile(configPath)
+	if err != nil {
+		if !errors.Is(err, os.ErrNotExist) {
+			fmt.Printf("Failed on reading file - %s", configPath)
+			return nil, err
+		} else {
+			// Return nil config if path doesn't exist
+			return &buildifier.LucicfgFmtConfig{}, nil
+		}
+	}
+
+	luci := &buildifier.LucicfgFmtConfig{}
+
+	if err := protojson.Unmarshal(contents, luci); err != nil {
+		return nil, err
+	} else {
+		return luci, nil
+	}
+}
+
+// GetRewriterFunc will return a func that intakes a path. Then it will
+// decide the correct Rewriter to use for that path
+//
+// We will determine the correct rewriter by consulting the lucicfgfmt
+// config file that we will attempt to load given the path of it.
+// needToFixPath is used for Validate in which the path is the the entire path
+// so we will append the lucicfgconfif path to it if necessary.
+func GetRewriterFunc(luciConfigPath string) func(path string) (*build.Rewriter, error) {
+	return func(path string) (*build.Rewriter, error) {
+		luci, err := LoadLucicfgFmtConfig(luciConfigPath)
 		if err != nil {
-			if !errors.Is(err, os.ErrNotExist) {
-				fmt.Printf("Failed on reading file - %s", path)
-				return nil, err
-				// Return empty rewriter if file does not exist
-			} else {
-				return rewriter, nil
+			return nil, err
+		}
+
+		// See if the path for the file exist. If it does, great, if not we will
+		// attempt to fix it. If any other error, it is fatal
+		if _, err := os.Stat(path); errors.Is(err, os.ErrNotExist) {
+			path = filepath.Join(filepath.Dir(luciConfigPath), path)
+		} else if err != nil {
+			return nil, err
+		}
+
+		// Write new logic here to utilize name matching
+		// Find if there is a match from path.
+		pathToOrdering := luci.NameOrderRules
+
+		longestPathMatch := ""
+
+		for _, pathsInDir := range pathToOrdering {
+			for _, pathInDir := range pathsInDir.Path {
+				// Because all paths are relative, fix them before finding the best match
+				potentialPathMatch, err1 := filesystem.GetCommonAncestor(
+					[]string{filepath.Join(filepath.Dir(luciConfigPath), pathInDir), path},
+					sentinel,
+				)
+				if err1 != nil {
+					return nil, err1
+				}
+				if len(potentialPathMatch) > len(longestPathMatch) {
+					longestPathMatch = potentialPathMatch
+				}
 			}
 		}
 
-		luci := &buildifier.LucicfgFmtConfig{}
-		if err := protojson.Unmarshal(contents, luci); err != nil {
-			return nil, err
-		} else {
-			rewriter = rewriterFromConfig(convertOrderingToTable(
-				luci.ArgumentNameOrdering),
-			)
+		// Once best match is found, we will use it
+		// If there is none matched, return an empty rewriter
+		if len(longestPathMatch) == 0 {
+			return &build.Rewriter{}, nil
 		}
-		fmt.Printf("\nFound config at %s\n", path)
+
+		// Otherwise we might have found a match, get the rewriter from it
+		for _, pathsInDir := range pathToOrdering {
+			for _, pathInDir := range pathsInDir.Path {
+				// Located the match, use the naming
+				if filepath.Join(filepath.Dir(luciConfigPath), pathInDir) == filepath.Clean(longestPathMatch) {
+					return rewriterFromConfig(convertOrderingToTable(pathsInDir.ArgumentNameOrdering)), nil
+				}
+			}
+		}
+
+		// return empty if no matches
+		return &build.Rewriter{}, nil
 	}
-	return rewriter, nil
+
+}
+
+// GuessRewriterConfigFunc will find the common ancestor dir from all given paths
+// and return a func that returns the correct rewriter from given paths
+//
+// Will look for a config file upwards(inclusive). If found, it will use to determine
+// rewriter properties. It will also look downwards(exclusive) to expose any misplaced
+// config files.
+func GuessRewriterConfigFunc(paths []string) (func(path string) (*build.Rewriter, error), error) {
+	// Find the common ancestor
+	commonAncestorPath, err := filesystem.GetCommonAncestor(paths, sentinel)
+
+	if errors.Is(err, filesystem.ErrRootSentinel) {
+		// we hit the repo root, just return function that returns default rewriter
+		return func(path string) (*build.Rewriter, error) {
+			return vars.GetDefaultRewriter(), nil
+		}, nil
+	}
+	if err != nil {
+		// other errors are fatal
+		return nil, err
+	}
+	if err := CheckForBogusConfig(commonAncestorPath); err != nil {
+		return nil, err
+	}
+
+	luciConfigPath, err := findConfigPathUpwards(commonAncestorPath)
+	if err != nil {
+		return nil, err
+	}
+	return GetRewriterFunc(luciConfigPath), nil
 }
