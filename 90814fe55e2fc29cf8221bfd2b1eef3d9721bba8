@@ -39,6 +39,30 @@
       },
       "revId": "90814fe55e2fc29cf8221bfd2b1eef3d9721bba8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b7acab5_a9319f02",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-05T19:38:42Z",
+      "side": 1,
+      "message": "yes! changed.",
+      "parentUuid": "df619918_57808e35",
+      "range": {
+        "startLine": 521,
+        "startChar": 47,
+        "endLine": 521,
+        "endChar": 63
+      },
+      "revId": "90814fe55e2fc29cf8221bfd2b1eef3d9721bba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
