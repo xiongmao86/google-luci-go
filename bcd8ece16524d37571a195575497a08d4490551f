@@ -623,6 +623,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5e95dc2_2bae4472",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-05T18:19:48Z",
+      "side": 1,
+      "message": "No, if there\u0027s no match or if there\u0027s no function_args_sort message, it should not apply the callsort rewrite. There shouldn\u0027t be any confusion because the config file controls what sorting gets applied to what directories. Sorting when no function_args_sort was provided would be confusing.",
+      "parentUuid": "a50ae155_96cbda86",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 3
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b3b2110_53440b17",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 6
