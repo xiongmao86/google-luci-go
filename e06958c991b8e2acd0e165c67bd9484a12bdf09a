@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "185baa3b_b9af0bfb",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-01-05T06:18:31Z",
+      "side": 1,
+      "message": "nit: possibly a bundle type ? eg;\ntype bundle map[string][]identity.Identity\n\njust a thought since you also use it below and in the return value. its quite long",
+      "range": {
+        "startLine": 155,
+        "startChar": 28,
+        "endLine": 155,
+        "endChar": 58
+      },
+      "revId": "e06958c991b8e2acd0e165c67bd9484a12bdf09a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
