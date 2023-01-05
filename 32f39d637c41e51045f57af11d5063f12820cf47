@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b017bad2_8ea1024d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-05T02:16:56Z",
+      "side": 1,
+      "message": "you\u0027ll also need to change CancelBuild RPC (https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/cancel_build.go)\n\nCurrently CancelBuildRequest has a summary_markdown field and I think it should be fine to repurpose it without adding a new field. I\u0027d suggest you to set build.CancellationMarkdown with the value of CancelBuildRequest.summary_markdown, but make it clear in the field comment (https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/builds_service.proto;l\u003d487;drc\u003d1d55b6ad9a0c7de7ec495b794516a1c6515d2883).",
+      "revId": "32f39d637c41e51045f57af11d5063f12820cf47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
