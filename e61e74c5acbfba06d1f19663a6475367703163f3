@@ -974,6 +974,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "114605fe_a627959a",
+        "filename": "third_party/google.golang.org/genproto/googleapis/devtools/issuetracker/v1/issuetracker_service.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-05T01:58:02Z",
+      "side": 1,
+      "message": "I think Takuto is saying there is no readme.md file in this directory linking to the above documentation.",
+      "parentUuid": "067e05d7_881c3694",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e087a88c_2365319e",
         "filename": "third_party/google.golang.org/google/devtools/issuetracker/v1/doc.go",
         "patchSetId": 3
