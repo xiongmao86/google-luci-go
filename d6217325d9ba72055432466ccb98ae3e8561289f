@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5029f446_ac67846e",
+        "filename": "third_party/google.golang.org/google/devtools/issuetracker/v1/gapic_metadata.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-05T23:53:00Z",
+      "side": 0,
+      "message": "Do we need this file at all?",
+      "revId": "d6217325d9ba72055432466ccb98ae3e8561289f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
