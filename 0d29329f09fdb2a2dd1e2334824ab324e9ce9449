@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1263ece4_cf0f8545",
+        "filename": "buildbucket/appengine/rpc/get_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-05T20:13:47Z",
+      "side": 1,
+      "message": "nit: add unit tests for get_build as well.",
+      "revId": "0d29329f09fdb2a2dd1e2334824ab324e9ce9449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
