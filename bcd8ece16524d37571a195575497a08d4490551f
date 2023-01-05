@@ -647,6 +647,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1f67ab96_e375a561",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-05T20:05:56Z",
+      "side": 1,
+      "message": "In my opinion, it\u0027s confusing that no function args means we don\u0027t do alphanumeric sorting but then an empty function arg with no argument means we do alphanumeric.  They should just be the same thing. But we could make a comment somewhere to distinguish that.\n\nAlso, there\u0027s an issue where protobuf isn\u0027t able to distinguish the two cases. It treats both cases as both len \u003d\u003d 0 and nil slices.\n\nI propose we can have a flag/bool should_sort_alpha or such to solve this issue instead.",
+      "parentUuid": "d5e95dc2_2bae4472",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 3
+      },
+      "revId": "bcd8ece16524d37571a195575497a08d4490551f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7b3b2110_53440b17",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 6
