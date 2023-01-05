@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8501a14b_e94d0352",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-05T19:36:12Z",
+      "side": 1,
+      "message": "lgtm w/ a comment",
+      "revId": "90814fe55e2fc29cf8221bfd2b1eef3d9721bba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df619918_57808e35",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-05T19:36:12Z",
+      "side": 1,
+      "message": "Use GetCanOutliveParent() here to make sure the nil or empty value is converted to false?",
+      "range": {
+        "startLine": 521,
+        "startChar": 47,
+        "endLine": 521,
+        "endChar": 63
+      },
+      "revId": "90814fe55e2fc29cf8221bfd2b1eef3d9721bba8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
