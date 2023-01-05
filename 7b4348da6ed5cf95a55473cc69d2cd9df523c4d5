@@ -46,6 +46,47 @@
       },
       "revId": "7b4348da6ed5cf95a55473cc69d2cd9df523c4d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "438ad44d_828fe233",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2023-01-05T21:59:27Z",
+      "side": 1,
+      "message": "Note, I found very few intsances of of \"top_level\" in recipes (e.g. it\u0027s used in a tests of chromium_orchestrator).\n\nThere could probably be one or two CLs removing usage and support for top_level in the cq recipe module.",
+      "parentUuid": "84c71752_4f84c97f",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 39
+      },
+      "revId": "7b4348da6ed5cf95a55473cc69d2cd9df523c4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1b2206a_e36c6dcf",
+        "filename": "cv/api/recipe/v1/cq.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2023-01-05T21:59:27Z",
+      "side": 1,
+      "message": "Note, triggered_build_ids is actually useful for things like checking on triggered builds (e.g. for the quickoffice recipe change that I made).\n\nTriggered build IDs don\u0027t necessarily need to be stored in an output property, but it\u0027s worth noting that this is currently used for things other than triggered_by support.\n\nSo maybe this shouldn\u0027t be marked deprecated.",
+      "revId": "7b4348da6ed5cf95a55473cc69d2cd9df523c4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
