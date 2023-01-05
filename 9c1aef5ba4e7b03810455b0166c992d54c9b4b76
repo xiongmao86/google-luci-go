@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8aab4f8_569e7120",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-05T20:50:07Z",
+      "side": 1,
+      "message": "yeah, actually the go code drops these invalid tasks. I should remove the incorrect comment.",
+      "parentUuid": "3629e531_12f6a4db",
+      "range": {
+        "startLine": 33,
+        "startChar": 36,
+        "endLine": 33,
+        "endChar": 64
+      },
+      "revId": "9c1aef5ba4e7b03810455b0166c992d54c9b4b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cad0d0c7_00048648",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-05T01:35:19Z",
       "side": 1,
       "message": "Nit: remove \"handle\".",
+      "range": {
+        "startLine": 224,
+        "startChar": 5,
+        "endLine": 224,
+        "endChar": 29
+      },
+      "revId": "9c1aef5ba4e7b03810455b0166c992d54c9b4b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ddc08a1_613cc1dc",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-05T20:50:07Z",
+      "side": 1,
+      "message": "It\u0027s to avoid the conflict. `CancelSwarmingTask` has already been taken",
+      "parentUuid": "cad0d0c7_00048648",
       "range": {
         "startLine": 224,
         "startChar": 5,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc9830f4_0dc0e774",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-05T20:50:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd002135_fc0731d8",
+      "revId": "9c1aef5ba4e7b03810455b0166c992d54c9b4b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a703d7ee_81be27ce",
@@ -77,6 +143,24 @@
       "writtenOn": "2023-01-05T01:35:19Z",
       "side": 1,
       "message": "nit: also mention task_id here? Also I think we should include hostname to all error messages.",
+      "revId": "9c1aef5ba4e7b03810455b0166c992d54c9b4b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f579a7ee_059d5f42",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-05T20:50:07Z",
+      "side": 1,
+      "message": "Actually, the `tq` lib will log the entire message. So if there is any errors, we are able to know what the `hostname` is by using that log msg\u0027s `trace id`. Logging task_id in every error msg is also actually a redundancy. But considering we may search logs by using a task_id. That redundancy is worthy. But for other info(e.g hostname), it\u0027s better to not have this redundancy.",
+      "parentUuid": "a703d7ee_81be27ce",
       "revId": "9c1aef5ba4e7b03810455b0166c992d54c9b4b76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
