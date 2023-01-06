@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d5e1526_35ae8210",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-06T20:51:11Z",
+      "side": 1,
+      "message": "This isn\u0027t very helpful, it\u0027s not conventional to say that a file maps to a path. Something more to the effect of \"files will be matched by the containing rule if the path is a prefix of the file\u0027s path relative to the directory containing .lucicfgfmtrc\".\n\nAlso, there\u0027s no indication in the documentation about it using the rule with the longest matching path.",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 64
+      },
+      "revId": "25727cc31b636e7dff7c62ed46a2955271a18a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
