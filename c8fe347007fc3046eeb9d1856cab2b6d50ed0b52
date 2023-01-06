@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "904eb61c_58029263",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-06T06:02:47Z",
+      "side": 1,
+      "message": "Done - I\u0027ve refactored `internal/permissions/permissions.go` to have a function `HasPermissionsInRealms`. Then added `determineListAccessLevel` in `internal/services/resultdb/query_test_variants.go` which looks up the realms once, and returns non-access-denied errors early.",
+      "parentUuid": "d0d26b24_c7f57acf",
+      "revId": "c8fe347007fc3046eeb9d1856cab2b6d50ed0b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "444677b4_5a0ad7f4",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-01-05T00:27:37Z",
       "side": 1,
       "message": "From a security perspective, it would be safer to invert the logic (i.e. default to limited access and only allow full access if the caller explicitly asked for it).\n\nThe meaning of this value may also be clearer if we named it to AccessLevel and made it to an enum, like so:\n```\ntype AccessLevel int\n\nconst (\n  // Simplified Access Level 1. The user has access to metadata only, such as\n  // pass/fail status of tests, test IDs and sanitised failure reasons.\n  AccessLevelSAL1 AccessLevel \u003d iota\n  // The user has access to all test result and exoneration data in the realm\n  // of the invocation being queried.\n  AccessLevelUnrestricted \u003d iota\n)\n\nfunc (a AccessLevel) String() string {\n   switch a {\n   case AccessLevelSAL1:\n     return \"SAL1\"\n   case AccessLevelUnrestricted:\n     return \"Unrestricted\"\n   default:\n     return \"Unknown\"\n   }\n}\n```",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 16
+      },
+      "revId": "c8fe347007fc3046eeb9d1856cab2b6d50ed0b52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10154a2a_3e48c3f4",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-06T06:02:47Z",
+      "side": 1,
+      "message": "Done - I\u0027ve defined the `AccessLevel` type for test variants.",
+      "parentUuid": "444677b4_5a0ad7f4",
       "range": {
         "startLine": 71,
         "startChar": 2,
