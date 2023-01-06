@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01c5bd94_b75c2e8d",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-01-06T03:04:53Z",
+      "side": 1,
+      "message": "Add godoc?",
+      "revId": "80f62de850ab6d3f01e2ad86ed14c31bcc350b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c40a367f_8a502768",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-01-06T03:04:53Z",
+      "side": 1,
+      "message": "Since it\u0027s returning a bool, perhaps use a name that\u0027d indicate that?",
+      "revId": "80f62de850ab6d3f01e2ad86ed14c31bcc350b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffde03cc_dc34fbaa",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-01-06T03:04:53Z",
+      "side": 1,
+      "message": "non gcs artifacts will incur the cost of this block as well, but presumably it\u0027s fine as there\u0027s no good way around it?",
+      "revId": "80f62de850ab6d3f01e2ad86ed14c31bcc350b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a459ddbb_97f1acbf",
+        "filename": "resultdb/internal/services/resultdb/query_artifacts_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-01-06T03:04:53Z",
+      "side": 1,
+      "message": "should it just check the realm associated with the artifact or that\u0027s not the case for query?",
+      "revId": "80f62de850ab6d3f01e2ad86ed14c31bcc350b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
