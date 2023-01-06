@@ -18,21 +18,39 @@ package lucicfgfmtconfig;
 option go_package = "go.chromium.org/luci/lucicfg/buildifier";
 
 message LucicfgFmtConfig {
-  // Argument names in the order they should appear in calls.
-  //
-  // The ordering of an argument can be specific to a function by
-  // specifying the argument name as <function-name>.<arg-name>, where
-  // <function-name> is the name used at the callsite. The name the
-  // function is defined with is not considered. This means that loading a
-  // function with an alias will change which entries apply to calls to the
-  // function. When the ordering for an argument is determined, if
-  // <function-name>.<arg-name> is present, it will use the relative
-  // ordering of that entry to determine the order of the argument in the
-  // call. If <function-name>.<arg-name> is not present and <arg-name> is
-  // present, it will use the relative ordering of that entry to determine
-  // the order of the argument in the call. If neither
-  // <function-name>.<arg-name> nor <arg-name> are present, then the
-  // argument will appear in lexicographic order after any arguments that
-  // are specified in the list.
-  repeated string argument_name_ordering = 1;
+  repeated NameOrderRules nameOrderRules = 1;
+
+  // NameOrderRules will contain paths that are associated with
+  // a specific ordering rule
+  message NameOrderRules {
+    // Relative paths from the directory containing .lucicfgfmtrc file.
+    // All files that map to this path will use the same sorting.
+    repeated string path = 1;
+
+    // Funtion Args Sort will be an optional field. If it is nil
+    // Then we will not apply any call sort rewrites onto the file.
+    // If there are 0 or more args, we will apply the manual sorting
+    // and then the alphanumeric sorting after.
+    FunctionArgsSort function_args_sort = 2;
+
+    message FunctionArgsSort {
+      // Argument names in the order they should appear in calls.
+      //
+      // The ordering of an argument can be specific to a function by
+      // specifying the argument name as <function-name>.<arg-name>, where
+      // <function-name> is the name used at the callsite. The name the
+      // function is defined with is not considered. This means that loading a
+      // function with an alias will change which entries apply to calls to the
+      // function. When the ordering for an argument is determined, if
+      // <function-name>.<arg-name> is present, it will use the relative
+      // ordering of that entry to determine the order of the argument in the
+      // call. If <function-name>.<arg-name> is not present and <arg-name> is
+      // present, it will use the relative ordering of that entry to determine
+      // the order of the argument in the call. If neither
+      // <function-name>.<arg-name> nor <arg-name> are present, then the
+      // argument will appear in lexicographic order after any arguments that
+      // are specified in the list.
+      repeated string argument_name_ordering = 1;
+    }
+  }
 }
