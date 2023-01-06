@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2694f0c3_411b886b",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-06T19:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b15f1e_a82268fc",
+      "range": {
+        "startLine": 23,
+        "startChar": 63,
+        "endLine": 23,
+        "endChar": 64
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5782dbf0_93f7bf64",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-06T18:09:01Z",
       "side": 1,
       "message": "Relative paths from the directory containing the .lucicfgfmtrc file.",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 49
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c631357_f58201da",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-06T19:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5782dbf0_93f7bf64",
       "range": {
         "startLine": 26,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0129d61_72f90ec0",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-06T19:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc48c691_7211e145",
+      "range": {
+        "startLine": 26,
+        "startChar": 51,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff3a8a37_11a10a56",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-01-06T18:09:01Z",
       "side": 1,
       "message": "This comment isn\u0027t really valuable, it\u0027s just restating what the code does.",
+      "range": {
+        "startLine": 126,
+        "startChar": 3,
+        "endLine": 126,
+        "endChar": 45
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8eaca0e5_112b1a60",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-06T19:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff3a8a37_11a10a56",
       "range": {
         "startLine": 126,
         "startChar": 3,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f0d687_b3ae0ba7",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-06T19:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4073cb42_19ea6578",
+      "range": {
+        "startLine": 145,
+        "startChar": 3,
+        "endLine": 145,
+        "endChar": 16
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00acd7d7_f6d96f59",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-01-06T18:09:01Z",
       "side": 1,
       "message": "lucicfgconfig",
+      "range": {
+        "startLine": 146,
+        "startChar": 25,
+        "endLine": 146,
+        "endChar": 38
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55460ecd_e72fda9e",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-06T19:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00acd7d7_f6d96f59",
       "range": {
         "startLine": 146,
         "startChar": 25,
@@ -231,6 +375,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed2b4e81_b20973cb",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-06T19:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30aca813_84cd092e",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 16
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "664ce75c_4178a2c0",
@@ -254,6 +422,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e82e617a_c694b750",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-06T19:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "664ce75c_4178a2c0",
+      "range": {
+        "startLine": 169,
+        "startChar": 9,
+        "endLine": 169,
+        "endChar": 19
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11e89907_931459ef",
@@ -267,6 +459,30 @@
       "writtenOn": "2023-01-06T18:09:01Z",
       "side": 1,
       "message": "I don\u0027t think you need to introduce a new name, I think you can just reuse err.",
+      "range": {
+        "startLine": 172,
+        "startChar": 24,
+        "endLine": 172,
+        "endChar": 28
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab16e9c_10363ee6",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-06T19:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11e89907_931459ef",
       "range": {
         "startLine": 172,
         "startChar": 24,
@@ -313,6 +529,30 @@
       "writtenOn": "2023-01-06T18:09:01Z",
       "side": 1,
       "message": "it will be used",
+      "range": {
+        "startLine": 210,
+        "startChar": 61,
+        "endLine": 210,
+        "endChar": 75
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eebce1c6_429874de",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-06T19:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4e5781b_5e8a7cd0",
       "range": {
         "startLine": 210,
         "startChar": 61,
