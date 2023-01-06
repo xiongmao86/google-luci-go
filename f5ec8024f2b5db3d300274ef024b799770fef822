@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d4c01c4_c623f7a2",
+        "filename": "bisection/culpritaction/revertculprit/fallbackactions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-06T00:17:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7ecbe13_bbba6e5c",
+      "revId": "f5ec8024f2b5db3d300274ef024b799770fef822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "973e63d3_d603ebf3",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-01-05T22:54:56Z",
       "side": 1,
       "message": "optional: You can omit the type of the constant for subsequent constants as it will be inferred to be the same as the previous constant, e.g.\n\n```\nActionTypeCreateRevert ActionType \u003d \"create_revert\"\nActionTypeSubmitRevert \u003d \"submit_revert\"\n...\n```\n\nThis can reduce clutter slightly.",
+      "range": {
+        "startLine": 48,
+        "startChar": 24,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "f5ec8024f2b5db3d300274ef024b799770fef822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca7ffc3f_2a78ede9",
+        "filename": "bisection/culpritaction/revertculprit/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-06T00:17:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "973e63d3_d603ebf3",
       "range": {
         "startLine": 48,
         "startChar": 24,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b4f3030_ae9bbf24",
+        "filename": "bisection/culpritaction/revertculprit/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-06T00:17:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ad7943_0f0f107b",
+      "range": {
+        "startLine": 55,
+        "startChar": 106,
+        "endLine": 55,
+        "endChar": 112
+      },
+      "revId": "f5ec8024f2b5db3d300274ef024b799770fef822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f5e5238_b2a4ba6c",
@@ -98,6 +164,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "754a72ee_f31f5631",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-06T00:17:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f5e5238_b2a4ba6c",
+      "revId": "f5ec8024f2b5db3d300274ef024b799770fef822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82f972f6_ed5f5e5d",
@@ -111,6 +195,30 @@
       "writtenOn": "2023-01-05T22:54:56Z",
       "side": 1,
       "message": "nit/preexisting: LUCI is an initialism, therefore should appear as \"LUCI\" or \"luci\" and not \"Luci\". In this case, \"LUCI\" would be most appropriate.\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#initialisms",
+      "range": {
+        "startLine": 39,
+        "startChar": 5,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "f5ec8024f2b5db3d300274ef024b799770fef822",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d215964c_0bb2f9d3",
+        "filename": "bisection/util/testutil/testutil.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-06T00:17:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82f972f6_ed5f5e5d",
       "range": {
         "startLine": 39,
         "startChar": 5,
