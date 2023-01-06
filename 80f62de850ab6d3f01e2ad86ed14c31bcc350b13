@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "051fd481_94852b1a",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-01-06T18:02:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01c5bd94_b75c2e8d",
+      "revId": "80f62de850ab6d3f01e2ad86ed14c31bcc350b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c40a367f_8a502768",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-01-06T03:04:53Z",
       "side": 1,
       "message": "Since it\u0027s returning a bool, perhaps use a name that\u0027d indicate that?",
+      "revId": "80f62de850ab6d3f01e2ad86ed14c31bcc350b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9860fc9e_294f7854",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-01-06T18:02:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c40a367f_8a502768",
       "revId": "80f62de850ab6d3f01e2ad86ed14c31bcc350b13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5cb1cc73_cd3375f6",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-01-06T18:02:54Z",
+      "side": 1,
+      "message": "We could do a first pass and check if there\u0027s any GCS artifact in the list.\nOther than that I don\u0027t think there\u0027s much we can do about it without complicating things",
+      "parentUuid": "ffde03cc_dc34fbaa",
+      "revId": "80f62de850ab6d3f01e2ad86ed14c31bcc350b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a459ddbb_97f1acbf",
         "filename": "resultdb/internal/services/resultdb/query_artifacts_test.go",
         "patchSetId": 11
@@ -65,6 +119,24 @@
       "writtenOn": "2023-01-06T03:04:53Z",
       "side": 1,
       "message": "should it just check the realm associated with the artifact or that\u0027s not the case for query?",
+      "revId": "80f62de850ab6d3f01e2ad86ed14c31bcc350b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb1563d_4244d2cf",
+        "filename": "resultdb/internal/services/resultdb/query_artifacts_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-01-06T18:02:54Z",
+      "side": 1,
+      "message": "The current state of ResultDB is to ACL based on the queried invocations. I think we should stick with it until we have a better defined schema to support artifact-level realms as it would bring a series of implications that were not considered in the original design.\nSee discussion at https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4112505/4..11/resultdb/internal/services/resultdb/get_artifact.go#b146",
+      "parentUuid": "a459ddbb_97f1acbf",
       "revId": "80f62de850ab6d3f01e2ad86ed14c31bcc350b13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
