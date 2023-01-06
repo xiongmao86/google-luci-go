@@ -22,6 +22,30 @@
       },
       "revId": "29eac7701e5791b03e1098de20033cbc8ea08315",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdddbfc0_d9174d3d",
+        "filename": "buildbucket/appengine/internal/resultdb/resultdb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-06T22:38:52Z",
+      "side": 1,
+      "message": "It\u0027s fine either way, the update_token is what matters. Anyway using project SGTM.",
+      "parentUuid": "a7bac5fa_6b35c524",
+      "range": {
+        "startLine": 165,
+        "startChar": 61,
+        "endLine": 165,
+        "endChar": 70
+      },
+      "revId": "29eac7701e5791b03e1098de20033cbc8ea08315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
