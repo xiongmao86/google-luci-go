@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "89c648cb_30824d0c",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-06T06:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04c0bfb6_bd9addbd",
+      "revId": "699991a4e064a146fde5f441a101f4da1d8bb16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e2f7a36_ec224514",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-01-06T06:17:18Z",
       "side": 1,
       "message": "optional: the invocations are parsed here as well, so perhaps the parse that is currently in determineListAccessLevel should be lifted up to this method.",
+      "range": {
+        "startLine": 105,
+        "startChar": 35,
+        "endLine": 105,
+        "endChar": 77
+      },
+      "revId": "699991a4e064a146fde5f441a101f4da1d8bb16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82524bb5_591fe0f6",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-06T06:46:18Z",
+      "side": 1,
+      "message": "Not 100% sure what you mean, but I think this is about avoiding parsing the invocation names twice, right?\n\nIf yes, I\u0027ve moved the `invocations.ParseNames` call to the top of `QueryTestVariants`, then passed the resulting `ids` to both `determineListAccessLevel` and `graph.Reachable`.",
+      "parentUuid": "9e2f7a36_ec224514",
       "range": {
         "startLine": 105,
         "startChar": 35,
