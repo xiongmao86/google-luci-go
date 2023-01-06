@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7bac5fa_6b35c524",
+        "filename": "buildbucket/appengine/internal/resultdb/resultdb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-06T20:52:15Z",
+      "side": 1,
+      "message": "Py side uses Buildbucket service account which the counterpart in Go is `auth.AsSelf` when creating the client. But after some research and reading the comment of `AsSelf`[1], I think that\u0027s a misuse due to some historical reasons. We should use `auth.AsProject`.  I\u0027ve tested it in Dev, the `AsProject` identity is able to finalize invocations.\n\n[1] \n```\n\t// In LUCI services AsSelf should be used very sparingly, only for internal\n\t// \"maintenance\" RPCs that happen outside of the context of any LUCI project.\n\t// Using AsSelf to authorize RPCs that touch project data leads to \"confused\n\t// deputy\" problems. Prefer to use AsProject when possible.\n\tAsSelf\n```",
+      "range": {
+        "startLine": 165,
+        "startChar": 61,
+        "endLine": 165,
+        "endChar": 70
+      },
+      "revId": "29eac7701e5791b03e1098de20033cbc8ea08315",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
