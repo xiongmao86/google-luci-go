@@ -29,7 +29,7 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 )
 
-func TestBatchGetTestVariants(t *testing.T) {
+func TestVerifyInvocations(t *testing.T) {
 	Convey(`VerifyInvocations`, t, func() {
 		ctx := auth.WithState(testutil.SpannerTestContext(t), &authtest.FakeState{
 			Identity: "user:someone@example.com",
