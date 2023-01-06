@@ -175,6 +175,24 @@
       "parentUuid": "bbb1563d_4244d2cf",
       "revId": "80f62de850ab6d3f01e2ad86ed14c31bcc350b13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb944260_b6427009",
+        "filename": "resultdb/internal/services/resultdb/query_artifacts_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-01-06T20:05:48Z",
+      "side": 1,
+      "message": "Filed b/264687692.\nPlanning to submit this CL on Monday. @meiring@google.com please let us know if you have any other comments",
+      "parentUuid": "2d0d411e_616ca260",
+      "revId": "80f62de850ab6d3f01e2ad86ed14c31bcc350b13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
