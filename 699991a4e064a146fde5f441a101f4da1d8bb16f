@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "402f02d6_def1c6f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-06T06:20:05Z",
+      "side": 1,
+      "message": "Looks great 😊",
+      "revId": "699991a4e064a146fde5f441a101f4da1d8bb16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04c0bfb6_bd9addbd",
+        "filename": "resultdb/internal/services/resultdb/query_test_variants.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-06T06:20:05Z",
+      "side": 1,
+      "message": "optional: Does it make sense to move this down to just above the hasRestricted check, so we only check for this permission if we don\u0027t have unrestricted permissions?",
+      "revId": "699991a4e064a146fde5f441a101f4da1d8bb16f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e2f7a36_ec224514",
