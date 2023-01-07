@@ -16,6 +16,29 @@
       "message": "This should be release first. So that even old version also registered the new task queue when doing 20/80 rollout",
       "revId": "bd8ae0778513602bb40bc4b57629833250a97ee5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8dc069_42766041",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-07T00:42:17Z",
+      "side": 1,
+      "message": "Question: could you remind me why this task is this kind?",
+      "range": {
+        "startLine": 74,
+        "startChar": 16,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "bd8ae0778513602bb40bc4b57629833250a97ee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
