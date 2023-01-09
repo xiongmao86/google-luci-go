@@ -830,6 +830,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f802ef23_7374cca8",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-09T20:59:20Z",
+      "side": 1,
+      "message": "You don\u0027t need a bool; don\u0027t save the slice, just save the pointer to the rule and then at the end you can check if that pointer is nil.",
+      "parentUuid": "f7004fdc_1c1c395f",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 5
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4e5781b_5e8a7cd0",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 12
