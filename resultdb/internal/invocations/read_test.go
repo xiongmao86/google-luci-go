@@ -133,3 +133,25 @@ func TestReadRealms(t *testing.T) {
 		})
 	})
 }
+
+func TestRealmMap(t *testing.T) {
+	Convey(`TestRealmMap`, t, func() {
+		ctx := testutil.SpannerTestContext(t)
+
+		Convey(`Works`, func() {
+			testutil.MustApply(ctx,
+				insertInvocation("inv0", map[string]interface{}{"Realm": "0"}),
+				insertInvocation("inv1", map[string]interface{}{"Realm": "1"}),
+				insertInvocation("inv2", map[string]interface{}{"Realm": "2"}),
+			)
+
+			realmMap, err := RealmMap(span.Single(ctx), NewIDSet("inv0", "inv1", "inv2", "inv3"))
+			So(err, ShouldBeNil)
+			So(realmMap, ShouldResemble, map[ID]string{
+				"inv0": "0",
+				"inv1": "1",
+				"inv2": "2",
+			})
+		})
+	})
+}
