@@ -16,6 +16,24 @@
       "message": "LGTM.\n\nFYI aredulla@ is adding instrumentation to check if anyone is calling the Query... RPCs with more than one invocation. If not, we plan to remove this capability to simplify the code (here and elsewhere):\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4135654",
       "revId": "5c54759c75a3e0eeef6f71586630fac49909dca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "970c57ed_57deabb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-01-09T17:55:45Z",
+      "side": 1,
+      "message": "SG. Thanks for letting me know",
+      "parentUuid": "4836eedd_bad54a4c",
+      "revId": "5c54759c75a3e0eeef6f71586630fac49909dca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
