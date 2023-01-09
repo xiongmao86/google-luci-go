@@ -734,6 +734,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0b36d866_adce7800",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-09T19:07:23Z",
+      "side": 1,
+      "message": "Oops, I thought you meant to just add ruleNameOrdering as a variable outside the return function. I made a change to access the map in memory.",
+      "parentUuid": "7535450f_5b2c408a",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 5
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4e5781b_5e8a7cd0",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 12
