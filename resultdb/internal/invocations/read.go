@@ -208,6 +208,25 @@ func ReadRealm(ctx context.Context, id ID) (string, error) {
 // ReadRealms returns the invocations' realms.
 // Makes a single RPC.
 func ReadRealms(ctx context.Context, ids IDSet) (realms map[ID]string, err error) {
+	realms, err = RealmMap(ctx, ids)
+	if err != nil {
+		return nil, err
+	}
+
+	// Return a NotFound error if ret is missing a requested invocation.
+	for id := range ids {
+		if _, ok := realms[id]; !ok {
+			return nil, appstatus.Errorf(codes.NotFound, "%s not found", id.Name())
+		}
+	}
+	return realms, nil
+}
+
+// RealmMap returns a map keyed by the invocations' ids with their corresponding
+// realms as values.
+// If no realm is found for some invocation, it won't be included in the map.
+// Makes a single RPC.
+func RealmMap(ctx context.Context, ids IDSet) (realms map[ID]string, err error) {
 	ctx, ts := trace.StartSpan(ctx, "resultdb.invocations.ReadRealms")
 	ts.Attribute("cr.dev/count", len(ids))
 	defer func() { ts.End(err) }()
@@ -225,13 +244,6 @@ func ReadRealms(ctx context.Context, ids IDSet) (realms map[ID]string, err error
 	})
 	if err != nil {
 		return nil, err
-	}
-
-	// Return a NotFound error if ret is missing a requested invocation.
-	for id := range ids {
-		if _, ok := realms[id]; !ok {
-			return nil, appstatus.Errorf(codes.NotFound, "%s not found", id.Name())
-		}
 	}
 	return realms, nil
 }
