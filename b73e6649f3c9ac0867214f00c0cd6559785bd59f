@@ -380,6 +380,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e91a7852_7a54eaf3",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-09T17:39:16Z",
+      "side": 1,
+      "message": "No, it just means giving the function type a name:\n```\ntype RewriterGetter func(path string) (*build.Rewriter, error)\n```\nThen you can just use RewriterGetter as the type instead of having to spell out the whole function type everywhere.",
+      "parentUuid": "dd2519ad_491327e4",
+      "range": {
+        "startLine": 147,
+        "startChar": 44,
+        "endLine": 147,
+        "endChar": 86
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e36d56f2_73625371",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 12
