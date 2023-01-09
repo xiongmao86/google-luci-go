@@ -22,6 +22,30 @@
       },
       "revId": "25727cc31b636e7dff7c62ed46a2955271a18a6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53da3b5a_ed835976",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-09T18:30:58Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "7d5e1526_35ae8210",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 64
+      },
+      "revId": "25727cc31b636e7dff7c62ed46a2955271a18a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

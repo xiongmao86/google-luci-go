@@ -402,6 +402,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3010b5d_b945088a",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-09T18:30:58Z",
+      "side": 1,
+      "message": "Oooo, okay. Makes sense",
+      "parentUuid": "e91a7852_7a54eaf3",
+      "range": {
+        "startLine": 147,
+        "startChar": 44,
+        "endLine": 147,
+        "endChar": 86
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e36d56f2_73625371",
@@ -425,6 +449,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c891f44_3e785b6e",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-09T18:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e36d56f2_73625371",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 0
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f196d888_f10e94fb",
@@ -438,6 +486,30 @@
       "writtenOn": "2023-01-06T18:09:01Z",
       "side": 1,
       "message": "It would also make sense to do this once up front and save it in a variable named rootDir or something similar.",
+      "range": {
+        "startLine": 157,
+        "startChar": 24,
+        "endLine": 157,
+        "endChar": 52
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f689bfb_42e04154",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-09T18:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f196d888_f10e94fb",
       "range": {
         "startLine": 157,
         "startChar": 24,
@@ -602,6 +674,30 @@
       "writtenOn": "2023-01-06T18:09:01Z",
       "side": 1,
       "message": "I would also save the NameOrderRules so that you don\u0027t have to loop over the structure again.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 5
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b175b055_967e982a",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-09T18:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "280fecbf_b885165a",
       "range": {
         "startLine": 179,
         "startChar": 0,
