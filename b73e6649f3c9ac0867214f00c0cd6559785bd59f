@@ -782,6 +782,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25467196_462cf6b6",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-09T19:12:29Z",
+      "side": 1,
+      "message": "It\u0027s unnecessary to make a map like that, it doesn\u0027t save you from iterating over the rules for each path. Instead just have another variable along with longestPathMatch like matchingRule, and whenever you update longestPathMatch, update matchingRule to have the current rule value. Then at the end of the loop, if matchingRule is not nil then you make a rewriter using that rule.",
+      "parentUuid": "d22662f1_31f370c5",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 5
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4e5781b_5e8a7cd0",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 12
