@@ -878,6 +878,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05e6af76_90db7df9",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-09T23:37:01Z",
+      "side": 1,
+      "message": "I\u0027d still recommend saving a pointer to the rule, not the FunctionsArgSort, it more clearly aligns with the intention of the code. Look for the rule that has the longest matching path prefix, then once that\u0027s been determined apply whatever logic on the rule to create the appropriate rewriter. Imagine if there was more fields on the rules object than just the function args sorting, we wouldn\u0027t want to be saving every field out of it.",
+      "parentUuid": "ba77eda0_500f777e",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 5
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4e5781b_5e8a7cd0",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 12

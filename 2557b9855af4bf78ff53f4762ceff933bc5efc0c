@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7d25e8f_b2801e65",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-09T23:37:01Z",
+      "side": 1,
+      "message": "This is not used and should be removed.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 162,
+        "endChar": 2
+      },
+      "revId": "2557b9855af4bf78ff53f4762ceff933bc5efc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "598bcb1f_45afab66",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-09T23:37:01Z",
+      "side": 1,
+      "message": "The matching path and the rule should always be updated together otherwise it could end up using a rule that was matched with a previous matching path. Also, you need to confirm that the path actually matches before saving it as the longest matching path.\n\n```\nfor _, pathInDir :\u003d range rule.Path {\n\t// Because all paths are relative, fix them before finding the best match\n\tfixedPathInDir :\u003d filepath.Clean(filepath.Join(luciConfigPathDir, pathInDir))\n\tcommonAncestor, err :\u003d filesystem.GetCommonAncestor(\n\t\t[]string{fixedPathInDir, path},\n\t\tsentinel,\n\t)\n\n\tif err !\u003d nil {\n\t\treturn nil, err\n\t}\n\t\n\tcommonAncestor \u003d filepath.Clean(commonAncestor)\n\tif len(commonAncestor) \u003e len(longestPathMatch) \u0026\u0026 commonAncestor \u003d\u003d fixedPathInDir {\n\t\tlongestPathMatch \u003d commonAncestor\n\t\tmatchingRule \u003d rule\n\t}\n}\n```",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 5
+      },
+      "revId": "2557b9855af4bf78ff53f4762ceff933bc5efc0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
