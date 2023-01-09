@@ -710,6 +710,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7535450f_5b2c408a",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-09T18:34:47Z",
+      "side": 1,
+      "message": "You didn\u0027t do this, rules is still being iterated over twice.",
+      "parentUuid": "b175b055_967e982a",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 5
+      },
+      "revId": "b73e6649f3c9ac0867214f00c0cd6559785bd59f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4e5781b_5e8a7cd0",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 12
