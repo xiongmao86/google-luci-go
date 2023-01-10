@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "932d3fb4_13e27e04",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-10T22:20:03Z",
+      "side": 1,
+      "message": "I don\u0027t quit get it. If a task is cancelled, the backend swarming-build-sync and swarming notification subscription flows currently both handle it. Why do we try to let bbagent send an UpdateBuild for cancellation?",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 71
+      },
+      "revId": "d231aad09d1c25646f3eaf669054e7c457fb8225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8f6dc40d_ea7acfa1",
