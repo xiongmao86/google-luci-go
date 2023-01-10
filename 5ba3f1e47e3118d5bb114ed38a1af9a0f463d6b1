@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5482614f_bb6e5746",
+        "filename": "buildbucket/appengine/rpc/update_build_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1361,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-10T20:44:34Z",
+      "side": 1,
+      "message": "nit: add a check to see that ScheduleCancelBuildTask actually created a task?",
+      "revId": "5ba3f1e47e3118d5bb114ed38a1af9a0f463d6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
