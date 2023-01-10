@@ -677,6 +677,27 @@ func mainImpl() int {
 			case <-dctx.Done():
 			}
 		}()
+		if deadlineEvtCh := lucictx.SoftDeadlineDone(dctx); deadlineEvtCh != nil {
+			go func() {
+				select {
+				case evt := <-deadlineEvtCh:
+					if evt == lucictx.InterruptEvent {
+						// Try to send the cancel time back to Buildbucket at best effort.
+						bbclientInput.bbclient.UpdateBuild(
+							dctx,
+							&bbpb.UpdateBuildRequest{
+								Build: &bbpb.Build{
+									Id:                   bbclientInput.input.Build.Id,
+									CancelTime:           timestamppb.New(clock.Now(dctx)),
+									CancellationMarkdown: fmt.Sprintf("got SoftDeadline event %s from backend", evt),
+								},
+								UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.cancelTime,build.cancellationMarkdown"}},
+							})
+						shutdownCh.close()
+					}
+				}
+			}()
+		}
 		defer close(invokeErr)
 
 		subp, err := invoke.Start(dctx, exeArgs, bbclientInput.input.Build, invokeOpts)
