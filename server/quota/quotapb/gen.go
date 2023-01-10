@@ -16,3 +16,4 @@
 package quotapb
 
 //go:generate cproto -enable-pgv
+//go:generate go run luagen.go quotapb.lua
