@@ -22,6 +22,30 @@
       },
       "revId": "3bf6612f17fc14f05154c6622a455e0fb3747320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7cff2a6_34d96582",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-10T19:05:45Z",
+      "side": 1,
+      "message": "Should we put an explanation of how the function args work too here? Like if it\u0027s nil what it does etc etc.",
+      "parentUuid": "826b1552_06b99dbf",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 88
+      },
+      "revId": "3bf6612f17fc14f05154c6622a455e0fb3747320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
