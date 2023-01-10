@@ -32,6 +32,7 @@ require (
 	github.com/golang/protobuf v1.5.2
 	github.com/gomodule/redigo v1.8.9
 	github.com/google/go-cmp v0.5.9
+	github.com/google/s2a-go v0.0.0-20220928124507-4ae6b7c312f5
 	github.com/google/tink/go v1.7.0
 	github.com/google/uuid v1.3.0
 	github.com/googleapis/gax-go/v2 v2.5.1

@@ -15,11 +15,23 @@
 package handlers
 
 import (
+	"log"
+
+	"go.chromium.org/luci/analysis/internal/bugs/buganizer"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
 )
 
 // IndexPage serves a GET request for the index page.
 func (h *Handlers) IndexPage(ctx *router.Context) {
+	connected, err := buganizer.TestBuganizerConnection(ctx.Context)
+
+	if err != nil {
+		log.Fatalf("Failed to call echo service %v", err)
+	}
+
+	if connected {
+		log.Default().Printf("Connected to buganizer")
+	}
 	templates.MustRender(ctx.Context, ctx.Writer, "pages/index.html", templates.Args{})
 }
