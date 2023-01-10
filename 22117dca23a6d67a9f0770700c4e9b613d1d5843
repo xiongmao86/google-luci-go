@@ -35,6 +35,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e36a8d_ca75c317",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-10T06:14:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d0ef75f_2839cc45",
+      "revId": "22117dca23a6d67a9f0770700c4e9b613d1d5843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b8d3a17_55960e48",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-10T06:14:58Z",
+      "side": 1,
+      "message": "Done in that the realm can no longer be empty.",
+      "parentUuid": "5a6ef5ab_bdf84a28",
+      "revId": "22117dca23a6d67a9f0770700c4e9b613d1d5843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84badbfe_16ad3cc8",
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed85fe89_7e5c4a3d",
+        "filename": "resultdb/internal/invocations/graph/reachable.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-10T06:14:58Z",
+      "side": 1,
+      "message": "Done - when getting reachable invocations, the returned invocations are only those for which a realm was found, and thus exist in the Invocations table.",
+      "parentUuid": "84badbfe_16ad3cc8",
+      "revId": "22117dca23a6d67a9f0770700c4e9b613d1d5843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55164e0c_773f12b0",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-01-10T05:49:01Z",
       "side": 1,
       "message": "Note: You are expanding the content of the cache without moving to a new key scheme or otherwise forcing a purge of the cache contents. This means you must keep backward compatibility with previous cache entries, which have the realm always empty. \n\nAs you probably do not want to do this (as you need the new data populated), I suggest forcing a purge by changing the way cache keys to a new scheme. (E.g. \"reach2:\u003cInvocationID\u003e\" to \"reach3:\u003cInvocationID\u003e\")",
+      "revId": "22117dca23a6d67a9f0770700c4e9b613d1d5843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25165e4e_7979c3ac",
+        "filename": "resultdb/internal/proto/redis.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-10T06:14:58Z",
+      "side": 1,
+      "message": "Thanks, I wasn\u0027t sure on how to force a cache purge - done now.",
+      "parentUuid": "55164e0c_773f12b0",
       "revId": "22117dca23a6d67a9f0770700c4e9b613d1d5843",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
