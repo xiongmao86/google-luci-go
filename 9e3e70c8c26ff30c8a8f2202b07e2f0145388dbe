@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb83d66e_337a0cd1",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-10T02:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d04c4534_7be8e1f2",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "9e3e70c8c26ff30c8a8f2202b07e2f0145388dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95e91fb7_2fc0ae26",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-09T21:54:24Z",
       "side": 1,
       "message": "I would note that all paths are normalized to use \u0027/\u0027, even on windows (and also ensure that this is true in the code)",
+      "range": {
+        "startLine": 28,
+        "startChar": 7,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "9e3e70c8c26ff30c8a8f2202b07e2f0145388dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2480b247_db553040",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-10T02:36:15Z",
+      "side": 1,
+      "message": "good point, how do I ensure this? Do I have to parse the files passed in and make sure they are using back slashes?",
+      "parentUuid": "95e91fb7_2fc0ae26",
       "range": {
         "startLine": 28,
         "startChar": 7,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63228ea1_d15f7c69",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-10T02:36:15Z",
+      "side": 1,
+      "message": "Made a check to throw an error if there are overlapping paths",
+      "parentUuid": "62967ca6_abf2b1cf",
+      "range": {
+        "startLine": 29,
+        "startChar": 44,
+        "endLine": 29,
+        "endChar": 52
+      },
+      "revId": "9e3e70c8c26ff30c8a8f2202b07e2f0145388dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b5a17f5_2fd54f57",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-01-09T21:54:24Z",
       "side": 1,
       "message": "maybe just `arg`? Note how the whole proto will appear in textproto format.\n\n```\nrule {\n  path: \"a/b\"\n  function_args_sort {\n    arg: \"some_arg\"\n    arg: \"some_other_arg\"\n  }\n}\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 22,
+        "endLine": 56,
+        "endChar": 44
+      },
+      "revId": "9e3e70c8c26ff30c8a8f2202b07e2f0145388dbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53b194ee_9899a62f",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-10T02:36:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b5a17f5_2fd54f57",
       "range": {
         "startLine": 56,
         "startChar": 22,
