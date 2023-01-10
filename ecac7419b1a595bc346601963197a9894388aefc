@@ -190,6 +190,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "189fe3dc_17d9f09b",
+        "filename": "analysis/internal/analysis/cluster_history.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-10T04:13:58Z",
+      "side": 1,
+      "message": "Fix?",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d72dd293_81b6cabf",
         "filename": "analysis/proto/v1/changelist.pb.go",
         "patchSetId": 2
@@ -207,6 +224,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88a026dc_45cc8a31",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-10T04:13:58Z",
+      "side": 1,
+      "message": "In LUCI Analysis, we have generally avoided repeating the name of the service in the RPC name.\nE.g. it is Rules.Get not Rules.GetRule, Clusters.BatchGet not Clusters.BatchGetClusters.\n\nNote that this applies only to the naming of the RPC, not the naming of the request and response message, which must still contain the service name to disambiguate them between services. (i.E. GetRequest would clearly be ambiguous across services, so we call them GetClusterRequest and GetRuleRequest.)\n\nThe two exceptions have been QueryClusterSummaries and QueryClusterFailures, the former of which needs to be renamed and the latter we are stuck with because someone started depending on it before I realised the mistake.\n\nSuggested name:\nrpc QueryHistory(QueryClusterHistoryRequest) returns (QueryClusterHistoryResponse) {};",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 22
+      },
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d9e341f_8b25da65",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-10T04:13:58Z",
+      "side": 1,
+      "message": "typo: linearly?",
+      "range": {
+        "startLine": 563,
+        "startChar": 7,
+        "endLine": 563,
+        "endChar": 15
+      },
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a5d1543c_e7844904",
         "filename": "analysis/proto/v1/clusters.proto",
         "patchSetId": 2
@@ -218,6 +281,23 @@
       "writtenOn": "2022-12-22T00:40:02Z",
       "side": 1,
       "message": "A little comment about this would be good.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fca313e_8f9bed61",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-10T04:13:58Z",
+      "side": 1,
+      "message": "This RPC should be adapted to fit within the new metrics framework, e.g. in the response:\n```\nmap\u003cstring, int32\u003e metrics \u003d 1;\n```\nSee [1] for example.\n\nIn the request, the list of metrics to be returned should be included (so that we do not need to compute every metric on every request), see [2]. The list of metrics is conveyed prefixed with \u0027metrics/\u0027 due to aip.dev/122 (\"Fields representing another resource\").\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/proto/v1/clusters.proto;l\u003d270?q\u003dQueryClusterFailures.\n[2] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/proto/v1/clusters.proto;l\u003d379?q\u003dQueryClusterFailures",
       "revId": "ecac7419b1a595bc346601963197a9894388aefc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -252,6 +332,109 @@
       "writtenOn": "2022-12-22T00:40:02Z",
       "side": 1,
       "message": "nit: type `ClusterHistory`.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34351d0_1e5a4b6b",
+        "filename": "analysis/rpc/clusters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-10T04:13:58Z",
+      "side": 1,
+      "message": "allows?",
+      "range": {
+        "startLine": 752,
+        "startChar": 38,
+        "endLine": 752,
+        "endChar": 46
+      },
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fdd11f8_f9b46501",
+        "filename": "analysis/rpc/clusters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-10T04:13:58Z",
+      "side": 1,
+      "message": "It seems the implementation currently does show data for days with zero failures, where those days are at the start or end of the query range.\n\nI think a clean way to address this would be as follows:\n\n- Check the number of days asked is within the retention period of the table (i.e. 90 days).\n- Compute the start and end dates that will be returned at the server side (somewhere in this method), and pass them through to BigQuery. Eliminates the rare chance the time range computed by BigQuery using TIMESTAMP_TRUNC + CURRENT_TIMESTAMP() will be different to the one calculated at the server due to the query happening on a day boundary.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb45c739_1fcc1e66",
+        "filename": "analysis/rpc/clusters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-10T04:13:58Z",
+      "side": 1,
+      "message": "I think it would be slightly cleaner to fill in the missing zeroes in the same method that runs the SQL, as the fact there are no rows for some days is a product of the query design. This avoids implementation details leaking out.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2918166_b999994a",
+        "filename": "analysis/rpc/names.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-10T04:13:58Z",
+      "side": 1,
+      "message": "nit: history",
+      "range": {
+        "startLine": 41,
+        "startChar": 25,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd561abe_4f22a77d",
+        "filename": "analysis/rpc/names.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-10T04:13:58Z",
+      "side": 1,
+      "message": "nit: history",
+      "range": {
+        "startLine": 125,
+        "startChar": 69,
+        "endLine": 125,
+        "endChar": 77
+      },
       "revId": "ecac7419b1a595bc346601963197a9894388aefc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
