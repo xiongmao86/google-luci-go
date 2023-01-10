@@ -39,6 +39,30 @@
       },
       "revId": "6aff2d408d22bb5c2b38fd03a0e39c6bcb1e081a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebee43a5_993e168a",
+        "filename": "buildbucket/appengine/tasks/tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-10T20:21:17Z",
+      "side": 1,
+      "message": "\"builds_v2\" should also be fine. Users are able to know it\u0027s a pubsub by looking into other fields.",
+      "parentUuid": "ee581db8_1b159494",
+      "range": {
+        "startLine": 213,
+        "startChar": 14,
+        "endLine": 213,
+        "endChar": 23
+      },
+      "revId": "6aff2d408d22bb5c2b38fd03a0e39c6bcb1e081a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
