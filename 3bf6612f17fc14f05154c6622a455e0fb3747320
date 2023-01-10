@@ -46,6 +46,76 @@
       },
       "revId": "3bf6612f17fc14f05154c6622a455e0fb3747320",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acceac6b_f36f27b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 21
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-10T19:38:56Z",
+      "side": 1,
+      "message": "Yeah, that wouldn\u0027t be a bad idea.",
+      "parentUuid": "a7cff2a6_34d96582",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 88
+      },
+      "revId": "3bf6612f17fc14f05154c6622a455e0fb3747320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "693f0886_3aa8138d",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-10T19:38:56Z",
+      "side": 1,
+      "message": "nit: trailing whitespace",
+      "range": {
+        "startLine": 30,
+        "startChar": 69,
+        "endLine": 30,
+        "endChar": 70
+      },
+      "revId": "3bf6612f17fc14f05154c6622a455e0fb3747320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ce9caea_f30294dd",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-10T19:38:56Z",
+      "side": 1,
+      "message": "This loop isn\u0027t doing anything since nothing ever gets put into pathSet. A test case should be added to confirm this and more generally to confirm all of the behavior that this CL is enabling.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 2
+      },
+      "revId": "3bf6612f17fc14f05154c6622a455e0fb3747320",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
