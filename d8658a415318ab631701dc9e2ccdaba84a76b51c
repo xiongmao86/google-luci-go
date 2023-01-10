@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc41e144_180a6ed7",
+        "filename": "common/proto/msgpackpb/deteministic.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-10T09:14:54Z",
+      "side": 1,
+      "message": "Unfortunately not; process is recursive, which means that it needs to be pre-declared. I\u0027ll add a comment.",
+      "parentUuid": "38b9b9bf_d4f7009c",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 80,
+        "endChar": 10
+      },
+      "revId": "d8658a415318ab631701dc9e2ccdaba84a76b51c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7d4d2579_71d52893",
         "filename": "common/proto/msgpackpb/doc.go",
         "patchSetId": 3
