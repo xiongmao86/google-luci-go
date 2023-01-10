@@ -161,7 +161,7 @@ func reachableUncached(ctx context.Context, roots invocations.IDSet) (reachable 
 	reachableInvocations := invocations.NewIDSet()
 	reachableInvocations.Union(roots)
 
-	// Find all reachable invocations travesing the graph one level at a time.
+	// Find all reachable invocations traversing the graph one level at a time.
 	nextLevel := invocations.NewIDSet()
 	nextLevel.Union(roots)
 	for len(nextLevel) > 0 {
@@ -182,6 +182,7 @@ func reachableUncached(ctx context.Context, roots invocations.IDSet) (reachable 
 
 	var withTestResults invocations.IDSet
 	var withExonerations invocations.IDSet
+	var realms map[invocations.ID]string
 
 	eg, ctx := errgroup.WithContext(ctx)
 	eg.Go(func() error {
@@ -200,15 +201,28 @@ func reachableUncached(ctx context.Context, roots invocations.IDSet) (reachable 
 		}
 		return nil
 	})
+	eg.Go(func() error {
+		var err error
+		realms, err = invocations.QueryRealms(ctx, reachableInvocations)
+		if err != nil {
+			return errors.Annotate(err, "querying realms of reachable invocations").Err()
+		}
+		return nil
+	})
 	if err := eg.Wait(); err != nil {
 		return nil, err
 	}
 
 	reachable = make(ReachableInvocations, len(reachableInvocations))
 	for inv := range reachableInvocations {
+		realm, ok := realms[inv]
+		if !ok {
+			logging.Warningf(ctx, "missing realm for invocation %s", inv.Name())
+		}
 		reachable[inv] = ReachableInvocation{
 			HasTestResults:      withTestResults.Has(inv),
 			HasTestExonerations: withExonerations.Has(inv),
+			Realm:               realm,
 		}
 	}
 	return reachable, nil
