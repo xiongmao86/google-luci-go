@@ -33,6 +33,24 @@
       "message": "does this string value need to be documented in the proto? e.g. milo should be able to detect this value and link to the swarming task (or other backend) appropriately, I think?",
       "revId": "be301d9d9d76ab6cba1702046e8f886855216b1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4aacd89_9e2021a3",
+        "filename": "buildbucket/appengine/rpc/update_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-10T20:00:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "902db1ab_dfa80bd0",
+      "revId": "be301d9d9d76ab6cba1702046e8f886855216b1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
