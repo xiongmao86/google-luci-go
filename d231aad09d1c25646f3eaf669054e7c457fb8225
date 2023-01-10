@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "d231aad09d1c25646f3eaf669054e7c457fb8225",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ddc1070_21ab8d29",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-10T07:30:31Z",
+      "side": 1,
+      "message": "wdyt about `host.Run` directly implementing this functionality, instead? We want the `build` objects it produces to have the status set correctly already, I think?\n\nThis is also fitting with the separation of intent between `host` and `bbagent` i.e. host package implements all the \u0027generic to all luciexe host applications` and bbagent implements the `minimal set of things specific to Buildbucket, which are not part of luciexe`.",
+      "range": {
+        "startLine": 647,
+        "startChar": 21,
+        "endLine": 647,
+        "endChar": 24
+      },
+      "revId": "d231aad09d1c25646f3eaf669054e7c457fb8225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
