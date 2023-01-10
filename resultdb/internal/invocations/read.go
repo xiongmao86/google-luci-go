@@ -205,10 +205,11 @@ func ReadRealm(ctx context.Context, id ID) (string, error) {
 	return realm, err
 }
 
-// ReadRealms returns the invocations' realms.
+// QueryRealms returns the invocations' realms where available from the
+// Invocations table.
 // Makes a single RPC.
-func ReadRealms(ctx context.Context, ids IDSet) (realms map[ID]string, err error) {
-	ctx, ts := trace.StartSpan(ctx, "resultdb.invocations.ReadRealms")
+func QueryRealms(ctx context.Context, ids IDSet) (realms map[ID]string, err error) {
+	ctx, ts := trace.StartSpan(ctx, "resultdb.invocations.QueryRealms")
 	ts.Attribute("cr.dev/count", len(ids))
 	defer func() { ts.End(err) }()
 
@@ -223,6 +224,23 @@ func ReadRealms(ctx context.Context, ids IDSet) (realms map[ID]string, err error
 		realms[id] = realm.StringVal
 		return nil
 	})
+	if err != nil {
+		return nil, err
+	}
+
+	return realms, nil
+}
+
+// ReadRealms returns the invocations' realms.
+// Returns a NotFound error if unable to get the realm for any of the requested
+// invocations.
+// Makes a single RPC.
+func ReadRealms(ctx context.Context, ids IDSet) (realms map[ID]string, err error) {
+	ctx, ts := trace.StartSpan(ctx, "resultdb.invocations.ReadRealms")
+	ts.Attribute("cr.dev/count", len(ids))
+	defer func() { ts.End(err) }()
+
+	realms, err = QueryRealms(ctx, ids)
 	if err != nil {
 		return nil, err
 	}
