@@ -22,11 +22,17 @@ import (
 	"testing"
 
 	"github.com/golang/mock/gomock"
+	"go.chromium.org/luci/config/cfgclient"
+	"go.chromium.org/luci/gae/impl/memory"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
 	grpcStatus "google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/durationpb"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
+	"go.chromium.org/luci/common/clock/testclock"
+	luciconfig "go.chromium.org/luci/config"
 	"go.chromium.org/luci/common/proto"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/impl/memory"
@@ -41,6 +47,10 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
+type fakeCfgClient struct {
+	luciconfig.Interface
+}
+
 func TestCreateInvocations(t *testing.T) {
 	t.Parallel()
 
@@ -49,6 +59,8 @@ func TestCreateInvocations(t *testing.T) {
 		defer ctl.Finish()
 		mockClient := rdbPb.NewMockRecorderClient(ctl)
 		ctx := SetMockRecorder(context.Background(), mockClient)
+		ctx, _ = testclock.UseTime(ctx, testclock.TestRecentTimeUTC)
+		ctx = cfgclient.Use(ctx, &fakeCfgClient{})
 		ctx = memory.UseInfo(ctx, "cr-buildbucket-dev")
 
 		bqExports := []*rdbPb.BigQueryExport{}
@@ -99,6 +111,7 @@ func TestCreateInvocations(t *testing.T) {
 				&rdbPb.CreateInvocationRequest{
 					InvocationId: "build-1",
 					Invocation: &rdbPb.Invocation{
+						Deadline:         timestamppb.New(testclock.TestRecentTimeUTC),
 						BigqueryExports:  bqExports,
 						ProducerResource: "//cr-buildbucket-dev.appspot.com/builds/1",
 						HistoryOptions:   historyOptions,
@@ -114,6 +127,7 @@ func TestCreateInvocations(t *testing.T) {
 				&rdbPb.CreateInvocationRequest{
 					InvocationId: "build-2",
 					Invocation: &rdbPb.Invocation{
+						Deadline:         timestamppb.New(testclock.TestRecentTimeUTC),
 						BigqueryExports:  bqExports,
 						ProducerResource: "//cr-buildbucket-dev.appspot.com/builds/2",
 						HistoryOptions:   historyOptions,
@@ -134,7 +148,7 @@ func TestCreateInvocations(t *testing.T) {
 			So(builds[1].Proto.Infra.Resultdb.Invocation, ShouldEqual, "invocations/build-2")
 		})
 
-		Convey("build with number", func() {
+		Convey("build with number and expirations", func() {
 			builds := []*model.Build{
 				{
 					ID: 1,
@@ -154,15 +168,19 @@ func TestCreateInvocations(t *testing.T) {
 								BqExports:      bqExports,
 							},
 						},
+						ExecutionTimeout:  durationpb.New(1000),
+						SchedulingTimeout: durationpb.New(1000),
 					},
 				},
 			}
 
+			deadline := testclock.TestRecentTimeUTC.Add(2000)
 			sha256Bldr := sha256.Sum256([]byte("proj1/bucket/builder"))
 			mockClient.EXPECT().CreateInvocation(gomock.Any(), proto.MatcherEqual(
 				&rdbPb.CreateInvocationRequest{
 					InvocationId: "build-1",
 					Invocation: &rdbPb.Invocation{
+						Deadline:         timestamppb.New(deadline),
 						BigqueryExports:  bqExports,
 						ProducerResource: "//cr-buildbucket-dev.appspot.com/builds/1",
 						HistoryOptions:   historyOptions,
@@ -221,6 +239,7 @@ func TestCreateInvocations(t *testing.T) {
 				&rdbPb.CreateInvocationRequest{
 					InvocationId: "build-1",
 					Invocation: &rdbPb.Invocation{
+						Deadline:         timestamppb.New(testclock.TestRecentTimeUTC),
 						BigqueryExports:  bqExports,
 						ProducerResource: "//cr-buildbucket-dev.appspot.com/builds/1",
 						HistoryOptions:   historyOptions,
@@ -308,6 +327,7 @@ func TestCreateInvocations(t *testing.T) {
 				&rdbPb.CreateInvocationRequest{
 					InvocationId: "build-1",
 					Invocation: &rdbPb.Invocation{
+						Deadline:         timestamppb.New(testclock.TestRecentTimeUTC),
 						BigqueryExports:  bqExports,
 						ProducerResource: "//cr-buildbucket-dev.appspot.com/builds/1",
 						HistoryOptions:   historyOptions,
@@ -319,6 +339,7 @@ func TestCreateInvocations(t *testing.T) {
 				&rdbPb.CreateInvocationRequest{
 					InvocationId: "build-2",
 					Invocation: &rdbPb.Invocation{
+						Deadline:         timestamppb.New(testclock.TestRecentTimeUTC),
 						BigqueryExports:  bqExports,
 						ProducerResource: "//cr-buildbucket-dev.appspot.com/builds/2",
 						HistoryOptions:   historyOptions,
