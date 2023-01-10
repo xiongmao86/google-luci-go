@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7fb2f3b_e65893c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-10T05:58:30Z",
+      "side": 1,
+      "message": "lgtm (% chan\u0027s question; I think for task id it probably makes sense to keep)",
+      "revId": "6aff2d408d22bb5c2b38fd03a0e39c6bcb1e081a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee581db8_1b159494",
