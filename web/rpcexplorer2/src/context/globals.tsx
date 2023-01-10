@@ -19,6 +19,9 @@ import {
   useEffect,
 } from 'react';
 
+import ErrorAlert from '../components/error_alert';
+import Loading from '../components/loading';
+
 import { Descriptors, loadDescriptors } from '../data/prpc';
 import { OAuthClient, loadOAuthClient } from '../data/oauth';
 
@@ -94,14 +97,15 @@ export const GlobalsWaiter = ({ children }: GlobalsWaiterProps) => {
   const globalsData = useContext(GlobalsContext);
 
   if (globalsData.isLoading) {
-    return (
-      <p>Loading...</p>
-    );
+    return <Loading />;
   }
 
   if (globalsData.error) {
     return (
-      <p>Error: {globalsData.error.message}</p>
+      <ErrorAlert
+        title="Failed to initialize RPC Explorer"
+        error={globalsData.error}
+      />
     );
   }
 

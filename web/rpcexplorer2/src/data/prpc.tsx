@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-
 // Descriptors holds all type information about RPC APIs exposed by a server.
 export class Descriptors {
   // A list of RPC services exposed by a server.
@@ -190,6 +189,8 @@ const invokeMethod = async <T, >(
   if (!response.ok) {
     throw Error(`HTTP ${response.status}: ${responseBody}`);
   }
+
+  //await new Promise(resolve => setTimeout(resolve, 5000));
 
   return JSON.parse(responseBody) as T;
 };

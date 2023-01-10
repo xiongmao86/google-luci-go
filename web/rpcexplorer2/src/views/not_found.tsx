@@ -12,9 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import Alert from '@mui/material/Alert';
+
 const NotFound = () => {
   return (
-    <p>Unrecognized URL format</p>
+    <Alert severity='error'>
+      Unrecognized URL format
+    </Alert>
   );
 };
 

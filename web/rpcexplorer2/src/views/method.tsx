@@ -15,6 +15,11 @@
 import { useState, useRef, useMemo } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 
+import Container from '@mui/material/Container';
+import Grid from '@mui/material/Grid';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+
 import AceEditor from 'react-ace';
 import 'ace-builds/src-noconflict/mode-json';
 import 'ace-builds/src-noconflict/theme-tomorrow';
@@ -124,55 +129,81 @@ const Method = () => {
   };
 
   return (
-    <>
-      <p>A method {methodName} of {serviceName}</p>
-      <p>{method.help}</p>
+    <Container sx={{ flexGrow: 1 }}>
+      <Grid container spacing={2}>
+        <Grid item xs={12}>
+          <Box>
+            <p>A method {methodName} of {serviceName}</p>
+            <p>{method.help}</p>
+          </Box>
+        </Grid>
 
-      <div>
-        <h4>Request:</h4>
-        <AceEditor
-          ref={requestEditor}
-          mode='json'
-          defaultValue={initialRequest}
-          theme='tomorrow'
-          name='request-editor'
-          width='800px'
-          height='200px'
-          setOptions={{
-            enableBasicAutocompletion: true,
-            useWorker: false,
-          }}
-        />
-      </div>
+        <Grid item xs={12}>
+          <Box
+            component='div'
+            sx={{border: '1px solid #e0e0e0', borderRadius: '2px'}}
+          >
+            <AceEditor
+              ref={requestEditor}
+              mode='json'
+              defaultValue={initialRequest}
+              theme='tomorrow'
+              name='request-editor'
+              width='100%'
+              height='200px'
+              setOptions={{
+                enableBasicAutocompletion: true,
+                useWorker: false,
+              }}
+            />
+          </Box>
+        </Grid>
 
-      <AuthSelector
-        selected={authMethod}
-        onChange={setAuthMethod}
-        oauthClientId={oauthClient.clientId}
-        disabled={running}
-      />
+        <Grid item xs={2}>
+          <Box>
+            {running && <p>Running</p>}
+            {!running && <Button variant="outlined" onClick={invokeMethod}>Execute</Button>}
+            {error && <p>Error: {error.message}</p>}
+          </Box>
+        </Grid>
 
-      {running && <p>Running</p>}
-      {!running && <button type="button" onClick={invokeMethod}>Send</button>}
+        <Grid item xs={10}>
+          <Box>
+            <AuthSelector
+              selected={authMethod}
+              onChange={setAuthMethod}
+              oauthClientId={oauthClient.clientId}
+              disabled={running}
+            />
+          </Box>
+        </Grid>
 
-      {error && <p>Error: {error.message}</p>}
+        <Grid item xs={12}>
+          <Box
+            component='div'
+            sx={{
+              border: '1px solid #e0e0e0',
+              borderRadius: '2px',
+              mb: 2,
+            }}
+          >
+            <AceEditor
+              ref={responseEditor}
+              mode='json'
+              theme='tomorrow'
+              name='response-editor'
+              width='100%'
+              height='400px'
+              setOptions={{
+                readOnly: true,
+                useWorker: false,
+              }}
+            />
+          </Box>
+        </Grid>
 
-      <div>
-        <h4>Response:</h4>
-        <AceEditor
-          ref={responseEditor}
-          mode='json'
-          theme='tomorrow'
-          name='response-editor'
-          width='800px'
-          height='400px'
-          setOptions={{
-            readOnly: true,
-            useWorker: false,
-          }}
-        />
-      </div>
-    </>
+      </Grid>
+    </Container>
   );
 };
 
