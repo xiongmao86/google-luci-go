@@ -644,7 +644,7 @@ func mainImpl() int {
 	shutdownCh := newCloseOnceCh()
 	var statusDetails *bbpb.StatusDetails
 	var subprocErr error
-	builds, err := host.Run(cctx, opts, func(ctx context.Context, hostOpts host.Options) {
+	builds, err := host.Run(cctx, opts, func(ctx context.Context, hostOpts host.Options, shutdown func()) {
 		logging.Infof(ctx, "running luciexe: %q", exeArgs)
 		logging.Infof(ctx, "  (cache dir): %q", bbclientInput.input.CacheDir)
 		invokeOpts := &invoke.Options{
@@ -660,26 +660,40 @@ func mainImpl() int {
 		if nopy2 || experiments.Has(buildbucket.ExperimentRecipePY3) {
 			invokeOpts.Env.Set("RECIPES_USE_PY3", "true")
 		}
-		// Buildbucket assigns some grace period to the surrounding task which is
-		// more than what the user requested in `input.Build.GracePeriod`. We
-		// reserve the difference here so the user task only gets what they asked
-		// for.
-		deadline := lucictx.GetDeadline(ctx)
-		toReserve := deadline.GracePeriodDuration() - bbclientInput.input.Build.GracePeriod.AsDuration()
-		logging.Infof(
-			ctx, "Reserving %s out of %s of grace_period from LUCI_CONTEXT.",
-			toReserve, lucictx.GetDeadline(ctx).GracePeriodDuration())
-		dctx, shutdown := lucictx.TrackSoftDeadline(ctx, toReserve)
+		//// Buildbucket assigns some grace period to the surrounding task which is
+		//// more than what the user requested in `input.Build.GracePeriod`. We
+		//// reserve the difference here so the user task only gets what they asked
+		//// for.
+		//deadline := lucictx.GetDeadline(ctx)
+		//toReserve := deadline.GracePeriodDuration() - bbclientInput.input.Build.GracePeriod.AsDuration()
+		//logging.Infof(
+		//	ctx, "Reserving %s out of %s of grace_period from LUCI_CONTEXT.",
+		//	toReserve, lucictx.GetDeadline(ctx).GracePeriodDuration())
+		//dctx, shutdown := lucictx.TrackSoftDeadline(ctx, toReserve)
 		go func() {
 			select {
 			case <-shutdownCh.ch:
 				shutdown()
-			case <-dctx.Done():
+			case <-ctx.Done():
+				if ctx.Err() == context.Canceled {
+					// Try to send the cancel time back to Buildbucket at best effort.
+					// so error of this update is not checked.
+					bbclientInput.bbclient.UpdateBuild(
+						ctx,
+						&bbpb.UpdateBuildRequest{
+							Build: &bbpb.Build{
+								Id:                   bbclientInput.input.Build.Id,
+								CancelTime:           timestamppb.New(clock.Now(ctx)),
+								CancellationMarkdown: fmt.Sprintf("backend task is canceled"),
+							},
+							UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.cancelTime,build.cancellationMarkdown"}},
+						})
+				}
 			}
 		}()
 		defer close(invokeErr)
 
-		subp, err := invoke.Start(dctx, exeArgs, bbclientInput.input.Build, invokeOpts)
+		subp, err := invoke.Start(ctx, exeArgs, bbclientInput.input.Build, invokeOpts)
 		if err != nil {
 			invokeErr <- err
 			return
