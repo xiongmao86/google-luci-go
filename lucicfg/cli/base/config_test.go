@@ -19,7 +19,13 @@ import (
 
 	"github.com/bazelbuild/buildtools/build"
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/lucicfg/buildifier"
 )
+
+var sampleCallSortArgs = []string{
+	"name1",
+	"name2",
+}
 
 func TestConvertOrderingToTable(t *testing.T) {
 	t.Parallel()
@@ -123,4 +129,87 @@ func TestRewriterFromConfigEmptyMap(t *testing.T) {
 		}
 		So(rewriterFromConfig(nil), ShouldResemble, rewriter)
 	})
+}
+
+func TestGetRewriterDuplicatePath(t *testing.T) {
+	t.Parallel()
+
+	Convey("Duplicate paths in lucicfgfmtrc config should return error", t, func() {
+		_, err := GetRewriterFunc("string", mockLucicfgFmtConfigLoaderDuplicatePath, mockGetCommonAncestor)
+		So(err, ShouldBeError)
+	})
+}
+
+func TestGetRewriter(t *testing.T) {
+	t.Parallel()
+
+	Convey("Testing GetRewriter - 3 cases. Manual + alphasort / alphasort / no callsort", t, func() {
+		rewriterFunc, _ := GetRewriterFunc("string", mockLucicfgFmtConfigLoaderArgSortTest, mockGetCommonAncestor)
+		rewriterManualAlphanumeric, _ := rewriterFunc("a/test.star")
+		rewriterAlphanumeric, _ := rewriterFunc("a/b/test.star")
+		rewriterNoCallsort, _ := rewriterFunc("a/b/c/test.star")
+
+		var actualRewriterManualAlphanumeric = rewriterFromConfig(convertOrderingToTable(sampleCallSortArgs))
+		var actualRewriterAlphanumeric = rewriterFromConfig(convertOrderingToTable([]string{}))
+		var actualRewriterNoCallsort = rewriterFromConfig(nil)
+
+		So(rewriterManualAlphanumeric, ShouldResemble, actualRewriterManualAlphanumeric)
+		So(rewriterAlphanumeric, ShouldResemble, actualRewriterAlphanumeric)
+		So(rewriterNoCallsort, ShouldResemble, actualRewriterNoCallsort)
+	})
+}
+
+func mockLucicfgFmtConfigLoaderDuplicatePath(configPath string) (*buildifier.LucicfgFmtConfig, error) {
+	return &buildifier.LucicfgFmtConfig{
+		Rules: []*buildifier.LucicfgFmtConfig_Rules{
+			{
+				Path: []string{
+					"/", "/",
+				},
+			},
+		},
+	}, nil
+}
+
+func mockLucicfgFmtConfigLoaderArgSortTest(configPath string) (*buildifier.LucicfgFmtConfig, error) {
+	return &buildifier.LucicfgFmtConfig{
+		Rules: []*buildifier.LucicfgFmtConfig_Rules{
+			{ // Represents manual sorting and then alphanumeric sorting ruleset
+				Path: []string{
+					"a",
+				},
+				FunctionArgsSort: &buildifier.LucicfgFmtConfig_Rules_FunctionArgsSort{
+					Arg: sampleCallSortArgs,
+				},
+			},
+			{ // Represents alphanumeric sorting
+				Path: []string{
+					"a/b",
+				},
+				FunctionArgsSort: &buildifier.LucicfgFmtConfig_Rules_FunctionArgsSort{},
+			},
+			{ // Represents no callsort
+				Path: []string{
+					"a/b/c",
+				},
+			},
+		},
+	}, nil
+}
+
+// We want to avoid checking if the file exists, to be simple return matching prefixes
+func mockGetCommonAncestor(paths []string, rootSentinels []string) (string, error) {
+	var string1 = paths[0]
+	var string2 = paths[1]
+	var pointer = 0
+	var matchedString = ""
+	for len(string1) > pointer && len(string2) > pointer {
+		if string1[pointer] == string2[pointer] {
+			matchedString = matchedString + string(string1[pointer])
+			pointer++
+		} else {
+			break
+		}
+	}
+	return matchedString, nil
 }
