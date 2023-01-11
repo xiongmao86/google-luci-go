@@ -115,6 +115,24 @@
       "parentUuid": "e0c14db8_aa373ec8",
       "revId": "70523119584ccd5d3cd881c66c0108665f990aa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71fb47f7_4e5f37d7",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-11T04:03:06Z",
+      "side": 1,
+      "message": "Updated to put the smaller table first in the join statement, so now it\u0027s `... FROM UNNEST(@invIDs) inv JOIN Invocations i ...`",
+      "parentUuid": "7f618f00_3be511fc",
+      "revId": "70523119584ccd5d3cd881c66c0108665f990aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
