@@ -195,25 +195,40 @@ func mkSendFn(ctx context.Context, client BuildsClient, bID int64, canceledBuild
 			req = b.Meta.(*bbpb.UpdateBuildRequest)
 		} else {
 			build := b.Data[0].Item.(*bbpb.Build)
-			adaptedTags := buildbucket.WithoutDisallowedTagKeys(build.Tags)
-			if len(build.Tags) != len(adaptedTags) {
-				build = reflectutil.ShallowCopy(build).(*bbpb.Build)
-				build.Tags = adaptedTags
-			}
-			req = &bbpb.UpdateBuildRequest{
-				Build: build,
-				UpdateMask: &field_mask.FieldMask{
-					Paths: []string{
-						"build.steps",
-						"build.output",
-						"build.summary_markdown",
+			if build.CancelTime != nil {
+				req = &bbpb.UpdateBuildRequest{
+					Build: build,
+					UpdateMask: &field_mask.FieldMask{
+						Paths: []string{
+							"build.steps",
+							"build.output",
+							"build.summary_markdown",
+						},
 					},
-				},
-				Mask: readMask,
+					Mask: readMask,
+				}
+			} else {
+				adaptedTags := buildbucket.WithoutDisallowedTagKeys(build.Tags)
+				if len(build.Tags) != len(adaptedTags) {
+					build = reflectutil.ShallowCopy(build).(*bbpb.Build)
+					build.Tags = adaptedTags
+				}
+				req = &bbpb.UpdateBuildRequest{
+					Build: build,
+					UpdateMask: &field_mask.FieldMask{
+						Paths: []string{
+							"build.steps",
+							"build.output",
+							"build.summary_markdown",
+						},
+					},
+					Mask: readMask,
+				}
+				if len(build.Tags) > 0 {
+					req.UpdateMask.Paths = append(req.UpdateMask.Paths, "build.tags")
+				}
 			}
-			if len(build.Tags) > 0 {
-				req.UpdateMask.Paths = append(req.UpdateMask.Paths, "build.tags")
-			}
+
 			b.Meta = req
 			b.Data[0].Item = nil
 		}
