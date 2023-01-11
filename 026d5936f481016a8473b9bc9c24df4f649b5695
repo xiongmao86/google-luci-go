@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adf76bd3_3e9299c2",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-11T18:39:22Z",
+      "side": 1,
+      "message": "I think it would probably make sense to refactor this a bit so that it wouldn\u0027t be necessary to pass a mock for getting the LucicfgFmtConfig in tests.\n\nYou could add a RewriterFactory type and instead of having LoadLucicfgFmtConfig you would have a GetRewriterFactory function. That function would do the same thing that LoadLucicfgFmtConfig is doing right now, but then also do the check for overlapping paths and at the end it would return a RewriterFactory object. The RewriterFactory would just be a struct that contains the LucicgfFmtConfig and the directory where the config file was located. That struct would then have a function `GetWriter(path string, getCommonAncestor filesystem.CommonAncestorGetter)` which is just the internal function that GetRewriterFunc is returning.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 47
+      },
+      "revId": "026d5936f481016a8473b9bc9c24df4f649b5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722bb7fc_993ade87",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-11T18:39:22Z",
+      "side": 1,
+      "message": "When the value is uninmportant, you can just use interface{} as the type and assign nils rather than creating struct objects.",
+      "range": {
+        "startLine": 160,
+        "startChar": 28,
+        "endLine": 160,
+        "endChar": 36
+      },
+      "revId": "026d5936f481016a8473b9bc9c24df4f649b5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83cbcb41_25b8cd7b",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-11T18:39:22Z",
+      "side": 1,
+      "message": "The actual values that are important for the results of the test, the duplicate paths in this case, shouldn\u0027t be hidden in another function, they should appear in the test function so that a reader can understand what the test is doing just looking at the test itself.",
+      "range": {
+        "startLine": 138,
+        "startChar": 38,
+        "endLine": 138,
+        "endChar": 77
+      },
+      "revId": "026d5936f481016a8473b9bc9c24df4f649b5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9577d31e_dfd48108",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-11T18:39:22Z",
+      "side": 1,
+      "message": "See above comment about the values being present in the test function.",
+      "range": {
+        "startLine": 147,
+        "startChar": 47,
+        "endLine": 147,
+        "endChar": 84
+      },
+      "revId": "026d5936f481016a8473b9bc9c24df4f649b5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c37a8b7_a4b5317f",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-11T18:39:22Z",
+      "side": 1,
+      "message": "I think it would better if filesystem.GetCommonAncestor took a type that abstracted out the os.Lstat call, otherwise there could be changes in the implementation of filesystem.GetCommonAncestor that will break the operation at runtime that wouldn\u0027t be caught during tests since this isn\u0027t actually calling filesystem.GetCommonAncestor.",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 1
+      },
+      "revId": "026d5936f481016a8473b9bc9c24df4f649b5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
