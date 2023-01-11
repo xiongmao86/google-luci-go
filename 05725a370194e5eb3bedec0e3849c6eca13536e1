@@ -39,6 +39,30 @@
       },
       "revId": "05725a370194e5eb3bedec0e3849c6eca13536e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ee8d813_819e2585",
+        "filename": "swarming/server/botsrv/botsrv.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-11T20:20:14Z",
+      "side": 1,
+      "message": "No, this panic can only happen if the code does something like:\n\n```\ngenerateToken(\u0026SomeUnexpectedType{})\nvalidateToken(..., \u0026SomeUnexpectedType{})\n```\n\nThis is a programming mistake (these functions should be used only with expected types), it is appropriate to panic here. In other words, in a correct program (that passes only \u0026PollState{} and \u0026BotSession{} to these functions), it is impossible to induce this panic by manipulating network inputs.\n\nNote that we don\u0027t \"dynamically\" decide what type a deserialized token should be. The server knows what tokens it expects to see in what places (it passes the expected type to validateToken, like on line 151). If a client gives some wrong kind of token, the error will happen on line 235.",
+      "parentUuid": "489b9e7c_527854c5",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 55
+      },
+      "revId": "05725a370194e5eb3bedec0e3849c6eca13536e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
