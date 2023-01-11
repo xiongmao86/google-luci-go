@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "069bfe01_47fc611d",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-11T03:22:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbd1f766_968b9cc8",
+      "range": {
+        "startLine": 217,
+        "startChar": 44,
+        "endLine": 217,
+        "endChar": 45
+      },
+      "revId": "70523119584ccd5d3cd881c66c0108665f990aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0c14db8_aa373ec8",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-01-10T06:25:47Z",
       "side": 1,
       "message": "I just remembered -- span.Read performance is sometimes quite slow compared to the SQL equivalent (where many keys or key ranges queried). Can you benchmark the performance of this call on one of the large multi-thousand invocation graphs?\n\nThis would be a good test candidate:\nhttps://ci.chromium.org/b/8795741401632137665\n\nCan show you how to do this if unsure.\n\nTesting this in dev is hard, and I think testing this upfront will save some time (and possible production incident) compared to testing in prod.",
+      "revId": "70523119584ccd5d3cd881c66c0108665f990aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f618f00_3be511fc",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-11T03:22:54Z",
+      "side": 1,
+      "message": "Thanks. I have updated `QueryRealms` to use `spanutil.Query` with the query `SELECT i.InvocationId, i.Realm FROM Invocations i JOIN UNNEST(@invIDs) inv ON i.InvocationId \u003d inv`.\n\nSee the benchmarking at go/resultdb-queryrealms-benchmarking",
+      "parentUuid": "e0c14db8_aa373ec8",
       "revId": "70523119584ccd5d3cd881c66c0108665f990aa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
