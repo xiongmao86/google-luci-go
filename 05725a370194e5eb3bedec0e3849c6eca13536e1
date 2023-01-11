@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7cc7761_d917d215",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-01-11T18:07:40Z",
+      "side": 1,
+      "message": "LGTM! Just one question about backcompat handling :)",
+      "revId": "05725a370194e5eb3bedec0e3849c6eca13536e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "489b9e7c_527854c5",
+        "filename": "swarming/server/botsrv/botsrv.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-01-11T18:07:40Z",
+      "side": 1,
+      "message": "This would cause a backcompat issue I believe - if we were to ever add a new payload type. I\u0027m assuming that is fine - the failure mode would be that the service returns a `500` error and the bot will eventually retry when the server gets updated to process new code?",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 55
+      },
+      "revId": "05725a370194e5eb3bedec0e3849c6eca13536e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
