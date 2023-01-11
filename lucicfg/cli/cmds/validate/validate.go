@@ -26,6 +26,7 @@ import (
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/system/filesystem"
 
 	"go.chromium.org/luci/lucicfg"
 	"go.chromium.org/luci/lucicfg/buildifier"
@@ -220,8 +221,7 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 		return nil, err
 	}
 
-	// Initialize and return
-	rewriter, err := base.LoadRewriterFromConfig(filepath.Join(entryPath, base.ConfigName))
+	rewriterGetter, err := base.GetRewriterFunc(filepath.Join(entryPath, base.ConfigName), base.LoadLucicfgFmtConfig, filesystem.GetCommonAncestor)
 	if err != nil {
 		return nil, err
 	}
@@ -234,6 +234,6 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 		Output:        output,
 		Meta:          meta,
 		ConfigService: vr.ConfigService,
-	}, rewriter)
+	}, rewriterGetter)
 	return result, err
 }

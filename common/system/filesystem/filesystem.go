@@ -29,6 +29,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 )
 
+type CommonAncestorGetter func(paths []string, rootSentinels []string) (string, error)
+
 // IsNotExist calls os.IsNotExist on the unwrapped err.
 func IsNotExist(err error) bool { return os.IsNotExist(errors.Unwrap(err)) }
 
