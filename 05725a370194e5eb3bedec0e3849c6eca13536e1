@@ -63,6 +63,30 @@
       },
       "revId": "05725a370194e5eb3bedec0e3849c6eca13536e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1eeba8_1ba71374",
+        "filename": "swarming/server/botsrv/botsrv.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-01-11T20:36:10Z",
+      "side": 1,
+      "message": "Ah makes sense! Thanks for the explanation.",
+      "parentUuid": "9ee8d813_819e2585",
+      "range": {
+        "startLine": 303,
+        "startChar": 2,
+        "endLine": 303,
+        "endChar": 55
+      },
+      "revId": "05725a370194e5eb3bedec0e3849c6eca13536e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
