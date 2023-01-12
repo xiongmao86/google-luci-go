@@ -39,6 +39,98 @@
       },
       "revId": "f3abbcfe9ea08a4fedcf644e029daff02a08d4d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95a9c4e6_2f05285a",
+        "filename": "buildbucket/protoutil/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-12T01:24:49Z",
+      "side": 1,
+      "message": "Extract this variable to the global level. Otherwise, this var will be created everytime this func got called.",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 36
+      },
+      "revId": "f3abbcfe9ea08a4fedcf644e029daff02a08d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ffac658_3d6f9bee",
+        "filename": "buildbucket/protoutil/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-12T01:24:49Z",
+      "side": 1,
+      "message": "What if their target contains the word `rpc` in the section of after `://` e.g the target might be `mybackend:// myBBbackendrpc`? We actually only want to check the string before `://` right?",
+      "range": {
+        "startLine": 108,
+        "startChar": 22,
+        "endLine": 108,
+        "endChar": 28
+      },
+      "revId": "f3abbcfe9ea08a4fedcf644e029daff02a08d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b3cf71_6659543e",
+        "filename": "buildbucket/protoutil/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-12T01:24:49Z",
+      "side": 1,
+      "message": "Vague message. Users will wonder what\u0027s the proper format. Actually, I\u0027m also confused what\u0027s the correct format. Is it `{backend_name}://{host_name}`? If so, we\u0027d better include it in the error message.",
+      "range": {
+        "startLine": 114,
+        "startChar": 24,
+        "endLine": 114,
+        "endChar": 71
+      },
+      "revId": "f3abbcfe9ea08a4fedcf644e029daff02a08d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b84f9e49_3adc67e8",
+        "filename": "buildbucket/protoutil/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-12T01:24:49Z",
+      "side": 1,
+      "message": "nit: for TODO, usually we use the format like TODO(crbug.com/xxx) or TODO(username@)",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 8
+      },
+      "revId": "f3abbcfe9ea08a4fedcf644e029daff02a08d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
