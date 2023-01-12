@@ -51,6 +51,24 @@
       "message": "Had to do some modifications to invocations/read.go as this test case was failing with the following error:\n```\n* /usr/local/google/home/jlcruz/chrome_infra/infra/go/src/go.chromium.org/luci/resultdb/internal/services/resultdb/query_artifacts_test.go \n  Line 101:\n  Expected: nil\n  Actual:   \u0027attaching a status: rpc error: code \u003d NotFound desc \u003d invocations/missinginv not found\u0027\n```\nPTAL",
       "revId": "5c54759c75a3e0eeef6f71586630fac49909dca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60f6cb39_b0f961a9",
+        "filename": "resultdb/internal/services/resultdb/query_artifacts_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-01-12T23:27:22Z",
+      "side": 1,
+      "message": "Need approval from @meiring@google.com since I modified 2 new files. Please take a look when you get a chance. Thanks",
+      "parentUuid": "78a811ad_f0f2a3b1",
+      "revId": "5c54759c75a3e0eeef6f71586630fac49909dca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
