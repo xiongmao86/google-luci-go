@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5de2dde7_bfead00d",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1570,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-12T04:14:33Z",
+      "side": 1,
+      "message": "Is the alignment a bit off?",
+      "revId": "0c7508be1be428dadb147e5699a494026be4dd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
