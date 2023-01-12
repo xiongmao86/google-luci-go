@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17777d7c_856936f4",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-12T18:20:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adf76bd3_3e9299c2",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 47
+      },
+      "revId": "026d5936f481016a8473b9bc9c24df4f649b5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "722bb7fc_993ade87",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-11T18:39:22Z",
       "side": 1,
       "message": "When the value is uninmportant, you can just use interface{} as the type and assign nils rather than creating struct objects.",
+      "range": {
+        "startLine": 160,
+        "startChar": 28,
+        "endLine": 160,
+        "endChar": 36
+      },
+      "revId": "026d5936f481016a8473b9bc9c24df4f649b5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81621582_c31c2e08",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-12T18:20:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "722bb7fc_993ade87",
       "range": {
         "startLine": 160,
         "startChar": 28,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb6a397_bd3f2cc2",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-12T18:20:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83cbcb41_25b8cd7b",
+      "range": {
+        "startLine": 138,
+        "startChar": 38,
+        "endLine": 138,
+        "endChar": 77
+      },
+      "revId": "026d5936f481016a8473b9bc9c24df4f649b5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9577d31e_dfd48108",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea4622b_bbcc7837",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-12T18:20:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9577d31e_dfd48108",
+      "range": {
+        "startLine": 147,
+        "startChar": 47,
+        "endLine": 147,
+        "endChar": 84
+      },
+      "revId": "026d5936f481016a8473b9bc9c24df4f649b5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c37a8b7_a4b5317f",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-01-11T18:39:22Z",
       "side": 1,
       "message": "I think it would better if filesystem.GetCommonAncestor took a type that abstracted out the os.Lstat call, otherwise there could be changes in the implementation of filesystem.GetCommonAncestor that will break the operation at runtime that wouldn\u0027t be caught during tests since this isn\u0027t actually calling filesystem.GetCommonAncestor.",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 1
+      },
+      "revId": "026d5936f481016a8473b9bc9c24df4f649b5695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e59b2e19_e3ca5ab9",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-12T18:20:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c37a8b7_a4b5317f",
       "range": {
         "startLine": 200,
         "startChar": 0,
