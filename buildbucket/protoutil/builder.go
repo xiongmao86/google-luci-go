@@ -99,3 +99,21 @@ func ParseBucketID(s string) (string, string, error) {
 		return parts[0], parts[1], nil
 	}
 }
+
+// ValidateTaskBackendTarget validates the target value for a
+// buildbucket task backend.
+func ValidateTaskBackendTarget(target string) error {
+	invalidKeywordsForTaskBackendTarget := []string{"http", "rpc"}
+	for _, word := range invalidKeywordsForTaskBackendTarget {
+		if strings.Contains(target, word) {
+			return errors.Reason("backend task target contains invalid keyword: %s.", word).Err()
+		}
+	}
+	split := strings.Split(target, "://")
+	if len(split) != 2 {
+		return errors.Reason("backend task target was not properly formatted.").Err()
+	}
+	// TODO: Once backend.config_json has values populated and we know what will be in it
+	// create validation for that.
+	return nil
+}

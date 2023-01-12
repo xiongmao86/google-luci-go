@@ -288,25 +288,11 @@ func validateDimensions(dims []*pb.RequestedDimension) error {
 	return nil
 }
 
-func validateInfraBackendTaskTarget(target string) error {
-	invalidKeywordsForTaskBackendTarget := []string{"http", "rpc"}
-	for _, word := range invalidKeywordsForTaskBackendTarget {
-		if strings.Contains(target, word) {
-			return errors.Reason("backend task target contains invalid keyword: %s.", word).Err()
-		}
-	}
-	split := strings.Split(target, "://")
-	if len(split) != 2 {
-		return errors.Reason("backend task target was not properly formatted.").Err()
-	}
-	return nil
-}
-
 func validateInfraBackend(ctx context.Context, ib *pb.BuildInfra_Backend) error {
 	if ib == nil {
 		return nil
 	}
-	return validateInfraBackendTaskTarget(ib.GetTask().GetId().GetTarget())
+	return protoutil.ValidateTaskBackendTarget(ib.GetTask().GetId().GetTarget())
 }
 
 func validateInfraSwarming(is *pb.BuildInfra_Swarming) error {
