@@ -48,11 +48,13 @@ import (
 )
 
 type testRequest struct {
-	Dimensions map[string][]string
-	PollToken  []byte
+	Dimensions   map[string][]string
+	PollToken    []byte
+	SessionToken []byte
 }
 
 func (r *testRequest) ExtractPollToken() []byte               { return r.PollToken }
+func (r *testRequest) ExtractSessionToken() []byte            { return r.SessionToken }
 func (r *testRequest) ExtractDimensions() map[string][]string { return r.Dimensions }
 
 func TestBotHandler(t *testing.T) {
@@ -209,7 +211,7 @@ func TestBotHandler(t *testing.T) {
 			_, seenReq, status, resp := call(req, "some-response", nil)
 			So(seenReq, ShouldBeNil)
 			So(status, ShouldEqual, http.StatusUnauthorized)
-			So(resp, ShouldContainSubstring, "poll state token expired 5m0s ago")
+			So(resp, ShouldContainSubstring, "poll token expired 5m0s ago")
 		})
 
 		Convey("Poll state token dimension overrides", func() {
