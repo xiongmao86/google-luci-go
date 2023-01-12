@@ -71,6 +71,10 @@ def _builder(
         # TaskBackend.
         task_backend = None,
 
+        # led build adjustments.
+        shadow_service_account = None,
+        shadow_pool = None,
+
         # Relations.
         triggers = None,
         triggered_by = None,
@@ -229,6 +233,10 @@ def _builder(
       task_backend: the name of the task backend defined via luci.task_backend(...).
         Supports the module-scoped default.
 
+      shadow_service_account: The different service account to run led builds
+        of the builder.
+      shadow_pool: The different pool to run led builds of the builder.
+
       triggers: builders this builder triggers.
       triggered_by: builders or pollers this builder is triggered by.
       notifies: list of luci.notifier(...) or luci.tree_closer(...) the builder
@@ -270,6 +278,8 @@ def _builder(
         "resultdb": resultdb.validate_settings("settings", resultdb_settings),
         "test_presentation": resultdb.validate_test_presentation("test_presentation", test_presentation),
         "task_backend": keys.task_backend(task_backend) if task_backend != None else None,
+        "shadow_service_account": validate.string("shadow_service_account", shadow_service_account, required = False),
+        "shadow_pool": validate.string("shadow_pool", shadow_pool, required = False),
     }
 
     # Merge explicitly passed properties with the module-scoped defaults.

@@ -38,6 +38,8 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.ci.tester",
     },
+    shadow_service_account = "shadow_builder@example.com",
+    shadow_pool = "shadow_pool",
 )
 
 luci.bucket_constraints(
@@ -74,6 +76,10 @@ luci.bucket(
 #         cipd_version: "refs/heads/main"
 #       }
 #       service_account: "account-3@example.com"
+#       shadow_builder_adjustments {
+#         service_account: "shadow_builder@example.com"
+#         pool: "shadow_pool"
+#       }
 #     }
 #   }
 #   shadow: "ci.shadow"
