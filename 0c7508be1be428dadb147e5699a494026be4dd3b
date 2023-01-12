@@ -16,6 +16,24 @@
       "message": "Is the alignment a bit off?",
       "revId": "0c7508be1be428dadb147e5699a494026be4dd3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67c765ec_cb30b984",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1570,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-12T04:16:46Z",
+      "side": 1,
+      "message": "Good catch, done. Ran `make format` 😊",
+      "parentUuid": "5de2dde7_bfead00d",
+      "revId": "0c7508be1be428dadb147e5699a494026be4dd3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
