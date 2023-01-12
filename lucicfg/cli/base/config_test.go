@@ -15,11 +15,20 @@
 package base
 
 import (
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/bazelbuild/buildtools/build"
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/testing/testfs"
+	"go.chromium.org/luci/lucicfg/buildifier"
 )
+
+var sampleCallSortArgs = []string{
+	"name1",
+	"name2",
+}
 
 func TestConvertOrderingToTable(t *testing.T) {
 	t.Parallel()
@@ -123,4 +132,85 @@ func TestRewriterFromConfigEmptyMap(t *testing.T) {
 		}
 		So(rewriterFromConfig(nil), ShouldResemble, rewriter)
 	})
+}
+
+func TestGetRewriterDuplicatePath(t *testing.T) {
+	var RANDOM_PREFIX = "DELETEAFTER/"
+	var duplicatedConfigContent = `{
+		"rules": [
+			{
+				"path" : [
+					"/", "/"
+				]
+			}
+		]
+	}`
+	layout := map[string]string{
+		ConfigName: duplicatedConfigContent,
+	}
+	wd, _ := os.Getwd()
+	wd = filepath.Join(wd, RANDOM_PREFIX)
+	testfs.Build(wd, layout)
+
+	Convey("Duplicate paths in lucicfgfmtrc config should return error", t, func() {
+		_, err := GetRewriterFactory(filepath.Join(wd, ConfigName))
+		So(err, ShouldBeError)
+	})
+	os.RemoveAll(wd)
+}
+
+func TestGetRewriter(t *testing.T) {
+	// Initialize test Folders/Files
+	// Using this random prefix so we have a target folder to delete
+	var RANDOM_PREFIX = "DELETEAFTER/"
+	layout := map[string]string{
+		filepath.Join(RANDOM_PREFIX, "a/test.star"):     "",
+		filepath.Join(RANDOM_PREFIX, "a/b/test.star"):   "",
+		filepath.Join(RANDOM_PREFIX, "a/b/c/test.star"): "",
+	}
+	wd, _ := os.Getwd()
+	wd = filepath.Join(wd, RANDOM_PREFIX)
+	testfs.Build(wd, layout)
+
+	var rewriterFactory = RewriterFactory{
+		&buildifier.LucicfgFmtConfig{
+			Rules: []*buildifier.LucicfgFmtConfig_Rules{
+				{ // Represents manual sorting and then alphanumeric sorting ruleset
+					Path: []string{
+						filepath.Join(RANDOM_PREFIX, "a"),
+					},
+					FunctionArgsSort: &buildifier.LucicfgFmtConfig_Rules_FunctionArgsSort{
+						Arg: sampleCallSortArgs,
+					},
+				},
+				{ // Represents alphanumeric sorting
+					Path: []string{
+						filepath.Join(RANDOM_PREFIX, "a/b"),
+					},
+					FunctionArgsSort: &buildifier.LucicfgFmtConfig_Rules_FunctionArgsSort{},
+				},
+				{ // Represents no callsort
+					Path: []string{
+						filepath.Join(RANDOM_PREFIX, "a/b/c"),
+					},
+				},
+			},
+		},
+		filepath.Join(wd, ".lucicfgfmtrc"),
+	}
+	Convey("Testing GetRewriter - 3 cases. Manual + alphasort / alphasort / no callsort", t, func() {
+		rewriterManualAlphanumeric, _ := rewriterFactory.GetRewriter(filepath.Join(RANDOM_PREFIX, "a/test.star"))
+		rewriterAlphanumeric, _ := rewriterFactory.GetRewriter(filepath.Join(RANDOM_PREFIX, "a/b/test.star"))
+		rewriterNoCallsort, _ := rewriterFactory.GetRewriter(filepath.Join(RANDOM_PREFIX, "a/b/c/test.star"))
+
+		var actualRewriterManualAlphanumeric = rewriterFromConfig(convertOrderingToTable(sampleCallSortArgs))
+		var actualRewriterAlphanumeric = rewriterFromConfig(convertOrderingToTable([]string{}))
+		var actualRewriterNoCallsort = rewriterFromConfig(nil)
+
+		So(rewriterManualAlphanumeric, ShouldResemble, actualRewriterManualAlphanumeric)
+		So(rewriterAlphanumeric, ShouldResemble, actualRewriterAlphanumeric)
+		So(rewriterNoCallsort, ShouldResemble, actualRewriterNoCallsort)
+	})
+	// Delete generated test files
+	os.RemoveAll(wd)
 }
