@@ -167,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fd45488_f68a4167",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-12T01:05:33Z",
+      "side": 1,
+      "message": "Ah I meant remove this comment because it\u0027s a duplicate of the one in validateTaskBackend. And we can keep that one.",
+      "parentUuid": "e168f740_9c879b52",
+      "range": {
+        "startLine": 583,
+        "startChar": 0,
+        "endLine": 584,
+        "endChar": 31
+      },
+      "revId": "7cb63313593fbfbe88e0dbafe194c5ad384f60d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7975bd5a_1715714a",
         "filename": "buildbucket/appengine/internal/config/project.go",
         "patchSetId": 1

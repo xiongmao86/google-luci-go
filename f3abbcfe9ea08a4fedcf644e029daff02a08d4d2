@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3da22aeb_06932a32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-12T01:05:33Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "f3abbcfe9ea08a4fedcf644e029daff02a08d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebcc83d8_0a819e32",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-12T01:05:33Z",
+      "side": 1,
+      "message": "nit: TODO(crbug/1399576): Change this once bucket proto replaces Swarming message name",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 85
+      },
+      "revId": "f3abbcfe9ea08a4fedcf644e029daff02a08d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
