@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "778d40b9_ec3d77bc",
+        "filename": "swarming/server/botsrv/botsrv.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-12T00:12:58Z",
+      "side": 1,
+      "message": "It appears this bs is needed to be able to do new(B) and then access B\u0027s interface methods like ExtractPollToken. Doing it naively as\n\n```\nfunc InstallHandler[B RequestBody](...) {\n  body :\u003d new(B)\n  ...\n}\n```\n\ndoesn\u0027t work with unhelpful errors:\n\n```\nbody.ExtractPollToken undefined (type *B is pointer to type parameter, not type parameter)\n```\n\nThis is explained in https://go.googlesource.com/proposal/+/refs/heads/master/design/43651-type-parameters.md#pointer-method-example",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 1
+      },
+      "revId": "e731c4792840c5b065099a62374a72ec8b84b14f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29cb7e37_9df4ceb0",
+        "filename": "swarming/server/botsrv/botsrv.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-12T00:12:58Z",
+      "side": 1,
+      "message": "Go doesn\u0027t support generic methods. So this has been demoted to a function.",
+      "range": {
+        "startLine": 126,
+        "startChar": 56,
+        "endLine": 126,
+        "endChar": 65
+      },
+      "revId": "e731c4792840c5b065099a62374a72ec8b84b14f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
