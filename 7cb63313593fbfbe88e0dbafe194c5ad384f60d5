@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea98242_1e67f732",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-12T00:34:05Z",
+      "side": 1,
+      "message": "fixed this in patchset 2!",
+      "parentUuid": "1631e7f3_0243b8a8",
+      "revId": "7cb63313593fbfbe88e0dbafe194c5ad384f60d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "940d3809_e015fedd",
@@ -58,6 +76,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "319f213b_526bf76c",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-12T00:34:05Z",
+      "side": 1,
+      "message": "done!",
+      "parentUuid": "940d3809_e015fedd",
+      "range": {
+        "startLine": 571,
+        "startChar": 5,
+        "endLine": 571,
+        "endChar": 30
+      },
+      "revId": "7cb63313593fbfbe88e0dbafe194c5ad384f60d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "165f9f98_e7a5d237",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-12T00:34:05Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "e8bf96c8_664d33d6",
+      "revId": "7cb63313593fbfbe88e0dbafe194c5ad384f60d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c51c2be0_02b44752",
@@ -83,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e168f740_9c879b52",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-12T00:34:05Z",
+      "side": 1,
+      "message": "ok. Where can I track this though? or do you think it\u0027s unnecessary?",
+      "parentUuid": "c51c2be0_02b44752",
+      "range": {
+        "startLine": 583,
+        "startChar": 0,
+        "endLine": 584,
+        "endChar": 31
+      },
+      "revId": "7cb63313593fbfbe88e0dbafe194c5ad384f60d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7975bd5a_1715714a",
         "filename": "buildbucket/appengine/internal/config/project.go",
         "patchSetId": 1
@@ -94,6 +178,30 @@
       "writtenOn": "2023-01-11T23:51:51Z",
       "side": 1,
       "message": "nit: how about \"only one of swarming host or task backend is allowed\"",
+      "range": {
+        "startLine": 610,
+        "startChar": 14,
+        "endLine": 610,
+        "endChar": 83
+      },
+      "revId": "7cb63313593fbfbe88e0dbafe194c5ad384f60d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e61fcd3_df965667",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-12T00:34:05Z",
+      "side": 1,
+      "message": "done!",
+      "parentUuid": "7975bd5a_1715714a",
       "range": {
         "startLine": 610,
         "startChar": 14,
