@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fc8ae84_386c6f9d",
+        "filename": "buildbucket/protoutil/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-12T17:48:25Z",
+      "side": 1,
+      "message": "Use strings.HasPrefix() instead?",
+      "parentUuid": "6ffac658_3d6f9bee",
+      "range": {
+        "startLine": 108,
+        "startChar": 22,
+        "endLine": 108,
+        "endChar": 28
+      },
+      "revId": "f3abbcfe9ea08a4fedcf644e029daff02a08d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d1b3cf71_6659543e",
         "filename": "buildbucket/protoutil/builder.go",
         "patchSetId": 4
