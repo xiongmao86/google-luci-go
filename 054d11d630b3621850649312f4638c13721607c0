@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c21dd72_14c8eddf",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-13T22:59:34Z",
+      "side": 1,
+      "message": "Riley let me know that would create an import cycle, so nevermind.",
+      "parentUuid": "89c456ca_91324d0b",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 62
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68942acb_953549a7",
