@@ -562,13 +562,17 @@ func setDimensions(req *pb.ScheduleBuildRequest, cfg *pb.BuilderConfig, build *p
 	for _, d := range dims {
 		taskDims = append(taskDims, d...)
 	}
-	sort.Slice(taskDims, func(i, j int) bool {
-		if taskDims[i].Key == taskDims[j].Key {
-			return taskDims[i].Expiration.GetSeconds() < taskDims[j].Expiration.GetSeconds()
-		}
-		return taskDims[i].Key < taskDims[j].Key
-	})
+	sortRequestedDimension(taskDims)
 	build.Infra.Swarming.TaskDimensions = taskDims
+}
+
+func sortRequestedDimension(dims []*pb.RequestedDimension) {
+	sort.Slice(dims, func(i, j int) bool {
+		if dims[i].Key == dims[j].Key {
+			return dims[i].Expiration.GetSeconds() < dims[j].Expiration.GetSeconds()
+		}
+		return dims[i].Key < dims[j].Key
+	})
 }
 
 // setExecutable computes the executable from the given request and builder

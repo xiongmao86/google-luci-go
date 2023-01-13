@@ -73,6 +73,30 @@ func synthesizeBuild(ctx context.Context, schReq *pb.ScheduleBuildRequest) (*pb.
 
 	if bktCfg.Proto.GetShadow() != "" && bktCfg.Proto.Shadow != builder.Bucket {
 		bld.Builder.Bucket = bktCfg.Proto.Shadow
+		shadowBldrCfg := bldrCfg.Config.GetShadowBuilderAdjustments()
+		if shadowBldrCfg != nil {
+			if shadowBldrCfg.ServiceAccount != "" {
+				bld.Infra.Swarming.TaskServiceAccount = shadowBldrCfg.ServiceAccount
+			}
+			if shadowBldrCfg.Pool != "" {
+				var origPool *pb.RequestedDimension
+				for _, dim := range bld.Infra.Swarming.TaskDimensions {
+					if dim.Key == "pool" {
+						origPool = dim
+						break
+					}
+				}
+				if origPool != nil {
+					origPool.Value = shadowBldrCfg.Pool
+				} else {
+					bld.Infra.Swarming.TaskDimensions = append(bld.Infra.Swarming.TaskDimensions, &pb.RequestedDimension{
+						Key:   "pool",
+						Value: shadowBldrCfg.Pool,
+					})
+				}
+				sortRequestedDimension(bld.Infra.Swarming.TaskDimensions)
+			}
+		}
 	}
 	return bld, nil
 }
