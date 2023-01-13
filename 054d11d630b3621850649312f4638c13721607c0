@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "695453f0_0f38440a",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-13T19:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d88e7ff0_9751a40e",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 62
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "521ca3ad_88243e4c",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-13T18:06:09Z",
       "side": 1,
       "message": "This should be inside the test that uses it",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d869f1af_191baa28",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-13T19:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "521ca3ad_88243e4c",
       "range": {
         "startLine": 28,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2675ab35_a66ba8f8",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-13T19:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff4151e1_e38eaf7a",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 34
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "754343c6_50dabbbc",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-01-13T18:06:09Z",
       "side": 1,
       "message": "The data is specific to the test case, it should be inside the Convey block.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 2
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0df7957_f8f7065b",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-13T19:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "754343c6_50dabbbc",
       "range": {
         "startLine": 139,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce743c68_b93680fc",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-13T19:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b8c7f4_1f0526e5",
+      "range": {
+        "startLine": 167,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 36
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3285c950_f840409a",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9bf12b_eaa38cfd",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-13T19:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3285c950_f840409a",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 38
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8db3d0e_fcbba082",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-01-13T18:06:09Z",
       "side": 1,
       "message": "Instead of making assertions on these 3 different cases, you can just make nested Convey blocks for each one. There should also be a case for a path that doesn\u0027t match any of the entries.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 3
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ee9c86_a5812e94",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-13T19:52:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8db3d0e_fcbba082",
       "range": {
         "startLine": 208,
         "startChar": 0,
