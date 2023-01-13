@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f0e8c20d_2ec11109",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-13T00:18:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40d98aae_b057d6ad",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 71
+      },
+      "revId": "d231aad09d1c25646f3eaf669054e7c457fb8225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8f6dc40d_ea7acfa1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -126,6 +150,30 @@
       "side": 1,
       "message": "\u003e wdyt about host.Run directly implementing this functionality, instead?\n\nI uploaded a CL based on my understanding, which may be wrong: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4153754\n\n\u003e We want the `build` objects it produces to have the status set correctly already, I think?\n\nI\u0027m not sure about this... I mean I think currently all build objects it produces only have steps, output or summary_markdown updated, and never cancel_time/cancellation_markdown. \n\nActually if we check the interrupt even in `host.Run`, it won\u0027t have the most up to date build anyway. So if we enqueue a build in `host.Run` for this case, the build will be a special case and we\u0027ll need to handle it specially in bbagent.",
       "parentUuid": "9ddc1070_21ab8d29",
+      "range": {
+        "startLine": 647,
+        "startChar": 21,
+        "endLine": 647,
+        "endChar": 24
+      },
+      "revId": "d231aad09d1c25646f3eaf669054e7c457fb8225",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f36c9ae_ade466de",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-13T00:18:15Z",
+      "side": 1,
+      "message": "I think I have a safer solution in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4153754 now. In that solution `host.Run` directly tracks softdeadline and uses a separate channel to inform bbagent about the interrupt. bbagent then calls UpdateBuild when informed.",
+      "parentUuid": "073cad0c_a4d72934",
       "range": {
         "startLine": 647,
         "startChar": 21,
