@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5054874_50c58f21",
+        "filename": "bisection/culpritverification/verify_culprit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-13T05:49:54Z",
+      "side": 1,
+      "message": "Could you check the suspect\u0027s verification status instead?",
+      "revId": "69f5fb00375826141d441c5e47d13e6e2a947897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
