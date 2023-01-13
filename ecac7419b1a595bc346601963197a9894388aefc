@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1039d229_71978a08",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-13T05:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee2a1b7f_6fefbe2c",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4f1c0cc_cca046ee",
@@ -65,6 +83,24 @@
       "writtenOn": "2022-12-22T00:40:02Z",
       "side": 1,
       "message": "ditto here.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140eea95_f5015fba",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-13T05:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4f1c0cc_cca046ee",
       "revId": "ecac7419b1a595bc346601963197a9894388aefc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -133,6 +169,24 @@
       "writtenOn": "2022-12-22T00:40:02Z",
       "side": 1,
       "message": "nit: can the value can just be in quotes `\"\"`? that reduces the react evaluations.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81afbc07_7ec295f0",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-13T05:53:04Z",
+      "side": 1,
+      "message": "I would prefer to keep type safety than reduce O(1) react evaluations here.",
+      "parentUuid": "43bf5814_3fcb518b",
       "revId": "ecac7419b1a595bc346601963197a9894388aefc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -245,6 +299,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de7fd047_4c3db1d6",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-13T05:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88a026dc_45cc8a31",
+      "range": {
+        "startLine": 140,
+        "startChar": 8,
+        "endLine": 140,
+        "endChar": 22
+      },
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d9e341f_8b25da65",
@@ -258,6 +336,30 @@
       "writtenOn": "2023-01-10T04:13:58Z",
       "side": 1,
       "message": "typo: linearly?",
+      "range": {
+        "startLine": 563,
+        "startChar": 7,
+        "endLine": 563,
+        "endChar": 15
+      },
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cdf65fe_d11e28e9",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 563,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-13T05:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d9e341f_8b25da65",
       "range": {
         "startLine": 563,
         "startChar": 7,
@@ -302,6 +404,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47372b34_2a0e9287",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-13T05:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fca313e_8f9bed61",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8374f89f_98019a32",
@@ -336,6 +456,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bf11215_b1b42f83",
+        "filename": "analysis/rpc/clusters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-13T05:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06ad361f_ce7d22ce",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b34351d0_1e5a4b6b",
@@ -349,6 +487,30 @@
       "writtenOn": "2023-01-10T04:13:58Z",
       "side": 1,
       "message": "allows?",
+      "range": {
+        "startLine": 752,
+        "startChar": 38,
+        "endLine": 752,
+        "endChar": 46
+      },
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "259585aa_8d6d69a9",
+        "filename": "analysis/rpc/clusters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-13T05:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b34351d0_1e5a4b6b",
       "range": {
         "startLine": 752,
         "startChar": 38,
@@ -416,6 +578,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32439f5b_b02680fa",
+        "filename": "analysis/rpc/names.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-13T05:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2918166_b999994a",
+      "range": {
+        "startLine": 41,
+        "startChar": 25,
+        "endLine": 41,
+        "endChar": 33
+      },
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd561abe_4f22a77d",
@@ -429,6 +615,30 @@
       "writtenOn": "2023-01-10T04:13:58Z",
       "side": 1,
       "message": "nit: history",
+      "range": {
+        "startLine": 125,
+        "startChar": 69,
+        "endLine": 125,
+        "endChar": 77
+      },
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "013d6924_6ef736ef",
+        "filename": "analysis/rpc/names.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-13T05:53:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd561abe_4f22a77d",
       "range": {
         "startLine": 125,
         "startChar": 69,
