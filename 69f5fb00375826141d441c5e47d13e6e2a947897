@@ -16,6 +16,24 @@
       "message": "Could you check the suspect\u0027s verification status instead?",
       "revId": "69f5fb00375826141d441c5e47d13e6e2a947897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5eda793_d4fbf500",
+        "filename": "bisection/culpritverification/verify_culprit.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-13T06:04:21Z",
+      "side": 1,
+      "message": "Done. I think for statuses other than Unverified, we should not trigger any rerun build",
+      "parentUuid": "f5054874_50c58f21",
+      "revId": "69f5fb00375826141d441c5e47d13e6e2a947897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
