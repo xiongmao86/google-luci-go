@@ -69,6 +69,24 @@
       "parentUuid": "78a811ad_f0f2a3b1",
       "revId": "5c54759c75a3e0eeef6f71586630fac49909dca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac503b60_a404633d",
+        "filename": "resultdb/internal/services/resultdb/query_artifacts_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-01-13T02:12:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60f6cb39_b0f961a9",
+      "revId": "5c54759c75a3e0eeef6f71586630fac49909dca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
