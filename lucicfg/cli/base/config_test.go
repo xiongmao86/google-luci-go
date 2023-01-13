@@ -15,10 +15,12 @@
 package base
 
 import (
+	"path/filepath"
 	"testing"
 
 	"github.com/bazelbuild/buildtools/build"
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/testing/testfs"
 )
 
 func TestConvertOrderingToTable(t *testing.T) {
@@ -122,5 +124,136 @@ func TestRewriterFromConfigEmptyMap(t *testing.T) {
 			},
 		}
 		So(rewriterFromConfig(nil), ShouldResemble, rewriter)
+	})
+}
+
+func TestGetRewriterDuplicatePath(t *testing.T) {
+	root := t.TempDir()
+
+	Convey("Duplicate paths in lucicfgfmtrc config should return error", t, func() {
+		var duplicatedConfigContent = `{
+			"rules": [
+				{
+					"path" : [
+						"/", "/"
+					]
+				}
+			]
+		}`
+
+		layout := map[string]string{
+			ConfigName: duplicatedConfigContent,
+		}
+
+		if err := testfs.Build(root, layout); err != nil {
+			t.Errorf(err.Error())
+		}
+
+		_, err := GetRewriterFactory(filepath.Join(root, ConfigName))
+		So(err, ShouldBeError)
+	})
+}
+
+func TestGetRewriter(t *testing.T) {
+	root := t.TempDir()
+
+	Convey("Testing GetRewriter", t, func() {
+		// Initialize test Folders/Files
+		layout := map[string]string{
+			"a/test.star":             "",
+			"a/b/test.star":           "",
+			"a/b/c/test.star":         "",
+			"no_rule_match/test.star": "",
+		}
+
+		if err := testfs.Build(root, layout); err != nil {
+			t.Errorf(err.Error())
+		}
+
+		Convey("No matching path returns a rewriter that doesn't apply the callsort rewrite", func() {
+			var rewriterFactory = RewriterFactory{
+				&LucicfgFmtConfig{
+					Rules: []*LucicfgFmtConfig_Rules{},
+				},
+				filepath.Join(root, ".lucicfgfmtrc"),
+			}
+			rewriterNoCallsort, _ := rewriterFactory.GetRewriter("no_rule_match/test.star")
+			var actualRewriterNoCallSort = rewriterFromConfig(nil)
+			So(rewriterNoCallsort, ShouldResemble, actualRewriterNoCallSort)
+		})
+
+		Convey("Matching rule to nil FunctionArgSort, return rewriter without callsort rewrite", func() {
+			var rewriterFactory = RewriterFactory{
+				&LucicfgFmtConfig{
+					Rules: []*LucicfgFmtConfig_Rules{
+						{ // Represents no callsort
+							Path: []string{
+								"a/b/c",
+							},
+						},
+					},
+				},
+				filepath.Join(root, ".lucicfgfmtrc"),
+			}
+			rewriterNoCallSort, _ := rewriterFactory.GetRewriter("a/b/c/test.star")
+			var actualRewriterNoCallSort = rewriterFromConfig(nil)
+			So(rewriterNoCallSort, ShouldResemble, actualRewriterNoCallSort)
+		})
+
+		Convey("Matching rule to non-nil FunctionArgSort, has callsort + ordering", func() {
+			var sampleCallSortArgs = []string{
+				"name1",
+				"name2",
+			}
+			var rewriterFactory = RewriterFactory{
+				&LucicfgFmtConfig{
+					Rules: []*LucicfgFmtConfig_Rules{
+						{ // Represents manual sorting and then alphanumeric sorting ruleset
+							Path: []string{
+								"a",
+							},
+							FunctionArgsSort: &LucicfgFmtConfig_Rules_FunctionArgsSort{
+								Arg: sampleCallSortArgs,
+							},
+						},
+					},
+				},
+				filepath.Join(root, ".lucicfgfmtrc"),
+			}
+			rewriterManualAlphanumeric, _ := rewriterFactory.GetRewriter("a/test.star")
+			var actualRewriterManualAlphanumeric = rewriterFromConfig(convertOrderingToTable(sampleCallSortArgs))
+			So(rewriterManualAlphanumeric, ShouldResemble, actualRewriterManualAlphanumeric)
+		})
+
+		Convey("Matching to multiple rules, accepts the longest match", func() {
+			var sampleCallSortArgs = []string{
+				"name1",
+				"name2",
+			}
+			var rewriterFactory = RewriterFactory{
+				&LucicfgFmtConfig{
+					Rules: []*LucicfgFmtConfig_Rules{
+						{ // Represents manual sorting and then alphanumeric sorting ruleset
+							Path: []string{
+								"a",
+							},
+							FunctionArgsSort: &LucicfgFmtConfig_Rules_FunctionArgsSort{
+								Arg: sampleCallSortArgs,
+							},
+						},
+						{ // Represents alphanumeric sorting
+							Path: []string{
+								"a/b",
+							},
+							FunctionArgsSort: &LucicfgFmtConfig_Rules_FunctionArgsSort{},
+						},
+					},
+				},
+				filepath.Join(root, ".lucicfgfmtrc"),
+			}
+			rewriterAlphanumeric, _ := rewriterFactory.GetRewriter("a/b/test.star")
+			var actualRewriterAlphanumeric = rewriterFromConfig(convertOrderingToTable([]string{}))
+			So(rewriterAlphanumeric, ShouldResemble, actualRewriterAlphanumeric)
+		})
 	})
 }
