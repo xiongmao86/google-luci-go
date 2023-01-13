@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47753e6f_3ad26890",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-13T00:26:58Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to change this; the reason why we were getting the NotFound error is because we were querying the realms of all invocations reachable from the queried invocations (some of which may not exist), when we should just be querying the realms of the queried invocations. (As that is what we should be ACLing on.)\n\nAside: Anne has recently landed a change in this same area:\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4145623\nwhich means the realm is now queried as part of the reachable invocations graph.\n\nI think we can avoid having to make changes to this file, and indeed can delete the need for the RealmMap call in populateFetchURLs entirely. Instead, we can pass populateFetchURLs a list of queried realms, to be populated as follows:\n- in QueryArtifacts, we\u0027ll populate this based on the realm of the invocations that were queried (these can be fetched out of the map returned by graph.Reachable).\n- in List/GetArtifact we\u0027ll just lookup the realm of the invocation and pass that in. (Or ideally we wouldn\u0027t need to, and can just re-use the realm that was fetched as part of the main permission check for these RPCs.)",
+      "revId": "694bee544b33441a69f1aa7218c3e00b74e28033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "398530fd_14e37c89",
+        "filename": "resultdb/internal/services/resultdb/query_artifacts.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-13T00:26:58Z",
+      "side": 1,
+      "message": "I thought we were ACLing based on the realms of the queried invocation, not by the realms of all reachable invocations...\n\nSee earlier discussions:\n- https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4112505/comment/f6abba23_204fcf32/\n- https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4112505/comment/7dbf3350_c1bc4082/",
+      "range": {
+        "startLine": 79,
+        "startChar": 36,
+        "endLine": 79,
+        "endChar": 45
+      },
+      "revId": "694bee544b33441a69f1aa7218c3e00b74e28033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
