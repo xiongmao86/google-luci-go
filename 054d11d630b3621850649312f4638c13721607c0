@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ee27aee_a817dba2",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-13T22:34:12Z",
+      "side": 1,
+      "message": "I think we have that already? I might be missing something/misunderstanding. The method signatures should be only asking for RewriterFactory and the only method that returns (*build.Rewriter,error) is GetRewriter.",
+      "parentUuid": "06755560_8a91776a",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 62
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68942acb_953549a7",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 28
@@ -85,6 +109,30 @@
       "writtenOn": "2023-01-13T21:12:02Z",
       "side": 1,
       "message": "Is this just to check if it\u0027s an absolute path? If so, you can just use filepath.IsAbs instead of doing a Stat call",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 2
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de0aebb_e6ab0f72",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-13T22:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68942acb_953549a7",
       "range": {
         "startLine": 176,
         "startChar": 0,

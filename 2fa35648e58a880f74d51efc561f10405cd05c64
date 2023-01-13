@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b697562_fa3ce0b3",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-13T22:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a960452_53021bdd",
+      "range": {
+        "startLine": 161,
+        "startChar": 28,
+        "endLine": 161,
+        "endChar": 84
+      },
+      "revId": "2fa35648e58a880f74d51efc561f10405cd05c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57ede422_979a0a6d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-13T21:12:02Z",
       "side": 1,
       "message": "Instead of creating one RewriterFactory that all of the Convey blocks use, just create a factory in each convey block that just has the rules necessary for the test.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 3
+      },
+      "revId": "2fa35648e58a880f74d51efc561f10405cd05c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f25c31d_f675986c",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 30
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-13T22:34:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57ede422_979a0a6d",
       "range": {
         "startLine": 179,
         "startChar": 0,
