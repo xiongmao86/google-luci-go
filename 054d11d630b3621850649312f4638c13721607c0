@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89c456ca_91324d0b",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-13T22:35:47Z",
+      "side": 1,
+      "message": "Like in buildifier.go instead of taking `getRewriterForPath func(path string) (*build.Rewriter, error)` and calling `getRewriterForPath(path)`, just take `rewriterFactory *RewriterFactory` and call `rewriterFactory.GetRewriter(path)`",
+      "parentUuid": "7ee27aee_a817dba2",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 62
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68942acb_953549a7",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 28
