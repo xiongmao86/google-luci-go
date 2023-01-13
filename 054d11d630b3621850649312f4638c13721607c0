@@ -50,6 +50,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "06755560_8a91776a",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-13T21:12:02Z",
+      "side": 1,
+      "message": "Sorry, I meant all the spots that are taking func(path string) (*build.Rewriter, error) can just take *RewriterFactory and call the GetRewriter method.",
+      "parentUuid": "695453f0_0f38440a",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 62
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68942acb_953549a7",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-13T21:12:02Z",
+      "side": 1,
+      "message": "Is this just to check if it\u0027s an absolute path? If so, you can just use filepath.IsAbs instead of doing a Stat call",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 2
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "521ca3ad_88243e4c",
         "filename": "lucicfg/cli/base/config_test.go",
         "patchSetId": 28
