@@ -135,6 +135,9 @@ service Clusters {
     // method with filter and order_by support.
     rpc QueryExoneratedTestVariants(QueryClusterExoneratedTestVariantsRequest)
         returns (QueryClusterExoneratedTestVariantsResponse) {};
+
+    rpc QueryHistory(QueryHistoryRequest)
+        returns (QueryHistoryResponse) {};
 }
 
 message ClusterRequest {
@@ -558,4 +561,32 @@ message ClusterExoneratedTestVariant {
     // The partition time of the most recent exoneration of a
     // critical failure.
     google.protobuf.Timestamp last_exoneration = 4;
+}
+
+
+message QueryHistoryRequest {
+    // The resource name of the cluster exonerated test variants to retrieve.
+    // Format: projects/{project}/clusters/{cluster_algorithm}/{cluster_id}
+    string parent = 1;
+
+    // The number of days of history to return.  Maximum of 90 as only 90 days of
+    // history is kept by LUCI Analysis.  Note that the cost of the query scales
+    // linearly with the number of days.
+    int32 days = 2;
+
+    // The resource name(s) of the metrics to include in the cluster histories.
+    // Format: metrics/{metric_id}.
+    // See the metrics field on the luci.analysis.v1.Cluster message for details
+    // about valid metric identifiers.
+    repeated string metrics = 4;
+}
+
+message QueryHistoryResponse {
+    repeated ClusterHistoryDay days = 1;
+}
+
+message ClusterHistoryDay {
+    map<string, int32> metrics = 1;
+    // UTC date in ISO 8601 format, e.g. 2022-11-29
+    string date = 2;
 }

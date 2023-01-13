@@ -18,12 +18,11 @@ import (
 	"fmt"
 	"regexp"
 
-	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/analysis/internal/analysis/metrics"
 	"go.chromium.org/luci/analysis/internal/clustering"
 	"go.chromium.org/luci/analysis/internal/clustering/rules"
 	"go.chromium.org/luci/analysis/internal/config"
+	"go.chromium.org/luci/common/errors"
 )
 
 // Regular expressions for matching resource names used in APIs.
@@ -38,6 +37,11 @@ var (
 	// Cluster algorithm and ID must be further validated by
 	// ClusterID.Validate().
 	ClusterFailuresNameRe = regexp.MustCompile(`^projects/(` + config.ProjectRePattern + `)/clusters/(` + GenericKeyPattern + `)/(` + GenericKeyPattern + `)/failures$`)
+	// ClusterHistoryNameRe performs a partial validation of the resource
+	// name for a cluster's history.
+	// Cluster algorithm and ID must be further validated by
+	// ClusterID.Validate().
+	ClusterHistoryNameRe = regexp.MustCompile(`^projects/(` + config.ProjectRePattern + `)/clusters/(` + GenericKeyPattern + `)/(` + GenericKeyPattern + `)/history$`)
 	// ClusterExoneratedTestVariantsNameRe performs a partial validation of
 	// the resource name for a cluster's exonerated test variants.
 	// Cluster algorithm and ID must be further validated by
@@ -122,6 +126,23 @@ func parseClusterFailuresName(name string) (project string, clusterID clustering
 	match := ClusterFailuresNameRe.FindStringSubmatch(name)
 	if match == nil {
 		return "", clustering.ClusterID{}, errors.New("invalid cluster failures name, expected format: projects/{project}/clusters/{cluster_alg}/{cluster_id}/failures")
+	}
+	algorithm := resolveAlgorithm(match[2])
+	id := match[3]
+	cID := clustering.ClusterID{Algorithm: algorithm, ID: id}
+	if err := cID.Validate(); err != nil {
+		return "", clustering.ClusterID{}, errors.Annotate(err, "invalid cluster identity").Err()
+	}
+	return match[1], cID, nil
+}
+
+// parseClusterFailuresName parses the resource name for a cluster's history
+// into its constituent ID parts. Algorithm aliases are resolved to
+// concrete algorithm names.
+func parseClusterHistoryName(name string) (project string, clusterID clustering.ClusterID, err error) {
+	match := ClusterHistoryNameRe.FindStringSubmatch(name)
+	if match == nil {
+		return "", clustering.ClusterID{}, errors.New("invalid cluster history name, expected format: projects/{project}/clusters/{cluster_alg}/{cluster_id}/history")
 	}
 	algorithm := resolveAlgorithm(match[2])
 	id := match[3]

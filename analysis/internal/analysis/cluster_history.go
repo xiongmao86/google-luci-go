@@ -1,0 +1,138 @@
+// Copyright 2022 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package analysis
+
+import (
+	"context"
+	"fmt"
+	"log"
+	"strings"
+	"time"
+
+	"cloud.google.com/go/bigquery"
+	"google.golang.org/api/iterator"
+
+	"go.chromium.org/luci/analysis/internal/analysis/metrics"
+	"go.chromium.org/luci/analysis/internal/bqutil"
+	"go.chromium.org/luci/analysis/internal/clustering"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/trace"
+)
+
+type ReadClusterHistoryOptions struct {
+	Project   string
+	ClusterID clustering.ClusterID
+	Days      int32
+	Metrics   []metrics.Definition
+}
+
+type ReadClusterHistoryDay struct {
+	Date         time.Time
+	MetricValues map[metrics.ID]int32
+	Realms       []string
+}
+
+// ReadCluster reads information about a list of clusters.
+// If the dataset for the LUCI project does not exist, returns ProjectNotExistsErr.
+func (c *Client) ReadClusterHistory(ctx context.Context, options ReadClusterHistoryOptions) (ret []*ReadClusterHistoryDay, err error) {
+	_, s := trace.StartSpan(ctx, "go.chromium.org/luci/analysis/internal/analysis/ReadClusters")
+	s.Attribute("project", options.Project)
+	defer func() { s.End(err) }()
+
+	dataset, err := bqutil.DatasetForProject(options.Project)
+	if err != nil {
+		return nil, errors.Annotate(err, "getting dataset").Err()
+	}
+
+	// TODO(mwarton): check realms.
+	var precomputeList []string
+	var metricSelectList []string
+	for _, metric := range options.Metrics {
+		itemIdentifier := "unique_test_result_id"
+		if metric.CountSQL != "" {
+			itemIdentifier = metric.ColumnName("item")
+			precomputeList = append(precomputeList, fmt.Sprintf("%s AS %s,", metric.CountSQL, itemIdentifier))
+		}
+		filterIdentifier := "TRUE"
+		if metric.FilterSQL != "" {
+			filterIdentifier = metric.ColumnName("filter")
+			precomputeList = append(precomputeList, fmt.Sprintf("%s AS %s,", metric.FilterSQL, filterIdentifier))
+		}
+		metricColumnName := metric.ColumnName(MetricValueColumnSuffix)
+		metricSelect := fmt.Sprintf("APPROX_COUNT_DISTINCT(IF(%s,%s,NULL)) AS %s,", filterIdentifier, itemIdentifier, metricColumnName)
+		metricSelectList = append(metricSelectList, metricSelect)
+	}
+
+	// Works out to ~ 0.4 cents for 7 days as measured 2022-11-29
+	sql := `
+	WITH items AS (SELECT
+		cluster_algorithm,
+		cluster_id,
+		partition_time,
+		test_run_id,
+		realm,
+		CONCAT(chunk_id, '/', COALESCE(chunk_index, 0)) as unique_test_result_id,
+		` + strings.Join(precomputeList, "\n") + `
+	  FROM
+		clustered_failures f
+	  WHERE
+	    is_included_with_high_priority AND
+		cluster_algorithm = @clusterAlgorithm AND
+		cluster_id = @clusterID AND
+		partition_time > TIMESTAMP_TRUNC(TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL @days DAY), DAY)
+	  )
+	  SELECT
+		timestamp(date(partition_time)) as Date,
+		ARRAY_AGG(realm) as realms,
+		` + strings.Join(metricSelectList, "\n") + `
+	  FROM items
+	  group by 1
+	  order by 1 ASC
+	`
+	log.Println(sql)
+	q := c.client.Query(sql)
+	q.DefaultDatasetID = dataset
+	q.Parameters = []bigquery.QueryParameter{
+		{Name: "clusterAlgorithm", Value: options.ClusterID.Algorithm},
+		{Name: "clusterID", Value: options.ClusterID.ID},
+		{Name: "days", Value: options.Days - 1},
+	}
+	job, err := q.Run(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "querying cluster history").Err()
+	}
+	it, err := job.Read(ctx)
+	if err != nil {
+		return nil, handleJobReadError(err)
+	}
+	days := []*ReadClusterHistoryDay{}
+	for {
+		rowVals := map[string]bigquery.Value{}
+		err := it.Next(&rowVals)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, errors.Annotate(err, "obtain next cluster history day row").Err()
+		}
+		row := &ReadClusterHistoryDay{Date: rowVals["Date"].(time.Time)}
+		row.MetricValues = map[metrics.ID]int32{}
+		for _, metric := range options.Metrics {
+			row.MetricValues[metric.ID] = int32(rowVals[metric.ColumnName(MetricValueColumnSuffix)].(int64))
+		}
+		days = append(days, row)
+	}
+	return days, nil
+}
