@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbe1a943_9a94f9c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-01-13T01:30:31Z",
+      "side": 1,
+      "message": "No worries. Thank you for your valuable feedback!",
+      "parentUuid": "7e994a2e_a50100e9",
+      "revId": "694bee544b33441a69f1aa7218c3e00b74e28033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47753e6f_3ad26890",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6951cf46_81e7aec0",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-01-13T01:30:31Z",
+      "side": 1,
+      "message": "You are right. Reverted this file.\nReusing the `permissions.VerifyInvocations` realm would require a larger refactor that could obfuscate these CL changes so decided to reread the realm for List \u0026 GetArtifact. PTAL",
+      "parentUuid": "47753e6f_3ad26890",
+      "revId": "694bee544b33441a69f1aa7218c3e00b74e28033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "398530fd_14e37c89",
         "filename": "resultdb/internal/services/resultdb/query_artifacts.go",
         "patchSetId": 15
@@ -48,6 +84,30 @@
       "writtenOn": "2023-01-13T00:26:58Z",
       "side": 1,
       "message": "I thought we were ACLing based on the realms of the queried invocation, not by the realms of all reachable invocations...\n\nSee earlier discussions:\n- https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4112505/comment/f6abba23_204fcf32/\n- https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4112505/comment/7dbf3350_c1bc4082/",
+      "range": {
+        "startLine": 79,
+        "startChar": 36,
+        "endLine": 79,
+        "endChar": 45
+      },
+      "revId": "694bee544b33441a69f1aa7218c3e00b74e28033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a5f5f4c_f9ab0522",
+        "filename": "resultdb/internal/services/resultdb/query_artifacts.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-01-13T01:30:31Z",
+      "side": 1,
+      "message": "Ahh, I overlooked the graph.Reachable() call, sorry for the confusion.\nLooks like after Anne\u0027s changes the tests pass either way. Updated as per your other comment",
+      "parentUuid": "398530fd_14e37c89",
       "range": {
         "startLine": 79,
         "startChar": 36,
