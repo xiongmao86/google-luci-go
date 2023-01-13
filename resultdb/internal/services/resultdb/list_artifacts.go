@@ -75,10 +75,11 @@ func (s *resultDBServer) ListArtifacts(ctx context.Context, in *pb.ListArtifacts
 	}
 
 	// Prepare the query.
+	invIDSet := invocations.NewIDSet(invID)
 	q := artifacts.Query{
 		PageSize:       pagination.AdjustPageSize(in.PageSize),
 		PageToken:      in.PageToken,
-		InvocationIDs:  invocations.NewIDSet(invID),
+		InvocationIDs:  invIDSet,
 		ParentIDRegexp: parentIDRegexp,
 		WithGcsURI:     true,
 	}
@@ -89,7 +90,11 @@ func (s *resultDBServer) ListArtifacts(ctx context.Context, in *pb.ListArtifacts
 		return nil, err
 	}
 
-	if err := s.populateFetchURLs(ctx, arts...); err != nil {
+	realmMap, err := invocations.ReadRealms(span.Single(ctx), invIDSet)
+	if err != nil {
+		return nil, err
+	}
+	if err := s.populateFetchURLs(ctx, []string{realmMap[invID]}, arts...); err != nil {
 		return nil, err
 	}
 
