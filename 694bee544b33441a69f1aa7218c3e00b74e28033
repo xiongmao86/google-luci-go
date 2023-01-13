@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c23c6b11_8852cbd2",
+        "filename": "resultdb/internal/invocations/read.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-13T02:02:59Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "6951cf46_81e7aec0",
+      "revId": "694bee544b33441a69f1aa7218c3e00b74e28033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "398530fd_14e37c89",
