@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0cf535f_b459da2e",
+        "filename": "resultdb/internal/services/resultdb/get_artifact.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-01-13T02:11:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eb9787d_09afd227",
+      "range": {
+        "startLine": 138,
+        "startChar": 30,
+        "endLine": 138,
+        "endChar": 40
+      },
+      "revId": "f31d980870ab703a42ac0707e8e96ebe1d53ed34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "897f6f52_68e854ce",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-13T02:00:13Z",
       "side": 1,
       "message": "nit: use ReadRealm(ctx, invID), it is simpler",
+      "range": {
+        "startLine": 93,
+        "startChar": 30,
+        "endLine": 93,
+        "endChar": 40
+      },
+      "revId": "f31d980870ab703a42ac0707e8e96ebe1d53ed34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a18e4a9_6d2a33b6",
+        "filename": "resultdb/internal/services/resultdb/list_artifacts.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-01-13T02:11:56Z",
+      "side": 1,
+      "message": "Done, thanks",
+      "parentUuid": "897f6f52_68e854ce",
       "range": {
         "startLine": 93,
         "startChar": 30,
