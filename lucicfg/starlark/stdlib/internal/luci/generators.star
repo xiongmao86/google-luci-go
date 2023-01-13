@@ -428,6 +428,13 @@ def _buildbucket_builders(bucket):
                 swarming_host = def_swarming_host
             bldr_config.swarming_host = swarming_host
             bldr_config.swarming_tags = node.props.swarming_tags
+
+        if node.props.shadow_service_account or node.props.shadow_pool:
+            bldr_config.shadow_builder_adjustments = buildbucket_pb.BuilderConfig.ShadowBuilderAdjustments(
+                service_account = node.props.shadow_service_account,
+                pool = node.props.shadow_pool,
+            )
+
         builders.append(bldr_config)
     return buildbucket_pb.Swarming(builders = builders) if builders else None
 
