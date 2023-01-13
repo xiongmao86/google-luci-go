@@ -51,8 +51,8 @@ func TestSpy(t *testing.T) {
 		}()
 
 		Convey(`butler active within Run`, func(c C) {
-			ch, err := Run(ctx, nil, func(ctx context.Context, _ Options) {
-				bs, err := bootstrap.Get()
+			ch, err := Run(ctx, nil, func(ctx context.Context, _ Options, _ <-chan struct{}, _ func()) {
+				bs, _ := bootstrap.Get()
 
 				stream, err := bs.Client.NewDatagramStream(
 					ctx, luciexe.BuildProtoStreamSuffix,
