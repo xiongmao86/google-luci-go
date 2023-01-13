@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d88e7ff0_9751a40e",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-13T18:06:09Z",
+      "side": 1,
+      "message": "I don\u0027t think this should be necessary anymore, everything can just take a *RewriterFactory instead",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 62
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521ca3ad_88243e4c",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-13T18:06:09Z",
+      "side": 1,
+      "message": "This should be inside the test that uses it",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4151e1_e38eaf7a",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-13T18:06:09Z",
+      "side": 1,
+      "message": "Use `root :\u003d t.TempDir()` instead, it\u0027ll create a temporary directory that automatically gets removed when the test is done and you don\u0027t need to do anything with the working directory.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 34
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "754343c6_50dabbbc",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-13T18:06:09Z",
+      "side": 1,
+      "message": "The data is specific to the test case, it should be inside the Convey block.",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 2
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b8c7f4_1f0526e5",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-13T18:06:09Z",
+      "side": 1,
+      "message": "See comments in above function.",
+      "range": {
+        "startLine": 167,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 36
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3285c950_f840409a",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-13T18:06:09Z",
+      "side": 1,
+      "message": "The paths here shouldn\u0027t be absolute paths, they should just be \"a\", \"a/b\", \"a/b/c\"",
+      "range": {
+        "startLine": 187,
+        "startChar": 6,
+        "endLine": 187,
+        "endChar": 38
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8db3d0e_fcbba082",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 28
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-13T18:06:09Z",
+      "side": 1,
+      "message": "Instead of making assertions on these 3 different cases, you can just make nested Convey blocks for each one. There should also be a case for a path that doesn\u0027t match any of the entries.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 3
+      },
+      "revId": "054d11d630b3621850649312f4638c13721607c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
