@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16c4378_59a0e313",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:29:10Z",
+      "side": 1,
+      "message": "Update docstring please",
+      "range": {
+        "startLine": 93,
+        "startChar": 12,
+        "endLine": 93,
+        "endChar": 20
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "864a0cbe_a369a44c",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:29:10Z",
+      "side": 1,
+      "message": "Since this is an exported symbol, it definitely needs a doctstring\n\nOut of curiousity, why is this a struct and not something like\n\n```\ntype RewriterFactory func(path string) (*build.Rewriter, error)\n```\n\n?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 29
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6adba791_8982bc6e",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:29:10Z",
+      "side": 1,
+      "message": "I think this should be `rootPath` to be a bit more descriptive of what it is",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fcf0451_8f46a74a",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:29:10Z",
+      "side": 1,
+      "message": "Ah; for some reason I thought this was textproto; Note that jsonpb does not allow you to have comments in the config file. This is frequently _very_ annoying.",
+      "range": {
+        "startLine": 137,
+        "startChar": 11,
+        "endLine": 137,
+        "endChar": 20
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bc85091_2ae600bb",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:29:10Z",
+      "side": 1,
+      "message": "please use https://pkg.go.dev/go.chromium.org/luci/common/data/stringset for this",
+      "range": {
+        "startLine": 141,
+        "startChar": 22,
+        "endLine": 141,
+        "endChar": 28
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a01e7715_3b2188fe",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:29:10Z",
+      "side": 1,
+      "message": "this doesn\u0027t look true currently?",
+      "range": {
+        "startLine": 162,
+        "startChar": 29,
+        "endLine": 162,
+        "endChar": 54
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "763ff5fa_cfb82531",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:29:10Z",
+      "side": 1,
+      "message": "I think \u0027it\u0027 here is the Rewriter?\n\nMaybe\n\n```\nGetRewriter will return the Rewriter which is appropriate for formatting \nthe file at `path`, using the previously loaded formatting configuration.\n```\n\n?",
+      "range": {
+        "startLine": 162,
+        "startChar": 55,
+        "endLine": 163,
+        "endChar": 52
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81f71e6_4d47c568",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:29:10Z",
+      "side": 1,
+      "message": "This seems to not be true any more; I think the config is already fully loaded at this point?",
+      "range": {
+        "startLine": 165,
+        "startChar": 3,
+        "endLine": 166,
+        "endChar": 65
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa8f2109_5949c7bf",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:29:10Z",
+      "side": 1,
+      "message": "this looks fairly complicated; I would:\n  * require that all paths in the loaded config use \"/\" as a delimiter and enforce this when loading the configuration.\n  * rationalize all rule paths to absolute paths one time (when the config is loaded)\n  * convert `path` to an absolute path once.",
+      "range": {
+        "startLine": 183,
+        "startChar": 30,
+        "endLine": 183,
+        "endChar": 35
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1322dd1a_868ff3a3",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:29:10Z",
+      "side": 1,
+      "message": "I think you want filepath.ToSlash https://pkg.go.dev/path/filepath#ToSlash?",
+      "range": {
+        "startLine": 191,
+        "startChar": 20,
+        "endLine": 191,
+        "endChar": 21
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb07ee8_0cd6d27d",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:29:10Z",
+      "side": 1,
+      "message": "I don\u0027t believe you need to clean this path?",
+      "range": {
+        "startLine": 202,
+        "startChar": 29,
+        "endLine": 202,
+        "endChar": 34
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b8992cc_a2e9b566",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:29:10Z",
+      "side": 1,
+      "message": "I would check this condition first",
+      "range": {
+        "startLine": 203,
+        "startChar": 53,
+        "endLine": 203,
+        "endChar": 85
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f50b1c1_670823cb",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:29:10Z",
+      "side": 1,
+      "message": "all exported function need a docstring (but I don\u0027t think this needs to be exported; I think it could be a non-exported `var`, or even just inlined?)",
+      "range": {
+        "startLine": 256,
+        "startChar": 5,
+        "endLine": 256,
+        "endChar": 30
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "009666d2_216ca734",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:29:10Z",
+      "side": 1,
+      "message": "please add a test where two different rules have the same path",
+      "range": {
+        "startLine": 138,
+        "startChar": 5,
+        "endLine": 138,
+        "endChar": 6
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69fe0eb0_aa165bfe",
+        "filename": "lucicfg/cli/base/lucicfgfmtrc.proto",
+        "patchSetId": 32
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:29:10Z",
+      "side": 1,
+      "message": "paths must also be delimited with \"/\"",
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
