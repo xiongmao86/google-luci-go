@@ -72,6 +72,9 @@ func (DevServerDB) GetWhitelistForIdentity(ctx context.Context, ident identity.I
 }
 
 func (DevServerDB) IsInWhitelist(ctx context.Context, ip net.IP, whitelist string) (bool, error) {
+	if whitelist == "localhost" {
+		return ip.IsLoopback(), nil
+	}
 	return false, nil
 }
 
