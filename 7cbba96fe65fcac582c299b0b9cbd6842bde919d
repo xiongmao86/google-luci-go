@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66ded048_8fea5d00",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T08:14:17Z",
+      "side": 1,
+      "message": "you may find https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20230113224005-c3e2c59ed474/common/data/sortby handy (so you don\u0027t have to have the lexical inversion here of keys/expiration/keys)",
+      "revId": "7cbba96fe65fcac582c299b0b9cbd6842bde919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe4a048_5751a123",
+        "filename": "buildbucket/appengine/rpc/synthesize_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T08:14:17Z",
+      "side": 1,
+      "message": "ubernit: inline into if statement",
+      "revId": "7cbba96fe65fcac582c299b0b9cbd6842bde919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20a45212_b758990a",
+        "filename": "buildbucket/appengine/rpc/synthesize_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T08:14:17Z",
+      "side": 1,
+      "message": "not sure if worth since this is _probably_ a small array, but since TaskDimensions is sorted you could use sort.Search to find the insertion index of the pool dimension.",
+      "revId": "7cbba96fe65fcac582c299b0b9cbd6842bde919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
