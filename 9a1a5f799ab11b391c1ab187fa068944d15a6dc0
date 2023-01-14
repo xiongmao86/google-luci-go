@@ -16,6 +16,23 @@
       "message": "Gonna have a follow-up CL to deal with the \"not connected in a given timeframe\" case.",
       "revId": "9a1a5f799ab11b391c1ab187fa068944d15a6dc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f119cd1e_c1ebee71",
+        "filename": "gce/appengine/backend/bots_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T06:42:01Z",
+      "side": 1,
+      "message": "Should there be a regression test for the case where the VM is started, it doesn\u0027t come up in swarming, and then is drained to make sure that the system still waits for the bot to come up before destroying it?",
+      "revId": "9a1a5f799ab11b391c1ab187fa068944d15a6dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
