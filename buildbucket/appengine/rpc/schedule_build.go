@@ -1001,10 +1001,19 @@ func setTimeouts(req *pb.ScheduleBuildRequest, cfg *pb.BuilderConfig, build *pb.
 // request and builder config. Sets fields except those which can only be
 // determined at creation time.
 func buildFromScheduleRequest(ctx context.Context, req *pb.ScheduleBuildRequest, ancestors []int64, pRunID string, cfg *pb.BuilderConfig, globalCfg *pb.SettingsCfg) (b *pb.Build) {
+	if cfg.GetDescriptionHtml() != "" {
+		fmt.Println(cfg.GetDescriptionHtml())
+	}
 	b = &pb.Build{
 		Builder:         req.Builder,
 		Critical:        cfg.GetCritical(),
 		WaitForCapacity: cfg.GetWaitForCapacity() == pb.Trinary_YES,
+	}
+
+	if cfg.GetDescriptionHtml() != "" {
+		b.BuilderInfo = &pb.Build_BuilderInfo{
+			Description: cfg.GetDescriptionHtml(),
+		}
 	}
 
 	if req.Critical != pb.Trinary_UNSET {
