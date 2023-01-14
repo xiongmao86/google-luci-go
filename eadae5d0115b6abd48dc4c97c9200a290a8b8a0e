@@ -16,6 +16,69 @@
       "message": "PTAL.\n\nThis is the alternative approach of https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4149932",
       "revId": "eadae5d0115b6abd48dc4c97c9200a290a8b8a0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce7c4b4_05024006",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:37:52Z",
+      "side": 1,
+      "message": "lgtm w/ comments",
+      "revId": "eadae5d0115b6abd48dc4c97c9200a290a8b8a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95cf43cf_dd946da7",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:37:52Z",
+      "side": 1,
+      "message": "I\u0027m not actually sure that this goroutine is sound; afaict, nothing actually waits for it, so the Go scheduler could choose to never run it, especially if main() exits.",
+      "range": {
+        "startLine": 664,
+        "startChar": 5,
+        "endLine": 664,
+        "endChar": 9
+      },
+      "revId": "eadae5d0115b6abd48dc4c97c9200a290a8b8a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "158e0db9_c6eb324a",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-14T07:37:52Z",
+      "side": 1,
+      "message": "you can make golint go away by doing\n\n```\n_ \u003d thingThatReturnsErrorThatYouWantToIgnore\n```\n\nbut, actually, I would instead log the error so we can debug if this fails and it ends up being an issue.",
+      "range": {
+        "startLine": 672,
+        "startChar": 27,
+        "endLine": 672,
+        "endChar": 38
+      },
+      "revId": "eadae5d0115b6abd48dc4c97c9200a290a8b8a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
