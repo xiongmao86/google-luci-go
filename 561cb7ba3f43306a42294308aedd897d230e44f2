@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff2665e1_3202b6b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-01-15T06:24:07Z",
+      "side": 1,
+      "message": "\u003e Test?",
+      "parentUuid": "b93aed51_60211199",
+      "revId": "561cb7ba3f43306a42294308aedd897d230e44f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97615d99_891ff784",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-01-14T06:53:55Z",
       "side": 1,
       "message": "I would maybe say \"to wait for the swarming bot in the VM to connect to Swarming.\"",
+      "range": {
+        "startLine": 96,
+        "startChar": 89,
+        "endLine": 96,
+        "endChar": 92
+      },
+      "revId": "561cb7ba3f43306a42294308aedd897d230e44f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1c3eb4_382a62d0",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-01-15T06:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97615d99_891ff784",
       "range": {
         "startLine": 96,
         "startChar": 89,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7635e243_40ee3f40",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-01-15T06:24:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff4cc5ac_ac0867cb",
+      "range": {
+        "startLine": 106,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 114
+      },
+      "revId": "561cb7ba3f43306a42294308aedd897d230e44f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae8c56bb_abc9bb09",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-01-14T06:53:55Z",
       "side": 1,
       "message": "same; IIUC if the previous incarnation of this bot died, it may still show as dead, though if GCE provider is deleting bots in Swarming, I think it should show as Deleted... How often does GCE-P hit this?",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 111
+      },
+      "revId": "561cb7ba3f43306a42294308aedd897d230e44f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda48c5b_475bd232",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-01-15T06:24:07Z",
+      "side": 1,
+      "message": "I don\u0027t actually see this in my debugging, I just add it here because you mentioned in the bug that in the above cases \"swarming will tell you that the bot is dead\", a preventive check :)",
+      "parentUuid": "ae8c56bb_abc9bb09",
       "range": {
         "startLine": 114,
         "startChar": 2,
