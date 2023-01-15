@@ -33,6 +33,24 @@
       "message": "Should there be a regression test for the case where the VM is started, it doesn\u0027t come up in swarming, and then is drained to make sure that the system still waits for the bot to come up before destroying it?",
       "revId": "9a1a5f799ab11b391c1ab187fa068944d15a6dc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1cba866_acef94ce",
+        "filename": "gce/appengine/backend/bots_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-01-15T05:35:11Z",
+      "side": 1,
+      "message": "isn\u0027t it the test here? the VM is created (in testing datastore), doesn\u0027t come up in swarming (swarming returns StatusNotFound), it\u0027s also drained, and system won\u0027t schedule any destroy task to it.",
+      "parentUuid": "f119cd1e_c1ebee71",
+      "revId": "9a1a5f799ab11b391c1ab187fa068944d15a6dc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
