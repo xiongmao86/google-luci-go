@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81bf2b46_c28d2294",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1564697
+      },
+      "writtenOn": "2023-01-16T05:09:04Z",
+      "side": 1,
+      "message": "Hi everyone, turns out that Swarming protos can also be updated here, I need this as starlark seems to be using the proto definitions from here.\n\nFor future reference, to update these:\n- Follow the steps at https://source.chromium.org/chromium/infra/infra/+/main:go/README.md to fetch the repo (with added go functionality)\n- Go to cr-infra-go-area/infra/go/src/go.chromium.org/luci/swarming/proto/config\n- Run update.sh",
+      "revId": "da5173b502b30bfdbe28707175e6d73fba98aca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
