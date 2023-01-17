@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46196f9_ca45d6b4",
+        "filename": "swarming/proto/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-17T20:32:01Z",
+      "side": 1,
+      "message": "This extra space bothers me...",
+      "range": {
+        "startLine": 76,
+        "startChar": 59,
+        "endLine": 76,
+        "endChar": 60
+      },
+      "revId": "8de93e1f907f8e313e310083dbad1e1bd025190c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
