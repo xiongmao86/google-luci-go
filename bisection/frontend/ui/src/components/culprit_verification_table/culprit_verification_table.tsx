@@ -27,14 +27,14 @@ import { CulpritVerificationTableRow } from './culprit_verification_table_row/cu
 
 import {
   Analysis,
-  HeuristicSuspect,
+  Suspect,
 } from '../../services/luci_bisection';
 
 interface Props {
   result?: Analysis;
 }
 
-function getRows(suspects: HeuristicSuspect[]) {
+function getRows(suspects: Suspect[]) {
   return suspects.map((suspect) => (
     <CulpritVerificationTableRow
       key={suspect.gitilesCommit.id}
@@ -43,9 +43,32 @@ function getRows(suspects: HeuristicSuspect[]) {
   ));
 }
 
+function getSuspects(result: Analysis | undefined): Suspect[]{ 
+  const heuristicSuspects = result?.heuristicResult?.suspects ?? []
+  const suspects = heuristicSuspects.map((s) => (
+    {
+      gitilesCommit: s.gitilesCommit,
+      reviewUrl: s.reviewUrl,
+      reviewTitle: s.reviewTitle,
+      verificationDetails: s.verificationDetails,
+      type: "Heuristic",
+    }
+  ))
+  if (result?.nthSectionResult?.suspect) {
+    const s = result.nthSectionResult.suspect
+    suspects.push({
+      gitilesCommit: s.gitilesCommit,
+      reviewUrl: s.reviewUrl,
+      reviewTitle: s.reviewTitle,
+      verificationDetails: s.verificationDetails,
+      type: "NthSection",
+    })
+  }
+  return suspects
+}
+
 export const CulpritVerificationTable = ({ result }: Props) => {
-  // TODO: Support nth-section suspects
-  const suspects = result?.heuristicResult?.suspects ?? []
+  const suspects = getSuspects(result)
   if (!suspects || suspects.length == 0) {
     return (
       <span className='data-placeholder'>No culprit verification results</span>
