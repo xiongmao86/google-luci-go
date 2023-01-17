@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "245aa286_8a9752a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-17T20:31:06Z",
+      "side": 1,
+      "message": "This is a copy of protos from luci-py. The source of truth is still in luci-py. There\u0027s a script that does the copying: https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/swarming/proto/update.sh.\n\nHere\u0027s a result of its running pick up other proto changes: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4174734",
+      "revId": "833fdf98fef99bbc46df0df994f55bc465e2b5fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
