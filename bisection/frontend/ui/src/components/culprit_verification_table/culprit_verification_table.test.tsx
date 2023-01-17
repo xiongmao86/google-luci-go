@@ -38,6 +38,11 @@ describe('Test CulpritVerificationTable component', () => {
     expect(screen.getByText('Confirmed Culprit')).toBeInTheDocument();
     expect(screen.getByText('Failed')).toHaveAttribute('href', 'https://ci.chromium.org/b/8877665544332211')
     expect(screen.getByText('Passed')).toHaveAttribute('href', 'https://ci.chromium.org/b/8765432187654321');
+    expect(screen.getByText('def4def: CL 2')).toBeInTheDocument();
+    expect(screen.getByText('NthSection')).toBeInTheDocument();
+    expect(screen.getByText('Error')).toBeInTheDocument();
+    expect(screen.getByText('Infra failed')).toHaveAttribute('href', 'https://ci.chromium.org/b/8877665544332216')
+    expect(screen.getByText('Canceled')).toHaveAttribute('href', 'https://ci.chromium.org/b/8765432187654327');    
   });
 });
 
@@ -108,5 +113,58 @@ function createMockAnalysis(): Analysis {
         },
       ]
     },
+    nthSectionResult: {
+      status: 'SUSPECTFOUND',
+      startTime: '2022-09-06T07:13:16.398865Z',
+      endTime: '2022-09-06T07:13:16.398865Z',
+      blameList: {
+        commits: [],
+      },
+      reruns: [],
+      suspect: {
+          gitilesCommit: {
+            host: 'testHost',
+            project: 'testProject',
+            ref: 'test/ref/dev',
+            id: 'def4def457',
+            position: '298',
+          },
+          reviewTitle: 'CL 2',
+          reviewUrl: 'https://chromium-review.googlesource.com/placeholder/+/99999',
+          verificationDetails: {
+            status: 'Error',
+            suspectRerun: {
+              startTime: '2022-09-06T07:13:16.398865Z',
+              endTime: '2022-09-06T07:13:18.398865Z',
+              bbid: '8877665544332216',
+              rerunResult: {
+                rerunStatus: 'RERUN_STATUS_INFRA_FAILED',
+              },
+              commit: {
+                host: 'testHost',
+                project: 'testProject',
+                ref: 'test/ref/dev',
+                id: 'def456def456',
+              },
+              type: "Culprit Verification",
+            },
+            parentRerun: {
+              startTime: '2022-09-06T07:16:16.398865Z',
+              endTime: '2022-09-06T07:16:31.398865Z',
+              bbid: '8765432187654327',
+              rerunResult: {
+                rerunStatus: 'RERUN_STATUS_CANCELED',
+              },
+              commit: {
+                host: 'testHost',
+                project: 'testProject',
+                ref: 'test/ref/dev',
+                id: 'def456def456',
+              },
+              type: "Culprit Verification",
+            },
+          },
+        },      
+    },    
   };
 };
