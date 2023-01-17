@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4b07f87_04b33965",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-17T19:13:19Z",
+      "side": 1,
+      "message": "Alternatively, validateProjectCfg gets globalCfg already, so you could carry that along the functions.",
+      "parentUuid": "bcca0164_db98410a",
+      "range": {
+        "startLine": 573,
+        "startChar": 35,
+        "endLine": 573,
+        "endChar": 50
+      },
+      "revId": "9ffbe5500b7a9fda95b31ec61f94f3183b16b282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5ed9f11_f0bc1f26",
         "filename": "buildbucket/appengine/internal/config/project.go",
         "patchSetId": 5
