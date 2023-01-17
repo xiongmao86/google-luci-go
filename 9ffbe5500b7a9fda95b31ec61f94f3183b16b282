@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcca0164_db98410a",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-17T19:11:22Z",
+      "side": 1,
+      "message": "Could this also be *validation.Context?\n\nTo also support the usage in create_build.go, I think you could change the function to below:\n\nfunc validateTaskBackend(ctx *validation.Context, target string) error {\n  globalCfg, err :\u003d GetSettingsCfg(ctx.Context)\n\tif err !\u003d nil {\n\t\treturn errors.Annotate(err, \"error fetching service \n  config\").Err()\n\t}\n  return ValidateTaskBackendTarget(globalCfg, target)\n}\n\nfunc ValidateTaskBackendTarget(globalCfg *pb.SettingsCfg, target string) error {\n  \tfor _, config :\u003d range globalCfg.Backend {\n\t\tif config.Target \u003d\u003d target {\n\t\t\treturn nil\n\t\t}\n\t}\n\treturn errors.Reason(\"provided backend target was not in global config\").Err()\n}",
+      "range": {
+        "startLine": 573,
+        "startChar": 35,
+        "endLine": 573,
+        "endChar": 50
+      },
+      "revId": "9ffbe5500b7a9fda95b31ec61f94f3183b16b282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ed9f11_f0bc1f26",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-17T19:11:22Z",
+      "side": 1,
+      "message": "\u003e SA4001: *\u0026x will be simplified to x. It will not copy x.\n\nPlease fix.",
+      "parentUuid": "7605d5c5_0e07aded",
+      "range": {
+        "startLine": 589,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 0
+      },
+      "revId": "9ffbe5500b7a9fda95b31ec61f94f3183b16b282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
