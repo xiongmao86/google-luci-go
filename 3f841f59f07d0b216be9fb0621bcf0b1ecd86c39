@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e336bc8_bd223895",
+        "filename": "milo/ui/src/components/result_entry/text_artifact.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1163674
+      },
+      "writtenOn": "2023-01-17T20:10:53Z",
+      "side": 1,
+      "message": "Thank you for figuring out where to fix this! Note: this should be `anywhere` not `break-anywhere` - thank you again! (tested locally, and `anywhere` fixes it)",
+      "range": {
+        "startLine": 103,
+        "startChar": 23,
+        "endLine": 103,
+        "endChar": 37
+      },
+      "revId": "3f841f59f07d0b216be9fb0621bcf0b1ecd86c39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
