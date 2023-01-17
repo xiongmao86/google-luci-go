@@ -16,6 +16,24 @@
       "message": "You\u0027ll need to update the usages of that field, e.g. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/tasks/backend.go;l\u003d100;drc\u003d85a41bac43522f89f3ec0a6f6cf053686b5deef8",
       "revId": "b925d343a5c353a13ff000e6cc0ebf378465744b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e5ab67_cb4d5592",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-17T20:07:00Z",
+      "side": 1,
+      "message": "yup, just realized that and uploaded the changes!",
+      "parentUuid": "2f5139a9_81d920d7",
+      "revId": "b925d343a5c353a13ff000e6cc0ebf378465744b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
