@@ -237,6 +237,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c2fd42f_e9b26f4f",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4005af3_0d9c8a0d",
+      "range": {
+        "startLine": 137,
+        "startChar": 11,
+        "endLine": 137,
+        "endChar": 20
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bc85091_2ae600bb",
@@ -566,6 +590,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd40de6b_c0675446",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a738c1a_b5504d00",
+      "range": {
+        "startLine": 202,
+        "startChar": 29,
+        "endLine": 202,
+        "endChar": 34
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b8992cc_a2e9b566",
@@ -707,6 +755,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05a16186_0b804580",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9138811f_e69c3dfd",
+      "range": {
+        "startLine": 138,
+        "startChar": 5,
+        "endLine": 138,
+        "endChar": 6
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69fe0eb0_aa165bfe",
@@ -720,6 +792,24 @@
       "writtenOn": "2023-01-14T07:29:10Z",
       "side": 1,
       "message": "paths must also be delimited with \"/\"",
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7d5b4d0_7465b783",
+        "filename": "lucicfg/cli/base/lucicfgfmtrc.proto",
+        "patchSetId": 32
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69fe0eb0_aa165bfe",
       "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
