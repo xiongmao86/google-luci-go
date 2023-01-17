@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ba2b609f_56110a77",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-17T19:53:44Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to re-call it since it will only be re-called if we are validating a builder config that contains a task backend.",
+      "parentUuid": "c4b07f87_04b33965",
+      "range": {
+        "startLine": 573,
+        "startChar": 35,
+        "endLine": 573,
+        "endChar": 50
+      },
+      "revId": "9ffbe5500b7a9fda95b31ec61f94f3183b16b282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d5ed9f11_f0bc1f26",
         "filename": "buildbucket/appengine/internal/config/project.go",
         "patchSetId": 5
@@ -62,6 +86,30 @@
       "side": 1,
       "message": "\u003e SA4001: *\u0026x will be simplified to x. It will not copy x.\n\nPlease fix.",
       "parentUuid": "7605d5c5_0e07aded",
+      "range": {
+        "startLine": 589,
+        "startChar": 0,
+        "endLine": 589,
+        "endChar": 0
+      },
+      "revId": "9ffbe5500b7a9fda95b31ec61f94f3183b16b282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04af9cb8_409d7da5",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-17T19:53:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5ed9f11_f0bc1f26",
       "range": {
         "startLine": 589,
         "startChar": 0,

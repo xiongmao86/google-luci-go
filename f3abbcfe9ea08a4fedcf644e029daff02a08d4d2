@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52e6fe22_71adf371",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-17T19:53:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebcc83d8_0a819e32",
+      "range": {
+        "startLine": 480,
+        "startChar": 0,
+        "endLine": 480,
+        "endChar": 85
+      },
+      "revId": "f3abbcfe9ea08a4fedcf644e029daff02a08d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95a9c4e6_2f05285a",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-12T01:24:49Z",
       "side": 1,
       "message": "Extract this variable to the global level. Otherwise, this var will be created everytime this func got called.",
+      "range": {
+        "startLine": 106,
+        "startChar": 1,
+        "endLine": 106,
+        "endChar": 36
+      },
+      "revId": "f3abbcfe9ea08a4fedcf644e029daff02a08d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d605d93_9a69c4ce",
+        "filename": "buildbucket/protoutil/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-17T19:53:44Z",
+      "side": 1,
+      "message": "not needed",
+      "parentUuid": "95a9c4e6_2f05285a",
       "range": {
         "startLine": 106,
         "startChar": 1,
@@ -111,6 +159,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82e9081b_4ab0cd83",
+        "filename": "buildbucket/protoutil/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-17T19:53:44Z",
+      "side": 1,
+      "message": "not needed",
+      "parentUuid": "1fc8ae84_386c6f9d",
+      "range": {
+        "startLine": 108,
+        "startChar": 22,
+        "endLine": 108,
+        "endChar": 28
+      },
+      "revId": "f3abbcfe9ea08a4fedcf644e029daff02a08d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1b3cf71_6659543e",
@@ -134,6 +206,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c52a095_044c143f",
+        "filename": "buildbucket/protoutil/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-17T19:53:44Z",
+      "side": 1,
+      "message": "removed this validation based on conversation in bb pod room.",
+      "parentUuid": "d1b3cf71_6659543e",
+      "range": {
+        "startLine": 114,
+        "startChar": 24,
+        "endLine": 114,
+        "endChar": 71
+      },
+      "revId": "f3abbcfe9ea08a4fedcf644e029daff02a08d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b84f9e49_3adc67e8",
@@ -147,6 +243,30 @@
       "writtenOn": "2023-01-12T01:24:49Z",
       "side": 1,
       "message": "nit: for TODO, usually we use the format like TODO(crbug.com/xxx) or TODO(username@)",
+      "range": {
+        "startLine": 116,
+        "startChar": 4,
+        "endLine": 116,
+        "endChar": 8
+      },
+      "revId": "f3abbcfe9ea08a4fedcf644e029daff02a08d4d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea6e49a6_43ddeffd",
+        "filename": "buildbucket/protoutil/builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-17T19:53:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b84f9e49_3adc67e8",
       "range": {
         "startLine": 116,
         "startChar": 4,

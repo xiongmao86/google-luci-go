@@ -189,6 +189,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24773da9_be1596c1",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-17T19:53:44Z",
+      "side": 1,
+      "message": "ah got it.",
+      "parentUuid": "0fd45488_f68a4167",
+      "range": {
+        "startLine": 583,
+        "startChar": 0,
+        "endLine": 584,
+        "endChar": 31
+      },
+      "revId": "7cb63313593fbfbe88e0dbafe194c5ad384f60d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7975bd5a_1715714a",
