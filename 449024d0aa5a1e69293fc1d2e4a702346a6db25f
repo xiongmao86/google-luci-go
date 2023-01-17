@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d182a5_78f045c7",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b16c4378_59a0e313",
+      "range": {
+        "startLine": 93,
+        "startChar": 12,
+        "endLine": 93,
+        "endChar": 20
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "864a0cbe_a369a44c",
@@ -95,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d7ceb3c_be72ac4f",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3714bd10_b1be92d2",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 29
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6adba791_8982bc6e",
@@ -108,6 +156,30 @@
       "writtenOn": "2023-01-14T07:29:10Z",
       "side": 1,
       "message": "I think this should be `rootPath` to be a bit more descriptive of what it is",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 5
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "788aee20_d2361226",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6adba791_8982bc6e",
       "range": {
         "startLine": 39,
         "startChar": 1,
@@ -143,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4005af3_0d9c8a0d",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:07Z",
+      "side": 1,
+      "message": "mhmm, I don\u0027t like that either.",
+      "parentUuid": "7fcf0451_8f46a74a",
+      "range": {
+        "startLine": 137,
+        "startChar": 11,
+        "endLine": 137,
+        "endChar": 20
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4bc85091_2ae600bb",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 32
@@ -154,6 +250,30 @@
       "writtenOn": "2023-01-14T07:29:10Z",
       "side": 1,
       "message": "please use https://pkg.go.dev/go.chromium.org/luci/common/data/stringset for this",
+      "range": {
+        "startLine": 141,
+        "startChar": 22,
+        "endLine": 141,
+        "endChar": 28
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50db1ff2_6fe64e01",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bc85091_2ae600bb",
       "range": {
         "startLine": 141,
         "startChar": 22,
@@ -187,6 +307,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f4ec9e_02895d09",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a01e7715_3b2188fe",
+      "range": {
+        "startLine": 162,
+        "startChar": 29,
+        "endLine": 162,
+        "endChar": 54
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "763ff5fa_cfb82531",
@@ -200,6 +344,30 @@
       "writtenOn": "2023-01-14T07:29:10Z",
       "side": 1,
       "message": "I think \u0027it\u0027 here is the Rewriter?\n\nMaybe\n\n```\nGetRewriter will return the Rewriter which is appropriate for formatting \nthe file at `path`, using the previously loaded formatting configuration.\n```\n\n?",
+      "range": {
+        "startLine": 162,
+        "startChar": 55,
+        "endLine": 163,
+        "endChar": 52
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d3ec599_71e80145",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "763ff5fa_cfb82531",
       "range": {
         "startLine": 162,
         "startChar": 55,
@@ -233,6 +401,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e5b8a68_f30ce62c",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:07Z",
+      "side": 1,
+      "message": "updated",
+      "parentUuid": "c81f71e6_4d47c568",
+      "range": {
+        "startLine": 165,
+        "startChar": 3,
+        "endLine": 166,
+        "endChar": 65
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa8f2109_5949c7bf",
@@ -256,6 +448,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7164c4fa_dff11115",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:07Z",
+      "side": 1,
+      "message": "Updated this so that we have another function that does all the checking/verification logic after luci is loaded. This function contains the two bullet points mentioned here and also checks for duplicate paths in which it will throw an error. Path is checked to be absolute and if not, it is converted during the `f *RewriterFactory) GetRewriter(path string) (*build.Rewriter, error)` call.",
+      "parentUuid": "aa8f2109_5949c7bf",
+      "range": {
+        "startLine": 183,
+        "startChar": 30,
+        "endLine": 183,
+        "endChar": 35
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1322dd1a_868ff3a3",
@@ -269,6 +485,30 @@
       "writtenOn": "2023-01-14T07:29:10Z",
       "side": 1,
       "message": "I think you want filepath.ToSlash https://pkg.go.dev/path/filepath#ToSlash?",
+      "range": {
+        "startLine": 191,
+        "startChar": 20,
+        "endLine": 191,
+        "endChar": 21
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a3b4be_39c91010",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:07Z",
+      "side": 1,
+      "message": "Updated",
+      "parentUuid": "1322dd1a_868ff3a3",
       "range": {
         "startLine": 191,
         "startChar": 20,
@@ -304,6 +544,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a738c1a_b5504d00",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:07Z",
+      "side": 1,
+      "message": "We currently need to clean the path to get rid of the last slash in commonAncestor variable so we can do string matching right after.",
+      "parentUuid": "0eb07ee8_0cd6d27d",
+      "range": {
+        "startLine": 202,
+        "startChar": 29,
+        "endLine": 202,
+        "endChar": 34
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4b8992cc_a2e9b566",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 32
@@ -315,6 +579,30 @@
       "writtenOn": "2023-01-14T07:29:10Z",
       "side": 1,
       "message": "I would check this condition first",
+      "range": {
+        "startLine": 203,
+        "startChar": 53,
+        "endLine": 203,
+        "endChar": 85
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "662ed484_d6c8611d",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b8992cc_a2e9b566",
       "range": {
         "startLine": 203,
         "startChar": 53,
@@ -348,6 +636,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86c2bdb_390dfafd",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:07Z",
+      "side": 1,
+      "message": "Changed so that it is a named returned parameter",
+      "parentUuid": "8f50b1c1_670823cb",
+      "range": {
+        "startLine": 256,
+        "startChar": 5,
+        "endLine": 256,
+        "endChar": 30
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "009666d2_216ca734",
@@ -361,6 +673,30 @@
       "writtenOn": "2023-01-14T07:29:10Z",
       "side": 1,
       "message": "please add a test where two different rules have the same path",
+      "range": {
+        "startLine": 138,
+        "startChar": 5,
+        "endLine": 138,
+        "endChar": 6
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9138811f_e69c3dfd",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-17T22:01:07Z",
+      "side": 1,
+      "message": "added",
+      "parentUuid": "009666d2_216ca734",
       "range": {
         "startLine": 138,
         "startChar": 5,
