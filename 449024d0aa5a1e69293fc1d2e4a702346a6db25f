@@ -73,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3714bd10_b1be92d2",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 32
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-17T19:40:47Z",
+      "side": 1,
+      "message": "Specifically, I was trying to help get rid of the need to mock out reading the config file. That might not be as important since testfs is being used now to avoid needing to mock out the filesystem interaction of GetCommonAncestor.",
+      "parentUuid": "674c700f_f709445b",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 29
+      },
+      "revId": "449024d0aa5a1e69293fc1d2e4a702346a6db25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6adba791_8982bc6e",
         "filename": "lucicfg/cli/base/config.go",
         "patchSetId": 32
