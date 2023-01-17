@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49add431_0d3f5154",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-17T20:03:23Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4174756",
+      "parentUuid": "f071c670_666abf52",
+      "revId": "7cad146d0c3259efa7f42720a134ad5937bce870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1b5f476_d69a3def",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a2cc21_ecd56ab7",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-17T20:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1b5f476_d69a3def",
+      "range": {
+        "startLine": 44,
+        "startChar": 27,
+        "endLine": 44,
+        "endChar": 34
+      },
+      "revId": "7cad146d0c3259efa7f42720a134ad5937bce870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e426ac35_b84798fb",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-01-17T19:02:30Z",
       "side": 1,
       "message": "change this to BackendSetting?",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "7cad146d0c3259efa7f42720a134ad5937bce870",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b27d400f_e202884b",
+        "filename": "buildbucket/proto/service_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-17T20:03:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e426ac35_b84798fb",
       "range": {
         "startLine": 48,
         "startChar": 8,
