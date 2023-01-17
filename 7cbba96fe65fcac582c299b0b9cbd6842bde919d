@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba10381b_a4c3721e",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-17T19:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66ded048_8fea5d00",
+      "revId": "7cbba96fe65fcac582c299b0b9cbd6842bde919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbe4a048_5751a123",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "735c6abb_494056ac",
+        "filename": "buildbucket/appengine/rpc/synthesize_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-17T19:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbe4a048_5751a123",
+      "revId": "7cbba96fe65fcac582c299b0b9cbd6842bde919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20a45212_b758990a",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-01-14T08:14:17Z",
       "side": 1,
       "message": "not sure if worth since this is _probably_ a small array, but since TaskDimensions is sorted you could use sort.Search to find the insertion index of the pool dimension.",
+      "revId": "7cbba96fe65fcac582c299b0b9cbd6842bde919d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad5f6dd_fc5aaa14",
+        "filename": "buildbucket/appengine/rpc/synthesize_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-17T19:44:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20a45212_b758990a",
       "revId": "7cbba96fe65fcac582c299b0b9cbd6842bde919d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
