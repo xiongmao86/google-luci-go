@@ -194,6 +194,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7a0a58f_34e8deea",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-18T21:05:19Z",
+      "side": 1,
+      "message": "If I followed the same style as the original code (query in this component, presentation in sub-component), the subcomponent would only hold the BarChart component and nothing else.  This doesn\u0027t seem like a useful split.\n\nDid you have another dimension you suggest to split it on?",
+      "parentUuid": "c764e07a_e55f8eec",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43bf5814_3fcb518b",
         "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
         "patchSetId": 2
