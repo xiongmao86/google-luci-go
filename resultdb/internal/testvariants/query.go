@@ -16,6 +16,7 @@ package testvariants
 
 import (
 	"context"
+	"fmt"
 	"strings"
 	"text/template"
 
@@ -28,6 +29,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/proto/mask"
 	"go.chromium.org/luci/common/trace"
+	"go.chromium.org/luci/resultdb/internal/exonerations"
 	"go.chromium.org/luci/resultdb/internal/invocations"
 	"go.chromium.org/luci/resultdb/internal/invocations/graph"
 	"go.chromium.org/luci/resultdb/internal/pagination"
@@ -35,6 +37,8 @@ import (
 	"go.chromium.org/luci/resultdb/internal/testresults"
 	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/resultdb/rdbperms"
+	"go.chromium.org/luci/server/auth"
 )
 
 const (
@@ -160,10 +164,13 @@ type tvResult struct {
 }
 
 // resultSelectColumns returns a list of columns needed to fetch `tvResult`s
-// according to the fieldmask. `IsUnexpected` is always selected.
+// according to the fieldmask. `InvocationId` and `IsUnexpected` are always
+// selected.
 func (q *Query) resultSelectColumns() []string {
-	columnSet := stringset.New(1)
-	columnSet.Add("IsUnexpected")
+	columnSet := stringset.NewFromSlice(
+		"InvocationId",
+		"IsUnexpected",
+	)
 
 	// Select extra columns depending on the mask.
 	readMask := q.Mask
@@ -182,7 +189,6 @@ func (q *Query) resultSelectColumns() []string {
 		}
 	}
 
-	selectIfIncluded("InvocationId", "results.*.result.name")
 	selectIfIncluded("ResultId", "results.*.result.name", "results.*.result.result_id")
 	selectIfIncluded("Status", "results.*.result.status")
 	selectIfIncluded("StartTime", "results.*.result.start_time")
@@ -266,6 +272,81 @@ func (q *Query) toTestResultProto(r *tvResult, testID string) (*pb.TestResult, e
 	return tr, nil
 }
 
+func (q *Query) restrictTestResultData(ctx context.Context, invRowID string, tr *pb.TestResult) error {
+	invID := invocations.IDFromRowID(invRowID)
+	// Get the immediate invocation to which this test result belongs
+	inv, ok := q.ReachableInvocations[invID]
+	if !ok {
+		return fmt.Errorf("error finding realm - invocation %s not found", invID)
+	}
+
+	// Check if the caller has access to test results in the immediate
+	// invocation's realm, and mask the result if not
+	allowedUnrestricted, err := auth.HasPermission(ctx,
+		rdbperms.PermGetTestResult, inv.Realm, nil)
+	if err != nil {
+		return err
+	}
+	if !allowedUnrestricted {
+		if err := testresults.ToSAL1Data(ctx, tr); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+func (q *Query) restrictTestExonerationData(ctx context.Context, invRowID string, te *pb.TestExoneration) error {
+	invID := invocations.IDFromRowID(invRowID)
+	// Get the immediate invocation to which this test result belongs
+	inv, ok := q.ReachableInvocations[invID]
+	if !ok {
+		return fmt.Errorf("error finding realm - invocation %s not found", invID)
+	}
+
+	// Check if the caller has access to test results in the immediate
+	// invocation's realm, and mask the result if not
+	allowedUnrestricted, err := auth.HasPermission(ctx,
+		rdbperms.PermGetTestExoneration, inv.Realm, nil)
+	if err != nil {
+		return err
+	}
+	if !allowedUnrestricted {
+		if err := exonerations.ToSAL1Data(ctx, te); err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+// ToSAL1Data limits the given TestVariant to data allowed for
+// Simplified Access Level 1.
+func ToSAL1Data(ctx context.Context, tv *pb.TestVariant) error {
+	for _, result := range tv.Results {
+		if !result.Result.IsMasked {
+			return nil
+		}
+	}
+
+	// All test results have been masked to SAL1 data only, so the test metadata
+	// should be masked in this test variant.
+	tv.TestMetadata = nil
+	tv.IsMasked = true
+
+	for _, exoneration := range tv.Exonerations {
+		if !exoneration.IsMasked {
+			return nil
+		}
+	}
+
+	// All test exonerations have been masked to SAL1 data only, so the variant
+	// definition should be masked in this test variant.
+	tv.Variant = nil
+
+	return nil
+}
+
 func (q *Query) queryTestVariantsWithUnexpectedResults(ctx context.Context, f func(*pb.TestVariant) error) (err error) {
 	ctx, ts := trace.StartSpan(ctx, "testvariants.Query.run")
 	ts.Attribute("cr.dev/invocations", len(q.ReachableInvocations))
@@ -294,8 +375,12 @@ func (q *Query) queryTestVariantsWithUnexpectedResults(ctx context.Context, f fu
 		var results []*tvResult
 		var exonerationExplanationHTMLs [][]byte
 		var exonerationReasons []int64
+		var exonerationInvocationIDs []string
 		var tmd spanutil.Compressed
-		if err := b.FromSpanner(row, &tv.TestId, &tv.VariantHash, &tv.Variant, &tmd, &tvStatus, &results, &exonerationExplanationHTMLs, &exonerationReasons); err != nil {
+		err := b.FromSpanner(row,
+			&tv.TestId, &tv.VariantHash, &tv.Variant, &tmd, &tvStatus, &results,
+			&exonerationExplanationHTMLs, &exonerationReasons, &exonerationInvocationIDs)
+		if err != nil {
 			return err
 		}
 
@@ -315,6 +400,15 @@ func (q *Query) queryTestVariantsWithUnexpectedResults(ctx context.Context, f fu
 			if err != nil {
 				return err
 			}
+
+			// Restrict test result data as required
+			if q.AccessLevel != AccessLevelUnrestricted {
+				err = q.restrictTestResultData(ctx, r.InvocationID, tr)
+				if err != nil {
+					return err
+				}
+			}
+
 			tv.Results[i] = &pb.TestResultBundle{
 				Result: tr,
 			}
@@ -335,6 +429,15 @@ func (q *Query) queryTestVariantsWithUnexpectedResults(ctx context.Context, f fu
 				return err
 			}
 			e.Reason = pb.ExonerationReason(exonerationReasons[i])
+
+			// Restrict test exoneration data as required
+			if q.AccessLevel != AccessLevelUnrestricted {
+				err = q.restrictTestExonerationData(ctx, exonerationInvocationIDs[i], e)
+				if err != nil {
+					return err
+				}
+			}
+
 			tv.Exonerations[i] = e
 		}
 		return f(tv)
@@ -347,6 +450,13 @@ func (q *Query) fetchTestVariantsWithUnexpectedResults(ctx context.Context) (tvs
 
 	// Fetch test variants with unexpected results.
 	err = q.queryTestVariantsWithUnexpectedResults(ctx, func(tv *pb.TestVariant) error {
+		// Restrict test variant data as required.
+		if q.AccessLevel != AccessLevelUnrestricted {
+			if err := ToSAL1Data(ctx, tv); err != nil {
+				return err
+			}
+		}
+
 		// Apply field mask.
 		if err := q.trim(tv); err != nil {
 			return err
@@ -466,6 +576,14 @@ func (q *Query) queryTestVariants(ctx context.Context, f func(*pb.TestVariant) e
 			return err
 		}
 
+		// Restrict test result data as required
+		if q.AccessLevel != AccessLevelUnrestricted {
+			err = q.restrictTestResultData(ctx, tvr.InvocationID, tr)
+			if err != nil {
+				return err
+			}
+		}
+
 		var toYield *pb.TestVariant
 		if current != nil {
 			if current.TestId == testId && current.VariantHash == variantHash {
@@ -540,6 +658,13 @@ func (q *Query) fetchTestVariantsWithOnlyExpectedResults(ctx context.Context) (t
 	var lastProcessedVariantHash string
 
 	finished, err := q.queryTestVariants(ctx, func(tv *pb.TestVariant) error {
+		// Restrict test variant data as required.
+		if q.AccessLevel != AccessLevelUnrestricted {
+			if err := ToSAL1Data(ctx, tv); err != nil {
+				return err
+			}
+		}
+
 		lastProcessedTestID = tv.TestId
 		lastProcessedVariantHash = tv.VariantHash
 
@@ -672,8 +797,9 @@ var testVariantsWithUnexpectedResultsSQLTmpl = template.Must(template.New("testV
 		SELECT
 			TestId,
 			VariantHash,
-			ARRAY_AGG(ExplanationHTML) ExonertionExplanationHTMLs,
-			ARRAY_AGG(Reason) ExonerationReasons
+			ARRAY_AGG(ExplanationHTML) ExonerationExplanationHTMLs,
+			ARRAY_AGG(Reason) ExonerationReasons,
+			ARRAY_AGG(InvocationId) InvocationIDs
 		FROM TestExonerations
 		WHERE InvocationId IN UNNEST(@testExonerationInvIDs)
 		GROUP BY TestId, VariantHash
@@ -696,8 +822,9 @@ var testVariantsWithUnexpectedResultsSQLTmpl = template.Must(template.New("testV
 				SELECT AS STRUCT *
 				FROM UNNEST(tv.results)
 				LIMIT @testResultLimit) results,
-			exonerated.ExonertionExplanationHTMLs,
-			exonerated.ExonerationReasons
+			exonerated.ExonerationExplanationHTMLs,
+			exonerated.ExonerationReasons,
+			exonerated.InvocationIDs
 		FROM test_variants tv
 		LEFT JOIN exonerated USING(TestId, VariantHash)
 		ORDER BY TvStatus, TestId, VariantHash
@@ -710,8 +837,9 @@ var testVariantsWithUnexpectedResultsSQLTmpl = template.Must(template.New("testV
 		TestMetadata,
 		TvStatus,
 		results,
-		ExonertionExplanationHTMLs,
+		ExonerationExplanationHTMLs,
 		ExonerationReasons,
+		InvocationIDs
 	FROM testVariantsWithUnexpectedResults
 	WHERE
 	{{if .HasTestIds}}
