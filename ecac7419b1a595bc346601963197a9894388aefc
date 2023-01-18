@@ -122,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdc1ea49_ae04f3a3",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-18T05:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c9ef8f9_89281307",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c764e07a_e55f8eec",
@@ -152,6 +170,24 @@
       "writtenOn": "2022-12-22T00:40:02Z",
       "side": 1,
       "message": "nit: move the style attribute to a class.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "040159b2_6e181c68",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-18T05:57:56Z",
+      "side": 1,
+      "message": "Done, but is there a way to scope the css to this component?",
+      "parentUuid": "698813c0_c638f2ec",
       "revId": "ecac7419b1a595bc346601963197a9894388aefc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -208,6 +244,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be633a6f_81177017",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-18T05:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "415b39fd_476a7b80",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0cf7df6_9070ef64",
@@ -221,6 +275,24 @@
       "writtenOn": "2022-12-22T00:40:02Z",
       "side": 1,
       "message": "A small description of what this chart represents would be good for UX.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0573141_6a88292f",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-18T05:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0cf7df6_9070ef64",
       "revId": "ecac7419b1a595bc346601963197a9894388aefc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -242,6 +314,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaca7419_812a5473",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-18T05:57:56Z",
+      "side": 1,
+      "message": "probably, but the Y axis changes depending on what metrics you have selected (and by default has multiple values), and the x axis clearly shows dates \"2023-01-12\" and so forth.  Not sure that this would add any value.  Feel free to play around with it after the code is submitted.",
+      "parentUuid": "4b0ea8b7_1e23bfb5",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "189fe3dc_17d9f09b",
@@ -259,6 +349,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd9a403_d350dd90",
+        "filename": "analysis/internal/analysis/cluster_history.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-18T05:57:56Z",
+      "side": 1,
+      "message": "This was already done in the RPC handler, deleted.",
+      "parentUuid": "189fe3dc_17d9f09b",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d72dd293_81b6cabf",
@@ -272,6 +380,24 @@
       "writtenOn": "2022-12-22T00:40:02Z",
       "side": 1,
       "message": "interesting, why did the proto compiler version decrease?",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89dcacd5_ae22fabc",
+        "filename": "analysis/proto/v1/changelist.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-18T05:57:56Z",
+      "side": 1,
+      "message": "I\u0027m not sure.  Maybe someone ran it with a newer protoc?  I\u0027m just using the one set up by env.py",
+      "parentUuid": "d72dd293_81b6cabf",
       "revId": "ecac7419b1a595bc346601963197a9894388aefc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -387,6 +513,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b06b4ea0_d1263823",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-18T05:57:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5d1543c_e7844904",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fca313e_8f9bed61",
@@ -435,6 +579,24 @@
       "writtenOn": "2022-12-22T00:40:02Z",
       "side": 1,
       "message": "nit add: `Next Id: 5`",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4dac2d_2e8588f9",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-18T05:57:56Z",
+      "side": 1,
+      "message": "This isn\u0027t present for any other protos in the file, so leaving it out to be consistent.",
+      "parentUuid": "8374f89f_98019a32",
       "revId": "ecac7419b1a595bc346601963197a9894388aefc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -538,6 +700,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ceea10_8af79da1",
+        "filename": "analysis/rpc/clusters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-18T05:57:56Z",
+      "side": 1,
+      "message": "I rearranged the query, the dates are still generated in SQL but as a simple array as would be passed from the server in your suggestion.  This also takes care of the missing zero rows problem",
+      "parentUuid": "8fdd11f8_f9b46501",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb45c739_1fcc1e66",
@@ -551,6 +731,24 @@
       "writtenOn": "2023-01-10T04:13:58Z",
       "side": 1,
       "message": "I think it would be slightly cleaner to fill in the missing zeroes in the same method that runs the SQL, as the fact there are no rows for some days is a product of the query design. This avoids implementation details leaking out.",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed4b6fc6_5c9120dd",
+        "filename": "analysis/rpc/clusters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-18T05:57:56Z",
+      "side": 1,
+      "message": "Modified the query to fill in the missing zeroes itself.",
+      "parentUuid": "cb45c739_1fcc1e66",
       "revId": "ecac7419b1a595bc346601963197a9894388aefc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
