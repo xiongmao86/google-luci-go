@@ -96,6 +96,9 @@ func manageMissingBot(c context.Context, vm *model.VM) error {
 	}
 }
 
+// minPendingMinutesForBotConnected is the minimal minutes (10 minutes) to wait for the swarming bot in the VM to connect to Swarming.
+const minPendingMinutesForBotConnected = 10
+
 // manageExistingBot manages an existing Swarming bot.
 func manageExistingBot(c context.Context, bot *swarming.SwarmingRpcsBotInfo, vm *model.VM) error {
 	// A bot connected to Swarming may be executing workload.
@@ -103,10 +106,20 @@ func manageExistingBot(c context.Context, bot *swarming.SwarmingRpcsBotInfo, vm 
 	// Termination can be skipped if the bot is deleted, dead, or already terminated.
 	switch {
 	case bot.Deleted:
+		// A bot may be returned as deleted if a bot with the same ID was previously connected to Swarming, but this new VM's bot hasn't connected yet
 		logging.Debugf(c, "bot deleted (%s)", vm.Hostname)
+		if time.Now().Unix()-vm.Created <= minPendingMinutesForBotConnected*60 {
+			logging.Debugf(c, "bot %s is newly created, wait for %s minutes at least to destroy", vm.Hostname, minPendingMinutesForBotConnected)
+			return nil
+		}
 		return destroyInstanceAsync(c, vm.ID, vm.URL)
 	case bot.IsDead:
+		// A bot may be returned as dead a bot with the same ID was previously connected to Swarming, but this new VM's bot hasn't connected yet
 		logging.Debugf(c, "bot dead (%s)", vm.Hostname)
+		if time.Now().Unix()-vm.Created <= minPendingMinutesForBotConnected*60 {
+			logging.Debugf(c, "bot %s is newly created, wait for %s minutes at least to destroy", vm.Hostname, minPendingMinutesForBotConnected)
+			return nil
+		}
 		return destroyInstanceAsync(c, vm.ID, vm.URL)
 	}
 	// This value of vm.Connected may be several seconds old, because the VM was fetched
