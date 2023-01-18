@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c4befd_95912ef7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-18T21:49:07Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "b4705253f21ae34527b603b7c711a649db51d811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "325a6d92_e99bb25c",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-18T21:49:07Z",
+      "side": 1,
+      "message": "```\nconst minPendingForBotConnected \u003d 10 * time.Minute\n```",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 38
+      },
+      "revId": "b4705253f21ae34527b603b7c711a649db51d811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f04c716c_a8d9f19b",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-18T21:49:07Z",
+      "side": 1,
+      "message": "```\nif time.Since(time.Unix(vm.Created, 0)) \u003c\u003d minPendingForBotConnected {\n  ...\n}\n```\n\nThere\u0027s also https://pkg.go.dev/go.chromium.org/luci/common/clock package that is used throughout LUCI code base to simplifying mocking time in tests. In this case it doesn\u0027t really matter much because 10 m is a long time, but if tests were checking e.g. 100ms, using real time.Now() would have introduced flakiness.\n\nAlso this package seems already be using time.Now(), so mixing it with clock.Now() would be inconsistent anyway...",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 111,
+        "endChar": 72
+      },
+      "revId": "b4705253f21ae34527b603b7c711a649db51d811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4301e36b_3f2a60b3",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-18T21:49:07Z",
+      "side": 1,
+      "message": "is this code identical to the above? why not deduplicate?\n\n```\nif bot.Deleted || bot.IsDead {\n  if bot.Deleted {\n    logging.Debugf(c, \"bot deleted (%s)\", vm.Hostname)\n  } else {\n    logging.Debugf(c, \"bot dead (%s)\", vm.Hostname)\n  }\n  if ... {\n    ...\n    return nil\n  }\n  return destroyInstanceAsync(c, vm.ID, vm.URL)\n}\n```",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 47
+      },
+      "revId": "b4705253f21ae34527b603b7c711a649db51d811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
