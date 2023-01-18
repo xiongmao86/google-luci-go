@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcc54d02_14b6bd58",
+        "filename": "server/loginsessions/internal/assets/pages/start.html",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-18T22:00:02Z",
+      "side": 1,
+      "message": "I think this doesn\u0027t do anything",
+      "range": {
+        "startLine": 12,
+        "startChar": 7,
+        "endLine": 12,
+        "endChar": 15
+      },
+      "revId": "8692792ad446a6775c922adf9bbbaf56e5fdfade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
