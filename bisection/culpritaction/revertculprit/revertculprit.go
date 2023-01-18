@@ -110,37 +110,35 @@ func processRevertCulpritTask(ctx context.Context, payload proto.Message) error 
 		return nil
 	}
 
-	// Revert heuristic culprit
-	if culprit.Type == model.SuspectType_Heuristic {
-		err = RevertHeuristicCulprit(ctx, culprit)
-		if err != nil {
-			// If the error is transient, return err to retry
-			if transient.Tag.In(err) {
-				return err
-			}
-
-			// non-transient error, so do not retry
-			logging.Errorf(ctx, err.Error())
-			return nil
+	// Revert culprit
+	err = RevertCulprit(ctx, culprit)
+	if err != nil {
+		// If the error is transient, return err to retry
+		if transient.Tag.In(err) {
+			return err
 		}
+
+		// non-transient error, so do not retry
+		logging.Errorf(ctx, err.Error())
 		return nil
 	}
-
-	// TODO (aredulla): add functionality to revert nth section culprit
-
-	logging.Infof(ctx, "Culprit type '%s' not supported for revert", culprit.Type)
 	return nil
 }
 
-// RevertHeuristicCulprit attempts to automatically revert a culprit
-// identified as a result of a heuristic analysis.
+func shouldTakeActionBasedOnVerificationStatus(culpritModel *model.Suspect) bool {
+	// TODO (nqmtuan): Potentially enable this for nthsection with
+	// status = SuspectVerificationStatus_VerificationError
+	return culpritModel.VerificationStatus == model.SuspectVerificationStatus_ConfirmedCulprit
+}
+
+// RevertCulprit attempts to automatically revert a culprit
+// identified as a result of a heuristic analysis or an nthsection analysis.
 // If an unexpected error occurs, it is logged and returned.
-func RevertHeuristicCulprit(ctx context.Context, culpritModel *model.Suspect) error {
+func RevertCulprit(ctx context.Context, culpritModel *model.Suspect) error {
 	// Check the culprit verification status
-	if culpritModel.VerificationStatus != model.SuspectVerificationStatus_ConfirmedCulprit {
-		return fmt.Errorf("suspect (commit %s) has verification status %s; must be %s to be reverted",
-			culpritModel.GitilesCommit.Id, culpritModel.VerificationStatus,
-			model.SuspectVerificationStatus_ConfirmedCulprit)
+	if !shouldTakeActionBasedOnVerificationStatus(culpritModel) {
+		return fmt.Errorf("suspect (commit %s) has verification status %s and should not be reverted",
+			culpritModel.GitilesCommit.Id, culpritModel.VerificationStatus)
 	}
 
 	// Get config for LUCI Bisection
