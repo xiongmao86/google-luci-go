@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "279f5eac_45d81d7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-18T21:36:11Z",
+      "side": 1,
+      "message": "Generated assets.gen.go looks incorrect. It doesn\u0027t match third_party/*. For example, it doesn\u0027t have bootstrap-icons.min.css.\n\nI also think we should throw away files that aren\u0027t actually used to reduce the final binary size, i.e. keep only \n* LICENSE\n* README.md\n* bootstrap.min.css\n\nI didn\u0027t notice any icons in the screen shot, so bootstrap-icons/* stuff appears to be unnecessary. Also there\u0027s no Javascript, so *.js aren\u0027t needed either.",
+      "revId": "82c29c1b0475213aec452bc8d060b62b3efa4852",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
