@@ -61,11 +61,18 @@ def _bucket_constraints(
         luci.bucket(name = 'ci')
         luci.bucket(name = 'ci.shadow', shadows = 'ci')
 
-        def ci_builder(name, ..., shadow_pool = None):
-          luci.builder(name = name, bucket = 'ci', ...)
+        def ci_builder(name, ..., shadow_service_account = None, shadow_pool = None):
+          luci.builder(
+            name = name,
+            bucket = 'ci',
+            ...,
+            shadow_service_account = shadow_service_account,
+            shadow_pool = shadow_pool,
+        )
             if shadow_pool:
               luci.bucket_constraints(
                   bucket = 'ci.shadow',
+                  service_accounts = [shadow_service_account],
                   pools = [shadow_pool],
               )
 
