@@ -360,6 +360,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54000678_b46f7d28",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T23:17:00Z",
+      "side": 1,
+      "message": "In the current implementation, the run create time is time 3 (i.e. when the CL receives the vote) rather than time 4. However, in order to be future proof, I would avoid making the assumption that the create time \u003d\u003d the trigger time in the public documentation.",
+      "parentUuid": "ebf222a1_57fb79db",
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3531538b_b3937c92",
         "filename": "cv/api/bigquery/v2/run.proto",
         "patchSetId": 6
@@ -465,6 +483,30 @@
       "side": 1,
       "message": "Right; we could potentially omit this at first, and then add it after implementation in CV.",
       "parentUuid": "c24abf59_fb77ca2e",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 30
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d674656c_737eba50",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T23:17:00Z",
+      "side": 1,
+      "message": "right, but before we launch the very first version, we also need to make sure the substatus is not consumed by anyone.",
+      "parentUuid": "b90f85a9_52b175fd",
       "range": {
         "startLine": 82,
         "startChar": 0,
@@ -594,6 +636,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9d5a2ac5_a2764beb",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T23:17:00Z",
+      "side": 1,
+      "message": "it\u0027s possible but the attempt to create such type of Run will be rejected(purged) right way without creating the Run.",
+      "parentUuid": "9d44407f_df4f773b",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 16
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "67ee5468_2c147dbb",
         "filename": "cv/api/bigquery/v2/run.proto",
         "patchSetId": 6
@@ -605,6 +671,30 @@
       "writtenOn": "2023-01-19T22:00:39Z",
       "side": 1,
       "message": "I wonder whether this happens in CV?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 72
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77ce4edc_3422322b",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T23:17:00Z",
+      "side": 1,
+      "message": "Good question. I think this count as FAILURE in CV.",
+      "parentUuid": "67ee5468_2c147dbb",
       "range": {
         "startLine": 119,
         "startChar": 0,
