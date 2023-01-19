@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a959ba4d_7a3151b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-19T19:30:32Z",
+      "side": 1,
+      "message": "it certainly appears to!",
+      "parentUuid": "11b85565_24e7c4aa",
+      "revId": "1bdaea378dd2ee61897a0cea2a10d39bdeffdc6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7099fe34_48b2724d",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-01-19T18:42:35Z",
       "side": 1,
       "message": "No cleanup after exit?",
+      "range": {
+        "startLine": 204,
+        "startChar": 12,
+        "endLine": 204,
+        "endChar": 24
+      },
+      "revId": "1bdaea378dd2ee61897a0cea2a10d39bdeffdc6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb4121b8_a12fa6a3",
+        "filename": "luciexe/build/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-19T19:30:32Z",
+      "side": 1,
+      "message": "hm, good question. should there be a flag or something to stop cleanup? often it\u0027s run locally because you want to debug something, and the state of the filesystem is useful.\n\nWDYT?",
+      "parentUuid": "7099fe34_48b2724d",
       "range": {
         "startLine": 204,
         "startChar": 12,
