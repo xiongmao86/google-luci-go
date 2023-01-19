@@ -39,6 +39,24 @@ import (
 // AllFields is a field mask that selects all TestResults fields.
 var AllFields = mask.All(&pb.TestResult{})
 
+// SAL1Fields is a field mask that selects TestResult fields allowed for
+// Simplified Access Level 1.
+var SAL1Fields = mask.MustFromReadMask(&pb.TestResult{},
+	"name",
+	"test_id",
+	"result_id",
+	"expected",
+	"status",
+	"start_time",
+	"duration",
+	"variant_hash",
+	"failure_reason.primary_error_message",
+)
+
+// sal1ReasonLength is the length to which the failure reason's primary error
+// message will be truncated for a TestResult for Simplified Access Level 1.
+const sal1ReasonLength = 140
+
 // defaultListMask is the default field mask to use for QueryTestResults and
 // ListTestResults requests.
 var defaultListMask = mask.MustFromReadMask(&pb.TestResult{},
@@ -465,4 +483,22 @@ func (*Query) genStatement(templateName string, input map[string]interface{}) sp
 		panic(fmt.Sprintf("failed to generate a SQL statement: %s", err))
 	}
 	return spanner.Statement{SQL: sql.String(), Params: input["params"].(map[string]interface{})}
+}
+
+// ToSAL1Data limits the given TestResult to data allowed for
+// Simplified Access Level 1.
+func ToSAL1Data(ctx context.Context, tr *pb.TestResult) error {
+	if err := SAL1Fields.Trim(tr); err != nil {
+		return err
+	}
+
+	if tr.FailureReason != nil {
+		if len(tr.FailureReason.PrimaryErrorMessage) > sal1ReasonLength {
+			tr.FailureReason.PrimaryErrorMessage = tr.FailureReason.PrimaryErrorMessage[:sal1ReasonLength]
+		}
+	}
+
+	tr.IsMasked = true
+
+	return nil
 }
