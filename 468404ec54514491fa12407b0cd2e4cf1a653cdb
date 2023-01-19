@@ -81,6 +81,30 @@
       },
       "revId": "468404ec54514491fa12407b0cd2e4cf1a653cdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67da6514_46f35c9b",
+        "filename": "luciexe/build/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-19T18:31:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da7ff726_671adcef",
+      "range": {
+        "startLine": 184,
+        "startChar": 34,
+        "endLine": 184,
+        "endChar": 59
+      },
+      "revId": "468404ec54514491fa12407b0cd2e4cf1a653cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
