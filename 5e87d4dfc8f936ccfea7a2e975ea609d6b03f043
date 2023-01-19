@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae048c2_aeadf23e",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-19T20:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81fe65bc_e06f756e",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 1
+      },
+      "revId": "5e87d4dfc8f936ccfea7a2e975ea609d6b03f043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13b4e61d_dc173d87",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-19T19:08:50Z",
       "side": 1,
       "message": "You can just do `return GetPostProcessedRewriterFactory`",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 3
+      },
+      "revId": "5e87d4dfc8f936ccfea7a2e975ea609d6b03f043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a62dcaa_b4b04afc",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-19T20:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13b4e61d_dc173d87",
       "range": {
         "startLine": 145,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d351ba_0a7724b0",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-19T20:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6da41156_83226e74",
+      "range": {
+        "startLine": 160,
+        "startChar": 5,
+        "endLine": 160,
+        "endChar": 36
+      },
+      "revId": "5e87d4dfc8f936ccfea7a2e975ea609d6b03f043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30cc5295_5470a5c5",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd232b50_d835aab8",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-19T20:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30cc5295_5470a5c5",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 13
+      },
+      "revId": "5e87d4dfc8f936ccfea7a2e975ea609d6b03f043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44256d0c_bdab154d",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-01-19T19:08:50Z",
       "side": 1,
       "message": "You don\u0027t need a separate rewriterFactory and postProcessedRewriterFactory variable, you can just do\n```\nrewriterFactory, _ :\u003d GetPostProcessedRewriterFactory(\n    \u0026buildifier.LucicfgFmtConfig{\n        Rules: []*buildifier.LucicfgFmtConfig_Rules{},\n    },\n    root,\n)\n```\n\nSame for all of the test cases.",
+      "range": {
+        "startLine": 239,
+        "startChar": 3,
+        "endLine": 239,
+        "endChar": 31
+      },
+      "revId": "5e87d4dfc8f936ccfea7a2e975ea609d6b03f043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f4ac7e_05479358",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-19T20:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44256d0c_bdab154d",
       "range": {
         "startLine": 239,
         "startChar": 3,
