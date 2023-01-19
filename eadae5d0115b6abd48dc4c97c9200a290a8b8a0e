@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8714cadb_8eefd474",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-19T23:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ab73521_47ab44f7",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 41
+      },
+      "revId": "eadae5d0115b6abd48dc4c97c9200a290a8b8a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b0a7d5c7_2efbba9f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e2a64a31_277a7506",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-19T23:48:45Z",
+      "side": 1,
+      "message": "Yeah that\u0027s possible... But if it happens, we just don\u0027t get cancel_time for the build which is best effort anyway?\n\nOr do you have a suggestion?",
+      "parentUuid": "95cf43cf_dd946da7",
+      "range": {
+        "startLine": 664,
+        "startChar": 5,
+        "endLine": 664,
+        "endChar": 9
+      },
+      "revId": "eadae5d0115b6abd48dc4c97c9200a290a8b8a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "158e0db9_c6eb324a",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 5
@@ -94,6 +142,30 @@
       "writtenOn": "2023-01-14T07:37:52Z",
       "side": 1,
       "message": "you can make golint go away by doing\n\n```\n_ \u003d thingThatReturnsErrorThatYouWantToIgnore\n```\n\nbut, actually, I would instead log the error so we can debug if this fails and it ends up being an issue.",
+      "range": {
+        "startLine": 672,
+        "startChar": 27,
+        "endLine": 672,
+        "endChar": 38
+      },
+      "revId": "eadae5d0115b6abd48dc4c97c9200a290a8b8a0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8848245f_3d5243fd",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 672,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-19T23:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "158e0db9_c6eb324a",
       "range": {
         "startLine": 672,
         "startChar": 27,
