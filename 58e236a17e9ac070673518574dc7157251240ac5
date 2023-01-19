@@ -60,6 +60,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb11a0f2_53ec75aa",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-19T06:30:19Z",
+      "side": 1,
+      "message": "Would it be possible/make sense to do all of the masking in ToSAL1Data, and have it all done in the same layer (e.g. just before the field masking, in the fetch...() calls)?\n\nSpreading the different bits of the implementation out throughout the different implementation layers makes it easier to make mistakes when we change things down the track.\n\nIs the issue we are not populating the Test Result / Exoneration Name, so we cannot recover the InvocationID at that level?",
+      "revId": "58e236a17e9ac070673518574dc7157251240ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14235e1d_f63b8e94",
         "filename": "resultdb/internal/testvariants/query.go",
         "patchSetId": 4
