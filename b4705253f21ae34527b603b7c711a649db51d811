@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36378968_99f38347",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-01-19T00:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "325a6d92_e99bb25c",
+      "range": {
+        "startLine": 100,
+        "startChar": 6,
+        "endLine": 100,
+        "endChar": 38
+      },
+      "revId": "b4705253f21ae34527b603b7c711a649db51d811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f04c716c_a8d9f19b",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "294a8702_522ef3eb",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-01-19T00:58:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f04c716c_a8d9f19b",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 111,
+        "endChar": 72
+      },
+      "revId": "b4705253f21ae34527b603b7c711a649db51d811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4301e36b_3f2a60b3",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-01-18T21:49:07Z",
       "side": 1,
       "message": "is this code identical to the above? why not deduplicate?\n\n```\nif bot.Deleted || bot.IsDead {\n  if bot.Deleted {\n    logging.Debugf(c, \"bot deleted (%s)\", vm.Hostname)\n  } else {\n    logging.Debugf(c, \"bot dead (%s)\", vm.Hostname)\n  }\n  if ... {\n    ...\n    return nil\n  }\n  return destroyInstanceAsync(c, vm.ID, vm.URL)\n}\n```",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 123,
+        "endChar": 47
+      },
+      "revId": "b4705253f21ae34527b603b7c711a649db51d811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "005ed74a_2613d2b0",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-01-19T00:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4301e36b_3f2a60b3",
       "range": {
         "startLine": 119,
         "startChar": 2,
