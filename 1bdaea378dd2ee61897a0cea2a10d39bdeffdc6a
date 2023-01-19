@@ -81,6 +81,30 @@
       },
       "revId": "1bdaea378dd2ee61897a0cea2a10d39bdeffdc6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b09c71cb_1c4db17f",
+        "filename": "luciexe/build/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-19T19:32:55Z",
+      "side": 1,
+      "message": "Maybe if there\u0027s `--working-dir` flag, use it (without cleanup) to store stuff. Otherwise use a temp dir and clean it up afterwards.",
+      "parentUuid": "fb4121b8_a12fa6a3",
+      "range": {
+        "startLine": 204,
+        "startChar": 12,
+        "endLine": 204,
+        "endChar": 24
+      },
+      "revId": "1bdaea378dd2ee61897a0cea2a10d39bdeffdc6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
