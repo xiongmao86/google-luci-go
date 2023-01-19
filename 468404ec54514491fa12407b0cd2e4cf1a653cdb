@@ -57,6 +57,30 @@
       },
       "revId": "468404ec54514491fa12407b0cd2e4cf1a653cdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da7ff726_671adcef",
+        "filename": "luciexe/build/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1154295
+      },
+      "writtenOn": "2023-01-19T18:31:01Z",
+      "side": 1,
+      "message": "yeah, that\u0027s the only use-case I can think of at the moment. OK! I\u0027ll drop it.",
+      "parentUuid": "a4d8d116_046bf4ec",
+      "range": {
+        "startLine": 184,
+        "startChar": 34,
+        "endLine": 184,
+        "endChar": 59
+      },
+      "revId": "468404ec54514491fa12407b0cd2e4cf1a653cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
