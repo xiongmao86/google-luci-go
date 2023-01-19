@@ -212,6 +212,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c68f004a_b9862492",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-19T00:05:05Z",
+      "side": 1,
+      "message": "Alright then we don\u0027t need a split then. I don\u0027t really have a strong opinion about this.",
+      "parentUuid": "f7a0a58f_34e8deea",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aacccacb_249e6a96",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-19T00:05:05Z",
+      "side": 1,
+      "message": "The method I use is prefixing the class name with the name of the component (or a small version of it) like `overview-tab-toolbar`",
+      "parentUuid": "040159b2_6e181c68",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "43bf5814_3fcb518b",
         "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
         "patchSetId": 2
