@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11b85565_24e7c4aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-19T18:42:35Z",
+      "side": 1,
+      "message": "lgtm if it works",
+      "revId": "1bdaea378dd2ee61897a0cea2a10d39bdeffdc6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7099fe34_48b2724d",
+        "filename": "luciexe/build/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-19T18:42:35Z",
+      "side": 1,
+      "message": "No cleanup after exit?",
+      "range": {
+        "startLine": 204,
+        "startChar": 12,
+        "endLine": 204,
+        "endChar": 24
+      },
+      "revId": "1bdaea378dd2ee61897a0cea2a10d39bdeffdc6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
