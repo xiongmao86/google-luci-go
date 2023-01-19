@@ -34,6 +34,29 @@
       "parentUuid": "a74248e9_c0490562",
       "revId": "468404ec54514491fa12407b0cd2e4cf1a653cdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4d8d116_046bf4ec",
+        "filename": "luciexe/build/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-19T18:29:19Z",
+      "side": 1,
+      "message": "Is it the only use case? If so, I don\u0027t think it justifies exposing this publicly. auth.SilentLogin mode works locally in fake builds too. Authentication can be done via `luci-auth login -scopes \"\u003cscope1\u003e \u003cscope2\u003e\"` before running the executable.",
+      "range": {
+        "startLine": 184,
+        "startChar": 34,
+        "endLine": 184,
+        "endChar": 59
+      },
+      "revId": "468404ec54514491fa12407b0cd2e4cf1a653cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
