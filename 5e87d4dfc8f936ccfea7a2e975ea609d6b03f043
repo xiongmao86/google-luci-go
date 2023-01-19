@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81fe65bc_e06f756e",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-19T19:08:50Z",
+      "side": 1,
+      "message": "You should assign the default factory that you want at the top before you do any bare returns, otherwise a nil factory and nil error will be returned when you do a bare return",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 1
+      },
+      "revId": "5e87d4dfc8f936ccfea7a2e975ea609d6b03f043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b4e61d_dc173d87",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-19T19:08:50Z",
+      "side": 1,
+      "message": "You can just do `return GetPostProcessedRewriterFactory`",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 3
+      },
+      "revId": "5e87d4dfc8f936ccfea7a2e975ea609d6b03f043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da41156_83226e74",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-19T19:08:50Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to be a public symbol.",
+      "range": {
+        "startLine": 160,
+        "startChar": 5,
+        "endLine": 160,
+        "endChar": 36
+      },
+      "revId": "5e87d4dfc8f936ccfea7a2e975ea609d6b03f043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30cc5295_5470a5c5",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-19T19:08:50Z",
+      "side": 1,
+      "message": "This should store the directory, not the path to the .lucicfgfmtrc itself",
+      "range": {
+        "startLine": 192,
+        "startChar": 2,
+        "endLine": 192,
+        "endChar": 13
+      },
+      "revId": "5e87d4dfc8f936ccfea7a2e975ea609d6b03f043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44256d0c_bdab154d",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1289180
+      },
+      "writtenOn": "2023-01-19T19:08:50Z",
+      "side": 1,
+      "message": "You don\u0027t need a separate rewriterFactory and postProcessedRewriterFactory variable, you can just do\n```\nrewriterFactory, _ :\u003d GetPostProcessedRewriterFactory(\n    \u0026buildifier.LucicfgFmtConfig{\n        Rules: []*buildifier.LucicfgFmtConfig_Rules{},\n    },\n    root,\n)\n```\n\nSame for all of the test cases.",
+      "range": {
+        "startLine": 239,
+        "startChar": 3,
+        "endLine": 239,
+        "endChar": 31
+      },
+      "revId": "5e87d4dfc8f936ccfea7a2e975ea609d6b03f043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
