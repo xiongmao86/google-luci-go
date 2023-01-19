@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a95ee64d_49edf9cc",
+        "filename": "common/tsmon/registry/registry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-19T19:37:15Z",
+      "side": 1,
+      "message": "Maybe also check that key.MetricName does not already start with monitor.MetricNamePrefix, because I saw some people being confused and naming tsmon metrics as \"chrome/infra/something\", ending up with monarch metrics \"chrome/infra/chrome/infra/something\".",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 19
+      },
+      "revId": "a623f9e44497fc5acf9d1e5ece08778fbca10f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
