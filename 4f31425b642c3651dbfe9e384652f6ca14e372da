@@ -1,0 +1,458 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "724b374a_44cd95d8",
+        "filename": "cv/api/bigquery/v2/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "I think those should be managed by terraform now.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e84dbdc_b19ef457",
+        "filename": "cv/api/bigquery/v2/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "should this match the package name?",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 33
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5ac8368_4b5eeedc",
+        "filename": "cv/api/bigquery/v2/gen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203c77ca_5c78b3fe",
+        "filename": "cv/api/bigquery/v2/gen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "I\u0027d name it `bq` or `cvbq` as I don\u0027t think there will be any code (except for internal CV code) importing both v1 and v2 schema.",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "800f1ccc_6065dbe0",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50bc608d_d3ed1898",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "In CV, we normally use term [id](https://source.chromium.org/chromium/infra/infra/+/main:recipes-py/recipe_proto/go.chromium.org/luci/cv/api/v0/run.proto;l\u003d34-39;drc\u003d50cbd4441e5f0efa0509a27d9330ce9f928ee590)",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97496c0_c731fab7",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "what is the conclusion of those two fields? can we deprecate them in the new table?",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 37
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa902b78_f73fabc9",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "I\u0027d just say `The time when the run is created`",
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3531538b_b3937c92",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "what does `release` mean here?",
+      "range": {
+        "startLine": 55,
+        "startChar": 34,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76909f07_02c5cd04",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "Can you take a look at existing [Tryjob Execution state model](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/storage.proto;l\u003d329-332;drc\u003d31b22209b74427f3f66d7f6032fa6444364e37f2) and redesign the Tryjob data here? Before, CQ doesn\u0027t have any memory so it can not keep track of all builds. But now, CV is able to record all Tryjobs and their retries. I think the proto should also be able to reflect that.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 29
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24abf59_fb77ca2e",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "Currently, CV doesn\u0027t have have this fine grained status. I think https://crbug.com/1342810 may be able to address that.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 30
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "554b8626_a5050811",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "I think we could incorporate this in the Tryjob field (i.e. a boolean field that indicates whether a Tryjob is launched because it is inlcuded in `Cq-Include-Trybots` footer.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 35
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e61ffd70_43248554",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "It\u0027s hard for me to justify this field now as client can use run create time instead.",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 45
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc8e3e5b_9f3c73e8",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "Mode should be a top-level field rather a field in CL message. It is guaranteed all CLs in the same Run will have same mode.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 16
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e1b664_3a3a52a3",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "In CV, This is the same as FAILURE.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 16
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921867bd_43cc8bb4",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "CV",
+      "range": {
+        "startLine": 131,
+        "startChar": 7,
+        "endLine": 131,
+        "endChar": 9
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "070eb5ba_ef9489da",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "CV",
+      "range": {
+        "startLine": 137,
+        "startChar": 7,
+        "endLine": 137,
+        "endChar": 9
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511f71b6_f424cbbe",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "CV",
+      "range": {
+        "startLine": 143,
+        "startChar": 13,
+        "endLine": 143,
+        "endChar": 15
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6a851e2_c4741b3b",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "we should use [free-form string](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/v0/run.proto;l\u003d92-104;drc\u003dae63fe78e8517873a1ed23508fe3263bb75473c4) for mode instead.",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 0
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbf3df7c_5180a94a",
+        "filename": "cv/api/bigquery/v2/run.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-19T03:02:50Z",
+      "side": 1,
+      "message": "This is old-style CQ status. Please use the new status in CV instead. See [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/api/v0/run.proto;l\u003d80-85;drc\u003dae63fe78e8517873a1ed23508fe3263bb75473c4)",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 0
+      },
+      "revId": "4f31425b642c3651dbfe9e384652f6ca14e372da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
