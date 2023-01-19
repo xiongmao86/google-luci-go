@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15a71b4_fa27144c",
+        "filename": "resultdb/internal/testresults/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-19T06:23:49Z",
+      "side": 1,
+      "message": "This does a bytewise truncation of the string, which may lead to fractional UTF-8 runes being returned to the client (e.g. if special characters are part of the reason string). I think it would be cleaner to do a rune-wise truncation.\n\nThe spec seems to say \"characters\" so I think this should also satisfy the spec.",
+      "revId": "58e236a17e9ac070673518574dc7157251240ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "054f812b_99d80cce",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-19T06:23:49Z",
+      "side": 1,
+      "message": "small nit: generally we use colons (:) not dashes (-) to delimit error messages",
+      "range": {
+        "startLine": 280,
+        "startChar": 40,
+        "endLine": 280,
+        "endChar": 42
+      },
+      "revId": "58e236a17e9ac070673518574dc7157251240ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1323f2fb_a34a63df",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-19T06:23:49Z",
+      "side": 1,
+      "message": "I am a little concerned about making this call possibly 10k times or more in a query. It has a trace.StartSpan call, plus some loops over bindings and groups.\n\nPerhaps it would make sense to do these checks in advance or to memoise the results here (so we do at most one HasPermission per realm)?",
+      "revId": "58e236a17e9ac070673518574dc7157251240ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14235e1d_f63b8e94",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-19T06:23:49Z",
+      "side": 1,
+      "message": "Is there any reason why this needs to occur both here, and in the caller (fetchTestVariantsWithOnlyExpectedResults?)",
+      "revId": "58e236a17e9ac070673518574dc7157251240ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890efded_db99cc2f",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-19T06:23:49Z",
+      "side": 1,
+      "message": "Would it be safe to move this to just above \"// Apply field mask.\", so that we do the SAL1 masking in roughly the same place as the field masking for both query paths?",
+      "revId": "58e236a17e9ac070673518574dc7157251240ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cfbfcde_de19d3d3",
+        "filename": "resultdb/proto/v1/test_result.pb.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-19T06:23:49Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 297,
+        "startChar": 46,
+        "endLine": 297,
+        "endChar": 61
+      },
+      "revId": "58e236a17e9ac070673518574dc7157251240ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a556a46_15a3634d",
+        "filename": "resultdb/proto/v1/test_result.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-19T06:23:49Z",
+      "side": 1,
+      "message": "What about this:\n// Whether the test result has been masked so that it includes only metadata,\n// as per Simplified Access Level (SAL) 1.\n// The SAL1 metadata fields are ... .",
+      "range": {
+        "startLine": 149,
+        "startChar": 47,
+        "endLine": 149,
+        "endChar": 61
+      },
+      "revId": "58e236a17e9ac070673518574dc7157251240ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
