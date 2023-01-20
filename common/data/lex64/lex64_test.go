@@ -253,6 +253,68 @@ func TestInputTruncation(t *testing.T) {
 	}
 }
 
+// TestConcatenation tests that encoding and decoding with padding respects concatenation.
+func TestConcatenation(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		name  string
+		input [][]byte
+	}{
+		{
+			name:  "empty",
+			input: [][]byte{[]byte("a"), []byte("b")},
+		},
+	}
+
+	for _, v := range []struct {
+		opts []encodingOption
+	}{
+		{
+			opts: []encodingOption{WithScheme(V1)},
+		},
+		{
+			opts: []encodingOption{WithScheme(V2)},
+		},
+	} {
+		for _, tt := range cases {
+			var out []string
+			for _, b := range tt.input {
+				b2, err := Encode(b, v.opts...)
+				if err != nil {
+					panic(err.Error())
+				}
+				out = append(out, b2)
+			}
+
+			roundTripped, err := Decode(strings.Join(out, ""), v.opts...)
+			if err != nil {
+				t.Errorf("failure on %q: %s", prettyPrintBytes(tt.input), err)
+			}
+			var joinedInput []byte
+			for _, segment := range tt.input {
+				joinedInput = append(joinedInput, segment...)
+			}
+
+			expected := (joinedInput)
+			actual := (roundTripped)
+
+			if diff := cmp.Diff(expected, actual); diff != "" {
+				t.Errorf("(-want +got): %s", diff)
+			}
+		}
+	}
+}
+
+// prettyPrint pretty prints some bytes. It is lossy. That is okay.
+func prettyPrintBytes(msg [][]byte) string {
+	var out []string
+	for _, item := range msg {
+		out = append(out, string(item))
+	}
+	return strings.Join(out, ",")
+}
+
 // cmpString compares two sequences of bytes and returns +1, 0, or -1.
 func cmpBytes(a []byte, b []byte) int {
 	return strings.Compare(string(a), string(b))
