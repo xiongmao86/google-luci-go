@@ -16,6 +16,40 @@
       "message": "Add mwarton@ since you are in OWNERS file \u0026\u0026 the next oncall",
       "revId": "c8434a46b3c34cc02f2b2266cb1a248521d08012",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba99d4e5_ed625ea6",
+        "filename": "luci_notify/notify/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-20T01:13:37Z",
+      "side": 1,
+      "message": "This will cause a lot of logging, do you need it?  If so add a TODO to remove it after it is no longer needed.",
+      "revId": "c8434a46b3c34cc02f2b2266cb1a248521d08012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e90620_2707845c",
+        "filename": "luci_notify/notify/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-20T01:13:37Z",
+      "side": 1,
+      "message": "Put the build number in here (and the other error messages)",
+      "revId": "c8434a46b3c34cc02f2b2266cb1a248521d08012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
