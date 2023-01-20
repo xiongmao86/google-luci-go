@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78f61031_6ed5fb37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-20T04:07:44Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "97a0b4030c804940370e912630e61940845548e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27afa95c_2f37b1f5",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-20T04:07:44Z",
+      "side": 1,
+      "message": "nit: to the",
+      "range": {
+        "startLine": 83,
+        "startChar": 34,
+        "endLine": 83,
+        "endChar": 37
+      },
+      "revId": "97a0b4030c804940370e912630e61940845548e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05598ae8_5f3a3ab2",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-20T04:07:44Z",
+      "side": 1,
+      "message": "nit: since this takes multiple lines, it\u0027s better to separate it\n\nerr :\u003d tq.AddTask(ctx, \u0026tq.Task{\n\t\tPayload: \u0026taskdefs.NotifyPubSubGo{\n\t\t\tBuildId: buildID,\n\t\t},\n\t})\nif err !\u003d nil {\n ...\n}",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 15
+      },
+      "revId": "97a0b4030c804940370e912630e61940845548e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e10aec0_d62793b8",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-20T04:07:44Z",
+      "side": 1,
+      "message": "nit: failed to enqueue a notification task to builds_v2 topic for build %d",
+      "range": {
+        "startLine": 89,
+        "startChar": 31,
+        "endLine": 89,
+        "endChar": 90
+      },
+      "revId": "97a0b4030c804940370e912630e61940845548e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
