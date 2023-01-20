@@ -16,6 +16,7 @@ package lex64
 
 import (
 	"encoding/hex"
+	"fmt"
 	"sort"
 	"strings"
 	"testing"
@@ -258,6 +259,37 @@ func TestInputTruncation(t *testing.T) {
 		}
 		if err := quick.CheckEqual(expected, actual, nil); err != nil {
 			t.Errorf("unexpected error: %s", err)
+		}
+	}
+}
+
+// TestConcatenationFails is a demonstration that concatenation is not respected.
+func TestConcatenationFails(t *testing.T) {
+	t.Parallel()
+
+	a := []byte("a")
+	b := []byte("b")
+
+	encoding, _ := GetEncoding(WithScheme(V2Padding))
+	a2, err := Encode(encoding, a)
+	if err != nil {
+		t.Error(err)
+	}
+
+	encoding, _ = GetEncoding(WithScheme(V2Padding))
+	b2, err := Encode(encoding, b)
+	if err != nil {
+		t.Error(err)
+	}
+
+	encoding, _ = GetEncoding(WithScheme(V2Padding))
+	_, err = Decode(encoding, fmt.Sprintf("%s%s", a2, b2))
+	switch err {
+	case nil:
+		t.Error("error is unexpectedly nil")
+	default:
+		if !strings.Contains(err.Error(), "illegal base64") {
+			t.Errorf("wrong error: %s", err)
 		}
 	}
 }
