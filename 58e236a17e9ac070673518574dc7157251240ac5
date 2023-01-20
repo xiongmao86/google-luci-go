@@ -137,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89041def_b575f400",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-20T02:21:57Z",
+      "side": 1,
+      "message": "It should be fine to populate the exoneration name. (I actually didn\u0027t know that it wasn\u0027t...)",
+      "parentUuid": "19d33c4a_81aba8a0",
+      "revId": "58e236a17e9ac070673518574dc7157251240ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14235e1d_f63b8e94",
         "filename": "resultdb/internal/testvariants/query.go",
         "patchSetId": 4
