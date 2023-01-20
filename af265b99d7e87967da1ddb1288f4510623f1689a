@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98bae91a_2b950efb",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-20T00:23:14Z",
+      "side": 1,
+      "message": "Done. Went with `Scheme`.",
+      "parentUuid": "8eb37b00_216796d6",
+      "revId": "af265b99d7e87967da1ddb1288f4510623f1689a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eccd8c56_ba985c99",
         "filename": "common/data/lex64/lex64.go",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2023-01-10T05:57:02Z",
       "side": 1,
       "message": "I would consider wrapping doc lines to 80ish, but also not a hard requirement",
+      "revId": "af265b99d7e87967da1ddb1288f4510623f1689a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f3b6a1b_2bacd7d7",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-20T00:23:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eccd8c56_ba985c99",
       "revId": "af265b99d7e87967da1ddb1288f4510623f1689a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,30 @@
       "writtenOn": "2023-01-10T05:57:02Z",
       "side": 1,
       "message": "Can you add an explicit test to demonstrate these?\n\nI\u0027m having a hard time conceptualizing the first one (i.e. not preserving ordering without inverting ordering), and the second one seems to imply non-determinism somehow?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 57
+      },
+      "revId": "af265b99d7e87967da1ddb1288f4510623f1689a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07857b23_a0956313",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-20T00:23:14Z",
+      "side": 1,
+      "message": "I extended the `TestPreversationOfComparisonOrder` to handle the padding orders as well.",
+      "parentUuid": "9c7a8944_abd6afe1",
       "range": {
         "startLine": 52,
         "startChar": 0,
