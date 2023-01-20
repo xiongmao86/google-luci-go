@@ -46,6 +46,30 @@
       },
       "revId": "a623f9e44497fc5acf9d1e5ece08778fbca10f53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d946b62_c6d98246",
+        "filename": "common/tsmon/registry/registry.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-01-20T00:43:03Z",
+      "side": 1,
+      "message": "Let me step back. It will cause panic on the below code.\nhttps://source.chromium.org/search?q\u003d%22%5C%22chrome%2Finfra%22%20lang:go\n\nThe metrics need to be renamed before adding a panic here. I will land this CL w/o panic check for the prefix.",
+      "parentUuid": "30be1d2e_601df966",
+      "range": {
+        "startLine": 61,
+        "startChar": 7,
+        "endLine": 61,
+        "endChar": 19
+      },
+      "revId": "a623f9e44497fc5acf9d1e5ece08778fbca10f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
