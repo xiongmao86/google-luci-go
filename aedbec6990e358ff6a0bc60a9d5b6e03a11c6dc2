@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d02d797_4b5a9c79",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-20T00:26:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "628207d4_0e11a723",
+      "revId": "aedbec6990e358ff6a0bc60a9d5b6e03a11c6dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7ac6875_a3a254c1",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-01-18T23:22:04Z",
       "side": 1,
       "message": "I think this block could have fewer `if`s and would be more intuitively readable written like:\n```\nif culpritModel.VerificationStatus \u003d\u003d model.SuspectVerificationStatus_ConfirmedCulprit ||\n  (settings.ActionWhenVerificationError \u0026\u0026 culpritModel.VerificationStatus \u003d\u003d model.SuspectVerificationStatus_VerificationError) {\n    return true, nil\n}\nreturn false, fmt.Errorf(...)\n```",
+      "revId": "aedbec6990e358ff6a0bc60a9d5b6e03a11c6dc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4b9f86_53c50e99",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-01-20T00:26:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7ac6875_a3a254c1",
       "revId": "aedbec6990e358ff6a0bc60a9d5b6e03a11c6dc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
