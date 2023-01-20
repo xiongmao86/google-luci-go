@@ -16,6 +16,7 @@ package lex64
 
 import (
 	"encoding/hex"
+	"fmt"
 	"sort"
 	"strings"
 	"testing"
@@ -260,6 +261,46 @@ func TestInputTruncation(t *testing.T) {
 			t.Errorf("unexpected error: %s", err)
 		}
 	}
+}
+
+// TestConcatenationFails is a demonstration that concatenation is not respected.
+func TestConcatenationFails(t *testing.T) {
+	t.Parallel()
+
+	a := []byte("a")
+	b := []byte("b")
+
+	encoding, _ := GetEncoding(WithScheme(V2Padding))
+	a2, err := Encode(encoding, a)
+	if err != nil {
+		t.Error(err)
+	}
+
+	encoding, _ = GetEncoding(WithScheme(V2Padding))
+	b2, err := Encode(encoding, b)
+	if err != nil {
+		t.Error(err)
+	}
+
+	encoding, _ = GetEncoding(WithScheme(V2Padding))
+	_, err = Decode(encoding, fmt.Sprintf("%s%s", a2, b2))
+	switch err {
+	case nil:
+		t.Error("error is unexpectedly nil")
+	default:
+		if !strings.Contains(err.Error(), "illegal base64") {
+			t.Errorf("wrong error: %s", err)
+		}
+	}
+}
+
+// prettyPrint pretty prints some bytes. It is lossy. That is okay.
+func prettyPrintBytes(msg [][]byte) string {
+	var out []string
+	for _, item := range msg {
+		out = append(out, string(item))
+	}
+	return strings.Join(out, ",")
 }
 
 // cmpString compares two sequences of bytes and returns +1, 0, or -1.
