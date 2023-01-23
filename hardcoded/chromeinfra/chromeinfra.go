@@ -101,13 +101,8 @@ var (
 func DefaultAuthOptions() auth.Options {
 	// This is temporary until the client ID becomes default.
 	oauthInit.Do(func() {
-		if os.Getenv("LUCI_AUTH_LOGIN_SESSIONS_HOST") != "" {
-			oauthClientID = "446450136466-mj75ourhccki9fffaq8bc1e50di315po.apps.googleusercontent.com"
-			oauthClientSecret = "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"
-		} else {
-			oauthClientID = "446450136466-2hr92jrq8e6i4tnsa56b52vacp7t3936.apps.googleusercontent.com"
-			oauthClientSecret = "uBfbay2KCy9t4QveJ-dOqHtp"
-		}
+		oauthClientID = "446450136466-mj75ourhccki9fffaq8bc1e50di315po.apps.googleusercontent.com"
+		oauthClientSecret = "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"
 	})
 	return auth.Options{
 		TokenServerHost: TokenServerHost,
