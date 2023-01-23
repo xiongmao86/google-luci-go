@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5b486b_41196fde",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-23T22:51:05Z",
+      "side": 1,
+      "message": "Done. `tr.Name` shouldn\u0027t be unset.",
+      "parentUuid": "73a66808_6453ba43",
+      "revId": "a86317ac201db0dfd2205fd8277ef71e669cf75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4ab3990_99b5ed28",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-01-23T06:57:39Z",
       "side": 1,
       "message": "Can simplify to\n```\nshouldMaskMetadata \u003d false\nshouldMaskVariant \u003d false\n```",
+      "revId": "a86317ac201db0dfd2205fd8277ef71e669cf75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1742fee1_c271fe31",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-23T22:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4ab3990_99b5ed28",
       "revId": "a86317ac201db0dfd2205fd8277ef71e669cf75d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba7146a_a89ad4e4",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-23T22:51:05Z",
+      "side": 1,
+      "message": "Removed. Exoneration `Name`s are now just populated. In the case it is `\"\"` (somehow?), `ParseTestExonerationName` will return an error anyhow.",
+      "parentUuid": "92afe22d_2008b83d",
+      "revId": "a86317ac201db0dfd2205fd8277ef71e669cf75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3177f2a1_c79c92b2",
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb94c59a_a5f9012d",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-23T22:51:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3177f2a1_c79c92b2",
+      "revId": "a86317ac201db0dfd2205fd8277ef71e669cf75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69f0c90e_2d753fa6",
@@ -116,6 +188,30 @@
       "writtenOn": "2023-01-23T06:57:39Z",
       "side": 1,
       "message": "clar: Do we really need this  if-statement? In what circumstances may one or more of these (Invocation ID, Test ID, Exoneration ID) not be populated?",
+      "range": {
+        "startLine": 465,
+        "startChar": 6,
+        "endLine": 465,
+        "endChar": 30
+      },
+      "revId": "a86317ac201db0dfd2205fd8277ef71e669cf75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0fce766_d6a5e002",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-23T22:51:05Z",
+      "side": 1,
+      "message": "I had mirrored the check when `tr.Name` was being populated in `toTestResultProto`. In this case, the values should be there from the query design, and cannot be empty as that is invalid. I\u0027ve removed the check here and just set `e.Name`.\n\nI also added a note in `resultSelectColumns` for why `InvocationId` and `ResultId` are always selected, and removed the check for them in `toTestResultProto` and just set `tr.Name` as well.",
+      "parentUuid": "69f0c90e_2d753fa6",
       "range": {
         "startLine": 465,
         "startChar": 6,
