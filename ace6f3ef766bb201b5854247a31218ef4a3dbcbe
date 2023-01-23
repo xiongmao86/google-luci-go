@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e0c8935_95586ffa",
+        "filename": "swarming/server/testing/fakesubmit/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-01-23T22:14:57Z",
+      "side": 1,
+      "message": "Since it is submitting a `noop` payload I thought `noopsubmit` might be a bit more clear. I\u0027m partial to either - the `fakesubmit` part was slightly confusing to me when I first read through this 😄",
+      "parentUuid": "50dfd7bd_387cceaa",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "ace6f3ef766bb201b5854247a31218ef4a3dbcbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95ec1aac_8ec315bb",
         "filename": "swarming/server/testing/fakesubmit/main.go",
         "patchSetId": 3
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Yes: https://eli.thegreenplace.net/2019/go-internals-capturing-loop-variables-in-closures/",
       "parentUuid": "95ec1aac_8ec315bb",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 8
+      },
+      "revId": "ace6f3ef766bb201b5854247a31218ef4a3dbcbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58dab4a2_0ad6f80c",
+        "filename": "swarming/server/testing/fakesubmit/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-01-23T22:14:57Z",
+      "side": 1,
+      "message": "Thanks for the link!",
+      "parentUuid": "9484b82b_194bbeb7",
       "range": {
         "startLine": 100,
         "startChar": 2,
