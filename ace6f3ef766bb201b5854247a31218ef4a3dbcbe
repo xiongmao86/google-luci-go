@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3683aaa8_e2aab78f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-01-23T20:27:07Z",
+      "side": 1,
+      "message": "LGTM, two small nits!",
+      "revId": "ace6f3ef766bb201b5854247a31218ef4a3dbcbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a833879b_bbb68e8a",
+        "filename": "swarming/server/testing/fakesubmit/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-01-23T20:27:07Z",
+      "side": 1,
+      "message": "Nit: fakesubmit might be a bit confusing since it is creating a real reservation.",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "ace6f3ef766bb201b5854247a31218ef4a3dbcbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ec1aac_8ec315bb",
+        "filename": "swarming/server/testing/fakesubmit/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1547372
+      },
+      "writtenOn": "2023-01-23T20:27:07Z",
+      "side": 1,
+      "message": "Is this necessary?",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 8
+      },
+      "revId": "ace6f3ef766bb201b5854247a31218ef4a3dbcbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
