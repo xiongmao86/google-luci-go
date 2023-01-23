@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "543526fe_3b965c5a",
+        "filename": "resultdb/internal/exonerations/query.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-23T04:06:58Z",
+      "side": 1,
+      "message": "Good point. Renamed references to `SAL1` and `Simplified Access Level 1` to `Limited`.",
+      "parentUuid": "9faef165_1c6eb057",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "a80c397731eda4c268966475698ab2c245533c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "999cabc9_05c53b6e",
         "filename": "resultdb/internal/testresults/query.go",
         "patchSetId": 5

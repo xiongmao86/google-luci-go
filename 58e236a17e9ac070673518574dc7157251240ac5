@@ -118,6 +118,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9b73c83_f2e42de8",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-23T04:06:58Z",
+      "side": 1,
+      "message": "Done, updated to have `resultPerms` and `exonerationPerms` so that each permission is looked up at most once per realm.",
+      "parentUuid": "6d005abd_7017a499",
+      "revId": "58e236a17e9ac070673518574dc7157251240ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb11a0f2_53ec75aa",
@@ -167,6 +185,24 @@
       "side": 1,
       "message": "It should be fine to populate the exoneration name. (I actually didn\u0027t know that it wasn\u0027t...)",
       "parentUuid": "19d33c4a_81aba8a0",
+      "revId": "58e236a17e9ac070673518574dc7157251240ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a1bd99f_12741f67",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-23T04:06:58Z",
+      "side": 1,
+      "message": "Done. All masking is done in `Query.toLimitedData`, just before the field mask is applied. This handles masking of the test results, test exonerations and the test variant itself.",
+      "parentUuid": "89041def_b575f400",
       "revId": "58e236a17e9ac070673518574dc7157251240ac5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
