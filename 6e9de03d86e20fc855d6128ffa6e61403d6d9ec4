@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b8b98b_e2dda147",
+        "filename": "milo/ui/src/pages/login_page.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-23T05:25:53Z",
+      "side": 1,
+      "message": "Moving this to a common place would be better than importing from the component.",
+      "revId": "6e9de03d86e20fc855d6128ffa6e61403d6d9ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
