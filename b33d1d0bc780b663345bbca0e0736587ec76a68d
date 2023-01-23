@@ -94,6 +94,30 @@
       },
       "revId": "b33d1d0bc780b663345bbca0e0736587ec76a68d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c608af31_a1323d83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2023-01-23T18:42:39Z",
+      "side": 1,
+      "message": "Ready for review now! I sent an upstream PR to add the `MaterializeOutsideExecRoot` option.",
+      "parentUuid": "da80f18b_16dd4d42",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "b33d1d0bc780b663345bbca0e0736587ec76a68d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
