@@ -16,6 +16,52 @@
       "message": "ping of friendliness",
       "revId": "2cd18b8ba278841ff2e5f6d296baee8f37ec919a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29115243_7ff4c1c2",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-23T22:46:24Z",
+      "side": 1,
+      "message": "I would mention that padding is only recommended if the encoded strings might be concatenated.",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 11
+      },
+      "revId": "2cd18b8ba278841ff2e5f6d296baee8f37ec919a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ae4ed2_c1db9ff1",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-23T22:46:24Z",
+      "side": 1,
+      "message": "short docstring I think",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 15
+      },
+      "revId": "2cd18b8ba278841ff2e5f6d296baee8f37ec919a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
