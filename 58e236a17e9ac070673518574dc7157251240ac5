@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d005abd_7017a499",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-23T01:27:30Z",
+      "side": 1,
+      "message": "+1, note this applies to the function above as well",
+      "parentUuid": "1323f2fb_a34a63df",
+      "revId": "58e236a17e9ac070673518574dc7157251240ac5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fb11a0f2_53ec75aa",
         "filename": "resultdb/internal/testvariants/query.go",
         "patchSetId": 4

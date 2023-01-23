@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9faef165_1c6eb057",
+        "filename": "resultdb/internal/exonerations/query.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-23T01:27:30Z",
+      "side": 1,
+      "message": "Rather than referring to an external, ChromeOS specific concept in the source code, can we just refer to the ResultDB permission name?\n\nThe permission itself can be documented to match SAL1, but the other parts of the code/documentation should only refer to the ResultDB concept.  This also applies to variable names, etc.\n\nNote, I didn\u0027t review all of this CL yet, or the previous CLs, so feel free to ignore if you feel this is unreasonable/not a problem.  My main concern here is the next person to modify this code having to understand the ChromeOS SAL model, which really should not be required.",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 26
+      },
+      "revId": "a80c397731eda4c268966475698ab2c245533c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "999cabc9_05c53b6e",
+        "filename": "resultdb/internal/testresults/query.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-23T01:27:30Z",
+      "side": 1,
+      "message": "Technically this can cut a symbol in half (e.g. an emoji), but I\u0027m not aware of a better way to do this for Go, so I think it is probably fine as is.",
+      "revId": "a80c397731eda4c268966475698ab2c245533c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
