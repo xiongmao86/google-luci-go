@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "50dfd7bd_387cceaa",
+        "filename": "swarming/server/testing/fakesubmit/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-23T20:44:37Z",
+      "side": 1,
+      "message": "But it isn\u0027t submitting real tasks.\n\nDo you have proposals how to name it?",
+      "parentUuid": "a833879b_bbb68e8a",
+      "range": {
+        "startLine": 15,
+        "startChar": 11,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "ace6f3ef766bb201b5854247a31218ef4a3dbcbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95ec1aac_8ec315bb",
         "filename": "swarming/server/testing/fakesubmit/main.go",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-23T20:27:07Z",
       "side": 1,
       "message": "Is this necessary?",
+      "range": {
+        "startLine": 100,
+        "startChar": 2,
+        "endLine": 100,
+        "endChar": 8
+      },
+      "revId": "ace6f3ef766bb201b5854247a31218ef4a3dbcbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9484b82b_194bbeb7",
+        "filename": "swarming/server/testing/fakesubmit/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-23T20:44:37Z",
+      "side": 1,
+      "message": "Yes: https://eli.thegreenplace.net/2019/go-internals-capturing-loop-variables-in-closures/",
+      "parentUuid": "95ec1aac_8ec315bb",
       "range": {
         "startLine": 100,
         "startChar": 2,
