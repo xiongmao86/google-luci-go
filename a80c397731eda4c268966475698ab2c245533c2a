@@ -63,6 +63,24 @@
       "message": "Technically this can cut a symbol in half (e.g. an emoji), but I\u0027m not aware of a better way to do this for Go, so I think it is probably fine as is.",
       "revId": "a80c397731eda4c268966475698ab2c245533c2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d5b37e_b1cf0775",
+        "filename": "resultdb/internal/testresults/query.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-23T06:57:39Z",
+      "side": 1,
+      "message": "Are you referring to grapheme clusters? Yeah, doing unicode properly is a total pain.\nI think this is already better than what we had before, namely bytewise truncation.",
+      "parentUuid": "999cabc9_05c53b6e",
+      "revId": "a80c397731eda4c268966475698ab2c245533c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

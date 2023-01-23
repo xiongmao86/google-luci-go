@@ -16,6 +16,114 @@
       "message": "Hi Patrick \u0026 Matthew, I\u0027ve refactored this CL so the `HasPermission` check is done at most once per realm, and tidied up a bit to address review comments. The votes have been reset as the changes weren\u0027t minor, so please have another look when you get a chance 😊.",
       "revId": "a86317ac201db0dfd2205fd8277ef71e669cf75d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b3cf79_fa68bf02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-23T06:57:39Z",
+      "side": 1,
+      "message": "Looks good overall. Would prefer to simplify some of the code paths by deleting if-statements (and/or just failing early if we get an invalid value from the DB) if possible.",
+      "revId": "a86317ac201db0dfd2205fd8277ef71e669cf75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a66808_6453ba43",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-23T06:57:39Z",
+      "side": 1,
+      "message": "clar: Why do we need this if-statement? Is there any reason why this might be unset?\n\nI would prefer to delete it if we can.",
+      "revId": "a86317ac201db0dfd2205fd8277ef71e669cf75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ab3990_99b5ed28",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-23T06:57:39Z",
+      "side": 1,
+      "message": "Can simplify to\n```\nshouldMaskMetadata \u003d false\nshouldMaskVariant \u003d false\n```",
+      "revId": "a86317ac201db0dfd2205fd8277ef71e669cf75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92afe22d_2008b83d",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-23T06:57:39Z",
+      "side": 1,
+      "message": "clar: Why do we need this if-statement?",
+      "revId": "a86317ac201db0dfd2205fd8277ef71e669cf75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3177f2a1_c79c92b2",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-23T06:57:39Z",
+      "side": 1,
+      "message": "```\nif b {\n  b \u003d false\n}\n```\nis equivalent to \n```\nb \u003d false\n```",
+      "revId": "a86317ac201db0dfd2205fd8277ef71e669cf75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69f0c90e_2d753fa6",
+        "filename": "resultdb/internal/testvariants/query.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-23T06:57:39Z",
+      "side": 1,
+      "message": "clar: Do we really need this  if-statement? In what circumstances may one or more of these (Invocation ID, Test ID, Exoneration ID) not be populated?",
+      "range": {
+        "startLine": 465,
+        "startChar": 6,
+        "endLine": 465,
+        "endChar": 30
+      },
+      "revId": "a86317ac201db0dfd2205fd8277ef71e669cf75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
