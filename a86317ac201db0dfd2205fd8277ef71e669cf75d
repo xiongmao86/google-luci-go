@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51249a25_5b1aff27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-23T05:26:31Z",
+      "side": 1,
+      "message": "Hi Patrick \u0026 Matthew, I\u0027ve refactored this CL so the `HasPermission` check is done at most once per realm, and tidied up a bit to address review comments. The votes have been reset as the changes weren\u0027t minor, so please have another look when you get a chance 😊.",
+      "revId": "a86317ac201db0dfd2205fd8277ef71e669cf75d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
