@@ -16,6 +16,7 @@ package tasks
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"strconv"
 	"time"
@@ -36,8 +37,10 @@ import (
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
+	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
 const (
@@ -50,6 +53,7 @@ type MockTaskBackendClientKey struct{}
 
 type TaskBackendClient interface {
 	RunTask(ctx context.Context, taskReq *pb.RunTaskRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	FetchTasks(ctx context.Context, taskReq *pb.FetchTasksRequest, opts ...grpc.CallOption) (*pb.FetchTasksResponse, error)
 }
 
 func newTaskBackendClient(ctx context.Context, host string, project string) (TaskBackendClient, error) {
@@ -97,6 +101,14 @@ func (c *BackendClient) RunTask(ctx context.Context, taskReq *pb.RunTaskRequest,
 	return c.client.RunTask(ctx, taskReq)
 }
 
+// GetTaskResult calls `TaskBackend.FetchTasks` RPC to get the result of a task via a pb.taskID object.
+func (c *BackendClient) GetTaskResult(ctx context.Context, taskID *pb.TaskID) (*pb.FetchTasksResponse, error) {
+	subCtx, cancel := context.WithTimeout(ctx, 60*time.Second)
+	defer cancel()
+	request := &pb.FetchTasksRequest{TaskIds: []*pb.TaskID{taskID}}
+	return c.client.FetchTasks(subCtx, request)
+}
+
 func computeHostnameFromTarget(ctx context.Context, target string) (hostname string, err error) {
 	globalCfg, err := config.GetSettingsCfg(ctx)
 	if err != nil {
@@ -135,6 +147,134 @@ func computeBackendNewTaskReq(ctx context.Context, build *model.Build, infra *mo
 		BackendConfig: backend.Config,
 	}
 	return taskReq, nil
+}
+
+// SyncBuildWithBackend synchronizes the build with the provided backend.
+// If the backend task does not exist yet, creates it.
+// Otherwise, updates the build state to match backend task state.
+//
+// Cloud tasks handler will retry the task if any error is thrown, unless it's
+// tagged with tq.Fatal.
+func SyncBuildWithBackend(ctx context.Context, buildID int64, generation int64) error {
+	bld := &model.Build{ID: buildID}
+	infra := &model.BuildInfra{Build: datastore.KeyForObj(ctx, bld)}
+	switch err := datastore.Get(ctx, bld, infra); {
+	case errors.Contains(err, datastore.ErrNoSuchEntity):
+		return tq.Fatal.Apply(errors.Annotate(err, "build %d or buildInfra not found", buildID).Err())
+	case err != nil:
+		return transient.Tag.Apply(errors.Annotate(err, "failed to fetch build %d or buildInfra", buildID).Err())
+	}
+	if protoutil.IsEnded(bld.Status) {
+		logging.Infof(ctx, "build %d is ended", buildID)
+		return nil
+	}
+	if clock.Now(ctx).Sub(bld.CreateTime) > model.BuildMaxCompletionTime {
+		fmt.Println("here_clock_error")
+		logging.Infof(ctx, "build %d (create_time:%s) has passed the sync deadline: %s", buildID, bld.CreateTime, model.BuildMaxCompletionTime)
+		return nil
+	}
+	bld.Proto.Infra = infra.Proto
+
+	// Create a backend task client
+	backend, err := NewBackendClient(ctx, bld.Proto)
+	if err != nil {
+		return tq.Fatal.Apply(errors.Annotate(err, "failed to connect to backend service").Err())
+	}
+	if bld.Proto.Infra.Backend.Task.Id.GetId() == "" {
+		if err := createBackendTask(ctx, bld.ID, backend); err != nil {
+			// Mark build as Infra_failure for fatal and non-retryable errors.
+			if tq.Fatal.In(err) {
+				return failBuild(ctx, bld.ID, err.Error())
+			}
+
+			return err
+		}
+	} else {
+		if err := syncBuildWithBackendTaskResult(ctx, bld.ID, bld.Proto.Infra.Backend.Task.Id, backend); err != nil {
+			// Tq should retry non-fatal errors.
+			if !tq.Fatal.In(err) {
+				return err
+			}
+			// For fatal errors, we just log it and continue to the part of enqueueing
+			// the next generation sync task.
+			logging.Errorf(ctx, "Dropping the sync task due to the fatal error: %s", err)
+		}
+	}
+	return nil
+}
+
+// syncBuildWithBackendTaskResult syncs Build entity in the datastore with a result of the backend task.
+func syncBuildWithBackendTaskResult(ctx context.Context, buildID int64, taskID *pb.TaskID, backend *BackendClient) error {
+	taskResult, err := backend.GetTaskResult(ctx, taskID)
+	if err != nil {
+		logging.Errorf(ctx, "failed to fetch backend task %s for build %d: %s", taskID, buildID, err)
+		if apiErr, ok := err.(*googleapi.Error); ok && apiErr.Code >= 400 && apiErr.Code < 500 {
+			return failBuild(ctx, buildID, fmt.Sprintf("invalid swarming task %s", taskID))
+		}
+		return transient.Tag.Apply(err)
+	}
+	if taskResult == nil {
+		return failBuild(ctx, buildID, fmt.Sprintf("Backend task %s unexpectedly disappeared", taskID))
+	}
+	var statusChanged bool
+	bld := &model.Build{
+		ID: buildID,
+	}
+	err = datastore.RunInTransaction(ctx, func(ctx context.Context) (err error) {
+		infra := &model.BuildInfra{Build: datastore.KeyForObj(ctx, bld)}
+		if err := datastore.Get(ctx, bld, infra); err != nil {
+			return transient.Tag.Apply(errors.Annotate(err, "failed to fetch build or buildInfra: %d", bld.ID).Err())
+		}
+		// For now we will just update based on changes in task status
+		oldStatus := bld.Status
+		newStatus := taskResult.Tasks[0].Status
+		statusChanged = oldStatus != newStatus
+		if !statusChanged {
+			return nil
+		}
+		// Setting new status
+		now := clock.Now(ctx)
+		protoutil.SetStatus(now, bld.Proto, newStatus)
+		bld.Status = newStatus
+		infra.Proto.Backend.Task.Status = newStatus
+
+		toPut := []interface{}{bld, infra}
+		switch {
+		case statusChanged && bld.Proto.Status == pb.Status_STARTED:
+			if err := NotifyPubSub(ctx, bld); err != nil {
+				return transient.Tag.Apply(err)
+			}
+		case statusChanged && protoutil.IsEnded(bld.Proto.Status):
+			steps := &model.BuildSteps{Build: datastore.KeyForObj(ctx, bld)}
+			// If the build has no steps, CancelIncomplete will return false.
+			if err := model.GetIgnoreMissing(ctx, steps); err != nil {
+				return transient.Tag.Apply(errors.Annotate(err, "failed to fetch steps for build %d", bld.ID).Err())
+			}
+			switch changed, err := steps.CancelIncomplete(ctx, bld.Proto.EndTime); {
+			case err != nil:
+				// The steps are fetched from datastore and should always be valid in
+				// CancelIncomplete. But in case of any errors, we can just log it here
+				// instead of rethrowing it to make the entire flow fail or retry.
+				logging.Errorf(ctx, "failed to mark steps cancelled for build %d: %s", bld.ID, err)
+			case changed:
+				toPut = append(toPut, steps)
+			}
+			if err := sendOnBuildCompletion(ctx, bld); err != nil {
+				return transient.Tag.Apply(err)
+			}
+		}
+		return transient.Tag.Apply(datastore.Put(ctx, toPut...))
+	}, nil)
+
+	switch {
+	case err != nil:
+	case !statusChanged:
+	case bld.Status == pb.Status_STARTED:
+		metrics.BuildStarted(ctx, bld)
+	case protoutil.IsEnded(bld.Status):
+		metrics.BuildCompleted(ctx, bld)
+	}
+	return err
 }
 
 // createBackendTask creates a backend task for the build.
