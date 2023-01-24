@@ -34,6 +34,7 @@ import (
 	"go.chromium.org/luci/auth_service/impl/servers/authdb"
 	"go.chromium.org/luci/auth_service/impl/servers/changelogs"
 	"go.chromium.org/luci/auth_service/impl/servers/groups"
+	"go.chromium.org/luci/auth_service/impl/servers/imports"
 	"go.chromium.org/luci/auth_service/impl/servers/internals"
 	"go.chromium.org/luci/auth_service/impl/servers/oauth"
 	"go.chromium.org/luci/common/logging"
@@ -71,8 +72,8 @@ func main() {
 		// Cookie auth and pRPC have some rough edges, see prpcCookieAuth comment.
 		prpcAuth := &prpcCookieAuth{cookieAuth: srv.CookieAuth}
 
-		// Authentication methods for pRPC APIs.
-		srv.PRPC.Authenticator = &auth.Authenticator{
+		// Authentication methods for API-like routes.
+		apiAuth := &auth.Authenticator{
 			Methods: []auth.Method{
 				// The preferred authentication method.
 				&openid.GoogleIDTokenAuthMethod{
@@ -89,6 +90,9 @@ func main() {
 				prpcAuth,
 			},
 		}
+
+		// Authentication methods for pRPC APIs.
+		srv.PRPC.Authenticator = apiAuth
 
 		// Interceptors applying to all pRPC APIs.
 		srv.PRPC.UnaryServerInterceptor = grpcutil.ChainUnaryServerInterceptors(
@@ -114,6 +118,11 @@ func main() {
 			authorizeUIAccess,
 		}
 
+		// The middleware chain for API like routes.
+		apiMw := router.MiddlewareChain{
+			auth.Authenticate(apiAuth.Methods...),
+		}
+
 		srv.Routes.GET("/", mw, func(ctx *router.Context) {
 			http.Redirect(ctx.Writer, ctx.Request, "/groups", http.StatusFound)
 		})
@@ -135,8 +144,9 @@ func main() {
 
 		// Legacy authdbrevision serving.
 		// TODO(cjacomet): Add smoke test for this endpoint
-		srv.Routes.GET("/auth_service/api/v1/authdb/revisions/:revID", mw, adaptGrpcErr(authdbServer.HandleLegacyAuthDBServing))
-		srv.Routes.GET("/auth/api/v1/server/oauth_config", mw, adaptGrpcErr(oauth.HandleLegacyOAuthEndpoint))
+		srv.Routes.GET("/auth_service/api/v1/authdb/revisions/:revID", apiMw, adaptGrpcErr(authdbServer.HandleLegacyAuthDBServing))
+		srv.Routes.GET("/auth/api/v1/server/oauth_config", apiMw, adaptGrpcErr(oauth.HandleLegacyOAuthEndpoint))
+		srv.Routes.PUT("/auth_service/api/v1/importer/ingest_tarball/:tarballName", apiMw, adaptGrpcErr(imports.HandleTarballIngestHandler))
 		return nil
 	})
 }

@@ -152,7 +152,7 @@ func TestLoadTarball(t *testing.T) {
 			So(err, ShouldBeNil)
 			aIdent, _ := identity.MakeIdentity("user:a@example.com")
 			bIdent, _ := identity.MakeIdentity("user:b@example.com")
-			So(m, ShouldResemble, map[string]groupBundle{
+			So(m, ShouldResemble, map[string]GroupBundle{
 				"ldap": {
 					"ldap/group-a": {
 						aIdent,
@@ -210,7 +210,7 @@ func TestIngestTarball(t *testing.T) {
 			aIdent, _ := identity.MakeIdentity("user:a@example.com")
 			bIdent, _ := identity.MakeIdentity("user:b@example.test.com")
 			cIdent, _ := identity.MakeIdentity("user:c@test-example.com")
-			So(groups, ShouldResemble, map[string]groupBundle{
+			So(groups, ShouldResemble, map[string]GroupBundle{
 				"tst": {
 					"tst/group-a": {
 						aIdent,
