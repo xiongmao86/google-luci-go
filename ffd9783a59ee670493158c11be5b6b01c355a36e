@@ -33,6 +33,24 @@
       "message": "Would these ever change for the same hotkey?",
       "revId": "ffd9783a59ee670493158c11be5b6b01c355a36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf9454b4_7c0fe54e",
+        "filename": "milo/ui/src/components/hotkey.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-01-24T23:31:47Z",
+      "side": 1,
+      "message": "Sorry, what do you mean?\nIf the hotkey changes, we will need to update the binding.\nAnd the key is listed as a dependency.\n\nJust noticed that I rename the variable unnecessarily. I will update the variable name.",
+      "parentUuid": "f6196870_fb2d40ec",
+      "revId": "ffd9783a59ee670493158c11be5b6b01c355a36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
