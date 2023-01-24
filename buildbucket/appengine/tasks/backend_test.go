@@ -20,7 +20,9 @@ import (
 
 	"github.com/golang/mock/gomock"
 	grpc "google.golang.org/grpc"
+	"google.golang.org/protobuf/types/known/durationpb"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/gae/filter/txndefer"
@@ -30,6 +32,7 @@ import (
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
+	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -73,6 +76,26 @@ func (mc *MockedClient) RunTask(ctx context.Context, taskReq *pb.RunTaskRequest,
 	return new(emptypb.Empty), nil
 }
 
+// FetchTasks Mocks the RunTask RPC.
+func (mc *MockedClient) FetchTasks(ctx context.Context, taskReq *pb.FetchTasksRequest, opts ...grpc.CallOption) (*pb.FetchTasksResponse, error) {
+	for _, task := range taskReq.TaskIds {
+		if task.Id == "disappear me" {
+			return nil, nil
+		}
+	}
+	return &pb.FetchTasksResponse{
+		Tasks: []*pb.Task{
+			{
+				Id: &pb.TaskID{
+					Target: "swarming://mytarget",
+					Id:     "1",
+				},
+				Status: pb.Status_STARTED,
+			},
+		},
+	}, nil
+}
+
 // useBuildsClientForTesting specifies that the given test double shall be used
 // instead of making calls to TaskBackend.
 func useTaskBackendClientForTesting(ctx context.Context, client *MockTaskBackendClient) context.Context {
@@ -91,7 +114,6 @@ func TestBackendTask(t *testing.T) {
 		ctx = context.WithValue(ctx, MockTaskBackendClientKey{}, mc)
 		ctx = memory.UseWithAppID(ctx, "dev~app-id")
 		ctx = txndefer.FilterRDS(ctx)
-		ctx = metrics.WithServiceInfo(ctx, "svc", "job", "ins")
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
 		ctx, _ = tq.TestingContext(ctx, nil)
@@ -110,6 +132,7 @@ func TestBackendTask(t *testing.T) {
 							Id:     "1",
 							Target: "swarming://mytarget",
 						},
+						Status: pb.Status_SCHEDULED,
 					},
 				},
 				Buildbucket: &pb.BuildInfra_Buildbucket{
@@ -145,5 +168,115 @@ func TestBackendTask(t *testing.T) {
 			So(err, ShouldBeNil)
 		})
 
+	})
+
+	Convey("assert SyncBuildWithBackend", t, func() {
+		ctl := gomock.NewController(t)
+		defer ctl.Finish()
+		mc := NewMockedClient(context.Background(), ctl)
+		now := testclock.TestRecentTimeUTC
+		ctx, _ := testclock.UseTime(context.Background(), now)
+		ctx = context.WithValue(ctx, MockTaskBackendClientKey{}, mc)
+		ctx = memory.UseWithAppID(ctx, "dev~app-id")
+		ctx = txndefer.FilterRDS(ctx)
+		ctx = metrics.WithServiceInfo(ctx, "svc", "job", "ins")
+		datastore.GetTestable(ctx).AutoIndex(true)
+		datastore.GetTestable(ctx).Consistent(true)
+		ctx, _ = tq.TestingContext(ctx, nil)
+		backendSetting := []*pb.BackendSetting{}
+		backendSetting = append(backendSetting, &pb.BackendSetting{
+			Target:   "swarming://mytarget",
+			Hostname: "hostname",
+		})
+		settingsCfg := &pb.SettingsCfg{Backends: backendSetting}
+		err := config.SetTestSettingsCfg(ctx, settingsCfg)
+		So(err, ShouldBeNil)
+
+		build := &model.Build{
+			ID: 1,
+			Proto: &pb.Build{
+				Builder: &pb.BuilderID{
+					Builder: "builder",
+					Bucket:  "bucket",
+					Project: "project",
+				},
+				Id:         1,
+				Status:     pb.Status_STARTED,
+				CreateTime: &timestamppb.Timestamp{Seconds: now.UnixNano() / 1000000000},
+				SchedulingTimeout: &durationpb.Duration{
+					Seconds: 3600,
+				},
+				ExecutionTimeout: &durationpb.Duration{
+					Seconds: 4800,
+				},
+				GracePeriod: &durationpb.Duration{
+					Seconds: 60,
+				},
+			},
+			CreateTime: testclock.TestRecentTimeUTC,
+		}
+		bk := datastore.KeyForObj(ctx, build)
+		infra := &model.BuildInfra{
+			Build: bk,
+			Proto: &pb.BuildInfra{
+				Backend: &pb.BuildInfra_Backend{
+					Task: &pb.Task{
+						Id: &pb.TaskID{
+							Id:     "",
+							Target: "swarming://mytarget",
+						},
+						Status: pb.Status_STARTED,
+					},
+				},
+				Buildbucket: &pb.BuildInfra_Buildbucket{
+					Hostname: "some unique host name",
+				},
+			},
+		}
+
+		// Convey("create a new backend task", func() {
+		// 	So(datastore.Put(ctx, build, infra), ShouldBeNil)
+		// 	err := SyncBuildWithBackend(ctx, 1, 0)
+		// 	So(err, ShouldBeNil)
+		// })
+
+		// Convey("task exists, status is the same", func() {
+		// 	infra.Proto.Backend.Task.Id.Id = "1"
+		// 	So(datastore.Put(ctx, build, infra), ShouldBeNil)
+		// 	err := SyncBuildWithBackend(ctx, 1, 0)
+		// 	So(err, ShouldBeNil)
+		// })
+
+		Convey("task exists; task status changed", func() {
+			// We want to set build & task status in datastore to scheduled
+			// mock FetchTasks should return a task with status STARTED
+			build.Proto.Status = pb.Status_SCHEDULED
+			infra.Proto.Backend.Task.Status = pb.Status_SCHEDULED
+			infra.Proto.Backend.Task.Id.Id = "1"
+			So(datastore.Put(ctx, build, infra), ShouldBeNil)
+			err := SyncBuildWithBackend(ctx, 1, 0)
+			So(err, ShouldBeNil)
+
+			resultBuild := &model.Build{ID: 1}
+			err = datastore.Get(ctx, resultBuild)
+			So(err, ShouldBeNil)
+			So(resultBuild.Status, ShouldEqual, pb.Status_STARTED)
+		})
+
+		// Convey("task disappeared", func() {
+		// 	build.ID = 2
+		// 	build.Proto.Id = 2
+		// 	bk = datastore.KeyForObj(ctx, build)
+		// 	infra.Build = bk
+		// 	infra.Proto.Backend.Task.Id.Id = "disappear me"
+		// 	So(datastore.Put(ctx, build, infra), ShouldBeNil)
+		// 	err := SyncBuildWithBackend(ctx, 2, 0)
+		// 	So(err, ShouldBeNil)
+
+		// 	resultBuild := &model.Build{ID: 2}
+		// 	err = datastore.Get(ctx, resultBuild)
+		// 	So(err, ShouldBeNil)
+		// 	So(resultBuild.Status, ShouldEqual, pb.Status_INFRA_FAILURE)
+		// })
 	})
 }

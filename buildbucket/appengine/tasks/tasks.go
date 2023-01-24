@@ -259,7 +259,7 @@ func init() {
 		Queue:     "backend-go-default",
 		Handler: func(ctx context.Context, payload proto.Message) error {
 			t := payload.(*taskdefs.CreateBackendBuildTask)
-			return SyncBuild(ctx, t.GetBuildId(), 0)
+			return SyncBuildWithBackend(ctx, t.GetBuildId(), 0)
 		},
 	})
 
