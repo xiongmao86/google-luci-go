@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e77cb5a_9620dc76",
+        "filename": "common/proto/msgpackpb/luagen/impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-01-24T02:12:17Z",
+      "side": 1,
+      "message": "nit; I think \"then import ...\" can be removed. Then, the flow seems easier to follow, as the next sentence only talks about message generation.\n\ni.e.,\n```\nInstead of generating a 1:1 proto:lua output for each required proto, this\ngenerates a single, wholly standalone lua file, which ...(same)\n```",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "d1da5ffe6f69d5c4aab5ed18cc66cca89b11b708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1059520_4758a654",
+        "filename": "common/proto/msgpackpb/luagen/impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-01-24T02:12:17Z",
+      "side": 1,
+      "message": "package",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 12
+      },
+      "revId": "d1da5ffe6f69d5c4aab5ed18cc66cca89b11b708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6475f8d3_ab425b40",
+        "filename": "common/proto/msgpackpb/luagen/impl.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-01-24T02:12:17Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s important enough to mention that \"Main will parse the program args.\"\n\nHow about\n\n```\nMain will generate a lua script that\nencodes and decodes messages for given proto files.\n```",
+      "range": {
+        "startLine": 78,
+        "startChar": 3,
+        "endLine": 79,
+        "endChar": 40
+      },
+      "revId": "d1da5ffe6f69d5c4aab5ed18cc66cca89b11b708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
