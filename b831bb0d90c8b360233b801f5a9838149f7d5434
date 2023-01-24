@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "886a35f4_07c5293f",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-24T22:42:19Z",
+      "side": 1,
+      "message": "oh yes! changed!",
+      "parentUuid": "877920f2_6514191b",
+      "range": {
+        "startLine": 82,
+        "startChar": 14,
+        "endLine": 82,
+        "endChar": 33
+      },
+      "revId": "b831bb0d90c8b360233b801f5a9838149f7d5434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "23c7f27e_4d06f230",
         "filename": "buildbucket/appengine/tasks/backend.go",
         "patchSetId": 2
@@ -79,6 +103,30 @@
       "side": 1,
       "message": "But this rename is not needed?",
       "parentUuid": "23c7f27e_4d06f230",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "b831bb0d90c8b360233b801f5a9838149f7d5434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6019266f_910c8a37",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-24T22:42:19Z",
+      "side": 1,
+      "message": "you are correct! Changed it back.",
+      "parentUuid": "7cb7477c_6e5fb5c8",
       "range": {
         "startLine": 141,
         "startChar": 0,
