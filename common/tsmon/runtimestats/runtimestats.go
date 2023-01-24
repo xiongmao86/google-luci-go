@@ -54,6 +54,7 @@ var (
 	// Other runtime stats.
 
 	GoroutineNum = metric.NewInt("go/goroutine/num", "The number of goroutines that currently exist.", nil)
+	Version      = metric.NewString("go/version", "The Go version", nil)
 )
 
 // Report updates runtime stats metrics.
@@ -83,4 +84,5 @@ func Report(c context.Context) {
 	MemMCacheSys.Set(c, int64(stats.MCacheSys))
 
 	GoroutineNum.Set(c, int64(runtime.NumGoroutine()))
+	Version.Set(c, runtime.Version())
 }
