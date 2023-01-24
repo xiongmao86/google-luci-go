@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df73f0f6_ce2ca70f",
+        "filename": "hardcoded/chromeinfra/chromeinfra.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-24T21:08:29Z",
+      "side": 1,
+      "message": "nit: LUCI_OOB_AUTH or something, to indicate it affects only tools based on LUCI libraries",
+      "range": {
+        "startLine": 111,
+        "startChar": 16,
+        "endLine": 111,
+        "endChar": 24
+      },
+      "revId": "f0e8ebb52069f2a8ab3d4f371fc85e7ff12c6fdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
