@@ -137,8 +137,8 @@ func computeBackendNewTaskReq(ctx context.Context, build *model.Build, infra *mo
 	return taskReq, nil
 }
 
-// createBackendTask creates a backend task for the build.
-func createBackendTask(ctx context.Context, buildID int64) error {
+// CreateBackendTask creates a backend task for the build.
+func CreateBackendTask(ctx context.Context, buildID int64) error {
 	bld := &model.Build{ID: buildID}
 	infra := &model.BuildInfra{Build: datastore.KeyForObj(ctx, bld)}
 	switch err := datastore.Get(ctx, bld, infra); {
