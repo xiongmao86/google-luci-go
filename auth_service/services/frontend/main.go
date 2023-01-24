@@ -34,6 +34,7 @@ import (
 	"go.chromium.org/luci/auth_service/impl/servers/authdb"
 	"go.chromium.org/luci/auth_service/impl/servers/changelogs"
 	"go.chromium.org/luci/auth_service/impl/servers/groups"
+	"go.chromium.org/luci/auth_service/impl/servers/imports"
 	"go.chromium.org/luci/auth_service/impl/servers/internals"
 	"go.chromium.org/luci/auth_service/impl/servers/oauth"
 	"go.chromium.org/luci/common/logging"
@@ -72,7 +73,7 @@ func main() {
 		prpcAuth := &prpcCookieAuth{cookieAuth: srv.CookieAuth}
 
 		// Authentication methods for pRPC APIs.
-		srv.PRPC.Authenticator = &auth.Authenticator{
+		pRPCAPI := &auth.Authenticator{
 			Methods: []auth.Method{
 				// The preferred authentication method.
 				&openid.GoogleIDTokenAuthMethod{
@@ -89,6 +90,7 @@ func main() {
 				prpcAuth,
 			},
 		}
+		srv.PRPC.Authenticator = pRPCAPI
 
 		// Interceptors applying to all pRPC APIs.
 		srv.PRPC.UnaryServerInterceptor = grpcutil.ChainUnaryServerInterceptors(
@@ -114,6 +116,25 @@ func main() {
 			authorizeUIAccess,
 		}
 
+		apiAuth := &auth.Authenticator{
+			Methods: []auth.Method{
+				// The preferred authentication method.
+				&openid.GoogleIDTokenAuthMethod{
+					AudienceCheck: openid.AudienceMatchesHost,
+					SkipNonJWT:    true, // pass OAuth2 access tokens through
+				},
+				// Backward compatibility for the RPC Explorer and old clients.
+				&auth.GoogleOAuth2Method{
+					Scopes: []string{"https://www.googleapis.com/auth/userinfo.email"},
+				},
+				prpcAuth,
+			},
+		}
+
+		apiMW := router.MiddlewareChain{
+			auth.Authenticate(apiAuth.Methods...),
+		}
+
 		srv.Routes.GET("/", mw, func(ctx *router.Context) {
 			http.Redirect(ctx.Writer, ctx.Request, "/groups", http.StatusFound)
 		})
@@ -136,7 +157,12 @@ func main() {
 		// Legacy authdbrevision serving.
 		// TODO(cjacomet): Add smoke test for this endpoint
 		srv.Routes.GET("/auth_service/api/v1/authdb/revisions/:revID", mw, adaptGrpcErr(authdbServer.HandleLegacyAuthDBServing))
-		srv.Routes.GET("/auth/api/v1/server/oauth_config", mw, adaptGrpcErr(oauth.HandleLegacyOAuthEndpoint))
+		srv.Routes.GET("/auth/api/v1/server/oauth_config", apiMW, adaptGrpcErr(oauth.HandleLegacyOAuthEndpoint))
+		srv.Routes.PUT(
+			"/auth_service/api/v1/importer/ingest_tarball/:tarballName",
+			apiMW,
+			adaptGrpcErr(imports.HandleTarballIngestHandler),
+		)
 		return nil
 	})
 }

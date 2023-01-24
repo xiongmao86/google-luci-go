@@ -1,0 +1,14 @@
+push:
+
+  # MDB groups pushed to dev and prod chrome-infra-auth services.
+  - services:
+      - chrome-infra-auth-dev.appspot.com
+      - chrome-infra-auth.appspot.com
+    tarball: mdb_groups.tar.gz
+    groups:
+      mdb:
+        # go/keep-sorted start
+        - acs-labs
+        - alphapet-git
+        - alphasource-foundry-team
+        - apps-jam-test-jobs-prod-policy
