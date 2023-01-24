@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1def74a2_3ae36ec7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-01-24T20:23:24Z",
+      "side": 1,
+      "message": "Won\u0027t land till PSA is sent out but just want to get the CL\u0027s organized \u0026 ready.",
+      "revId": "858c244c95847a9d96d5764ac7ac0de24b75dc59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
