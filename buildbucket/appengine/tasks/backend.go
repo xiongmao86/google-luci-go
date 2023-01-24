@@ -69,26 +69,31 @@ func newTaskBackendClient(ctx context.Context, host string, project string) (Tas
 	}), nil
 }
 
-// Client is the client to communicate with TaskBackend.
+// BackendClient is the client to communicate with TaskBackend.
 // It wraps a pb.TaskBackendClient.
-type Client struct {
+type BackendClient struct {
 	client TaskBackendClient
 }
 
-// NewClient creates a client to communicate with Buildbucket.
-func NewClient(ctx context.Context, host string, project string) (*Client, error) {
-	client, err := newTaskBackendClient(ctx, host, project)
+// NewBackendClient creates a client to communicate with Buildbucket.
+func NewBackendClient(ctx context.Context, bld *pb.Build) (*BackendClient, error) {
+	hostnname, err := computeHostnameFromTarget(ctx, bld.Infra.Backend.Task.Id.Target)
+	if err != nil {
+		return nil, tq.Fatal.Apply(err)
+	}
+
+	client, err := newTaskBackendClient(ctx, hostnname, bld.Builder.Project)
 	if err != nil {
 		return nil, err
 	}
 
-	return &Client{
+	return &BackendClient{
 		client: client,
 	}, nil
 }
 
 // RunTask returns for the requested task.
-func (c *Client) RunTask(ctx context.Context, taskReq *pb.RunTaskRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+func (c *BackendClient) RunTask(ctx context.Context, taskReq *pb.RunTaskRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	return c.client.RunTask(ctx, taskReq)
 }
 
@@ -132,8 +137,8 @@ func computeBackendNewTaskReq(ctx context.Context, build *model.Build, infra *mo
 	return taskReq, nil
 }
 
-// CreateBackendTask creates a backend task for the build.
-func CreateBackendTask(ctx context.Context, buildID int64) error {
+// createBackendTask creates a backend task for the build.
+func createBackendTask(ctx context.Context, buildID int64, backend *BackendClient) error {
 	bld := &model.Build{ID: buildID}
 	infra := &model.BuildInfra{Build: datastore.KeyForObj(ctx, bld)}
 	switch err := datastore.Get(ctx, bld, infra); {
@@ -146,17 +151,6 @@ func CreateBackendTask(ctx context.Context, buildID int64) error {
 	taskReq, err := computeBackendNewTaskReq(ctx, bld, infra)
 	if err != nil {
 		return tq.Fatal.Apply(err)
-	}
-
-	hostname, err := computeHostnameFromTarget(ctx, infra.Proto.Backend.Task.Id.Target)
-	if err != nil {
-		return tq.Fatal.Apply(err)
-	}
-
-	// Create a backend task client
-	backend, err := NewClient(ctx, hostname, bld.Proto.Builder.Project)
-	if err != nil {
-		return tq.Fatal.Apply(errors.Annotate(err, "failed to connect to backend service").Err())
 	}
 
 	// Create a backend task via RunTask
