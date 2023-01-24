@@ -3,6 +3,46 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "654fc13b_685625a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-24T22:01:41Z",
+      "side": 1,
+      "message": "lgtm w/ small comments",
+      "revId": "b831bb0d90c8b360233b801f5a9838149f7d5434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "877920f2_6514191b",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-24T22:01:41Z",
+      "side": 1,
+      "message": "Just return the raw err? L154 will do tq.Fatal.Apply",
+      "range": {
+        "startLine": 82,
+        "startChar": 14,
+        "endLine": 82,
+        "endChar": 33
+      },
+      "revId": "b831bb0d90c8b360233b801f5a9838149f7d5434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "23c7f27e_4d06f230",
         "filename": "buildbucket/appengine/tasks/backend.go",
         "patchSetId": 2
@@ -15,6 +55,30 @@
       "side": 1,
       "message": "\u003e func `createBackendTask` is unused\n\nAgain, used in in next CL.",
       "parentUuid": "f45b33a5_e38b2e86",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "b831bb0d90c8b360233b801f5a9838149f7d5434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cb7477c_6e5fb5c8",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-24T22:01:41Z",
+      "side": 1,
+      "message": "But this rename is not needed?",
+      "parentUuid": "23c7f27e_4d06f230",
       "range": {
         "startLine": 141,
         "startChar": 0,
