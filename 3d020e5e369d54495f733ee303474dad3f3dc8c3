@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c844a1_bc734030",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-24T20:08:03Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this... So +Robbie\n\nI know we do this kind of sync with swarming, but do we plan to do this for backend tasks as well? We planned to add a cron to call TaskBackend.BatchGetTasks, shouldn\u0027t that be the new supplemental process of syncing with backend tasks (in batch)?",
+      "revId": "3d020e5e369d54495f733ee303474dad3f3dc8c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
