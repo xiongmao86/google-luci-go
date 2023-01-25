@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f680f42_cbbf23ec",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-25T23:00:03Z",
+      "side": 1,
+      "message": "I don\u0027t think padding is related to concatenation:\n\nI made a simple test, when you try to decode a string containing padding characters, you get an error due to the presence of an illegal byte.\n\nI made a demo CL with a test that tests this property.\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4182549/\n\nHowever, you are right, padding is mostly unnecessary. I changed the CL to make padding not-the-default.",
+      "parentUuid": "29115243_7ff4c1c2",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 11
+      },
+      "revId": "2cd18b8ba278841ff2e5f6d296baee8f37ec919a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79ae4ed2_c1db9ff1",
         "filename": "common/data/lex64/lex64.go",
         "patchSetId": 6
@@ -54,6 +78,30 @@
       "writtenOn": "2023-01-23T22:46:24Z",
       "side": 1,
       "message": "short docstring I think",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 15
+      },
+      "revId": "2cd18b8ba278841ff2e5f6d296baee8f37ec919a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d8c9604_2b80767c",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-25T23:00:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ae4ed2_c1db9ff1",
       "range": {
         "startLine": 86,
         "startChar": 5,
