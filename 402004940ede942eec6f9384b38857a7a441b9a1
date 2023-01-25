@@ -33,6 +33,69 @@
       "message": "Vadim, I would appreciate your review on this as you seem familiar with the area",
       "revId": "402004940ede942eec6f9384b38857a7a441b9a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5ba99d5_afe5ca16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-25T01:03:46Z",
+      "side": 1,
+      "message": "I\u0027m not super familiar with intricacies of CORS, but this change seems safe to do since IIRC there are no OAuth2 tokens and no credentials (cookies) for results.usercontent.cr.dev domain to begin with. All authentication happens through the token in the URL.",
+      "revId": "402004940ede942eec6f9384b38857a7a441b9a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d138da4_61a42a49",
+        "filename": "resultdb/internal/artifactcontent/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-25T01:03:46Z",
+      "side": 1,
+      "message": "No longer relevant?",
+      "range": {
+        "startLine": 79,
+        "startChar": 1,
+        "endLine": 79,
+        "endChar": 68
+      },
+      "revId": "402004940ede942eec6f9384b38857a7a441b9a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3751ebd_e205d9a5",
+        "filename": "resultdb/internal/artifactcontent/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-25T01:03:46Z",
+      "side": 1,
+      "message": "This can probably also be deleted, since OAuth2 access tokens aren\u0027t going to be used.",
+      "range": {
+        "startLine": 105,
+        "startChar": 47,
+        "endLine": 105,
+        "endChar": 62
+      },
+      "revId": "402004940ede942eec6f9384b38857a7a441b9a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
