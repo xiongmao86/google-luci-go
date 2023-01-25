@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "620281a6_9e47c54a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-01-25T22:16:54Z",
+      "side": 1,
+      "message": "No need to review the whole thing if too busy but if you wouldn\u0027t mind just looking at the apiMW part in main.go to make sure I was authenticating correctly I\u0027d appreciate it. Thanks.",
+      "revId": "c6a0f2b4ff5d423fc48efaa876bff36de0f310e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7404b833_19f6ba0f",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-01-25T22:16:54Z",
+      "side": 1,
+      "message": "I couldn\u0027t expand the []Methods from the Authenticator when it was set in srv.PRPC.Authenticator, i was only able to call the Authenticate() method. I was thinking it was because it was a slice of Method interfaces but wasn\u0027t 100% sure.",
+      "range": {
+        "startLine": 123,
+        "startChar": 21,
+        "endLine": 123,
+        "endChar": 39
+      },
+      "revId": "c6a0f2b4ff5d423fc48efaa876bff36de0f310e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
