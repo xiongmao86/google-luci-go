@@ -51,6 +51,24 @@
       "parentUuid": "f6196870_fb2d40ec",
       "revId": "ffd9783a59ee670493158c11be5b6b01c355a36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57248b8d_f1a1070a",
+        "filename": "milo/ui/src/components/hotkey.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-25T00:04:07Z",
+      "side": 1,
+      "message": "I meant does this Hotkey component get rerendered with different props?",
+      "parentUuid": "cf9454b4_7c0fe54e",
+      "revId": "ffd9783a59ee670493158c11be5b6b01c355a36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
