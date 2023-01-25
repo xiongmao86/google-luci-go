@@ -126,3 +126,27 @@ func TestFlatten(t *testing.T) {
 		})
 	})
 }
+
+func TestCombine(t *testing.T) {
+	t.Parallel()
+	Convey("Test Combine function", t, func() {
+		Convey("combine empty", func (){
+			So(NewMultiError(), ShouldBeNil)
+			So(Combine(), ShouldBeNil)
+		})
+		Convey("more intricate empty cases", func() {
+			So(Combine(Combine()), ShouldBeNil)
+			So(Combine(nil), ShouldBeNil)
+			So(Combine(Combine(Combine()), Combine(), nil, Combine(nil, nil)), ShouldBeNil)
+		})
+		Convey("singleton physical equality", func (){
+			e := fmt.Errorf("f59031c1-3d8d-47c4-8cff-b2b5d67ce7e7")
+			So(e, ShouldEqual, Combine(e))
+			So(e, ShouldEqual, Combine(Combine(e)))
+		})
+		Convey("doubleton physical equality", func (){
+			e := fmt.Errorf("f59031c1-3d8d-47c4-8cff-b2b5d67ce7e7")
+			So(Combine(e, e).(MultiError)[0], ShouldEqual, e)
+		})
+	})
+}
