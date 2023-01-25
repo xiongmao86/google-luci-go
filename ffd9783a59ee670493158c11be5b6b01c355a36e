@@ -69,6 +69,24 @@
       "parentUuid": "cf9454b4_7c0fe54e",
       "revId": "ffd9783a59ee670493158c11be5b6b01c355a36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59a024a_5493f10f",
+        "filename": "milo/ui/src/components/hotkey.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-01-25T00:32:43Z",
+      "side": 1,
+      "message": "We don\u0027t use it that way. But there\u0027s no mechanism to prevent that either.",
+      "parentUuid": "57248b8d_f1a1070a",
+      "revId": "ffd9783a59ee670493158c11be5b6b01c355a36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
