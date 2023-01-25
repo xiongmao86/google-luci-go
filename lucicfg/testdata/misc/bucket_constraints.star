@@ -38,6 +38,8 @@ luci.builder(
         "os": "Linux",
         "pool": "luci.ci.tester",
     },
+    shadow_service_account = "shadow_builder@example.com",
+    shadow_pool = "shadow_pool",
 )
 
 luci.bucket_constraints(
@@ -74,6 +76,10 @@ luci.bucket(
 #         cipd_version: "refs/heads/main"
 #       }
 #       service_account: "account-3@example.com"
+#       shadow_builder_adjustments {
+#         service_account: "shadow_builder@example.com"
+#         pool: "shadow_pool"
+#       }
 #     }
 #   }
 #   shadow: "ci.shadow"
@@ -87,8 +93,10 @@ luci.bucket(
 #   constraints {
 #     pools: "luci.chromium.ci"
 #     pools: "luci.project.shadow"
+#     pools: "shadow_pool"
 #     service_accounts: "account-1@example.com"
 #     service_accounts: "account-2@example.com"
+#     service_accounts: "shadow_builder@example.com"
 #   }
 # }
 # buckets {
@@ -127,6 +135,10 @@ luci.bucket(
 #     role: "role/buildbucket.builderServiceAccount"
 #     principals: "user:account-1@example.com"
 #     principals: "user:account-2@example.com"
+#   }
+#   bindings {
+#     role: "role/buildbucket.builderServiceAccount"
+#     principals: "user:shadow_builder@example.com"
 #   }
 # }
 # realms {
