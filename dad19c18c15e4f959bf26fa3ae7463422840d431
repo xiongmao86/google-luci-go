@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9af8e36b_e50ff4fa",
+        "filename": "hardcoded/chromeinfra/chromeinfra.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-25T18:10:11Z",
+      "side": 1,
+      "message": "This will be executed only ONCE (see https://pkg.go.dev/sync#Once).\n\nIt means DefaultAuthOptions() would work correctly only the first time it is called. It is very possible DefaultAuthOptions() is called multiple times in a process.\n\nNeed to initialize global variables (and then copy them into authOpts outside of sync.Once) instead of populating authOpts directly.",
+      "range": {
+        "startLine": 110,
+        "startChar": 14,
+        "endLine": 110,
+        "endChar": 22
+      },
+      "revId": "dad19c18c15e4f959bf26fa3ae7463422840d431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
