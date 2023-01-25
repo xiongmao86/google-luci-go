@@ -105,6 +105,24 @@
       "parentUuid": "f59a024a_5493f10f",
       "revId": "ffd9783a59ee670493158c11be5b6b01c355a36e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55df4d57_334c3432",
+        "filename": "milo/ui/src/components/hotkey.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-25T04:03:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "292a754a_55cc8513",
+      "revId": "ffd9783a59ee670493158c11be5b6b01c355a36e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
