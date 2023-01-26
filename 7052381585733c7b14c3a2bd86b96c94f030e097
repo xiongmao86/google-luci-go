@@ -157,6 +157,30 @@
       },
       "revId": "7052381585733c7b14c3a2bd86b96c94f030e097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b88d51b_56f4117a",
+        "filename": "lucicfg/testdata/misc/bucket_constraints.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-26T22:38:41Z",
+      "side": 1,
+      "message": "No, I meant _generate_realms_cfg, but _append_binding_pb is fine too I guess.\n\nI meant _generate_realms_cfg because adding it there would allow to do sorting and dedupping only once (instead of doing it every time _append_binding_pb is finding an existing binding). It would also guarantee consistent sorting of bindings themselves. With the current code, bindings defined at a later time via _append_binding_pb ends up at the end of the list. If the config changes so such bindigs are defined inside _generate_realms_cfg, they\u0027ll suddenly \"jump up\" in the generated code to be in the proper sorted position.\n\nBut these are very minor issues.",
+      "parentUuid": "9f078787_59a39947",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 5
+      },
+      "revId": "7052381585733c7b14c3a2bd86b96c94f030e097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
