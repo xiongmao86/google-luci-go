@@ -85,6 +85,30 @@
       },
       "revId": "7052381585733c7b14c3a2bd86b96c94f030e097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11981505_f803225a",
+        "filename": "lucicfg/testdata/misc/bucket_constraints.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-26T20:07:31Z",
+      "side": 1,
+      "message": "Actually the safest approach would probably be to allow passing a list of \"extra\" bindings (in some form, not necessarily as protos) to https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/starlark/stdlib/internal/luci/lib/realms.star;l\u003d304?q\u003dlib%2Frealms.star\u0026ss\u003dchromium and let it do the merging and dedupping itself (as it already does).",
+      "parentUuid": "33fe52fe_e9367aea",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 5
+      },
+      "revId": "7052381585733c7b14c3a2bd86b96c94f030e097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
