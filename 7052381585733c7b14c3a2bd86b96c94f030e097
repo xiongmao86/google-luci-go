@@ -16,6 +16,75 @@
       "message": "Gentle ping",
       "revId": "7052381585733c7b14c3a2bd86b96c94f030e097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9823e12_7800f368",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-26T19:59:46Z",
+      "side": 1,
+      "message": "nit: consider setdefault and also using structs instead of a dict with string keys (slightly more readable and catches more errors imo)\n\n```\nconstraints \u003d shadow_bucket_constraints.setdefault(shadow, struct(\n    service_accounts \u003d [],\n    pools \u003d [],\n))\nconstraints.service_accounts.extend(service_accounts)\nconstraints.pools.extend(pools)\n```",
+      "range": {
+        "startLine": 426,
+        "startChar": 0,
+        "endLine": 433,
+        "endChar": 68
+      },
+      "revId": "7052381585733c7b14c3a2bd86b96c94f030e097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c706e8_f9991067",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/builder.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-26T19:59:46Z",
+      "side": 1,
+      "message": "it makes me slightly sad that the primary pool for a builder is supposed to be set via `dimensions[\"pool\"]` and not really emphasized in the doc, but shadow pool gets a special field.",
+      "range": {
+        "startLine": 244,
+        "startChar": 6,
+        "endLine": 244,
+        "endChar": 17
+      },
+      "revId": "7052381585733c7b14c3a2bd86b96c94f030e097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33fe52fe_e9367aea",
+        "filename": "lucicfg/testdata/misc/bucket_constraints.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-26T19:59:46Z",
+      "side": 1,
+      "message": "This should be one binding, with lists of principals sorted and dedupped.\n\nThis is what I meant by \"carefully appending a binding\". \n\nBeware that when finding a binding to modify, the key is not just `role`, but `(role, conditions)`, i.e. search for binding with role \"role/buildbucket.builderServiceAccount\" and no conditions. \n\n(This will also need a test).",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 5
+      },
+      "revId": "7052381585733c7b14c3a2bd86b96c94f030e097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
