@@ -44,9 +44,9 @@ func Encode(dst, src []byte) int {
 	dst = dst[:0]
 	whichByte := uint(1)
 	bufByte := byte(0)
-	for _, v := range src {
-		dst = append(dst, bufByte|(v>>whichByte))
-		bufByte = (v&(1<<whichByte) - 1) << (7 - whichByte)
+	for _, value := range src {
+		dst = append(dst, bufByte|(value>>whichByte))
+		bufByte = (value&(1<<whichByte) - 1) << (7 - whichByte)
 		if whichByte == 7 {
 			dst = append(dst, bufByte)
 			bufByte = 0
@@ -55,6 +55,9 @@ func Encode(dst, src []byte) int {
 		whichByte++
 	}
 	dst = append(dst, bufByte)
+	if err := Validate(dst); err != nil {
+		panic(err)
+	}
 	return ret
 }
 

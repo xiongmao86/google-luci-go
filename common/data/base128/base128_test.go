@@ -99,3 +99,34 @@ func TestBase128(t *testing.T) {
 		})
 	})
 }
+
+// func TestEncodeToString(t *testing.T) {
+// 	t.Parallel()
+//
+// 	cases := []struct {
+// 		name   string
+// 		input  []byte
+// 		output []byte
+// 	}{
+// 		{
+// 			// Data:      0101 1101 1101 1110
+// 			// Combined:  0101110111011110
+// 			// BlocksOf7: 0101110 1110111 10
+// 			// PadTo7:    0101110 1110111 1000000
+// 			// Ouptut:    00101110 01110111 01000000
+// 			name:   "0x5d 0xde",
+// 			input:  []byte{0b0101_1101, 0b1101_1110},
+// 			output: []byte{0b0_0101110, 0b0_1110111, 0b0_1000000},
+// 		},
+// 	}
+//
+// 	for _, tt := range cases {
+// 		tt := tt
+// 		t.Run(tt.name, func(t *testing.T) {
+// 			encoded := []byte(EncodeToString(tt.input))
+// 			if diff := cmp.Diff(tt.output, encoded); diff != "" {
+// 				t.Errorf("unexpected diff: %s", diff)
+// 			}
+// 		})
+// 	}
+// }
