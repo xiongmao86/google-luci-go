@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2e9dab9_c27bb588",
+        "filename": "luciexe/build/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-27T23:30:04Z",
+      "side": 1,
+      "message": "The step/state will only have a logsink defined if this is running \u0027in a real build\u0027; If the code is running e.g. from a cli program, all State/Step interactions turn into logging actions.\n\nSo the intent here is that if this is a CLI build OR the status was something other than success, we should log it, but otherwise we should skip logging it.\n\nActually now that I think about it, maybe I should also skip for non-SUCCESS cases too, since the information is in the Build message.\n\nedit: I changed this to ONLY log in the case that the goroutine is panic\u0027ing; this information is not directly reflected in the Build proto, so logging seems appropriate (there is a TODO there, however, which is that we don\u0027t actually capture a lot of useful stack context in this case, yet.)",
+      "parentUuid": "3442c1bf_a1ea689f",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 23
+      },
+      "revId": "57ecd78f3c279b14facd79eae00d49129ae76cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0df78022_2b311a50",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-27T05:36:57Z",
       "side": 1,
       "message": "is go race detector OK with this? Logging can theoretically happen from multiple goroutines at once (i.e. add a test and see if it crashes).",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 17
+      },
+      "revId": "57ecd78f3c279b14facd79eae00d49129ae76cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd84ee21_11d8da41",
+        "filename": "luciexe/build/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-27T23:30:04Z",
+      "side": 1,
+      "message": "It\u0027s OK because the logging implementation locks access to the underlying io.Writer (otherwise logging from many goroutines would yield garbage). I can still add a test if you want, but I think since this is private and the logging implementation is the one maintaining atomicity, it shouldn\u0027t be needed?",
+      "parentUuid": "0df78022_2b311a50",
       "range": {
         "startLine": 81,
         "startChar": 8,
