@@ -16,6 +16,7 @@ package base128
 
 import (
 	"fmt"
+	"math/bits"
 	"testing"
 	"testing/quick"
 
@@ -77,4 +78,194 @@ func TestDecodedLenRoundTrip(t *testing.T) {
 	if err := quick.Check(roundTrip, nil); err != nil {
 		t.Error(err)
 	}
+}
+
+func TestEncode(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		in  []byte
+		out []byte
+		ok  bool
+	}{
+		{
+			in:  []byte{},
+			out: []byte{},
+			ok:  true,
+		},
+		{
+			in:  []byte{0b_1111_1111},
+			out: []byte{0b_0111_1111, 0b_0100_0000},
+			ok:  true,
+		},
+		{
+			in:  []byte{0b_1111_1110},
+			out: []byte{0b_0111_1111, 0b_0000_0000},
+			ok:  true,
+		},
+		{
+			in:  []byte{0b_1011_0011},
+			out: []byte{0b_0101_1001, 0b_0100_0000},
+			ok:  true,
+		},
+		{
+			in:  []byte{0b_1110_1110, 0b_1011_0011},
+			out: []byte{0b_0111_0111, 0b_0010_1100, 0b_0110_0000},
+			ok:  true,
+		},
+		{
+			in:  []byte{0b_1110_1110, 0b_1011_0011, 0b_1010_1100},
+			out: []byte{0b_0111_0111, 0b_0010_1100, 0b_0111_0101, 0b0100_0000},
+			ok:  true,
+		},
+	}
+
+	for _, tt := range cases {
+		tt := tt
+		t.Run(string(tt.in), func(t *testing.T) {
+			t.Parallel()
+			out := make([]byte, EncodedLen(len(tt.in)))
+			_, err := encode(out, tt.in)
+			switch {
+			case err == nil && !tt.ok:
+				t.Error("error was unexpectedly nil")
+			case err != nil && tt.ok:
+				t.Errorf("unexpected error: %s", err)
+			}
+			if diff := cmp.Diff(tt.out, out); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
+		})
+	}
+}
+
+func TestWriteByte(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		name      string
+		input     []byte
+		offset    int
+		bitOffset int
+		val       byte
+		output    []byte
+	}{
+		{
+			name:      "FF offset 1",
+			input:     []byte{0, 0},
+			offset:    0,
+			bitOffset: 1,
+			val:       0b_1111_1111,
+			output:    []byte{0b_0111_1111, 0b_0100_0000},
+		},
+		{
+			name:      "FF offset 2",
+			input:     []byte{0, 0},
+			offset:    0,
+			bitOffset: 2,
+			val:       0b_1111_1111,
+			output:    []byte{0b_0011_1111, 0b_0110_0000},
+		},
+		{
+			name:      "FF offset 3",
+			input:     []byte{0, 0},
+			offset:    0,
+			bitOffset: 3,
+			val:       0b_1111_1111,
+			output:    []byte{0b_0001_1111, 0b_0111_0000},
+		},
+		{
+			name:      "FF offset 4",
+			input:     []byte{0, 0},
+			offset:    0,
+			bitOffset: 4,
+			val:       0b_1111_1111,
+			output:    []byte{0b_0000_1111, 0b_0111_1000},
+		},
+		{
+			name:      "FF offset 5",
+			input:     []byte{0, 0},
+			offset:    0,
+			bitOffset: 5,
+			val:       0b_1111_1111,
+			output:    []byte{0b_0000_0111, 0b_0111_1100},
+		},
+		{
+			name:      "FF offset 6",
+			input:     []byte{0, 0},
+			offset:    0,
+			bitOffset: 6,
+			val:       0b_1111_1111,
+			output:    []byte{0b_0000_0011, 0b_0111_1110},
+		},
+		{
+			name:      "FF offset 7",
+			input:     []byte{0, 0},
+			offset:    0,
+			bitOffset: 7,
+			val:       0b_1111_1111,
+			output:    []byte{0b_0000_0001, 0b_0111_1111},
+		},
+	}
+
+	for _, tt := range cases {
+		tt := tt
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			actual := tt.input[:]
+			writeByte(actual, tt.offset, tt.bitOffset, tt.val)
+			if diff := cmp.Diff(tt.output, actual); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
+		})
+	}
+}
+
+func TestEncodeValidity(t *testing.T) {
+	t.Parallel()
+
+	checker := func(in []byte) bool {
+		out := make([]byte, EncodedLen(len(in)))
+		_, err := encode(out, in)
+		if err != nil {
+			panic(err)
+		}
+		if err := Validate(out); err != nil {
+			return false
+		}
+		if err := ValidateLength(len(out)); err != nil {
+			return false
+		}
+		return true
+	}
+
+	if err := quick.Check(checker, nil); err != nil {
+		t.Error(err)
+	}
+}
+
+func TestEncodePreservesOnes(t *testing.T) {
+	t.Parallel()
+
+	checker := func(in []byte) bool {
+		out := make([]byte, EncodedLen(len(in)))
+		_, err := encode(out, in)
+		if err != nil {
+			panic(err)
+		}
+		return countOnes(in) == countOnes(out)
+	}
+
+	if err := quick.Check(checker, nil); err != nil {
+		t.Error(err)
+	}
+}
+
+// countOnes counts the number of ones set in a binary string. This is an invariant of encoding.
+func countOnes(input []byte) int {
+	tally := 0
+	for _, val := range input {
+		tally += bits.OnesCount8(val)
+	}
+	return tally
 }
