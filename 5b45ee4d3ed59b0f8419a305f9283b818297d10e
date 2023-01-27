@@ -22,6 +22,30 @@
       },
       "revId": "5b45ee4d3ed59b0f8419a305f9283b818297d10e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "964f131c_b72e9795",
+        "filename": "milo/ui/src/pages/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-01-27T05:27:24Z",
+      "side": 1,
+      "message": "Once the fix is release (should happen on Monday next week), yes.",
+      "parentUuid": "7dd16a32_6d8e176a",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 18
+      },
+      "revId": "5b45ee4d3ed59b0f8419a305f9283b818297d10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
