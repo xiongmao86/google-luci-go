@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c532825_b8b23b6c",
+        "filename": "milo/ui/src/components/hotkey.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-27T03:40:54Z",
+      "side": 1,
+      "message": "can we create a test case for this?",
+      "revId": "801b3bdfbadf7d8ee85b0489a837a54241dd25e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
