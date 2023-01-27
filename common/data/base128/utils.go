@@ -23,3 +23,40 @@ func DecodedLen(encLen int) int {
 func EncodedLen(dataLen int) int {
 	return (((dataLen * 8) + 6) / 7)
 }
+
+func writeByte(dst []byte, offset int, bitOffset int, val byte) {
+	if bitOffset <= 0 {
+		panic("offset too low")
+	}
+	if bitOffset > 7 {
+		panic("offset too high")
+	}
+	dst[offset] |= (val >> bitOffset) & 0b_0111_1111
+	mask := byte(0b_0000_0001 << bitOffset) - 1
+	dst[offset+1] |= (val & mask) << (7 - bitOffset)
+}
+
+func encode(dst []byte, src []byte) int {
+	ret := EncodedLen(len(src))
+	if len(dst) < ret {
+		panic("dst has insufficient length")
+	}
+	dst = dst[:0]
+	whichByte := uint(1)
+	bufByte := byte(0)
+	for _, value := range src {
+		dst = append(dst, bufByte|(value>>whichByte))
+		bufByte = (value&(1<<whichByte) - 1) << (7 - whichByte)
+		if whichByte == 7 {
+			dst = append(dst, bufByte)
+			bufByte = 0
+			whichByte = 0
+		}
+		whichByte++
+	}
+	dst = append(dst, bufByte)
+	if err := Validate(dst); err != nil {
+		panic(err)
+	}
+	return ret
+}
