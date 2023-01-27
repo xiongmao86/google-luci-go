@@ -29,6 +29,8 @@ var (
 	// the high-bit set (e.g. 0x80). This will never be the case for strings
 	// produced from the Encode* methods in this package.
 	ErrBit = errors.New("base128: high bit set in base128 string")
+
+	ErrTooShort = errors.New("base128: destination buffer too short")
 )
 
 // Encode encodes src into EncodedLen(len(src)) bytes of dst. As a convenience,
