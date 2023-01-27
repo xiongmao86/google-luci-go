@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3442c1bf_a1ea689f",
+        "filename": "luciexe/build/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-27T05:36:57Z",
+      "side": 1,
+      "message": "what is the purpose of this check? Log success only if using local logs?",
+      "range": {
+        "startLine": 131,
+        "startChar": 4,
+        "endLine": 131,
+        "endChar": 23
+      },
+      "revId": "57ecd78f3c279b14facd79eae00d49129ae76cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df78022_2b311a50",
+        "filename": "luciexe/build/step.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-27T05:36:57Z",
+      "side": 1,
+      "message": "is go race detector OK with this? Logging can theoretically happen from multiple goroutines at once (i.e. add a test and see if it crashes).",
+      "range": {
+        "startLine": 81,
+        "startChar": 8,
+        "endLine": 81,
+        "endChar": 17
+      },
+      "revId": "57ecd78f3c279b14facd79eae00d49129ae76cfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
