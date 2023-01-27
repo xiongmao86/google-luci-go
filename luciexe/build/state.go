@@ -128,7 +128,9 @@ func (s *State) End(err error) {
 		s.sendCh.CloseAndDrain(s.ctx)
 	}
 
-	logStatus(s.ctx, s.buildPb.Status, message, s.buildPb.SummaryMarkdown)
+	if s.logsink == nil || s.buildPb.Status != bbpb.Status_SUCCESS {
+		logStatus(s.ctx, s.buildPb.Status, message, s.buildPb.SummaryMarkdown)
+	}
 
 	s.ctxCloser()
 }
