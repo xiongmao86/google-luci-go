@@ -61,12 +61,12 @@ func AttachStatus(err error, status bbpb.Status, details *bbpb.StatusDetails) er
 // error.
 //
 // This returns:
-//   * (SUCCESS, nil) on nil error
-//   * Any values attached with AttachStatus.
-//   * (CANCELED, nil) on context.Canceled
-//   * (INFRA_FAILURE, &bbpb.StatusDetails{Timeout: {}}) on
+//   - (SUCCESS, nil) on nil error
+//   - Any values attached with AttachStatus.
+//   - (CANCELED, nil) on context.Canceled
+//   - (INFRA_FAILURE, &bbpb.StatusDetails{Timeout: {}}) on
 //     context.DeadlineExceeded
-//   * (FAILURE, nil) otherwise
+//   - (FAILURE, nil) otherwise
 //
 // This function is used internally by Step.End and State.End, but is provided
 // publically for completeness.
@@ -93,8 +93,9 @@ func ExtractStatus(err error) (bbpb.Status, *bbpb.StatusDetails) {
 	return bbpb.Status_FAILURE, nil
 }
 
-func computePanicStatus(err error) (status bbpb.Status, message string) {
+func computePanicStatus(err error) (status bbpb.Status, message string, isPanicking bool) {
 	if errors.IsPanicking(2) {
+		isPanicking = true
 		message = "PANIC"
 		// TODO(iannucci): include details of panic in SummaryMarkdown or log?
 		// How to prevent panic dump from showing up at every single step on the

@@ -108,8 +108,9 @@ var _ Loggable = (*State)(nil)
 // flow mechanisms.
 func (s *State) End(err error) {
 	var message string
+	var isPanicking bool
 	s.mutate(func() bool {
-		s.buildPb.Status, message = computePanicStatus(err)
+		s.buildPb.Status, message, isPanicking = computePanicStatus(err)
 		s.buildPb.EndTime = timestamppb.New(clock.Now(s.ctx))
 
 		for logName, closer := range s.logClosers {
@@ -128,7 +129,11 @@ func (s *State) End(err error) {
 		s.sendCh.CloseAndDrain(s.ctx)
 	}
 
-	logStatus(s.ctx, s.buildPb.Status, message, s.buildPb.SummaryMarkdown)
+	if s.logsink == nil || isPanicking {
+		// We only need to log if this context is not in a real build; In a real
+		// build, everything in
+		logStatus(s.ctx, s.buildPb.Status, message, s.buildPb.SummaryMarkdown)
+	}
 
 	s.ctxCloser()
 }
