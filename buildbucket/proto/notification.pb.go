@@ -114,7 +114,9 @@ type NotificationConfig struct {
 	// Target Cloud PubSub topic.
 	// Usually has format "projects/{cloud project}/topics/{topic name}".
 	//
-	// The PubSub message data schema is:
+	// The PubSub message data schema is defined in `PubSubCallBack` in this file.
+	//
+	// Legacy schema is:
 	//
 	//	 {
 	//	  'build': ${BuildMessage},
@@ -125,8 +127,8 @@ type NotificationConfig struct {
 	// where the BuildMessage is
 	// https://chromium.googlesource.com/infra/infra.git/+/b3204748243a9e4bf815a7024e921be46e3e1747/appengine/cr-buildbucket/legacy/api_common.py#94
 	//
-	// Note: The above data schema is in a legacy format and will be changed soon.
-	// So for new users who want to use this, please contact LUCI owners first.
+	// Note: The legacy data schema is deprecated. Only a few old users is using
+	// it and will be migrated soon.
 	//
 	// <buildbucket-app-id>@appspot.gserviceaccount.com must have
 	// "pubsub.topics.publish" permissions on the topic, where
@@ -260,6 +262,71 @@ func (x *BuildsV2PubSub) GetCompression() Compression {
 	return Compression_ZLIB
 }
 
+// PubSubCallBack is the message data schema for the ad-hoc pubsub notification
+// specified per ScheduleBuild request level.
+// Attributes of this pubsub message:
+// - "project"
+// - "bucket"
+// - "builder"
+// - "is_completed" (The value is either "true" or "false" in string.)
+// - "version" (The value is "v2". To help distinguish messages from the old `builds` topic)
+type PubSubCallBack struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// Buildbucket build
+	Build *BuildsV2PubSub `protobuf:"bytes,1,opt,name=build,proto3" json:"build,omitempty"`
+	// User-defined opaque blob specified in NotificationConfig.user_data.
+	UserData []byte `protobuf:"bytes,2,opt,name=user_data,json=userData,proto3" json:"user_data,omitempty"`
+}
+
+func (x *PubSubCallBack) Reset() {
+	*x = PubSubCallBack{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_buildbucket_proto_notification_proto_msgTypes[3]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *PubSubCallBack) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PubSubCallBack) ProtoMessage() {}
+
+func (x *PubSubCallBack) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_buildbucket_proto_notification_proto_msgTypes[3]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PubSubCallBack.ProtoReflect.Descriptor instead.
+func (*PubSubCallBack) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_buildbucket_proto_notification_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *PubSubCallBack) GetBuild() *BuildsV2PubSub {
+	if x != nil {
+		return x.Build
+	}
+	return nil
+}
+
+func (x *PubSubCallBack) GetUserData() []byte {
+	if x != nil {
+		return x.UserData
+	}
+	return nil
+}
+
 var File_go_chromium_org_luci_buildbucket_proto_notification_proto protoreflect.FileDescriptor
 
 var file_go_chromium_org_luci_buildbucket_proto_notification_proto_rawDesc = []byte{
@@ -302,11 +369,17 @@ var file_go_chromium_org_luci_buildbucket_proto_notification_proto_rawDesc = []b
 	0x6f, 0x6e, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x1b, 0x2e, 0x62, 0x75, 0x69, 0x6c, 0x64,
 	0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x2e, 0x76, 0x32, 0x2e, 0x43, 0x6f, 0x6d, 0x70, 0x72, 0x65,
 	0x73, 0x73, 0x69, 0x6f, 0x6e, 0x52, 0x0b, 0x63, 0x6f, 0x6d, 0x70, 0x72, 0x65, 0x73, 0x73, 0x69,
-	0x6f, 0x6e, 0x42, 0x36, 0x5a, 0x34, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75,
-	0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x62, 0x75, 0x69, 0x6c, 0x64,
-	0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x3b, 0x62, 0x75, 0x69,
-	0x6c, 0x64, 0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74,
-	0x6f, 0x33,
+	0x6f, 0x6e, 0x22, 0x63, 0x0a, 0x0e, 0x50, 0x75, 0x62, 0x53, 0x75, 0x62, 0x43, 0x61, 0x6c, 0x6c,
+	0x42, 0x61, 0x63, 0x6b, 0x12, 0x34, 0x0a, 0x05, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x18, 0x01, 0x20,
+	0x01, 0x28, 0x0b, 0x32, 0x1e, 0x2e, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x62, 0x75, 0x63, 0x6b, 0x65,
+	0x74, 0x2e, 0x76, 0x32, 0x2e, 0x42, 0x75, 0x69, 0x6c, 0x64, 0x73, 0x56, 0x32, 0x50, 0x75, 0x62,
+	0x53, 0x75, 0x62, 0x52, 0x05, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x12, 0x1b, 0x0a, 0x09, 0x75, 0x73,
+	0x65, 0x72, 0x5f, 0x64, 0x61, 0x74, 0x61, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0c, 0x52, 0x08, 0x75,
+	0x73, 0x65, 0x72, 0x44, 0x61, 0x74, 0x61, 0x42, 0x36, 0x5a, 0x34, 0x67, 0x6f, 0x2e, 0x63, 0x68,
+	0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f,
+	0x62, 0x75, 0x69, 0x6c, 0x64, 0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x2f, 0x70, 0x72, 0x6f, 0x74,
+	0x6f, 0x3b, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x70, 0x62, 0x62,
+	0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -321,24 +394,26 @@ func file_go_chromium_org_luci_buildbucket_proto_notification_proto_rawDescGZIP(
 	return file_go_chromium_org_luci_buildbucket_proto_notification_proto_rawDescData
 }
 
-var file_go_chromium_org_luci_buildbucket_proto_notification_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_go_chromium_org_luci_buildbucket_proto_notification_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
 var file_go_chromium_org_luci_buildbucket_proto_notification_proto_goTypes = []interface{}{
 	(*Notification)(nil),          // 0: buildbucket.v2.Notification
 	(*NotificationConfig)(nil),    // 1: buildbucket.v2.NotificationConfig
 	(*BuildsV2PubSub)(nil),        // 2: buildbucket.v2.BuildsV2PubSub
-	(*timestamppb.Timestamp)(nil), // 3: google.protobuf.Timestamp
-	(*Build)(nil),                 // 4: buildbucket.v2.Build
-	(Compression)(0),              // 5: buildbucket.v2.Compression
+	(*PubSubCallBack)(nil),        // 3: buildbucket.v2.PubSubCallBack
+	(*timestamppb.Timestamp)(nil), // 4: google.protobuf.Timestamp
+	(*Build)(nil),                 // 5: buildbucket.v2.Build
+	(Compression)(0),              // 6: buildbucket.v2.Compression
 }
 var file_go_chromium_org_luci_buildbucket_proto_notification_proto_depIdxs = []int32{
-	3, // 0: buildbucket.v2.Notification.timestamp:type_name -> google.protobuf.Timestamp
-	4, // 1: buildbucket.v2.BuildsV2PubSub.build:type_name -> buildbucket.v2.Build
-	5, // 2: buildbucket.v2.BuildsV2PubSub.compression:type_name -> buildbucket.v2.Compression
-	3, // [3:3] is the sub-list for method output_type
-	3, // [3:3] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	4, // 0: buildbucket.v2.Notification.timestamp:type_name -> google.protobuf.Timestamp
+	5, // 1: buildbucket.v2.BuildsV2PubSub.build:type_name -> buildbucket.v2.Build
+	6, // 2: buildbucket.v2.BuildsV2PubSub.compression:type_name -> buildbucket.v2.Compression
+	2, // 3: buildbucket.v2.PubSubCallBack.build:type_name -> buildbucket.v2.BuildsV2PubSub
+	4, // [4:4] is the sub-list for method output_type
+	4, // [4:4] is the sub-list for method input_type
+	4, // [4:4] is the sub-list for extension type_name
+	4, // [4:4] is the sub-list for extension extendee
+	0, // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_buildbucket_proto_notification_proto_init() }
@@ -385,6 +460,18 @@ func file_go_chromium_org_luci_buildbucket_proto_notification_proto_init() {
 				return nil
 			}
 		}
+		file_go_chromium_org_luci_buildbucket_proto_notification_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*PubSubCallBack); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -392,7 +479,7 @@ func file_go_chromium_org_luci_buildbucket_proto_notification_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_go_chromium_org_luci_buildbucket_proto_notification_proto_rawDesc,
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
