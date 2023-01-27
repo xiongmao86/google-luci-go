@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dd16a32_6d8e176a",
+        "filename": "milo/ui/src/pages/build_page/steps_tab/step_entry.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-01-27T05:24:08Z",
+      "side": 1,
+      "message": "if we have default value is `ExpandStepOption.None` the tree will be collapsed by default?",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 181,
+        "endChar": 18
+      },
+      "revId": "5b45ee4d3ed59b0f8419a305f9283b818297d10e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
