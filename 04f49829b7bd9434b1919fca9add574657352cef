@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df25c04a_ca79c3a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-01-27T01:04:28Z",
+      "side": 1,
+      "message": "I believe one of the issues with the revert recently created was due to the regex for bug ID matching being incorrect.\n\nIn https://chromium-review.googlesource.com/c/chromium/src/+/4195245, one of the lines that had a URL satisfied the regex, so it was included in the generated footer - I think this may have affected the last paragraph not being recognized as a valid footer.",
+      "revId": "04f49829b7bd9434b1919fca9add574657352cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
