@@ -16,6 +16,24 @@
       "message": "Change commit message to \"add writeEncodedByte\"",
       "revId": "174b6239fdb9587cf5269fcd224686eda5a75046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9194dfdb_73dc3085",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-28T23:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "411b8924_39a60ef2",
+      "revId": "174b6239fdb9587cf5269fcd224686eda5a75046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
