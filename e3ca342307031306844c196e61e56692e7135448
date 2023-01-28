@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58c767c8_13257589",
+        "filename": "common/data/base128/utils_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-28T22:45:46Z",
+      "side": 1,
+      "message": "Add comment.",
+      "revId": "e3ca342307031306844c196e61e56692e7135448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
