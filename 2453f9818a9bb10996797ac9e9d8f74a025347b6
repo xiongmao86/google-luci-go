@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d237e0e_6f4019e2",
+        "filename": "buildbucket/proto/notification.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-28T00:07:18Z",
+      "side": 0,
+      "message": "Is it safe to delete this in this CL? Maybe keep it until PubSubCallBack is in stable?",
+      "range": {
+        "startLine": 18,
+        "startChar": 8,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "2453f9818a9bb10996797ac9e9d8f74a025347b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
