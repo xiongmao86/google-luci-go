@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b3a0d8_0c5e60bd",
+        "filename": "common/data/base128/utils_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-28T21:57:00Z",
+      "side": 1,
+      "message": "Add comment.",
+      "revId": "2fd94fd5bab75e781e9bc98a6837742122c818a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbacf318_e6c262eb",
+        "filename": "common/data/base128/utils_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-28T21:57:00Z",
+      "side": 1,
+      "message": "Fix format of binary literal",
+      "range": {
+        "startLine": 118,
+        "startChar": 57,
+        "endLine": 118,
+        "endChar": 68
+      },
+      "revId": "2fd94fd5bab75e781e9bc98a6837742122c818a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb1af060_46194289",
+        "filename": "common/data/base128/utils_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-28T21:57:00Z",
+      "side": 1,
+      "message": "Add comment.",
+      "revId": "2fd94fd5bab75e781e9bc98a6837742122c818a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a76769_d5bd3ffa",
+        "filename": "common/data/base128/utils_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-28T21:57:00Z",
+      "side": 1,
+      "message": "Add comment.",
+      "revId": "2fd94fd5bab75e781e9bc98a6837742122c818a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd336fd_d019beb5",
+        "filename": "common/data/base128/utils_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-28T21:57:00Z",
+      "side": 1,
+      "message": "Adc comment.",
+      "revId": "2fd94fd5bab75e781e9bc98a6837742122c818a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb9dcd55_05b42b19",
+        "filename": "common/data/base128/utils_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-28T21:57:00Z",
+      "side": 1,
+      "message": "This comment is not detailed enough.",
+      "revId": "2fd94fd5bab75e781e9bc98a6837742122c818a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
