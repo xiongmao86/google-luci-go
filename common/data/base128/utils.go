@@ -36,27 +36,24 @@ func writeByte(dst []byte, offset int, bitOffset int, val byte) {
 	dst[offset+1] |= (val & mask) << (7 - bitOffset)
 }
 
-func encode(dst []byte, src []byte) int {
+func encode(dst []byte, src []byte) (int, error) {
 	ret := EncodedLen(len(src))
 	if len(dst) < ret {
-		panic("dst has insufficient length")
+		return 0, ErrTooShort
 	}
-	dst = dst[:0]
-	whichByte := uint(1)
-	bufByte := byte(0)
-	for _, value := range src {
-		dst = append(dst, bufByte|(value>>whichByte))
-		bufByte = (value&(1<<whichByte) - 1) << (7 - whichByte)
-		if whichByte == 7 {
-			dst = append(dst, bufByte)
-			bufByte = 0
-			whichByte = 0
+	i := 0
+	j := 1
+	for _, val := range src {
+		writeByte(dst, i, j, val)
+		j += 1
+		j %= 8
+		switch j {
+		case 0:
+			j = 1
+			i += 2
+		default:
+			i++
 		}
-		whichByte++
 	}
-	dst = append(dst, bufByte)
-	if err := Validate(dst); err != nil {
-		panic(err)
-	}
-	return ret
+	return ret, nil
 }
