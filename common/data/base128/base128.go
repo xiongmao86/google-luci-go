@@ -25,6 +25,8 @@ var (
 	// impossible length.
 	ErrLength = errors.New("base128: invalid length base128 string")
 
+	ErrCongruence = errors.New("base128: length of string is congruent to 1 mod 8, which is impossible")
+
 	// ErrBit is returned from the Decode* methods if the input has a byte with
 	// the high-bit set (e.g. 0x80). This will never be the case for strings
 	// produced from the Encode* methods in this package.
@@ -39,25 +41,11 @@ var (
 //
 // Encode implements base128 encoding.
 func Encode(dst, src []byte) int {
-	ret := EncodedLen(len(src))
-	if len(dst) < ret {
-		panic("dst has insufficient length")
+	n, err := encode(dst, src)
+	if err != nil {
+		panic(err)
 	}
-	dst = dst[:0]
-	whichByte := uint(1)
-	bufByte := byte(0)
-	for _, v := range src {
-		dst = append(dst, bufByte|(v>>whichByte))
-		bufByte = (v&(1<<whichByte) - 1) << (7 - whichByte)
-		if whichByte == 7 {
-			dst = append(dst, bufByte)
-			bufByte = 0
-			whichByte = 0
-		}
-		whichByte++
-	}
-	dst = append(dst, bufByte)
-	return ret
+	return n
 }
 
 // Decode decodes src into DecodedLen(len(src)) bytes, returning the actual
@@ -66,30 +54,12 @@ func Encode(dst, src []byte) int {
 // If Decode encounters invalid input, it returns an error describing the
 // failure.
 func Decode(dst, src []byte) (int, error) {
-	dLen := DecodedLen(len(src))
-	if EncodedLen(dLen) != len(src) {
+	n, err := decode(dst, src)
+	switch err {
+	case ErrTooShort:
 		return 0, ErrLength
 	}
-	if len(dst) < dLen {
-		panic("dst has insufficient length")
-	}
-	dst = dst[:0]
-	whichByte := uint(1)
-	bufByte := byte(0)
-	for _, v := range src {
-		if (v & 0x80) != 0 {
-			return len(dst), ErrBit
-		}
-		if whichByte > 1 {
-			dst = append(dst, bufByte|(v>>(8-whichByte)))
-		}
-		bufByte = v << whichByte
-		if whichByte == 8 {
-			whichByte = 0
-		}
-		whichByte++
-	}
-	return len(dst), nil
+	return n, err
 }
 
 // DecodeString returns the bytes represented by the base128 string s.
