@@ -32,7 +32,7 @@ func writeByte(dst []byte, offset int, bitOffset int, val byte) {
 		panic("offset too high")
 	}
 	dst[offset] |= (val >> bitOffset) & 0b_0111_1111
-	mask := byte(0b_0000_0001 << bitOffset) - 1
+	mask := byte(0b_0000_0001<<bitOffset) - 1
 	dst[offset+1] |= (val & mask) << (7 - bitOffset)
 }
 
@@ -56,4 +56,29 @@ func encode(dst []byte, src []byte) (int, error) {
 		}
 	}
 	return ret, nil
+}
+
+var secondByteDataMask = []byte{
+	0b_0000_0000,
+	0b_0100_0000,
+	0b_0110_0000,
+	0b_0111_0000,
+	0b_0111_1000,
+	0b_0111_1100,
+	0b_0111_1110,
+	0b_0111_1111,
+}
+
+func writeEncodedByte(dst []byte, dstIndex int, src []byte, offset int, bitOffset int) {
+	if bitOffset <= 0 {
+		panic("offset too low")
+	}
+	if bitOffset > 7 {
+		panic("offset too high")
+	}
+	dst[dstIndex] |= (src[offset] << bitOffset)
+	mask := secondByteDataMask[bitOffset]
+	content := src[offset+1] & mask
+	content = content >> (7 - bitOffset)
+	dst[dstIndex] |= content
 }
