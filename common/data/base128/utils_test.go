@@ -314,3 +314,45 @@ func countOnes(input []byte) int {
 	}
 	return tally
 }
+
+func TestWriteEncodedByte(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		name      string
+		input     []byte
+		dstIndex  int
+		offset    int
+		bitOffset int
+		output    []byte
+	}{
+		{
+			name:      "FF offset 1",
+			input:     []byte{0b_0111_1111, 0b_0100_0000},
+			dstIndex:  0,
+			offset:    0,
+			bitOffset: 1,
+			output:    []byte{0b_1111_1111},
+		},
+		{
+			name:      "FF offset 7",
+			input:     []byte{0b_0000_0001, 0b_0111_1111},
+			dstIndex:  0,
+			offset:    0,
+			bitOffset: 7,
+			output:    []byte{0b_1111_1111},
+		},
+	}
+
+	for _, tt := range cases {
+		tt := tt
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+			actual := make([]byte, len(tt.output))
+			writeEncodedByte(actual, tt.dstIndex, tt.input, tt.offset, tt.bitOffset)
+			if diff := cmp.Diff(tt.output, actual); diff != "" {
+				t.Errorf("unexpected diff (-want +got): %s", diff)
+			}
+		})
+	}
+}
