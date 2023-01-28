@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c83e1105_fa69b460",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-28T22:53:08Z",
+      "side": 1,
+      "message": "better commit message.",
+      "revId": "1e2e5101531f018d0c52ded86f6be10969806f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89efd77f_0fe84a5f",
+        "filename": "common/data/base128/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-28T22:53:08Z",
+      "side": 1,
+      "message": "needs comment.",
+      "revId": "1e2e5101531f018d0c52ded86f6be10969806f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f6a0c3_32d7d00f",
+        "filename": "common/data/base128/utils_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-28T22:53:08Z",
+      "side": 1,
+      "message": "needs comment.",
+      "revId": "1e2e5101531f018d0c52ded86f6be10969806f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b72ff3_a145b464",
+        "filename": "common/data/base128/utils_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-28T22:53:08Z",
+      "side": 1,
+      "message": "needs comment.",
+      "revId": "1e2e5101531f018d0c52ded86f6be10969806f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55d8a2d9_f81de282",
+        "filename": "common/data/base128/utils_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-28T22:53:08Z",
+      "side": 1,
+      "message": "needs comment.",
+      "revId": "1e2e5101531f018d0c52ded86f6be10969806f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
