@@ -55,7 +55,7 @@ func Encode(dst, src []byte) int {
 func Decode(dst, src []byte) (int, error) {
 	n, err := decode(dst, src)
 	switch err {
-	case ErrCongruence, ErrTooShort:
+	case ErrCongruence:
 		return 0, ErrLength
 	}
 	return n, err
