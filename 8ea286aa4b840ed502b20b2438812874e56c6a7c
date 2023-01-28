@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "277bc422_e4396a7b",
+        "filename": "common/data/base128/base128.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-28T23:00:09Z",
+      "side": 1,
+      "message": "Add comment.",
+      "revId": "8ea286aa4b840ed502b20b2438812874e56c6a7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
