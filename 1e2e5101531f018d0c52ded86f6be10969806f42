@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f78e3d63_5b376d27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-29T00:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c83e1105_fa69b460",
+      "revId": "1e2e5101531f018d0c52ded86f6be10969806f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89efd77f_0fe84a5f",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-01-28T22:53:08Z",
       "side": 1,
       "message": "needs comment.",
+      "revId": "1e2e5101531f018d0c52ded86f6be10969806f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4ec9ea_b117b3ef",
+        "filename": "common/data/base128/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-29T00:58:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89efd77f_0fe84a5f",
       "revId": "1e2e5101531f018d0c52ded86f6be10969806f42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
