@@ -70,6 +70,30 @@
       },
       "revId": "304c4ea421cf53d88d92dad9f6171927f22c39df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1040e7a_d9761c28",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-29T02:34:15Z",
+      "side": 0,
+      "message": "This CL is needed to make this later CL pass the presubmit: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4202088/ .",
+      "parentUuid": "266449fd_011e4fa7",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 10
+      },
+      "revId": "304c4ea421cf53d88d92dad9f6171927f22c39df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
