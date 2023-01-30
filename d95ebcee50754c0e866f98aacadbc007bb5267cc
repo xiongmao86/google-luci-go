@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e55d9f9_16908445",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-30T19:31:05Z",
+      "side": 1,
+      "message": "This is what was agreed long time ago when intruducing `pubsub_callback` - https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/notification.proto;l\u003d52-55;drc\u003d722a66da10595ddb41fc1cd00c99c6e30d8fdebb. \n\nBesides, the typical users are luci-scheduler, tricium. They don\u0027t have to manually grant each luci project account.",
+      "parentUuid": "9d931b85_9b2933c3",
+      "range": {
+        "startLine": 162,
+        "startChar": 56,
+        "endLine": 162,
+        "endChar": 58
+      },
+      "revId": "d95ebcee50754c0e866f98aacadbc007bb5267cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "580d13cc_0a1b1a57",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-01-30T19:24:03Z",
       "side": 1,
       "message": "This should also use the luci project of the build being scheduled right?",
+      "range": {
+        "startLine": 170,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 154
+      },
+      "revId": "d95ebcee50754c0e866f98aacadbc007bb5267cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47fb1c73_a9eff67c",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-30T19:31:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "580d13cc_0a1b1a57",
       "range": {
         "startLine": 170,
         "startChar": 1,
