@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efafe863_9069481b",
+        "filename": "luciexe/build/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-30T21:35:21Z",
+      "side": 1,
+      "message": "incomplete sentence",
+      "revId": "7ab69d4043626219065e18be964c4970b48c125b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f5bf7d8_5f36906c",
+        "filename": "luciexe/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-30T21:35:21Z",
+      "side": 1,
+      "message": "This looks a bit fragile to me as it asserts the first log is always the log to delete. Maybe add a comment so that this code will be changed if the assumption no longer remains true.",
+      "revId": "7ab69d4043626219065e18be964c4970b48c125b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
