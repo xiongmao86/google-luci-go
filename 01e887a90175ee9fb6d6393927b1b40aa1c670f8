@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99bc510f_69fc00f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-30T21:48:39Z",
+      "side": 1,
+      "message": "@vadimsh@chromium.org can you help PTAL this CL?",
+      "revId": "01e887a90175ee9fb6d6393927b1b40aa1c670f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ccd7518_92daaa69",
+        "filename": "auth/internal/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-30T21:48:39Z",
+      "side": 1,
+      "message": "del empty line",
+      "revId": "01e887a90175ee9fb6d6393927b1b40aa1c670f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "886c5781_691ef248",
+        "filename": "auth/internal/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-30T21:48:39Z",
+      "side": 1,
+      "message": "del empty line",
+      "revId": "01e887a90175ee9fb6d6393927b1b40aa1c670f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d22e161_1ed3c589",
+        "filename": "auth/internal/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-01-30T21:48:39Z",
+      "side": 1,
+      "message": "del empty line",
+      "revId": "01e887a90175ee9fb6d6393927b1b40aa1c670f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
