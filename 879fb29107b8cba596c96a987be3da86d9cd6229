@@ -1,0 +1,400 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42d1b49_f80f51a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "lgtm w/ comments",
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47fd4db3_4734fb3b",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "nit: applies",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 16
+      },
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e7d5ae7_3e0a1e9b",
+        "filename": "lucicfg/buildifier/buildifier.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "`getRewriterForPath` should return a Rewriter, given the path which needs linting. This will be used to check the \u0027format\u0027 lint check. If getRewriterForPath is `nil`, Lint will use `vars.GetDefaultRewriter` for this.",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 36
+      },
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a7ce8b4_40da56d7",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 34
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "What about\n\n```\n// Forward-slash delimited path prefixes for which this Rules message applies.\n//\n// When loading this config, lucicfg will organize all Rules by path. Rules with\n// duplicate path values are not permitted (i.e. you cannot have two Rules with \n// a path of \"something\", nor can you have the path \"something\" duplicated within\n// a single Rules entry).\n//\n// When processing files, lucicfg will calculate the file\u0027s path as relative to\n// this .lucicfgfmtrc file, and will select a single Rules set based on the longest\n// matching path prefix. For example, if there are two Rules sets, one formatting\n// \"a\" and another formatting \"a/folder\", then for the file \"a/folder/file.star\",\n// only the second Rules set would apply.\n//\n// If NO Rules set matches the file path, then only default formatting will \n// occur (i.e. lucicfg will only apply formatting which is not controlled by\n// this Rules message. In particular, this means that formatting will not \n// attempt to reorder function call arguments in any way).\n```",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 54
+      },
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97782fbd_8e0c9b6d",
+        "filename": "lucicfg/buildifier/lucicfgfmtrc.proto",
+        "patchSetId": 34
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "```\n// FunctionArgsSort allows you to reorder the arguments at function call sites,\n// based on the name of the arguments.\n//\n// If this is set, then all functions will be sorted first by the order of its\n// `arg` field, and then alphanumerically. This implies that setting this message\n// without setting any `arg` values will sort all function call sites\n// alphabetically.\n//\n// If this message is completely omitted, no call site function argument reordering\n// will occur.\n```\n\nIIUC This functionality also only applies to kwarg-style arguments? I believe that should be mentioned here as well.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 47
+      },
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4c62bba_eeac226b",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "// sentinel is used to prevent the walking functions in this package from walking\n// across a source control boundary. As of 2023Q1 we are only worried about Git \n// repos, but should we ever support more VCS\u0027s and this walking code is still\n// required (i.e. this hasn\u0027t been replaced with a WORKSPACE style config file), \n// this should be extended.",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 37,
+        "endChar": 12
+      },
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7dd5b4a_41070a2b",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "// RewriterFactory is used to map from \u0027file to be formatted\u0027 to a Rewriter object,\n// via its GetRewriter method.\n//\n// This struct is obtained via the GetRewriterFactory function.",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 71
+      },
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2f5e3ab_466f82d5",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "If `configPath` is empty, or points to a file which doesn\u0027t exist, the returned\nfactory will just produce GetDefaultRewriter() when asked about any path.",
+      "range": {
+        "startLine": 125,
+        "startChar": 3,
+        "endLine": 125,
+        "endChar": 74
+      },
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b80b91_5e2cf36c",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "Returns an error if the config file is invalid.",
+      "range": {
+        "startLine": 126,
+        "startChar": 3,
+        "endLine": 126,
+        "endChar": 5
+      },
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52f25ebf_ebe3d2c3",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "discussed in chat: consider textpb to allow comments in config file",
+      "range": {
+        "startLine": 146,
+        "startChar": 11,
+        "endLine": 146,
+        "endChar": 20
+      },
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8bfefe1_7bb78aed",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "nit; I would drop the `else {}` since the if statement is returning and you don\u0027t need `err` in scope of the else case.",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 148,
+        "endChar": 7
+      },
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c603ba62_7a5540da",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "I would pick a name like `cfg` instead of `luci`",
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "256af61a_9fa7ccef",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "I would recommend including context in these errors, like)\n\n   rule[3].path[2]: Found duplicate path \"fleem\"\n   \nThis will help folks locate the problem more quickly (also error below)",
+      "range": {
+        "startLine": 166,
+        "startChar": 23,
+        "endLine": 166,
+        "endChar": 29
+      },
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff71f57_b735f817",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "errors.Annotate(err, \u003cthe context I commented above\u003e).Err()",
+      "range": {
+        "startLine": 181,
+        "startChar": 16,
+        "endLine": 181,
+        "endChar": 19
+      },
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff63fcc9_c2d9381a",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "Since we are fixing these paths to be native paths in the in-memory format, I don\u0027t think it\u0027s necessary to do ToSlash here?",
+      "range": {
+        "startLine": 185,
+        "startChar": 29,
+        "endLine": 185,
+        "endChar": 36
+      },
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "509e52d2_e303f6f9",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "right now this actually violates the documented proto a bit, because Path is being used to store an absolute path instead of the documented relative one. You can instead use a struct here like:\n\n```\ntype pathRule struct {\n  // absolute path to which this rule applies\n  path string\n  \n  rules *buildifier....Rules\n}\n```\n\nAnd then storing this as a sorted slice in RewriterFactory.",
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9ba77e9_f36b5a80",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "I would just return an error and document that this function requires absolute paths.",
+      "range": {
+        "startLine": 202,
+        "startChar": 1,
+        "endLine": 202,
+        "endChar": 40
+      },
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f910f899_50f560f1",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 34
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-30T21:05:06Z",
+      "side": 1,
+      "message": "you can use go.chromium.org/luci/common/testing/assertions to use ShouldErrLike to actually check which error string is here (e.g. `..., ShouldErrLike, \"no duplicate paths\")`)",
+      "range": {
+        "startLine": 186,
+        "startChar": 10,
+        "endLine": 186,
+        "endChar": 23
+      },
+      "revId": "879fb29107b8cba596c96a987be3da86d9cd6229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
