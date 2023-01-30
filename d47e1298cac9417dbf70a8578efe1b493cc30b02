@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa851d64_5b75675f",
+        "filename": "buildbucket/proto/notification.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-30T19:27:28Z",
+      "side": 1,
+      "message": "This is the legacy schema (see L22). I keep it in comment because we still have one user in legacy format. Will remove the comment once that user is migrated away.",
+      "parentUuid": "10f5030a_734db53a",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 51
+      },
+      "revId": "d47e1298cac9417dbf70a8578efe1b493cc30b02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "282e1129_e09e8b1c",
