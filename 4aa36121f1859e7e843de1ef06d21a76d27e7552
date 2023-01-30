@@ -34,6 +34,24 @@
       "parentUuid": "51279f90_faf5c784",
       "revId": "4aa36121f1859e7e843de1ef06d21a76d27e7552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a5671d3_da472dd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-30T22:25:58Z",
+      "side": 1,
+      "message": "Yes, this is the way to go when running locally. On bots, there\u0027s no need to call `luci auth`, bots can mint tokens with any set of scopes on the fly with no prior call to `luci auth login` or anything like that.\n\nIf you really want use a single token with a superset of scopes locally, the workaround is to create a auth new context and launch the stuff under it. `luci-auth context` was meant to simulate bot environment locally:\n\n```\nSCOPES\u003d\"https://www.googleapis.com/auth/cloud-platform https://www.googleapis.com/auth/gerritcodereview https://www.googleapis.com/auth/userinfo.email\"\nluci-auth login -scopes $SCOPES. # need to do only once\nluci-auth context -scopes $SCOPES -- ./run_your_recipe.py\n```\n\nOr, since cloud-platform, gerritcodereview and userinfo.email are already included in the default set of scopes for `luci-auth context`:\n\n```\nluci-auth login -scopes-context\nluci-auth context -- ./run_your_recipe.py\n```\n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n\nConsider that go.chromium.org/luci/auth is used by TON of tools with variety of backends, I\u0027m not comfortable making it send tokens with potentially sensitive scopes to potentially low trust backends by default.",
+      "parentUuid": "088622f1_43ee23b5",
+      "revId": "4aa36121f1859e7e843de1ef06d21a76d27e7552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
