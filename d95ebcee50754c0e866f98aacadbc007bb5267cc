@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d931b85_9b2933c3",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-30T19:24:03Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we use the luci project of the build being scheduled?",
+      "range": {
+        "startLine": 162,
+        "startChar": 56,
+        "endLine": 162,
+        "endChar": 58
+      },
+      "revId": "d95ebcee50754c0e866f98aacadbc007bb5267cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "580d13cc_0a1b1a57",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-30T19:24:03Z",
+      "side": 1,
+      "message": "This should also use the luci project of the build being scheduled right?",
+      "range": {
+        "startLine": 170,
+        "startChar": 1,
+        "endLine": 171,
+        "endChar": 154
+      },
+      "revId": "d95ebcee50754c0e866f98aacadbc007bb5267cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
