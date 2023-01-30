@@ -203,6 +203,31 @@ func EqualCacheKeys(a, b *CacheKey) bool {
 	return reflect.DeepEqual(a, b)
 }
 
+// EqualCacheKeys returns true if super has all the scopes from sub.
+func SubCacheKeys(super, sub *CacheKey) bool {
+
+	if sub.Key != super.Key {
+		return false;
+	}
+
+	for i := range(sub.Scopes) {
+		found := false;
+		for j := range(super.Scopes) {
+			if super.Scopes[j] == sub.Scopes[i] {
+				found = true;
+				break;
+			}
+
+		}
+		if !found {
+			return false;
+		}
+
+	}
+
+	return true;
+}
+
 // TokenExpiresIn returns True if the token is not valid or expires within given
 // duration.
 //

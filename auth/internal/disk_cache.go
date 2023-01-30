@@ -392,8 +392,21 @@ func (c *DiskTokenCache) GetToken(key *CacheKey) (*Token, error) {
 	if err != nil {
 		return nil, err
 	}
+
+	// First try to find a Key with exactly the same scope.
 	for _, entry := range cache.Cache {
 		if EqualCacheKeys(&entry.key, key) {
+			return &Token{
+				Token:   entry.token,
+				IDToken: entry.idToken,
+				Email:   entry.email,
+			}, nil
+		}
+	}
+
+	// Then get a key with bigger scope than needed.
+	for _, entry := range cache.Cache {
+		if SubCacheKeys(&entry.key, key) {
 			return &Token{
 				Token:   entry.token,
 				IDToken: entry.idToken,
