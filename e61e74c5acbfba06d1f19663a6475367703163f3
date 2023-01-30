@@ -990,6 +990,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9187b2_263b959c",
+        "filename": "third_party/google.golang.org/genproto/googleapis/devtools/issuetracker/v1/issuetracker_service.pb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-30T23:09:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "114605fe_a627959a",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e087a88c_2365319e",
@@ -1057,6 +1075,24 @@
       "side": 1,
       "message": "same as the comment above.",
       "parentUuid": "cee008bd_61d076ee",
+      "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5223abf8_67200f46",
+        "filename": "third_party/google.golang.org/google/devtools/issuetracker/v1/doc.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-01-30T23:09:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cef2c0e_aca7ed99",
       "revId": "e61e74c5acbfba06d1f19663a6475367703163f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
