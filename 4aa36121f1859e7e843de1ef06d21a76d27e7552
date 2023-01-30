@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51279f90_faf5c784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-30T22:07:03Z",
+      "side": 1,
+      "message": "It works this way by design due to security concerns.\n\nImagine there are two backends:\n* Backend A wants `userinfo.email` scope and uses it exclusively to get the email. Furthermore, backend A is hosted by a third party which we don\u0027t really trust.\n* Backend B wants `cloud-platform, userinfo.email` scopes and uses it to authenticate the caller and to e.g. launch VMs on caller\u0027s behalf. Backend B is hosted by \"us\".\n\nIf we allow picking tokens using only subset of scopes, we\u0027ll send the token with `cloud-platform` scope to the backend A, and backend A can abuse it to launch 10000 VMs to mint bitcoins.",
+      "revId": "4aa36121f1859e7e843de1ef06d21a76d27e7552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
