@@ -22,6 +22,30 @@
       },
       "revId": "ad2a21d4c28d43ccdd0463be3c2ea9c188160b8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9055745e_f130eabb",
+        "filename": "milo/frontend/resultui/src/components/result_entry/link_artifact.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-01-31T01:44:59Z",
+      "side": 1,
+      "message": "sorry, didn\u0027t mean to hit ready for review, just meant to add Anne to CC for reference.  Consider this abandoned in favour of Anne\u0027s work.",
+      "parentUuid": "604d8e7b_ed526700",
+      "range": {
+        "startLine": 57,
+        "startChar": 11,
+        "endLine": 57,
+        "endChar": 23
+      },
+      "revId": "ad2a21d4c28d43ccdd0463be3c2ea9c188160b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
