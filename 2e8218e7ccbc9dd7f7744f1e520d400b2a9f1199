@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c3335e8_bdde7fd3",
+        "filename": "common/data/base128/utils.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-31T23:46:26Z",
+      "side": 1,
+      "message": "wouldn\u0027t decode eventually fail anyway because it would end up with half of a byte?",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 62
+      },
+      "revId": "2e8218e7ccbc9dd7f7744f1e520d400b2a9f1199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70b1635_0aac6d63",
+        "filename": "common/data/base128/utils.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-31T23:46:26Z",
+      "side": 1,
+      "message": "this one is definitely a better question, if Validate iterates the whole input, and then we iterate it again, might as well validate as we decode.",
+      "revId": "2e8218e7ccbc9dd7f7744f1e520d400b2a9f1199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
