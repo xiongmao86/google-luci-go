@@ -25,6 +25,7 @@ import (
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/dispatcher"
 	"go.chromium.org/luci/common/sync/dispatcher/buffer"
 	"go.chromium.org/luci/logdog/api/logpb"
@@ -218,6 +219,7 @@ func newBuildStateTracker(ctx context.Context, merger *Agent, namespace types.St
 	}
 
 	if err != nil {
+		logging.Infof(ctx, err.Error())
 		ret.latestState.build = &bbpb.Build{}
 		setErrorOnBuild(ret.latestState.build, err)
 		ret.finalize()
