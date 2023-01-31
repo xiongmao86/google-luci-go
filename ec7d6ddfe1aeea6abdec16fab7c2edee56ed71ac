@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be11dfef_db24df84",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-31T06:17:47Z",
+      "side": 1,
+      "message": "for next time: we usually add a space between the tags and the commit title",
+      "range": {
+        "startLine": 7,
+        "startChar": 9,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "ec7d6ddfe1aeea6abdec16fab7c2edee56ed71ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d29d6b6_f474faf5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-31T06:17:47Z",
+      "side": 1,
+      "message": "optional: We normally add a brief description how we tested the change. E.g.\n\nTEST\u003dINTEGRATION_TESTS\u003d1 go test go.chromium.org/luci/analysis/...",
+      "revId": "ec7d6ddfe1aeea6abdec16fab7c2edee56ed71ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b596c0c8_845d0796",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-31T06:17:47Z",
+      "side": 1,
+      "message": "The format is:\nBUG\u003db:261876756\nor \nBug: b:261876756",
+      "revId": "ec7d6ddfe1aeea6abdec16fab7c2edee56ed71ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97cc7e2e_ed079a8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-01-31T06:17:47Z",
+      "side": 1,
+      "message": "First CL by a new contributor, and no code review comments on the code itself. That has to be a first for our team. Well done! 😊",
+      "revId": "ec7d6ddfe1aeea6abdec16fab7c2edee56ed71ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
