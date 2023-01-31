@@ -16,6 +16,24 @@
       "message": "adding this logger so that I can see what error is being thrown that is causing the infra failure. I also want to see a timestamp.",
       "revId": "14b297b7a02562ebf06c6220e9e31a7861b65308",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d444b28_2544a73c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-31T18:30:27Z",
+      "side": 1,
+      "message": "Also note that this error will only be logged if there is an infra_failure due to there being an error. So it wont be logged often. Only on affected builds.",
+      "parentUuid": "91a5eddc_bc89fc3b",
+      "revId": "14b297b7a02562ebf06c6220e9e31a7861b65308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
