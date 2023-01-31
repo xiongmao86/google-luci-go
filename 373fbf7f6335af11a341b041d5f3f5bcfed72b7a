@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba16e58_1666ad6a",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 40
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-31T20:20:14Z",
+      "side": 1,
+      "message": "nit: don\u0027t need the `:` for messages (only scalar fields)",
+      "revId": "373fbf7f6335af11a341b041d5f3f5bcfed72b7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
