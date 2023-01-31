@@ -69,6 +69,24 @@
       "message": "Thanks for the reply. I will give it a try :)",
       "revId": "4aa36121f1859e7e843de1ef06d21a76d27e7552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3f85ccf_919531d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-01-31T12:57:00Z",
+      "side": 1,
+      "message": "Just FYI\n\nI am getting:\n\n```\nLogin failed: the authorization provider didn\u0027t return ID token\n```\n\nwhen running `luci-auth login -scopes $SCOPES`\n\n\nOn the other hand:\n\n`luci-auth login -scopes-context` works fine",
+      "parentUuid": "23f1893b_f9f7562b",
+      "revId": "4aa36121f1859e7e843de1ef06d21a76d27e7552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
