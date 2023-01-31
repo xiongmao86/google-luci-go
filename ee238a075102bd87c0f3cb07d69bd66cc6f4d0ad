@@ -22,6 +22,30 @@
       },
       "revId": "ee238a075102bd87c0f3cb07d69bd66cc6f4d0ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ded5fc_0b54bb05",
+        "filename": "server/quota/internal/quotakeys/asi.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-31T19:41:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bac1666_698d3c52",
+      "range": {
+        "startLine": 64,
+        "startChar": 5,
+        "endLine": 64,
+        "endChar": 104
+      },
+      "revId": "ee238a075102bd87c0f3cb07d69bd66cc6f4d0ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
