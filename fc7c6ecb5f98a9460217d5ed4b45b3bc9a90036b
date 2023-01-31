@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e05d4a_3093890c",
+        "filename": "scheduler/appengine/task/buildbucket/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-31T01:18:47Z",
+      "side": 1,
+      "message": "Do I understand correctly that the only difference is `userData` + base64 encoding,  instead of string `user_data`? How about just adding an additional optional field here?\n\n```\nvar body struct {\n  UserDataLegacy string `json:\"user_data,omitempty\"`\n  UserData []byte `json:\"userData,omitempty\"\n}\n...\nif body.UserData !\u003d nil {\n  return string(body.UserData)\n}\nlogging.Warningf(c, \"crbug.com/1410912: PubSub legacy format\")\nreturn body.UserDataLegacy\n```\n\n(logging to know when it is safe to remove the fallback)\n\nAlso do I understand correctly that BB still sends pubsub in the old format and there\u0027ll be some kind of gradual rollout of the new format? I\u0027m worried there may be some mistake in base64 unwrapping.",
+      "range": {
+        "startLine": 386,
+        "startChar": 1,
+        "endLine": 392,
+        "endChar": 2
+      },
+      "revId": "fc7c6ecb5f98a9460217d5ed4b45b3bc9a90036b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
