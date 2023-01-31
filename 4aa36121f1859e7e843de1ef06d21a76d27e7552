@@ -159,6 +159,24 @@
       "parentUuid": "04b7bf18_75d309dc",
       "revId": "4aa36121f1859e7e843de1ef06d21a76d27e7552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e81b48d_72f1c443",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-01-31T18:47:08Z",
+      "side": 1,
+      "message": "Thanks a lot for double checking!! Will abandon the CL for now.\u0027\n\nRegards!",
+      "parentUuid": "dac86f11_46867bbb",
+      "revId": "4aa36121f1859e7e843de1ef06d21a76d27e7552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
