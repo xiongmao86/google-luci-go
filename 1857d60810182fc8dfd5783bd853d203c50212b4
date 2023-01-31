@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ae9ffe1_2cb611ae",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-31T00:16:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9df5fda0_7a1c48a3",
+      "range": {
+        "startLine": 54,
+        "startChar": 34,
+        "endLine": 54,
+        "endChar": 39
+      },
+      "revId": "1857d60810182fc8dfd5783bd853d203c50212b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c34eaeae_bd0ef336",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-01-31T00:00:10Z",
       "side": 1,
       "message": "I\u0027m a bit surprised that this format works; I would expect the textpb form of this to be\n\n```\nrules {\n  path: \"\\\\\"\n}\n```",
+      "revId": "1857d60810182fc8dfd5783bd853d203c50212b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79b93f29_40f715e0",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-31T00:16:04Z",
+      "side": 1,
+      "message": "It breaks if you remove the brackets.",
+      "parentUuid": "c34eaeae_bd0ef336",
       "revId": "1857d60810182fc8dfd5783bd853d203c50212b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
