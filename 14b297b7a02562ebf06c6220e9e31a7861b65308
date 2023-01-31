@@ -51,6 +51,24 @@
       "message": "This will only catch the error provided when create a new build state tracker. And I assume that\u0027s not the case for for the failures in crbug/1368766?",
       "revId": "14b297b7a02562ebf06c6220e9e31a7861b65308",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dce9c000_25f57de6",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-01-31T19:18:00Z",
+      "side": 1,
+      "message": "this is the behavior happening in crbug/1368766. a new logdog stream is created which then creates a new build state tracker, and then there is an error with the logdog stream (which I am trying to log in swarming logs). \n\nFor some reason this error is not showing up in summary markdown even though it should be...",
+      "parentUuid": "809b6ceb_2deec00c",
+      "revId": "14b297b7a02562ebf06c6220e9e31a7861b65308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
