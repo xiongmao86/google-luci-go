@@ -105,6 +105,24 @@
       "parentUuid": "d3f85ccf_919531d4",
       "revId": "4aa36121f1859e7e843de1ef06d21a76d27e7552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd02c99a_7ffe5639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1459152
+      },
+      "writtenOn": "2023-01-31T18:24:55Z",
+      "side": 1,
+      "message": "I used what you pasted on your comment. I am not blocked now, because I can use the scopes-context.\n\nThanks",
+      "parentUuid": "6ce7ff02_74e04a89",
+      "revId": "4aa36121f1859e7e843de1ef06d21a76d27e7552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
