@@ -34,6 +34,23 @@
       "parentUuid": "91a5eddc_bc89fc3b",
       "revId": "14b297b7a02562ebf06c6220e9e31a7861b65308",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "809b6ceb_2deec00c",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-31T19:12:19Z",
+      "side": 1,
+      "message": "This will only catch the error provided when create a new build state tracker. And I assume that\u0027s not the case for for the failures in crbug/1368766?",
+      "revId": "14b297b7a02562ebf06c6220e9e31a7861b65308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
