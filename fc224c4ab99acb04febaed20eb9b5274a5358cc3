@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a7a535_b87868e1",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-31T19:06:08Z",
+      "side": 1,
+      "message": "Do we need a test where the user supplies differently normalized paths? e.g. \"something\" and \"something/\"?\n\nCan we make sure a path of \"\" means root?\n\nShould there be an error if a rules set doesn\u0027t contain any paths?",
+      "range": {
+        "startLine": 131,
+        "startChar": 51,
+        "endLine": 131,
+        "endChar": 52
+      },
+      "revId": "fc224c4ab99acb04febaed20eb9b5274a5358cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c930ea9d_0186737d",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-31T19:06:08Z",
+      "side": 1,
+      "message": "nit: typically we would have one test function like TestConfigParsing which internally has a structure like\n\n```\nConvey(`Config Parsing`, t, func() {\n  Convey(`fails`, func() {\n    Convey(`with duplicate paths in the same ruleset`, func() { ... })\n    Convey(`with duplicate paths across rulesets`, func() { ... })\n    Convey(`with backslashes in a path`, func() { ... })\n    ...\n  })\n})\n```",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 131,
+        "endChar": 40
+      },
+      "revId": "fc224c4ab99acb04febaed20eb9b5274a5358cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5bbde27_b0e12cae",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-31T19:06:08Z",
+      "side": 1,
+      "message": "I think this can be:\n\n```\nrules {\n  path: \"/\"\n  path: \"/\"\n}\n```",
+      "revId": "fc224c4ab99acb04febaed20eb9b5274a5358cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ccd99e9_511ee3b6",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-31T19:06:08Z",
+      "side": 1,
+      "message": "same... but I think this test should instead be\n\n```\nrules {\n  path: \"\\\"\n}\nrules {\n  path: \"\\\"\n}\n```\n\ni.e. two different rules set, which have the same path",
+      "range": {
+        "startLine": 161,
+        "startChar": 33,
+        "endLine": 161,
+        "endChar": 38
+      },
+      "revId": "fc224c4ab99acb04febaed20eb9b5274a5358cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee9c3cb_b0381862",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-31T19:06:08Z",
+      "side": 1,
+      "message": "this test case is not named correctly",
+      "range": {
+        "startLine": 186,
+        "startChar": 9,
+        "endLine": 186,
+        "endChar": 18
+      },
+      "revId": "fc224c4ab99acb04febaed20eb9b5274a5358cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
