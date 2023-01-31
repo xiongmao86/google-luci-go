@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2eeeac8_801d029b",
+        "filename": "server/quota/quotapb/ids.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-31T19:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "446d942d_c07e5b99",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "3dcf8a103fc1f91c478836566dfc961d07b07471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1caf3dcd_a1391956",
@@ -113,6 +137,30 @@
         "startChar": 0,
         "endLine": 60,
         "endChar": 36
+      },
+      "revId": "3dcf8a103fc1f91c478836566dfc961d07b07471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e4f51c5_c222c47c",
+        "filename": "server/quota/quotapb/ids.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-31T19:36:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1caf3dcd_a1391956",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 16
       },
       "revId": "3dcf8a103fc1f91c478836566dfc961d07b07471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
