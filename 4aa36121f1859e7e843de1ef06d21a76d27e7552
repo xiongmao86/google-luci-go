@@ -87,6 +87,24 @@
       "parentUuid": "23f1893b_f9f7562b",
       "revId": "4aa36121f1859e7e843de1ef06d21a76d27e7552",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ce7ff02_74e04a89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-01-31T18:22:08Z",
+      "side": 1,
+      "message": "What is `$SCOPES` exactly? Does it include userinfo.email?",
+      "parentUuid": "d3f85ccf_919531d4",
+      "revId": "4aa36121f1859e7e843de1ef06d21a76d27e7552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
