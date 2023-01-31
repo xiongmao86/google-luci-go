@@ -81,6 +81,24 @@
       "parentUuid": "c34eaeae_bd0ef336",
       "revId": "1857d60810182fc8dfd5783bd853d203c50212b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abb69670_d6fdd356",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 36
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-31T15:38:06Z",
+      "side": 1,
+      "message": "Sorry, I misunderstood the comment, you are right that there is no use for the brackets. I have updated the test cases to reflect this.",
+      "parentUuid": "79b93f29_40f715e0",
+      "revId": "1857d60810182fc8dfd5783bd853d203c50212b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
