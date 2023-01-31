@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0fbfe44_797d66e2",
+        "filename": "common/data/base128/base128_test.go",
+        "patchSetId": 26
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-31T23:48:06Z",
+      "side": 1,
+      "message": "agree... not sure why it did before...",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 96
+      },
+      "revId": "219183d6da1e649dd1fb0b72bd1409ba0fd4327f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
