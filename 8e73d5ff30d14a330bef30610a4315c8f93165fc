@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ded1550_03a3d38b",
+        "filename": "common/data/base128/utils.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-31T22:37:53Z",
+      "side": 1,
+      "message": "would it make this API easier if it just returned the number of bytes written? I think this would match some of the stdlib paradigm too (i.e. io.Write returns (int, error))\n\nedit: scratch this; it looks like bitOffset really is the key here because the bytes written can occur at any \u0027column\u0027 between 0 and 7.",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 14
+      },
+      "revId": "8e73d5ff30d14a330bef30610a4315c8f93165fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45dba662_af09b945",
+        "filename": "common/data/base128/utils.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-31T22:37:53Z",
+      "side": 1,
+      "message": "document that `src` should be at least EncodedLen long or this is an error?\n\nanother thing you could do would be to accept and return `dst`; This is what some stdlib functions do. They will take `dst` and extend it if it\u0027s not long enough. Also means you can pass `nil` as `dst` for more casual use.",
+      "range": {
+        "startLine": 54,
+        "startChar": 77,
+        "endLine": 54,
+        "endChar": 78
+      },
+      "revId": "8e73d5ff30d14a330bef30610a4315c8f93165fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
