@@ -22,6 +22,30 @@
       },
       "revId": "fc7c6ecb5f98a9460217d5ed4b45b3bc9a90036b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef80bfb2_335a75bc",
+        "filename": "scheduler/appengine/task/buildbucket/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 392,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-01-31T01:42:02Z",
+      "side": 1,
+      "message": "\u003e Re: the only difference is userData + base64 encoding\nYes. Buildbucket side has a `PubSubCallBack` message proto and will use `protojson.Marshal` to encode it. `protojson` will convert `[]byte` into base64 encoded string as JSON doesn\u0027t naturally support bytes. I thinks it\u0027s good to utilize that feature to obfuscate in case the userdata is in plain format. The old Python service doesn\u0027t do it. \n\n\n\u003eRe: there\u0027ll be some kind of gradual rollout of the new format?\nYes. I\u0027ll first do the canary rollout in Buildbucket where only 20% traffic is in new format. I\u0027ll monitor the log in luci-scheduler.",
+      "parentUuid": "01e05d4a_3093890c",
+      "range": {
+        "startLine": 386,
+        "startChar": 1,
+        "endLine": 392,
+        "endChar": 2
+      },
+      "revId": "fc7c6ecb5f98a9460217d5ed4b45b3bc9a90036b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
