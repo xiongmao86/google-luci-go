@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9741d9a1_6285fdf0",
+        "filename": "common/data/base128/validate.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-01-31T22:16:02Z",
+      "side": 1,
+      "message": "I think this sentence got truncated 😊",
+      "range": {
+        "startLine": 28,
+        "startChar": 28,
+        "endLine": 28,
+        "endChar": 36
+      },
+      "revId": "fab8fde9052c09846aeb06a4bea06e93e5bb5877",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
