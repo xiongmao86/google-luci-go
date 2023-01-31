@@ -47,6 +47,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78dbce75_0f8d0101",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-31T20:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c930ea9d_0186737d",
+      "range": {
+        "startLine": 131,
+        "startChar": 5,
+        "endLine": 131,
+        "endChar": 40
+      },
+      "revId": "fc224c4ab99acb04febaed20eb9b5274a5358cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9cd9d02_2f81bcdb",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-31T20:16:43Z",
+      "side": 1,
+      "message": "Added a test/code changes to throw an error for the differently normalized paths. Made a check to make sure \"\" means root\nAdded a check to err out if a rule doesn\u0027t contain paths. Users can choose to comment out rules that don\u0027t have a path yet instead.",
+      "parentUuid": "a2a7a535_b87868e1",
+      "range": {
+        "startLine": 131,
+        "startChar": 51,
+        "endLine": 131,
+        "endChar": 52
+      },
+      "revId": "fc224c4ab99acb04febaed20eb9b5274a5358cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5bbde27_b0e12cae",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-01-31T19:06:08Z",
       "side": 1,
       "message": "I think this can be:\n\n```\nrules {\n  path: \"/\"\n  path: \"/\"\n}\n```",
+      "revId": "fc224c4ab99acb04febaed20eb9b5274a5358cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cc66de6_c4d3c07e",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-31T20:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5bbde27_b0e12cae",
       "revId": "fc224c4ab99acb04febaed20eb9b5274a5358cc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db464178_2afcc510",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-31T20:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ccd99e9_511ee3b6",
+      "range": {
+        "startLine": 161,
+        "startChar": 33,
+        "endLine": 161,
+        "endChar": 38
+      },
+      "revId": "fc224c4ab99acb04febaed20eb9b5274a5358cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ee9c3cb_b0381862",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-01-31T19:06:08Z",
       "side": 1,
       "message": "this test case is not named correctly",
+      "range": {
+        "startLine": 186,
+        "startChar": 9,
+        "endLine": 186,
+        "endChar": 18
+      },
+      "revId": "fc224c4ab99acb04febaed20eb9b5274a5358cc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4253678d_31922a4d",
+        "filename": "lucicfg/cli/base/config_test.go",
+        "patchSetId": 39
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-01-31T20:16:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ee9c3cb_b0381862",
       "range": {
         "startLine": 186,
         "startChar": 9,
