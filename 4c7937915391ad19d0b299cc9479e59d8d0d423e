@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8146c7_242bd37f",
+        "filename": "lucicfg/testdata/misc/shadow_builder_adjustments_to_bucket_constraints.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-31T21:59:48Z",
+      "side": 1,
+      "message": "In this case, the \"role/buildbucket.builderServiceAccount\" binding of the \"ci.shadow\" realm is only added through the shadow_service_account at builder level.\n\nExpect: one binding with deduped shadow_service_account,\nActual: got duplicated shadow_service_accounts",
+      "revId": "4c7937915391ad19d0b299cc9479e59d8d0d423e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4710e2b1_020e7f0d",
+        "filename": "lucicfg/testdata/misc/shadow_builder_adjustments_to_bucket_constraints.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-31T21:59:48Z",
+      "side": 1,
+      "message": "The actual result is:\n\n    realms {\n              name: \"ci.shadow\"\n              bindings {\n                role: \"role/buildbucket.builderServiceAccount\"\n                principals: \"user:shadow_builder@example.com\"\n                principals: \"user:shadow_builder@example.com\"\n                principals: \"user:shadow_builder@example.com\"\n              }\n            }\n\nBut why the principals are not deduped?",
+      "range": {
+        "startLine": 144,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 3
+      },
+      "revId": "4c7937915391ad19d0b299cc9479e59d8d0d423e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
