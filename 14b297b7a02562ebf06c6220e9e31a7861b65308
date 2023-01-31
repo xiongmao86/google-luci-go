@@ -69,6 +69,24 @@
       "parentUuid": "809b6ceb_2deec00c",
       "revId": "14b297b7a02562ebf06c6220e9e31a7861b65308",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4876090_cba4ebe9",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-01-31T19:56:33Z",
+      "side": 1,
+      "message": "IIUC, only when adding a build.proto stream, a new build state tracker. See https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/luciexe/doc.go;l\u003d49;drc\u003d895bf598005876bef4b9b69f71f4330a111de30c and https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/luciexe/host/buildmerge/build_state.go;l\u003d34;drc\u003d0c110b4069bac5876e70320d1dba8d0bde010bad.\n\nAnd I don\u0027t think that\u0027s what happened in crbug/1368766.\n\n@iannucci@chromium.org could you confirm?",
+      "parentUuid": "dce9c000_25f57de6",
+      "revId": "14b297b7a02562ebf06c6220e9e31a7861b65308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
