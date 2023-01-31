@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8afa008_7cf2cd87",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-01-31T23:41:18Z",
+      "side": 1,
+      "message": "Does padding need to be the default or just available as an option?\n\nYou can still round trip without padding, and it makes identifiers shorter while still being URL-safe, which is valuable for my use case.",
+      "parentUuid": "ff41b9fd_67d66d5b",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 11
+      },
+      "revId": "2cd18b8ba278841ff2e5f6d296baee8f37ec919a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79ae4ed2_c1db9ff1",
         "filename": "common/data/lex64/lex64.go",
         "patchSetId": 6
