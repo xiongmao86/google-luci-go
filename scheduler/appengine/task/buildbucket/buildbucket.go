@@ -369,6 +369,20 @@ func (m TaskManager) ExamineNotification(c context.Context, msg *pubsub.PubsubMe
 		logging.Warningf(c, "PubSub message data is not base64: %s", err)
 		return ""
 	}
+	// Handle Buildbucket pubsub v2 message data.
+	if v, ok := msg.Attributes["version"]; ok && v == "v2" {
+		var body struct {
+			UserData []byte `json:"userData"`
+		}
+		if err := json.Unmarshal(blob, &body); err != nil {
+			logging.Warningf(c, "Couldn't Unmarshal Buildbucket pubsub v2 message: %s", err)
+			return ""
+		}
+		return string(body.UserData)
+	}
+
+	// Handle Buildbucket pubsub old message data.
+	// TODO(crbug.com/1410912): delete it after Buildbucket switches all msg to new format.
 	var body struct {
 		UserData string `json:"user_data"`
 	}
