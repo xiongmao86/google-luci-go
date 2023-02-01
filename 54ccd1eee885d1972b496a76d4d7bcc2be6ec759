@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a13150_2aa080c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-01T18:53:33Z",
+      "side": 1,
+      "message": "1. Have you reproduced the issue and then confirm this fix works?\n\n2. This unconditionally alters global state of a process on start, but only if programs links to go.chromium.org/luci/auth package. This is spooky behavior. A better approach would be to enable new console mode only when needed and then return it back to the original state once done:\n\n```\nfunc EnableVirtualTerminal() (supported bool, done func()) {\n  ...\n  \n  err :\u003d windows.GetConsoleMode(fd, \u0026originalMode)\n  if err !\u003d nil {\n    return false, nil\n  }\n  \n  err :\u003d windows.SetConsoleMode(fd, originalMode|...)\n  if err !\u003d nil {\n    // Appears to be necessary per [1].\n    windows.SetConsoleMode(fd, originalMode)\n    return false, nil\n  }\n  \n  return true, func() {\n    windows.SetConsoleMode(fd, originalMode)\n  }\n}\n```\n\nThen in the login sessions CLI UI implementation:\n\n```\nuseFancyUI, doneUI :\u003d internal.EnableVirtualTerminal()\nif !useFancyUI {\n  // fallback to non-fancy UI\n} else {\n  defer doneUI()\n}\n```\n\n\nFor non-windows implementation, EnableVirtualTerminal() should just be\n\n```\nfunc EnableVirtualTerminal() (supported bool, done func()) {\n  return true, func() {}\n}\n```",
+      "revId": "54ccd1eee885d1972b496a76d4d7bcc2be6ec759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
