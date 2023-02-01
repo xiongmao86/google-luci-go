@@ -45,6 +45,30 @@
       },
       "revId": "8e73d5ff30d14a330bef30610a4315c8f93165fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2180fa5_25a053b5",
+        "filename": "common/data/base128/utils.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-01T01:58:04Z",
+      "side": 1,
+      "message": "I want to try to keep the same API as the original encode, for now, so I\u0027m going to update the comment, but leave the behavior of encode as is.",
+      "parentUuid": "45dba662_af09b945",
+      "range": {
+        "startLine": 54,
+        "startChar": 77,
+        "endLine": 54,
+        "endChar": 78
+      },
+      "revId": "8e73d5ff30d14a330bef30610a4315c8f93165fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
