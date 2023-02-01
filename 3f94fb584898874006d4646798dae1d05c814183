@@ -16,6 +16,46 @@
       "message": "Addressed the feedback. PTAL, again. Thanks.",
       "revId": "3f94fb584898874006d4646798dae1d05c814183",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4279d05c_7b428c0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-01T22:54:48Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "3f94fb584898874006d4646798dae1d05c814183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c31f9b6_20628c26",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-01T22:54:48Z",
+      "side": 1,
+      "message": "How about:\n\nbldMsg :\u003d bldV2\nif callback {\n  bldMsg \u003d \u0026pb.PubSubCallBack{\n\t\t\tBuild: bldV2,\n\t\t\tUserData: b.PubSubCallback.UserData,\n\t\t}\n}\n\nswitch {\ncase topic.GetName() !\u003d \"\" || callback:\n  return publishToExternalTopic(ctx, bldMsg, generateBuildsV2Attributes(p), topic.Name, b.Project)\ndefault:\n  //  publish to the internal `builds_v2` topic.\n\t\treturn tq.AddTask(ctx, \u0026tq.Task{\n\t\t\tPayload: bldV2,\n\t\t})\n}",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 2
+      },
+      "revId": "3f94fb584898874006d4646798dae1d05c814183",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

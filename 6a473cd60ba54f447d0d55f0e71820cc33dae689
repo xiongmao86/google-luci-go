@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "859ac9ea_2a1cff78",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-01T22:54:48Z",
+      "side": 1,
+      "message": "Well.. for \"callback\" I\u0027d expect the actual callback instead of some boolean",
+      "parentUuid": "0f54c073_258ffae1",
+      "range": {
+        "startLine": 105,
+        "startChar": 7,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "6a473cd60ba54f447d0d55f0e71820cc33dae689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78f5b21e_a0a21645",
@@ -79,6 +103,24 @@
       "side": 1,
       "message": "The handler will fetch Build from datastore. I\u0027d prefer to use the topic from Datastore.",
       "parentUuid": "78f5b21e_a0a21645",
+      "revId": "6a473cd60ba54f447d0d55f0e71820cc33dae689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c09d9fa6_44c846e5",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-01T22:54:48Z",
+      "side": 1,
+      "message": "I\u0027d prefer setting Topic here so that L178 can be further simplified",
+      "parentUuid": "b091d3e6_4997230b",
       "revId": "6a473cd60ba54f447d0d55f0e71820cc33dae689",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
