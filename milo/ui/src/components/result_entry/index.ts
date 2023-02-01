@@ -26,6 +26,7 @@ import '../associated_bugs_badge';
 import '../expandable_entry';
 import '../tags_entry';
 import './image_diff_artifact';
+import './link_artifact';
 import './text_artifact';
 import './text_diff_artifact';
 import { TEST_STATUS_DISPLAY_MAP } from '../../libs/constants';
@@ -200,13 +201,20 @@ export class ResultEntryElement extends MobxLitElement {
         From the parent inv <a href=${router.urlForName('invocation', { invocation_id: this.parentInvId })}></a>:
       </div>
       <ul>
-        ${this.invArtifacts.map(
-          (artifact) => html`
-            <li>
-              <a href=${getRawArtifactUrl(artifact.name)} target="_blank">${artifact.artifactId}</a>
-            </li>
-          `
-        )}
+        ${this.invArtifacts.map((artifact) => {
+          if (
+            artifact.artifactId === 'stainless_logs' ||
+            artifact.artifactId === 'testhaus_logs'
+          ) {
+            return html` <li>
+              <milo-link-artifact .artifact=${artifact}></milo-link-artifact>
+            </li>`;
+          }
+          return html` <li>
+            <a href=${getRawArtifactUrl(artifact.name)} target="_blank"
+              >${artifact.artifactId}</a
+          </li>`;
+        })}
       </ul>
     `;
   }
