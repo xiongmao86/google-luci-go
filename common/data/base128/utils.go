@@ -52,6 +52,7 @@ func writeByte(dst []byte, offset int, bitOffset int, val byte) {
 }
 
 // encode takes the contents of src and writes it to dst as a base128-encoded string.
+// The length of the destination must be at least EncodedLen(src) or encode will return an error.
 func encode(dst []byte, src []byte) (int, error) {
 	ret := EncodedLen(len(src))
 	if len(dst) < ret {
