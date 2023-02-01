@@ -27,6 +27,7 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/auth_service/api/configspb"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -222,6 +223,100 @@ func loadGroupFile(identities string, domain string) ([]identity.Identity, error
 	})
 
 	return membersSorted, nil
+}
+
+func importBundles(ctx context.Context, bundles map[string]GroupBundle) error {
+	groupsSnapshot, err := GetAllAuthGroups(ctx)
+	if err != nil {
+		return err
+	}
+	var toCreate, toUpdate, toDel []string
+	for sys := range bundles {
+		iGroups := bundles[sys]
+		toCreate, toUpdate, toDel, err = prepareImport(sys, groupsSnapshot, iGroups)
+		if err != nil {
+			return err
+		}
+	}
+
+	return nil
+}
+
+func prepareImport(ctx context.Context, systemName string, existingGroups []*AuthGroup, iGroups GroupBundle, timestamp time.Time, providedBy string) ([]string, []string, []string, error) {
+	systemGroups := []string{}
+	iGroupsSet := stringset.New(len(iGroups))
+	for _, eg := range existingGroups {
+		if strings.HasPrefix(eg.ID, fmt.Sprintf("%s/", systemName)) {
+			systemGroups = append(systemGroups, eg.ID)
+		}
+	}
+
+	for groupName := range iGroups {
+		iGroupsSet.Add(groupName)
+	}
+
+	sysGroupsSet := stringset.NewFromSlice(systemGroups...)
+	toCreateGroups := iGroupsSet.Difference(sysGroupsSet)
+	toUpdate := sysGroupsSet.Intersect(iGroupsSet)
+	toDelete := sysGroupsSet.Difference(iGroupsSet)
+
+	toCreate, err := groupImportModify(ctx, toCreateGroups.ToSlice(), iGroups, Create, time.Now(), "me")
+	if err != nil {
+		return err
+	}
+	return toCreate, nil, nil, nil
+}
+
+type groupAction byte
+
+const (
+	NOP = iota
+	Create
+	Delete
+	Update
+)
+
+func groupImportModify(ctx context.Context, groups []string, bundles GroupBundle, action groupAction, timestamp time.Time, providedBy string) ([]*AuthGroup, error) {
+	actionGroups := make([]*AuthGroup, len(groups))
+	for i, g := range groups {
+		switch action {
+		case Create:
+			identities, ok := bundles[g]
+			if !ok {
+				return nil, errors.New("unable to find group")
+			}
+			members := make([]string, len(identities))
+			for i, mem := range identities {
+				members[i] = mem.Value()
+			}
+			group, err := CreateAuthGroup(ctx, &AuthGroup{
+				AuthVersionedEntityMixin: AuthVersionedEntityMixin{},
+				Kind:                     "AuthGroup",
+				ID:                       g,
+				Parent:                   &datastore.Key{},
+				Members:                  members,
+				CreatedTS:                timestamp,
+				CreatedBy:                providedBy,
+			})
+
+			if err != nil {
+				return nil, err
+			}
+
+			actionGroups[i] = group
+		case Delete:
+			actionGroups[i] = &AuthGroup{
+				Kind: "AuthGroup",
+				ID:   g,
+			}
+		case Update:
+		case NOP:
+			fallthrough
+		default:
+			logging.Warningf(ctx, "group %s has no action", g)
+			continue
+		}
+	}
 }
 
 // extractTarArchive unpacks a tar archive and returns a map
