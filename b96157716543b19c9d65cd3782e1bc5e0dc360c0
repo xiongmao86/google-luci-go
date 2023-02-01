@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d386641_6aeca189",
+        "filename": "common/data/lex64/OWNERS",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-01T21:25:35Z",
+      "side": 1,
+      "message": "I think I\u0027d be caught by the catchall owners at the top of the tree; would be good to have reviews prefer the folks here I think",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 21
+      },
+      "revId": "b96157716543b19c9d65cd3782e1bc5e0dc360c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
