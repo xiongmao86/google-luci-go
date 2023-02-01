@@ -16,6 +16,29 @@
       "message": "ping of friendliness",
       "revId": "41ad2b36d22290b6cd4159a6b0b7be0bfed284c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c7e4db3_d8d86a85",
+        "filename": "common/errors/multierror.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-01T21:24:56Z",
+      "side": 1,
+      "message": "awesome",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 23
+      },
+      "revId": "41ad2b36d22290b6cd4159a6b0b7be0bfed284c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
