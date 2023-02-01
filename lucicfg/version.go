@@ -24,7 +24,11 @@ const (
 	// Version is the version of lucicfg tool.
 	//
 	// It ends up in CLI output and in User-Agent headers.
+<<<<<<< HEAD
 	Version = "1.38.0"
+=======
+	Version = "1.38.1"
+>>>>>>> 6a01d74cd (testMS)
 
 	// UserAgent is used for User-Agent header in HTTP requests from lucicfg.
 	UserAgent = "lucicfg v" + Version
