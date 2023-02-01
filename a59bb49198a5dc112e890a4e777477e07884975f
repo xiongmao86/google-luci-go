@@ -1,0 +1,232 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "901a3ea7_2e3f2f5a",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-01T01:51:58Z",
+      "side": 1,
+      "message": "nit: \"base64 variant\"",
+      "range": {
+        "startLine": 15,
+        "startChar": 20,
+        "endLine": 15,
+        "endChar": 37
+      },
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f8018c7_0ad91196",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-01T01:51:58Z",
+      "side": 1,
+      "message": "s/an/the/",
+      "range": {
+        "startLine": 17,
+        "startChar": 68,
+        "endLine": 17,
+        "endChar": 70
+      },
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1bc1627_791f7d97",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-01T01:51:58Z",
+      "side": 1,
+      "message": "s//ordering/",
+      "range": {
+        "startLine": 20,
+        "startChar": 23,
+        "endLine": 20,
+        "endChar": 34
+      },
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2549967f_d600ee79",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-01T01:51:58Z",
+      "side": 1,
+      "message": "Recommend having a clear spec of the encodings somewhere in the godoc.\n\ne.g.\n\n // lex64 v1 is a base64 encoding using the padding char x and the following alphabet: abcde....",
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea3319c_c24236bc",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-01T01:51:58Z",
+      "side": 1,
+      "message": "Suggest aligning with the base64 package API\n\ni.e., providing Encoding vars instead of encodingOption/WithScheme\n\nyou can include some helpers (that take *base64.Encoding)",
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1db4b3cf_348654af",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-01T01:51:58Z",
+      "side": 1,
+      "message": "This comment is the proverbial bad comment.\n\nbad:\n\n // This var contains x (I can read the next line...)\n \ngood:\n\n // This var is the alphabet for v1 encoding.\n // It uses X instead of Y because Z (this is more useful)",
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe633656_d3e3d475",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-01T01:51:58Z",
+      "side": 1,
+      "message": "This is a bit of a non-sequitur for the reader because the padding isn\u0027t set here.",
+      "range": {
+        "startLine": 48,
+        "startChar": 20,
+        "endLine": 48,
+        "endChar": 44
+      },
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd44972_e8538cc2",
+        "filename": "common/data/lex64/lex64_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-01T01:51:58Z",
+      "side": 1,
+      "message": "seems easier to read if you expand the loop, not hard to maintain either",
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f80096e4_55a2a34c",
+        "filename": "common/data/lex64/lex64_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-01T01:51:58Z",
+      "side": 1,
+      "message": "nit: adding a sortString helper func improves readability IMO",
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf4f76a_60648000",
+        "filename": "common/data/lex64/lex64_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-01T01:51:58Z",
+      "side": 1,
+      "message": "suggest writing these cases as\n\n {name, in, encoding, out}\n \nrather than lumping v1/v2 like so\nalso lets you test padding or specific edge cases if needed",
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae3d265b_547ec91f",
+        "filename": "common/data/lex64/lex64_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-01T01:51:58Z",
+      "side": 1,
+      "message": "is this fast/slow? consider skipping when testing.Short() if slow",
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a56d2747_6d81dee6",
+        "filename": "common/data/lex64/lex64_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-01T01:51:58Z",
+      "side": 1,
+      "message": "IMO some of these tests are redundant since we\u0027re using stdlib base64.  IMO keep the ordering test and quick test for sanity.",
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
