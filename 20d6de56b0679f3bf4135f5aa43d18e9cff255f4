@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "355ba6c0_0a5b15ae",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-01T19:47:44Z",
+      "side": 1,
+      "message": "Add a TODO to add a mode that doesn\u0027t rely on virtual terminal.\n\nAs is, when the virtual terminal is not supported, users will see the logging line, and then broken UI.",
+      "range": {
+        "startLine": 141,
+        "startChar": 2,
+        "endLine": 141,
+        "endChar": 59
+      },
+      "revId": "20d6de56b0679f3bf4135f5aa43d18e9cff255f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
