@@ -34,6 +34,24 @@
       "parentUuid": "90a13150_2aa080c5",
       "revId": "54ccd1eee885d1972b496a76d4d7bcc2be6ec759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d3227c0_0dee486c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-02-01T19:00:31Z",
+      "side": 1,
+      "message": "1. Yes, I was able to reproduce the issue and confirmed that this fixed it but also was concerned about the global impact of having it in the auth package. I also thought about having it in the loginsessions package instead.\n\n2. Okay, I\u0027ll try your approach.",
+      "parentUuid": "7b912905_46a306a2",
+      "revId": "54ccd1eee885d1972b496a76d4d7bcc2be6ec759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
