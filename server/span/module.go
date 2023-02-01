@@ -36,8 +36,9 @@ var ModuleName = module.RegisterName("go.chromium.org/luci/server/span")
 
 // ModuleOptions contain configuration of the Cloud Spanner server module.
 type ModuleOptions struct {
-	SpannerEndpoint string // the Spanner endpoint to connect to
-	SpannerDatabase string // identifier of Cloud Spanner database to connect to
+	SpannerEndpoint string                // the Spanner endpoint to connect to
+	SpannerDatabase string                // identifier of Cloud Spanner database to connect to
+	ClientConfig    *spanner.ClientConfig // if set, use this custom client config
 }
 
 // Register registers the command line flags.
@@ -78,13 +79,17 @@ func NewModule(opts *ModuleOptions) module.Module {
 	return &spannerModule{opts: opts}
 }
 
-// NewModuleFromFlags is a variant of NewModule that initializes options through
-// command line flags.
+// NewModuleFromFlags is a variant of NewModule that initializes applicable
+// options through command line flags.
 //
 // Calling this function registers flags in flag.CommandLine. They are usually
 // parsed in server.Main(...).
-func NewModuleFromFlags() module.Module {
-	opts := &ModuleOptions{}
+//
+// If given a spanner.ClientConfig, it will be used when creating the Spanner
+// client instead of the default one. This can be used to set custom retry
+// policies, see https://cloud.google.com/spanner/docs/custom-timeout-and-retry.
+func NewModuleFromFlags(cfg *spanner.ClientConfig) module.Module {
+	opts := &ModuleOptions{ClientConfig: cfg}
 	opts.Register(flag.CommandLine)
 	return NewModule(opts)
 }
@@ -119,6 +124,13 @@ func (m *spannerModule) Initialize(ctx context.Context, host module.Host, opts m
 		return nil, errors.Annotate(err, "failed to get PerRPCCredentials").Err()
 	}
 
+	// Pick up the custom config, if given.
+	var cfg spanner.ClientConfig
+	if m.opts.ClientConfig != nil {
+		cfg = *m.opts.ClientConfig
+	}
+	cfg.SessionPoolConfig.TrackSessionHandles = !opts.Prod
+
 	// Initialize the client.
 	options := []option.ClientOption{
 		option.WithGRPCDialOption(grpc.WithPerRPCCredentials(creds)),
@@ -127,15 +139,7 @@ func (m *spannerModule) Initialize(ctx context.Context, host module.Host, opts m
 	if m.opts.SpannerEndpoint != "" {
 		options = append(options, option.WithEndpoint(m.opts.SpannerEndpoint))
 	}
-	client, err := spanner.NewClientWithConfig(ctx,
-		m.opts.SpannerDatabase,
-		spanner.ClientConfig{
-			SessionPoolConfig: spanner.SessionPoolConfig{
-				TrackSessionHandles: !opts.Prod,
-			},
-		},
-		options...,
-	)
+	client, err := spanner.NewClientWithConfig(ctx, m.opts.SpannerDatabase, cfg, options...)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to instantiate Cloud Spanner client").Err()
 	}
