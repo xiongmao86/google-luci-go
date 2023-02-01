@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f54c073_258ffae1",
+        "filename": "buildbucket/appengine/tasks/defs/tasks.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-01T21:55:56Z",
+      "side": 1,
+      "message": "That looks a bit lengthy. `callback` should be fine and clear.",
+      "parentUuid": "b2e6cf83_be96f886",
+      "range": {
+        "startLine": 105,
+        "startChar": 7,
+        "endLine": 105,
+        "endChar": 15
+      },
+      "revId": "6a473cd60ba54f447d0d55f0e71820cc33dae689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78f5b21e_a0a21645",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b091d3e6_4997230b",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-01T21:55:56Z",
+      "side": 1,
+      "message": "The handler will fetch Build from datastore. I\u0027d prefer to use the topic from Datastore.",
+      "parentUuid": "78f5b21e_a0a21645",
+      "revId": "6a473cd60ba54f447d0d55f0e71820cc33dae689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27413210_0b6b5b91",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-02-01T18:56:43Z",
       "side": 1,
       "message": "Could you extract a helper function for these 2 cases? I think they are similar enough to be deduped.",
+      "range": {
+        "startLine": 177,
+        "startChar": 1,
+        "endLine": 196,
+        "endChar": 79
+      },
+      "revId": "6a473cd60ba54f447d0d55f0e71820cc33dae689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b02aa00_0db584ca",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-01T21:55:56Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "27413210_0b6b5b91",
       "range": {
         "startLine": 177,
         "startChar": 1,
