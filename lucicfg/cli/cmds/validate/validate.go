@@ -17,6 +17,7 @@ package validate
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -220,7 +221,20 @@ func (vr *validateRun) validateGenerated(ctx context.Context, path string) (*val
 		return nil, err
 	}
 
-	rewriterFactory, err := base.GetRewriterFactory(filepath.Join(entryPath, base.ConfigName))
+	// Check if {entryPath} + .lucicfgfmtrc exists. If it does not
+	// use empty string for GetRewriterFactory to obtain default
+	// rewriter.
+	configPath := filepath.Join(entryPath, base.ConfigName)
+	_, err = os.Stat(configPath)
+	if err != nil {
+		if !errors.Is(err, os.ErrNotExist) {
+			return nil, err
+		} else {
+			configPath = ""
+		}
+	}
+
+	rewriterFactory, err := base.GetRewriterFactory(configPath)
 	if err != nil {
 		return nil, err
 	}
