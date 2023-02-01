@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af2db4f6_172b9702",
+        "filename": "common/errors/multierror2.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-01T22:32:39Z",
+      "side": 1,
+      "message": "eh, I don\u0027t think this is too useful; The only cases where `nil` in a MultiError has been important (that I\u0027ve seen) is where it\u0027s at a specific index... but this method wouldn\u0027t help with that construction.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 91
+      },
+      "revId": "886444473b87164a4622d82884826ad779b27f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e03ef1b8_235193c3",
+        "filename": "common/errors/multierror2.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-01T22:32:39Z",
+      "side": 1,
+      "message": "maybe `Resolve`?",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 35
+      },
+      "revId": "886444473b87164a4622d82884826ad779b27f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e7e09df_65803bbd",
+        "filename": "common/errors/multierror2.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-01T22:32:39Z",
+      "side": 1,
+      "message": "nice",
+      "range": {
+        "startLine": 117,
+        "startChar": 107,
+        "endLine": 117,
+        "endChar": 116
+      },
+      "revId": "886444473b87164a4622d82884826ad779b27f23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
