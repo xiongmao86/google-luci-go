@@ -185,6 +185,8 @@ func TestIngestTarball(t *testing.T) {
 		"not-tst/group-a":    []byte("a\nb"),
 	})
 
+	CreateAuthGroup(ctx, makeAuthGroup(ctx, "administrators"), false)
+
 	Convey("testing IngestTarball", t, func() {
 		Convey("unknown", func() {
 			datastore.Put(ctx, cfg)
@@ -227,3 +229,15 @@ func TestIngestTarball(t *testing.T) {
 		})
 	})
 }
+
+// func TestImportBundles(t *testing.T) {
+// 	t.Parallel()
+
+// 	bundles
+
+// 	Convey("Testing importBundles", t, func() {
+// 		Convey("happy", func() {
+
+// 		})
+// 	})
+// }
