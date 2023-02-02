@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "05edcf68_79aa7b1e",
+        "filename": "buildbucket/appengine/tasks/notification.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-02T19:59:59Z",
+      "side": 1,
+      "message": "uh, right.",
+      "parentUuid": "1a5cd48b_daff5cfb",
+      "range": {
+        "startLine": 187,
+        "startChar": 73,
+        "endLine": 187,
+        "endChar": 83
+      },
+      "revId": "fe613ede8df92643e68be0dddcc282d8e57c0afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5c61da90_eb152602",
         "filename": "buildbucket/proto/notification.proto",
         "patchSetId": 3
