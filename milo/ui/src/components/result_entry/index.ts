@@ -26,6 +26,7 @@ import '../associated_bugs_badge';
 import '../expandable_entry';
 import '../tags_entry';
 import './image_diff_artifact';
+import './link_artifact';
 import './text_artifact';
 import './text_diff_artifact';
 import { TEST_STATUS_DISPLAY_MAP } from '../../libs/constants';
@@ -119,9 +120,18 @@ export class ResultEntryElement extends MobxLitElement {
     ]);
   }
 
+  @computed private get stainlessLogArtifact() {
+    return this.invArtifacts.find((a) => a.artifactId === 'stainless_logs');
+  }
+
+  @computed private get testhausLogArtifact() {
+    return this.invArtifacts.find((a) => a.artifactId === 'testhaus_logs');
+  }
+
   @computed private get textDiffArtifact() {
     return this.resultArtifacts.find((a) => a.artifactId === 'text_diff');
   }
+
   @computed private get imageDiffArtifactGroup() {
     return {
       expected: this.resultArtifacts.find((a) => a.artifactId === 'expected_image'),
@@ -243,6 +253,20 @@ export class ResultEntryElement extends MobxLitElement {
 
     return html`
       ${this.renderFailureReason()}${this.renderSummaryHtml()}
+      ${this.testhausLogArtifact &&
+      html`
+        <milo-link-artifact
+          heading="Logs in Testhaus"
+          .artifact=${this.testhausLogArtifact}>
+        </milo-link-artifact>
+      `}
+      ${this.stainlessLogArtifact &&
+      html`
+        <milo-link-artifact
+          heading="Logs in Stainless"
+          .artifact=${this.stainlessLogArtifact}>
+        </milo-link-artifact>
+      `}
       ${this.textDiffArtifact &&
       html` <milo-text-diff-artifact .artifact=${this.textDiffArtifact}> </milo-text-diff-artifact> `}
       ${this.imageDiffArtifactGroup.diff &&
