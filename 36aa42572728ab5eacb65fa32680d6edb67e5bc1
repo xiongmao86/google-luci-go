@@ -16,6 +16,41 @@
       "message": "Screenshot: https://screenshot.googleplex.com/5U2K5osqZJL6pMB",
       "revId": "36aa42572728ab5eacb65fa32680d6edb67e5bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1250998_a31dbdea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-02T06:52:38Z",
+      "side": 1,
+      "message": "Optional UX nitpicking:\n1. The text is not left aligned with the other text as the others are after chevrons\n2. Most of the text content of the link is irrelevant, \"stainless_logs\" is probably a better link text.  This would also make the header kind of redundant.\n3. Once they are short \"stainless_logs\" and \"testhaus_logs\", maybe these should be on the same line after the \"Artifacts: 3\", i.e. in the header of the expanding section.\n\nThese are just ideas, feel free to disagree.",
+      "parentUuid": "07ed68fe_7bf3b509",
+      "revId": "36aa42572728ab5eacb65fa32680d6edb67e5bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e54f70_0b7ece58",
+        "filename": "milo/ui/src/components/result_entry/link_artifact.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-02T06:52:38Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be displayed until the fetch is complete, if the user clicks it before it won\u0027t work.  \n\nCan you display a greyed out \"loading...\" or something?",
+      "revId": "36aa42572728ab5eacb65fa32680d6edb67e5bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
