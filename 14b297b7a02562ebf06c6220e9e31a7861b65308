@@ -87,6 +87,24 @@
       "parentUuid": "dce9c000_25f57de6",
       "revId": "14b297b7a02562ebf06c6220e9e31a7861b65308",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48db0627_3639b26f",
+        "filename": "luciexe/host/buildmerge/build_state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-02T20:41:48Z",
+      "side": 1,
+      "message": "after our discussion I removed this and adding logging to print the build status returned from the subprocess.",
+      "parentUuid": "c4876090_cba4ebe9",
+      "revId": "14b297b7a02562ebf06c6220e9e31a7861b65308",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
