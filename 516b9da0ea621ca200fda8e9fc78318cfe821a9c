@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00ca3b9a_0fc413fd",
+        "filename": "analysis/internal/services/testvariantbqexporter/test_variant_row.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-02T05:10:37Z",
+      "side": 1,
+      "message": "small nit/style: prefer to capitalise operators (AND NOT) to be consistent with the other SQL.",
+      "range": {
+        "startLine": 578,
+        "startChar": 21,
+        "endLine": 578,
+        "endChar": 28
+      },
+      "revId": "516b9da0ea621ca200fda8e9fc78318cfe821a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b8774df_7cfa960c",
+        "filename": "analysis/internal/services/testvariantbqexporter/test_variant_row.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-02T05:10:37Z",
+      "side": 1,
+      "message": "pre-existing/optional: The code would be more readable if we gave this value (30) a name, e.g. by passing it as a query parameter like in [1]. The value 30 comes from [2] I believe. A suitable name might be \"flaky\".\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/testresults/span.go;l\u003d930?q\u003d@flaky%20lang:go\u0026type\u003dcs\n\n[2] You can pass the value of this constant:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/verdict_status.go;l\u003d30?q\u003d30%20flaky%20lang:go\u0026type\u003dcs",
+      "range": {
+        "startLine": 578,
+        "startChar": 18,
+        "endLine": 578,
+        "endChar": 20
+      },
+      "revId": "516b9da0ea621ca200fda8e9fc78318cfe821a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
