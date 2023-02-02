@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b3f4de_c5e81b4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-02T22:06:28Z",
+      "side": 1,
+      "message": "Only make exceptions for two flutter topics to use Python pubsub_callback. It\u0027s hardcoded but it\u0027s a temp code and will be remove soon. Also it\u0027s the fastest and simplest way.\n\nMigration path for them:\nThey can create a new topic to handle our new format. Once success, they can switch all to the new topic. The old topic can be their fallback in case anything wrong that we didn\u0027t anticipated before.\n\nAnother approach is to use our EXPERIMENT field. But the downside is Flutter has to manually enable that EXPERIMENT for each builder. And then, we have to wait them before we\u0027re able to switch traffic. Not sure if they\u0027re willing to prioritize it.  So I decide to go with this \"allowlist\" approach to unblock us.",
+      "revId": "467289c23efff4b7c8354526dcd7ccd96d6427a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
