@@ -16,6 +16,23 @@
       "message": "I have a lucicfg roll blocked by this. so cc myself.",
       "revId": "ffba1592a995d125996bf4b742623c57c702868b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac17a6e0_34c68755",
+        "filename": "lucicfg/cli/cmds/validate/validate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-02T04:12:44Z",
+      "side": 1,
+      "message": "doesn\u0027t GetRewriterFactory return an error that you can check for os.ErrNotExist? I would do that instead of an extra stat",
+      "revId": "ffba1592a995d125996bf4b742623c57c702868b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
