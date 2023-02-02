@@ -150,7 +150,8 @@ func GetRewriterFactory(configPath string) (rewriterFactory *RewriterFactory, er
 			fmt.Printf("Failed on reading file - %s", configPath)
 			return nil, err
 		} else {
-			return
+			fmt.Printf("Config path does not exist {%s}, returning default RewriterFactory\n", configPath)
+			return rewriterFactory, nil
 		}
 	}
 	luci := &buildifier.LucicfgFmtConfig{}
