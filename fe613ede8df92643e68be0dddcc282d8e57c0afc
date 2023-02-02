@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c61da90_eb152602",
+        "filename": "buildbucket/proto/notification.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-02T01:01:20Z",
+      "side": 1,
+      "message": "Updated the name to `build_pubsub` as Yiwei pointed out in my tricium CL [1]. it\u0027s confusing we have both outside field and the inner field called `build`\n\nhttps://chromium-review.googlesource.com/c/infra/infra/+/4204936/2..3/go/src/infra/tricium/appengine/backend/driver_handlers.go#b249",
+      "range": {
+        "startLine": 75,
+        "startChar": 17,
+        "endLine": 75,
+        "endChar": 29
+      },
+      "revId": "fe613ede8df92643e68be0dddcc282d8e57c0afc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
