@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d799dc46_b948cfec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-02-02T22:32:42Z",
+      "side": 1,
+      "message": "Agree with what Matthew said here.\n\nSome additional points:\n1. you can probably just move the stainless_logs and testhaus_logs to the summary_html entry, that will solve the alignment issue. And the summary_html entry is already expanded by default, so those links won\u0027t be hidden from the users.\n2. Maybe also turn the artifact links in the artifacts entry to direct links as well. There\u0027s no reason users need to view the URL in a text file.\n\nAlso, in the long term, I think it\u0027s better to include the links in summary_html directly. And the recipe/result-adapters will be responsible of generating those links. So we don\u0027t need to have special logic in milo to handle those artifacts.\nIf the recipe/adapter doesn\u0027t know the address of the logs, we can define a \u003clink-artifact /\u003e tag similar to how \u003ctext-artifact /\u003e tag works.",
+      "parentUuid": "e1250998_a31dbdea",
+      "revId": "36aa42572728ab5eacb65fa32680d6edb67e5bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69e54f70_0b7ece58",
         "filename": "milo/ui/src/components/result_entry/link_artifact.ts",
         "patchSetId": 3
