@@ -22,6 +22,29 @@
       },
       "revId": "d214e474e20790bd2456a22e9696535937c22d3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fc17379_6661e734",
+        "filename": "analysis/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-02-03T00:28:45Z",
+      "side": 1,
+      "message": "Nits: approval",
+      "range": {
+        "startLine": 130,
+        "startChar": 11,
+        "endLine": 130,
+        "endChar": 19
+      },
+      "revId": "d214e474e20790bd2456a22e9696535937c22d3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
