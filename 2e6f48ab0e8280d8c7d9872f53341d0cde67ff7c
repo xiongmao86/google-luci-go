@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a33435b_e5dca639",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-03T00:05:22Z",
+      "side": 1,
+      "message": "Please don\u0027t add this; recall that out of the 100+ luci projects, only chromium will be using this. Spamming everyone else would not be great.",
+      "range": {
+        "startLine": 153,
+        "startChar": 3,
+        "endLine": 153,
+        "endChar": 97
+      },
+      "revId": "2e6f48ab0e8280d8c7d9872f53341d0cde67ff7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
