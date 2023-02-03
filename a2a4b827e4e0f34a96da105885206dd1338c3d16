@@ -22,6 +22,23 @@
       },
       "revId": "a2a4b827e4e0f34a96da105885206dd1338c3d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc61bb60_081abb68",
+        "filename": "milo/ui/src/components/result_entry/link_artifact.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-03T01:57:47Z",
+      "side": 1,
+      "message": "optional: do you want to handle and display any errors here?  could just change the link text on error to something like \"error loading stainless_logs link\"",
+      "revId": "a2a4b827e4e0f34a96da105885206dd1338c3d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
