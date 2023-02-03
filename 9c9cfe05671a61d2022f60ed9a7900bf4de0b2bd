@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a79ac1c_3060422b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-03T22:06:31Z",
+      "side": 1,
+      "message": "Is it linking to itself?..\n\nMilo builds are failing with \"too many levels of symbolic links\": https://ci.chromium.org/ui/p/infra-internal/builders/prod/luci-go-gae-tarballs-continuous/2067/overview",
+      "revId": "9c9cfe05671a61d2022f60ed9a7900bf4de0b2bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
