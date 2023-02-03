@@ -22,6 +22,30 @@
       },
       "revId": "2e6f48ab0e8280d8c7d9872f53341d0cde67ff7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b40fe05f_afc074cd",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-02-03T00:16:30Z",
+      "side": 1,
+      "message": "Gotcha, removed the print statement.",
+      "parentUuid": "8a33435b_e5dca639",
+      "range": {
+        "startLine": 153,
+        "startChar": 3,
+        "endLine": 153,
+        "endChar": 97
+      },
+      "revId": "2e6f48ab0e8280d8c7d9872f53341d0cde67ff7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
