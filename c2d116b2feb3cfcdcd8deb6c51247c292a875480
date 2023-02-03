@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c3cb8c6_b85ec705",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-03T00:11:09Z",
+      "side": 1,
+      "message": "low context lgtm.",
+      "revId": "c2d116b2feb3cfcdcd8deb6c51247c292a875480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eb1519b_10310dc6",
+        "filename": "common/proto/msgpackpb/luagen/examplepb/gen.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-03T00:11:09Z",
+      "side": 1,
+      "message": "nit: 2023, also apply to other new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "c2d116b2feb3cfcdcd8deb6c51247c292a875480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
