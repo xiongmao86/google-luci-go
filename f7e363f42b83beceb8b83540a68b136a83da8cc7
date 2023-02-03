@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad91e3b8_d0903491",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1090,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-03T22:47:22Z",
+      "side": 1,
+      "message": "nit: I think this is not needed.",
+      "range": {
+        "startLine": 1090,
+        "startChar": 39,
+        "endLine": 1090,
+        "endChar": 61
+      },
+      "revId": "f7e363f42b83beceb8b83540a68b136a83da8cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb8be86_e9557c68",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-03T22:47:22Z",
+      "side": 1,
+      "message": "I think it\u0027ll be safer to use getters for these 2 as well",
+      "range": {
+        "startLine": 1234,
+        "startChar": 100,
+        "endLine": 1234,
+        "endChar": 114
+      },
+      "revId": "f7e363f42b83beceb8b83540a68b136a83da8cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04cdb202_61b33c50",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-03T22:47:22Z",
+      "side": 1,
+      "message": "wrap the error with errors.Annotate. E.g. errors.Annocate(err, \"agent_binary_cipd_pkg\"). Same below.",
+      "range": {
+        "startLine": 1236,
+        "startChar": 9,
+        "endLine": 1236,
+        "endChar": 12
+      },
+      "revId": "f7e363f42b83beceb8b83540a68b136a83da8cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5075207a_7b18e89e",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 483,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-03T22:47:22Z",
+      "side": 1,
+      "message": "nit: trailing space.",
+      "range": {
+        "startLine": 483,
+        "startChar": 68,
+        "endLine": 483,
+        "endChar": 69
+      },
+      "revId": "f7e363f42b83beceb8b83540a68b136a83da8cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c71c7e_bf3af9d2",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-03T22:47:22Z",
+      "side": 1,
+      "message": "nit: backend",
+      "range": {
+        "startLine": 484,
+        "startChar": 29,
+        "endLine": 484,
+        "endChar": 36
+      },
+      "revId": "f7e363f42b83beceb8b83540a68b136a83da8cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e6ede3_6ed3f8b5",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-03T22:47:22Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this... Especially we\u0027ve changed Buildbucket to track the parent/child relattionship between builds, I think we need to rethink if parent_task_id is really needed at Buildbucket layer.\n\nCould you hold on adding this to backend task for now?",
+      "range": {
+        "startLine": 486,
+        "startChar": 11,
+        "endLine": 486,
+        "endChar": 25
+      },
+      "revId": "f7e363f42b83beceb8b83540a68b136a83da8cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
