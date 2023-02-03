@@ -137,6 +137,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3fc06e9_1dbd764f",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-03T00:21:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "eafed8d1_0902cf83",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 11
+      },
+      "revId": "2cd18b8ba278841ff2e5f6d296baee8f37ec919a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79ae4ed2_c1db9ff1",
