@@ -33,6 +33,24 @@
       "message": "could you elaborate the commit message a bit? what is this fixing, etc.",
       "revId": "5b9b83c4cbaf7a8ba405d898ebd4f19717133b33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae5549b8_1e37b8b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-03T22:00:39Z",
+      "side": 1,
+      "message": "Sure, I added a comment on what I did but basically, the symlink that was referenced originally:\n```\nmilo/frontend/appengine/static/common/third_party\n```\n\nwas changed in this CL: https://crrev.com/c/4219962\n\nand that folder now lives at:\n```\n/milo/frontend/static/common/third_party/\n```\n\nso I just changed the symlink.",
+      "parentUuid": "69d3a873_ae4b59ce",
+      "revId": "5b9b83c4cbaf7a8ba405d898ebd4f19717133b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
