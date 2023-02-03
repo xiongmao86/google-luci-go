@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4f949f9_d8b88838",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-02-03T00:45:08Z",
+      "side": 1,
+      "message": "1. I\u0027ve moved `stainless_logs` and `testhaus_logs` to the summary HTML entry, just after the `\u003cmilo-artifact-provider\u003e` element.\n2. I\u0027ve made the links in the `Artifacts` entry for Stainless and Testhaus logs to be direct links now also.\n\nScreenshot: https://screenshot.googleplex.com/4QXS4ZhARo3qrPY",
+      "parentUuid": "d799dc46_b948cfec",
+      "revId": "36aa42572728ab5eacb65fa32680d6edb67e5bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69e54f70_0b7ece58",
@@ -67,6 +85,24 @@
       "writtenOn": "2023-02-02T06:52:38Z",
       "side": 1,
       "message": "This shouldn\u0027t be displayed until the fetch is complete, if the user clicks it before it won\u0027t work.  \n\nCan you display a greyed out \"loading...\" or something?",
+      "revId": "36aa42572728ab5eacb65fa32680d6edb67e5bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1533fd_9d39017c",
+        "filename": "milo/ui/src/components/result_entry/link_artifact.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-02-03T00:45:08Z",
+      "side": 1,
+      "message": "Done - now has a greyed out \"Loading...\" span.",
+      "parentUuid": "69e54f70_0b7ece58",
       "revId": "36aa42572728ab5eacb65fa32680d6edb67e5bc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
