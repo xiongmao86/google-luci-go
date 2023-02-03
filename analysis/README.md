@@ -119,3 +119,13 @@ go test go.chromium.org/luci/analysis/...
 
 [Template for GAE Standard app]: https://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/examples/appengine/helloworld_standard/README.md
 
+## Production release
+
+1. Navigate to `data` directory under your main `infra` checkout.
+2. Navigate to directory `gae`.
+3. Pull the latest with `git rebase-update` or `git checkout main && git pull`.
+4. Create a new branch `git new-branch <NAME>` or `git -b <NAME>`.
+5. run `./scripts/promote.py luci-analysis --canary --stable --commit`.
+6. Upload the CL `git cl upload`.
+7. Request apporval from space: Foundation War Room.
+
