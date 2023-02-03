@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f28d1ff_a58b570d",
+        "filename": "milo/ui/src/components/result_entry/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-02-03T03:44:23Z",
+      "side": 1,
+      "message": "Done. The summary html entry has one `content` div, which has an inner div for the summary-html info-block.\n\nScreenshot: https://screenshot.googleplex.com/Xj6meWRsT7Hdfrq",
+      "parentUuid": "130beca6_aeddc641",
+      "range": {
+        "startLine": 198,
+        "startChar": 10,
+        "endLine": 207,
+        "endChar": 12
+      },
+      "revId": "a2a4b827e4e0f34a96da105885206dd1338c3d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc61bb60_081abb68",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-02-03T01:57:47Z",
       "side": 1,
       "message": "optional: do you want to handle and display any errors here?  could just change the link text on error to something like \"error loading stainless_logs link\"",
+      "revId": "a2a4b827e4e0f34a96da105885206dd1338c3d16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43017b02_e6ac5347",
+        "filename": "milo/ui/src/components/result_entry/link_artifact.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-02-03T03:44:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc61bb60_081abb68",
       "revId": "a2a4b827e4e0f34a96da105885206dd1338c3d16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

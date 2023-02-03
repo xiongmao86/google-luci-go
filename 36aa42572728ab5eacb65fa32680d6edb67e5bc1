@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b3234e3_7a524468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-02-03T03:44:23Z",
+      "side": 1,
+      "message": "I was looking at https://ci.chromium.org/ui/p/chromeos/builders/test_runner/test_runner/b8790966234785338705/overview\n\nFrom the `QueryTestVariants` response, the summary HTML doesn\u0027t seem valid: https://screenshot.googleplex.com/3FbYpFoRhMmMUhH\n\nSo I think it might be a bug in how the summary html is uploaded?",
+      "parentUuid": "b733c050_540cad0f",
+      "revId": "36aa42572728ab5eacb65fa32680d6edb67e5bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "69e54f70_0b7ece58",
         "filename": "milo/ui/src/components/result_entry/link_artifact.ts",
         "patchSetId": 3
