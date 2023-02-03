@@ -267,7 +267,7 @@ message UpdateBuildRequest {
 
 // A request message for ScheduleBuild RPC.
 //
-// Next ID: 22.
+// Next ID: 23.
 message ScheduleBuildRequest {
   // ** STRONGLY RECOMMENDED **.
   // A unique string id used for detecting duplicate requests.
@@ -423,6 +423,17 @@ message ScheduleBuildRequest {
   }
   // Swarming specific part of the build request.
   Swarming swarming = 15;
+
+  // TaskBackend specific part of the build request.
+  message TaskBackend {
+    // This is the same concept as the Swarming.parent_run_id above. 
+    // This is just the task abckend implementation, which will eventually
+    // replate the swarming implementation above.
+    string parent_run_id = 1;
+  }
+
+  // TaskBackend specific part of the build request.
+  TaskBackend task_backend = 22;
 
   // Maximum build pending time.
   //

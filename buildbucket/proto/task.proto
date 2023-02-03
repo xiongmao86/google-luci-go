@@ -47,6 +47,12 @@ message Task {
   //
   // This is limited to 10KB (binary PB + gzip(5))
   google.protobuf.Struct details = 6;
+
+  // Parent Task run ID of the process requesting this task. This is to tell
+  // the server about reentrancy: when a task creates children tasks, so
+  // that the tree of tasks can be presented in the UI; the parent task will list
+  // all the children tasks that were triggered.
+  TaskID parent_task_id = 7;
 }
 
 // A unique identifier for tasks.

@@ -3354,6 +3354,63 @@ func TestScheduleBuild(t *testing.T) {
 		})
 	})
 
+	Convey("buildFromScheduleRequest", t, func() {
+		ctx := memory.Use(context.Background())
+		Convey("backend is enabled", func() {
+			s := &pb.SettingsCfg{
+				Backends: []*pb.BackendSetting{
+					{
+						Target:   "swarming://chromium-swarm",
+						Hostname: "chromium-swarm.appspot.com",
+					},
+				},
+				Cipd: &pb.CipdSettings{
+					Server: "cipd_server",
+				},
+				Swarming: &pb.SwarmingSettings{
+					BbagentPackage: &pb.SwarmingSettings_Package{
+						PackageName: "cipd_pkg/${platform}",
+						Version:     "cipd_vers",
+					},
+				},
+			}
+			bldrCfg := &pb.BuilderConfig{
+				ServiceAccount: "account",
+				Backend: &pb.BuilderConfig_Backend{
+					Target: "swarming://chromium-swarm",
+				},
+			}
+			req := &pb.ScheduleBuildRequest{
+				Builder: &pb.BuilderID{
+					Bucket:  "bucket",
+					Builder: "builder",
+					Project: "project",
+				},
+				RequestId:   "request_id",
+				TaskBackend: &pb.ScheduleBuildRequest_TaskBackend{ParentRunId: "one"},
+			}
+
+			buildResult := buildFromScheduleRequest(ctx, req, nil, "", bldrCfg, s)
+			expectedBackendConfig := &structpb.Struct{}
+			expectedBackendConfig.Fields = make(map[string]*structpb.Value)
+			expectedBackendConfig.Fields["priority"] = &structpb.Value{Kind: &structpb.Value_NumberValue{NumberValue: 30}}
+			expectedBackendConfig.Fields["service_account"] = &structpb.Value{Kind: &structpb.Value_StringValue{StringValue: "account"}}
+			expectedBackendConfig.Fields["parent_run_id"] = &structpb.Value{Kind: &structpb.Value_StringValue{StringValue: "one"}}
+			expectedBackendConfig.Fields["agent_binary_cipd_pkg"] = &structpb.Value{Kind: &structpb.Value_StringValue{StringValue: "cipd_pkg/${platform}"}}
+			expectedBackendConfig.Fields["agent_binary_cipd_vers"] = &structpb.Value{Kind: &structpb.Value_StringValue{StringValue: "cipd_vers"}}
+			expectedBackendConfig.Fields["agent_binary_cipd_server"] = &structpb.Value{Kind: &structpb.Value_StringValue{StringValue: "cipd_server"}}
+
+			So(buildResult.Infra.Backend, ShouldResembleProto, &pb.BuildInfra_Backend{
+				Config: expectedBackendConfig,
+				Task: &pb.Task{
+					Id: &pb.TaskID{
+						Target: "swarming://chromium-swarm",
+					},
+				},
+			})
+		})
+	})
+
 	Convey("setInfra", t, func() {
 		ctx := mathrand.Set(memory.Use(context.Background()), rand.New(rand.NewSource(1)))
 		ctx = metrics.WithServiceInfo(ctx, "svc", "job", "ins")
@@ -3455,33 +3512,29 @@ func TestScheduleBuild(t *testing.T) {
 					},
 				},
 			}
-
 			bldrCfg := &pb.BuilderConfig{
+				ServiceAccount: "account",
 				Backend: &pb.BuilderConfig_Backend{
 					Target: "swarming://chromium-swarm",
 				},
 			}
+			req := &pb.ScheduleBuildRequest{TaskBackend: &pb.ScheduleBuildRequest_TaskBackend{ParentRunId: "one"}}
 
-			setInfra(ctx, nil, bldrCfg, b, s)
-			So(b.Infra, ShouldResembleProto, &pb.BuildInfra{
-				Backend: &pb.BuildInfra_Backend{
-					Task: &pb.Task{
-						Id: &pb.TaskID{
-							Target: "swarming://chromium-swarm",
-						},
+			setInfra(ctx, req, bldrCfg, b, s)
+
+			expectedBackendConfig := &structpb.Struct{}
+			expectedBackendConfig.Fields = make(map[string]*structpb.Value)
+			expectedBackendConfig.Fields["priority"] = &structpb.Value{Kind: &structpb.Value_NumberValue{NumberValue: 30}}
+			expectedBackendConfig.Fields["service_account"] = &structpb.Value{Kind: &structpb.Value_StringValue{StringValue: "account"}}
+			expectedBackendConfig.Fields["parent_run_id"] = &structpb.Value{Kind: &structpb.Value_StringValue{StringValue: "one"}}
+
+			So(b.Infra.Backend, ShouldResembleProto, &pb.BuildInfra_Backend{
+				Config: expectedBackendConfig,
+				Task: &pb.Task{
+					Id: &pb.TaskID{
+						Target: "swarming://chromium-swarm",
 					},
 				},
-				Bbagent: &pb.BuildInfra_BBAgent{
-					CacheDir:    "cache",
-					PayloadPath: "kitchen-checkout",
-				},
-				Buildbucket: &pb.BuildInfra_Buildbucket{
-					Hostname: "app.appspot.com",
-				},
-				Logdog: &pb.BuildInfra_LogDog{
-					Project: "project",
-				},
-				Resultdb: &pb.BuildInfra_ResultDB{},
 			})
 		})
 

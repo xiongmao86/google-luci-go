@@ -817,24 +817,51 @@ func setInfra(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.Builder
 		}
 	}
 
+	// constructing common TaskBackend/Swarming task fields
+	priority := int32(cfg.GetPriority())
+	if priority == 0 {
+		priority = 30
+	}
+	if req.GetPriority() > 0 {
+		priority = req.Priority
+	}
+	taskServiceAccount := cfg.GetServiceAccount()
+
 	// Need to configure build.Infra for a backend or swarming.
 	if cfg.GetBackend() != nil {
 		build.Infra.Backend = &pb.BuildInfra_Backend{
+			Config: &structpb.Struct{},
 			Task: &pb.Task{
 				Id: &pb.TaskID{
 					Target: cfg.GetBackend().GetTarget(),
 				},
 			},
 		}
+
+		var err error
+		// adding fields to Backend.Config
+		build.Infra.Backend.Config.Fields = make(map[string]*structpb.Value)
+		build.Infra.Backend.Config.Fields["priority"], err = structpb.NewValue(priority)
+		if err != nil {
+			logging.Warningf(ctx, errors.Annotate(err, "error setting priority on backend config").Err().Error())
+		}
+		build.Infra.Backend.Config.Fields["service_account"], err = structpb.NewValue(taskServiceAccount)
+		if err != nil {
+			logging.Warningf(ctx, errors.Annotate(err, "error setting service_account on backend config").Err().Error())
+		}
+		// adding parent_run_id field to Backend.Config
+		if req.GetTaskBackend().GetParentRunId() != "" {
+			build.Infra.Backend.Config.Fields["parent_run_id"], err = structpb.NewValue(req.TaskBackend.ParentRunId)
+			if err != nil {
+				logging.Warningf(ctx, errors.Annotate(err, "error setting parent_run_id on backend config").Err().Error())
+			}
+		}
 	} else {
 		build.Infra.Swarming = &pb.BuildInfra_Swarming{
 			Hostname:           cfg.GetSwarmingHost(),
 			ParentRunId:        req.GetSwarming().GetParentRunId(),
-			Priority:           int32(cfg.GetPriority()),
-			TaskServiceAccount: cfg.GetServiceAccount(),
-		}
-		if build.Infra.Swarming.Priority == 0 {
-			build.Infra.Swarming.Priority = 30
+			Priority:           priority,
+			TaskServiceAccount: taskServiceAccount,
 		}
 		globalCaches := globalCfg.GetSwarming().GetGlobalCaches()
 		taskCaches := make([]*pb.BuildInfra_Swarming_CacheEntry, len(cfg.GetCaches()), len(cfg.GetCaches())+len(globalCaches))
@@ -867,9 +894,6 @@ func setInfra(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.Builder
 		})
 		build.Infra.Swarming.Caches = taskCaches
 
-		if req.GetPriority() > 0 {
-			build.Infra.Swarming.Priority = req.Priority
-		}
 		setDimensions(req, cfg, build)
 	}
 }
@@ -1060,6 +1084,11 @@ func buildFromScheduleRequest(ctx context.Context, req *pb.ScheduleBuildRequest,
 		// The current ScheduleBuild doesn't need this info. Swallow it to not interrupt the normal workflow.
 		logging.Warningf(ctx, "Failed to set build.Infra.Buildbucket.Agent for build %d: %s", b.Id, err)
 	}
+	// Sets the Backend.Config CIPD agent related fields only for swarming task backends
+	if b.Infra.Backend != nil && strings.Contains(b.Infra.Backend.Task.Id.Target, "swarming") {
+		err := setInfraBackendConfigAgent(b) // Requires setInfra, setInfraAgent
+		logging.Warningf(ctx, "Failed to set CIPD related fields inbuild.Infra.Backend.Config for build %d: %s", b.Id, err)
+	}
 	return
 }
 
@@ -1196,6 +1225,23 @@ func setInfraAgentSource(build *pb.Build, globalCfg *pb.SettingsCfg, experiments
 				Server:  cipdHost,
 			},
 		},
+	}
+	return nil
+}
+
+func setInfraBackendConfigAgent(b *pb.Build) error {
+	var err error
+	b.Infra.Backend.Config.Fields["agent_binary_cipd_pkg"], err = structpb.NewValue(b.Infra.Buildbucket.Agent.Source.GetCipd().Package)
+	if err != nil {
+		return err
+	}
+	b.Infra.Backend.Config.Fields["agent_binary_cipd_vers"], err = structpb.NewValue(b.Infra.Buildbucket.Agent.Source.GetCipd().Version)
+	if err != nil {
+		return err
+	}
+	b.Infra.Backend.Config.Fields["agent_binary_cipd_server"], err = structpb.NewValue(b.Infra.Buildbucket.Agent.Source.GetCipd().Server)
+	if err != nil {
+		return err
 	}
 	return nil
 }
