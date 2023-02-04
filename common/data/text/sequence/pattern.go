@@ -16,14 +16,14 @@
 //
 // The primary way to use this package is by first making a Pattern:
 //
-//	pat := NewPattern("^", "/(cat|bear)/", "...", "hello")
+//   pat := NewPattern("^", "/(cat|bear)/", "...", "hello")
 //
 // Then you can use `pat` to match sequences of strings like:
 //
-//	pat.In("cat", "says", "hello", "friend") // true
-//	pat.In("bear", "hello")                  // true
-//	pat.In("dog", "hello")                   // false
-//	pat.In("extra", "cat", "hello")          // false
+//   pat.In("cat", "says", "hello", "friend") // true
+//   pat.In("bear", "hello")                  // true
+//   pat.In("dog", "hello")                   // false
+//   pat.In("extra", "cat", "hello")          // false
 //
 // See NewPattern for the types of tokens supported.
 //
@@ -47,13 +47,13 @@ type Pattern []Matcher
 // NewPattern returns a Pattern from a series of tokens.
 //
 // Tokens can be:
-//   - "/a regex/" - A regular expression surrounded by slashes.
-//   - "..." - An Ellipsis which matches any number of sequence entries.
-//   - "^" at index 0 - Zero-width matches at the beginning of the sequence.
-//   - "$" at index -1 - Zero-width matches at the end of the sequence.
-//   - "=string" - Literally match anything after the "=". Allows escaping
+//   * "/a regex/" - A regular expression surrounded by slashes.
+//   * "..." - An Ellipsis which matches any number of sequence entries.
+//   * "^" at index 0 - Zero-width matches at the beginning of the sequence.
+//   * "$" at index -1 - Zero-width matches at the end of the sequence.
+//   * "=string" - Literally match anything after the "=". Allows escaping
 //     special strings, e.g. "=/regex/", "=...", "=^", "=$", "==something".
-//   - "any other string" - Literally match without escaping.
+//   * "any other string" - Literally match without escaping.
 func NewPattern(patternTokens ...string) (Pattern, error) {
 	if len(patternTokens) == 0 {
 		return nil, nil
@@ -92,6 +92,9 @@ func NewPattern(patternTokens ...string) (Pattern, error) {
 			prevEllipsis = true
 		} else {
 			prevEllipsis = false
+		}
+		if ret[i] == Edge && (i > 0 && i < len(patternTokens)-1) {
+			return nil, errors.Reason("cannot have Edge in the middle of a Pattern (i=%d)", i).Err()
 		}
 	}
 

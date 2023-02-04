@@ -27,17 +27,17 @@ import "go.chromium.org/luci/common/errors"
 //
 // Examples:
 //
-//	// true
-//	NewPattern("foo").In("foo", "bar", "baz")
-//	NewPattern("/a/").In("foo", "bar", "baz")
-//	NewPattern("foo", "bar").In("foo", "bar", "baz")
-//	NewPattern("/o$/", "bar", "/^b/").In("foo", "bar", "baz")
-//	NewPattern("foo", "...", "bar").In("foo", "a", "b", "bar")
-//	NewPattern("foo", "...", "bar").In("foo", "bar")
-//	NewPattern("^", "bar", "baz").In("bar", "baz", "foo")
+//   // true
+//   NewPattern("foo").In("foo", "bar", "baz")
+//   NewPattern("/a/").In("foo", "bar", "baz")
+//   NewPattern("foo", "bar").In("foo", "bar", "baz")
+//   NewPattern("/o$/", "bar", "/^b/").In("foo", "bar", "baz")
+//   NewPattern("foo", "...", "bar").In("foo", "a", "b", "bar")
+//   NewPattern("foo", "...", "bar").In("foo", "bar")
+//   NewPattern("^", "bar", "baz").In("bar", "baz", "foo")
 //
-//	// false
-//	NewPattern("^", "bar", "baz").In("foo", "bar", "baz")
+//   // false
+//   NewPattern("^", "bar", "baz").In("foo", "bar", "baz")
 func (p Pattern) In(seq ...string) bool {
 	if len(p) == 0 {
 		return true
@@ -95,7 +95,7 @@ func (p Pattern) In(seq ...string) bool {
 				// If this is Ellipsis we consume it, and try matching the rest of the
 				// matchers against the rest of the sequence at every offset.
 				if matcher == Ellipsis {
-					for startIdx := seqOffset + numMatched; startIdx < len(seq)-minSlots[matcherIdx+1]; startIdx++ {
+					for startIdx := seqOffset + numMatched; startIdx < len(seq); startIdx++ {
 						if cachedMatchesSeq(matcherIdx+1, startIdx) {
 							return true
 						}
