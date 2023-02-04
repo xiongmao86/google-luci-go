@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91b2ba5_18913ece",
+        "filename": "common/data/text/sequence/in.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-04T01:57:08Z",
+      "side": 1,
+      "message": "yep! no need to start at those extra indices.",
+      "parentUuid": "f4e69456_991b6a1b",
+      "range": {
+        "startLine": 98,
+        "startChar": 56,
+        "endLine": 98,
+        "endChar": 64
+      },
+      "revId": "f1b73b01e4a0bcc14da7e46c8a745361d0f56fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e76bed39_f66e51ae",
@@ -37,6 +61,30 @@
       "writtenOn": "2022-08-08T20:04:58Z",
       "side": 1,
       "message": "Is this redundant given the the checks you have in L77 and L81?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 60
+      },
+      "revId": "f1b73b01e4a0bcc14da7e46c8a745361d0f56fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1409652c_37edd13b",
+        "filename": "common/data/text/sequence/pattern.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-04T01:57:08Z",
+      "side": 1,
+      "message": "yes; I believe this became obsolete when I differentiated the \u0027start\u0027 and \u0027end\u0027 patterns; it used to be that NewPattern took `...interface{}` and so users were expected to explicitly pass Edge... but this was awkward to use in testing scenarios so I gave them string token identities and made the function take `...string` but didn\u0027t clean this up.",
+      "parentUuid": "e76bed39_f66e51ae",
       "range": {
         "startLine": 96,
         "startChar": 0,
