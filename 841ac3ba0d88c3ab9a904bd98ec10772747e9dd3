@@ -16,6 +16,24 @@
       "message": "cr-1?",
       "revId": "841ac3ba0d88c3ab9a904bd98ec10772747e9dd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18682d86_b3249df8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-04T00:48:16Z",
+      "side": 1,
+      "message": "That is leftover from when this was a test that checked that concatenation succeeded (which it does not).\n\nI changed the test to a test that concatenation *fails*, mostly for \"deep\" documentation purposes (i.e. documentation for people digging around this code trying to improve it in the future).\n\nI think padding being related to concatenation is a common misconception. At least I think it\u0027s a misconception. I\u0027m not sure what to believe about encodings anymore.",
+      "parentUuid": "92a215be_84107dd9",
+      "revId": "841ac3ba0d88c3ab9a904bd98ec10772747e9dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
