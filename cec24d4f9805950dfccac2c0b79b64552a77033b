@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf7fb561_e7df5de2",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-06T19:19:38Z",
+      "side": 1,
+      "message": "nit: inline.  Same for L851.",
+      "range": {
+        "startLine": 848,
+        "startChar": 3,
+        "endLine": 849,
+        "endChar": 64
+      },
+      "revId": "cec24d4f9805950dfccac2c0b79b64552a77033b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de2a0a70_6a43116a",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-06T19:19:38Z",
+      "side": 1,
+      "message": "move this up to L826, so you could also remove L847~L849",
+      "range": {
+        "startLine": 864,
+        "startChar": 0,
+        "endLine": 867,
+        "endChar": 3
+      },
+      "revId": "cec24d4f9805950dfccac2c0b79b64552a77033b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baaa5777_34fbb4af",
+        "filename": "buildbucket/proto/task.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-06T19:19:38Z",
+      "side": 1,
+      "message": "Remove this as well?",
+      "revId": "cec24d4f9805950dfccac2c0b79b64552a77033b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
