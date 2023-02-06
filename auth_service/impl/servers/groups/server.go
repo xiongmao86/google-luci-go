@@ -68,7 +68,7 @@ func (*Server) GetGroup(ctx context.Context, request *rpcpb.GetGroupRequest) (*r
 // CreateGroup implements the corresponding RPC method.
 func (*Server) CreateGroup(ctx context.Context, request *rpcpb.CreateGroupRequest) (*rpcpb.AuthGroup, error) {
 	group := model.AuthGroupFromProto(ctx, request.GetGroup())
-	switch createdGroup, err := model.CreateAuthGroup(ctx, group); {
+	switch createdGroup, err := model.CreateAuthGroup(ctx, group, false); {
 	case err == nil:
 		return createdGroup.ToProto(true), nil
 	case errors.Is(err, model.ErrAlreadyExists):
