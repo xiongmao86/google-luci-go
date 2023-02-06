@@ -22,6 +22,30 @@
       },
       "revId": "a579fea2bfd8490773113a1a701ce971f3fdc227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32c4d269_2bf90e21",
+        "filename": "cv/internal/gerrit/timeout.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-06T22:27:08Z",
+      "side": 1,
+      "message": "I think it helps to prevent one bad request slows down the submission. Rather than waiting for Gerrit reports back error 8 minutes later and retry, CV can retry much earlier because all requests should finish within 2 minutes. But that assumption is no longer true for kernel repo unfortunatley.",
+      "parentUuid": "dd8e152d_bd6abde2",
+      "range": {
+        "startLine": 98,
+        "startChar": 39,
+        "endLine": 98,
+        "endChar": 52
+      },
+      "revId": "a579fea2bfd8490773113a1a701ce971f3fdc227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
