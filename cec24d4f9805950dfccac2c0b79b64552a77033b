@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59603582_01112cd8",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-06T20:07:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf7fb561_e7df5de2",
+      "range": {
+        "startLine": 848,
+        "startChar": 3,
+        "endLine": 849,
+        "endChar": 64
+      },
+      "revId": "cec24d4f9805950dfccac2c0b79b64552a77033b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de2a0a70_6a43116a",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d02017_acb2c18e",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-06T20:07:09Z",
+      "side": 1,
+      "message": "had this originally, but then it broke the logic of \"use req.priority over backend.config_json[\"priority\"]\". I updated the code to reflect the proper logic.",
+      "parentUuid": "de2a0a70_6a43116a",
+      "range": {
+        "startLine": 864,
+        "startChar": 0,
+        "endLine": 867,
+        "endChar": 3
+      },
+      "revId": "cec24d4f9805950dfccac2c0b79b64552a77033b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "baaa5777_34fbb4af",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-02-06T19:19:38Z",
       "side": 1,
       "message": "Remove this as well?",
+      "revId": "cec24d4f9805950dfccac2c0b79b64552a77033b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c162a7ad_c605908b",
+        "filename": "buildbucket/proto/task.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-06T20:07:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "baaa5777_34fbb4af",
       "revId": "cec24d4f9805950dfccac2c0b79b64552a77033b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
