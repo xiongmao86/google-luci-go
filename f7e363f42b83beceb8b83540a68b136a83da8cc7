@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38d348a6_1bc8f6a6",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-06T18:47:36Z",
+      "side": 1,
+      "message": "So I updated the code to reflect how the builder is setup (https://crsrc.org/i/infra/config/dev.star;l\u003d333-386):\n\n1. service_account is taken from BuilderConfig if one from BuilderConfig.Backend.config_json is not provided.\n2. Priority value has the following logic:\n  1. if the request has a specified priority value, we use that one.\n  2. else if `BuilderConfig.Backend.config_json` has a priority value, we use that one.\n  3. else if `BuilderConfig.Priority` has a value, use that\n  4. else, use 30. \n3. `bot_ping_tolerance` and `wait_for_capacity` both come from `BuilderConfig.Backend.config_json`\n4. `parent_run_id` was taken out based on comments.",
+      "parentUuid": "00e21172_5fea76e4",
+      "range": {
+        "startLine": 833,
+        "startChar": 11,
+        "endLine": 833,
+        "endChar": 29
+      },
+      "revId": "f7e363f42b83beceb8b83540a68b136a83da8cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7f1bd711_1a7864e3",
         "filename": "buildbucket/appengine/rpc/schedule_build.go",
         "patchSetId": 2
