@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff07af4a_c08c045c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-06T22:57:55Z",
+      "side": 1,
+      "message": "lgtm w/ nit",
+      "revId": "77f6c2d51ed662189aefdcf098797b863bc21665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "749ae9e8_e4d0d835",
+        "filename": "luciexe/build/state.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-06T22:57:55Z",
+      "side": 1,
+      "message": "nit: by convention I like to put mutexes over what they apply to: in this case I would put this up on line 52 since it\u0027s immutable and doesn\u0027t need a lock.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "77f6c2d51ed662189aefdcf098797b863bc21665",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
