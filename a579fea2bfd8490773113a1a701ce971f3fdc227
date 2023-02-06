@@ -69,6 +69,30 @@
       },
       "revId": "a579fea2bfd8490773113a1a701ce971f3fdc227",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab97f34a_7e7139e6",
+        "filename": "cv/internal/gerrit/timeout.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-06T22:32:36Z",
+      "side": 1,
+      "message": "acked.",
+      "parentUuid": "32c4d269_2bf90e21",
+      "range": {
+        "startLine": 98,
+        "startChar": 39,
+        "endLine": 98,
+        "endChar": 52
+      },
+      "revId": "a579fea2bfd8490773113a1a701ce971f3fdc227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
