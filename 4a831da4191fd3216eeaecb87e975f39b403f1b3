@@ -45,6 +45,30 @@
       },
       "revId": "4a831da4191fd3216eeaecb87e975f39b403f1b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "022226da_1faf3f11",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-06T20:22:56Z",
+      "side": 1,
+      "message": "oh yes. I wrote out a logic matrix just to figure out the logic for when to use priority or not, and only used \u0026\u0026 conditions, but forgot you can inverse and covert to an || 😁\n\nchanged.",
+      "parentUuid": "4f469875_fd2cd54f",
+      "range": {
+        "startLine": 847,
+        "startChar": 0,
+        "endLine": 855,
+        "endChar": 3
+      },
+      "revId": "4a831da4191fd3216eeaecb87e975f39b403f1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
