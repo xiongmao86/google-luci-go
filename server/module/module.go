@@ -65,10 +65,16 @@ type Module interface {
 // HostOptions are options the server was started with.
 //
 // It is a subset of global server.Options that modules are allowed to use to
-// tweak their behavior.
+// tweak their behavior, if necessary.
+//
+// Fields GAE and CloudRun exist to allow modules to recognize they run in these
+// specific Cloud environments in case modules explicitly depends on features
+// provided by these environment. For example, on GAE (and only there!) headers
+// `X-Appengine-*` can be trusted and some modules take advantage of that.
 type HostOptions struct {
 	Prod         bool   // set when running in production (not on a dev workstation)
 	GAE          bool   // set when running on Appengine, implies Prod
+	CloudRun     bool   // set when running on Cloud Run, implies Prod
 	CloudProject string // name of hosting Google Cloud Project if running in GCP
 	CloudRegion  string // name of a hosting region (e.g. 'us-central1') if known
 }
