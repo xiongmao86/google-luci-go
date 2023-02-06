@@ -672,10 +672,16 @@ func findGroupDependencyCycle(ctx context.Context, group *AuthGroup) ([]string, 
 // CreateAuthGroup creates a new AuthGroup and writes it to the datastore.
 // Only the following fields will be read from the input:
 // ID, Description, Owners, Members, Globs, Nested.
-func CreateAuthGroup(ctx context.Context, group *AuthGroup) (*AuthGroup, error) {
-	// Check the supplied group name is valid, and not an external group.
-	if !isValidAuthGroupName(group.ID) || isExternalAuthGroupName(group.ID) {
-		return nil, ErrInvalidName
+func CreateAuthGroup(ctx context.Context, group *AuthGroup, external bool) (*AuthGroup, error) {
+	if external {
+		if !isExternalAuthGroupName(group.ID) {
+			return nil, ErrInvalidName
+		}
+	} else {
+		// Check the supplied group name is valid, and not an external group.
+		if !isValidAuthGroupName(group.ID) || isExternalAuthGroupName(group.ID) {
+			return nil, ErrInvalidName
+		}
 	}
 
 	// Check that the supplied members and globs are well-formed.
@@ -730,6 +736,7 @@ func CreateAuthGroup(ctx context.Context, group *AuthGroup) (*AuthGroup, error) 
 		// version, and triggers replication.
 		return commitEntity(newGroup, createdTS, creator, false)
 	})
+
 	if err != nil {
 		return nil, err
 	}

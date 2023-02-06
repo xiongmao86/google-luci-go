@@ -22,13 +22,18 @@ import (
 	"testing"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/auth_service/impl/info"
 	"go.chromium.org/luci/auth_service/testsupport"
+	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
+	"go.chromium.org/luci/server/tq"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/clock/testclock"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
@@ -172,6 +177,9 @@ func TestIngestTarball(t *testing.T) {
 	ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
 		Identity: "user:test-push-cron@system.example.com",
 	})
+	ctx = clock.Set(ctx, testclock.New(testCreatedTS))
+	ctx = info.SetImageVersion(ctx, "test-version")
+	ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
 
 	cfg := testGroupImporterConfig()
 
@@ -204,6 +212,10 @@ func TestIngestTarball(t *testing.T) {
 			So(err, ShouldErrLike, datastore.ErrNoSuchEntity)
 		})
 		Convey("happy", func() {
+			g := makeAuthGroup(ctx, "administrators")
+			g.AuthVersionedEntityMixin = testAuthVersionedEntityMixin()
+			CreateAuthGroup(ctx, g, false)
+			So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 			groups, err := IngestTarball(ctx, "test_groups.tar.gz", bytes.NewReader(bundle))
 			So(err, ShouldBeNil)
 			aIdent, _ := identity.MakeIdentity("user:a@example.com")
@@ -224,6 +236,61 @@ func TestIngestTarball(t *testing.T) {
 					},
 				},
 			})
+		})
+	})
+}
+
+func TestImportBundles(t *testing.T) {
+	t.Parallel()
+	ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
+		Identity: "user:test-push-cron@system.example.com",
+	})
+	ctx = clock.Set(ctx, testclock.New(testCreatedTS))
+	ctx = info.SetImageVersion(ctx, "test-version")
+	ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
+
+	aIdent, _ := identity.MakeIdentity("user:a@example.com")
+
+	bundles := map[string]GroupBundle{
+		"sys": {
+			"sys/group-a": {
+				aIdent,
+			},
+			"sys/group-b": {
+				aIdent,
+			},
+			"sys/group-c": {
+				aIdent,
+			},
+		},
+	}
+
+	Convey("Testing importBundles", t, func() {
+		g := makeAuthGroup(ctx, "administrators")
+		g.AuthVersionedEntityMixin = testAuthVersionedEntityMixin()
+		CreateAuthGroup(ctx, g, false)
+		So(taskScheduler.Tasks(), ShouldHaveLength, 2)
+
+		sGroupA := makeAuthGroup(ctx, "sys/group-a")
+		sGroupA.Members = []string{string(aIdent)}
+		sGroupA.AuthVersionedEntityMixin = testAuthVersionedEntityMixin()
+		sGroupB := makeAuthGroup(ctx, "sys/group-b")
+		sGroupB.Members = []string{string(aIdent)}
+		sGroupB.AuthVersionedEntityMixin = testAuthVersionedEntityMixin()
+		sGroupC := makeAuthGroup(ctx, "sys/group-c")
+		sGroupC.Members = []string{string(aIdent)}
+		sGroupC.AuthVersionedEntityMixin = testAuthVersionedEntityMixin()
+
+		Convey("happy", func() {
+			So(importBundles(ctx, bundles), ShouldBeNil)
+			groups, err := GetAllAuthGroups(ctx)
+			So(err, ShouldBeNil)
+			So(groups, ShouldResemble, []*AuthGroup{
+				sGroupA,
+				sGroupB,
+				sGroupC,
+			})
+
 		})
 	})
 }
