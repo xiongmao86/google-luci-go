@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9959b18a_dc062729",
+        "filename": "appengine/gaeauth/server/oauth_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-06T23:25:33Z",
+      "side": 1,
+      "message": "Why not both? Renamed to FakeRequestMetadata :) (after all it is an auth.RequestMetadata that is fake).\n\nNewXXX is still needed to initialize maps.",
+      "parentUuid": "8bd5002b_0b5098c7",
+      "range": {
+        "startLine": 35,
+        "startChar": 18,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "b9efe2cae2a97816e3e088349dc622b8c48fc212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2b6c7eb_cf76f21a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-04T00:47:30Z",
       "side": 1,
       "message": "does this need to/should this handle multi-value headers?",
+      "range": {
+        "startLine": 40,
+        "startChar": 22,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "b9efe2cae2a97816e3e088349dc622b8c48fc212",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5215b706_69f05c4d",
+        "filename": "server/auth/authtest/request.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-06T23:25:33Z",
+      "side": 1,
+      "message": "As documented in RequestMetadata interface, it returns only first header value.\n\n99% of existing code checks only the first value and completely ignores other values. That\u0027s the reason I made RequestMetadata interface like this. Adding check for multiple headers will have to be a separate refactoring (which potentially changes the observed behavior).",
+      "parentUuid": "e2b6c7eb_cf76f21a",
       "range": {
         "startLine": 40,
         "startChar": 22,
