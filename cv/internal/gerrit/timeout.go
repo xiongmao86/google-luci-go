@@ -40,12 +40,14 @@ func (t timeLimitedFactory) MakeClient(ctx context.Context, gerritHost string, l
 		return nil, err
 	}
 	return timeLimitedClient{
-		actual: c,
+		actual:      c,
+		luciProject: luciProject,
 	}, nil
 }
 
 type timeLimitedClient struct {
-	actual Client
+	actual      Client
+	luciProject string
 }
 
 func (t timeLimitedClient) ListChanges(ctx context.Context, in *gerritpb.ListChangesRequest, opts ...grpc.CallOption) (*gerritpb.ListChangesResponse, error) {
@@ -79,11 +81,20 @@ func (t timeLimitedClient) SetReview(ctx context.Context, in *gerritpb.SetReview
 }
 
 func (t timeLimitedClient) SubmitRevision(ctx context.Context, in *gerritpb.SubmitRevisionRequest, opts ...grpc.CallOption) (*gerritpb.SubmitInfo, error) {
-	// 2 minute is based on single-CL submission.
-	// If CV starts using SubmitRevision to submit 2+ CLs in a stack
-	// (a.k.a. "Submit including parents" in Gerrit),
-	// this may need to be revisited.
-	ctx, cancel := clock.WithTimeout(ctx, 2*time.Minute)
-	defer cancel()
+	// TODO(b/267966142): Find a less hacky way to set the timeout for CLs
+	// that are known to slow to land.
+	if t.isKernelRepo(in.GetProject()) {
+		// 2 minute is based on single-CL submission.
+		// If CV starts using SubmitRevision to submit 2+ CLs in a stack
+		// (a.k.a. "Submit including parents" in Gerrit),
+		// this may need to be revisited.
+		var cancel context.CancelFunc
+		ctx, cancel = clock.WithTimeout(ctx, 2*time.Minute)
+		defer cancel()
+	}
 	return t.actual.SubmitRevision(ctx, in, opts...)
+}
+
+func (t timeLimitedClient) isKernelRepo(repo string) bool {
+	return t.luciProject == "chromeos" && repo == "chromiumos/third_party/kernel"
 }
