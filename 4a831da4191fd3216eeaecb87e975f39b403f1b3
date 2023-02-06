@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ece74038_894b2c2f",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-06T20:32:16Z",
+      "side": 1,
+      "message": "So none of these functions return errors (which is interesting to me, because you\u0027re right they should return errors.)\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/schedule_build.go;l\u003d1052-1061\n\nI think that logging it for now and creating a polish day bug to refactor these functions to return errors might be a better option.\n\nIt would be a smallish refactor to return the error. Thoughts?",
+      "parentUuid": "91f4c79f_33af563c",
+      "range": {
+        "startLine": 836,
+        "startChar": 0,
+        "endLine": 838,
+        "endChar": 3
+      },
+      "revId": "4a831da4191fd3216eeaecb87e975f39b403f1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f469875_fd2cd54f",
         "filename": "buildbucket/appengine/rpc/schedule_build.go",
         "patchSetId": 6
