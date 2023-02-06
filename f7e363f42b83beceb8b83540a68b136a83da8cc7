@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a961526_86cba4de",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 844,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-06T20:08:27Z",
+      "side": 1,
+      "message": "I ended up just using `config.Fields[\"priority\"] \u003d structpb.NewNumberValue(float64(priority))`!",
+      "parentUuid": "802634b6_32d16ef5",
+      "range": {
+        "startLine": 844,
+        "startChar": 55,
+        "endLine": 844,
+        "endChar": 72
+      },
+      "revId": "f7e363f42b83beceb8b83540a68b136a83da8cc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31684843_b8a2eddb",
