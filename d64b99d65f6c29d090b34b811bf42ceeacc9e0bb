@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d79952_05be9a46",
+        "filename": "luciexe/build/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-06T22:25:02Z",
+      "side": 1,
+      "message": "we need to clone this to `inputBuildPb` when the State is created: currently this is the live build, steps, logs, everything. The `inputBuildPb` can be an immutable copy which we can clone without locking (it will also be much smaller to clone because it won\u0027t have steps, etc.)",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 8
+      },
+      "revId": "d64b99d65f6c29d090b34b811bf42ceeacc9e0bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
