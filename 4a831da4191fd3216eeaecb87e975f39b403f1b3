@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "91f4c79f_33af563c",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-06T20:18:11Z",
+      "side": 1,
+      "message": "The error should be returned.\n(FYI, It\u0027s a very unlikely the unmarshaling has errors since ConfigJson should have already been validated in our config validation logic path. But it\u0027s good we should handle the error anyway)\n\nNit: also add an error annotation to like \"error unmarshaling backend.config_json\".",
+      "range": {
+        "startLine": 836,
+        "startChar": 0,
+        "endLine": 838,
+        "endChar": 3
+      },
+      "revId": "4a831da4191fd3216eeaecb87e975f39b403f1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f469875_fd2cd54f",
         "filename": "buildbucket/appengine/rpc/schedule_build.go",
         "patchSetId": 6
