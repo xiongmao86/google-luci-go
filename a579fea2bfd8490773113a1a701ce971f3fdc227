@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44d6e0c8_a8a2d52c",
+        "filename": "cv/internal/gerrit/timeout.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-06T22:30:50Z",
+      "side": 1,
+      "message": "This is a synchronous call, and the TQ task would be timed out when it reaches 10 mins execution time?\n\nhttps://cloud.google.com/appengine/docs/standard/how-instances-are-managed\n```\nRequest timeout\t10 minutes for HTTP requests and task queue tasks.\nIf your app doesn\u0027t return a request within this time limit,\nApp Engine interrupts the request handler and emits an error\nfor your code to handle.\n```\n\n9 mins could be a better alternative, if it could give CV a chance to handle the error more nicely with a clearer message. WDYT?",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 35
+      },
+      "revId": "a579fea2bfd8490773113a1a701ce971f3fdc227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd8e152d_bd6abde2",
         "filename": "cv/internal/gerrit/timeout.go",
         "patchSetId": 3
