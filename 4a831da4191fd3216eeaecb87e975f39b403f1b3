@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3310fec8_75c01fb5",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-06T21:34:45Z",
+      "side": 1,
+      "message": "Or use `panic` here like other code[1] to at lease terminating the code? (though it seems not a a good practice - http://go/go-style/decisions#dont-panic. But just logging won\u0027t prevent the code continue to execute). Later, we can have a bug for refactoring. \n\n[1]https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/schedule_build.go;l\u003d919;drc\u003da1eb7c6705dbce7f7579fc3edb637023f1c0c988",
+      "parentUuid": "ece74038_894b2c2f",
+      "range": {
+        "startLine": 836,
+        "startChar": 0,
+        "endLine": 838,
+        "endChar": 3
+      },
+      "revId": "4a831da4191fd3216eeaecb87e975f39b403f1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4f469875_fd2cd54f",
         "filename": "buildbucket/appengine/rpc/schedule_build.go",
         "patchSetId": 6
