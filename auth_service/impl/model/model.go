@@ -672,25 +672,24 @@ func findGroupDependencyCycle(ctx context.Context, group *AuthGroup) ([]string, 
 // CreateAuthGroup creates a new AuthGroup and writes it to the datastore.
 // Only the following fields will be read from the input:
 // ID, Description, Owners, Members, Globs, Nested.
-func CreateAuthGroup(ctx context.Context, group *AuthGroup) (*AuthGroup, error) {
-	// Check the supplied group name is valid, and not an external group.
-	if !isValidAuthGroupName(group.ID) || isExternalAuthGroupName(group.ID) {
-		return nil, ErrInvalidName
+func CreateAuthGroup(ctx context.Context, group *AuthGroup, external bool) (*AuthGroup, error) {
+	if err := validateGroup(group, external); err != nil {
+		return nil, err
 	}
-
-	// Check that the supplied members and globs are well-formed.
-	if err := validateIdentities(group.Members); err != nil {
-		return nil, errors.Annotate(ErrInvalidIdentity, "%s", err).Err()
-	}
-	if err := validateGlobs(group.Globs); err != nil {
-		return nil, errors.Annotate(ErrInvalidIdentity, "%s", err).Err()
-	}
-
 	// Construct a new group so that we don't modify the input.
 	newGroup := makeAuthGroup(ctx, group.ID)
 
 	// The rest of the validation checks interact with the datastore, so run inside a transaction.
-	err := runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
+	err := commitGroupEntity(ctx, group, newGroup)
+
+	if err != nil {
+		return nil, err
+	}
+	return newGroup, nil
+}
+
+func commitGroupEntity(ctx context.Context, group, newGroup *AuthGroup) error {
+	return runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
 		// Check the group doesn't already exist.
 		exists, err := datastore.Exists(ctx, newGroup)
 		if err != nil {
@@ -730,10 +729,45 @@ func CreateAuthGroup(ctx context.Context, group *AuthGroup) (*AuthGroup, error) 
 		// version, and triggers replication.
 		return commitEntity(newGroup, createdTS, creator, false)
 	})
-	if err != nil {
-		return nil, err
+}
+
+func validateGroup(group *AuthGroup, external bool) error {
+	if external {
+		if !isExternalAuthGroupName(group.ID) {
+			return ErrInvalidName
+		}
+	} else {
+		// Check the supplied group name is valid, and not an external group.
+		if !isValidAuthGroupName(group.ID) || isExternalAuthGroupName(group.ID) {
+			return ErrInvalidName
+		}
 	}
-	return newGroup, nil
+
+	// Check that the supplied members and globs are well-formed.
+	if err := validateIdentities(group.Members); err != nil {
+		return errors.Annotate(ErrInvalidIdentity, "%s", err).Err()
+	}
+	if err := validateGlobs(group.Globs); err != nil {
+		return errors.Annotate(ErrInvalidIdentity, "%s", err).Err()
+	}
+	return nil
+}
+
+func CreateAuthGroups(ctx context.Context, groups []*AuthGroup, external bool) error {
+	for _, g := range groups {
+		if err := validateGroup(g, external); err != nil {
+			return err
+		}
+
+		newGroup := makeAuthGroup(ctx, g.ID)
+
+		err := commitGroupEntity(ctx, g, newGroup)
+
+		if err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // findGroupsWithFieldEq queries Datastore for the names of all groups where the
