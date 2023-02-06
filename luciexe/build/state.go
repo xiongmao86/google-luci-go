@@ -199,58 +199,16 @@ func (s *State) LogDatagram(name string, opts ...streamclient.Option) streamclie
 	return ret
 }
 
-// Infra returns a clone of the Build.Infra submessage.
-func (s *State) Infra() *bbpb.BuildInfra {
+// Build returns a copy of current build. This can be used for read-only
+// purposes. Any changes made to this build proto will not be reflected
+// in current build state.
+func (s *State) Build() *bbpb.Build {
 	s.buildPbMu.RLock()
 	defer s.buildPbMu.RUnlock()
-	if s.buildPb.Infra == nil {
+	if s.buildPb == nil {
 		return nil
 	}
-	return proto.Clone(s.buildPb.Infra).(*bbpb.BuildInfra)
-}
-
-// BuildID returns Build.Id.
-func (s *State) BuildID() int64 {
-	s.buildPbMu.RLock()
-	defer s.buildPbMu.RUnlock()
-	return s.buildPb.Id
-}
-
-// Builder returns a clone of the Build.Builder submessage.
-func (s *State) Builder() *bbpb.BuilderID {
-	s.buildPbMu.RLock()
-	defer s.buildPbMu.RUnlock()
-	if s.buildPb.Builder == nil {
-		return nil
-	}
-	return proto.Clone(s.buildPb.Builder).(*bbpb.BuilderID)
-}
-
-// GitilesCommit returns a clone of the Build.Input.GitilesCommit message.
-//
-// Note: The result of SetGitilesCommit will not appear here. This is the input GitilesCommit only.
-func (s *State) GitilesCommit() *bbpb.GitilesCommit {
-	s.buildPbMu.RLock()
-	defer s.buildPbMu.RUnlock()
-	if s.buildPb.Input.GitilesCommit == nil {
-		return nil
-	}
-	return proto.Clone(s.buildPb.Input.GitilesCommit).(*bbpb.GitilesCommit)
-}
-
-// GerritChanges returns a clone of Build.Input.GerritChanges.
-func (s *State) GerritChanges() []*bbpb.GerritChange {
-	s.buildPbMu.RLock()
-	defer s.buildPbMu.RUnlock()
-	n := len(s.buildPb.Input.GerritChanges)
-	if n == 0 {
-		return nil
-	}
-	chgs := make([]*bbpb.GerritChange, 0, n)
-	for _, chg := range s.buildPb.Input.GerritChanges {
-		chgs = append(chgs, proto.Clone(chg).(*bbpb.GerritChange))
-	}
-	return chgs
+	return proto.Clone(s.buildPb).(*bbpb.Build)
 }
 
 // SynthesizeIOProto synthesizes a `.proto` file from the input and ouptut
