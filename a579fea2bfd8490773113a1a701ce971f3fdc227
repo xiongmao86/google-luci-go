@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd8e152d_bd6abde2",
+        "filename": "cv/internal/gerrit/timeout.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-06T22:20:01Z",
+      "side": 1,
+      "message": "what do you think of removing this per-req timeout for all? what\u0027s the downside?",
+      "range": {
+        "startLine": 98,
+        "startChar": 39,
+        "endLine": 98,
+        "endChar": 52
+      },
+      "revId": "a579fea2bfd8490773113a1a701ce971f3fdc227",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
