@@ -45,6 +45,30 @@
       },
       "revId": "c22051e1c6ab29753f48595bb412382305394f5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f27b93_ec37c70c",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T06:14:50Z",
+      "side": 1,
+      "message": "this CL is based on code that doesn\u0027t mention gRPC support anywhere yet (first proper mentions are being added in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4227552)\n\nI\u0027ll update this comment when adding gRPC for real. Or maybe in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4227552 when it is rebased.",
+      "parentUuid": "109c9d11_eb847bae",
+      "range": {
+        "startLine": 350,
+        "startChar": 64,
+        "endLine": 350,
+        "endChar": 68
+      },
+      "revId": "c22051e1c6ab29753f48595bb412382305394f5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
