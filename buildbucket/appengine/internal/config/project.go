@@ -773,7 +773,7 @@ func validateDimensions(ctx *validation.Context, dimensions []string) {
 	}
 }
 
-func validateCaches(ctx *validation.Context, caches []*pb.BuilderConfig_CacheEntry) {
+func validateCaches(ctx *validation.Context, caches []*pb.CacheEntry) {
 	cacheNames := stringset.New(len(caches))
 	cachePaths := stringset.New(len(caches))
 	fallbackSecs := make(map[int32]bool)
@@ -788,7 +788,7 @@ func validateCaches(ctx *validation.Context, caches []*pb.BuilderConfig_CacheEnt
 		}
 		cacheNames.Add(cache.Name)
 		cachePaths.Add(cache.Path)
-		switch secs := cache.WaitForWarmCacheSecs; {
+		switch secs := int32(cache.WaitForWarmCache.Seconds); {
 		case secs == 0:
 		case secs < 60:
 			ctx.Errorf("wait_for_warm_cache_secs must be at least 60 seconds")
@@ -806,7 +806,7 @@ func validateCaches(ctx *validation.Context, caches []*pb.BuilderConfig_CacheEnt
 	}
 }
 
-func validateCacheEntry(ctx *validation.Context, entry *pb.BuilderConfig_CacheEntry) {
+func validateCacheEntry(ctx *validation.Context, entry *pb.CacheEntry) {
 	switch name := entry.Name; {
 	case name == "":
 		ctx.Errorf("name: required")

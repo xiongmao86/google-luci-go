@@ -760,27 +760,8 @@ func setExperiments(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.B
 }
 
 // defBuilderCacheTimeout is the default value for WaitForWarmCache in the
-// pb.BuildInfra_Swarming_CacheEntry whose Name is "builder" (see setInfra).
+// pb.CacheEntry whose Name is "builder" (see setInfra).
 var defBuilderCacheTimeout = durationpb.New(4 * time.Minute)
-
-// configuredCacheToTaskCache returns the equivalent
-// *pb.BuildInfra_Swarming_CacheEntry for the given *pb.BuilderConfig_CacheEntry.
-func configuredCacheToTaskCache(builderCache *pb.BuilderConfig_CacheEntry) *pb.BuildInfra_Swarming_CacheEntry {
-	taskCache := &pb.BuildInfra_Swarming_CacheEntry{
-		EnvVar: builderCache.EnvVar,
-		Name:   builderCache.Name,
-		Path:   builderCache.Path,
-	}
-	if taskCache.Name == "" {
-		taskCache.Name = taskCache.Path
-	}
-	if builderCache.WaitForWarmCacheSecs > 0 {
-		taskCache.WaitForWarmCache = &durationpb.Duration{
-			Seconds: int64(builderCache.WaitForWarmCacheSecs),
-		}
-	}
-	return taskCache
-}
 
 // setInfra computes the infra values from the given request and builder config,
 // setting them in the proto. Mutates the given *pb.Build. build.Builder must be
@@ -867,11 +848,14 @@ func setInfra(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.Builder
 			TaskServiceAccount: taskServiceAccount,
 		}
 		globalCaches := globalCfg.GetSwarming().GetGlobalCaches()
-		taskCaches := make([]*pb.BuildInfra_Swarming_CacheEntry, len(cfg.GetCaches()), len(cfg.GetCaches())+len(globalCaches))
+		taskCaches := make([]*pb.CacheEntry, len(cfg.GetCaches()), len(cfg.GetCaches())+len(globalCaches))
 		names := stringset.New(len(cfg.GetCaches()))
 		paths := stringset.New(len(cfg.GetCaches()))
 		for i, c := range cfg.GetCaches() {
-			taskCaches[i] = configuredCacheToTaskCache(c)
+			if c.Name == "" {
+				c.Name = c.Path
+			}
+			taskCaches[i] = c
 			names.Add(taskCaches[i].Name)
 			paths.Add(taskCaches[i].Path)
 		}
@@ -879,13 +863,16 @@ func setInfra(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.Builder
 		// Requested caches have precedence over global caches.
 		// Apply global caches whose names and paths weren't overridden.
 		for _, c := range globalCaches {
-			if !names.Has(c.Name) && !paths.Has(c.Path) {
-				taskCaches = append(taskCaches, configuredCacheToTaskCache(c))
+			if !names.Has(c.GetName()) && !paths.Has(c.GetPath()) {
+				if c.Name == "" {
+					c.Name = c.Path
+				}
+				taskCaches = append(taskCaches, c)
 			}
 		}
 
 		if !paths.Has("builder") {
-			taskCaches = append(taskCaches, &pb.BuildInfra_Swarming_CacheEntry{
+			taskCaches = append(taskCaches, &pb.CacheEntry{
 				Name:             fmt.Sprintf("builder_%x_v2", sha256.Sum256([]byte(protoutil.FormatBuilderID(build.Builder)))),
 				Path:             "builder",
 				WaitForWarmCache: defBuilderCacheTimeout,

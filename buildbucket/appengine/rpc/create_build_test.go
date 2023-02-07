@@ -100,7 +100,7 @@ func validCreateBuildRequest() *pb.CreateBuildRequest {
 						},
 					},
 					TaskServiceAccount: "example@account.com",
-					Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+					Caches: []*pb.CacheEntry{
 						{
 							Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 							Path: "builder",
