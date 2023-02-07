@@ -30,6 +30,13 @@ var (
 	fixSkip        = regexp.MustCompile(`skipped \d+ frames`)
 	fixNum         = regexp.MustCompile(`^#\d+`)
 	fixTestingLine = regexp.MustCompile(`(testing/\w+.go|\.\/_testmain\.go):\d+`)
+	fixSelfLN      = regexp.MustCompile(`(annotate_test\.go):\d+`)
+
+	excludedPkgs = []string{
+		`runtime`,
+		`github.com/jtolds/gls`,
+		`github.com/smartystreets/goconvey/convey`,
+	}
 )
 
 func FixForTest(lines []string) []string {
@@ -44,6 +51,7 @@ func FixForTest(lines []string) []string {
 		if strings.HasPrefix(l, "#? testing/") || strings.HasPrefix(l, "#? ./_testmain.go") {
 			l = fixTestingLine.ReplaceAllString(l, "$1:XXX")
 		}
+		l = fixSelfLN.ReplaceAllString(l, "$1:XX")
 		lines[i] = l
 	}
 	return lines
@@ -62,15 +70,14 @@ func TestAnnotation(t *testing.T) {
 		})
 
 		Convey("annotation can render itself for internal usage", func() {
-			lines := RenderStack(e, `runtime`, `github.com/jtolds/gls`,
-				`github.com/smartystreets/goconvey/convey`)
+			lines := RenderStack(e, excludedPkgs...)
 			FixForTest(lines)
 
 			So(lines, ShouldResemble, []string{
 				`original error: bad thing`,
 				``,
 				`GOROUTINE LINE`,
-				`#? go.chromium.org/luci/common/errors/annotate_test.go:56 - errors.TestAnnotation.func1()`,
+				`#? go.chromium.org/luci/common/errors/annotate_test.go:XX - errors.TestAnnotation.func1()`,
 				`  reason: 20 some error: "stringy"`,
 				`  internal reason: extra(8.200)`,
 				``,
@@ -78,7 +85,7 @@ func TestAnnotation(t *testing.T) {
 				`... skipped SOME frames in pkg "github.com/jtolds/gls"...`,
 				`... skipped SOME frames in pkg "github.com/smartystreets/goconvey/convey"...`,
 				``,
-				`#? go.chromium.org/luci/common/errors/annotate_test.go:55 - errors.TestAnnotation()`,
+				`#? go.chromium.org/luci/common/errors/annotate_test.go:XX - errors.TestAnnotation()`,
 				`#? testing/testing.go:XXX - testing.tRunner()`,
 				`... skipped SOME frames in pkg "runtime"...`,
 			})
@@ -86,15 +93,14 @@ func TestAnnotation(t *testing.T) {
 
 		Convey("can render whole stack", func() {
 			e = Annotate(e, "outer frame %s", "outer").Err()
-			lines := RenderStack(e, `runtime`, `github.com/jtolds/gls`,
-				`github.com/smartystreets/goconvey/convey`)
+			lines := RenderStack(e, excludedPkgs...)
 			FixForTest(lines)
 
 			expectedLines := []string{
 				`original error: bad thing`,
 				``,
 				`GOROUTINE LINE`,
-				`#? go.chromium.org/luci/common/errors/annotate_test.go:56 - errors.TestAnnotation.func1()`,
+				`#? go.chromium.org/luci/common/errors/annotate_test.go:XX - errors.TestAnnotation.func1()`,
 				`  annotation #0:`,
 				`    reason: outer frame outer`,
 				`  annotation #1:`,
@@ -105,7 +111,7 @@ func TestAnnotation(t *testing.T) {
 				`... skipped SOME frames in pkg "github.com/jtolds/gls"...`,
 				`... skipped SOME frames in pkg "github.com/smartystreets/goconvey/convey"...`,
 				``,
-				`#? go.chromium.org/luci/common/errors/annotate_test.go:55 - errors.TestAnnotation()`,
+				`#? go.chromium.org/luci/common/errors/annotate_test.go:XX - errors.TestAnnotation()`,
 				`#? testing/testing.go:XXX - testing.tRunner()`,
 				`... skipped SOME frames in pkg "runtime"...`,
 			}
@@ -113,7 +119,7 @@ func TestAnnotation(t *testing.T) {
 
 			Convey("via Log", func() {
 				ctx := memlogger.Use(context.Background())
-				Log(ctx, e, `runtime`, `github.com/jtolds/gls`, `github.com/smartystreets/goconvey/convey`)
+				Log(ctx, e, excludedPkgs...)
 				ml := logging.Get(ctx).(*memlogger.MemLogger)
 				msgs := ml.Messages()
 				So(msgs, ShouldHaveLength, 1)
@@ -124,7 +130,7 @@ func TestAnnotation(t *testing.T) {
 			Convey("via Log in chunks", func() {
 				maxLogEntrySize = 200
 				ctx := memlogger.Use(context.Background())
-				Log(ctx, e, `runtime`, `github.com/jtolds/gls`, `github.com/smartystreets/goconvey/convey`)
+				Log(ctx, e, excludedPkgs...)
 				ml := logging.Get(ctx).(*memlogger.MemLogger)
 				var lines []string
 				for i, m := range ml.Messages() {
@@ -140,5 +146,20 @@ func TestAnnotation(t *testing.T) {
 				So(lines, ShouldResemble, expectedLines)
 			})
 		})
+	})
+}
+
+type emptyWrapper struct{}
+
+func (e emptyWrapper) Unwrap() error { return nil }
+func (e emptyWrapper) Error() string { return "boom" }
+
+func TestRenderStack(t *testing.T) {
+	t.Parallel()
+
+	Convey("Handles empty wrapping errors", t, func() {
+		lines := RenderStack(&emptyWrapper{}, excludedPkgs...)
+		FixForTest(lines)
+		So(lines, ShouldResemble, []string{"boom"})
 	})
 }

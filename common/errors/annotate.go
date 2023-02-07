@@ -438,7 +438,15 @@ func (r *renderedError) toLines(excludePkgs ...string) lines {
 func (r *renderedError) dumpTo(w io.Writer, excludePkgs ...string) (n int, err error) {
 	return iotools.WriteTracker(w, func(w io.Writer) error {
 		if r.originalError != "" {
-			fmt.Fprintf(w, "original error: %s\n\n", r.originalError)
+			// If have only the error with no extra stack information, just log it
+			// as is with no prelude. This happens when logging non-LUCI errors.
+			if len(r.stacks) == 0 {
+				fmt.Fprintf(w, "%s\n", r.originalError)
+			} else {
+				fmt.Fprintf(w, "original error: %s\n\n", r.originalError)
+			}
+		} else if len(r.stacks) == 0 {
+			fmt.Fprintf(w, "<no error message>\n")
 		}
 
 		for i := len(r.stacks) - 1; i >= 0; i-- {
@@ -525,14 +533,18 @@ func renderStack(err error) *renderedError {
 		} else {
 			wrappers = append(wrappers, lines{fmt.Sprintf("unknown wrapper %T", err)})
 		}
+		var inner error
 		switch x := err.(type) {
 		case MultiError:
 			// TODO(riannucci): it's kinda dumb that we have to walk the MultiError
 			// twice (once in its stackContext method, and again here).
-			err = x.First()
+			inner = x.First()
 		case Wrapped:
-			err = x.Unwrap()
-		default:
+			inner = x.Unwrap()
+		}
+		if inner != nil {
+			err = inner
+		} else {
 			ret.originalError = err.Error()
 			err = nil
 		}
