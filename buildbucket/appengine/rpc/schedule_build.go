@@ -505,7 +505,7 @@ func experimentsMatch(experimentSet stringset.Set, includeOnExperiment, omitOnEx
 // setDimensions computes the dimensions from the given request and builder
 // config, setting them in the proto. Mutates the given *pb.Build.
 // build.Infra.Swarming must be set (see setInfra).
-func setDimensions(req *pb.ScheduleBuildRequest, cfg *pb.BuilderConfig, build *pb.Build) {
+func setDimensions(req *pb.ScheduleBuildRequest, cfg *pb.BuilderConfig, build *pb.Build, isTaskBackend bool) {
 	// Requested dimensions override dimensions specified in the builder config by wiping out all
 	// same-key dimensions (regardless of expiration time) in the builder config.
 	//
@@ -582,6 +582,10 @@ func setDimensions(req *pb.ScheduleBuildRequest, cfg *pb.BuilderConfig, build *p
 		taskDims = append(taskDims, d...)
 	}
 	sortRequestedDimension(taskDims)
+	if isTaskBackend {
+		build.Infra.Backend.TaskDimensions = taskDims
+		return
+	}
 	build.Infra.Swarming.TaskDimensions = taskDims
 }
 
@@ -809,9 +813,45 @@ func setInfra(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.Builder
 	}
 	taskServiceAccount := cfg.GetServiceAccount()
 
-	// Need to configure build.Infra for a backend or swarming.
-	if cfg.GetBackend() != nil {
+	globalCaches := globalCfg.GetSwarming().GetGlobalCaches()
+	taskCaches := make([]*pb.CacheEntry, len(cfg.GetCaches()), len(cfg.GetCaches())+len(globalCaches))
+	names := stringset.New(len(cfg.GetCaches()))
+	paths := stringset.New(len(cfg.GetCaches()))
+	for i, c := range cfg.GetCaches() {
+		if c.Name == "" {
+			c.Name = c.Path
+		}
+		taskCaches[i] = c
+		names.Add(taskCaches[i].Name)
+		paths.Add(taskCaches[i].Path)
+	}
 
+	// Requested caches have precedence over global caches.
+	// Apply global caches whose names and paths weren't overridden.
+	for _, c := range globalCaches {
+		if !names.Has(c.GetName()) && !paths.Has(c.GetPath()) {
+			if c.Name == "" {
+				c.Name = c.Path
+			}
+			taskCaches = append(taskCaches, c)
+		}
+	}
+
+	if !paths.Has("builder") {
+		taskCaches = append(taskCaches, &pb.CacheEntry{
+			Name:             fmt.Sprintf("builder_%x_v2", sha256.Sum256([]byte(protoutil.FormatBuilderID(build.Builder)))),
+			Path:             "builder",
+			WaitForWarmCache: defBuilderCacheTimeout,
+		})
+	}
+
+	sort.Slice(taskCaches, func(i, j int) bool {
+		return taskCaches[i].Path < taskCaches[j].Path
+	})
+
+	// Need to configure build.Infra for a backend or swarming.
+	isTaskBackend := cfg.GetBackend() != nil
+	if isTaskBackend {
 		config := &structpb.Struct{}
 		err := json.Unmarshal([]byte(cfg.Backend.GetConfigJson()), config)
 		if err != nil {
@@ -833,6 +873,7 @@ func setInfra(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.Builder
 		}
 
 		build.Infra.Backend = &pb.BuildInfra_Backend{
+			Caches: taskCaches,
 			Config: config,
 			Task: &pb.Task{
 				Id: &pb.TaskID{
@@ -842,50 +883,14 @@ func setInfra(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.Builder
 		}
 	} else {
 		build.Infra.Swarming = &pb.BuildInfra_Swarming{
+			Caches:             taskCaches,
 			Hostname:           cfg.GetSwarmingHost(),
 			ParentRunId:        req.GetSwarming().GetParentRunId(),
 			Priority:           priority,
 			TaskServiceAccount: taskServiceAccount,
 		}
-		globalCaches := globalCfg.GetSwarming().GetGlobalCaches()
-		taskCaches := make([]*pb.CacheEntry, len(cfg.GetCaches()), len(cfg.GetCaches())+len(globalCaches))
-		names := stringset.New(len(cfg.GetCaches()))
-		paths := stringset.New(len(cfg.GetCaches()))
-		for i, c := range cfg.GetCaches() {
-			if c.Name == "" {
-				c.Name = c.Path
-			}
-			taskCaches[i] = c
-			names.Add(taskCaches[i].Name)
-			paths.Add(taskCaches[i].Path)
-		}
-
-		// Requested caches have precedence over global caches.
-		// Apply global caches whose names and paths weren't overridden.
-		for _, c := range globalCaches {
-			if !names.Has(c.GetName()) && !paths.Has(c.GetPath()) {
-				if c.Name == "" {
-					c.Name = c.Path
-				}
-				taskCaches = append(taskCaches, c)
-			}
-		}
-
-		if !paths.Has("builder") {
-			taskCaches = append(taskCaches, &pb.CacheEntry{
-				Name:             fmt.Sprintf("builder_%x_v2", sha256.Sum256([]byte(protoutil.FormatBuilderID(build.Builder)))),
-				Path:             "builder",
-				WaitForWarmCache: defBuilderCacheTimeout,
-			})
-		}
-
-		sort.Slice(taskCaches, func(i, j int) bool {
-			return taskCaches[i].Path < taskCaches[j].Path
-		})
-		build.Infra.Swarming.Caches = taskCaches
-
-		setDimensions(req, cfg, build)
 	}
+	setDimensions(req, cfg, build, isTaskBackend)
 }
 
 // setInput computes the input values from the given request and builder config,
