@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98008362_1e66fd27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-02-07T23:24:57Z",
+      "side": 1,
+      "message": "Tested on Konsole, Alacritty, iTerm, vscode terminal. Haven\u0027t tested Windows cmd yet since I am having trouble with RDP rn but can test later on that too I suspect it should be fine there too since the other fix handled the escape sequences for windows.",
+      "revId": "cae549b5e9f19a68015c41088580a3b0b5c41266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
