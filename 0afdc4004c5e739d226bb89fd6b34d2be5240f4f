@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc23289_365f5740",
+        "filename": "luciexe/build/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T00:03:38Z",
+      "side": 1,
+      "message": "\u0027properties\u0027 is overloaded, actually. Maybe \u0027client access to the input Build\u0027 would be enough?",
+      "range": {
+        "startLine": 54,
+        "startChar": 51,
+        "endLine": 54,
+        "endChar": 61
+      },
+      "revId": "0afdc4004c5e739d226bb89fd6b34d2be5240f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba1fa05f_bd59ee04",
+        "filename": "luciexe/build/state.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T00:03:38Z",
+      "side": 1,
+      "message": "I would maybe phrase this as:\n\n// Build returns a copy of the initial Build state.\n//\n// This is useful to access fields such as `Infra`, etc.\n//\n// Changes to this copy will not reflect anywhere in the live Build state and\n// not affect other calls to Build().\n//\n// NOTE: It is recommended to use the PropertyModifier/PropertyReader functionality\n// of this package to interact with Build Input Properties; They are encoded as\n// Struct proto messages, which are extremely cumbersome to work with directly.",
+      "range": {
+        "startLine": 221,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 57
+      },
+      "revId": "0afdc4004c5e739d226bb89fd6b34d2be5240f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
