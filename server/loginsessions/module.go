@@ -151,7 +151,7 @@ func (m *loginSessionsModule) Initialize(ctx context.Context, host module.Host, 
 		store:    store,
 		provider: provider,
 	}
-	loginsessionspb.RegisterLoginSessionsServer(host.ServiceRegistrar(), m.srv)
+	loginsessionspb.RegisterLoginSessionsServer(host, m.srv)
 
 	// Load templates for the browser flow.
 	m.tmpl = &templates.Bundle{
