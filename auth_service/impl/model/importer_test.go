@@ -15,15 +15,14 @@
 package model
 
 import (
-	"archive/tar"
 	"bytes"
-	"compress/gzip"
 	"context"
 	"fmt"
 	"strings"
 	"testing"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/auth_service/testsupport"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
@@ -118,7 +117,7 @@ func TestExtractTarArchive(t *testing.T) {
 			"ldap/deeper/group-a": []byte("a\nb"),
 			"not-ldap/group-a":    []byte("a\nb"),
 		}
-		bundle := buildTargz(expected)
+		bundle := testsupport.BuildTargz(expected)
 		entries, err := extractTarArchive(bytes.NewReader(bundle))
 		So(err, ShouldBeNil)
 		So(entries, ShouldResemble, expected)
@@ -131,7 +130,7 @@ func TestLoadTarball(t *testing.T) {
 
 	Convey("testing loadTarball", t, func() {
 		Convey("invalid tarball bad identity", func() {
-			bundle := buildTargz(map[string][]byte{
+			bundle := testsupport.BuildTargz(map[string][]byte{
 				"at_root":      []byte("a\nb"),
 				"ldap/group-a": []byte("a\n!!!!!!"),
 			})
@@ -139,7 +138,7 @@ func TestLoadTarball(t *testing.T) {
 			So(err, ShouldErrLike, `auth: bad value "!!!!!!@example.com" for identity kind "user"`)
 		})
 		Convey("valid tarball with skippable files", func() {
-			bundle := buildTargz(map[string][]byte{
+			bundle := testsupport.BuildTargz(map[string][]byte{
 				"at_root":             []byte("a\nb"),
 				"ldap/ bad name":      []byte("a\nb"),
 				"ldap/group-a":        []byte("a\nb"),
@@ -152,7 +151,7 @@ func TestLoadTarball(t *testing.T) {
 			So(err, ShouldBeNil)
 			aIdent, _ := identity.MakeIdentity("user:a@example.com")
 			bIdent, _ := identity.MakeIdentity("user:b@example.com")
-			So(m, ShouldResemble, map[string]groupBundle{
+			So(m, ShouldResemble, map[string]GroupBundle{
 				"ldap": {
 					"ldap/group-a": {
 						aIdent,
@@ -176,7 +175,7 @@ func TestIngestTarball(t *testing.T) {
 
 	cfg := testGroupImporterConfig()
 
-	bundle := buildTargz(map[string][]byte{
+	bundle := testsupport.BuildTargz(map[string][]byte{
 		"at_root":            []byte("a\nb"),
 		"tst/ bad name":      []byte("a\nb"),
 		"tst/group-a":        []byte("a@example.com\nb@example.test.com"),
@@ -186,31 +185,31 @@ func TestIngestTarball(t *testing.T) {
 		"not-tst/group-a":    []byte("a\nb"),
 	})
 
-	Convey("testing ingestTarball", t, func() {
+	Convey("testing IngestTarball", t, func() {
 		Convey("unknown", func() {
 			datastore.Put(ctx, cfg)
-			_, err := ingestTarball(ctx, "zzz", nil)
+			_, err := IngestTarball(ctx, "zzz", nil)
 			So(err, ShouldErrLike, "entry not found in tarball upload names")
 		})
 		Convey("unauthorized", func() {
 			badAuthCtx := auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:someone@example.com",
 			})
-			_, err := ingestTarball(badAuthCtx, "test_groups.tar.gz", bytes.NewReader(bundle))
+			_, err := IngestTarball(badAuthCtx, "test_groups.tar.gz", bytes.NewReader(bundle))
 			So(err, ShouldErrLike, `"someone@example.com" is not an authorized uploader`)
 		})
 		Convey("not configured", func() {
 			badCtx := memory.Use(context.Background())
-			_, err := ingestTarball(badCtx, "", nil)
+			_, err := IngestTarball(badCtx, "", nil)
 			So(err, ShouldErrLike, datastore.ErrNoSuchEntity)
 		})
 		Convey("happy", func() {
-			groups, err := ingestTarball(ctx, "test_groups.tar.gz", bytes.NewReader(bundle))
+			groups, err := IngestTarball(ctx, "test_groups.tar.gz", bytes.NewReader(bundle))
 			So(err, ShouldBeNil)
 			aIdent, _ := identity.MakeIdentity("user:a@example.com")
 			bIdent, _ := identity.MakeIdentity("user:b@example.test.com")
 			cIdent, _ := identity.MakeIdentity("user:c@test-example.com")
-			So(groups, ShouldResemble, map[string]groupBundle{
+			So(groups, ShouldResemble, map[string]GroupBundle{
 				"tst": {
 					"tst/group-a": {
 						aIdent,
@@ -227,36 +226,4 @@ func TestIngestTarball(t *testing.T) {
 			})
 		})
 	})
-}
-
-func buildTargz(files map[string][]byte) []byte {
-	var buf bytes.Buffer
-	gzw := gzip.NewWriter(&buf)
-	tw := tar.NewWriter(gzw)
-	for name, body := range files {
-		hdr := &tar.Header{
-			Name: name,
-			Mode: 0600,
-			Size: int64(len(body)),
-		}
-		if err := tw.WriteHeader(hdr); err != nil {
-			return nil
-		}
-		if _, err := tw.Write(body); err != nil {
-			return nil
-		}
-	}
-	if err := tw.Flush(); err != nil {
-		return nil
-	}
-	if err := tw.Close(); err != nil {
-		return nil
-	}
-	if err := gzw.Flush(); err != nil {
-		return nil
-	}
-	if err := gzw.Close(); err != nil {
-		return nil
-	}
-	return buf.Bytes()
 }

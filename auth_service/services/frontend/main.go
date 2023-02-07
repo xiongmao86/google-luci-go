@@ -19,6 +19,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 
 	"google.golang.org/grpc/codes"
@@ -34,6 +35,7 @@ import (
 	"go.chromium.org/luci/auth_service/impl/servers/authdb"
 	"go.chromium.org/luci/auth_service/impl/servers/changelogs"
 	"go.chromium.org/luci/auth_service/impl/servers/groups"
+	"go.chromium.org/luci/auth_service/impl/servers/imports"
 	"go.chromium.org/luci/auth_service/impl/servers/internals"
 	"go.chromium.org/luci/auth_service/impl/servers/oauth"
 	"go.chromium.org/luci/common/logging"
@@ -71,7 +73,7 @@ func main() {
 		// Cookie auth and pRPC have some rough edges, see prpcCookieAuth comment.
 		prpcAuth := &prpcCookieAuth{cookieAuth: srv.CookieAuth}
 
-		// Authentication methods for pRPC APIs.
+		// Authentication methods for PRPC APIs.
 		srv.PRPC.Authenticator = &auth.Authenticator{
 			Methods: []auth.Method{
 				// The preferred authentication method.
@@ -114,6 +116,23 @@ func main() {
 			authorizeUIAccess,
 		}
 
+		// The middleware chain for API like routes.
+		apiMw := router.MiddlewareChain{
+			auth.Authenticate(
+				// The preferred authentication method.
+				&openid.GoogleIDTokenAuthMethod{
+					AudienceCheck: openid.AudienceMatchesHost,
+					SkipNonJWT:    true, // pass OAuth2 access tokens through
+				},
+				// Backward compatibility for the RPC Explorer and old clients.
+				&auth.GoogleOAuth2Method{
+					Scopes: []string{"https://www.googleapis.com/auth/userinfo.email"},
+				},
+			),
+			requireLogin,
+			authorizeAPIAccess,
+		}
+
 		srv.Routes.GET("/", mw, func(ctx *router.Context) {
 			http.Redirect(ctx.Writer, ctx.Request, "/groups", http.StatusFound)
 		})
@@ -135,8 +154,9 @@ func main() {
 
 		// Legacy authdbrevision serving.
 		// TODO(cjacomet): Add smoke test for this endpoint
-		srv.Routes.GET("/auth_service/api/v1/authdb/revisions/:revID", mw, adaptGrpcErr(authdbServer.HandleLegacyAuthDBServing))
-		srv.Routes.GET("/auth/api/v1/server/oauth_config", mw, adaptGrpcErr(oauth.HandleLegacyOAuthEndpoint))
+		srv.Routes.GET("/auth_service/api/v1/authdb/revisions/:revID", apiMw, adaptGrpcErr(authdbServer.HandleLegacyAuthDBServing))
+		srv.Routes.GET("/auth/api/v1/server/oauth_config", apiMw, adaptGrpcErr(oauth.HandleLegacyOAuthEndpoint))
+		srv.Routes.PUT("/auth_service/api/v1/importer/ingest_tarball/:tarballName", apiMw, adaptGrpcErr(imports.HandleTarballIngestHandler))
 		return nil
 	})
 }
@@ -213,6 +233,22 @@ func authorizeUIAccess(ctx *router.Context, next router.Handler) {
 		replyError(ctx, err, "Failed to check group membership", http.StatusInternalServerError)
 	case !yes:
 		templates.MustRender(ctx.Context, ctx.Writer, "pages/access_denied.html", nil)
+	default:
+		next(ctx)
+	}
+}
+
+// authorizeAPIAccess checks the user is allowed to access the API endpoints.
+func authorizeAPIAccess(ctx *router.Context, next router.Handler) {
+	w := ctx.Writer
+	switch yes, err := auth.IsMember(ctx.Context, impl.ServiceAccessGroup); {
+	case err != nil:
+		logging.Infof(ctx.Context, err.Error())
+		http.Error(w, "internal", http.StatusInternalServerError)
+	case !yes:
+		err = fmt.Errorf("%s is not authorized to make API requests, must be a member of %s", auth.CurrentIdentity(ctx.Context).Value(), impl.ServiceAccessGroup)
+		http.Error(w, err.Error(), http.StatusForbidden)
+		return
 	default:
 		next(ctx)
 	}
