@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "759d9bb8_f1c917fd",
+        "filename": "server/module/module.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T00:12:37Z",
+      "side": 1,
+      "message": "This is exactly what I meant by it 😊 E.g. it is likely possible to run this code on Cloud Functions, which is serverless, but not something we recognize explicitly (it will be Unknown).",
+      "parentUuid": "fab50c27_0e82646f",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 8
+      },
+      "revId": "4661b651601ef1a6d1f277f32f6c8b0033b99641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "78aacc82_dc1f7a09",
         "filename": "server/module/module.go",
         "patchSetId": 2
@@ -60,6 +84,30 @@
       "writtenOn": "2023-02-07T00:06:37Z",
       "side": 1,
       "message": "not `s.Options.Serverless \u003d\u003d Unknown`?",
+      "range": {
+        "startLine": 1565,
+        "startChar": 6,
+        "endLine": 1565,
+        "endChar": 83
+      },
+      "revId": "4661b651601ef1a6d1f277f32f6c8b0033b99641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44bb440f_d8672593",
+        "filename": "server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T00:12:37Z",
+      "side": 1,
+      "message": "If we add support for new runtimes we\u0027ll need to check they still work this way and update the comment above. I left explicitly enumeration for that reason.",
+      "parentUuid": "c75963ee_1241fd67",
       "range": {
         "startLine": 1565,
         "startChar": 6,
