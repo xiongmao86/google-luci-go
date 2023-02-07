@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78aacc82_dc1f7a09",
+        "filename": "server/module/module.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T00:00:32Z",
+      "side": 1,
+      "message": "There\u0027s also \"Cloud Run for Anthos\" I have no idea about.",
+      "range": {
+        "startLine": 44,
+        "startChar": 44,
+        "endLine": 44,
+        "endChar": 71
+      },
+      "revId": "4661b651601ef1a6d1f277f32f6c8b0033b99641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f9a130_28b09035",
+        "filename": "server/module/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T00:00:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41a33fb1_7e8f7d60",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 76,
+        "endChar": 4
+      },
+      "revId": "b3227be6c754e7b08c6d0482a1938e7dce2f81cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbd60f97_27389a30",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-06T23:19:38Z",
       "side": 1,
       "message": "too long?",
+      "range": {
+        "startLine": 664,
+        "startChar": 37,
+        "endLine": 664,
+        "endChar": 47
+      },
+      "revId": "b3227be6c754e7b08c6d0482a1938e7dce2f81cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfc7473d_b2f45211",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 664,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T00:00:32Z",
+      "side": 1,
+      "message": "Yes. I already mentioned they are \"giant\" few words before. Was trying to use a different word here.",
+      "parentUuid": "fbd60f97_27389a30",
       "range": {
         "startLine": 664,
         "startChar": 37,
