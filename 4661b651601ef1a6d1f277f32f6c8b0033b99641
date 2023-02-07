@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fab50c27_0e82646f",
+        "filename": "server/module/module.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T00:06:37Z",
+      "side": 1,
+      "message": "maybe NotDetected? Unknown sounds like it is some serverless environment, but we\u0027re not sure which.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 8
+      },
+      "revId": "4661b651601ef1a6d1f277f32f6c8b0033b99641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "78aacc82_dc1f7a09",
@@ -19,6 +42,29 @@
         "startChar": 44,
         "endLine": 44,
         "endChar": 71
+      },
+      "revId": "4661b651601ef1a6d1f277f32f6c8b0033b99641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c75963ee_1241fd67",
+        "filename": "server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1565,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T00:06:37Z",
+      "side": 1,
+      "message": "not `s.Options.Serverless \u003d\u003d Unknown`?",
+      "range": {
+        "startLine": 1565,
+        "startChar": 6,
+        "endLine": 1565,
+        "endChar": 83
       },
       "revId": "4661b651601ef1a6d1f277f32f6c8b0033b99641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
