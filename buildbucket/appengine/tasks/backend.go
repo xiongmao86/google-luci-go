@@ -111,12 +111,13 @@ func computeHostnameFromTarget(ctx context.Context, target string) (hostname str
 }
 
 // RunTaskRequest related code
-func computeRequestID(hostname string) uuid.UUID {
-	// RequestId = current timestamp + GAE Hostname (which is random)
+func computeRandomRequestID() string {
+	// RequestId = current timestamp + random string
 	timpestamp := time.Now().Unix()
-	inputStr := strconv.FormatInt(timpestamp, 10) + hostname
-	id := uuid.NewSHA1(uuid.Nil, []byte(inputStr))
-	return id
+	inputStr := strconv.FormatInt(timpestamp, 10)
+	randomStr := uuid.New().String()
+	id := uuid.NewSHA1(uuid.Nil, []byte(inputStr+randomStr))
+	return id.String()
 }
 
 func computeBackendNewTaskReq(ctx context.Context, build *model.Build, infra *model.BuildInfra) (*pb.RunTaskRequest, error) {
@@ -125,11 +126,9 @@ func computeBackendNewTaskReq(ctx context.Context, build *model.Build, infra *mo
 		return nil, errors.New("infra.Proto.Backend isn't set")
 	}
 
-	reqID := computeRequestID(infra.Proto.Buildbucket.Hostname)
-
 	taskReq := &pb.RunTaskRequest{
 		Target:        backend.Task.Id.Target,
-		RequestId:     reqID.String(),
+		RequestId:     computeRandomRequestID(),
 		BuildId:       strconv.FormatInt(build.Proto.Id, 10),
 		Realm:         build.Realm(),
 		BackendConfig: backend.Config,
