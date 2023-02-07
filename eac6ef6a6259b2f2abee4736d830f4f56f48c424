@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36d1b32_b9b04b92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T21:40:47Z",
+      "side": 1,
+      "message": "Why not just use uuid.New()? From its doc:\n\n```\nRandomly generated UUIDs have 122 random bits.  One\u0027s annual risk of being\nhit by a meteorite is estimated to be one chance in 17 billion, that\nmeans the probability is about 0.00000000006 (6 × 10−11),\nequivalent to the odds of creating a few tens of trillions of UUIDs in a\nyear and having one duplicate.\n```",
+      "revId": "eac6ef6a6259b2f2abee4736d830f4f56f48c424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fe86efe_c8b58d95",
