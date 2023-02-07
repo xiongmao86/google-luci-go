@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b48984_23be81f1",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-07T20:38:49Z",
+      "side": 1,
+      "message": "Going to leave as is now to avoid using panic (for testing purposes I want the build to still be created and pass info to swarming via taskbackend and see what I\u0027m missing).\n\nMade a bug to do this work though: https://crbug.com/1413822",
+      "parentUuid": "3310fec8_75c01fb5",
+      "range": {
+        "startLine": 836,
+        "startChar": 0,
+        "endLine": 838,
+        "endChar": 3
+      },
+      "revId": "4a831da4191fd3216eeaecb87e975f39b403f1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f469875_fd2cd54f",
