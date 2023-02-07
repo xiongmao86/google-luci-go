@@ -115,6 +115,24 @@ func testAuthGroup(ctx context.Context, name string) *AuthGroup {
 	}
 }
 
+func testExternalAuthGroup(ctx context.Context, name string, members []string) *AuthGroup {
+	return &AuthGroup{
+		Kind:   "AuthGroup",
+		ID:     name,
+		Parent: RootKey(ctx),
+		AuthVersionedEntityMixin: AuthVersionedEntityMixin{
+			ModifiedTS:    testModifiedTS,
+			ModifiedBy:    "user:test-modifier@example.com",
+			AuthDBRev:     1,
+			AuthDBPrevRev: 0,
+		},
+		Members:   members,
+		Owners:    AdminGroup,
+		CreatedTS: testCreatedTS,
+		CreatedBy: "user:test-creator@example.com",
+	}
+}
+
 // emptyAuthGroup creates a new AuthGroup, that owns itself, with no members.
 func emptyAuthGroup(ctx context.Context, name string) *AuthGroup {
 	return &AuthGroup{
@@ -338,21 +356,21 @@ func TestCreateAuthGroup(t *testing.T) {
 		Convey("empty group name", func() {
 			group := testAuthGroup(ctx, "")
 
-			_, err := CreateAuthGroup(ctx, group)
+			_, err := CreateAuthGroup(ctx, group, false)
 			So(err, ShouldEqual, ErrInvalidName)
 		})
 
 		Convey("invalid group name", func() {
 			group := testAuthGroup(ctx, "foo^")
 
-			_, err := CreateAuthGroup(ctx, group)
+			_, err := CreateAuthGroup(ctx, group, false)
 			So(err, ShouldEqual, ErrInvalidName)
 		})
 
 		Convey("external group name", func() {
 			group := testAuthGroup(ctx, "mdb/foo")
 
-			_, err := CreateAuthGroup(ctx, group)
+			_, err := CreateAuthGroup(ctx, group, false)
 			So(err, ShouldEqual, ErrInvalidName)
 		})
 
@@ -363,7 +381,7 @@ func TestCreateAuthGroup(t *testing.T) {
 
 			group := testAuthGroup(ctx, "foo")
 
-			_, err := CreateAuthGroup(ctx, group)
+			_, err := CreateAuthGroup(ctx, group, false)
 			So(err, ShouldEqual, ErrAlreadyExists)
 		})
 
@@ -371,7 +389,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			group := testAuthGroup(ctx, "foo")
 			group.Members = []string{"no-prefix@google.com"}
 
-			_, err := CreateAuthGroup(ctx, group)
+			_, err := CreateAuthGroup(ctx, group, false)
 			So(err, ShouldUnwrapTo, ErrInvalidIdentity)
 			So(err, ShouldErrLike, "bad identity string \"no-prefix@google.com\"")
 		})
@@ -380,7 +398,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			group := testAuthGroup(ctx, "foo")
 			group.Members = []string{"project:abc"}
 
-			_, err := CreateAuthGroup(ctx, group)
+			_, err := CreateAuthGroup(ctx, group, false)
 			So(err, ShouldUnwrapTo, ErrInvalidIdentity)
 			So(err, ShouldErrLike, `"project:..." identities aren't allowed in groups`)
 		})
@@ -389,7 +407,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			group := testAuthGroup(ctx, "foo")
 			group.Globs = []string{"*@no-prefix.com"}
 
-			_, err := CreateAuthGroup(ctx, group)
+			_, err := CreateAuthGroup(ctx, group, false)
 			So(err, ShouldUnwrapTo, ErrInvalidIdentity)
 			So(err, ShouldErrLike, "bad identity glob string \"*@no-prefix.com\"")
 		})
@@ -398,7 +416,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			group := testAuthGroup(ctx, "foo")
 			group.Globs = []string{"project:*"}
 
-			_, err := CreateAuthGroup(ctx, group)
+			_, err := CreateAuthGroup(ctx, group, false)
 			So(err, ShouldUnwrapTo, ErrInvalidIdentity)
 			So(err, ShouldErrLike, `"project:..." globs aren't allowed in groups`)
 		})
@@ -408,7 +426,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			group.Owners = "bar"
 			group.Nested = []string{"baz", "qux"}
 
-			_, err := CreateAuthGroup(ctx, group)
+			_, err := CreateAuthGroup(ctx, group, false)
 			So(err, ShouldUnwrapTo, ErrInvalidReference)
 			So(err, ShouldErrLike, "some referenced groups don't exist: baz, qux, bar")
 		})
@@ -417,7 +435,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			group := testAuthGroup(ctx, "foo")
 			group.Owners = "bar"
 
-			_, err := CreateAuthGroup(ctx, group)
+			_, err := CreateAuthGroup(ctx, group, false)
 			So(err, ShouldErrLike, "bar")
 		})
 
@@ -429,7 +447,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			group := emptyAuthGroup(ctx, "foo")
 			group.Owners = ""
 
-			createdGroup, err := CreateAuthGroup(ctx, group)
+			createdGroup, err := CreateAuthGroup(ctx, group, false)
 			So(err, ShouldBeNil)
 			So(createdGroup.Owners, ShouldEqual, AdminGroup)
 		})
@@ -438,7 +456,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			group := emptyAuthGroup(ctx, "foo")
 			group.Owners = "foo"
 
-			createdGroup, err := CreateAuthGroup(ctx, group)
+			createdGroup, err := CreateAuthGroup(ctx, group, false)
 			So(err, ShouldBeNil)
 			So(createdGroup.Owners, ShouldEqual, createdGroup.ID)
 		})
@@ -446,7 +464,7 @@ func TestCreateAuthGroup(t *testing.T) {
 		Convey("successfully writes to datastore", func() {
 			group := emptyAuthGroup(ctx, "foo")
 
-			createdGroup, err := CreateAuthGroup(ctx, group)
+			createdGroup, err := CreateAuthGroup(ctx, group, false)
 			So(err, ShouldBeNil)
 			So(createdGroup.ID, ShouldEqual, group.ID)
 			So(createdGroup.Description, ShouldEqual, group.Description)
@@ -482,7 +500,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			{
 				group1 := emptyAuthGroup(ctx, "foo")
 
-				createdGroup1, err := CreateAuthGroup(ctx, group1)
+				createdGroup1, err := CreateAuthGroup(ctx, group1, false)
 				So(err, ShouldBeNil)
 				So(createdGroup1.AuthDBRev, ShouldEqual, 1)
 				So(createdGroup1.AuthDBPrevRev, ShouldEqual, 0)
@@ -504,7 +522,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			{
 				group2 := emptyAuthGroup(ctx, "foo2")
 
-				createdGroup2, err := CreateAuthGroup(ctx, group2)
+				createdGroup2, err := CreateAuthGroup(ctx, group2, false)
 				So(err, ShouldBeNil)
 				So(createdGroup2.AuthDBRev, ShouldEqual, 2)
 				So(createdGroup2.AuthDBPrevRev, ShouldEqual, 0)
@@ -518,7 +536,7 @@ func TestCreateAuthGroup(t *testing.T) {
 
 			// Try to create another group the same as the second, which should fail.
 			{
-				_, err := CreateAuthGroup(ctx, emptyAuthGroup(ctx, "foo2"))
+				_, err := CreateAuthGroup(ctx, emptyAuthGroup(ctx, "foo2"), false)
 				So(err, ShouldBeError)
 
 				state3, err := GetReplicationState(ctx)
@@ -534,7 +552,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			{
 				group := emptyAuthGroup(ctx, "foo")
 
-				_, err := CreateAuthGroup(ctx, group)
+				_, err := CreateAuthGroup(ctx, group, false)
 				So(err, ShouldBeNil)
 
 				entities, err := getAllDatastoreEntities(ctx, "AuthGroupHistory", HistoricalRevisionKey(ctx, 1))
@@ -567,7 +585,7 @@ func TestCreateAuthGroup(t *testing.T) {
 			{
 				group := emptyAuthGroup(ctx, "foo2")
 
-				_, err := CreateAuthGroup(ctx, group)
+				_, err := CreateAuthGroup(ctx, group, false)
 				So(err, ShouldBeNil)
 
 				entities, err := getAllDatastoreEntities(ctx, "AuthGroupHistory", HistoricalRevisionKey(ctx, 2))

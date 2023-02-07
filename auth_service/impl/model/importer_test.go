@@ -22,13 +22,18 @@ import (
 	"testing"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/auth_service/impl/info"
 	"go.chromium.org/luci/auth_service/testsupport"
+	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
+	"go.chromium.org/luci/server/tq"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/clock/testclock"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
@@ -172,6 +177,9 @@ func TestIngestTarball(t *testing.T) {
 	ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
 		Identity: "user:test-push-cron@system.example.com",
 	})
+	ctx = clock.Set(ctx, testclock.New(testCreatedTS))
+	ctx = info.SetImageVersion(ctx, "test-version")
+	ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
 
 	cfg := testGroupImporterConfig()
 
@@ -204,6 +212,10 @@ func TestIngestTarball(t *testing.T) {
 			So(err, ShouldErrLike, datastore.ErrNoSuchEntity)
 		})
 		Convey("happy", func() {
+			g := makeAuthGroup(ctx, "administrators")
+			g.AuthVersionedEntityMixin = testAuthVersionedEntityMixin()
+			CreateAuthGroup(ctx, g, false)
+			So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 			groups, err := IngestTarball(ctx, "test_groups.tar.gz", bytes.NewReader(bundle))
 			So(err, ShouldBeNil)
 			aIdent, _ := identity.MakeIdentity("user:a@example.com")
@@ -225,5 +237,84 @@ func TestIngestTarball(t *testing.T) {
 				},
 			})
 		})
+	})
+}
+
+func TestImportBundles(t *testing.T) {
+	t.Parallel()
+	userIdent := "user:test-modifier@example.com"
+	ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
+		Identity: identity.Identity(userIdent),
+	})
+	ctx = clock.Set(ctx, testclock.New(testModifiedTS))
+	ctx = info.SetImageVersion(ctx, "test-version")
+	ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
+
+	// Need to have administrators for parent group check.
+	adminGroup := emptyAuthGroup(ctx, AdminGroup)
+	datastore.Put(ctx, adminGroup)
+
+	aIdent, _ := identity.MakeIdentity("user:a@example.com")
+
+	sGroupA := testExternalAuthGroup(ctx, "sys/group-a", []string{string(aIdent)})
+	sGroupA.CreatedBy = userIdent
+	sGroupA.AuthDBRev = 2
+	sGroupA.AuthDBPrevRev = 1
+
+	sGroupB := testExternalAuthGroup(ctx, "sys/group-b", []string{string(aIdent)})
+	sGroupB.CreatedBy = userIdent
+	sGroupC := testExternalAuthGroup(ctx, "sys/group-c", []string{string(aIdent)})
+	sGroupC.CreatedBy = userIdent
+
+	bundles := map[string]GroupBundle{
+		"sys": {
+			sGroupA.ID: {
+				aIdent,
+			},
+			sGroupB.ID: {
+				aIdent,
+			},
+			sGroupC.ID: {
+				aIdent,
+			},
+		},
+	}
+
+	Convey("Testing importBundles", t, func() {
+		Convey("creating groups", func() {
+			So(importBundles(ctx, bundles), ShouldBeNil)
+			groups, err := GetAllAuthGroups(ctx)
+			So(err, ShouldBeNil)
+			So(groups, ShouldResemble, []*AuthGroup{
+				adminGroup,
+				sGroupA,
+				sGroupB,
+				sGroupC,
+			})
+			So(taskScheduler.Tasks(), ShouldHaveLength, 2)
+		})
+
+		Convey("Updating Groups", func() {
+			g := testExternalAuthGroup(ctx, "sys/group-a", []string{"user:b@example.com", "user:c@example.com"})
+			_, err := CreateAuthGroup(ctx, g, true)
+			So(err, ShouldBeNil)
+			groups, err := GetAllAuthGroups(ctx)
+			So(err, ShouldBeNil)
+			So(groups, ShouldResemble, []*AuthGroup{
+				adminGroup,
+				g,
+			})
+			So(importBundles(ctx, bundles), ShouldBeNil)
+			So(groups, ShouldResemble, []*AuthGroup{
+				sGroupA,
+				sGroupB,
+				sGroupC,
+			})
+		})
+
+		Convey("Deleting Groups", func() {})
+
+		Convey("CUD Groups all in one", func() {})
+
 	})
 }
