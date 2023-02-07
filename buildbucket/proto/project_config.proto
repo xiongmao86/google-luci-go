@@ -61,51 +61,6 @@ message BuilderConfig {
   reserved 19; // luci_migration_host
   reserved 27; // description of the old format.
 
-  // Describes a cache directory persisted on a bot.
-  // Prerequisite reading in BuildInfra.Swarming.CacheEntry message in
-  // build.proto.
-  //
-  // To share a builder cache among multiple builders, it can be overridden:
-  //
-  //   builders {
-  //     name: "a"
-  //     caches {
-  //       path: "builder"
-  //       name: "my_shared_cache"
-  //     }
-  //   }
-  //   builders {
-  //     name: "b"
-  //     caches {
-  //       path: "builder"
-  //       name: "my_shared_cache"
-  //     }
-  //   }
-  //
-  // Builders "a" and "b" share their builder cache. If an "a" build ran on a
-  // bot and left some files in the builder cache and then a "b" build runs on
-  // the same bot, the same files will be available in the builder cache.
-  message CacheEntry {
-    // Identifier of the cache. Length is limited to 128.
-    // Defaults to path.
-    // See also BuildInfra.Swarming.CacheEntry.name in build.proto.
-    string name = 1;
-
-    // Relative path where the cache in mapped into. Required.
-    // See also BuildInfra.Swarming.CacheEntry.path in build.proto.
-    string path = 2;
-
-    // Number of seconds to wait for a bot with a warm cache to pick up the
-    // task, before falling back to a bot with a cold (non-existent) cache.
-    // See also BuildInfra.Swarming.CacheEntry.wait_for_warm_cache in build.proto.
-    // The value must be multiples of 60 seconds.
-    int32 wait_for_warm_cache_secs = 3;
-
-    // Environment variable with this name will be set to the path to the cache
-    // directory.
-    string env_var = 4;
-  }
-
   // DEPRECATED. See BuilderConfig.executable and BuilderConfig.properties
   //
   // To specify a recipe name, pass "$recipe_engine" property which is a JSON
@@ -320,7 +275,7 @@ message BuilderConfig {
   buildbucket.v2.Trinary wait_for_capacity = 29;
 
   // Caches that should be present on the bot.
-  repeated CacheEntry caches = 9;
+  repeated buildbucket.v2.CacheEntry caches = 9;
 
   // If YES, generate monotonically increasing contiguous numbers for each
   // build, unique within the builder.

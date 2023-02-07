@@ -92,7 +92,7 @@ func TestTaskDef(t *testing.T) {
 		}
 		Convey("only base slice", func() {
 			b.Proto.Infra.Swarming = &pb.BuildInfra_Swarming{
-				Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+				Caches: []*pb.CacheEntry{
 					{Name: "shared_builder_cache", Path: "builder"},
 				},
 				TaskDimensions: []*pb.RequestedDimension{
@@ -122,7 +122,7 @@ func TestTaskDef(t *testing.T) {
 			// This ensures the combination of these features works correctly, and that
 			// multiple 'caches' dimensions can be injected.
 			b.Proto.Infra.Swarming = &pb.BuildInfra_Swarming{
-				Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+				Caches: []*pb.CacheEntry{
 					{Name: "shared_builder_cache", Path: "builder", WaitForWarmCache: &durationpb.Duration{Seconds: 60}},
 					{Name: "second_cache", Path: "second", WaitForWarmCache: &durationpb.Duration{Seconds: 360}},
 				},
@@ -243,7 +243,7 @@ func TestTaskDef(t *testing.T) {
 		})
 
 		Convey("normal", func() {
-			b.Proto.Infra.Swarming.Caches = []*pb.BuildInfra_Swarming_CacheEntry{
+			b.Proto.Infra.Swarming.Caches = []*pb.CacheEntry{
 				{Path: "vpython", Name: "vpython", EnvVar: "VPYTHON_VIRTUALENV_ROOT"},
 				{Path: "abc", Name: "abc", EnvVar: "ABC"},
 			}
@@ -363,7 +363,7 @@ func TestSyncBuild(t *testing.T) {
 			Proto: &pb.BuildInfra{
 				Swarming: &pb.BuildInfra_Swarming{
 					Hostname: "swarm",
-					Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+					Caches: []*pb.CacheEntry{
 						{Name: "shared_builder_cache", Path: "builder", WaitForWarmCache: &durationpb.Duration{Seconds: 60}},
 						{Name: "second_cache", Path: "second", WaitForWarmCache: &durationpb.Duration{Seconds: 360}},
 					},
@@ -937,7 +937,7 @@ func TestSubNotify(t *testing.T) {
 				Swarming: &pb.BuildInfra_Swarming{
 					Hostname: "swarm",
 					TaskId:   "task123",
-					Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+					Caches: []*pb.CacheEntry{
 						{Name: "shared_builder_cache", Path: "builder", WaitForWarmCache: &durationpb.Duration{Seconds: 60}},
 						{Name: "second_cache", Path: "second", WaitForWarmCache: &durationpb.Duration{Seconds: 360}},
 					},
