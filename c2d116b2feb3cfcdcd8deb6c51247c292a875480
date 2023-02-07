@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e824a07d_07bd93f7",
+        "filename": "auth/internal/terminal.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T07:16:44Z",
+      "side": 1,
+      "message": "yeah I\u0027m not sure what happened here",
+      "parentUuid": "6e79a84f_70c5eff1",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "c2d116b2feb3cfcdcd8deb6c51247c292a875480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2eb1519b_10310dc6",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-03T00:11:09Z",
       "side": 1,
       "message": "nit: 2023, also apply to other new files",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "c2d116b2feb3cfcdcd8deb6c51247c292a875480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e58080_45147990",
+        "filename": "common/proto/msgpackpb/luagen/examplepb/gen.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T07:16:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2eb1519b_10310dc6",
       "range": {
         "startLine": 1,
         "startChar": 13,
