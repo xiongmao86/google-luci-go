@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ac1f5a1_162db7de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T19:11:50Z",
+      "side": 1,
+      "message": "specifically `jsonpb \u003d\u003e decoded \u003d\u003e wirepb \u003d\u003e decoded`",
+      "range": {
+        "startLine": 32,
+        "startChar": 40,
+        "endLine": 32,
+        "endChar": 41
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9079c297_8c73eee6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T19:11:50Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 36,
+        "startChar": 46,
+        "endLine": 36,
+        "endChar": 59
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e49aa13_b37eb21f",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T19:11:50Z",
+      "side": 1,
+      "message": "I wonder if this should be renamed to like `authhack.GoogleOAuth2Method` or something eventually; as it reads it looks equivalently legitimate to the openid one above.",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 27
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f8249ac_9c118109",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T19:11:50Z",
+      "side": 1,
+      "message": "maybe just drop pRPC in all these docstrings?",
+      "range": {
+        "startLine": 91,
+        "startChar": 34,
+        "endLine": 91,
+        "endChar": 38
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a17ff0e2_ef7a4e5c",
+        "filename": "server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T19:11:50Z",
+      "side": 1,
+      "message": "👍 good doc",
+      "range": {
+        "startLine": 737,
+        "startChar": 0,
+        "endLine": 764,
+        "endChar": 63
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc766c90_8de8c443",
+        "filename": "server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T19:11:50Z",
+      "side": 1,
+      "message": "Must?",
+      "range": {
+        "startLine": 1239,
+        "startChar": 3,
+        "endLine": 1239,
+        "endChar": 9
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c38c98_cc80a81b",
+        "filename": "server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T19:11:50Z",
+      "side": 1,
+      "message": "must",
+      "range": {
+        "startLine": 1252,
+        "startChar": 48,
+        "endLine": 1252,
+        "endChar": 54
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7524f780_9406ef28",
+        "filename": "server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T19:11:50Z",
+      "side": 1,
+      "message": "I don\u0027t suppose it\u0027s worth resetting these to nil in case someone recovers the panic...?\n\n(or... I suppose these fields could be removed in a later CL? like by passing them to prpc.InstallHandlers or something?)",
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f4557e_1755bc93",
+        "filename": "server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1285,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T19:11:50Z",
+      "side": 1,
+      "message": "til",
+      "range": {
+        "startLine": 1285,
+        "startChar": 36,
+        "endLine": 1285,
+        "endChar": 42
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f76e07a_0f903929",
+        "filename": "server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1290,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T19:11:50Z",
+      "side": 1,
+      "message": "I assume this is legacy/difficult to change now?\n\n(i.e. to just remove this, or extend it to openid first?)\n\nedit: I read the next paragraph...",
+      "range": {
+        "startLine": 1287,
+        "startChar": 14,
+        "endLine": 1290,
+        "endChar": 28
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67c4a337_480b5359",
+        "filename": "server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T19:11:50Z",
+      "side": 1,
+      "message": "must",
+      "range": {
+        "startLine": 1313,
+        "startChar": 3,
+        "endLine": 1313,
+        "endChar": 9
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
