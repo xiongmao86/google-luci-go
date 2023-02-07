@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7492509f_257c8cda",
+        "filename": "common/proto/msgpackpb/luagen/main.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-07T07:20:59Z",
+      "side": 1,
+      "message": "@ddoman@chromium.org FYI I updated this comment with more up to date info.",
+      "revId": "aa44b48ed63637409ecf500adcc3684dc1d676f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
