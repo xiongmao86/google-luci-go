@@ -773,7 +773,7 @@ func validateDimensions(ctx *validation.Context, dimensions []string) {
 	}
 }
 
-func validateCaches(ctx *validation.Context, caches []*pb.BuilderConfig_CacheEntry) {
+func validateCaches(ctx *validation.Context, caches []*pb.CacheEntry) {
 	cacheNames := stringset.New(len(caches))
 	cachePaths := stringset.New(len(caches))
 	fallbackSecs := make(map[int32]bool)
@@ -788,12 +788,12 @@ func validateCaches(ctx *validation.Context, caches []*pb.BuilderConfig_CacheEnt
 		}
 		cacheNames.Add(cache.Name)
 		cachePaths.Add(cache.Path)
-		switch secs := cache.WaitForWarmCacheSecs; {
+		switch secs := int32(cache.GetWaitForWarmCache().GetSeconds()); {
 		case secs == 0:
 		case secs < 60:
-			ctx.Errorf("wait_for_warm_cache_secs must be at least 60 seconds")
+			ctx.Errorf("wait_for_warm_cache must be at least 60 seconds")
 		case secs%60 != 0:
-			ctx.Errorf("wait_for_warm_cache_secs must be rounded on 60 seconds")
+			ctx.Errorf("wait_for_warm_cache must be rounded on 60 seconds")
 		default:
 			fallbackSecs[secs] = true
 		}
@@ -802,11 +802,11 @@ func validateCaches(ctx *validation.Context, caches []*pb.BuilderConfig_CacheEnt
 
 	if len(fallbackSecs) > 7 {
 		// There can only be 8 task_slices.
-		ctx.Errorf("'too many different (%d) wait_for_warm_cache_secs values; max 7", len(fallbackSecs))
+		ctx.Errorf("'too many different (%d) wait_for_warm_cache values; max 7", len(fallbackSecs))
 	}
 }
 
-func validateCacheEntry(ctx *validation.Context, entry *pb.BuilderConfig_CacheEntry) {
+func validateCacheEntry(ctx *validation.Context, entry *pb.CacheEntry) {
 	switch name := entry.Name; {
 	case name == "":
 		ctx.Errorf("name: required")

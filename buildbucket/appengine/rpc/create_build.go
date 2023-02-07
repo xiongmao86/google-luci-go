@@ -239,7 +239,7 @@ func validateInfraBuildbucket(ctx context.Context, ib *pb.BuildInfra_Buildbucket
 	return nil
 }
 
-func validateCaches(caches []*pb.BuildInfra_Swarming_CacheEntry) error {
+func validateCaches(caches []*pb.CacheEntry) error {
 	names := stringset.New(len(caches))
 	paths := stringset.New(len(caches))
 	for i, cache := range caches {

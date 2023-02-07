@@ -387,8 +387,8 @@ func TestValidateProject(t *testing.T) {
 				builders {
 					name: "bad secs"
 					swarming_host: "swarming.example.com"
-					caches { path: "aa" name: "aa" wait_for_warm_cache_secs: 61 }
-					caches { path: "bb" name: "bb" wait_for_warm_cache_secs: 59 }
+					caches { path: "aa" name: "aa" wait_for_warm_cache: {seconds: 61} }
+					caches { path: "bb" name: "bb" wait_for_warm_cache: {seconds: 59} }
 					exe {
 						cipd_package: "infra/executable/bar"
 						cipd_version: "refs/heads/main"
@@ -398,14 +398,14 @@ func TestValidateProject(t *testing.T) {
 				builders {
 					name: "many"
 					swarming_host: "swarming.example.com"
-					caches { path: "a" name: "a" wait_for_warm_cache_secs: 60 }
-					caches { path: "b" name: "b" wait_for_warm_cache_secs: 120 }
-					caches { path: "c" name: "c" wait_for_warm_cache_secs: 180 }
-					caches { path: "d" name: "d" wait_for_warm_cache_secs: 240 }
-					caches { path: "e" name: "e" wait_for_warm_cache_secs: 300 }
-					caches { path: "f" name: "f" wait_for_warm_cache_secs: 360 }
-					caches { path: "g" name: "g" wait_for_warm_cache_secs: 420 }
-					caches { path: "h" name: "h" wait_for_warm_cache_secs: 480 }
+					caches { path: "a" name: "a" wait_for_warm_cache: {seconds: 60} }
+					caches { path: "b" name: "b" wait_for_warm_cache: {seconds: 120} }
+					caches { path: "c" name: "c" wait_for_warm_cache: {seconds: 180} }
+					caches { path: "d" name: "d" wait_for_warm_cache: {seconds: 240} }
+					caches { path: "e" name: "e" wait_for_warm_cache: {seconds: 300} }
+					caches { path: "f" name: "f" wait_for_warm_cache: {seconds: 360} }
+					caches { path: "g" name: "g" wait_for_warm_cache: {seconds: 420} }
+					caches { path: "h" name: "h" wait_for_warm_cache: {seconds: 480} }
 					exe {
 						cipd_package: "infra/executable/bar"
 						cipd_version: "refs/heads/main"
@@ -425,9 +425,9 @@ func TestValidateProject(t *testing.T) {
 			So(ve.Errors[5].Error(), ShouldContainSubstring, "(swarming / builders #0 - b1 / caches #4 / path): cannot start with '/'")
 			So(ve.Errors[6].Error(), ShouldContainSubstring, "(swarming / builders #1 - rel / caches #1): duplicate name")
 			So(ve.Errors[7].Error(), ShouldContainSubstring, "(swarming / builders #1 - rel / caches #1): duplicate path")
-			So(ve.Errors[8].Error(), ShouldContainSubstring, "(swarming / builders #2 - bad secs / caches #0): wait_for_warm_cache_secs must be rounded on 60 seconds")
-			So(ve.Errors[9].Error(), ShouldContainSubstring, "(swarming / builders #2 - bad secs / caches #1): wait_for_warm_cache_secs must be at least 60 seconds")
-			So(ve.Errors[10].Error(), ShouldContainSubstring, "(swarming / builders #3 - many): 'too many different (8) wait_for_warm_cache_secs values; max 7")
+			So(ve.Errors[8].Error(), ShouldContainSubstring, "(swarming / builders #2 - bad secs / caches #0): wait_for_warm_cache must be rounded on 60 seconds")
+			So(ve.Errors[9].Error(), ShouldContainSubstring, "(swarming / builders #2 - bad secs / caches #1): wait_for_warm_cache must be at least 60 seconds")
+			So(ve.Errors[10].Error(), ShouldContainSubstring, "(swarming / builders #3 - many): 'too many different (8) wait_for_warm_cache values; max 7")
 		})
 
 		Convey("bad experiments in builders cfg", func() {

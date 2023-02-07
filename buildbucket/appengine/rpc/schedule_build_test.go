@@ -474,7 +474,7 @@ func TestScheduleBuild(t *testing.T) {
 								Hostname: "rdbHost",
 							},
 							Swarming: &pb.BuildInfra_Swarming{
-								Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+								Caches: []*pb.CacheEntry{
 									{
 										Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 										Path: "builder",
@@ -596,7 +596,7 @@ func TestScheduleBuild(t *testing.T) {
 							},
 							Swarming: &pb.BuildInfra_Swarming{
 								Hostname: "host",
-								Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+								Caches: []*pb.CacheEntry{
 									{
 										Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 										Path: "builder",
@@ -704,7 +704,7 @@ func TestScheduleBuild(t *testing.T) {
 						},
 						Swarming: &pb.BuildInfra_Swarming{
 							Hostname: "host",
-							Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+							Caches: []*pb.CacheEntry{
 								{
 									Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 									Path: "builder",
@@ -862,7 +862,7 @@ func TestScheduleBuild(t *testing.T) {
 						},
 						Swarming: &pb.BuildInfra_Swarming{
 							Hostname: "host",
-							Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+							Caches: []*pb.CacheEntry{
 								{
 									Name: "builder_943d53aa636f1497a9367662af111471018b08dcd116ae5405ff9fab3b2d5682_v2",
 									Path: "builder",
@@ -931,7 +931,7 @@ func TestScheduleBuild(t *testing.T) {
 						},
 						Swarming: &pb.BuildInfra_Swarming{
 							Hostname: "host",
-							Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+							Caches: []*pb.CacheEntry{
 								{
 									Name: "builder_943d53aa636f1497a9367662af111471018b08dcd116ae5405ff9fab3b2d5682_v2",
 									Path: "builder",
@@ -999,7 +999,7 @@ func TestScheduleBuild(t *testing.T) {
 							Hostname: "rdbHost",
 						},
 						Swarming: &pb.BuildInfra_Swarming{
-							Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+							Caches: []*pb.CacheEntry{
 								{
 									Name: "builder_e229fa0169afaeb5fa8340560ffb3c5fe529169e0207f7378bd115cd74977bd2_v2",
 									Path: "builder",
@@ -1194,7 +1194,7 @@ func TestScheduleBuild(t *testing.T) {
 						},
 						Swarming: &pb.BuildInfra_Swarming{
 							Hostname: "host",
-							Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+							Caches: []*pb.CacheEntry{
 								{
 									Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 									Path: "builder",
@@ -1399,7 +1399,7 @@ func TestScheduleBuild(t *testing.T) {
 						},
 						Swarming: &pb.BuildInfra_Swarming{
 							Hostname: "host",
-							Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+							Caches: []*pb.CacheEntry{
 								{
 									Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 									Path: "builder",
@@ -3436,7 +3436,7 @@ func TestScheduleBuild(t *testing.T) {
 				},
 				Resultdb: &pb.BuildInfra_ResultDB{},
 				Swarming: &pb.BuildInfra_Swarming{
-					Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+					Caches: []*pb.CacheEntry{
 						{
 							Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 							Path: "builder",
@@ -3481,7 +3481,7 @@ func TestScheduleBuild(t *testing.T) {
 				},
 				Resultdb: &pb.BuildInfra_ResultDB{},
 				Swarming: &pb.BuildInfra_Swarming{
-					Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+					Caches: []*pb.CacheEntry{
 						{
 							Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 							Path: "builder",
@@ -3606,7 +3606,7 @@ func TestScheduleBuild(t *testing.T) {
 				},
 				Resultdb: &pb.BuildInfra_ResultDB{},
 				Swarming: &pb.BuildInfra_Swarming{
-					Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+					Caches: []*pb.CacheEntry{
 						{
 							Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 							Path: "builder",
@@ -3665,7 +3665,7 @@ func TestScheduleBuild(t *testing.T) {
 					BqExports:      bqExports,
 				},
 				Swarming: &pb.BuildInfra_Swarming{
-					Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+					Caches: []*pb.CacheEntry{
 						{
 							Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 							Path: "builder",
@@ -3713,7 +3713,7 @@ func TestScheduleBuild(t *testing.T) {
 					},
 					Resultdb: &pb.BuildInfra_ResultDB{},
 					Swarming: &pb.BuildInfra_Swarming{
-						Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+						Caches: []*pb.CacheEntry{
 							{
 								Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 								Path: "builder",
@@ -3756,7 +3756,7 @@ func TestScheduleBuild(t *testing.T) {
 						},
 						Resultdb: &pb.BuildInfra_ResultDB{},
 						Swarming: &pb.BuildInfra_Swarming{
-							Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+							Caches: []*pb.CacheEntry{
 								{
 									Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 									Path: "builder",
@@ -3796,7 +3796,7 @@ func TestScheduleBuild(t *testing.T) {
 							},
 							Resultdb: &pb.BuildInfra_ResultDB{},
 							Swarming: &pb.BuildInfra_Swarming{
-								Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+								Caches: []*pb.CacheEntry{
 									{
 										Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 										Path: "builder",
@@ -3820,7 +3820,7 @@ func TestScheduleBuild(t *testing.T) {
 						}
 						s := &pb.SettingsCfg{
 							Swarming: &pb.SwarmingSettings{
-								GlobalCaches: []*pb.BuilderConfig_CacheEntry{
+								GlobalCaches: []*pb.CacheEntry{
 									{
 										Path: "cache",
 									},
@@ -3842,7 +3842,7 @@ func TestScheduleBuild(t *testing.T) {
 							},
 							Resultdb: &pb.BuildInfra_ResultDB{},
 							Swarming: &pb.BuildInfra_Swarming{
-								Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+								Caches: []*pb.CacheEntry{
 									{
 										Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 										Path: "builder",
@@ -3862,7 +3862,7 @@ func TestScheduleBuild(t *testing.T) {
 
 					Convey("config", func() {
 						cfg := &pb.BuilderConfig{
-							Caches: []*pb.BuilderConfig_CacheEntry{
+							Caches: []*pb.CacheEntry{
 								{
 									Path: "cache",
 								},
@@ -3890,7 +3890,7 @@ func TestScheduleBuild(t *testing.T) {
 							},
 							Resultdb: &pb.BuildInfra_ResultDB{},
 							Swarming: &pb.BuildInfra_Swarming{
-								Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+								Caches: []*pb.CacheEntry{
 									{
 										Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 										Path: "builder",
@@ -3910,7 +3910,7 @@ func TestScheduleBuild(t *testing.T) {
 
 					Convey("config > global", func() {
 						cfg := &pb.BuilderConfig{
-							Caches: []*pb.BuilderConfig_CacheEntry{
+							Caches: []*pb.CacheEntry{
 								{
 									Name: "builder only name",
 									Path: "builder only path",
@@ -3938,7 +3938,7 @@ func TestScheduleBuild(t *testing.T) {
 						}
 						s := &pb.SettingsCfg{
 							Swarming: &pb.SwarmingSettings{
-								GlobalCaches: []*pb.BuilderConfig_CacheEntry{
+								GlobalCaches: []*pb.CacheEntry{
 									{
 										Name: "global only name",
 										Path: "global only path",
@@ -3973,7 +3973,7 @@ func TestScheduleBuild(t *testing.T) {
 							},
 							Resultdb: &pb.BuildInfra_ResultDB{},
 							Swarming: &pb.BuildInfra_Swarming{
-								Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+								Caches: []*pb.CacheEntry{
 									{
 										Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 										Path: "builder",
@@ -4055,7 +4055,7 @@ func TestScheduleBuild(t *testing.T) {
 					},
 					Resultdb: &pb.BuildInfra_ResultDB{},
 					Swarming: &pb.BuildInfra_Swarming{
-						Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+						Caches: []*pb.CacheEntry{
 							{
 								Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 								Path: "builder",
@@ -4121,7 +4121,7 @@ func TestScheduleBuild(t *testing.T) {
 					},
 					Resultdb: &pb.BuildInfra_ResultDB{},
 					Swarming: &pb.BuildInfra_Swarming{
-						Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+						Caches: []*pb.CacheEntry{
 							{
 								Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 								Path: "builder",
@@ -4163,7 +4163,7 @@ func TestScheduleBuild(t *testing.T) {
 					},
 					Resultdb: &pb.BuildInfra_ResultDB{},
 					Swarming: &pb.BuildInfra_Swarming{
-						Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+						Caches: []*pb.CacheEntry{
 							{
 								Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 								Path: "builder",
@@ -4204,7 +4204,7 @@ func TestScheduleBuild(t *testing.T) {
 					},
 					Resultdb: &pb.BuildInfra_ResultDB{},
 					Swarming: &pb.BuildInfra_Swarming{
-						Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+						Caches: []*pb.CacheEntry{
 							{
 								Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 								Path: "builder",
@@ -5209,7 +5209,7 @@ func TestScheduleBuild(t *testing.T) {
 								Hostname: "rdbHost",
 							},
 							Swarming: &pb.BuildInfra_Swarming{
-								Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+								Caches: []*pb.CacheEntry{
 									{
 										Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
 										Path: "builder",
