@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a10c96d_74764b19",
+        "filename": "cv/internal/configs/validation/project_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-07T19:56:02Z",
+      "side": 0,
+      "message": "This name is not allowed, as stated in config.proto",
+      "range": {
+        "startLine": 330,
+        "startChar": 23,
+        "endLine": 330,
+        "endChar": 31
+      },
+      "revId": "b22bc8401ba796597d2d2b08c3c7a332c54b4080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
