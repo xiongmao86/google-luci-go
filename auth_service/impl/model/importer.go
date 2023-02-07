@@ -88,8 +88,8 @@ type GroupImporterConfig struct {
 
 const GroupNameRE = `^([a-z\-]+/)?[0-9a-z_\-\.@]{1,100}$`
 
-// k: groupName, v: list of identities belonging to group k.
-type groupBundle = map[string][]identity.Identity
+// GroupBundle is a map where k: groupName, v: list of identities belonging to group k.
+type GroupBundle = map[string][]identity.Identity
 
 // GetGroupImporterConfig fetches the GroupImporterConfig entity from the datastore.
 //
@@ -114,7 +114,7 @@ func GetGroupImporterConfig(ctx context.Context) (*GroupImporterConfig, error) {
 
 // ingestTarball handles upload of tarball's specified in 'tarball_upload' config entries.
 // expected to be called in an auth context of the upload PUT request.
-func ingestTarball(ctx context.Context, name string, content io.Reader) (map[string]groupBundle, error) {
+func IngestTarball(ctx context.Context, name string, content io.Reader) (map[string]GroupBundle, error) {
 	g, err := GetGroupImporterConfig(ctx)
 	if err != nil {
 		return nil, err
@@ -153,9 +153,9 @@ func ingestTarball(ctx context.Context, name string, content io.Reader) (map[str
 }
 
 // loadTarball unzips tarball with groups and deserializes them.
-func loadTarball(ctx context.Context, content io.Reader, domain string, systems, groups []string) (map[string]groupBundle, error) {
+func loadTarball(ctx context.Context, content io.Reader, domain string, systems, groups []string) (map[string]GroupBundle, error) {
 	// map looks like: K: system, V: { K: groupName, V: []identities }
-	bundles := make(map[string]groupBundle)
+	bundles := make(map[string]GroupBundle)
 	entries, err := extractTarArchive(content)
 	if err != nil {
 		return nil, err
@@ -185,7 +185,7 @@ func loadTarball(ctx context.Context, content io.Reader, domain string, systems,
 			return nil, err
 		}
 		if _, ok := bundles[system]; !ok {
-			bundles[system] = make(groupBundle)
+			bundles[system] = make(GroupBundle)
 		}
 		bundles[system][filename] = identities
 	}
