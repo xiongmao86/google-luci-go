@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "590a930b_acbf330d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T19:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ac1f5a1_162db7de",
+      "range": {
+        "startLine": 32,
+        "startChar": 40,
+        "endLine": 32,
+        "endChar": 41
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9079c297_8c73eee6",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-07T19:11:50Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 36,
+        "startChar": 46,
+        "endLine": 36,
+        "endChar": 59
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa84349_2ce11f49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T19:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9079c297_8c73eee6",
       "range": {
         "startLine": 36,
         "startChar": 46,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e40f6122_473daf9d",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T19:46:21Z",
+      "side": 1,
+      "message": "Yes, but not in this CL.",
+      "parentUuid": "6e49aa13_b37eb21f",
+      "range": {
+        "startLine": 82,
+        "startChar": 9,
+        "endLine": 82,
+        "endChar": 27
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f8249ac_9c118109",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-07T19:11:50Z",
       "side": 1,
       "message": "maybe just drop pRPC in all these docstrings?",
+      "range": {
+        "startLine": 91,
+        "startChar": 34,
+        "endLine": 91,
+        "endChar": 38
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b383a0e_e27471cb",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T19:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f8249ac_9c118109",
       "range": {
         "startLine": 91,
         "startChar": 34,
@@ -139,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e722327d_ebaf0ac9",
+        "filename": "server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1239,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T19:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc766c90_8de8c443",
+      "range": {
+        "startLine": 1239,
+        "startChar": 3,
+        "endLine": 1239,
+        "endChar": 9
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88c38c98_cc80a81b",
@@ -162,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c79d3cff_0786bda0",
+        "filename": "server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1252,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T19:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88c38c98_cc80a81b",
+      "range": {
+        "startLine": 1252,
+        "startChar": 48,
+        "endLine": 1252,
+        "endChar": 54
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7524f780_9406ef28",
@@ -175,6 +319,24 @@
       "writtenOn": "2023-02-07T19:11:50Z",
       "side": 1,
       "message": "I don\u0027t suppose it\u0027s worth resetting these to nil in case someone recovers the panic...?\n\n(or... I suppose these fields could be removed in a later CL? like by passing them to prpc.InstallHandlers or something?)",
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6967b03_818a05fc",
+        "filename": "server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1267,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T19:46:21Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t suppose it\u0027s worth resetting these to nil in case someone recovers the panic...?\n\nIf someone so actively tries to workaround the documented API behavior enforced by panics, they will find a way to do something weird anyway.\n\nAlso these fields are overridden in Serve() anyway.",
+      "parentUuid": "7524f780_9406ef28",
       "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -238,6 +400,30 @@
       "writtenOn": "2023-02-07T19:11:50Z",
       "side": 1,
       "message": "must",
+      "range": {
+        "startLine": 1313,
+        "startChar": 3,
+        "endLine": 1313,
+        "endChar": 9
+      },
+      "revId": "69ffaf4eefd7e8ea9a23ed49e4638acfc1315cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0d2fab_d9c42a74",
+        "filename": "server/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1313,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-07T19:46:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67c4a337_480b5359",
       "range": {
         "startLine": 1313,
         "startChar": 3,
