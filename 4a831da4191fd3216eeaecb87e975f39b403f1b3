@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8236f1_20def7dd",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-08T01:50:31Z",
+      "side": 1,
+      "message": "sgtm. Nit: add a TODO on the `logging.Warningf` in case it got forgotten.",
+      "parentUuid": "20b48984_23be81f1",
+      "range": {
+        "startLine": 836,
+        "startChar": 0,
+        "endLine": 838,
+        "endChar": 3
+      },
+      "revId": "4a831da4191fd3216eeaecb87e975f39b403f1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f469875_fd2cd54f",
