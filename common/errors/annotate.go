@@ -423,12 +423,18 @@ func dropVersionSuffix(pkg string) string {
 // renderedError is a series of RenderedStacks, one for each goroutine that the
 // error was annotated on.
 type renderedError struct {
+	// if originalError is set and `stacks` is empty, this was just a plain-old Go
+	// error without any stack context.
 	originalError string
 	stacks        []*renderedStack
 }
 
 // toLines renders a full-information stack trace as a series of lines.
 func (r *renderedError) toLines(excludePkgs ...string) lines {
+	if r.originalError != "" && len(r.stacks) == 0 {
+		return []string{r.originalError}
+	}
+
 	buf := bytes.Buffer{}
 	r.dumpTo(&buf, excludePkgs...)
 	return strings.Split(strings.TrimSuffix(buf.String(), "\n"), "\n")
@@ -436,6 +442,10 @@ func (r *renderedError) toLines(excludePkgs ...string) lines {
 
 // dumpTo writes the full-information stack trace to the writer.
 func (r *renderedError) dumpTo(w io.Writer, excludePkgs ...string) (n int, err error) {
+	if r.originalError != "" && len(r.stacks) == 0 {
+		return w.Write([]byte(r.originalError))
+	}
+
 	return iotools.WriteTracker(w, func(w io.Writer) error {
 		if r.originalError != "" {
 			fmt.Fprintf(w, "original error: %s\n\n", r.originalError)
@@ -511,8 +521,17 @@ func renderStack(err error) *renderedError {
 		return curStack.frames[lastAnnotatedFrame]
 	}
 
+	// originalError will hold a pointer in the error tree of the last candidate
+	// error we encountered.
+	originalError := err
+
+	// we attempt to walk the error; we expect to see a mix of stackContexters and
+	// non-stackContexters (i.e. regular Go errors, which may wrap other errors,
+	// possibly even stackContexter errors)
+	needNewOriginalError := false
 	for err != nil {
 		if sc, ok := err.(stackContexter); ok {
+			needNewOriginalError = true
 			ctx := sc.stackContext()
 			if stk := ctx.frameInfo.forStack; stk != nil {
 				frm := getCurFrame(&ctx.frameInfo)
@@ -533,8 +552,14 @@ func renderStack(err error) *renderedError {
 		case Wrapped:
 			err = x.Unwrap()
 		default:
-			ret.originalError = err.Error()
+			// at this point we render from the last originalError we encountered,
+			// which will have one or more 'regular Go' error wrappers.
+			ret.originalError = originalError.Error()
 			err = nil
+		}
+		if needNewOriginalError {
+			originalError = err
+			needNewOriginalError = false
 		}
 	}
 

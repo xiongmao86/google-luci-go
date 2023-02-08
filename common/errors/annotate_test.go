@@ -16,6 +16,7 @@ package errors
 
 import (
 	"context"
+	"fmt"
 	"regexp"
 	"strings"
 	"testing"
@@ -70,7 +71,7 @@ func TestAnnotation(t *testing.T) {
 				`original error: bad thing`,
 				``,
 				`GOROUTINE LINE`,
-				`#? go.chromium.org/luci/common/errors/annotate_test.go:56 - errors.TestAnnotation.func1()`,
+				`#? go.chromium.org/luci/common/errors/annotate_test.go:57 - errors.TestAnnotation.func1()`,
 				`  reason: 20 some error: "stringy"`,
 				`  internal reason: extra(8.200)`,
 				``,
@@ -78,7 +79,7 @@ func TestAnnotation(t *testing.T) {
 				`... skipped SOME frames in pkg "github.com/jtolds/gls"...`,
 				`... skipped SOME frames in pkg "github.com/smartystreets/goconvey/convey"...`,
 				``,
-				`#? go.chromium.org/luci/common/errors/annotate_test.go:55 - errors.TestAnnotation()`,
+				`#? go.chromium.org/luci/common/errors/annotate_test.go:56 - errors.TestAnnotation()`,
 				`#? testing/testing.go:XXX - testing.tRunner()`,
 				`... skipped SOME frames in pkg "runtime"...`,
 			})
@@ -94,7 +95,7 @@ func TestAnnotation(t *testing.T) {
 				`original error: bad thing`,
 				``,
 				`GOROUTINE LINE`,
-				`#? go.chromium.org/luci/common/errors/annotate_test.go:56 - errors.TestAnnotation.func1()`,
+				`#? go.chromium.org/luci/common/errors/annotate_test.go:57 - errors.TestAnnotation.func1()`,
 				`  annotation #0:`,
 				`    reason: outer frame outer`,
 				`  annotation #1:`,
@@ -105,7 +106,7 @@ func TestAnnotation(t *testing.T) {
 				`... skipped SOME frames in pkg "github.com/jtolds/gls"...`,
 				`... skipped SOME frames in pkg "github.com/smartystreets/goconvey/convey"...`,
 				``,
-				`#? go.chromium.org/luci/common/errors/annotate_test.go:55 - errors.TestAnnotation()`,
+				`#? go.chromium.org/luci/common/errors/annotate_test.go:56 - errors.TestAnnotation()`,
 				`#? testing/testing.go:XXX - testing.tRunner()`,
 				`... skipped SOME frames in pkg "runtime"...`,
 			}
@@ -139,6 +140,39 @@ func TestAnnotation(t *testing.T) {
 				FixForTest(lines)
 				So(lines, ShouldResemble, expectedLines)
 			})
+		})
+
+		Convey(`can render external errors with Unwrap`, func() {
+			So(RenderStack(fmt.Errorf("outer: %w", fmt.Errorf("inner"))), ShouldResemble, []string{"outer: inner"})
+		})
+
+		Convey(`can render external errors using Unwrap when Annotated`, func() {
+			e := Annotate(fmt.Errorf("outer: %w", fmt.Errorf("inner")), "annotate").Err()
+			lines := RenderStack(e, `runtime`, `github.com/jtolds/gls`,
+				`github.com/smartystreets/goconvey/convey`)
+			FixForTest(lines)
+
+			expectedLines := []string{
+				`original error: outer: inner`,
+				``,
+				`GOROUTINE LINE`,
+				`#? go.chromium.org/luci/common/errors/annotate_test.go:150 - errors.TestAnnotation.func1.5()`,
+				`  reason: annotate`,
+				``,
+				`... skipped SOME frames in pkg "github.com/smartystreets/goconvey/convey"...`,
+				`... skipped SOME frames in pkg "github.com/jtolds/gls"...`,
+				`... skipped SOME frames in pkg "github.com/smartystreets/goconvey/convey"...`,
+				``,
+				`#? go.chromium.org/luci/common/errors/annotate_test.go:149 - errors.TestAnnotation.func1()`,
+				`... skipped SOME frames in pkg "github.com/smartystreets/goconvey/convey"...`,
+				`... skipped SOME frames in pkg "github.com/jtolds/gls"...`,
+				`... skipped SOME frames in pkg "github.com/smartystreets/goconvey/convey"...`,
+				``,
+				`#? go.chromium.org/luci/common/errors/annotate_test.go:56 - errors.TestAnnotation()`,
+				`#? testing/testing.go:XXX - testing.tRunner()`,
+				`... skipped SOME frames in pkg "runtime"...`,
+			}
+			So(lines, ShouldResemble, expectedLines)
 		})
 	})
 }
