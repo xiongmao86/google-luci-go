@@ -34,6 +34,24 @@
       "parentUuid": "08a5410d_339d1bd1",
       "revId": "ff1603017f0920fbf8f881113c92db561e97bd42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe40e529_b5fb3094",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-08T18:46:16Z",
+      "side": 1,
+      "message": "Could you add a comment to common.CacheENtry to explain the usages of each CacheENtry message and your future plan (i.e. build.infra.swarming.CacheEntry will be removed as a part of swarming-\u003ebackend migration or something)?",
+      "parentUuid": "8be83dc1_562ceea5",
+      "revId": "ff1603017f0920fbf8f881113c92db561e97bd42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
