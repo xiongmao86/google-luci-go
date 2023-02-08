@@ -914,6 +914,10 @@ func setInfra(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.Builder
 			},
 		}
 	} else {
+		// If request has a priority, use that
+		if req.GetPriority() > 0 {
+			priority = req.Priority
+		}
 		build.Infra.Swarming = &pb.BuildInfra_Swarming{
 			Caches:             commonCacheToSwarmingCache(taskCaches),
 			Hostname:           cfg.GetSwarmingHost(),
