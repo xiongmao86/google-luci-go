@@ -225,6 +225,26 @@ func MustResolve(ctx context.Context, eids ...ExternalID) common.TryjobIDs {
 	return tryjobIDs
 }
 
+// ResolveToTryjob resolves an ExternalID to the Tryjob entity.
+//
+// Returns nil if the external id can't be found inside CV.
+func ResolveToTryjob(ctx context.Context, eid ExternalID) (*Tryjob, error) {
+	tjms := &tryjobMap{
+		ExternalID: eid,
+	}
+	switch err := datastore.Get(ctx, tjms); {
+	case err == datastore.ErrNoSuchEntity:
+		return nil, nil
+	case err != nil:
+		return nil, errors.Annotate(err, "failed to resolve external ID: %s", eid).Tag(transient.Tag).Err()
+	}
+	tj := &Tryjob{ID: tjms.InternalID}
+	if err := datastore.Get(ctx, tj); err != nil {
+		return nil, errors.Annotate(err, "failed to load Tryjob entity %d", tj.ID).Tag(transient.Tag).Err()
+	}
+	return tj, nil
+}
+
 // ResolveToTryjobs resolves ExternalIDs to Tryjob entities.
 //
 // If the external id can't be found inside CV, its corresponding Tryjob
