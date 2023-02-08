@@ -17,6 +17,7 @@ package tasks
 import (
 	"context"
 	"net/http"
+	"path/filepath"
 	"strconv"
 	"time"
 
@@ -35,6 +36,7 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/tq"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -111,18 +113,60 @@ func computeHostnameFromTarget(ctx context.Context, target string) (hostname str
 }
 
 // RunTaskRequest related code
+func computeRequestID(hostname string) uuid.UUID {
+	// RequestId = current timestamp + GAE Hostname (which is random)
+	timpestamp := time.Now().Unix()
+	inputStr := strconv.FormatInt(timpestamp, 10) + hostname
+	id := uuid.NewSHA1(uuid.Nil, []byte(inputStr))
+	return id
+}
+
+// computeTaskCaches computes the task caches.
+func computeTaskCaches(build *model.Build) []*pb.CacheEntry {
+	caches := make([]*pb.CacheEntry, len(build.Proto.Infra.Backend.GetCaches()))
+	for i, c := range build.Proto.Infra.Backend.GetCaches() {
+		caches[i] = &pb.CacheEntry{
+			EnvVar:           c.GetEnvVar(),
+			Name:             c.GetName(),
+			Path:             filepath.Join(cacheDir, c.GetPath()),
+			WaitForWarmCache: c.GetWaitForWarmCache(),
+		}
+	}
+	return caches
+}
+
 func computeBackendNewTaskReq(ctx context.Context, build *model.Build, infra *model.BuildInfra) (*pb.RunTaskRequest, error) {
+	// Create task token and secrets.
+	token, err := buildtoken.GenerateToken(build.ID, pb.TokenBody_TASK)
+	if err != nil {
+		return nil, err
+	}
+	secrets := &pb.BuildSecrets{
+		BuildToken:                    token,
+		ResultdbInvocationUpdateToken: build.ResultDBUpdateToken,
+	}
+
 	backend := infra.Proto.GetBackend()
 	if backend == nil {
 		return nil, errors.New("infra.Proto.Backend isn't set")
 	}
 
+	reqID := computeRequestID(infra.Proto.Buildbucket.Hostname)
+
+	caches := computeTaskCaches(build)
+
 	taskReq := &pb.RunTaskRequest{
-		Target:        backend.Task.Id.Target,
-		RequestId:     uuid.New().String(),
-		BuildId:       strconv.FormatInt(build.Proto.Id, 10),
-		Realm:         build.Realm(),
-		BackendConfig: backend.Config,
+		BuildbucketHost:  infra.Proto.Buildbucket.Hostname,
+		BackendToken:     token,
+		Secrets:          secrets,
+		Target:           backend.Task.Id.Target,
+		RequestId:        reqID.String(),
+		BuildId:          strconv.FormatInt(build.Proto.Id, 10),
+		Realm:            build.Realm(),
+		BackendConfig:    backend.Config,
+		ExecutionTimeout: build.Proto.GetExecutionTimeout(),
+		GracePeriod:      build.Proto.GetGracePeriod(),
+		Caches:           caches,
 	}
 	return taskReq, nil
 }
