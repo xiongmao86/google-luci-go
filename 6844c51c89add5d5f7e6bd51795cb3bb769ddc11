@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39c45910_1adc7319",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-08T23:29:34Z",
+      "side": 1,
+      "message": "PTAL\n\nLooks like this:\nhttps://screenshot.googleplex.com/5588huGSteBgKtP\nhttps://screenshot.googleplex.com/4JzNkWsEXSEsomQ\nhttps://screenshot.googleplex.com/5r8rhzrcVkcZrYr\n\nI suck at writing UIs.",
+      "revId": "6844c51c89add5d5f7e6bd51795cb3bb769ddc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8bcf06_f2250691",
+        "filename": "web/rpcexplorer2/src/components/error_alert.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-08T23:29:34Z",
+      "side": 1,
+      "message": "There\u0027ll be more here to format gRPC statuses in a structured form (that\u0027s the reason I decided to make it into a component).",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "6844c51c89add5d5f7e6bd51795cb3bb769ddc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
