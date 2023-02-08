@@ -16,6 +16,24 @@
       "message": "It will break downstream users immediately, see - https://protobuf.dev/programming-guides/dos-donts/#dont-change-the-type-of-a-field.",
       "revId": "ff1603017f0920fbf8f881113c92db561e97bd42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8be83dc1_562ceea5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-08T18:03:02Z",
+      "side": 1,
+      "message": "Yeah when I saw CQ fail all the CV tests I knew this was a bad idea haha. I changed the CL to now still add `CacheEntry` as a common proto message, and then just use that for task backend\u0027s cache. Yes right now it\u0027s \"messy\" cause there are 3 proto messages that are `CacheEntry` (`build.infra.swarming.CacheEntry`, `common.CacheEntry`, `builderConfig.CacheEntry`), but after task backend has been converted, `build.infra.swarming.CacheEntry` will be deleted, so I see this as a temporary messiness.",
+      "parentUuid": "08a5410d_339d1bd1",
+      "revId": "ff1603017f0920fbf8f881113c92db561e97bd42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
