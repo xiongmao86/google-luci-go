@@ -27,12 +27,14 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/auth_service/api/configspb"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 
 	"google.golang.org/protobuf/encoding/prototext"
+	"google.golang.org/protobuf/types/known/fieldmaskpb"
 )
 
 // Imports groups from some external tar.gz bundle or plain text list.
@@ -149,6 +151,9 @@ func IngestTarball(ctx context.Context, name string, content io.Reader) (map[str
 	if err != nil {
 		return nil, errors.Annotate(err, "bad tarball").Err()
 	}
+	if err := importBundles(ctx, bundles); err != nil {
+		return nil, errors.Annotate(err, "could not properly import bundles").Err()
+	}
 	return bundles, nil
 }
 
@@ -222,6 +227,79 @@ func loadGroupFile(identities string, domain string) ([]identity.Identity, error
 	})
 
 	return membersSorted, nil
+}
+
+// importBundles creates, updates, and deletes entries from datastore for external
+// group entries found in the group bundles from the tarball.
+// TODO(cjacomet): Imporove efficiency by being able to commit all entities at once.
+func importBundles(ctx context.Context, bundles map[string]GroupBundle) error {
+	groupsSnapshot, err := GetAllAuthGroups(ctx)
+	if err != nil {
+		return err
+	}
+	var toCreate, toUpdate, toDel []string
+	for sys := range bundles {
+		iGroups := bundles[sys]
+		toCreate, toUpdate, toDel = prepareImport(ctx, sys, groupsSnapshot, iGroups)
+		for _, g := range toCreate {
+			group := makeAuthGroup(ctx, g)
+			group.Members = convertIdentities(iGroups[g])
+			_, err := CreateAuthGroup(ctx, group, true)
+			if err != nil {
+				return err
+			}
+		}
+
+		for _, g := range toUpdate {
+			group := makeAuthGroup(ctx, g)
+			group.Members = convertIdentities(iGroups[g])
+			_, err := UpdateAuthGroup(ctx, group, &fieldmaskpb.FieldMask{
+				Paths: []string{"members"},
+			}, "", true)
+			if err != nil {
+				return err
+			}
+		}
+
+		for _, g := range toDel {
+			if err := DeleteAuthGroup(ctx, g, "", true); err != nil {
+				return err
+			}
+		}
+	}
+
+	return nil
+}
+
+// prepareImport compares the bundle given to the what is currently present in datastore
+// to get the operations for all the groups.
+func prepareImport(ctx context.Context, systemName string, existingGroups []*AuthGroup, iGroups GroupBundle) ([]string, []string, []string) {
+	systemGroups := []string{}
+	iGroupsSet := stringset.New(len(iGroups))
+	for _, eg := range existingGroups {
+		if strings.HasPrefix(eg.ID, fmt.Sprintf("%s/", systemName)) {
+			systemGroups = append(systemGroups, eg.ID)
+		}
+	}
+
+	for groupName := range iGroups {
+		iGroupsSet.Add(groupName)
+	}
+
+	sysGroupsSet := stringset.NewFromSlice(systemGroups...)
+	toCreate := iGroupsSet.Difference(sysGroupsSet).ToSlice()
+	toUpdate := sysGroupsSet.Intersect(iGroupsSet).ToSlice()
+	toDelete := sysGroupsSet.Difference(iGroupsSet).ToSlice()
+
+	return toCreate, toUpdate, toDelete
+}
+
+func convertIdentities(idents []identity.Identity) []string {
+	res := make([]string, len(idents))
+	for i, id := range idents {
+		res[i] = string(id)
+	}
+	return res
 }
 
 // extractTarArchive unpacks a tar archive and returns a map
