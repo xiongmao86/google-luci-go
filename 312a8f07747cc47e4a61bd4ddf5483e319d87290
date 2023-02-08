@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "312a8f07747cc47e4a61bd4ddf5483e319d87290",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfa97872_a05cf96b",
+        "filename": "cv/internal/tryjob/external_id.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-08T23:38:14Z",
+      "side": 1,
+      "message": "Just curious about the design of `tryjobMap` and `Tryjob` data models. How faster of querying by an indexed property(i.e. Tryjob.ExternalID) than a primary key (i.e. tryjobMap.ExternalID)? Is the difference significant?",
+      "range": {
+        "startLine": 232,
+        "startChar": 10,
+        "endLine": 232,
+        "endChar": 19
+      },
+      "revId": "312a8f07747cc47e4a61bd4ddf5483e319d87290",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
