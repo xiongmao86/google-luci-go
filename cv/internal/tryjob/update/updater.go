@@ -49,6 +49,8 @@ type updaterBackend interface {
 	//
 	// MUST NOT modify the given Tryjob object.
 	Update(ctx context.Context, saved *tryjob.Tryjob) (tryjob.Status, *tryjob.Result, error)
+
+	// Parse(ctx context.Context, data any) (tryjob.Status, *tryjob.Result, error)
 }
 
 // rmNotifier abstracts out the Run Manager's Notifier.
@@ -97,6 +99,17 @@ func (u *Updater) RegisterBackend(b updaterBackend) {
 		panic(fmt.Errorf("backend %q is already registered", kind))
 	}
 	u.backends[kind] = b
+}
+
+// Update updates the Tryjob entity associated with the given `eid`.
+//
+// `data` should contain the latest information of the Tryjob from the
+// Tryjob backend system (e.g. Build proto from Buildbucket pubsub).
+//
+// No-op if the Tryjob data stored in CV appears to be newer than the provided
+// data (e.g. has newer Tryjob.Result.UpdateTime)
+func (u *Updater) Update(ctx context.Context, eid tryjob.ExternalID, data any) error {
+	panic("unimplemented")
 }
 
 // errStaleTryjobData may be returned by handle task if a concurrent task
