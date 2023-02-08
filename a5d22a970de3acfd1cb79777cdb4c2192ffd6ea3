@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3434aac5_89ed0231",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-08T23:39:50Z",
+      "side": 1,
+      "message": "I suppose it can\u0027t auto-submit since 2nd CL of the chain isn\u0027t submitted?",
+      "revId": "a5d22a970de3acfd1cb79777cdb4c2192ffd6ea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
