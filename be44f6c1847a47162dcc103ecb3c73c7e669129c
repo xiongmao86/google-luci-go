@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1409a70_69e7a016",
+        "filename": "common/errors/annotate_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-08T00:30:14Z",
+      "side": 1,
+      "message": "this is wrong, this should probably be \"outer: inner\"",
+      "range": {
+        "startLine": 178,
+        "startChar": 28,
+        "endLine": 178,
+        "endChar": 45
+      },
+      "revId": "be44f6c1847a47162dcc103ecb3c73c7e669129c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
