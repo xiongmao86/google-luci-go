@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a3c5b63_bd757774",
+        "filename": "web/rpcexplorer2/src/components/error_alert.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-09T16:16:52Z",
+      "side": 1,
+      "message": "nit: what if error doesn\u0027t have a message attribute (especially since we don\u0027t know what type of instance it is since it\u0027s not RPCError)? Would be super rare, but javascript loves to dish out undefined all the time and then not let you know and just leave text blank, so maybe add a default here?\n\n```\ntext \u003d error.message ? error.message : \u0027Unknown error\u0027\n```\n\nAlso I could just be overly paranoid and you can ignore this haha",
+      "revId": "4955085e06fdbb9e71441552910b66d16906e55d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
