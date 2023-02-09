@@ -356,6 +356,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f0ec1906_e54a0459",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-09T19:46:29Z",
+      "side": 1,
+      "message": "The padding char isn\u0027t set here though.  It would be better if this comment was relocated next to where the padding is set.",
+      "parentUuid": "7c97fde8_b4d51938",
+      "range": {
+        "startLine": 48,
+        "startChar": 20,
+        "endLine": 48,
+        "endChar": 44
+      },
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbd44972_e8538cc2",
         "filename": "common/data/lex64/lex64_test.go",
         "patchSetId": 8

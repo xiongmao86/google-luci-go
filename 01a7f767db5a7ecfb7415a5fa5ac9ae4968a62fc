@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5c03dd_8e4b2913",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2023-02-09T19:46:29Z",
+      "side": 1,
+      "message": "encodingOption is redundant?  GetEncoding(Scheme) (*base64.Encoding, error) seems sufficient",
+      "range": {
+        "startLine": 67,
+        "startChar": 5,
+        "endLine": 67,
+        "endChar": 19
+      },
+      "revId": "01a7f767db5a7ecfb7415a5fa5ac9ae4968a62fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
