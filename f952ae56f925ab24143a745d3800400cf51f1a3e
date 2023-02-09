@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff54494c_e91f4f42",
+        "filename": "common/data/lex64/doc.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T17:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76c23b77_81be8daa",
+      "revId": "f952ae56f925ab24143a745d3800400cf51f1a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4db886ec_a2a29420",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-09T08:43:50Z",
       "side": 1,
       "message": "combine with doc.go?",
+      "revId": "f952ae56f925ab24143a745d3800400cf51f1a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a3bc953_c02fe28e",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T17:41:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4db886ec_a2a29420",
       "revId": "f952ae56f925ab24143a745d3800400cf51f1a3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
