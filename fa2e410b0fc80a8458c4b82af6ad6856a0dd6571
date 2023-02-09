@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05af20a_e8d9c004",
+        "filename": "common/data/lex64/lex64_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-09T08:45:12Z",
+      "side": 1,
+      "message": "nit: I\u0027m fairly certain that encodings are immutable, so you only need this once.",
+      "revId": "fa2e410b0fc80a8458c4b82af6ad6856a0dd6571",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
