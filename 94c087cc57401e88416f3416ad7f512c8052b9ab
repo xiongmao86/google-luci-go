@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e98337_e3c4d625",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-09T08:03:51Z",
+      "side": 1,
+      "message": "Looks like this: https://screenshot.googleplex.com/92A3gjNC3zH6XFA\n\nI\u0027m not super sure about markdown, seems kind of wasteful. But without it the docs looks super bland.\n\nProto descriptor traversal code is based on the existing RPC explorer code.\n\nGetting closer to completion. There are two more features left to implement:\n  * Auto-completion when typing in the request box.\n  * Tooltips with documentation when typing in the request box.",
+      "revId": "94c087cc57401e88416f3416ad7f512c8052b9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
