@@ -217,7 +217,6 @@ func (op *PostStartMessageOp) hasStartMessagePosted(rcl *run.RunCL, ci *gerritpb
 		case data.Action != botdata.Start:
 		case data.TriggeredAt != clTriggeredAt:
 		case data.Revision != rcl.Detail.GetGerrit().GetInfo().GetCurrentRevision():
-		case len(data.CLs) != len(op.Run.CLs):
 		default:
 			return t
 		}
@@ -229,7 +228,6 @@ func (op *PostStartMessageOp) makeSetReviewReq(rcl *run.RunCL) (*gerritpb.SetRev
 	humanMsg := usertext.OnRunStartedGerritMessage(op.Run, op.cfg, op.Env)
 	bd := botdata.BotData{
 		Action:      botdata.Start,
-		CLs:         op.botdataCLs,
 		Revision:    rcl.Detail.GetGerrit().GetInfo().GetCurrentRevision(),
 		TriggeredAt: rcl.Trigger.Time.AsTime(),
 	}

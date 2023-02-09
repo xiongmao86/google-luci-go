@@ -188,7 +188,6 @@ func (impl *Impl) cancelCLTriggers(ctx context.Context, runID common.RunID, toCa
 					Notify:            meta.notify,
 					LeaseDuration:     time.Minute,
 					ConfigGroups:      []*prjcfg.ConfigGroup{cg},
-					RunCLExternalIDs:  runCLExternalIDs,
 					AddToAttentionSet: meta.addToAttention,
 					AttentionReason:   meta.reason,
 					GFactory:          impl.GFactory,

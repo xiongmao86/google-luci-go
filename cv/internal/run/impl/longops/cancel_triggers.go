@@ -197,7 +197,6 @@ func (op *CancelTriggersOp) loadInputs(ctx context.Context) error {
 			Notify:            convertToGerritWhoms(req.Notify),
 			LeaseDuration:     time.Minute,
 			ConfigGroups:      []*prjcfg.ConfigGroup{cfg},
-			RunCLExternalIDs:  allRunCLExternalIDs,
 			AddToAttentionSet: convertToGerritWhoms(req.AddToAttention),
 			AttentionReason:   req.AddToAttentionReason,
 			GFactory:          op.GFactory,
