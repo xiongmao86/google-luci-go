@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76c23b77_81be8daa",
+        "filename": "common/data/lex64/doc.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-09T08:43:50Z",
+      "side": 1,
+      "message": "Put package comments on the \u0027package\u0027 line to have go docs render them.\n\n```\n// Package blah is a blah blah blah.\npackage blah\n```",
+      "revId": "f952ae56f925ab24143a745d3800400cf51f1a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db886ec_a2a29420",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-09T08:43:50Z",
+      "side": 1,
+      "message": "combine with doc.go?",
+      "revId": "f952ae56f925ab24143a745d3800400cf51f1a3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
