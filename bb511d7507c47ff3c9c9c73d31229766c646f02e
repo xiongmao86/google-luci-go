@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd30bfba_c7558db0",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-09T02:10:05Z",
+      "side": 1,
+      "message": "Good idea. Done",
+      "parentUuid": "fea87713_86be660a",
+      "revId": "bb511d7507c47ff3c9c9c73d31229766c646f02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f6a7115_f64cea60",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-07T21:57:23Z",
       "side": 1,
       "message": "what about new patchset run?",
+      "revId": "bb511d7507c47ff3c9c9c73d31229766c646f02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "345e2ff3_c147bb38",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-09T02:10:05Z",
+      "side": 1,
+      "message": "oops. added. I also added QUICK_DRY_RUN. Additional modes are currently enforced to have \"QUICK_DRY_RUN\", but it may change in the future, and there doesn\u0027t seem to be carry the assumption here.",
+      "parentUuid": "5f6a7115_f64cea60",
       "revId": "bb511d7507c47ff3c9c9c73d31229766c646f02e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d7bd24d_fe0d2567",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-09T02:10:05Z",
+      "side": 1,
+      "message": "I don\u0027t know how it\u0027d be useful. The usages of full-run, dry-run, patchset-run are quite different so that I cannot think of a case where a common PostAction is applicable for multiple modes.\n\nEven if there is such a use case, I\u0027d still recommend configuring a separate post action for each mode separate with a dedicated PostAction.Name. Maybe, it\u0027s because I\u0027m biased that they will start diverging at one moment.",
+      "parentUuid": "4d444be9_1ad1e8e9",
+      "revId": "bb511d7507c47ff3c9c9c73d31229766c646f02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56614dc2_2e6bd43f",
         "filename": "cv/internal/configs/validation/project.go",
         "patchSetId": 1
@@ -65,6 +119,30 @@
       "writtenOn": "2023-02-07T21:57:23Z",
       "side": 1,
       "message": "ctx.Exit",
+      "range": {
+        "startLine": 269,
+        "startChar": 5,
+        "endLine": 269,
+        "endChar": 43
+      },
+      "revId": "bb511d7507c47ff3c9c9c73d31229766c646f02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a512c2_c94d8ca1",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-09T02:10:05Z",
+      "side": 1,
+      "message": "oops; done",
+      "parentUuid": "56614dc2_2e6bd43f",
       "range": {
         "startLine": 269,
         "startChar": 5,
