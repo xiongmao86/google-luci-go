@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4245453a_c4b35a99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1224404
+      },
+      "writtenOn": "2023-02-09T08:45:22Z",
+      "side": 1,
+      "message": "So long guys, thanks for all the fish! And for your kind words!",
+      "revId": "fb035ecc97d5c2807905986ea29faf4ac4d4ce87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
