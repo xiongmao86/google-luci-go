@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715ce5aa_449dc09e",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-09T00:48:01Z",
+      "side": 1,
+      "message": "I",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 4
+      },
+      "revId": "aee0a4563e2003f907143bc2afe4f43955e820c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b72f0dab_941503bb",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-09T00:48:01Z",
+      "side": 1,
+      "message": "why not\n\n```\nvar entry *configspb.GroupImporterConfig_TarballUploadEntry\nfor _, tby :\u003d ... {\n  if tbu.Name \u003d\u003d name {\n    entry \u003d tbu\n    break\n  }\n}\n\nif entry \u003d\u003d nil {\n  return nil, errors.New(...)\n}\n```\n\ncopying the entry field-by-field is error prone when new fields are added",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 2
+      },
+      "revId": "aee0a4563e2003f907143bc2afe4f43955e820c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53576abc_f01f7575",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-09T00:48:01Z",
+      "side": 1,
+      "message": "static regexps are usually compiled when they are defined as globals. Replace GroupNameRE string with\n\n```\nvar GroupNameRe \u003d regexp.MustCompile(`^([a-z\\-]+/)?[0-9a-z_\\-\\.@]{1,100}$`)\n```",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 2
+      },
+      "revId": "aee0a4563e2003f907143bc2afe4f43955e820c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267536ce_05dcf713",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-09T00:48:01Z",
+      "side": 1,
+      "message": "You can do it now",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 33
+      },
+      "revId": "aee0a4563e2003f907143bc2afe4f43955e820c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "171bbaf5_52bfb86b",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-09T00:48:01Z",
+      "side": 1,
+      "message": "This is not needed. It redirect anonymous callers to a web page to login. API callers don\u0027t handle redirects. Anonymous calls will just be rejected with a proper error in authorizeAPIAccess.",
+      "range": {
+        "startLine": 132,
+        "startChar": 3,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "aee0a4563e2003f907143bc2afe4f43955e820c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8e1dd1d_1613a3b3",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-09T00:48:01Z",
+      "side": 1,
+      "message": "This one actually should be public (https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/components/components/auth/ui/rest_api.py;l\u003d1424?q\u003d%22server%2Foauth_config%22\u0026ss\u003dchromium), i.e. you can just pass nil instead of `apiMw`, no authentication or authorization is necessary.",
+      "range": {
+        "startLine": 158,
+        "startChar": 38,
+        "endLine": 158,
+        "endChar": 50
+      },
+      "revId": "aee0a4563e2003f907143bc2afe4f43955e820c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3943dafa_aa9a4cba",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-09T00:48:01Z",
+      "side": 1,
+      "message": "This just writes a plan string. API callers expect to see a JSON reply (even on errors). E.g. https://chrome-infra-auth-dev.appspot.com/auth_service/api/v1/authdb/revisions/666 replies with `{\"text\": \"Error message\"}`. I think we should reply in the same form to keep compatibility.",
+      "range": {
+        "startLine": 250,
+        "startChar": 16,
+        "endLine": 250,
+        "endChar": 27
+      },
+      "revId": "aee0a4563e2003f907143bc2afe4f43955e820c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f210bacb_1a8af894",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-09T00:48:01Z",
+      "side": 1,
+      "message": "nit: not necessary",
+      "range": {
+        "startLine": 251,
+        "startChar": 2,
+        "endLine": 251,
+        "endChar": 8
+      },
+      "revId": "aee0a4563e2003f907143bc2afe4f43955e820c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
