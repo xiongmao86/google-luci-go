@@ -159,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff431e3_608a0850",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T03:55:57Z",
+      "side": 1,
+      "message": "Added doc.go. Done.",
+      "parentUuid": "2549967f_d600ee79",
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aea3319c_c24236bc",
@@ -194,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "634e0ee8_40e0ad11",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T03:55:57Z",
+      "side": 1,
+      "message": "speculatively marking resolved.",
+      "parentUuid": "e8c36cb9_74c78d61",
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1db4b3cf_348654af",
@@ -225,6 +261,24 @@
       "side": 1,
       "message": "I disagree. The difference between alphabetV1 and alphabetV2 is the identity of the two non-alphanumeric characters that we need to use in the encoder. The comment makes that easy to see at a glance.",
       "parentUuid": "1db4b3cf_348654af",
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79deae7_2ac26a7c",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T03:55:57Z",
+      "side": 1,
+      "message": "Speculatively marking resolved.",
+      "parentUuid": "959ce527_530cac75",
       "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -276,6 +330,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c97fde8_b4d51938",
+        "filename": "common/data/lex64/lex64.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T03:55:57Z",
+      "side": 1,
+      "message": "Speculatively marking resolved.",
+      "parentUuid": "19d5e7dc_613ebdf6",
+      "range": {
+        "startLine": 48,
+        "startChar": 20,
+        "endLine": 48,
+        "endChar": 44
+      },
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbd44972_e8538cc2",
@@ -289,6 +367,24 @@
       "writtenOn": "2023-02-01T01:51:58Z",
       "side": 1,
       "message": "seems easier to read if you expand the loop, not hard to maintain either",
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b21fac5_06828ed5",
+        "filename": "common/data/lex64/lex64_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T03:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbd44972_e8538cc2",
       "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -310,6 +406,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d58f5bf8_6f48c4a4",
+        "filename": "common/data/lex64/lex64_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T03:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f80096e4_55a2a34c",
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbf4f76a_60648000",
@@ -323,6 +437,24 @@
       "writtenOn": "2023-02-01T01:51:58Z",
       "side": 1,
       "message": "suggest writing these cases as\n\n {name, in, encoding, out}\n \nrather than lumping v1/v2 like so\nalso lets you test padding or specific edge cases if needed",
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e2c9e29_bcba572e",
+        "filename": "common/data/lex64/lex64_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T03:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbf4f76a_60648000",
       "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -344,6 +476,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "679853d2_9637f684",
+        "filename": "common/data/lex64/lex64_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T03:55:57Z",
+      "side": 1,
+      "message": "Ack. This whole suite takes 0.17 seconds. I think it\u0027s fast enough.",
+      "parentUuid": "ae3d265b_547ec91f",
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a56d2747_6d81dee6",
@@ -357,6 +507,24 @@
       "writtenOn": "2023-02-01T01:51:58Z",
       "side": 1,
       "message": "IMO some of these tests are redundant since we\u0027re using stdlib base64.  IMO keep the ordering test and quick test for sanity.",
+      "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d60f92c9_90011f1c",
+        "filename": "common/data/lex64/lex64_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-09T03:55:57Z",
+      "side": 1,
+      "message": "Ack. Removing `TestInputTruncations` since it\u0027s superfluous.",
+      "parentUuid": "a56d2747_6d81dee6",
       "revId": "a59bb49198a5dc112e890a4e777477e07884975f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
