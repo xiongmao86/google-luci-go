@@ -39,6 +39,121 @@
       },
       "revId": "6844c51c89add5d5f7e6bd51795cb3bb769ddc11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f48df0ac_a0ef43c8",
+        "filename": "web/rpcexplorer2/src/data/prpc.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-09T16:10:19Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 0
+      },
+      "revId": "6844c51c89add5d5f7e6bd51795cb3bb769ddc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "584672d4_05a799af",
+        "filename": "web/rpcexplorer2/src/views/method.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-09T16:10:19Z",
+      "side": 1,
+      "message": "is \"??\" a javascript operator? I think it is \"?\".\n\nAlso I should look like\n\n```\nserviceName ? serviceName : \u0027unknown\u0027\n```\n\nhttp://go/mdn/JavaScript/Reference/Operators/Conditional_Operator",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 44
+      },
+      "revId": "6844c51c89add5d5f7e6bd51795cb3bb769ddc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82c21e67_a90542dc",
+        "filename": "web/rpcexplorer2/src/views/method.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-09T16:10:19Z",
+      "side": 1,
+      "message": "^",
+      "range": {
+        "startLine": 74,
+        "startChar": 19,
+        "endLine": 74,
+        "endChar": 42
+      },
+      "revId": "6844c51c89add5d5f7e6bd51795cb3bb769ddc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c721d74_f31a9f37",
+        "filename": "web/rpcexplorer2/src/views/method.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-09T16:10:19Z",
+      "side": 1,
+      "message": "^",
+      "range": {
+        "startLine": 75,
+        "startChar": 12,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "6844c51c89add5d5f7e6bd51795cb3bb769ddc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae9c10ae_cfdd5887",
+        "filename": "web/rpcexplorer2/src/views/method.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-09T16:10:19Z",
+      "side": 1,
+      "message": "nit: usually its not best practice to do pixel level stuff unless you know for sure that your UI will only be displayed on one type of device with one type of resolution. For RPC explorer and this small component it\u0027s fine though. Just a best practice to keep in mind.",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 69
+      },
+      "revId": "6844c51c89add5d5f7e6bd51795cb3bb769ddc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
