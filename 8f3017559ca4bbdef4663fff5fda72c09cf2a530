@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b686e0b_2b55c736",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-09T01:04:09Z",
+      "side": 1,
+      "message": "It\u0027s not about efficiency, it is about correctness. This whole operation should happen transactionally.\n\nWith the way code is written now `groupsSnapshot` can already be stale by the time CreateAuthGroup/UpdateAuthGroup/DeleteAuthGroup are called, i.e. these calls will unconditionally override changes that happened elsewhere.\n\nWhen GetAllAuthGroups and following updates are in the same transaction, datastore will *reject* it if something else modifies entities while the transaction was running.\n\nimportBundles must in the end calls runAuthDBChange *only once* and and then inside this transaction call commitEntity(...) a bunch of times (plus it will need an interface to request deletion of an entity).\n\nAlgorithmically https://source.chromium.org/chromium/infra/infra/+/main:luci/appengine/auth_service/importer.py;l\u003d333 is still the best approach and it should be just translated into Go:\n\n1. Transactionally fetch all current groups and AuthDB revision number identifying this particular state.\n2. Compare them outside the transaction with the imported tarball to discover what groups needs to be created/updated/deleted.\n3. Open a new transaction, **compare the current revision number still matches the revision number from step 1** (which means the outcome of calculations in step 2 is still valid) and apply all changes (create/update/delete corresponding entities) in the same transaction.\n4. If the revision number is different, redo the whole thing from scratch.\n\nTransaction in step 3 will fail if it touches more than 500 entities (https://screenshot.googleplex.com/5meEJUFXbUo8Hch). This happens when there are changes to a lot of imported groups at once. The code needs to do what python code did: split step (3) into a series of smaller transactions (each one still checks auth db revision!).",
+      "range": {
+        "startLine": 234,
+        "startChar": 19,
+        "endLine": 234,
+        "endChar": 84
+      },
+      "revId": "8f3017559ca4bbdef4663fff5fda72c09cf2a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ea8b68e0_fa4ef2c0",
         "filename": "auth_service/impl/model/importer.go",
         "patchSetId": 11
