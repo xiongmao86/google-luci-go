@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b33355a_2416a860",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-02-09T17:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "715ce5aa_449dc09e",
+      "range": {
+        "startLine": 115,
+        "startChar": 3,
+        "endLine": 115,
+        "endChar": 4
+      },
+      "revId": "aee0a4563e2003f907143bc2afe4f43955e820c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b72f0dab_941503bb",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a65d9c17_70a192a1",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-02-09T17:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b72f0dab_941503bb",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 2
+      },
+      "revId": "aee0a4563e2003f907143bc2afe4f43955e820c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53576abc_f01f7575",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-02-09T00:48:01Z",
       "side": 1,
       "message": "static regexps are usually compiled when they are defined as globals. Replace GroupNameRE string with\n\n```\nvar GroupNameRe \u003d regexp.MustCompile(`^([a-z\\-]+/)?[0-9a-z_\\-\\.@]{1,100}$`)\n```",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 2
+      },
+      "revId": "aee0a4563e2003f907143bc2afe4f43955e820c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "513f5e1c_8364b3d7",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-02-09T17:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53576abc_f01f7575",
       "range": {
         "startLine": 163,
         "startChar": 0,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "319ce3a3_db17d4b0",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-02-09T17:20:52Z",
+      "side": 1,
+      "message": "Changed comment since gopkg slices is under exp/\n\nhttps://pkg.go.dev/golang.org/x/exp/slices",
+      "parentUuid": "267536ce_05dcf713",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 33
+      },
+      "revId": "aee0a4563e2003f907143bc2afe4f43955e820c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "171bbaf5_52bfb86b",
         "filename": "auth_service/services/frontend/main.go",
         "patchSetId": 9
@@ -106,6 +202,30 @@
       "writtenOn": "2023-02-09T00:48:01Z",
       "side": 1,
       "message": "This is not needed. It redirect anonymous callers to a web page to login. API callers don\u0027t handle redirects. Anonymous calls will just be rejected with a proper error in authorizeAPIAccess.",
+      "range": {
+        "startLine": 132,
+        "startChar": 3,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "aee0a4563e2003f907143bc2afe4f43955e820c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcf6f56b_47e7a413",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-02-09T17:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "171bbaf5_52bfb86b",
       "range": {
         "startLine": 132,
         "startChar": 3,
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "360fd272_f14d78ac",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-02-09T17:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e1dd1d_1613a3b3",
+      "range": {
+        "startLine": 158,
+        "startChar": 38,
+        "endLine": 158,
+        "endChar": 50
+      },
+      "revId": "aee0a4563e2003f907143bc2afe4f43955e820c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3943dafa_aa9a4cba",
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48bf5bf9_8199c904",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-02-09T17:20:52Z",
+      "side": 1,
+      "message": "Done, switched to just verifying that identity is not anonymous as authorization checks happen in IngestTarball.",
+      "parentUuid": "3943dafa_aa9a4cba",
+      "range": {
+        "startLine": 250,
+        "startChar": 16,
+        "endLine": 250,
+        "endChar": 27
+      },
+      "revId": "aee0a4563e2003f907143bc2afe4f43955e820c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f210bacb_1a8af894",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-02-09T00:48:01Z",
       "side": 1,
       "message": "nit: not necessary",
+      "range": {
+        "startLine": 251,
+        "startChar": 2,
+        "endLine": 251,
+        "endChar": 8
+      },
+      "revId": "aee0a4563e2003f907143bc2afe4f43955e820c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6990c5ee_253d8101",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-02-09T17:20:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f210bacb_1a8af894",
       "range": {
         "startLine": 251,
         "startChar": 2,
