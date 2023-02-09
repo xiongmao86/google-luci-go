@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c70d15_54f5b363",
+        "filename": "web/rpcexplorer2/src/data/prpc.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-09T20:27:19Z",
+      "side": 1,
+      "message": "nit: I think there is some formatting/indentation changes here.",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 21
+      },
+      "revId": "2181f2957f68ba517fce22fe98430f4c303f40ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
