@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03abe752_8fa778f6",
+        "filename": "web/rpcexplorer2/src/data/prpc.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-09T19:46:13Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "f48df0ac_a0ef43c8",
+      "range": {
+        "startLine": 193,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 0
+      },
+      "revId": "6844c51c89add5d5f7e6bd51795cb3bb769ddc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "584672d4_05a799af",
@@ -87,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0e3ce1_948b4a83",
+        "filename": "web/rpcexplorer2/src/views/method.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-09T19:46:13Z",
+      "side": 1,
+      "message": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Nullish_coalescing\n\nIt is mostly a shortest way to silence typescript type checker that believes `serviceName` and `methodName` are `string | undefined`. \u0027??\u0027 removes `| undefined` part.",
+      "parentUuid": "584672d4_05a799af",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 44
+      },
+      "revId": "6844c51c89add5d5f7e6bd51795cb3bb769ddc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82c21e67_a90542dc",
@@ -100,6 +148,30 @@
       "writtenOn": "2023-02-09T16:10:19Z",
       "side": 1,
       "message": "^",
+      "range": {
+        "startLine": 74,
+        "startChar": 19,
+        "endLine": 74,
+        "endChar": 42
+      },
+      "revId": "6844c51c89add5d5f7e6bd51795cb3bb769ddc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf64ad5_ca76ab5d",
+        "filename": "web/rpcexplorer2/src/views/method.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-09T19:46:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "82c21e67_a90542dc",
       "range": {
         "startLine": 74,
         "startChar": 19,
@@ -135,6 +207,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5fc7b035_cf513c0d",
+        "filename": "web/rpcexplorer2/src/views/method.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-09T19:46:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c721d74_f31a9f37",
+      "range": {
+        "startLine": 75,
+        "startChar": 12,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "6844c51c89add5d5f7e6bd51795cb3bb769ddc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ae9c10ae_cfdd5887",
         "filename": "web/rpcexplorer2/src/views/method.tsx",
         "patchSetId": 3
@@ -146,6 +242,30 @@
       "writtenOn": "2023-02-09T16:10:19Z",
       "side": 1,
       "message": "nit: usually its not best practice to do pixel level stuff unless you know for sure that your UI will only be displayed on one type of device with one type of resolution. For RPC explorer and this small component it\u0027s fine though. Just a best practice to keep in mind.",
+      "range": {
+        "startLine": 158,
+        "startChar": 12,
+        "endLine": 158,
+        "endChar": 69
+      },
+      "revId": "6844c51c89add5d5f7e6bd51795cb3bb769ddc11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c426d8f0_8c787577",
+        "filename": "web/rpcexplorer2/src/views/method.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-09T19:46:13Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "ae9c10ae_cfdd5887",
       "range": {
         "startLine": 158,
         "startChar": 12,
