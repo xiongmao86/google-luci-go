@@ -16,6 +16,24 @@
       "message": "So long guys, thanks for all the fish! And for your kind words!",
       "revId": "fb035ecc97d5c2807905986ea29faf4ac4d4ce87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aaaf98d_299a42a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-09T19:25:06Z",
+      "side": 1,
+      "message": "you will be missed, Roberto. Adiós",
+      "parentUuid": "4245453a_c4b35a99",
+      "revId": "fb035ecc97d5c2807905986ea29faf4ac4d4ce87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
