@@ -249,6 +249,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1d32038e_317844f3",
+        "filename": "tools/cmd/luapp/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-10T02:29:38Z",
+      "side": 1,
+      "message": "My claim is that vim users can configure vimrc to use lua syntax highlight for luapp files.",
+      "parentUuid": "57b4457a_21e15f66",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 50
+      },
+      "revId": "d8fca68edf5871113a750eb9af47b0b98a59476a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37a20d28_d4950c26",
         "filename": "tools/cmd/luapp/test.luapp",
         "patchSetId": 5
