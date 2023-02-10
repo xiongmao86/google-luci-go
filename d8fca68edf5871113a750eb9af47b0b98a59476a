@@ -271,6 +271,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "938416f1_da7c462f",
+        "filename": "tools/cmd/luapp/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-10T05:58:13Z",
+      "side": 1,
+      "message": "Eh; luapp is not something that folks would ever set in a vimrc; modelines are for this purpose.\n\n.gen.lua sgtm tho; done.",
+      "parentUuid": "1d32038e_317844f3",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 50
+      },
+      "revId": "d8fca68edf5871113a750eb9af47b0b98a59476a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37a20d28_d4950c26",
@@ -284,6 +308,30 @@
       "writtenOn": "2023-02-07T22:28:10Z",
       "side": 1,
       "message": "nit: Gerrit doesn\u0027t care. My code editor doesn\u0027t care.\n\nMaybe use \".pp.lua\" extension instead (or \".gen.lua\") to still have syntax highlight.\n\nAnother alternative is to always do this thing in runtime (i.e. convert this into a library that operates over https://pkg.go.dev/io/fs#FS) and don\u0027t check in the code at all.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "d8fca68edf5871113a750eb9af47b0b98a59476a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9991d5_b8ea48e1",
+        "filename": "tools/cmd/luapp/test.luapp",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-10T05:58:13Z",
+      "side": 1,
+      "message": "Hm... definitely possible, though I was finding that traceback line numbers were useful (though I SUPPOSE those could be converted, too)",
+      "parentUuid": "37a20d28_d4950c26",
       "range": {
         "startLine": 10,
         "startChar": 0,
