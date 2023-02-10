@@ -22,6 +22,30 @@
       },
       "revId": "2181f2957f68ba517fce22fe98430f4c303f40ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68adb4be_decccc3c",
+        "filename": "web/rpcexplorer2/src/data/prpc.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-10T01:44:25Z",
+      "side": 1,
+      "message": "Sigh... Apparently Typescript language server and eslint both like to auto-format code and they do it differently (at least by default). My editor uses the language server. But apparently we should be using eslint. Reformatted everything with eslint...\n\nPlease stamp again.",
+      "parentUuid": "09c70d15_54f5b363",
+      "range": {
+        "startLine": 258,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 21
+      },
+      "revId": "2181f2957f68ba517fce22fe98430f4c303f40ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
