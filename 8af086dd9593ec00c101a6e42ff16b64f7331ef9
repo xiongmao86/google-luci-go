@@ -22,6 +22,30 @@
       },
       "revId": "8af086dd9593ec00c101a6e42ff16b64f7331ef9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ec1f10_12d00a3f",
+        "filename": "server/port.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-10T21:20:48Z",
+      "side": 1,
+      "message": "It is context.Err(), we don\u0027t care about it.",
+      "parentUuid": "e375f71a_7f49761d",
+      "range": {
+        "startLine": 127,
+        "startChar": 16,
+        "endLine": 127,
+        "endChar": 24
+      },
+      "revId": "8af086dd9593ec00c101a6e42ff16b64f7331ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
