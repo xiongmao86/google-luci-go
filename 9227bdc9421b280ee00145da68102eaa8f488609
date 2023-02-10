@@ -16,6 +16,24 @@
       "message": "Move the change up close here?",
       "revId": "9227bdc9421b280ee00145da68102eaa8f488609",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55451a74_a84943e1",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-10T00:45:50Z",
+      "side": 1,
+      "message": "oh, I originally changed it at here. But because the logic of L571-L585 where it returns the duplicated build if reqID is the same. I don\u0027t want it to be affected by the `defer` function which will set wrong infra and input.prop back to the build.",
+      "parentUuid": "6ae9ab12_c3524d19",
+      "revId": "9227bdc9421b280ee00145da68102eaa8f488609",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
