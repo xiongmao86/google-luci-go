@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ca5d73f_e76815eb",
+        "filename": "server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1043,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-10T20:41:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "868773a5_2104ee02",
+      "range": {
+        "startLine": 1043,
+        "startChar": 31,
+        "endLine": 1043,
+        "endChar": 37
+      },
+      "revId": "49bc4dc4e0d2d2617940a50e9f91ffc5b02c2d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09c30e7a_7b499155",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-10T07:27:59Z",
       "side": 1,
       "message": "should this be using the \"unified\" registrar directly?",
+      "range": {
+        "startLine": 1044,
+        "startChar": 5,
+        "endLine": 1044,
+        "endChar": 36
+      },
+      "revId": "49bc4dc4e0d2d2617940a50e9f91ffc5b02c2d52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e451cafa_dda5425a",
+        "filename": "server/server.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1044,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-10T20:41:05Z",
+      "side": 1,
+      "message": "grpcmon doesn\u0027t have a unified interceptor (because in theory the stream interceptor is sufficient different from the unary one, since it wraps the stream to collect number of messages sent/received; it hasn\u0027t been implemented yet though). \n\nI decided to explicitly keep two chains for clarity.",
+      "parentUuid": "09c30e7a_7b499155",
       "range": {
         "startLine": 1044,
         "startChar": 5,
