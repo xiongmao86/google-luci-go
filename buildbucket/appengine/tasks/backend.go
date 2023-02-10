@@ -16,6 +16,8 @@ package tasks
 
 import (
 	"context"
+	"encoding/base64"
+	"encoding/json"
 	"net/http"
 	"strconv"
 	"time"
@@ -24,8 +26,10 @@ import (
 	"google.golang.org/api/googleapi"
 
 	grpc "google.golang.org/grpc"
+	"google.golang.org/protobuf/proto"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 
+	cipdpb "go.chromium.org/luci/cipd/api/cipd/v1"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -33,6 +37,8 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/caching"
+	"go.chromium.org/luci/server/caching/layered"
 	"go.chromium.org/luci/server/tq"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
@@ -44,7 +50,25 @@ const (
 	// runTaskGiveUpTimeout indicates how long to retry
 	// the CreateBackendTask before giving up with INFRA_FAILURE.
 	runTaskGiveUpTimeout = 10 * 60 * time.Second
+
+	cipdCacheTTL = 10 * time.Minute
 )
+
+type cipdPackageDetails struct {
+	Size int64  `json:"size,omitempty"`
+	Hash string `json:"hash,omitempty"`
+}
+
+var cipdDescribeBootstrapBundleCache = layered.Cache{
+	ProcessLRUCache: caching.RegisterLRUCache(1000),
+	GlobalNamespace: "cipd-describeBootstrapBundle-v1",
+	Marshal:         json.Marshal,
+	Unmarshal: func(blob []byte) (interface{}, error) {
+		res := &cipdPackageDetails{}
+		err := json.Unmarshal(blob, &res)
+		return res, err
+	},
+}
 
 type MockTaskBackendClientKey struct{}
 
@@ -52,21 +76,28 @@ type TaskBackendClient interface {
 	RunTask(ctx context.Context, taskReq *pb.RunTaskRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 }
 
-func newTaskBackendClient(ctx context.Context, host string, project string) (TaskBackendClient, error) {
-	if mockClient, ok := ctx.Value(MockTaskBackendClientKey{}).(TaskBackendClient); ok {
-		return mockClient, nil
-	}
-
+func createRawPrpcClient(ctx context.Context, host, project string) (client *prpc.Client, err error) {
 	t, err := auth.GetRPCTransport(ctx, auth.AsProject, auth.WithProject(project))
 	if err != nil {
 		return nil, err
 	}
-
-	return pb.NewTaskBackendPRPCClient(&prpc.Client{
+	client = &prpc.Client{
 		C:       &http.Client{Transport: t},
 		Host:    host,
 		Options: prpc.DefaultOptions(),
-	}), nil
+	}
+	return
+}
+
+func newTaskBackendClient(ctx context.Context, host string, project string) (TaskBackendClient, error) {
+	if mockClient, ok := ctx.Value(MockTaskBackendClientKey{}).(TaskBackendClient); ok {
+		return mockClient, nil
+	}
+	prpcClient, err := createRawPrpcClient(ctx, host, project)
+	if err != nil {
+		return nil, err
+	}
+	return pb.NewTaskBackendPRPCClient(prpcClient), nil
 }
 
 // BackendClient is the client to communicate with TaskBackend.
@@ -125,6 +156,42 @@ func computeBackendNewTaskReq(ctx context.Context, build *model.Build, infra *mo
 		BackendConfig: backend.Config,
 	}
 	return taskReq, nil
+}
+
+// extractCipdDetails returns a map that maps package (Prefix + variant for each variant)
+// to a cipdPackageDetails object, which is just the hash and size.
+//
+// A Cipd client is created and calls DescribeBootstrapBundle to retrieve the data.
+func extractCipdDetails(ctx context.Context, cipdHost, project string, req *cipdpb.DescribeBootstrapBundleRequest) (details map[string]*cipdPackageDetails, err error) {
+	bytes, err := proto.Marshal(req)
+	if err != nil {
+		return nil, err
+	}
+	cachePrefix := base64.StdEncoding.EncodeToString(bytes)
+	cached, err := cipdDescribeBootstrapBundleCache.GetOrCreate(ctx, cachePrefix, func() (interface{}, time.Duration, error) {
+		var resp map[string]*cipdPackageDetails
+		client, err := createRawPrpcClient(ctx, cipdHost, project)
+		if err != nil {
+			return nil, 0, err
+		}
+		out := &cipdpb.DescribeBootstrapBundleResponse{}
+		err = client.Call(ctx, "Repository", "DescribeBootstrapBundle", req, out)
+		if err != nil {
+			return "", 0, err
+		}
+		for _, file := range out.Files {
+			resp[file.Package] = &cipdPackageDetails{
+				Hash: file.Instance.HexDigest,
+				Size: file.Size,
+			}
+		}
+		return resp, cipdCacheTTL, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	details = cached.(map[string]*cipdPackageDetails)
+	return
 }
 
 // CreateBackendTask creates a backend task for the build.
