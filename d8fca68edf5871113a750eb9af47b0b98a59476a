@@ -225,6 +225,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57b4457a_21e15f66",
+        "filename": "tools/cmd/luapp/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-10T02:17:11Z",
+      "side": 1,
+      "message": "See my comment above. Why not use `.gen.lua` suffix instead of luapp? Then there\u0027ll be syntax highlighting (at least in Gerrit and the editor I\u0027m using, I assume Vim will also be happy to highlight *.lua file).",
+      "parentUuid": "693386d0_1f2afc43",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 50
+      },
+      "revId": "d8fca68edf5871113a750eb9af47b0b98a59476a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37a20d28_d4950c26",
         "filename": "tools/cmd/luapp/test.luapp",
         "patchSetId": 5
