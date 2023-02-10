@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e6ec409_1e9d2673",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-10T23:20:38Z",
+      "side": 1,
+      "message": "This point can be reached only if the status is either WAIT_FOR_SUBMISSION or SUBMITTING.\n\nHowever, the existing code was panicking only when the treeStatus check failed too long. The panic should happen here.",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "26b8515cf6447cdcafca83a0da938c8fabdb4d86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
