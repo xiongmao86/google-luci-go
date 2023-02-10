@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de50d92_0e5e63a9",
+        "filename": "server/internal/gae/gae.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-10T07:57:36Z",
+      "side": 1,
+      "message": "should we be hip and call this metadata?\n\nShould this actually just use https://pkg.go.dev/google.golang.org/grpc@v1.53.0/metadata ?",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "9fc2ade7080f95490e31a88221d3d27019651bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75e87e98_b4d2830f",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-10T07:57:36Z",
+      "side": 1,
+      "message": "what is this on grpc?",
+      "range": {
+        "startLine": 1645,
+        "startChar": 1,
+        "endLine": 1645,
+        "endChar": 72
+      },
+      "revId": "9fc2ade7080f95490e31a88221d3d27019651bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "663340c0_5ea8b877",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-10T07:57:36Z",
+      "side": 1,
+      "message": "should gRPC status code also be in here?",
+      "range": {
+        "startLine": 1652,
+        "startChar": 27,
+        "endLine": 1652,
+        "endChar": 31
+      },
+      "revId": "9fc2ade7080f95490e31a88221d3d27019651bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e3c724a_4cc09a50",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1713,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-10T07:57:36Z",
+      "side": 1,
+      "message": "I\u0027m not sure which field `Request` is referring to?",
+      "range": {
+        "startLine": 1713,
+        "startChar": 20,
+        "endLine": 1713,
+        "endChar": 75
+      },
+      "revId": "9fc2ade7080f95490e31a88221d3d27019651bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dbcf6fc_60efabe4",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1811,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-10T07:57:36Z",
+      "side": 1,
+      "message": "aside: I assume that basically all the serving environments we use should be setting this in a reliable way?",
+      "range": {
+        "startLine": 1811,
+        "startChar": 35,
+        "endLine": 1811,
+        "endChar": 52
+      },
+      "revId": "9fc2ade7080f95490e31a88221d3d27019651bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1a8dd94_9a6e8141",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2735,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-10T07:57:36Z",
+      "side": 1,
+      "message": "what if the original request contains multiple chained values for this (e.g. with a comma)? I\u0027ll see if I can find the answer...\n\nlooks like anything goes, and it\u0027s a mess: https://cloud.google.com/load-balancing/docs/https#x-forwarded-for_header",
+      "range": {
+        "startLine": 2734,
+        "startChar": 36,
+        "endLine": 2735,
+        "endChar": 37
+      },
+      "revId": "9fc2ade7080f95490e31a88221d3d27019651bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "795fd863_c9e80343",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2747,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-10T07:57:36Z",
+      "side": 1,
+      "message": "feels like this is likely a big TODO?",
+      "range": {
+        "startLine": 2744,
+        "startChar": 61,
+        "endLine": 2747,
+        "endChar": 50
+      },
+      "revId": "9fc2ade7080f95490e31a88221d3d27019651bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
