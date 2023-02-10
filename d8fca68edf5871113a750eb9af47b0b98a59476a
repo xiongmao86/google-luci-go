@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa180381_049ff3ce",
+        "filename": "tools/cmd/luapp/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-10T02:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0a95d53_b946fa6c",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "d8fca68edf5871113a750eb9af47b0b98a59476a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae0d3181_e2b2373b",
@@ -104,6 +128,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f7d5525_af7f9826",
+        "filename": "tools/cmd/luapp/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-10T02:11:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad8560d7_fbd4ff82",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 72
+      },
+      "revId": "d8fca68edf5871113a750eb9af47b0b98a59476a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e9cb22_a9e39b18",
+        "filename": "tools/cmd/luapp/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-10T02:11:22Z",
+      "side": 1,
+      "message": "Maybe; the main way this tool will be used is from `go generate` which really doesn\u0027t want any sort of interactive prompting or options. I\u0027m inclined not to for now.",
+      "parentUuid": "ae0d3181_e2b2373b",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 71
+      },
+      "revId": "d8fca68edf5871113a750eb9af47b0b98a59476a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0de3faa_cd09e6aa",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-02-09T02:40:18Z",
       "side": 1,
       "message": "+1 for removing this. (I\u0027m a vim user though)",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 107,
+        "endChar": 50
+      },
+      "revId": "d8fca68edf5871113a750eb9af47b0b98a59476a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "693386d0_1f2afc43",
+        "filename": "tools/cmd/luapp/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-10T02:11:22Z",
+      "side": 1,
+      "message": "Why? Otherwise the file has no syntax highlighting 😞\n\nThis is a lua comment btw.",
+      "parentUuid": "d0de3faa_cd09e6aa",
       "range": {
         "startLine": 107,
         "startChar": 1,
