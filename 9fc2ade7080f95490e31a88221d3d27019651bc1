@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95be463b_25932aa8",
+        "filename": "server/internal/gae/gae.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-10T21:10:24Z",
+      "side": 1,
+      "message": "grpc metadata is not an interface but a map. I don\u0027t want to copy actual memory with all headers just so we can then read a couple of them.\n\nThis is .../internal/*.go code, I don\u0027t think it matters how we name interfaces or how nice they look here.",
+      "parentUuid": "1de50d92_0e5e63a9",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "9fc2ade7080f95490e31a88221d3d27019651bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75e87e98_b4d2830f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-10T07:57:36Z",
       "side": 1,
       "message": "what is this on grpc?",
+      "range": {
+        "startLine": 1645,
+        "startChar": 1,
+        "endLine": 1645,
+        "endChar": 72
+      },
+      "revId": "9fc2ade7080f95490e31a88221d3d27019651bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aacec283_d9758081",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1645,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-10T21:10:24Z",
+      "side": 1,
+      "message": "POST per grpc protocol. gRPC is built on top of http2, so this is not just an arbitrary mapping of grpc concepts to http concepts, there\u0027s some logic behind it thankfully...",
+      "parentUuid": "75e87e98_b4d2830f",
       "range": {
         "startLine": 1645,
         "startChar": 1,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b2933cc_49a54601",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1652,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-10T21:10:24Z",
+      "side": 1,
+      "message": "No, because we can not log it. Cloud Logging doesn\u0027t have a field for it. We can log only https://cloud.google.com/logging/docs/reference/v2/rest/v2/LogEntry and it has only HttpRequest field.\n\nWe can put status code into a separate custom structured field (it will surface in `jsonPayload.fields` and can be used for filtering), but Cloud Logging UI won\u0027t be showing it in a nice way. It only knows how to show HTTP fields.\n\nI think I\u0027ll add it separately later when integrating grpc for real.",
+      "parentUuid": "663340c0_5ea8b877",
+      "range": {
+        "startLine": 1652,
+        "startChar": 27,
+        "endLine": 1652,
+        "endChar": 31
+      },
+      "revId": "9fc2ade7080f95490e31a88221d3d27019651bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e3c724a_4cc09a50",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-02-10T07:57:36Z",
       "side": 1,
       "message": "I\u0027m not sure which field `Request` is referring to?",
+      "range": {
+        "startLine": 1713,
+        "startChar": 20,
+        "endLine": 1713,
+        "endChar": 75
+      },
+      "revId": "9fc2ade7080f95490e31a88221d3d27019651bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6583961e_8e61ac80",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1713,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-10T21:10:24Z",
+      "side": 1,
+      "message": "Updated. CloudErrorsSink has `Request` field which is passed verbatim to Cloud Error Reporting library, which uses it to extract some metadata about the request. As is the case with other cloud libraries, they didn\u0027t consider there might not be an *http.Request.\n\nThis is the only behavioral change in this CL. But I added `Request` plumbing only recently in an attempt to fix errors when submitting error reports (something like \"the error reports needs context populated if the message is not a stack trace\", the context is populated based on *http.Request; \"not a stack trace\" happens with we log wrapped errors). My attempt to fix this didn\u0027t help, so I decided just to undo request plumbing for now to simplify the refactoring.",
+      "parentUuid": "5e3c724a_4cc09a50",
       "range": {
         "startLine": 1713,
         "startChar": 20,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2f95b7_fba7da00",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1811,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-10T21:10:24Z",
+      "side": 1,
+      "message": "Yes, Server docs document that the server must be behind a load balancer or proxy already (we don\u0027t do TLS termination anyway). I added the passage about X-Forwarded-* headers to Server struct doc.\n\nThere\u0027s also this doc https://pkg.go.dev/go.chromium.org/luci/server#hdr-Security_considerations\n\nI don\u0027t know how to make this more discoverable.",
+      "parentUuid": "7dbcf6fc_60efabe4",
+      "range": {
+        "startLine": 1811,
+        "startChar": 35,
+        "endLine": 1811,
+        "endChar": 52
+      },
+      "revId": "9fc2ade7080f95490e31a88221d3d27019651bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1a8dd94_9a6e8141",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5f2ad5_876d8ffe",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2735,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-10T21:10:24Z",
+      "side": 1,
+      "message": "IIRC I verified that GCLB sanitizes this field at least so it looks like a comma-separated list of entries (where some entries must not be really trusted).",
+      "parentUuid": "b1a8dd94_9a6e8141",
+      "range": {
+        "startLine": 2734,
+        "startChar": 36,
+        "endLine": 2735,
+        "endChar": 37
+      },
+      "revId": "9fc2ade7080f95490e31a88221d3d27019651bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "795fd863_c9e80343",
@@ -152,6 +296,30 @@
       "writtenOn": "2023-02-10T07:57:36Z",
       "side": 1,
       "message": "feels like this is likely a big TODO?",
+      "range": {
+        "startLine": 2744,
+        "startChar": 61,
+        "endLine": 2747,
+        "endChar": 50
+      },
+      "revId": "9fc2ade7080f95490e31a88221d3d27019651bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2544a5bd_173e168c",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2747,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-10T21:10:24Z",
+      "side": 1,
+      "message": "This is already mentioned in https://pkg.go.dev/go.chromium.org/luci/server#hdr-Security_considerations as something that can be added if necessary. This is a confusing option to expose which can lead to issues if misconfigured (and it is not obvious when it is misconfigured). \n\nI didn\u0027t want to expose it prematurely considering all hosting environments so far work with defaults hardcoded here.",
+      "parentUuid": "795fd863_c9e80343",
       "range": {
         "startLine": 2744,
         "startChar": 61,
