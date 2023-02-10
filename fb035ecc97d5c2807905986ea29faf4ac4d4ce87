@@ -34,6 +34,24 @@
       "parentUuid": "4245453a_c4b35a99",
       "revId": "fb035ecc97d5c2807905986ea29faf4ac4d4ce87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c19f5f0_4730e365",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-10T17:48:42Z",
+      "side": 1,
+      "message": "You will for sure be missed and wish you best of luck, Roberto.",
+      "parentUuid": "0aaaf98d_299a42a9",
+      "revId": "fb035ecc97d5c2807905986ea29faf4ac4d4ce87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
