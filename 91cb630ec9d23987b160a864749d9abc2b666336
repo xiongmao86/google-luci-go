@@ -22,6 +22,30 @@
       },
       "revId": "91cb630ec9d23987b160a864749d9abc2b666336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "079b50b7_faf75e00",
+        "filename": "server/limiter/grpc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-10T07:03:18Z",
+      "side": 1,
+      "message": "It would work as written :) It would limit number of in-flight requests, where some requests might be long-living streams. Whoever configures this thing will need to account for potentially longevity of requests and set higher limit number. But in general this is very simplistic module, it needs lot more work to be really usable. But no one really cared.",
+      "parentUuid": "4c62cee7_26edf138",
+      "range": {
+        "startLine": 28,
+        "startChar": 29,
+        "endLine": 28,
+        "endChar": 36
+      },
+      "revId": "91cb630ec9d23987b160a864749d9abc2b666336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
