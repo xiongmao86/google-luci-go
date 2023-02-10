@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e66f7f9_71683e0c",
+        "filename": "grpc/grpcutil/interceptors.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-10T06:30:12Z",
+      "side": 1,
+      "message": "recursion in this function is very FP pattern matching flavored.",
+      "revId": "3f8a205b1b2a5bd57dee56876c8863e2082fe182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
