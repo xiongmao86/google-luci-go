@@ -340,6 +340,30 @@
       },
       "revId": "d8fca68edf5871113a750eb9af47b0b98a59476a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36ec9635_5f2af872",
+        "filename": "tools/cmd/luapp/test.luapp",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-10T05:59:36Z",
+      "side": 1,
+      "message": "(LMK if you strongly prefer the embed solution and I can change it on top of this CL stack easily though)",
+      "parentUuid": "7f9991d5_b8ea48e1",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "d8fca68edf5871113a750eb9af47b0b98a59476a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
