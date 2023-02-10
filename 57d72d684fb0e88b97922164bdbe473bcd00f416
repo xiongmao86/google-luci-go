@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76302e32_4ae1ee6e",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-10T21:47:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ad54768_172e1d04",
+      "range": {
+        "startLine": 473,
+        "startChar": 15,
+        "endLine": 473,
+        "endChar": 29
+      },
+      "revId": "57d72d684fb0e88b97922164bdbe473bcd00f416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8076ab4_adb0f0e4",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-02-10T19:57:23Z",
       "side": 1,
       "message": "Del",
+      "revId": "57d72d684fb0e88b97922164bdbe473bcd00f416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d1bda25_f163e393",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-10T21:47:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8076ab4_adb0f0e4",
       "revId": "57d72d684fb0e88b97922164bdbe473bcd00f416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
