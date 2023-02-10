@@ -364,6 +364,30 @@
       },
       "revId": "d8fca68edf5871113a750eb9af47b0b98a59476a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85281f18_66eab206",
+        "filename": "tools/cmd/luapp/test.luapp",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-10T06:59:42Z",
+      "side": 1,
+      "message": "No, I only really cared about *.lua extension. I like colors.",
+      "parentUuid": "36ec9635_5f2af872",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 14
+      },
+      "revId": "d8fca68edf5871113a750eb9af47b0b98a59476a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
