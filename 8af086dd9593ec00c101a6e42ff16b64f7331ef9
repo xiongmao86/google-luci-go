@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e375f71a_7f49761d",
+        "filename": "server/port.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-10T08:03:28Z",
+      "side": 1,
+      "message": "error worth logging in ctx? or return and log in Server?",
+      "range": {
+        "startLine": 127,
+        "startChar": 16,
+        "endLine": 127,
+        "endChar": 24
+      },
+      "revId": "8af086dd9593ec00c101a6e42ff16b64f7331ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
