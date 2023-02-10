@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ad54768_172e1d04",
+        "filename": "cv/internal/gerrit/cancel/cancel.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-10T19:57:23Z",
+      "side": 1,
+      "message": "Can you make a bug to stop appending botdata at all? As discussed in the chat, this is mostly useless in CV and should be deleted if it is not consumed by any users.",
+      "range": {
+        "startLine": 473,
+        "startChar": 15,
+        "endLine": 473,
+        "endChar": 29
+      },
+      "revId": "57d72d684fb0e88b97922164bdbe473bcd00f416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8076ab4_adb0f0e4",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-10T19:57:23Z",
+      "side": 1,
+      "message": "Del",
+      "revId": "57d72d684fb0e88b97922164bdbe473bcd00f416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698139c1_e0fa4680",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-10T19:57:23Z",
+      "side": 1,
+      "message": "We might not need this if we no longer need to compute the runCLExternalIDs",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 3
+      },
+      "revId": "57d72d684fb0e88b97922164bdbe473bcd00f416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

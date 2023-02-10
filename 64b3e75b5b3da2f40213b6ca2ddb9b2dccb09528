@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16c9cf9a_a7b30dbc",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-10T19:57:23Z",
+      "side": 0,
+      "message": "can we delete the input as well?",
+      "range": {
+        "startLine": 164,
+        "startChar": 99,
+        "endLine": 164,
+        "endChar": 139
+      },
+      "revId": "64b3e75b5b3da2f40213b6ca2ddb9b2dccb09528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9728fe35_8852bcac",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-10T19:57:23Z",
+      "side": 0,
+      "message": "Can you also traceback and delete `op.botdataCLs` as well? I believe this is the only usage.",
+      "revId": "64b3e75b5b3da2f40213b6ca2ddb9b2dccb09528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
