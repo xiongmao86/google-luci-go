@@ -39,6 +39,30 @@
       },
       "revId": "6cb31a1788b67098b8e133b136401e3666458063",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbbb6b35_ca1f66c5",
+        "filename": "server/quota/internal/luatest/lua_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-11T01:05:30Z",
+      "side": 1,
+      "message": "Yes, technically, but I figure we can generalize it later.",
+      "parentUuid": "be5e51fe_d7256f5d",
+      "range": {
+        "startLine": 73,
+        "startChar": 1,
+        "endLine": 96,
+        "endChar": 2
+      },
+      "revId": "6cb31a1788b67098b8e133b136401e3666458063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
