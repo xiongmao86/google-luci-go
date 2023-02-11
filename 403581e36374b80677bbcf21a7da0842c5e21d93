@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3309c90_7f5ef37e",
+        "filename": "server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1457,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-11T03:16:22Z",
+      "side": 1,
+      "message": "I\u0027ll need to refactor pRPC to use this as well instead of a bespoke mechanism it is using now (it performs authentication on http.Request level). Then this can be moved into the interceptor chain shared by both servers.",
+      "range": {
+        "startLine": 1457,
+        "startChar": 21,
+        "endLine": 1457,
+        "endChar": 69
+      },
+      "revId": "403581e36374b80677bbcf21a7da0842c5e21d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f68d7c_3c0863d6",
+        "filename": "server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 2603,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-11T03:16:22Z",
+      "side": 1,
+      "message": "This kind of sucks. Another option is to pretend this log doesn\u0027t exist (it will go to stderr in unstructured form and potentially will break JSON stream there).",
+      "range": {
+        "startLine": 2590,
+        "startChar": 1,
+        "endLine": 2603,
+        "endChar": 3
+      },
+      "revId": "403581e36374b80677bbcf21a7da0842c5e21d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
