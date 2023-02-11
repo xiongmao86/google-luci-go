@@ -1,0 +1,435 @@
+-- Copyright 2022 The LUCI Authors
+--
+-- Licensed under the Apache License, Version 2.0 (the "License");
+-- you may not use this file except in compliance with the License.
+-- You may obtain a copy of the License at
+--
+--      http://www.apache.org/licenses/LICENSE-2.0
+--
+-- Unless required by applicable law or agreed to in writing, software
+-- distributed under the License is distributed on an "AS IS" BASIS,
+-- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-- See the License for the specific language governing permissions and
+-- limitations under the License.
+
+
+require 'test_fixtures'
+
+local DO_NOT_CAP_PROPOSED = PB.E["go.chromium.org.luci.server.quota.quotapb.Op.Options"].DO_NOT_CAP_PROPOSED
+local IGNORE_POLICY_BOUNDS = PB.E["go.chromium.org.luci.server.quota.quotapb.Op.Options"].IGNORE_POLICY_BOUNDS
+
+function testAccountGetEmpty()
+  local account = Account:get(KEYS[1])
+  lu.assertTrue(account.new, "getting non-existant account OK")
+  lu.assertEquals(account.key, KEYS[1], "account key is saved")
+end
+
+function testSaveEmptyAccount()
+  local account = Account:get(KEYS[1])
+  account:write()
+  lu.assertEquals(#redis.DATA, 0, "save is a NOOP until we set a value.")
+end
+
+-- Use `./dumper -type Account -out msgpackpb+lua`
+--
+-- {
+--  "balance": 100,
+--  "updated_ts": "2022-12-12T08:41:26+00:00"
+-- }
+--
+-- The msgpackpb+pretty of this is:
+-- [
+--   8i100,
+--   [
+--     32u1670834486,
+--   ],
+-- ]
+local packedAccount = "\146d\145\206c\150\2336"
+
+function testAccountSetValue()
+  local account = Account:get(KEYS[1])
+  account.pb.balance = 100
+
+  account:write()
+  lu.assertEquals(redis.DATA[KEYS[1]], packedAccount, "data is saved in packed form")
+end
+
+function testAccountLoad()
+  redis.call("SET", KEYS[1], packedAccount)
+  local account = Account:get(KEYS[1])
+
+  lu.assertEquals(account.pb.balance, 100)
+  lu.assertEquals(account.pb.updated_ts.seconds, 1670834486)
+end
+
+function testNilAccountSetPolicy()
+  local account = Account:get(KEYS[1])
+  local policy = {
+    policy_ref = PB.new("go.chromium.org.luci.server.quota.quotapb.PolicyRef", {
+      config = "policy_key",
+      key = "policy_name",
+    }),
+    pb = PB.new("go.chromium.org.luci.server.quota.quotapb.Policy", {
+      default = 100,
+      limit = 1000,
+      refill = PB.new("go.chromium.org.luci.server.quota.quotapb.Policy.Refill", {
+        units = 1,
+        interval = 1,
+      }),
+      lifetime = PB.new("google.protobuf.Duration", {
+        seconds = 123,
+      })
+    }),
+  }
+
+  account:setPolicy(policy)
+
+  lu.assertEquals(account.pb.balance, policy.pb.default)
+
+  account:write()
+
+  lu.assertEquals(account.pb.updated_ts, Utils.NOW)
+
+  lu.assertEquals(redis.DATA[KEYS[1]], "\149d\145\206c\150\2336\145\206c\150\2336\146\170policy_key\171policy_name\132\001d\002\205\003\232\003\146\001\001\005\145{")
+  lu.assertEquals(redis.TTL[KEYS[1]], 123000)
+end
+
+function testNilAccountSetPolicyNoRefill()
+  local account = Account:get(KEYS[1])
+  local policy = {
+    policy_ref = PB.new("go.chromium.org.luci.server.quota.quotapb.PolicyRef", {
+      config = "policy_key",
+      key = "policy_name",
+    }),
+    pb = PB.new("go.chromium.org.luci.server.quota.quotapb.Policy", {
+      default = 100,
+      limit = 1000,
+      lifetime = PB.new("google.protobuf.Duration", {
+        seconds = 123,
+      })
+    }),
+  }
+
+  account:setPolicy(policy)
+
+  lu.assertEquals(account.pb.balance, policy.pb.default)
+  lu.assertEquals(account.pb.updated_ts, Utils.NOW)
+
+  account:write()
+
+  lu.assertEquals(redis.DATA[KEYS[1]], "\149d\145\206c\150\2336\145\206c\150\2336\146\170policy_key\171policy_name\131\001d\002\205\003\232\005\145{")
+  lu.assertEquals(redis.TTL[KEYS[1]], 123000)
+end
+
+function testNilAccountSetPolicyInfinite()
+  local account = Account:get(KEYS[1])
+  local policy = {
+    policy_ref = PB.new("go.chromium.org.luci.server.quota.quotapb.PolicyRef", {
+      config = "policy_key",
+      key = "policy_name",
+    }),
+    pb = PB.new("go.chromium.org.luci.server.quota.quotapb.Policy", {
+      default = 100,
+      limit = 1000,
+      refill = PB.new("go.chromium.org.luci.server.quota.quotapb.Policy.Refill", {
+        units = 1,
+        interval = 0, -- infinity
+      }),
+      lifetime = PB.new("google.protobuf.Duration", {
+        seconds = 123,
+      })
+    }),
+  }
+
+  account:setPolicy(policy)
+  lu.assertEquals(account.pb.balance, policy.pb.limit)
+
+  -- note; this is not quite real, ApplyOps would be the only way to do this,
+  -- and it will explicitly avoid decreasing the balance. However applyRefill
+  -- on get should restore this.
+  account.pb.balance = 2
+  lu.assertEquals(account.pb.balance, 2)
+
+  account:write()
+  Account.CACHE = {}
+  account = Account:get(KEYS[1])
+  lu.assertEquals(account.pb.balance, policy.pb.limit)
+
+  lu.assertEquals(redis.DATA[KEYS[1]], "\149\002\145\206c\150\2336\145\206c\150\2336\146\170policy_key\171policy_name\132\001d\002\205\003\232\003\145\001\005\145{")
+  lu.assertEquals(redis.TTL[KEYS[1]], 123000)
+end
+
+function testAccountSetPolicyRefill()
+  local account = Account:get(KEYS[1])
+  account.pb.balance = 100
+  account:write()
+
+  lu.assertEquals(account.pb.balance, 100)
+  lu.assertEquals(account.pb.updated_ts, Utils.NOW)
+
+  Utils.NOW.seconds = Utils.NOW.seconds + 3
+
+  local policy = {
+    policy_ref = PB.new("go.chromium.org.luci.server.quota.quotapb.PolicyRef", {
+      config = "policy_key",
+      key = "policy_name",
+    }),
+    pb = PB.new("go.chromium.org.luci.server.quota.quotapb.Policy", {
+      default = 100,
+      limit = 1000,
+      refill = PB.new("go.chromium.org.luci.server.quota.quotapb.Policy.Refill", {
+        units = 1,
+        interval = 2,
+      }),
+      lifetime = PB.new("google.protobuf.Duration", {
+        seconds = 123,
+      })
+    }),
+  }
+
+  account:setPolicy(policy)
+
+  lu.assertEquals(account.pb.balance, 100)
+  lu.assertEquals(account.pb.policy_ref.config, "policy_key")
+  lu.assertEquals(account.pb.policy_ref.key, "policy_name")
+  lu.assertEquals(account.pb.policy.limit, 1000)
+  lu.assertEquals(account.pb.policy.refill.interval, 2)
+  lu.assertEquals(account.pb.policy_change_ts, Utils.NOW)
+
+  account:write()
+
+  Utils.NOW.seconds = Utils.NOW.seconds + 3
+  Account.CACHE = {}
+  account = Account:get(KEYS[1])
+  lu.assertEquals(account.pb.balance, 102)
+
+  Utils.NOW.seconds = Utils.NOW.seconds + 1
+  Account.CACHE = {}
+  account = Account:get(KEYS[1])
+  lu.assertEquals(account.pb.balance, 102)
+
+  Utils.NOW.seconds = Utils.NOW.seconds + 1
+  Account.CACHE = {}
+  account = Account:get(KEYS[1])
+  lu.assertEquals(account.pb.balance, 103)
+
+  account:write()
+  lu.assertEquals(redis.DATA[KEYS[1]], "\149g\145\206c\150\233>\145\206c\150\2339\146\170policy_key\171policy_name\132\001d\002\205\003\232\003\146\001\002\005\145{")
+  lu.assertEquals(redis.TTL[KEYS[1]], 123000)
+end
+
+function testAccountBalanceExtreme()
+  local account = Account:get(KEYS[1])
+  account.pb.balance = 9007199254740991
+  account:write() -- ok
+
+  account.pb.balance = 9007199254740991 + 1
+  lu.assertErrorMsgContains("overflow", account.write, account)
+
+  account.pb.balance = -9007199254740991
+  account:write() -- ok
+
+  account.pb.balance = -9007199254740991 - 1
+  lu.assertErrorMsgContains("underflows", account.write, account)
+end
+
+function testAccountApplyOpFinitePolicy()
+  local account = Account:get(KEYS[1])
+
+  local p = {
+    pb = PB.new("go.chromium.org.luci.server.quota.quotapb.Policy", {
+      limit = 1000,
+    }),
+    policy_ref = PB.new("go.chromium.org.luci.server.quota.quotapb.PolicyRef", {
+      config = "policy_key",
+      key = "policy_name",
+    }),
+  }
+  account:setPolicy(p)
+
+  local setOp = function(cur, amt, options)
+    account.pb.balance = cur
+    return PB.new("go.chromium.org.luci.server.quota.quotapb.RawOp", {
+      delta = amt,
+      relative_to = "ZERO",
+      options = options or 0,
+    })
+  end
+
+  lu.assertEquals(account:applyOp(setOp(20, 300)), nil)  -- increase < limit
+  lu.assertEquals(account.pb.balance, 300)
+  lu.assertEquals(account:applyOp(setOp(20, 5)), nil)    -- decrease > 0
+  lu.assertEquals(account.pb.balance, 5)
+  lu.assertEquals(account:applyOp(setOp(20, 1000)), nil) -- increase == limit
+  lu.assertEquals(account.pb.balance, 1000)
+  lu.assertEquals(account:applyOp(setOp(20, 0)), nil)    -- decrease == 0
+  lu.assertEquals(account.pb.balance, 0)
+
+  lu.assertEquals(account:applyOp(setOp(-100, 300)), nil)  -- increase < limit
+  lu.assertEquals(account.pb.balance, 300)
+  lu.assertEquals(account:applyOp(setOp(-100, -50)), nil)  -- increase < limit
+  lu.assertEquals(account.pb.balance, -50)
+  lu.assertEquals(account:applyOp(setOp(-100, 0)), nil)    -- increase == 0
+  lu.assertEquals(account.pb.balance, 0)
+  lu.assertEquals(account:applyOp(setOp(-100, 1000)), nil) -- increase == limit
+  lu.assertEquals(account.pb.balance, 1000)
+
+  lu.assertEquals(account:applyOp(setOp(2000, 300)), nil)  -- decrease < limit
+  lu.assertEquals(account.pb.balance, 300)
+  lu.assertEquals(account:applyOp(setOp(2000, 1000)), nil) -- decrease == limit
+  lu.assertEquals(account.pb.balance, 1000)
+  lu.assertEquals(account:applyOp(setOp(2000, 0)), nil)    -- decrease == 0
+  lu.assertEquals(account.pb.balance, 0)
+
+  -- soft cap
+  lu.assertEquals(account:applyOp(setOp(2000, 1500)), nil) -- decrease < limit
+  lu.assertEquals(account.pb.balance, 1000)
+  -- hard cap
+  lu.assertEquals(account:applyOp(setOp(2000, 1500, DO_NOT_CAP_PROPOSED)), nil) -- decrease < limit
+  lu.assertEquals(account.pb.balance, 1500)
+
+
+  local ok, err = pcall(Account.applyOp, account, setOp(20, -1))
+  lu.assertFalse(ok)
+  lu.assertEquals(err.status, "UNDERFLOW")
+  lu.assertEquals(err.balance, 20)
+  lu.assertEquals(account.pb.balance, 20)
+
+  local ok, err = pcall(Account.applyOp, account, setOp(-100, -200))
+  lu.assertFalse(ok)
+  lu.assertEquals(err.status, "UNDERFLOW")
+  lu.assertEquals(err.balance, -100)
+  lu.assertEquals(account.pb.balance, -100)
+
+  local ok, err = pcall(Account.applyOp, account, setOp(20, 1001, DO_NOT_CAP_PROPOSED))
+  lu.assertFalse(ok)
+  lu.assertEquals(err.status, "OVERFLOW")
+  lu.assertEquals(err.balance, 20)
+  lu.assertEquals(account.pb.balance, 20)
+
+  local ok, err = pcall(Account.applyOp, account, setOp(1500, 2000, DO_NOT_CAP_PROPOSED))
+  lu.assertFalse(ok)
+  lu.assertEquals(err.status, "OVERFLOW")
+  lu.assertEquals(err.balance, 1500)
+  lu.assertEquals(account.pb.balance, 1500)
+end
+
+function testAccountApplyOpInfinitePolicy()
+  local account = Account:get(KEYS[1])
+
+  local p = {
+    pb = PB.new("go.chromium.org.luci.server.quota.quotapb.Policy", {
+      limit = 1000,
+      refill = PB.new("go.chromium.org.luci.server.quota.quotapb.Policy.Refill", {
+        units = 1,
+      })
+    }),
+    policy_ref = PB.new("go.chromium.org.luci.server.quota.quotapb.PolicyRef", {
+      config = "policy_key",
+      key = "policy_name",
+    }),
+  }
+  account:setPolicy(p)
+
+  local setOp = function(cur, amt, options)
+    account.pb.balance = cur
+    return PB.new("go.chromium.org.luci.server.quota.quotapb.RawOp", {
+      delta = amt,
+      relative_to = "ZERO",
+      options = options or 0,
+    })
+  end
+
+  lu.assertEquals(account:applyOp(setOp(0, 0)), nil)
+  lu.assertEquals(account.pb.balance, 1000)
+  lu.assertEquals(account:applyOp(setOp(0, 1000)), nil)
+  lu.assertEquals(account.pb.balance, 1000)
+  lu.assertEquals(account:applyOp(setOp(0, 500)), nil)
+  lu.assertEquals(account.pb.balance, 1000)
+  lu.assertEquals(account:applyOp(setOp(2000, 1234)), nil)
+  lu.assertEquals(account.pb.balance, 1000)
+  lu.assertEquals(account:applyOp(setOp(2000, 1234, DO_NOT_CAP_PROPOSED)), nil)
+  lu.assertEquals(account.pb.balance, 1234)
+
+  local ok, err = pcall(Account.applyOp, account, setOp(-2000, -1000))
+  lu.assertFalse(ok)
+  lu.assertEquals(err.status, "UNDERFLOW")
+  lu.assertEquals(err.balance, 1000)
+  lu.assertEquals(account.pb.balance, -2000)
+
+  local ok, err = pcall(Account.applyOp, account, setOp(0, 1001, DO_NOT_CAP_PROPOSED))
+  lu.assertFalse(ok)
+  lu.assertEquals(err.status, "OVERFLOW")
+  lu.assertEquals(err.balance, 1000)
+  lu.assertEquals(account.pb.balance, 0)
+
+  local ok, err = pcall(Account.applyOp, account, setOp(0, -1))
+  lu.assertFalse(ok)
+  lu.assertEquals(err.status, "UNDERFLOW")
+  lu.assertEquals(err.balance, 1000)
+  lu.assertEquals(account.pb.balance, 0)
+end
+
+function testAccountApplyOpZeroPolicy()
+  local account = Account:get(KEYS[1])
+
+  local p = {
+    pb = PB.new("go.chromium.org.luci.server.quota.quotapb.Policy", {
+      limit = 0,
+    }),
+    policy_ref = PB.new("go.chromium.org.luci.server.quota.quotapb.PolicyRef", {
+      config = "policy_key",
+      key = "policy_name",
+    }),
+  }
+  account:setPolicy(p)
+
+  local setOp = function(cur, amt, options)
+    account.pb.balance = cur
+    return PB.new("go.chromium.org.luci.server.quota.quotapb.RawOp", {
+      delta = amt,
+      relative_to = "ZERO",
+      options = options,
+    })
+  end
+
+  lu.assertEquals(account:applyOp(setOp(0, 0)), nil)
+  lu.assertEquals(account.pb.balance, 0)
+  lu.assertEquals(account:applyOp(setOp(100, 1)), nil)
+  lu.assertEquals(account.pb.balance, 0)
+  lu.assertEquals(account:applyOp(setOp(100, 1, DO_NOT_CAP_PROPOSED)), nil)
+  lu.assertEquals(account.pb.balance, 1)
+  lu.assertEquals(account:applyOp(setOp(2000, 1000)), nil)
+  lu.assertEquals(account.pb.balance, 0)
+  lu.assertEquals(account:applyOp(setOp(2000, 1000, DO_NOT_CAP_PROPOSED)), nil)
+  lu.assertEquals(account.pb.balance, 1000)
+  lu.assertEquals(account:applyOp(setOp(-2000, -1000)), nil)
+  lu.assertEquals(account.pb.balance, -1000)
+
+  local ok, err = pcall(Account.applyOp, account, setOp(0, 1000, DO_NOT_CAP_PROPOSED))
+  lu.assertFalse(ok)
+  lu.assertEquals(err.status, "OVERFLOW")
+  lu.assertEquals(err.balance, 0)
+  lu.assertEquals(account.pb.balance, 0)
+
+  local ok, err = pcall(Account.applyOp, account, setOp(-100, 1, DO_NOT_CAP_PROPOSED))
+  lu.assertFalse(ok)
+  lu.assertEquals(err.status, "OVERFLOW")
+  lu.assertEquals(err.balance, -100)
+  lu.assertEquals(account.pb.balance, -100)
+
+  local ok, err = pcall(Account.applyOp, account, setOp(0, 1, DO_NOT_CAP_PROPOSED))
+  lu.assertFalse(ok)
+  lu.assertEquals(err.status, "OVERFLOW")
+  lu.assertEquals(err.balance, 0)
+  lu.assertEquals(account.pb.balance, 0)
+
+  local ok, err = pcall(Account.applyOp, account, setOp(0, -1))
+  lu.assertFalse(ok)
+  lu.assertEquals(err.status, "UNDERFLOW")
+  lu.assertEquals(err.balance, 0)
+  lu.assertEquals(account.pb.balance, 0)
+end
+
+
+return lu.LuaUnit.run("-v")
