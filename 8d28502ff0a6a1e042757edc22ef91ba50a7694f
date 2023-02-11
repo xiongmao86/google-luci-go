@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4e55b83d_8ed8f19b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-11T02:14:16Z",
+      "side": 1,
+      "message": "Abandon this one. It\u0027s not a good fix. Created a bug for a better solution and save it for the next Polish day - https://crbug.com/1414961.",
+      "parentUuid": "797dc7c8_2bdb92c6",
+      "revId": "8d28502ff0a6a1e042757edc22ef91ba50a7694f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "02a351ba_71480b67",
         "filename": "buildbucket/appengine/model/tagindex.go",
         "patchSetId": 2
