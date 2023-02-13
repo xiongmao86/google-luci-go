@@ -22,13 +22,18 @@ import (
 	"testing"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/auth_service/impl/info"
 	"go.chromium.org/luci/auth_service/testsupport"
+	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
+	"go.chromium.org/luci/server/tq"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/clock/testclock"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
@@ -172,6 +177,9 @@ func TestIngestTarball(t *testing.T) {
 	ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
 		Identity: "user:test-push-cron@system.example.com",
 	})
+	ctx = clock.Set(ctx, testclock.New(testCreatedTS))
+	ctx = info.SetImageVersion(ctx, "test-version")
+	ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
 
 	cfg := testGroupImporterConfig()
 
@@ -189,7 +197,7 @@ func TestIngestTarball(t *testing.T) {
 		Convey("unknown", func() {
 			datastore.Put(ctx, cfg)
 			_, err := IngestTarball(ctx, "zzz", nil)
-			So(err, ShouldErrLike, "entry not found in tarball upload names")
+			So(err, ShouldErrLike, "entry is nil")
 		})
 		Convey("unauthorized", func() {
 			badAuthCtx := auth.WithState(ctx, &authtest.FakeState{
@@ -204,6 +212,10 @@ func TestIngestTarball(t *testing.T) {
 			So(err, ShouldErrLike, datastore.ErrNoSuchEntity)
 		})
 		Convey("happy", func() {
+			g := makeAuthGroup(ctx, "administrators")
+			g.AuthVersionedEntityMixin = testAuthVersionedEntityMixin()
+			CreateAuthGroup(ctx, g, false)
+			So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 			groups, err := IngestTarball(ctx, "test_groups.tar.gz", bytes.NewReader(bundle))
 			So(err, ShouldBeNil)
 			aIdent, _ := identity.MakeIdentity("user:a@example.com")
@@ -226,4 +238,114 @@ func TestIngestTarball(t *testing.T) {
 			})
 		})
 	})
+}
+
+func TestImportBundles(t *testing.T) {
+	t.Parallel()
+
+	Convey("Testing importBundles", t, func() {
+		userIdent := identity.Identity("user:test-modifier@example.com")
+		ctx := memory.Use(context.Background())
+		ctx = clock.Set(ctx, testclock.New(testModifiedTS))
+		ctx = info.SetImageVersion(ctx, "test-version")
+		ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
+
+		adminGroup := emptyAuthGroup(ctx, AdminGroup)
+		datastore.Put(ctx, adminGroup)
+
+		aIdent, _ := identity.MakeIdentity("user:a@example.com")
+
+		sGroupA := testExternalAuthGroup(ctx, "sys/group-a", []string{string(aIdent)})
+
+		sGroupB := testExternalAuthGroup(ctx, "sys/group-b", []string{string(aIdent)})
+		sGroupC := testExternalAuthGroup(ctx, "sys/group-c", []string{string(aIdent)})
+
+		eGroupA := testExternalAuthGroup(ctx, "ext/group-a", []string{string(aIdent)})
+
+		bundles := map[string]GroupBundle{
+			"sys": {
+				sGroupA.ID: {
+					aIdent,
+				},
+				sGroupB.ID: {
+					aIdent,
+				},
+				sGroupC.ID: {
+					aIdent,
+				},
+			},
+			"ext": {
+				eGroupA.ID: {
+					aIdent,
+				},
+			},
+		}
+		Convey("Creating groups", func() {
+			So(importBundles(ctx, bundles, userIdent), ShouldBeNil)
+			groupA, err := GetAuthGroup(ctx, sGroupA.ID)
+			So(err, ShouldBeNil)
+			So(groupA.Members, ShouldResemble, sGroupA.Members)
+
+			groupB, err := GetAuthGroup(ctx, sGroupB.ID)
+			So(err, ShouldBeNil)
+			So(groupB.Members, ShouldResemble, sGroupB.Members)
+
+			groupC, err := GetAuthGroup(ctx, sGroupC.ID)
+			So(err, ShouldBeNil)
+			So(groupC.Members, ShouldResemble, sGroupC.Members)
+
+			groupAe, err := GetAuthGroup(ctx, eGroupA.ID)
+			So(err, ShouldBeNil)
+			So(groupAe.Members, ShouldResemble, eGroupA.Members)
+
+			So(taskScheduler.Tasks(), ShouldHaveLength, 2)
+		})
+
+		Convey("Updating Groups", func() {
+			g := testExternalAuthGroup(ctx, "sys/group-a", []string{"user:b@example.com", "user:c@example.com"})
+			_, err := CreateAuthGroup(ctx, g, true)
+			So(err, ShouldBeNil)
+			group, err := GetAuthGroup(ctx, sGroupA.ID)
+			So(err, ShouldBeNil)
+			So(group.Members, ShouldResemble, g.Members)
+			So(importBundles(ctx, bundles, userIdent), ShouldBeNil)
+			group, err = GetAuthGroup(ctx, sGroupA.ID)
+			So(err, ShouldBeNil)
+			So(group.Members, ShouldResemble, sGroupA.Members)
+		})
+
+		Convey("Deleting Groups", func() {
+			g := testExternalAuthGroup(ctx, "sys/group-d", []string{"user:a@example.com"})
+			_, err := CreateAuthGroup(ctx, g, true)
+			So(err, ShouldBeNil)
+
+			// Check to make sure it's there
+			grDS, err := GetAuthGroup(ctx, g.ID)
+			So(err, ShouldBeNil)
+			So(grDS.Members, ShouldResemble, g.Members)
+
+			So(importBundles(ctx, bundles, userIdent), ShouldBeNil)
+
+			_, err = GetAuthGroup(ctx, g.ID)
+			So(err, ShouldErrLike, datastore.ErrNoSuchEntity)
+		})
+
+		Convey("Large groups", func() {
+			bundle := makeGroupBundle(400)
+			So(importBundles(ctx, bundle, userIdent), ShouldBeNil)
+			So(taskScheduler.Tasks(), ShouldHaveLength, 4)
+			groups, err := GetAllAuthGroups(ctx)
+			So(err, ShouldBeNil)
+			So(groups, ShouldHaveLength, 401)
+		})
+	})
+}
+
+func makeGroupBundle(size int) map[string]GroupBundle {
+	bundle := map[string]GroupBundle{}
+	bundle["sys"] = make(GroupBundle, size)
+	for i := 0; i < size; i++ {
+		bundle["sys"][fmt.Sprintf("sys/group-%d", i)] = []identity.Identity{"user:a@example.com"}
+	}
+	return bundle
 }
