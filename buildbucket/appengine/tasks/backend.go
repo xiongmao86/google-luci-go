@@ -19,6 +19,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"net/http"
+	"path/filepath"
 	"strconv"
 	"strings"
 	"time"
@@ -28,6 +29,7 @@ import (
 
 	grpc "google.golang.org/grpc"
 	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/durationpb"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
 
 	cipdpb "go.chromium.org/luci/cipd/api/cipd/v1"
@@ -42,6 +44,7 @@ import (
 	"go.chromium.org/luci/server/caching/layered"
 	"go.chromium.org/luci/server/tq"
 
+	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -72,6 +75,8 @@ var cipdDescribeBootstrapBundleCache = layered.Cache{
 }
 
 type MockTaskBackendClientKey struct{}
+
+type MockCipdClientKey struct{}
 
 // BackendClient is the client to communicate with TaskBackend.
 // It wraps a pb.TaskBackendClient.
@@ -108,8 +113,8 @@ func newRawTaskBackendClient(ctx context.Context, host string, project string) (
 }
 
 // NewBackendClient creates a client to communicate with Buildbucket.
-func NewBackendClient(ctx context.Context, bld *pb.Build) (*BackendClient, error) {
-	hostnname, err := computeHostnameFromTarget(ctx, bld.Infra.Backend.Task.Id.Target)
+func NewBackendClient(ctx context.Context, bld *pb.Build, infra *pb.BuildInfra) (*BackendClient, error) {
+	hostnname, err := computeHostnameFromTarget(ctx, infra.Backend.Task.Id.Target)
 	if err != nil {
 		return nil, err
 	}
@@ -122,6 +127,14 @@ func NewBackendClient(ctx context.Context, bld *pb.Build) (*BackendClient, error
 	return &BackendClient{
 		client: client,
 	}, nil
+}
+
+func NewCipdClient(ctx context.Context, host string, project string) (client *prpc.Client, err error) {
+	if mockClient, ok := ctx.Value(MockCipdClientKey{}).(*prpc.Client); ok {
+		return mockClient, nil
+	}
+	client, err = createRawPrpcClient(ctx, host, project)
+	return
 }
 
 // RunTask returns for the requested task.
@@ -143,22 +156,80 @@ func computeHostnameFromTarget(ctx context.Context, target string) (hostname str
 }
 
 // RunTaskRequest related code
+func computeRequestID(hostname string) uuid.UUID {
+	// RequestId = current timestamp + GAE Hostname (which is random)
+	timpestamp := time.Now().Unix()
+	inputStr := strconv.FormatInt(timpestamp, 10) + hostname
+	id := uuid.NewSHA1(uuid.Nil, []byte(inputStr))
+	return id
+}
+
+// computeTaskCaches computes the task caches.
+func computeTaskCaches(infra *model.BuildInfra) []*pb.CacheEntry {
+	caches := make([]*pb.CacheEntry, len(infra.Proto.Backend.GetCaches()))
+	for i, c := range infra.Proto.Backend.GetCaches() {
+		caches[i] = &pb.CacheEntry{
+			EnvVar:           c.GetEnvVar(),
+			Name:             c.GetName(),
+			Path:             filepath.Join(cacheDir, c.GetPath()),
+			WaitForWarmCache: c.GetWaitForWarmCache(),
+		}
+	}
+	return caches
+}
+
+func computeAgentArgs(build *pb.Build, infra *pb.BuildInfra) (args []string) {
+	args = []string{}
+	// cache-base arg
+	args = append(args, "-cache-base")
+	args = append(args, infra.Bbagent.GetCacheDir())
+
+	// task-id arg
+	args = append(args, "-task-id")
+	args = append(args, infra.Backend.Task.Id.GetId())
+	return
+}
+
 func computeBackendNewTaskReq(ctx context.Context, build *model.Build, infra *model.BuildInfra) (*pb.RunTaskRequest, error) {
+	// Create task token and secrets.
+	token, err := buildtoken.GenerateToken(build.ID, pb.TokenBody_TASK)
+	if err != nil {
+		return nil, err
+	}
+
+	secrets := &pb.BuildSecrets{
+		BuildToken:                    token,
+		ResultdbInvocationUpdateToken: build.ResultDBUpdateToken,
+	}
+
 	backend := infra.Proto.GetBackend()
 	if backend == nil {
 		return nil, errors.New("infra.Proto.Backend isn't set")
 	}
 
+	reqID := computeRequestID(infra.Proto.Buildbucket.Hostname)
+	caches := computeTaskCaches(infra)
+	if err != nil {
+		return nil, errors.Annotate(err, "RunTaskRequest.AgentExecutable could not be created").Err()
+	}
+
 	taskReq := &pb.RunTaskRequest{
-		Target:        backend.Task.Id.Target,
-		RequestId:     uuid.New().String(),
-		BuildId:       strconv.FormatInt(build.Proto.Id, 10),
-		Realm:         build.Realm(),
-		BackendConfig: backend.Config,
+		BuildbucketHost:  infra.Proto.Buildbucket.Hostname,
+		BackendToken:     token,
+		Secrets:          secrets,
+		Target:           backend.Task.Id.Target,
+		RequestId:        reqID.String(),
+		BuildId:          strconv.FormatInt(build.Proto.Id, 10),
+		Realm:            build.Realm(),
+		BackendConfig:    backend.Config,
+		ExecutionTimeout: durationpb.New(runTaskGiveUpTimeout),
+		GracePeriod:      build.Proto.GetGracePeriod(),
+		Caches:           caches,
+		AgentArgs:        computeAgentArgs(build.Proto, infra.Proto),
 	}
 	project := build.Proto.Builder.Project
 	cipdServer := infra.Proto.Buildbucket.Agent.Source.GetCipd().Server
-	client, err := createRawPrpcClient(ctx, cipdServer, project)
+	client, err := NewCipdClient(ctx, cipdServer, project)
 	if err != nil {
 		return nil, err
 	}
@@ -240,7 +311,7 @@ func CreateBackendTask(ctx context.Context, buildID int64) error {
 	}
 
 	// Create a backend task client
-	backend, err := NewBackendClient(ctx, bld.Proto)
+	backend, err := NewBackendClient(ctx, bld.Proto, infra.Proto)
 	if err != nil {
 		return tq.Fatal.Apply(errors.Annotate(err, "failed to connect to backend service").Err())
 	}
