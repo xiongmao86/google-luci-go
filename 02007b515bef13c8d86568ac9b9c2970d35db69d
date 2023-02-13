@@ -16,6 +16,23 @@
       "message": "What can go wrong.",
       "revId": "02007b515bef13c8d86568ac9b9c2970d35db69d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d724600_9aaf3dd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-13T23:22:58Z",
+      "side": 1,
+      "message": "(Actually I\u0027ll need to pause auto-rollers before landing this. Otherwise infra/infra_internal may temporarily end up in non-deployable state. DEPS roll needs to happen together with code adjustments to install Authentication explicitly. I\u0027m 95% sure tests won\u0027t catch this.).",
+      "revId": "02007b515bef13c8d86568ac9b9c2970d35db69d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
