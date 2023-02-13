@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dd5231a_d485e63e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-13T22:53:24Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "7ba3a497ee970bb39352318f9c085768794ab541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48e7f8b1_80ec42a6",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-13T22:53:24Z",
+      "side": 1,
+      "message": "nit: Also use getter for this?",
+      "range": {
+        "startLine": 160,
+        "startChar": 62,
+        "endLine": 160,
+        "endChar": 68
+      },
+      "revId": "7ba3a497ee970bb39352318f9c085768794ab541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99d579b2_8da43acc",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-13T22:53:24Z",
+      "side": 1,
+      "message": "nit: cipdClient, or cipd?",
+      "range": {
+        "startLine": 161,
+        "startChar": 1,
+        "endLine": 161,
+        "endChar": 7
+      },
+      "revId": "7ba3a497ee970bb39352318f9c085768794ab541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a8a013_3edeb0d3",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-13T22:53:24Z",
+      "side": 1,
+      "message": "move this into extractCipdDetails?",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 2
+      },
+      "revId": "7ba3a497ee970bb39352318f9c085768794ab541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16331143_17e0d726",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-13T22:53:24Z",
+      "side": 1,
+      "message": "Also use getter for this? same for L178",
+      "range": {
+        "startLine": 174,
+        "startChar": 52,
+        "endLine": 174,
+        "endChar": 59
+      },
+      "revId": "7ba3a497ee970bb39352318f9c085768794ab541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9284c1bb_a0e5ecf8",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-13T22:53:24Z",
+      "side": 1,
+      "message": "nit: return \u0026cipdpb.DescribeBootstrapBundleRequest{...} ?",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 180,
+        "endChar": 7
+      },
+      "revId": "7ba3a497ee970bb39352318f9c085768794ab541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766ad534_33d7db26",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-13T22:53:24Z",
+      "side": 1,
+      "message": "Please remove trailing space",
+      "range": {
+        "startLine": 482,
+        "startChar": 99,
+        "endLine": 482,
+        "endChar": 105
+      },
+      "revId": "7ba3a497ee970bb39352318f9c085768794ab541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
