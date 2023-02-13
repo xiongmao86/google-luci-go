@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9183dd6b_0cdf8ac7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-13T23:48:55Z",
+      "side": 1,
+      "message": "Could you elaborate on what inputs are added in this CL?",
+      "revId": "4d83785de49b2a436b371b8c477904bf4f0952df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c8b62b_a6657ab7",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-13T23:48:55Z",
+      "side": 1,
+      "message": "We\u0027ve decided to use random string as reqId, right?",
+      "range": {
+        "startLine": 159,
+        "startChar": 22,
+        "endLine": 159,
+        "endChar": 30
+      },
+      "revId": "4d83785de49b2a436b371b8c477904bf4f0952df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d413b17_427956a1",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-13T23:48:55Z",
+      "side": 1,
+      "message": "Is this infra.Bbagent.GetCacheDir()? \n\nBelow it\u0027s passed as an agentarg already, why do we need to join cacheDir here?",
+      "range": {
+        "startLine": 174,
+        "startChar": 35,
+        "endLine": 174,
+        "endChar": 43
+      },
+      "revId": "4d83785de49b2a436b371b8c477904bf4f0952df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d318db78_c411cecd",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-13T23:48:55Z",
+      "side": 1,
+      "message": "This is to create the backend task, so no id yet, right?\n\nI think you got the idea from https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/backend.proto;l\u003d123\n\nI think it is an instruction to backends, that they must add the \"-task-id\" arg when executing the agent cmd (after they created the task and knew the task_id).\n\nCurrently in swarming, agent could get task_id from LUCI_CONTEXT though. But maybe other backends do not use lucictx? @iannucci@chromium.org",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 51
+      },
+      "revId": "4d83785de49b2a436b371b8c477904bf4f0952df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b830d6d0_491ab393",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-13T23:48:55Z",
+      "side": 1,
+      "message": "This need to be a different token: buildtoken.GenerateToken(build.ID, pb.TokenBody_BUILD)",
+      "range": {
+        "startLine": 201,
+        "startChar": 33,
+        "endLine": 201,
+        "endChar": 38
+      },
+      "revId": "4d83785de49b2a436b371b8c477904bf4f0952df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8df66412_0c7863b4",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-13T23:48:55Z",
+      "side": 1,
+      "message": "Should be build.Proto.GetExecutionTimeout()\n\nExecutionTimeout and runTaskGiveUpTimeout are different things:\n\n- runTaskGiveUpTimeout is how long buildbucket should retry the attempts to run task for a build.\n\n- ExecutionTimeout is the amount of time after the Build starts that the Backend should allow it to run before beginning the graceful shutdown process.",
+      "range": {
+        "startLine": 225,
+        "startChar": 35,
+        "endLine": 225,
+        "endChar": 55
+      },
+      "revId": "4d83785de49b2a436b371b8c477904bf4f0952df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
