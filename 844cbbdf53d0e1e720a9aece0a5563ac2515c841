@@ -16,6 +16,300 @@
       "message": "PTAL, this is probably the most important one. LMK if you want a walkthrough.",
       "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8ad36ee_8c5c6328",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-14T23:58:20Z",
+      "side": 1,
+      "message": "Not finished yet.",
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b01e92_6e64982c",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-14T23:58:20Z",
+      "side": 1,
+      "message": "Is this hit in tests? I believe Policy is undefined here.",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 45
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023baead_94fa089d",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-14T23:58:20Z",
+      "side": 1,
+      "message": "Should this update self.pb.updated_ts as well to be NOW? My assumption was that:\n\n```\napplyRefill() -- refills\napplyRefill() -- does nothing, already caught up\n```",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 5
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddbe0607_fa9680c2",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-14T23:58:20Z",
+      "side": 1,
+      "message": "Is this possible? Policy.get has an assertion that policy_ref is not nil.",
+      "range": {
+        "startLine": 290,
+        "startChar": 6,
+        "endLine": 292,
+        "endChar": 9
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2663b1_6023f996",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-14T23:58:20Z",
+      "side": 1,
+      "message": "should this be inside pcall too in case the redis record for it is broken or something? i.e. have a function `Account.ApplyOp(account_ref, op)`.",
+      "range": {
+        "startLine": 330,
+        "startChar": 4,
+        "endLine": 330,
+        "endChar": 47
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e7b1540_7216ebcd",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-14T23:58:20Z",
+      "side": 1,
+      "message": "huh\nis this avoidance of 1-based indexes? :)",
+      "range": {
+        "startLine": 335,
+        "startChar": 19,
+        "endLine": 335,
+        "endChar": 22
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b85569c_aaeeead2",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-14T23:58:20Z",
+      "side": 1,
+      "message": "but why not here? I\u0027m confused...",
+      "range": {
+        "startLine": 343,
+        "startChar": 19,
+        "endLine": 343,
+        "endChar": 20
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61105543_f77b34fc",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-14T23:58:20Z",
+      "side": 1,
+      "message": "Do I understand correctly that errors will be \"cached\" for deduplication as well? If so, originally_set should probably be set too.",
+      "range": {
+        "startLine": 346,
+        "startChar": 5,
+        "endLine": 346,
+        "endChar": 10
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c948481e_4bfd8afb",
+        "filename": "server/quota/internal/lua/update-accounts.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-14T23:58:20Z",
+      "side": 1,
+      "message": "is this unused?",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62e7a872_a8ffc79c",
+        "filename": "server/quota/internal/lua/update-accounts.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-14T23:58:20Z",
+      "side": 1,
+      "message": "Is there a reason these are \"loaded\" inside a function instead of the top-level scope?",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a1cf064_dab22caa",
+        "filename": "server/quota/internal/lua/utils.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-14T23:58:20Z",
+      "side": 1,
+      "message": "I don\u0027t fully understand this logic (and I\u0027ve read the proto comment too). This has YAGNI smell to it. Can we just document that req_id_key will be used for deduplication regardless of the request body? If the caller cares so much, they can always construct req_id_key based on a hash themselves (for the same reason I think quotapb.RequestDedupKey is unnecessary... what harm in allowing callers to supply their own free-form keys? Is anything actually parsing quotapb.RequestDedupKey?)",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 59
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acf93ccf_bc8c8c35",
+        "filename": "server/quota/internal/lua/utils.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-14T23:58:20Z",
+      "side": 1,
+      "message": "nit: assuming errors are rare, consider converting Error into a function that does looping inside (or set it a metatable with getter implementation, forgot how to do it exactly). That way we won\u0027t be looping over error needlessly all the time (but only if they happen).",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 13
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41843bfb_a046d92b",
+        "filename": "server/quota/internal/luatest/testdata/lua-MessagePack/gen.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-14T23:58:20Z",
+      "side": 1,
+      "message": "\u003e ST1003: should not use MixedCaps in package name; luaMsgpack should be luamsgpack\n\nPlease fix.",
+      "parentUuid": "5f5f7db8_1795f220",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
