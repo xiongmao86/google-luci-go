@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab470cae_35fca3c1",
+        "filename": "server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-14T00:18:43Z",
+      "side": 0,
+      "message": "This unfortunately needs to be delayed until we know how to construct auth.AuthenticatingInterceptor() (and this happens only when starting).",
+      "range": {
+        "startLine": 1073,
+        "startChar": 0,
+        "endLine": 1080,
+        "endChar": 2
+      },
+      "revId": "87e65399be9bf212d25aef13b8a52515c8b7d957",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
