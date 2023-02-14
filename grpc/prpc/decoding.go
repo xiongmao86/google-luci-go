@@ -144,6 +144,7 @@ func parseHeader(ctx context.Context, header http.Header, host string) (context.
 		merged := metadata.Join(existing, parsed)
 		if host != "" {
 			merged["host"] = []string{host}
+			merged[":authority"] = []string{host}
 		}
 		ctx = metadata.NewIncomingContext(ctx, merged)
 	}
