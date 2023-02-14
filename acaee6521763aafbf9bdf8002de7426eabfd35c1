@@ -22,6 +22,30 @@
       },
       "revId": "acaee6521763aafbf9bdf8002de7426eabfd35c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d5387e5_f687b820",
+        "filename": "auth/internal/login_session.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-02-14T17:24:43Z",
+      "side": 1,
+      "message": "removing them SGTM",
+      "parentUuid": "1e162279_29858217",
+      "range": {
+        "startLine": 216,
+        "startChar": 26,
+        "endLine": 218,
+        "endChar": 13
+      },
+      "revId": "acaee6521763aafbf9bdf8002de7426eabfd35c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
