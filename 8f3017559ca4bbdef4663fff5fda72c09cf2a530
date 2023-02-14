@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd42034b_c51619d1",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-02-14T18:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b686e0b_2b55c736",
+      "range": {
+        "startLine": 234,
+        "startChar": 19,
+        "endLine": 234,
+        "endChar": 84
+      },
+      "revId": "8f3017559ca4bbdef4663fff5fda72c09cf2a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea8b68e0_fa4ef2c0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-08T20:59:54Z",
       "side": 1,
       "message": "I don\u0027t think the etag is necessary when making updates through API instead of UI but wanted to double check.",
+      "range": {
+        "startLine": 258,
+        "startChar": 6,
+        "endLine": 258,
+        "endChar": 8
+      },
+      "revId": "8f3017559ca4bbdef4663fff5fda72c09cf2a530",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7882982f_34039607",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-02-14T18:15:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea8b68e0_fa4ef2c0",
       "range": {
         "startLine": 258,
         "startChar": 6,
