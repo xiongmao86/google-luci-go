@@ -207,18 +207,21 @@ func (p *loginSessionTokenProvider) MintToken(ctx context.Context, base *Token) 
 		return nil, err
 	}
 
-	// Convert the token to the format we want, parse ID token into claims.
+	// Convert the token into the format we want, parse ID token into claims if
+	// it is present (the ID token may be missing if requested scopes don't
+	// include `userinfo.email` or `openid`).
+	//
 	// The `nonce` claim must match the login session ID per how Login Sessions
 	// protocol works. And `aud` claim must match the OAuth client ID per how
-	// OAuth protocol works.
+	// OAuth protocol works. But these are not security-critical checks (the
+	// `code_verifier` check above was), so it is fine to skip them if there's no
+	// ID token.
 	switch processed, claims, err := processProviderReply(ctx, tok, ""); {
 	case err != nil:
 		return nil, err
-	case claims == nil:
-		return nil, errors.Reason("the authorization provider didn't return ID token").Err()
-	case claims.Nonce != sessionID:
+	case claims != nil && claims.Nonce != sessionID:
 		return nil, errors.Reason("invalid `nonce` in the ID token %q, expecting %q", claims.Nonce, sessionID).Err()
-	case claims.Aud != p.clientID:
+	case claims != nil && claims.Aud != p.clientID:
 		return nil, errors.Reason("invalid `aud` in the ID token %q, expecting %q", claims.Aud, p.clientID).Err()
 	default:
 		return processed, nil
