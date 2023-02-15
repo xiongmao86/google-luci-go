@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2eac49e5_14bcda12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-15T07:02:35Z",
+      "side": 1,
+      "message": "This change stops us from adding new CSS files, as CSS must use /* */ for comments.\n\nCan you extend it to support this style of comment?",
+      "revId": "f3ec7cd06e1e8b29c8ec89bcef89450e912480e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
