@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61818b27_eaa2accb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T03:17:36Z",
+      "side": 1,
+      "message": "LGTM % cosmetic changes.",
+      "revId": "e55e6d8ad61a236a81c0d40826b701844fc5de95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b736b46_cffd913b",
+        "filename": "server/quota/admin.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T03:17:36Z",
+      "side": 1,
+      "message": "s/Adjust/ApplyOps",
+      "range": {
+        "startLine": 37,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 9
+      },
+      "revId": "e55e6d8ad61a236a81c0d40826b701844fc5de95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fedf617_a9921ea8",
+        "filename": "server/quota/load_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T03:17:36Z",
+      "side": 1,
+      "message": "I\u0027d remove. `version` alone seems to be intuitive enough, or just \"... ensures that the version of the given Policy config\".\n\nSimilarly, we don\u0027t say \"the given policy config `cfg`\".",
+      "range": {
+        "startLine": 32,
+        "startChar": 35,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "e55e6d8ad61a236a81c0d40826b701844fc5de95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6e1b2e3_7967e8c1",
+        "filename": "server/quota/load_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T03:17:36Z",
+      "side": 1,
+      "message": "shorter; a policy config already exists for (appid, realm, version)",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 7
+      },
+      "revId": "e55e6d8ad61a236a81c0d40826b701844fc5de95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43fa9d48_46656704",
+        "filename": "server/quota/load_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T03:17:36Z",
+      "side": 1,
+      "message": "I\u0027d move this to L36, as it\u0027s relevant information.\n\n\n```\n// If a policy already exists for (appid, realm, version),\n// this returns ... without checking its content. It is\n// the application\u0027s responsibility ...\n```",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "e55e6d8ad61a236a81c0d40826b701844fc5de95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "785a0b37_016c97f6",
+        "filename": "server/quota/load_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T03:17:36Z",
+      "side": 1,
+      "message": "If a policy config already exists for (appid, realm, version)",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 10
+      },
+      "revId": "e55e6d8ad61a236a81c0d40826b701844fc5de95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68edd65_20a2c4d3",
+        "filename": "server/quota/load_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T03:17:36Z",
+      "side": 1,
+      "message": "I might be missing, but I don\u0027t see where this is checked. Can this be checked at L112 and panic if so?",
+      "range": {
+        "startLine": 101,
+        "startChar": 3,
+        "endLine": 101,
+        "endChar": 32
+      },
+      "revId": "e55e6d8ad61a236a81c0d40826b701844fc5de95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a0804d_e3f0c206",
+        "filename": "server/quota/load_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T03:17:36Z",
+      "side": 1,
+      "message": "I\u0027d just return `err`. Ideally, error messages only contain such information that the parent call doesn\u0027t have. Also, this is inconsistent with other error message formats, like L110, L119, and others.",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 57
+      },
+      "revId": "e55e6d8ad61a236a81c0d40826b701844fc5de95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f2a639_cbd1ed7b",
+        "filename": "server/quota/load_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T03:17:36Z",
+      "side": 1,
+      "message": "I\u0027d remove this as I explained above.",
+      "range": {
+        "startLine": 132,
+        "startChar": 32,
+        "endLine": 132,
+        "endChar": 52
+      },
+      "revId": "e55e6d8ad61a236a81c0d40826b701844fc5de95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a993e469_fd7e6be6",
+        "filename": "server/quota/load_config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T03:17:36Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 158,
+        "startChar": 31,
+        "endLine": 158,
+        "endChar": 51
+      },
+      "revId": "e55e6d8ad61a236a81c0d40826b701844fc5de95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a80dca9e_d376bf99",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T03:17:36Z",
+      "side": 1,
+      "message": "nit; Err and Errors have the same meaning. How about `ErrQuotaApply`.",
+      "range": {
+        "startLine": 36,
+        "startChar": 3,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "e55e6d8ad61a236a81c0d40826b701844fc5de95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2fee3d8_ea4baafb",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T03:17:36Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be called unknownOptionsMask? In my terms, fooMask is to get foo from something.\n\ne.g.,\nhttps://pkg.go.dev/google.golang.org/protobuf/types/known/fieldmaskpb#FieldMask\n\n```\nField masks are used to specify a subset of fields that should be\nreturned by a get operation or modified by an update operation.\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "e55e6d8ad61a236a81c0d40826b701844fc5de95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ba82a41_8dc0490c",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T03:17:36Z",
+      "side": 1,
+      "message": "Why capital letters?",
+      "range": {
+        "startLine": 61,
+        "startChar": 1,
+        "endLine": 61,
+        "endChar": 5
+      },
+      "revId": "e55e6d8ad61a236a81c0d40826b701844fc5de95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b076ba_a895d2c2",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T03:17:36Z",
+      "side": 1,
+      "message": "can we define and use a const.",
+      "range": {
+        "startLine": 113,
+        "startChar": 18,
+        "endLine": 113,
+        "endChar": 19
+      },
+      "revId": "e55e6d8ad61a236a81c0d40826b701844fc5de95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65d15571_0d62565e",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T03:17:36Z",
+      "side": 1,
+      "message": "I\u0027d remove, as I explained in other comments. To make the error message more search-friendly, I\u0027d `return errors.Annotate(err, \"running UpdateAccountScript\")`",
+      "range": {
+        "startLine": 146,
+        "startChar": 32,
+        "endLine": 146,
+        "endChar": 48
+      },
+      "revId": "e55e6d8ad61a236a81c0d40826b701844fc5de95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
