@@ -16,6 +16,24 @@
       "message": "This change stops us from adding new CSS files, as CSS must use /* */ for comments.\n\nCan you extend it to support this style of comment?",
       "revId": "f3ec7cd06e1e8b29c8ec89bcef89450e912480e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd91534_958b0238",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-15T18:24:05Z",
+      "side": 1,
+      "message": "I have uploaded a CL to support this here:\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4256805\n\nDo you have a CL making a CSS change that I can pull to confirm that my change above works? (It should work, `*` is not a metacharacter within a character class, but I\u0027d like to be certain that you are unblocked.)",
+      "parentUuid": "2eac49e5_14bcda12",
+      "revId": "f3ec7cd06e1e8b29c8ec89bcef89450e912480e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
