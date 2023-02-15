@@ -37,6 +37,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c4ab9e06_8f271da4",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T00:41:19Z",
+      "side": 1,
+      "message": "feels like this is missing a word.",
+      "range": {
+        "startLine": 48,
+        "startChar": 26,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e929d50_09d0f159",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T00:41:19Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `setmetatable(entry, entry.pb)`, so that the PB properties can be accessed as if they are the props of the returned entry?",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc96597_c78c99f8",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T00:41:19Z",
+      "side": 1,
+      "message": "Isn\u0027t `self.__index \u003d self` the same as the default behaviour of table?\ni.e., isn\u0027t this statement noop effectively?",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 23
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4afffa48_1479d74d",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T00:41:19Z",
+      "side": 1,
+      "message": "I think this op should be done inside entry:applyRefill(). Get() shouldn\u0027t assume that applyRefill() would actually update the balance.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 27
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8987eb6c_10c1e68d",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T00:41:19Z",
+      "side": 1,
+      "message": "nit; isInfinitPolicy?",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "60b01e92_6e64982c",
         "filename": "server/quota/internal/lua/account.lua",
         "patchSetId": 9
@@ -53,6 +168,29 @@
         "startChar": 4,
         "endLine": 99,
         "endChar": 45
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59f927b6_be80993b",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T00:41:19Z",
+      "side": 1,
+      "message": "L81 implies that a policy is infinite, if it\u0027s configured with a positive refill interval. It doesn\u0027t mean that it replenishes the balance to the limit at any any given moment always.\n\nHowever, L148 and from L155 and L159 set the current to the limit unconditionally. Am I missing something? Shouldn\u0027t it just call applyRefill() to refill the balance as configured in the policy? I don\u0027t understand why a policy with a positive interval is treated to refill the balance to the limit always at any given moments.",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 40
       },
       "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -99,6 +237,29 @@
         "startChar": 6,
         "endLine": 292,
         "endChar": 9
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa7f448c_d75ef8b0",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-15T00:41:19Z",
+      "side": 1,
+      "message": "use SET instead?\n\n```\nredis_call(\u0027SET\u0027, self.key, raw, \u0027PX\u0027, lifetime_ms)\n```",
+      "range": {
+        "startLine": 320,
+        "startChar": 15,
+        "endLine": 320,
+        "endChar": 51
       },
       "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
