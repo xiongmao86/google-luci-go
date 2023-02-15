@@ -70,6 +70,24 @@
       "parentUuid": "b7ab97e7_e45eccbe",
       "revId": "f3ec7cd06e1e8b29c8ec89bcef89450e912480e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3a0d5a_43ce5521",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-02-15T23:43:57Z",
+      "side": 1,
+      "message": "Wrong CL. The fix landed here:\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4256805",
+      "parentUuid": "88ae009e_dca922e8",
+      "revId": "f3ec7cd06e1e8b29c8ec89bcef89450e912480e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
