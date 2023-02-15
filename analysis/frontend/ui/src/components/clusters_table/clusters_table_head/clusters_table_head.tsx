@@ -12,35 +12,52 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { useContext } from 'react';
+import { useSearchParams } from 'react-router-dom';
+
 import TableCell from '@mui/material/TableCell';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import TableSortLabel from '@mui/material/TableSortLabel';
 
-import {
-  MetricId,
-} from '@/services/shared_models';
+import { Metric } from '@/services/metrics';
+import { MetricId } from '@/services/shared_models';
 
-import {
-  Metric,
-} from '@/services/metrics';
-
-interface Props {
-    orderBy?: OrderBy,
-    metrics: Metric[],
-    handleOrderByChanged: (orderBy: OrderBy) => void,
-}
+import { ClusterTableContextApi, ClusterTableContextData } from '../clusters_table_context';
 
 export interface OrderBy {
   metric: MetricId,
   isAscending: boolean,
 }
 
-const ClustersTableHead = ({
-  orderBy,
-  metrics,
-  handleOrderByChanged,
-}: Props) => {
+const ClustersTableHead = () => {
+  const [searchParams] = useSearchParams();
+  const { metrics } = useContext(ClusterTableContextData);
+  const { updateOrderByParams } = useContext(ClusterTableContextApi);
+
+  let orderBy: OrderBy | undefined;
+  const orderByMetricId = searchParams.get('orderBy') || '';
+
+  const selectedMetricsParam = searchParams.get('selectedMetrics') || '';
+
+  const selectedMetrics = selectedMetricsParam?.split(',') || [];
+  const filteredMetrics = metrics.filter((m) => selectedMetrics.indexOf(m.metricId) > -1);
+
+  if (orderByMetricId) {
+    // Ensure the metric we are being asked to order by
+    // is one of the metrics we are querying.
+    if (metrics.some((metric) => metric.metricId == orderByMetricId)) {
+      orderBy = {
+        metric: orderByMetricId,
+        isAscending: searchParams.get('orderDir') === 'asc',
+      };
+    }
+  }
+
+  const handleOrderByChanged = (newOrderBy: OrderBy) => {
+    updateOrderByParams(newOrderBy);
+  };
+
   const toggleSort = (metric: MetricId) => {
     if (orderBy && orderBy.metric === metric) {
       handleOrderByChanged({
@@ -61,7 +78,7 @@ const ClustersTableHead = ({
         <TableCell>Cluster</TableCell>
         <TableCell sx={{ width: '150px' }}>Bug</TableCell>
         {
-          metrics.map((metric: Metric) => (
+          filteredMetrics.map((metric: Metric) => (
             <TableCell
               key={metric.metricId}
               sortDirection={(orderBy && (orderBy.metric === metric.metricId)) ? (orderBy.isAscending ? 'asc' : 'desc') : false}

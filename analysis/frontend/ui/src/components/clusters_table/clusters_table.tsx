@@ -12,18 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { useSearchParams, ParamKeyValuePair } from 'react-router-dom';
 
 import CircularProgress from '@mui/material/CircularProgress';
 import Grid from '@mui/material/Grid';
 
+import { useEffect, useMemo } from 'react';
+import { ParamKeyValuePair, useSearchParams } from 'react-router-dom';
 import LoadErrorAlert from '@/components/load_error_alert/load_error_alert';
 import useFetchMetrics from '@/hooks/use_fetch_metrics';
-import { Metric } from '@/services/metrics';
 
-import ClustersTableFilter from './clusters_table_filter/clusters_table_filter';
-import { OrderBy } from './clusters_table_head/clusters_table_head';
+import { Metric } from '@/services/metrics';
 import ClustersTableContent from './clusters_table_content/clusters_table_content';
+import ClustersTableForm from './clusters_table_form/clusters_table_form';
+import { ClusterTableConstextWrapper } from './clusters_table_context';
+import { OrderBy } from './clusters_table_head/clusters_table_head';
 
 interface Props {
     project: string;
@@ -37,101 +39,82 @@ const ClustersTable = ({
   const {
     isLoading,
     isSuccess,
-    data: allMetrics,
+    data: metrics,
     error,
   } = useFetchMetrics();
 
-  const metrics = allMetrics?.filter((m) => m.isDefault) || [];
-
-  let orderBy: OrderBy | undefined;
-  const orderByMetricId = searchParams.get('orderBy') || '';
-  if (orderByMetricId) {
-    // Ensure the metric we are being asked to order by
-    // is one of the metrics we are querying.
-    if (metrics.some((m) => m.metricId == orderByMetricId)) {
-      orderBy = {
-        metric: orderByMetricId,
-        isAscending: searchParams.get('orderDir') === 'asc',
+  const defaultOrderBy: OrderBy | undefined = useMemo(() => {
+    let maxSortPriorityMetric: Metric | undefined;
+    let val: OrderBy | undefined;
+    if (metrics === undefined) {
+      return undefined;
+    }
+    metrics.forEach((metric) => {
+      if (maxSortPriorityMetric === undefined || metric.sortPriority > maxSortPriorityMetric.sortPriority) {
+        maxSortPriorityMetric = metric;
+      }
+    });
+    if (maxSortPriorityMetric) {
+      val = {
+        metric: maxSortPriorityMetric.metricId,
+        isAscending: false,
       };
     }
-  }
+    return val;
+  }, [metrics]);
 
-  // Prepare the default order by, but do not assign it
-  // to orderBy to avoid it becoming part of the URL
-  // on a query change. Only 'order by's explicitly selected
-  // by the user should form part of the URL.
-  let defaultOrderBy: OrderBy | undefined;
-  let maxSortPriorityMetric: Metric | undefined;
-  for (let i = 0; i < metrics.length; i++) {
-    if (maxSortPriorityMetric === undefined || metrics[i].sortPriority > maxSortPriorityMetric.sortPriority) {
-      maxSortPriorityMetric = metrics[i];
-    }
-  }
-  if (maxSortPriorityMetric) {
-    defaultOrderBy = {
-      metric: maxSortPriorityMetric.metricId,
-      isAscending: false,
-    };
-  }
-
-  const failureFilter = searchParams.get('q') || '';
-
-  const handleOrderByChanged = (newOrderBy: OrderBy) => {
-    updateSearchParams(failureFilter, newOrderBy);
-  };
-
-  const handleFailureFilterChanged = (newFilter: string) => {
-    if (newFilter == failureFilter) {
-      return;
-    }
-    updateSearchParams(newFilter, orderBy);
-  };
-
-  const updateSearchParams = (failureFilter: string, orderBy?: OrderBy) => {
+  // Set the default order by and the selected metrics
+  // if there are none in the URL already.
+  useEffect(() => {
+    const orderBy = searchParams.get('orderBy');
     const params : ParamKeyValuePair[] = [];
-    if (failureFilter !== '') {
-      params.push(['q', failureFilter]);
+    if (!orderBy && defaultOrderBy !== undefined) {
+      params.push(['orderBy', defaultOrderBy.metric]);
     }
-    if (orderBy) {
-      params.push(['orderBy', orderBy.metric]);
-      if (orderBy.isAscending) {
-        params.push(['orderDir', 'asc']);
+    const selectedMetricsParam = searchParams.get('selectedMetrics');
+    if (!selectedMetricsParam && metrics) {
+      const selectedMetricsIds = metrics?.filter((m) => m.isDefault).map((m) => m.metricId);
+      params.push(['selectedMetrics', selectedMetricsIds.join(',')]);
+    }
+    for (const [k, v] of searchParams.entries()) {
+      if (!params.find((item) => item[0] === k)) {
+        params.push([k, v]);
       }
     }
-    setSearchParams(params);
-  };
+    if (params.length > 0) {
+      setSearchParams(params);
+    }
+  }, [searchParams, setSearchParams, defaultOrderBy, metrics]);
+
 
   return (
-    <Grid container columnGap={2} rowGap={2}>
-      <ClustersTableFilter
-        failureFilter={failureFilter}
-        handleFailureFilterChanged={handleFailureFilterChanged}/>
-      {
-        error && (
-          <LoadErrorAlert
-            entityName="metrics"
-            error={error}
-          />
-        )
-      }
-      {
-        isLoading && (
-          <Grid container item alignItems="center" justifyContent="center">
-            <CircularProgress />
-          </Grid>
-        )
-      }
-      {
-        isSuccess && metrics !== undefined && (
-          <ClustersTableContent
-            project={project}
-            failureFilter={failureFilter}
-            orderBy={orderBy || defaultOrderBy}
-            metrics={metrics}
-            handleOrderByChanged={handleOrderByChanged} />
-        )
-      }
-    </Grid>
+    <ClusterTableConstextWrapper metrics={metrics}>
+      <Grid container columnGap={2} rowGap={2}>
+        <ClustersTableForm />
+        {
+          error && (
+            <LoadErrorAlert
+              entityName="metrics"
+              error={error}
+            />
+          )
+        }
+        {
+          isLoading && (
+            <Grid container item alignItems="center" justifyContent="center">
+              <CircularProgress />
+            </Grid>
+          )
+        }
+        {
+          isSuccess && metrics !== undefined && (
+            <ClustersTableContent
+              project={project}
+            />
+          )
+        }
+      </Grid>
+    </ClusterTableConstextWrapper>
   );
 };
 

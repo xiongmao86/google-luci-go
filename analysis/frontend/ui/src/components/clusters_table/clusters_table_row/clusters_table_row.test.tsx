@@ -23,6 +23,7 @@ import {
 } from '@/testing_tools/mocks/cluster_mock';
 import { getMockMetricsList } from '@/testing_tools/mocks/metrics_mock';
 
+import { ClusterTableConstextWrapper } from '../clusters_table_context';
 import ClustersTableRow from './clusters_table_row';
 
 describe('Test ClustersTableRow component', () => {
@@ -30,15 +31,18 @@ describe('Test ClustersTableRow component', () => {
     const metrics = getMockMetricsList();
     const mockCluster = getMockRuleClusterSummary('abcdef1234567890abcdef1234567890');
     renderWithRouterAndClient(
-        <table>
-          <tbody>
-            <ClustersTableRow
-              project='testproject'
-              cluster={mockCluster}
-              metrics={metrics}
-            />
-          </tbody>
-        </table>,
+        <ClusterTableConstextWrapper metrics={metrics}>
+          <table>
+            <tbody>
+              <ClustersTableRow
+                project='testproject'
+                cluster={mockCluster}
+              />
+            </tbody>
+          </table>
+        </ClusterTableConstextWrapper>,
+        '/?selectedMetrics=human-cls-failed-presubmit,critical-failures-exonerated,test-runs-failed,failures',
+        '/',
     );
 
     await screen.findByText(mockCluster.title);
@@ -55,15 +59,18 @@ describe('Test ClustersTableRow component', () => {
     const metrics = getMockMetricsList();
     const mockCluster = getMockSuggestedClusterSummary('abcdef1234567890abcdef1234567890');
     renderWithRouterAndClient(
-        <table>
-          <tbody>
-            <ClustersTableRow
-              project='testproject'
-              cluster={mockCluster}
-              metrics={metrics}
-            />
-          </tbody>
-        </table>,
+        <ClusterTableConstextWrapper metrics={metrics}>
+          <table>
+            <tbody>
+              <ClustersTableRow
+                project='testproject'
+                cluster={mockCluster}
+              />
+            </tbody>
+          </table>
+        </ClusterTableConstextWrapper>,
+        '/?selectedMetrics=human-cls-failed-presubmit,critical-failures-exonerated,test-runs-failed,failures',
+        '/',
     );
 
     await screen.findByText(mockCluster.title);
