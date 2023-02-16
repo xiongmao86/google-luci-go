@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4dab017_490dd457",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T03:17:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fc7fd0c_69edc9c4",
+      "revId": "f78f977c25dbd349f789e4b465edd8883b763c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67b4fb99_78f10ac4",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-02-16T02:52:31Z",
       "side": 1,
       "message": "nit: remove this line",
+      "revId": "f78f977c25dbd349f789e4b465edd8883b763c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fcf31a9_c0c6960d",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T03:17:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67b4fb99_78f10ac4",
       "revId": "f78f977c25dbd349f789e4b465edd8883b763c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "960410c8_25d87c1d",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T03:17:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fd9f326_8a98acfe",
+      "revId": "f78f977c25dbd349f789e4b465edd8883b763c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "745855b0_99654710",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-02-16T02:52:31Z",
       "side": 1,
       "message": "if these tabs have fixed names, then should be a fixed item string type, rather than a string: `value: TabName` where `type TabName  \u003d \u0027tab1\u0027 | \u0027tab2\u0027`",
+      "revId": "f78f977c25dbd349f789e4b465edd8883b763c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56fb6360_2164be8d",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T03:17:11Z",
+      "side": 1,
+      "message": "This is a pass-through prop.  If this should be fixed, it should be another CL.",
+      "parentUuid": "745855b0_99654710",
       "revId": "f78f977c25dbd349f789e4b465edd8883b763c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6994fa6a_095aa54e",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T03:17:11Z",
+      "side": 1,
+      "message": "I\u0027m going to leave a TODO here.",
+      "parentUuid": "3d5a24c9_fb161661",
+      "revId": "f78f977c25dbd349f789e4b465edd8883b763c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "152fb24b_b4aec44f",
@@ -116,6 +206,24 @@
       "writtenOn": "2023-02-16T02:52:31Z",
       "side": 1,
       "message": "nit: rename to `useQueryClusterHistory`",
+      "revId": "f78f977c25dbd349f789e4b465edd8883b763c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29629bf0_c2c0e3e9",
+        "filename": "analysis/frontend/ui/src/hooks/use_query_history.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T03:17:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "152fb24b_b4aec44f",
       "revId": "f78f977c25dbd349f789e4b465edd8883b763c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
