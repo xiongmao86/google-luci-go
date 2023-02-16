@@ -112,6 +112,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf554446_250dc498",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_metric_selection/clusters_table_metric_selection.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-16T22:22:26Z",
+      "side": 1,
+      "message": "Agree, though FYI - having the metrics baked into the UI would rule out any configuration-driven metrics definition. I\u0027m not sure we want or need that right now, but it does stop us from doing that (I thought this was one of your suggestions in the past).\n\nIt also requires greater synchronisation in the rollout of frontend and backend changes, something I thought was going to become harder with the single UI?",
+      "parentUuid": "29335db5_76690daf",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 62
+      },
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ce8e48d_6121a6af",
         "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
         "patchSetId": 1
