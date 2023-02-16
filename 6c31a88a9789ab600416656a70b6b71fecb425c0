@@ -1,0 +1,102 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84470560_e40fddeb",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-16T09:19:19Z",
+      "side": 1,
+      "message": "Unless we have verified everything will also be fine for prod, please communicate that no rolls to prod can occur until this change has been reverted.",
+      "revId": "6c31a88a9789ab600416656a70b6b71fecb425c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a5f3d2_2febc9bb",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-16T09:19:19Z",
+      "side": 1,
+      "message": "Have we tested this new service account in dev?\n\nIf not:\n- Can you check the ACLs for the old and new service accounts in chrome-infra-auth-dev are similar?\n- Post rollout, check the logs are clear of errors?\n\nIt\u0027s okay to break dev, but it would be good to minimise any disruption.",
+      "revId": "6c31a88a9789ab600416656a70b6b71fecb425c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c7fd52_4f893f09",
+        "filename": "analysis/internal/bugs/buganizer/buganizer_tester.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-16T09:19:19Z",
+      "side": 1,
+      "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
+      "parentUuid": "d1c0bac8_70e0cdb6",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "6c31a88a9789ab600416656a70b6b71fecb425c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ef1d1d_2476ac55",
+        "filename": "analysis/internal/bugs/buganizer/buganizer_tester.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-16T09:19:19Z",
+      "side": 1,
+      "message": "Please use the LUCI Logging library:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/logging/exported.go;l\u003d39?q\u003dlogging.Errorf%20lang:go\u0026type\u003dcs",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 14
+      },
+      "revId": "6c31a88a9789ab600416656a70b6b71fecb425c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad27322_ffa20fc7",
+        "filename": "analysis/rpc/buganizer_tester.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-16T09:19:19Z",
+      "side": 1,
+      "message": "Can we lock access to this down further, I believe access to dev environment is still fairly broad? (Note old deployed versions can hang around for a while unless explicitly turned down, so we are granting here an ability for a fairly large group of people to make issues in Buganizer for an indefinite period of time?)\n\nI would prefer a group like `luci-analysis-admins` instead of `luci-analysis-access`, similar to the admin RPC APIs.",
+      "revId": "6c31a88a9789ab600416656a70b6b71fecb425c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
