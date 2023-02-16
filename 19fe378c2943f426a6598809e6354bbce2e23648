@@ -16,6 +16,24 @@
       "message": "The script itself lgtm. But I\u0027m not sure if it is a good idea to check it into public tools location \n\n1. This will not built into the luci-cv tools.\n1. Only very few people have the right to access admin API\n1. Rventually LUCI CV UI is supposed to do this job\n\nI think user repo like https://user.googlesource.com/yiwzhang might be a better fit for ad-hoc script like this. WDYT?",
       "revId": "19fe378c2943f426a6598809e6354bbce2e23648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d6758cb_393536c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-16T19:07:33Z",
+      "side": 1,
+      "message": "The intent was to make the tool available for all troopers and CV POD members, and I\u0027m not supposed to work in CV POD (and chops) forever. Hence, the user repo is not the best place if the intent is to share the tool with others.\n\nThat said, it may not be necessary to share the tool. Let me abandon this CL. If I find it useful for troopering, then I can find a place to store the script. (Or update LUCI CV UI)",
+      "parentUuid": "2fc73fab_bab9a7f8",
+      "revId": "19fe378c2943f426a6598809e6354bbce2e23648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
