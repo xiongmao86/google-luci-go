@@ -104,6 +104,30 @@
       },
       "revId": "57d72d684fb0e88b97922164bdbe473bcd00f416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5687727a_4b28d080",
+        "filename": "cv/internal/run/impl/longops/cancel_triggers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-16T18:01:06Z",
+      "side": 1,
+      "message": "The logic still needs to load RunCLs and pass `triggers` to cancel.Cancel().",
+      "parentUuid": "698139c1_e0fa4680",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 3
+      },
+      "revId": "57d72d684fb0e88b97922164bdbe473bcd00f416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
