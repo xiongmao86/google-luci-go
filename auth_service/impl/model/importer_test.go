@@ -22,6 +22,7 @@ import (
 	"testing"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/auth_service/api/configspb"
 	"go.chromium.org/luci/auth_service/impl/info"
 	"go.chromium.org/luci/auth_service/testsupport"
 	"go.chromium.org/luci/gae/filter/txndefer"
@@ -353,6 +354,43 @@ func TestImportBundles(t *testing.T) {
 			So(rev, ShouldEqual, 5)
 		})
 	})
+}
+
+func TestImportExternalAuthGroups(t *testing.T) {
+	t.Parallel()
+
+	Convey("testing ImportExternalGroups", t, func() {
+		cfg := &configspb.GroupImporterConfig{
+			Plainlist: []*configspb.GroupImporterConfig_PlainlistEntry{
+				{
+					Url:    "example.com",
+					Domain: "exam.com",
+					Group:  "test",
+				},
+			},
+			Tarball: []*configspb.GroupImporterConfig_TarballEntry{
+				{
+					Url: "example.com",
+
+					Domain:  "exam.com",
+					Systems: []string{"tst"},
+					Groups:  []string{"group-1", "group-2"},
+				},
+			},
+		}
+
+		ctx := memory.Use(context.Background())
+		Convey("happy", func() {
+			importExternalAuthGroups(ctx, cfg, testFetchFunc)
+		})
+	})
+}
+
+func testFetchFunc(ctx context.Context, url string, in interface{}) (*fileMap, error) {
+	return &fileMap{
+		entry: in,
+		body:  []byte("test-body"),
+	}, nil
 }
 
 func makeGroupBundle(system string, size int) (map[string]GroupBundle, []string) {
