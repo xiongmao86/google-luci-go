@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa831ad_8d4b4f2e",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-16T19:16:01Z",
+      "side": 1,
+      "message": "A custom BQ is an interesting idea. Let\u0027s support it later. Thanks for a good suggestion.",
+      "parentUuid": "6f128bde_b316b9d5",
+      "revId": "9698ccbbcd94d8b0a39495f8e23bcb5e67caa400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "564fccf0_26e59a82",
