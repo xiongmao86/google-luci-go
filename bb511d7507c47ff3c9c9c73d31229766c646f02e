@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fdc2bb33_e6cccb5d",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-16T18:14:39Z",
+      "side": 1,
+      "message": "I\u0027m thinking maybe DRY_RUN and QUICK_DRY_RUN could be added to the same condition. But I don\u0027t insist, I think it might be okay to regret in the future.",
+      "parentUuid": "7d7bd24d_fe0d2567",
+      "revId": "bb511d7507c47ff3c9c9c73d31229766c646f02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56614dc2_2e6bd43f",
         "filename": "cv/internal/configs/validation/project.go",
         "patchSetId": 1

@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f184714_6d873a6e",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-16T18:14:39Z",
+      "side": 1,
+      "message": "Should we just allow unconditional trigger on empty conditions?",
+      "revId": "9698ccbbcd94d8b0a39495f8e23bcb5e67caa400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "564fccf0_26e59a82",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-16T18:14:39Z",
+      "side": 1,
+      "message": "This seems unnecessary. Just `vd.ctx.Errorf(\"name \u0027%q\u0027 is already in use\", act.GetName())` should be enough.",
+      "range": {
+        "startLine": 236,
+        "startChar": 0,
+        "endLine": 240,
+        "endChar": 15
+      },
+      "revId": "9698ccbbcd94d8b0a39495f8e23bcb5e67caa400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f558b7_36c72964",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-16T18:14:39Z",
+      "side": 1,
+      "message": "Same here.. I believe `vd.ctx.Errorf(\"invalid mode %q\", m)` is just enough.",
+      "range": {
+        "startLine": 250,
+        "startChar": 0,
+        "endLine": 252,
+        "endChar": 17
+      },
+      "revId": "9698ccbbcd94d8b0a39495f8e23bcb5e67caa400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
