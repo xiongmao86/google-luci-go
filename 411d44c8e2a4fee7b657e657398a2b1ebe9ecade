@@ -16,6 +16,24 @@
       "message": "I think checking the content type is more versatile.\n\nNote that this will mean older builds that uploaded log artifacts without the content type specified will render Stainless/Testhaus logs as raw artifact links in the \"From the parent inv\" section. They will still render as direct links in the \"Summary\" section though.",
       "revId": "411d44c8e2a4fee7b657e657398a2b1ebe9ecade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcc9f4f6_59db2254",
+        "filename": "milo/ui/src/components/result_entry/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T23:30:45Z",
+      "side": 1,
+      "message": "agree this is more versatile.  However, why will they render as raw artifacts in the parent inv section?",
+      "parentUuid": "992d89eb_960c7851",
+      "revId": "411d44c8e2a4fee7b657e657398a2b1ebe9ecade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
