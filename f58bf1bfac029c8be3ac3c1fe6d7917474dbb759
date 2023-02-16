@@ -16,6 +16,24 @@
       "message": "I commandeered this CL as a means of testing a change to the presubmit here:\n\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4120379\n\nPlease feel free to take it back.",
       "revId": "f58bf1bfac029c8be3ac3c1fe6d7917474dbb759",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "322f344a_e6136633",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T02:57:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a6ce9a73_bcb952e7",
+      "revId": "f58bf1bfac029c8be3ac3c1fe6d7917474dbb759",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

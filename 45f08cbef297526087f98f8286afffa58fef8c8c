@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0f73f7_8effc41e",
+        "filename": "analysis/internal/analysis/cluster_history.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T02:57:36Z",
+      "side": 1,
+      "message": "How do we do this with the metrics (which expect to access the result as f.)\n\nIs there an existing example?\n\nI will leave a TODO for now.\n\nSeparately, why do we not clean up the entries older than 7 days?",
+      "parentUuid": "c93f6dc2_2fcc649f",
+      "revId": "45f08cbef297526087f98f8286afffa58fef8c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dad18f3_f1aafffc",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-01-19T02:07:37Z",
       "side": 1,
       "message": "small nit/readability: might be nice to use consistent capitalisation of keywords... SELECT and FROM are currently capitalised by group by and order by are not.",
+      "range": {
+        "startLine": 108,
+        "startChar": 3,
+        "endLine": 108,
+        "endChar": 8
+      },
+      "revId": "45f08cbef297526087f98f8286afffa58fef8c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ac92d2_285d41f6",
+        "filename": "analysis/internal/analysis/cluster_history.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T02:57:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dad18f3_f1aafffc",
       "range": {
         "startLine": 108,
         "startChar": 3,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57d27b32_03ba9fd0",
+        "filename": "analysis/internal/analysis/cluster_history.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T02:57:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bde85a4_8c975560",
+      "revId": "45f08cbef297526087f98f8286afffa58fef8c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc8001af_7400a5f7",
@@ -88,6 +148,30 @@
       "writtenOn": "2023-01-19T02:07:37Z",
       "side": 1,
       "message": "this seems not true anymore, maybe \"for clustered failures satisfying given criteria\"",
+      "range": {
+        "startLine": 139,
+        "startChar": 42,
+        "endLine": 139,
+        "endChar": 57
+      },
+      "revId": "45f08cbef297526087f98f8286afffa58fef8c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c907c3cd_ae1b1c63",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T02:57:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc8001af_7400a5f7",
       "range": {
         "startLine": 139,
         "startChar": 42,
@@ -121,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "590734f7_f9689c73",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T02:57:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97d508fc_b920453d",
+      "range": {
+        "startLine": 145,
+        "startChar": 21,
+        "endLine": 145,
+        "endChar": 40
+      },
+      "revId": "45f08cbef297526087f98f8286afffa58fef8c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc6f317f_ae2e6213",
@@ -134,6 +242,30 @@
       "writtenOn": "2023-01-19T02:07:37Z",
       "side": 1,
       "message": "QueryClusterHistoryResponse",
+      "range": {
+        "startLine": 146,
+        "startChar": 17,
+        "endLine": 146,
+        "endChar": 37
+      },
+      "revId": "45f08cbef297526087f98f8286afffa58fef8c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dff1549e_e0073d46",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T02:57:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc6f317f_ae2e6213",
       "range": {
         "startLine": 146,
         "startChar": 17,
@@ -161,6 +293,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0026fee9_18988e53",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T02:57:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28dc75aa_3c2ac61f",
+      "revId": "45f08cbef297526087f98f8286afffa58fef8c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d586d5c5_5bb44b25",
@@ -174,6 +324,30 @@
       "writtenOn": "2023-01-19T02:07:37Z",
       "side": 1,
       "message": "nit: delete whitespace",
+      "range": {
+        "startLine": 613,
+        "startChar": 0,
+        "endLine": 613,
+        "endChar": 4
+      },
+      "revId": "45f08cbef297526087f98f8286afffa58fef8c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0df35e29_f04bb3a4",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T02:57:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d586d5c5_5bb44b25",
       "range": {
         "startLine": 613,
         "startChar": 0,
@@ -207,6 +381,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc3f7c68_82f2b15a",
+        "filename": "analysis/rpc/clusters.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T02:57:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bee1ac59_507a01fa",
+      "range": {
+        "startLine": 699,
+        "startChar": 60,
+        "endLine": 699,
+        "endChar": 80
+      },
+      "revId": "45f08cbef297526087f98f8286afffa58fef8c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8efc5235_9edd6332",
@@ -220,6 +418,24 @@
       "writtenOn": "2023-01-19T02:07:37Z",
       "side": 1,
       "message": "Not used anymore, delete?",
+      "revId": "45f08cbef297526087f98f8286afffa58fef8c8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d6359b_a8291a34",
+        "filename": "analysis/rpc/names.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T02:57:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8efc5235_9edd6332",
       "revId": "45f08cbef297526087f98f8286afffa58fef8c8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
