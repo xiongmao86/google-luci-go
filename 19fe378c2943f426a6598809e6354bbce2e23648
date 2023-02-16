@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc73fab_bab9a7f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-16T18:37:16Z",
+      "side": 1,
+      "message": "The script itself lgtm. But I\u0027m not sure if it is a good idea to check it into public tools location \n\n1. This will not built into the luci-cv tools.\n1. Only very few people have the right to access admin API\n1. Rventually LUCI CV UI is supposed to do this job\n\nI think user repo like https://user.googlesource.com/yiwzhang might be a better fit for ad-hoc script like this. WDYT?",
+      "revId": "19fe378c2943f426a6598809e6354bbce2e23648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
