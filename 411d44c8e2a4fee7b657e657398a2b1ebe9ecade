@@ -34,6 +34,24 @@
       "parentUuid": "992d89eb_960c7851",
       "revId": "411d44c8e2a4fee7b657e657398a2b1ebe9ecade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae72083f_e9f31d45",
+        "filename": "milo/ui/src/components/result_entry/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-02-16T23:40:37Z",
+      "side": 1,
+      "message": "\u003e However, why will they render as raw artifacts in the parent inv section?\nThis is just the default behavior if we don\u0027t treat the artifact as a special artifact.",
+      "parentUuid": "bcc9f4f6_59db2254",
+      "revId": "411d44c8e2a4fee7b657e657398a2b1ebe9ecade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
