@@ -16,13 +16,17 @@ package model
 
 import (
 	"archive/tar"
+	"bytes"
 	"compress/gzip"
 	"context"
 	"fmt"
 	"io"
+	"io/ioutil"
+	"net/http"
 	"regexp"
 	"sort"
 	"strings"
+	"sync"
 	"time"
 
 	"go.chromium.org/luci/auth/identity"
@@ -220,6 +224,119 @@ func loadGroupFile(identities string, domain string) ([]identity.Identity, error
 	})
 
 	return membersSorted, nil
+}
+
+type fileMap[T configspb.GroupImporterConfig_PlainlistEntry | configspb.GroupImporterConfig_TarballEntry] struct {
+	entry *T
+	body  []byte
+}
+
+func asyncFetchFile[T configspb.GroupImporterConfig_PlainlistEntry | configspb.GroupImporterConfig_TarballEntry](ctx context.Context, url string, in *T) (*fileMap[T], error) {
+	resp, err := http.Get(url)
+	if err == nil {
+		resp.Body.Close()
+	}
+	body, err := ioutil.ReadAll(resp.Body)
+	if err != nil {
+		return &fileMap[T]{}, err
+	}
+	return &fileMap[T]{
+		entry: in,
+		body:  body,
+	}, nil
+}
+
+func ImportExternalAuthGroups(ctx context.Context, cfg *configspb.GroupImporterConfig) error {
+	type result struct {
+		res interface{}
+		err error
+	}
+
+	files := make([]result, len(cfg.GetPlainlist())+len(cfg.GetTarball()))
+	wg := sync.WaitGroup{}
+	wg.Add(len(cfg.GetPlainlist()) + len(cfg.GetTarball()))
+
+	for idx, input := range cfg.GetPlainlist() {
+		idx := idx
+		input := input
+		go func() {
+			defer wg.Done()
+			res, err := asyncFetchFile(ctx, input.Url, input)
+			files[idx] = result{res, err}
+		}()
+	}
+
+	offset := len(cfg.GetPlainlist()) - 1
+
+	for idx, input := range cfg.GetTarball() {
+		idx := idx + offset
+		input := input
+		go func() {
+			defer wg.Done()
+			res, err := asyncFetchFile(ctx, input.Url, input)
+			files[idx] = result{res, err}
+		}()
+	}
+	wg.Wait()
+
+	bundles := make(map[string]GroupBundle)
+
+	for _, file := range files {
+		switch v := file.res.(type) {
+		case fileMap[configspb.GroupImporterConfig_TarballEntry]:
+			fetchedGroups, err := loadTarball(ctx, bytes.NewReader(v.body), v.entry.Domain, v.entry.Systems, v.entry.Groups)
+			if err != nil {
+				return err
+			}
+			bundleKeys := make([]string, len(bundles))
+			i := 0
+			for k := range bundles {
+				bundleKeys[i] = k
+				i++
+			}
+
+			i = 0
+			fetchedKeys := make([]string, len(fetchedGroups))
+			for k := range fetchedGroups {
+				fetchedKeys[i] = k
+				i++
+			}
+
+			bK := stringset.NewFromSlice(bundleKeys...)
+			fK := stringset.NewFromSlice(fetchedKeys...)
+
+			intersect := bK.Intersect(fK)
+			if len(intersect) != 0 {
+				logging.Warningf(ctx, "keys found")
+			}
+			for k, v := range fetchedGroups {
+				bundles[k] = v
+			}
+
+		case fileMap[configspb.GroupImporterConfig_PlainlistEntry]:
+			idents, err := loadGroupFile(string(v.body), v.entry.Domain)
+			if err != nil {
+				logging.Warningf(ctx, "err %s", err)
+			}
+			name := fmt.Sprintf("external/%s", v.entry.Group)
+			if _, ok := bundles["external"]; !ok {
+				bundles["external"] = make(GroupBundle)
+			}
+			if _, ok := bundles["external"][name]; !ok {
+				bundles["external"][name] = []identity.Identity{}
+			}
+			bundles["external"][name] = idents
+
+		default:
+			logging.Warningf(ctx, "value not known %v", v)
+		}
+	}
+
+	_, _, err := importBundles(ctx, bundles, auth.CurrentIdentity(ctx), nil)
+	if err != nil {
+		return err
+	}
+	return nil
 }
 
 // importBundles imports given set of bundles all at once.
