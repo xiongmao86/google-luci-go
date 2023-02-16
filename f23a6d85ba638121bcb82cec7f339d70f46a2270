@@ -62,6 +62,75 @@
       },
       "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa9d5404_a9e028db",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T20:16:15Z",
+      "side": 1,
+      "message": "I wonder whether you should abstract the access here into to context, or into a custom hook.\n\nAt the moment you are leaking the implementation detail (backed by a URL search parameter) into each component that uses it, the context would fix this.\n\nIf in the context, you are tying it closely to the clusters_table, which doesn\u0027t work so well later when we add charts, etc that use the same parameters.  Hooks that are backed by the URL params would work better for this case.\n\nUp to you - it is only a minor point and the way it currently works is fine too.",
+      "range": {
+        "startLine": 66,
+        "startChar": 24,
+        "endLine": 66,
+        "endChar": 52
+      },
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29335db5_76690daf",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_metric_selection/clusters_table_metric_selection.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T20:16:15Z",
+      "side": 1,
+      "message": "Metrics are going to be needed all over the UI (they are already used in the rule page), it is probably worth lifting them to a higher level than the cluster table.\n\nSince they are essentially part of the source code, I\u0027m wondering if we should \"go generate\" a typescript file from the Go file and include them in the build rather than fetching them asynchronously.  It would make all the code that needs to use them much simpler due to ruling out the \"failed to fetch\" case and asynchronicity.  If you think this is a good approach, please implement as a separate CL.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 62
+      },
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ce8e48d_6121a6af",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-16T20:16:15Z",
+      "side": 1,
+      "message": "\u0027\u0027 is not the correct default for selectedMetricsParam?",
+      "range": {
+        "startLine": 42,
+        "startChar": 67,
+        "endLine": 42,
+        "endChar": 73
+      },
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
