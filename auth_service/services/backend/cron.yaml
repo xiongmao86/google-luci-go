@@ -6,3 +6,7 @@ cron:
 - description: Update Allowlist config.
   url: /internal/cron/update_config
   schedule: every 1 minutes
+
+- description: Import external groups.
+  url: /internal/cron/import_groups
+  schedule: every 15 minutes

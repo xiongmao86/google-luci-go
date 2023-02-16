@@ -21,6 +21,7 @@ import (
 	// Ensure registration of validation rules.
 	// NOTE: this must go before anything that depends on validation globals,
 	// e.g. cfgcache.Register in srvcfg files in allowlistcfg/ or oauthcfg/.
+
 	"go.chromium.org/luci/auth_service/internal/configs/validation"
 
 	"context"
@@ -32,6 +33,7 @@ import (
 	"go.chromium.org/luci/auth_service/impl"
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/allowlistcfg"
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/importscfg"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/oauthcfg"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/securitycfg"
 )
@@ -80,8 +82,24 @@ func main() {
 			if err := model.UpdateAuthGlobalConfig(ctx, oauthcfg, securitycfg, true); err != nil {
 				return err
 			}
+
+			if err := importscfg.Update(ctx); err != nil {
+				return err
+			}
 			return nil
 		})
+
+		cron.RegisterHandler("import-groups", func(ctx context.Context) error {
+			importscfg, err := importscfg.Get(ctx)
+			if err != nil {
+				return err
+			}
+
+			if err := model.ImportExternalAuthGroups(ctx, importscfg); err != nil {
+				return err
+			}
+		})
+
 		return nil
 	})
 }
