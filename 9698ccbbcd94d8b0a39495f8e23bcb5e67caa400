@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f128bde_b316b9d5",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-16T19:09:04Z",
+      "side": 1,
+      "message": "The example in my mind is to export to a custom BQ table for all Runs in this config group. But up to you, I think it\u0027s okay to support it later.",
+      "parentUuid": "10dd198a_f820787a",
+      "revId": "9698ccbbcd94d8b0a39495f8e23bcb5e67caa400",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "564fccf0_26e59a82",
         "filename": "cv/internal/configs/validation/project.go",
         "patchSetId": 3

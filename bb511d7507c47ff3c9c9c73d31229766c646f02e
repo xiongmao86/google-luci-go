@@ -142,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f4eacf7_3de4b330",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-16T19:09:04Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "afcfc49d_760fcf16",
+      "revId": "bb511d7507c47ff3c9c9c73d31229766c646f02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56614dc2_2e6bd43f",
