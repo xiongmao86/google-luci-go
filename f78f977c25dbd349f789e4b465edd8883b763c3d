@@ -16,6 +16,108 @@
       "message": "This is now complete and ready for review.",
       "revId": "f78f977c25dbd349f789e4b465edd8883b763c3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc7fd0c_69edc9c4",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-16T02:52:31Z",
+      "side": 1,
+      "message": "nit: new line here between mui and `@/` imports",
+      "revId": "f78f977c25dbd349f789e4b465edd8883b763c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b4fb99_78f10ac4",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-16T02:52:31Z",
+      "side": 1,
+      "message": "nit: remove this line",
+      "revId": "f78f977c25dbd349f789e4b465edd8883b763c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fd9f326_8a98acfe",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-16T02:52:31Z",
+      "side": 1,
+      "message": "the `@/` imports should be after any external imports, the imports section to need resorting.",
+      "revId": "f78f977c25dbd349f789e4b465edd8883b763c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "745855b0_99654710",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-16T02:52:31Z",
+      "side": 1,
+      "message": "if these tabs have fixed names, then should be a fixed item string type, rather than a string: `value: TabName` where `type TabName  \u003d \u0027tab1\u0027 | \u0027tab2\u0027`",
+      "revId": "f78f977c25dbd349f789e4b465edd8883b763c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d5a24c9_fb161661",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-16T02:52:31Z",
+      "side": 1,
+      "message": "Are these charts shareable via links? if so then we probably should add a `selectedMetrics` search to the URL and make that the base of the state. i.e. the state of which items are selected is kept in the URL and that is the single source of truth for selected metrics.",
+      "revId": "f78f977c25dbd349f789e4b465edd8883b763c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "152fb24b_b4aec44f",
+        "filename": "analysis/frontend/ui/src/hooks/use_query_history.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-16T02:52:31Z",
+      "side": 1,
+      "message": "nit: rename to `useQueryClusterHistory`",
+      "revId": "f78f977c25dbd349f789e4b465edd8883b763c3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

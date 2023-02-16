@@ -246,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "796e5d20_79fc682f",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-16T02:52:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c68f004a_b9862492",
+      "revId": "ecac7419b1a595bc346601963197a9894388aefc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43bf5814_3fcb518b",
