@@ -22,6 +22,7 @@ import (
 	"testing"
 
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/auth_service/api/configspb"
 	"go.chromium.org/luci/auth_service/impl/info"
 	"go.chromium.org/luci/auth_service/testsupport"
 	"go.chromium.org/luci/gae/filter/txndefer"
@@ -35,6 +36,7 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/errors"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
@@ -353,6 +355,69 @@ func TestImportBundles(t *testing.T) {
 			So(rev, ShouldEqual, 5)
 		})
 	})
+}
+
+func TestImportExternalAuthGroups(t *testing.T) {
+	t.Parallel()
+
+	Convey("testing ImportExternalGroups", t, func() {
+		cfg := &configspb.GroupImporterConfig{
+			Plainlist: []*configspb.GroupImporterConfig_PlainlistEntry{
+				{
+					Url:    "example.com",
+					Domain: "example.com",
+					Group:  "test",
+				},
+			},
+			Tarball: []*configspb.GroupImporterConfig_TarballEntry{
+				{
+					Systems: []string{"tst"},
+					Groups:  []string{"tst/group-a", "tst/group-b", "tst/group-c"},
+				},
+			},
+		}
+
+		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
+			Identity: "user:gae-app-service.example.com",
+		})
+		ctx = clock.Set(ctx, testclock.New(testModifiedTS))
+		ctx = info.SetImageVersion(ctx, "test-version")
+		ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
+
+		adminGroup := emptyAuthGroup(ctx, AdminGroup)
+		datastore.Put(ctx, adminGroup)
+
+		Convey("happy", func() {
+			importExternalAuthGroups(ctx, cfg, testFetchFunc)
+			So(taskScheduler.Tasks(), ShouldHaveLength, 2)
+		})
+	})
+}
+
+func testFetchFunc(ctx context.Context, in interface{}) (*fileMap, error) {
+	switch in.(type) {
+	case *configspb.GroupImporterConfig_TarballEntry:
+		bundle := testsupport.BuildTargz(map[string][]byte{
+			"at_root":            []byte("a\nb"),
+			"tst/ bad name":      []byte("a\nb"),
+			"tst/group-a":        []byte("a@example.com\nb@example.test.com"),
+			"tst/group-b":        []byte("a@example.com"),
+			"tst/group-c":        []byte("a@example.com\nc@test-example.com"),
+			"tst/deeper/group-a": []byte("a\nb"),
+			"not-tst/group-a":    []byte("a\nb"),
+		})
+		return &fileMap{
+			entry: in,
+			body:  bundle,
+		}, nil
+	case *configspb.GroupImporterConfig_PlainlistEntry:
+		return &fileMap{
+			entry: in,
+			body:  []byte("user-1\nuser-2\nuser-3"),
+		}, nil
+	default:
+		return nil, errors.New("unknown type")
+	}
 }
 
 func makeGroupBundle(system string, size int) (map[string]GroupBundle, []string) {
