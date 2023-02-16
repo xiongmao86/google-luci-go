@@ -93,8 +93,9 @@ func ExtractStatus(err error) (bbpb.Status, *bbpb.StatusDetails) {
 	return bbpb.Status_FAILURE, nil
 }
 
-func computePanicStatus(err error) (status bbpb.Status, message string) {
+func computePanicStatus(err error) (status bbpb.Status, message string, isPanicking bool) {
 	if errors.IsPanicking(2) {
+		isPanicking = true
 		message = "PANIC"
 		// TODO(iannucci): include details of panic in SummaryMarkdown or log?
 		// How to prevent panic dump from showing up at every single step on the
