@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "afcfc49d_760fcf16",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-16T18:52:11Z",
+      "side": 1,
+      "message": "Acutally, triggering_conditions are repeated. I think this is the question of (1) vs (2) in the following snippet.\n\n```\n### (1) ###\ntriggering_conditions: [\n  {mode: DRY_RUN, statuses: [\"SUCCEEDED\"]},\n  {mode: QUICK_DRY_RUN, statuses: [\"SUCCEEDED\"]}\n]\n\n### (2) ###\ntriggering_conditions: [\n  {mode: [DRY_RUN, QUICK_DRY_RUN], statuses: [\"SUCCEEDED\"]}\n]\n```\n\nI\u0027m on the fence. I slightly prefer (1) over (2), because (1) doesn\u0027t allow unnecessarily complicated expressions, like below.\n\n```\ntriggering_conditions: [\n  {mode: [DRY_RUN, QUICK_DRY_RUN], statuses: [\"SUCCEEDED\"]},\n  {mode: [QUICK_DRY_RUN], statuses: [\"SUCCEEDED\", \"FAILED\"]}\n]\n```\n\nThe above would be translated as follow, if (1) is used, which seems more intuitive.\n```\ntriggering_conditions: [\n  {mode: DRY_RUN, statuses: [\"SUCCEEDED\"]},\n  {mode: QUICK_DRY_RUN, statuses: [\"SUCCEEDED\", \"FAILED\"]}\n]\n```",
+      "parentUuid": "fdc2bb33_e6cccb5d",
+      "revId": "bb511d7507c47ff3c9c9c73d31229766c646f02e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "56614dc2_2e6bd43f",
         "filename": "cv/internal/configs/validation/project.go",
         "patchSetId": 1
