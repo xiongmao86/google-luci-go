@@ -16,6 +16,23 @@
       "message": "fyi, I will wait to land this series until Jan",
       "revId": "51413e45717f6f10a80d36d215330aee5dfe6498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77db526e_14b83079",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-17T00:36:04Z",
+      "side": 1,
+      "message": "Let\u0027s land this CL? I\u0027ll need it for the handshake RPCs.",
+      "revId": "51413e45717f6f10a80d36d215330aee5dfe6498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
