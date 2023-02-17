@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3233bb_4dfee6ce",
+        "filename": "common/api/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-17T19:55:48Z",
+      "side": 1,
+      "message": "just \u003e\n\notherwise `result[len(result)-1]` below would panic",
+      "range": {
+        "startLine": 1026,
+        "startChar": 16,
+        "endLine": 1026,
+        "endChar": 18
+      },
+      "revId": "10cfb940bb11444a7fd45ab2f4a066caf82a7931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
