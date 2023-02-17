@@ -37,6 +37,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "82ad3533_d4a48237",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-17T00:43:41Z",
+      "side": 1,
+      "message": "Won\u0027t be needed as we are deploying using the existing accounts.",
+      "parentUuid": "84470560_e40fddeb",
+      "revId": "6c31a88a9789ab600416656a70b6b71fecb425c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef7c4f4_40cbae2b",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-17T00:43:41Z",
+      "side": 1,
+      "message": "Won\u0027t need it as we are deploying using the default service account. I will update the app.yaml to reflect this.",
+      "parentUuid": "68a5f3d2_2febc9bb",
+      "revId": "6c31a88a9789ab600416656a70b6b71fecb425c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40c7fd52_4f893f09",
         "filename": "analysis/internal/bugs/buganizer/buganizer_tester.go",
         "patchSetId": 2
@@ -49,6 +85,30 @@
       "side": 1,
       "message": "\u003e ST1000: at least one file in a package should have a package comment\n\nPlease fix.",
       "parentUuid": "d1c0bac8_70e0cdb6",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "6c31a88a9789ab600416656a70b6b71fecb425c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44fe175c_4c9964f4",
+        "filename": "analysis/internal/bugs/buganizer/buganizer_tester.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-17T00:43:41Z",
+      "side": 1,
+      "message": "That\u0027s a new requirement as this code has merged quite a while ago. I can do that in a separate CL as this CL will be reverted.",
+      "parentUuid": "40c7fd52_4f893f09",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -82,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f51d577e_1bfb3088",
+        "filename": "analysis/internal/bugs/buganizer/buganizer_tester.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-17T00:43:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1ef1d1d_2476ac55",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 14
+      },
+      "revId": "6c31a88a9789ab600416656a70b6b71fecb425c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ad27322_ffa20fc7",
@@ -95,6 +179,24 @@
       "writtenOn": "2023-02-16T09:19:19Z",
       "side": 1,
       "message": "Can we lock access to this down further, I believe access to dev environment is still fairly broad? (Note old deployed versions can hang around for a while unless explicitly turned down, so we are granting here an ability for a fairly large group of people to make issues in Buganizer for an indefinite period of time?)\n\nI would prefer a group like `luci-analysis-admins` instead of `luci-analysis-access`, similar to the admin RPC APIs.",
+      "revId": "6c31a88a9789ab600416656a70b6b71fecb425c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3dc109f_393c5366",
+        "filename": "analysis/rpc/buganizer_tester.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-17T00:43:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ad27322_ffa20fc7",
       "revId": "6c31a88a9789ab600416656a70b6b71fecb425c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
