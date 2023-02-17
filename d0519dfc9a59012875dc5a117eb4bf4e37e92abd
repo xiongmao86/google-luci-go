@@ -1,0 +1,342 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36fa6d28_ea10ee1d",
+        "filename": "analysis/frontend/cron.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-17T03:24:46Z",
+      "side": 1,
+      "message": "can we rename this export-rules ?",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 54
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7556263_9c08c95c",
+        "filename": "analysis/internal/bqutil/storagewrite.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-17T03:24:46Z",
+      "side": 1,
+      "message": "optional: Now you have written this lovely library type to write protos to a ManagedStream (and create a managedwriter.Client), it might be nice to refactor the existing clustered failures BigQuery client to use it too.\n\n(Something for a follow-up CL?)",
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3cf587e_dbc51f42",
+        "filename": "analysis/internal/bqutil/storagewrite.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-17T03:24:46Z",
+      "side": 1,
+      "message": "nit: Would it be possible to move this method up above type Writer struct {} (or to another file)? This would make the code slightly easier to read, as everything for the Writer type will be together.",
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "782b269d_ad5478e3",
+        "filename": "analysis/internal/bqutil/storagewrite.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-17T03:24:46Z",
+      "side": 1,
+      "message": "nit: maybe NewWriterClient?",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "064f44b8_f65b8885",
+        "filename": "analysis/internal/clustering/rules/testutils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-17T03:24:46Z",
+      "side": 1,
+      "message": "maybe: rules?",
+      "range": {
+        "startLine": 217,
+        "startChar": 14,
+        "endLine": 217,
+        "endChar": 18
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6db1f339_9fbaca41",
+        "filename": "analysis/internal/clustering/rules/testutils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-17T03:24:46Z",
+      "side": 1,
+      "message": "maybe: maybe sortByID ?\n\nalso, is this used anywhere?",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 13
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616087c2_e0f50a10",
+        "filename": "analysis/internal/rulebq/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-17T03:24:46Z",
+      "side": 1,
+      "message": "Note that this may make multiple AppendRows to BigQuery, which means we are not guaranteed all-or-nothing semantics. In rare cases this means the export will not be eventually consistent (as discussed in the design doc, this occurs when a row with a later LastUpdated time is inserted before one with an earlier LastUpdated time, and the latter insert fails).\n\nFortunately, this should be fairly simple to fix -- \n1. Set the ManagedStream type to PENDING with \nhttps://pkg.go.dev/cloud.google.com/go/bigquery/storage/managedwriter#WithType\n2. Append the rows as you do now.\n3. Finalize and BatchCommit the write streams as per:\nhttps://pkg.go.dev/cloud.google.com/go/bigquery/storage/managedwriter#hdr-Pending_Stream_Management\n\n(N.B. Sometimes guaranteed consistency is a lot of work to achieve and so we deliberately defer the work to do it, because of business priorities. But here it should be pretty simple to do things right so let\u0027s put it in?)",
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92efd778_febedc4a",
+        "filename": "analysis/internal/rulebq/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-17T03:24:46Z",
+      "side": 1,
+      "message": "nit: starting methods with Get... is not idiomatic go, unless the underlying concept relates to GET, e.g. HTTP GET.\n\ngo/go-style/decisions#getters",
+      "range": {
+        "startLine": 110,
+        "startChar": 17,
+        "endLine": 110,
+        "endChar": 20
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de5abe6e_11de43ba",
+        "filename": "analysis/internal/rulebq/schema.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-17T03:24:46Z",
+      "side": 1,
+      "message": "Can we move the files in this folder to analysis/internal/rules/exporter/ ? (renaming the package as appropriate)",
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79480e9c_afe7e009",
+        "filename": "analysis/internal/services/failureassociationrulesexporter/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-17T03:24:46Z",
+      "side": 1,
+      "message": "This is a cron job, services/ is normally only used for task queue endpoints.\n\nCan you move this to internal/clustering/rules and name it export_cron.go?\n\nThere is also an existing task.go in there for another cron job, can you rename it clear_users_cron.go?",
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "274f5c9b_e1a5df90",
+        "filename": "analysis/proto/bq/failure_association_rules_history_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-17T03:24:46Z",
+      "side": 1,
+      "message": "nit: 2023, delete empty line above.",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb1a4cac_132b859d",
+        "filename": "analysis/proto/bq/failure_association_rules_history_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-17T03:24:46Z",
+      "side": 1,
+      "message": "nit: delete space",
+      "range": {
+        "startLine": 31,
+        "startChar": 39,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac283f9a_6e8638a5",
+        "filename": "analysis/proto/bq/failure_association_rules_history_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-17T03:24:46Z",
+      "side": 1,
+      "message": "This bit relates to the representation in Spanner, probably best deleted.",
+      "range": {
+        "startLine": 62,
+        "startChar": 26,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b808d3_76f9a25b",
+        "filename": "analysis/proto/bq/failure_association_rules_history_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-17T03:24:46Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 68,
+        "startChar": 43,
+        "endLine": 68,
+        "endChar": 47
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90efcb81_de0001e3",
+        "filename": "analysis/proto/bq/failure_association_rules_history_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-17T03:24:46Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 74,
+        "startChar": 32,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a339172_d4ceae72",
+        "filename": "analysis/server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-17T03:24:46Z",
+      "side": 1,
+      "message": "can we rename this export-rules ?",
+      "range": {
+        "startLine": 114,
+        "startChar": 24,
+        "endLine": 114,
+        "endChar": 56
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
