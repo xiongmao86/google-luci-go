@@ -22,6 +22,30 @@
       },
       "revId": "10cfb940bb11444a7fd45ab2f4a066caf82a7931",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb21724a_967ce05d",
+        "filename": "common/api/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1026,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2023-02-17T20:05:16Z",
+      "side": 1,
+      "message": "Ah duh, good catch. Thanks!",
+      "parentUuid": "4d3233bb_4dfee6ce",
+      "range": {
+        "startLine": 1026,
+        "startChar": 16,
+        "endLine": 1026,
+        "endChar": 18
+      },
+      "revId": "10cfb940bb11444a7fd45ab2f4a066caf82a7931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
