@@ -69,6 +69,24 @@
       "parentUuid": "5f5bf7d8_5f36906c",
       "revId": "7ab69d4043626219065e18be964c4970b48c125b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed205d67_068d4383",
+        "filename": "luciexe/build/step.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-17T18:41:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdd0db95_c5d0161d",
+      "revId": "7ab69d4043626219065e18be964c4970b48c125b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
