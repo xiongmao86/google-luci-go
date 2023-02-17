@@ -179,6 +179,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c29bd3db_2ba6b0d8",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-17T00:55:38Z",
+      "side": 1,
+      "message": "I think wrapping the url search param in a custom hook that can take care of correct reading, updating and defaults makes the most sense.  If you do this you can probably get rid of the table context entirely.\n\nhappy to gvc about this if you like, maybe I am missing something here.",
+      "parentUuid": "0a2d1986_cf803285",
+      "range": {
+        "startLine": 66,
+        "startChar": 24,
+        "endLine": 66,
+        "endChar": 52
+      },
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29335db5_76690daf",
         "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_metric_selection/clusters_table_metric_selection.tsx",
         "patchSetId": 1
@@ -285,6 +309,30 @@
       "side": 1,
       "message": "I set the default in a useEffect somewhere else, I can make so that nothing is rendered if there are no selected metrics.\n\nThe way it works now is that we load the page, if nothing is no metrics are selected and/or no sort order then we update the URL.",
       "parentUuid": "7ce8e48d_6121a6af",
+      "range": {
+        "startLine": 42,
+        "startChar": 67,
+        "endLine": 42,
+        "endChar": 73
+      },
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "911768ac_44389ed4",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-17T00:55:38Z",
+      "side": 1,
+      "message": "This feels like it is prone to copy paste errors when someone pastes this code somewhere else that you didn\u0027t expect and it runs before the useEffect.  \n\nI also think putting things in the URL when they are the default is a little messy, but thats a very minor nit.\n\nI think wrapping these in custom hooks is probably going to be the best approach.",
+      "parentUuid": "b54a58a9_fd076411",
       "range": {
         "startLine": 42,
         "startChar": 67,
