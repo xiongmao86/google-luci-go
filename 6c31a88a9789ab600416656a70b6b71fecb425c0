@@ -71,6 +71,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a5f155_e0d491cb",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-17T03:57:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "82ad3533_d4a48237",
+      "revId": "6c31a88a9789ab600416656a70b6b71fecb425c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7def9493_67e477dd",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-17T03:57:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bef7c4f4_40cbae2b",
+      "revId": "6c31a88a9789ab600416656a70b6b71fecb425c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40c7fd52_4f893f09",
@@ -109,6 +145,30 @@
       "side": 1,
       "message": "That\u0027s a new requirement as this code has merged quite a while ago. I can do that in a separate CL as this CL will be reverted.",
       "parentUuid": "40c7fd52_4f893f09",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "6c31a88a9789ab600416656a70b6b71fecb425c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5165679_4a1b763a",
+        "filename": "analysis/internal/bugs/buganizer/buganizer_tester.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-17T03:57:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "44fe175c_4c9964f4",
       "range": {
         "startLine": 15,
         "startChar": 0,
