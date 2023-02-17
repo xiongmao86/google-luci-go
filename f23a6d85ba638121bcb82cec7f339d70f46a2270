@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a291642a_935d0669",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-17T00:17:55Z",
+      "side": 1,
+      "message": "Yes, context providers make it that only the part consuming the stuff the ones which are updated if the context is changed, which in this case is quite limited.",
+      "parentUuid": "ed49813f_4b5affb5",
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ddfab6a_d1252fc0",
         "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_filter/clusters_table_filter.tsx",
         "patchSetId": 1
@@ -31,6 +49,30 @@
       "writtenOn": "2023-02-16T08:58:42Z",
       "side": 1,
       "message": "nit: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1da5784f_5d7adb98",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-17T00:17:55Z",
+      "side": 1,
+      "message": "This file was moved from a directory to another, do we update the date on move?",
+      "parentUuid": "8ddfab6a_d1252fc0",
       "range": {
         "startLine": 1,
         "startChar": 13,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51d68ad9_e1e7d234",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-17T00:17:55Z",
+      "side": 1,
+      "message": "since we are using a `\u003cp\u003e` tag, it makes sense to keep the `\u003cb\u003e` tag as they are often used in conjuction.",
+      "parentUuid": "88b3f1c3_581bded9",
+      "range": {
+        "startLine": 39,
+        "startChar": 113,
+        "endLine": 39,
+        "endChar": 114
+      },
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aa9d5404_a9e028db",
         "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_filter/clusters_table_filter.tsx",
         "patchSetId": 1
@@ -77,6 +143,30 @@
       "writtenOn": "2023-02-16T20:16:15Z",
       "side": 1,
       "message": "I wonder whether you should abstract the access here into to context, or into a custom hook.\n\nAt the moment you are leaking the implementation detail (backed by a URL search parameter) into each component that uses it, the context would fix this.\n\nIf in the context, you are tying it closely to the clusters_table, which doesn\u0027t work so well later when we add charts, etc that use the same parameters.  Hooks that are backed by the URL params would work better for this case.\n\nUp to you - it is only a minor point and the way it currently works is fine too.",
+      "range": {
+        "startLine": 66,
+        "startChar": 24,
+        "endLine": 66,
+        "endChar": 52
+      },
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2d1986_cf803285",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-17T00:17:55Z",
+      "side": 1,
+      "message": "So I considered this while working on it and my takeaway was this: I wanted the URL to be the main source of the filter, sort, and metrics state. That would mean that even outside that table other components can refer to the URL to get their data.\n\nYou will notice that I have updated all the components to make the source of truth for those values in the URL.\n\nHappy to discuss this further.",
+      "parentUuid": "aa9d5404_a9e028db",
       "range": {
         "startLine": 66,
         "startChar": 24,
@@ -136,6 +226,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac425eb4_109fb8ea",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_metric_selection/clusters_table_metric_selection.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-17T00:17:55Z",
+      "side": 1,
+      "message": "Also that would make it harder to migrate to the Single UI. I am aiming to decouple the front-end and the backend build processes.",
+      "parentUuid": "bf554446_250dc498",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 62
+      },
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7ce8e48d_6121a6af",
         "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
         "patchSetId": 1
@@ -147,6 +261,30 @@
       "writtenOn": "2023-02-16T20:16:15Z",
       "side": 1,
       "message": "\u0027\u0027 is not the correct default for selectedMetricsParam?",
+      "range": {
+        "startLine": 42,
+        "startChar": 67,
+        "endLine": 42,
+        "endChar": 73
+      },
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54a58a9_fd076411",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-17T00:17:55Z",
+      "side": 1,
+      "message": "I set the default in a useEffect somewhere else, I can make so that nothing is rendered if there are no selected metrics.\n\nThe way it works now is that we load the page, if nothing is no metrics are selected and/or no sort order then we update the URL.",
+      "parentUuid": "7ce8e48d_6121a6af",
       "range": {
         "startLine": 42,
         "startChar": 67,
