@@ -217,6 +217,24 @@
       "parentUuid": "7ad27322_ffa20fc7",
       "revId": "6c31a88a9789ab600416656a70b6b71fecb425c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c00324_d939d4d8",
+        "filename": "analysis/rpc/buganizer_tester.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-17T03:13:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27d2cd06_ffabd24c",
+      "revId": "6c31a88a9789ab600416656a70b6b71fecb425c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
