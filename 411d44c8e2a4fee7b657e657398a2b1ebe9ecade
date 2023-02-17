@@ -52,6 +52,24 @@
       "parentUuid": "bcc9f4f6_59db2254",
       "revId": "411d44c8e2a4fee7b657e657398a2b1ebe9ecade",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0565847_1f6d3f85",
+        "filename": "milo/ui/src/components/result_entry/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-02-17T00:20:59Z",
+      "side": 1,
+      "message": "Yes, as Weiwei said. Also, for the \"summary\" section, any artifact with id \"stainess_logs\" or \"testhaus_logs\" will be a `\u003cmilo-link-artifact\u003e`, regardless of the content type of the artifact.",
+      "parentUuid": "ae72083f_e9f31d45",
+      "revId": "411d44c8e2a4fee7b657e657398a2b1ebe9ecade",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
