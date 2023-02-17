@@ -517,6 +517,7 @@ func mainImpl() int {
 		check(ctx, errors.Reason("-host and -build-id are required").Err())
 	}
 
+	logging.Infof(ctx, "running custom bb agent :)")
 	isChildBuild := len(bbclientInput.input.Build.AncestorIds) > 0
 	experiments := stringset.NewFromSlice(bbclientInput.input.Build.GetInput().GetExperiments()...)
 	if experiments.Has("luci.debug.dump_buildsecret_for_manual_debugging") && isChildBuild {
@@ -570,7 +571,6 @@ func mainImpl() int {
 	if updatedBuild.CancelTime != nil {
 		return cancelBuild(ctx, bbclientInput.bbclient, updatedBuild)
 	}
-
 	prepareInputBuild(cctx, bbclientInput.input.Build, updatedBuild)
 
 	cctx = setResultDBContext(cctx, bbclientInput.input.Build, secrets)
@@ -753,6 +753,7 @@ func mainImpl() int {
 			if ok {
 				retcode = exit.ExitCode()
 				logging.Infof(cctx, "Returning exit code from user subprocess: %d", retcode)
+				logging.Infof(cctx, "Subprocess error was: %s", exit.Error())
 				logging.Infof(cctx, "Temp logging final build status: %s", finalBuild.Status.String())
 			}
 			return !ok
