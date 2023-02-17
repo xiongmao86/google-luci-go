@@ -17,6 +17,8 @@
 package server
 
 import (
+	"context"
+
 	"go.chromium.org/luci/analysis/app"
 	"go.chromium.org/luci/analysis/internal/admin"
 	adminpb "go.chromium.org/luci/analysis/internal/admin/proto"
@@ -30,6 +32,7 @@ import (
 	"go.chromium.org/luci/analysis/internal/metrics"
 	"go.chromium.org/luci/analysis/internal/scopedauth"
 	"go.chromium.org/luci/analysis/internal/services/buildjoiner"
+	"go.chromium.org/luci/analysis/internal/services/failureassociationrulesexporter"
 	"go.chromium.org/luci/analysis/internal/services/reclustering"
 	"go.chromium.org/luci/analysis/internal/services/resultcollector"
 	"go.chromium.org/luci/analysis/internal/services/resultingester"
@@ -108,6 +111,9 @@ func Main(init func(srv *luciserver.Server) error) {
 		cron.RegisterHandler("reclustering", orchestrator.CronHandler)
 		cron.RegisterHandler("global-metrics", metrics.GlobalMetrics)
 		cron.RegisterHandler("clear-rules-users", rules.ClearRulesUsers)
+		cron.RegisterHandler("export-failure-association-rules", func(ctx context.Context) error {
+			return failureassociationrulesexporter.CronHandler(ctx, srv.Options.CloudProject)
+		})
 
 		// Pub/Sub subscription endpoints.
 		srv.Routes.POST("/_ah/push-handlers/buildbucket", nil, app.BuildbucketPubSubHandler)
