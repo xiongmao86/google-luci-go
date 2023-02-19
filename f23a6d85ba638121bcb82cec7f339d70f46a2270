@@ -203,6 +203,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "317897d0_05713f3a",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-19T23:54:20Z",
+      "side": 1,
+      "message": "The context shares the metrics with the other components. So I would still keep it.",
+      "parentUuid": "c29bd3db_2ba6b0d8",
+      "range": {
+        "startLine": 66,
+        "startChar": 24,
+        "endLine": 66,
+        "endChar": 52
+      },
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29335db5_76690daf",
         "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_metric_selection/clusters_table_metric_selection.tsx",
         "patchSetId": 1
