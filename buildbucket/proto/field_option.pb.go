@@ -145,7 +145,7 @@ func file_go_chromium_org_luci_buildbucket_proto_field_option_proto_rawDescGZIP(
 }
 
 var file_go_chromium_org_luci_buildbucket_proto_field_option_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_buildbucket_proto_field_option_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_buildbucket_proto_field_option_proto_goTypes = []any{
 	(*CreateBuildFieldOption)(nil),    // 0: buildbucket.v2.CreateBuildFieldOption
 	(annotations.FieldBehavior)(0),    // 1: google.api.FieldBehavior
 	(*descriptorpb.FieldOptions)(nil), // 2: google.protobuf.FieldOptions
@@ -167,7 +167,7 @@ func file_go_chromium_org_luci_buildbucket_proto_field_option_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_buildbucket_proto_field_option_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_field_option_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateBuildFieldOption); i {
 			case 0:
 				return &v.state

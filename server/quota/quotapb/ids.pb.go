@@ -534,7 +534,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_ids_proto_rawDescGZIP() []by
 }
 
 var file_go_chromium_org_luci_server_quota_quotapb_ids_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
-var file_go_chromium_org_luci_server_quota_quotapb_ids_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_server_quota_quotapb_ids_proto_goTypes = []any{
 	(*PolicyConfigID)(nil), // 0: go.chromium.org.luci.server.quota.quotapb.PolicyConfigID
 	(*PolicyID)(nil),       // 1: go.chromium.org.luci.server.quota.quotapb.PolicyID
 	(*PolicyRef)(nil),      // 2: go.chromium.org.luci.server.quota.quotapb.PolicyRef
@@ -557,7 +557,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_ids_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_server_quota_quotapb_ids_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quota_quotapb_ids_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*PolicyConfigID); i {
 			case 0:
 				return &v.state
@@ -569,7 +569,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_ids_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_quota_quotapb_ids_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quota_quotapb_ids_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*PolicyID); i {
 			case 0:
 				return &v.state
@@ -581,7 +581,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_ids_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_quota_quotapb_ids_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quota_quotapb_ids_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*PolicyRef); i {
 			case 0:
 				return &v.state
@@ -593,7 +593,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_ids_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_quota_quotapb_ids_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quota_quotapb_ids_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*PolicyKey); i {
 			case 0:
 				return &v.state
@@ -605,7 +605,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_ids_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_quota_quotapb_ids_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quota_quotapb_ids_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*AccountID); i {
 			case 0:
 				return &v.state

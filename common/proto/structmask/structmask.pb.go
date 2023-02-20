@@ -139,7 +139,7 @@ func file_go_chromium_org_luci_common_proto_structmask_structmask_proto_rawDescG
 }
 
 var file_go_chromium_org_luci_common_proto_structmask_structmask_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_common_proto_structmask_structmask_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_common_proto_structmask_structmask_proto_goTypes = []any{
 	(*StructMask)(nil), // 0: structmask.StructMask
 }
 var file_go_chromium_org_luci_common_proto_structmask_structmask_proto_depIdxs = []int32{
@@ -156,7 +156,7 @@ func file_go_chromium_org_luci_common_proto_structmask_structmask_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_common_proto_structmask_structmask_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_structmask_structmask_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*StructMask); i {
 			case 0:
 				return &v.state

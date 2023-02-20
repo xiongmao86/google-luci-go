@@ -491,7 +491,7 @@ func file_go_chromium_org_luci_milo_api_config_settings_proto_rawDescGZIP() []by
 }
 
 var file_go_chromium_org_luci_milo_api_config_settings_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
-var file_go_chromium_org_luci_milo_api_config_settings_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_milo_api_config_settings_proto_goTypes = []any{
 	(*Settings)(nil),              // 0: milo.Settings
 	(*Settings_Buildbucket)(nil),  // 1: milo.Settings.Buildbucket
 	(*Settings_Swarming)(nil),     // 2: milo.Settings.Swarming
@@ -518,7 +518,7 @@ func file_go_chromium_org_luci_milo_api_config_settings_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_milo_api_config_settings_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_config_settings_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Settings); i {
 			case 0:
 				return &v.state
@@ -530,7 +530,7 @@ func file_go_chromium_org_luci_milo_api_config_settings_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_config_settings_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_config_settings_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Settings_Buildbucket); i {
 			case 0:
 				return &v.state
@@ -542,7 +542,7 @@ func file_go_chromium_org_luci_milo_api_config_settings_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_config_settings_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_config_settings_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Settings_Swarming); i {
 			case 0:
 				return &v.state
@@ -554,7 +554,7 @@ func file_go_chromium_org_luci_milo_api_config_settings_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_config_settings_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_config_settings_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*Settings_SourceAcls); i {
 			case 0:
 				return &v.state
@@ -566,7 +566,7 @@ func file_go_chromium_org_luci_milo_api_config_settings_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_config_settings_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_config_settings_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*Settings_ResultDB); i {
 			case 0:
 				return &v.state
@@ -578,7 +578,7 @@ func file_go_chromium_org_luci_milo_api_config_settings_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_config_settings_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_config_settings_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*Settings_LuciAnalysis); i {
 			case 0:
 				return &v.state

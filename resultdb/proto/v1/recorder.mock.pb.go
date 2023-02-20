@@ -38,7 +38,7 @@ func (m *MockRecorderClient) EXPECT() *MockRecorderClientMockRecorder {
 // BatchCreateArtifacts mocks base method.
 func (m *MockRecorderClient) BatchCreateArtifacts(ctx context.Context, in *BatchCreateArtifactsRequest, opts ...grpc.CallOption) (*BatchCreateArtifactsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -49,16 +49,16 @@ func (m *MockRecorderClient) BatchCreateArtifacts(ctx context.Context, in *Batch
 }
 
 // BatchCreateArtifacts indicates an expected call of BatchCreateArtifacts.
-func (mr *MockRecorderClientMockRecorder) BatchCreateArtifacts(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRecorderClientMockRecorder) BatchCreateArtifacts(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchCreateArtifacts", reflect.TypeOf((*MockRecorderClient)(nil).BatchCreateArtifacts), varargs...)
 }
 
 // BatchCreateInvocations mocks base method.
 func (m *MockRecorderClient) BatchCreateInvocations(ctx context.Context, in *BatchCreateInvocationsRequest, opts ...grpc.CallOption) (*BatchCreateInvocationsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -69,16 +69,16 @@ func (m *MockRecorderClient) BatchCreateInvocations(ctx context.Context, in *Bat
 }
 
 // BatchCreateInvocations indicates an expected call of BatchCreateInvocations.
-func (mr *MockRecorderClientMockRecorder) BatchCreateInvocations(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRecorderClientMockRecorder) BatchCreateInvocations(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchCreateInvocations", reflect.TypeOf((*MockRecorderClient)(nil).BatchCreateInvocations), varargs...)
 }
 
 // BatchCreateTestExonerations mocks base method.
 func (m *MockRecorderClient) BatchCreateTestExonerations(ctx context.Context, in *BatchCreateTestExonerationsRequest, opts ...grpc.CallOption) (*BatchCreateTestExonerationsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -89,16 +89,16 @@ func (m *MockRecorderClient) BatchCreateTestExonerations(ctx context.Context, in
 }
 
 // BatchCreateTestExonerations indicates an expected call of BatchCreateTestExonerations.
-func (mr *MockRecorderClientMockRecorder) BatchCreateTestExonerations(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRecorderClientMockRecorder) BatchCreateTestExonerations(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchCreateTestExonerations", reflect.TypeOf((*MockRecorderClient)(nil).BatchCreateTestExonerations), varargs...)
 }
 
 // BatchCreateTestResults mocks base method.
 func (m *MockRecorderClient) BatchCreateTestResults(ctx context.Context, in *BatchCreateTestResultsRequest, opts ...grpc.CallOption) (*BatchCreateTestResultsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -109,16 +109,16 @@ func (m *MockRecorderClient) BatchCreateTestResults(ctx context.Context, in *Bat
 }
 
 // BatchCreateTestResults indicates an expected call of BatchCreateTestResults.
-func (mr *MockRecorderClientMockRecorder) BatchCreateTestResults(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRecorderClientMockRecorder) BatchCreateTestResults(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchCreateTestResults", reflect.TypeOf((*MockRecorderClient)(nil).BatchCreateTestResults), varargs...)
 }
 
 // CreateInvocation mocks base method.
 func (m *MockRecorderClient) CreateInvocation(ctx context.Context, in *CreateInvocationRequest, opts ...grpc.CallOption) (*Invocation, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -129,16 +129,16 @@ func (m *MockRecorderClient) CreateInvocation(ctx context.Context, in *CreateInv
 }
 
 // CreateInvocation indicates an expected call of CreateInvocation.
-func (mr *MockRecorderClientMockRecorder) CreateInvocation(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRecorderClientMockRecorder) CreateInvocation(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateInvocation", reflect.TypeOf((*MockRecorderClient)(nil).CreateInvocation), varargs...)
 }
 
 // CreateTestExoneration mocks base method.
 func (m *MockRecorderClient) CreateTestExoneration(ctx context.Context, in *CreateTestExonerationRequest, opts ...grpc.CallOption) (*TestExoneration, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -149,16 +149,16 @@ func (m *MockRecorderClient) CreateTestExoneration(ctx context.Context, in *Crea
 }
 
 // CreateTestExoneration indicates an expected call of CreateTestExoneration.
-func (mr *MockRecorderClientMockRecorder) CreateTestExoneration(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRecorderClientMockRecorder) CreateTestExoneration(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateTestExoneration", reflect.TypeOf((*MockRecorderClient)(nil).CreateTestExoneration), varargs...)
 }
 
 // CreateTestResult mocks base method.
 func (m *MockRecorderClient) CreateTestResult(ctx context.Context, in *CreateTestResultRequest, opts ...grpc.CallOption) (*TestResult, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -169,16 +169,16 @@ func (m *MockRecorderClient) CreateTestResult(ctx context.Context, in *CreateTes
 }
 
 // CreateTestResult indicates an expected call of CreateTestResult.
-func (mr *MockRecorderClientMockRecorder) CreateTestResult(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRecorderClientMockRecorder) CreateTestResult(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateTestResult", reflect.TypeOf((*MockRecorderClient)(nil).CreateTestResult), varargs...)
 }
 
 // FinalizeInvocation mocks base method.
 func (m *MockRecorderClient) FinalizeInvocation(ctx context.Context, in *FinalizeInvocationRequest, opts ...grpc.CallOption) (*Invocation, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -189,16 +189,16 @@ func (m *MockRecorderClient) FinalizeInvocation(ctx context.Context, in *Finaliz
 }
 
 // FinalizeInvocation indicates an expected call of FinalizeInvocation.
-func (mr *MockRecorderClientMockRecorder) FinalizeInvocation(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRecorderClientMockRecorder) FinalizeInvocation(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "FinalizeInvocation", reflect.TypeOf((*MockRecorderClient)(nil).FinalizeInvocation), varargs...)
 }
 
 // UpdateIncludedInvocations mocks base method.
 func (m *MockRecorderClient) UpdateIncludedInvocations(ctx context.Context, in *UpdateIncludedInvocationsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -209,16 +209,16 @@ func (m *MockRecorderClient) UpdateIncludedInvocations(ctx context.Context, in *
 }
 
 // UpdateIncludedInvocations indicates an expected call of UpdateIncludedInvocations.
-func (mr *MockRecorderClientMockRecorder) UpdateIncludedInvocations(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRecorderClientMockRecorder) UpdateIncludedInvocations(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateIncludedInvocations", reflect.TypeOf((*MockRecorderClient)(nil).UpdateIncludedInvocations), varargs...)
 }
 
 // UpdateInvocation mocks base method.
 func (m *MockRecorderClient) UpdateInvocation(ctx context.Context, in *UpdateInvocationRequest, opts ...grpc.CallOption) (*Invocation, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -229,9 +229,9 @@ func (m *MockRecorderClient) UpdateInvocation(ctx context.Context, in *UpdateInv
 }
 
 // UpdateInvocation indicates an expected call of UpdateInvocation.
-func (mr *MockRecorderClientMockRecorder) UpdateInvocation(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRecorderClientMockRecorder) UpdateInvocation(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateInvocation", reflect.TypeOf((*MockRecorderClient)(nil).UpdateInvocation), varargs...)
 }
 
@@ -268,7 +268,7 @@ func (m *MockRecorderServer) BatchCreateArtifacts(arg0 context.Context, arg1 *Ba
 }
 
 // BatchCreateArtifacts indicates an expected call of BatchCreateArtifacts.
-func (mr *MockRecorderServerMockRecorder) BatchCreateArtifacts(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRecorderServerMockRecorder) BatchCreateArtifacts(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchCreateArtifacts", reflect.TypeOf((*MockRecorderServer)(nil).BatchCreateArtifacts), arg0, arg1)
 }
@@ -283,7 +283,7 @@ func (m *MockRecorderServer) BatchCreateInvocations(arg0 context.Context, arg1 *
 }
 
 // BatchCreateInvocations indicates an expected call of BatchCreateInvocations.
-func (mr *MockRecorderServerMockRecorder) BatchCreateInvocations(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRecorderServerMockRecorder) BatchCreateInvocations(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchCreateInvocations", reflect.TypeOf((*MockRecorderServer)(nil).BatchCreateInvocations), arg0, arg1)
 }
@@ -298,7 +298,7 @@ func (m *MockRecorderServer) BatchCreateTestExonerations(arg0 context.Context, a
 }
 
 // BatchCreateTestExonerations indicates an expected call of BatchCreateTestExonerations.
-func (mr *MockRecorderServerMockRecorder) BatchCreateTestExonerations(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRecorderServerMockRecorder) BatchCreateTestExonerations(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchCreateTestExonerations", reflect.TypeOf((*MockRecorderServer)(nil).BatchCreateTestExonerations), arg0, arg1)
 }
@@ -313,7 +313,7 @@ func (m *MockRecorderServer) BatchCreateTestResults(arg0 context.Context, arg1 *
 }
 
 // BatchCreateTestResults indicates an expected call of BatchCreateTestResults.
-func (mr *MockRecorderServerMockRecorder) BatchCreateTestResults(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRecorderServerMockRecorder) BatchCreateTestResults(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchCreateTestResults", reflect.TypeOf((*MockRecorderServer)(nil).BatchCreateTestResults), arg0, arg1)
 }
@@ -328,7 +328,7 @@ func (m *MockRecorderServer) CreateInvocation(arg0 context.Context, arg1 *Create
 }
 
 // CreateInvocation indicates an expected call of CreateInvocation.
-func (mr *MockRecorderServerMockRecorder) CreateInvocation(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRecorderServerMockRecorder) CreateInvocation(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateInvocation", reflect.TypeOf((*MockRecorderServer)(nil).CreateInvocation), arg0, arg1)
 }
@@ -343,7 +343,7 @@ func (m *MockRecorderServer) CreateTestExoneration(arg0 context.Context, arg1 *C
 }
 
 // CreateTestExoneration indicates an expected call of CreateTestExoneration.
-func (mr *MockRecorderServerMockRecorder) CreateTestExoneration(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRecorderServerMockRecorder) CreateTestExoneration(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateTestExoneration", reflect.TypeOf((*MockRecorderServer)(nil).CreateTestExoneration), arg0, arg1)
 }
@@ -358,7 +358,7 @@ func (m *MockRecorderServer) CreateTestResult(arg0 context.Context, arg1 *Create
 }
 
 // CreateTestResult indicates an expected call of CreateTestResult.
-func (mr *MockRecorderServerMockRecorder) CreateTestResult(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRecorderServerMockRecorder) CreateTestResult(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateTestResult", reflect.TypeOf((*MockRecorderServer)(nil).CreateTestResult), arg0, arg1)
 }
@@ -373,7 +373,7 @@ func (m *MockRecorderServer) FinalizeInvocation(arg0 context.Context, arg1 *Fina
 }
 
 // FinalizeInvocation indicates an expected call of FinalizeInvocation.
-func (mr *MockRecorderServerMockRecorder) FinalizeInvocation(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRecorderServerMockRecorder) FinalizeInvocation(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "FinalizeInvocation", reflect.TypeOf((*MockRecorderServer)(nil).FinalizeInvocation), arg0, arg1)
 }
@@ -388,7 +388,7 @@ func (m *MockRecorderServer) UpdateIncludedInvocations(arg0 context.Context, arg
 }
 
 // UpdateIncludedInvocations indicates an expected call of UpdateIncludedInvocations.
-func (mr *MockRecorderServerMockRecorder) UpdateIncludedInvocations(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRecorderServerMockRecorder) UpdateIncludedInvocations(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateIncludedInvocations", reflect.TypeOf((*MockRecorderServer)(nil).UpdateIncludedInvocations), arg0, arg1)
 }
@@ -403,7 +403,7 @@ func (m *MockRecorderServer) UpdateInvocation(arg0 context.Context, arg1 *Update
 }
 
 // UpdateInvocation indicates an expected call of UpdateInvocation.
-func (mr *MockRecorderServerMockRecorder) UpdateInvocation(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRecorderServerMockRecorder) UpdateInvocation(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateInvocation", reflect.TypeOf((*MockRecorderServer)(nil).UpdateInvocation), arg0, arg1)
 }

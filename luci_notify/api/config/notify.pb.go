@@ -947,7 +947,7 @@ func file_go_chromium_org_luci_luci_notify_api_config_notify_proto_rawDescGZIP()
 }
 
 var file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
-var file_go_chromium_org_luci_luci_notify_api_config_notify_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_luci_notify_api_config_notify_proto_goTypes = []any{
 	(*ProjectConfig)(nil),          // 0: notify.ProjectConfig
 	(*Notifier)(nil),               // 1: notify.Notifier
 	(*Notification)(nil),           // 2: notify.Notification
@@ -990,7 +990,7 @@ func file_go_chromium_org_luci_luci_notify_api_config_notify_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ProjectConfig); i {
 			case 0:
 				return &v.state
@@ -1002,7 +1002,7 @@ func file_go_chromium_org_luci_luci_notify_api_config_notify_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Notifier); i {
 			case 0:
 				return &v.state
@@ -1014,7 +1014,7 @@ func file_go_chromium_org_luci_luci_notify_api_config_notify_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Notification); i {
 			case 0:
 				return &v.state
@@ -1026,7 +1026,7 @@ func file_go_chromium_org_luci_luci_notify_api_config_notify_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*TreeCloser); i {
 			case 0:
 				return &v.state
@@ -1038,7 +1038,7 @@ func file_go_chromium_org_luci_luci_notify_api_config_notify_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*Builder); i {
 			case 0:
 				return &v.state
@@ -1050,7 +1050,7 @@ func file_go_chromium_org_luci_luci_notify_api_config_notify_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*Notifications); i {
 			case 0:
 				return &v.state
@@ -1062,7 +1062,7 @@ func file_go_chromium_org_luci_luci_notify_api_config_notify_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*GitilesCommits); i {
 			case 0:
 				return &v.state
@@ -1074,7 +1074,7 @@ func file_go_chromium_org_luci_luci_notify_api_config_notify_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*TemplateInput); i {
 			case 0:
 				return &v.state
@@ -1086,7 +1086,7 @@ func file_go_chromium_org_luci_luci_notify_api_config_notify_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*Notification_Email); i {
 			case 0:
 				return &v.state
@@ -1098,7 +1098,7 @@ func file_go_chromium_org_luci_luci_notify_api_config_notify_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_luci_notify_api_config_notify_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*Notification_Blamelist); i {
 			case 0:
 				return &v.state

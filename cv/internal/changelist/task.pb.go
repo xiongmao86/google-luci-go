@@ -476,7 +476,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_task_proto_rawDescGZIP() [
 
 var file_go_chromium_org_luci_cv_internal_changelist_task_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_cv_internal_changelist_task_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
-var file_go_chromium_org_luci_cv_internal_changelist_task_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cv_internal_changelist_task_proto_goTypes = []any{
 	(UpdateCLTask_Requester)(0),   // 0: cv.internal.changelist.UpdateCLTask.Requester
 	(*UpdateCLTask)(nil),          // 1: cv.internal.changelist.UpdateCLTask
 	(*BatchUpdateCLTask)(nil),     // 2: cv.internal.changelist.BatchUpdateCLTask
@@ -510,7 +510,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_task_proto_init() {
 	}
 	file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cv_internal_changelist_task_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_task_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*UpdateCLTask); i {
 			case 0:
 				return &v.state
@@ -522,7 +522,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_task_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_task_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_task_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchUpdateCLTask); i {
 			case 0:
 				return &v.state
@@ -534,7 +534,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_task_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_task_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_task_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchOnCLUpdatedTask); i {
 			case 0:
 				return &v.state
@@ -546,7 +546,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_task_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_task_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_task_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*UpdateCLTask_Hint); i {
 			case 0:
 				return &v.state

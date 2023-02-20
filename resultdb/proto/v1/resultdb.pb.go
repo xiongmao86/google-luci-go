@@ -1922,7 +1922,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_rawDescGZIP() []
 }
 
 var file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
-var file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_goTypes = []any{
 	(*GetInvocationRequest)(nil),                              // 0: luci.resultdb.v1.GetInvocationRequest
 	(*GetTestResultRequest)(nil),                              // 1: luci.resultdb.v1.GetTestResultRequest
 	(*ListTestResultsRequest)(nil),                            // 2: luci.resultdb.v1.ListTestResultsRequest
@@ -2018,7 +2018,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 	file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_test_variant_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*GetInvocationRequest); i {
 			case 0:
 				return &v.state
@@ -2030,7 +2030,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*GetTestResultRequest); i {
 			case 0:
 				return &v.state
@@ -2042,7 +2042,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*ListTestResultsRequest); i {
 			case 0:
 				return &v.state
@@ -2054,7 +2054,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*ListTestResultsResponse); i {
 			case 0:
 				return &v.state
@@ -2066,7 +2066,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*GetTestExonerationRequest); i {
 			case 0:
 				return &v.state
@@ -2078,7 +2078,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*ListTestExonerationsRequest); i {
 			case 0:
 				return &v.state
@@ -2090,7 +2090,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*ListTestExonerationsResponse); i {
 			case 0:
 				return &v.state
@@ -2102,7 +2102,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestResultsRequest); i {
 			case 0:
 				return &v.state
@@ -2114,7 +2114,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestResultsResponse); i {
 			case 0:
 				return &v.state
@@ -2126,7 +2126,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestExonerationsRequest); i {
 			case 0:
 				return &v.state
@@ -2138,7 +2138,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestExonerationsResponse); i {
 			case 0:
 				return &v.state
@@ -2150,7 +2150,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestResultStatisticsRequest); i {
 			case 0:
 				return &v.state
@@ -2162,7 +2162,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestResultStatisticsResponse); i {
 			case 0:
 				return &v.state
@@ -2174,7 +2174,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*GetArtifactRequest); i {
 			case 0:
 				return &v.state
@@ -2186,7 +2186,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[14].Exporter = func(v any, i int) any {
 			switch v := v.(*ListArtifactsRequest); i {
 			case 0:
 				return &v.state
@@ -2198,7 +2198,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[15].Exporter = func(v any, i int) any {
 			switch v := v.(*ListArtifactsResponse); i {
 			case 0:
 				return &v.state
@@ -2210,7 +2210,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[16].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryArtifactsRequest); i {
 			case 0:
 				return &v.state
@@ -2222,7 +2222,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[17].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryArtifactsResponse); i {
 			case 0:
 				return &v.state
@@ -2234,7 +2234,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[18].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestVariantsRequest); i {
 			case 0:
 				return &v.state
@@ -2246,7 +2246,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[19].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[19].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestVariantsResponse); i {
 			case 0:
 				return &v.state
@@ -2258,7 +2258,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[20].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[20].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchGetTestVariantsRequest); i {
 			case 0:
 				return &v.state
@@ -2270,7 +2270,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[21].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[21].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchGetTestVariantsResponse); i {
 			case 0:
 				return &v.state
@@ -2282,7 +2282,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[22].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_resultdb_proto_msgTypes[22].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchGetTestVariantsRequest_TestVariantIdentifier); i {
 			case 0:
 				return &v.state
@@ -2724,7 +2724,7 @@ func RegisterResultDBServer(s prpc.Registrar, srv ResultDBServer) {
 	s.RegisterService(&_ResultDB_serviceDesc, srv)
 }
 
-func _ResultDB_GetInvocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ResultDB_GetInvocation_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetInvocationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2736,13 +2736,13 @@ func _ResultDB_GetInvocation_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.ResultDB/GetInvocation",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ResultDBServer).GetInvocation(ctx, req.(*GetInvocationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ResultDB_GetTestResult_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ResultDB_GetTestResult_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetTestResultRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2754,13 +2754,13 @@ func _ResultDB_GetTestResult_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.ResultDB/GetTestResult",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ResultDBServer).GetTestResult(ctx, req.(*GetTestResultRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ResultDB_ListTestResults_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ResultDB_ListTestResults_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListTestResultsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2772,13 +2772,13 @@ func _ResultDB_ListTestResults_Handler(srv interface{}, ctx context.Context, dec
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.ResultDB/ListTestResults",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ResultDBServer).ListTestResults(ctx, req.(*ListTestResultsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ResultDB_GetTestExoneration_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ResultDB_GetTestExoneration_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetTestExonerationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2790,13 +2790,13 @@ func _ResultDB_GetTestExoneration_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.ResultDB/GetTestExoneration",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ResultDBServer).GetTestExoneration(ctx, req.(*GetTestExonerationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ResultDB_ListTestExonerations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ResultDB_ListTestExonerations_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListTestExonerationsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2808,13 +2808,13 @@ func _ResultDB_ListTestExonerations_Handler(srv interface{}, ctx context.Context
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.ResultDB/ListTestExonerations",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ResultDBServer).ListTestExonerations(ctx, req.(*ListTestExonerationsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ResultDB_QueryTestResults_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ResultDB_QueryTestResults_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(QueryTestResultsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2826,13 +2826,13 @@ func _ResultDB_QueryTestResults_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.ResultDB/QueryTestResults",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ResultDBServer).QueryTestResults(ctx, req.(*QueryTestResultsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ResultDB_QueryTestExonerations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ResultDB_QueryTestExonerations_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(QueryTestExonerationsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2844,13 +2844,13 @@ func _ResultDB_QueryTestExonerations_Handler(srv interface{}, ctx context.Contex
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.ResultDB/QueryTestExonerations",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ResultDBServer).QueryTestExonerations(ctx, req.(*QueryTestExonerationsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ResultDB_QueryTestResultStatistics_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ResultDB_QueryTestResultStatistics_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(QueryTestResultStatisticsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2862,13 +2862,13 @@ func _ResultDB_QueryTestResultStatistics_Handler(srv interface{}, ctx context.Co
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.ResultDB/QueryTestResultStatistics",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ResultDBServer).QueryTestResultStatistics(ctx, req.(*QueryTestResultStatisticsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ResultDB_GetArtifact_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ResultDB_GetArtifact_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetArtifactRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2880,13 +2880,13 @@ func _ResultDB_GetArtifact_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.ResultDB/GetArtifact",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ResultDBServer).GetArtifact(ctx, req.(*GetArtifactRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ResultDB_ListArtifacts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ResultDB_ListArtifacts_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListArtifactsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2898,13 +2898,13 @@ func _ResultDB_ListArtifacts_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.ResultDB/ListArtifacts",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ResultDBServer).ListArtifacts(ctx, req.(*ListArtifactsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ResultDB_QueryArtifacts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ResultDB_QueryArtifacts_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(QueryArtifactsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2916,13 +2916,13 @@ func _ResultDB_QueryArtifacts_Handler(srv interface{}, ctx context.Context, dec 
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.ResultDB/QueryArtifacts",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ResultDBServer).QueryArtifacts(ctx, req.(*QueryArtifactsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ResultDB_QueryTestVariants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ResultDB_QueryTestVariants_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(QueryTestVariantsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2934,13 +2934,13 @@ func _ResultDB_QueryTestVariants_Handler(srv interface{}, ctx context.Context, d
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.ResultDB/QueryTestVariants",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ResultDBServer).QueryTestVariants(ctx, req.(*QueryTestVariantsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ResultDB_BatchGetTestVariants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ResultDB_BatchGetTestVariants_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BatchGetTestVariantsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2952,7 +2952,7 @@ func _ResultDB_BatchGetTestVariants_Handler(srv interface{}, ctx context.Context
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.ResultDB/BatchGetTestVariants",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ResultDBServer).BatchGetTestVariants(ctx, req.(*BatchGetTestVariantsRequest))
 	}
 	return interceptor(ctx, in, info, handler)

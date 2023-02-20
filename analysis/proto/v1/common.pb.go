@@ -1140,7 +1140,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_common_proto_rawDescGZIP() []by
 
 var file_go_chromium_org_luci_analysis_proto_v1_common_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
 var file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
-var file_go_chromium_org_luci_analysis_proto_v1_common_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_proto_v1_common_proto_goTypes = []any{
 	(BuildStatus)(0),              // 0: luci.analysis.v1.BuildStatus
 	(ExonerationReason)(0),        // 1: luci.analysis.v1.ExonerationReason
 	(SubmittedFilter)(0),          // 2: luci.analysis.v1.SubmittedFilter
@@ -1177,7 +1177,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_common_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*TimeRange); i {
 			case 0:
 				return &v.state
@@ -1189,7 +1189,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_common_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*TestResultId); i {
 			case 0:
 				return &v.state
@@ -1201,7 +1201,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_common_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Variant); i {
 			case 0:
 				return &v.state
@@ -1213,7 +1213,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_common_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*StringPair); i {
 			case 0:
 				return &v.state
@@ -1225,7 +1225,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_common_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*BugTrackingComponent); i {
 			case 0:
 				return &v.state
@@ -1237,7 +1237,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_common_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*PresubmitRunId); i {
 			case 0:
 				return &v.state
@@ -1249,7 +1249,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_common_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*AssociatedBug); i {
 			case 0:
 				return &v.state
@@ -1261,7 +1261,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_common_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*ClusterId); i {
 			case 0:
 				return &v.state
@@ -1273,7 +1273,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_common_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*TestMetadata); i {
 			case 0:
 				return &v.state
@@ -1285,7 +1285,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_common_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_common_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*TestLocation); i {
 			case 0:
 				return &v.state

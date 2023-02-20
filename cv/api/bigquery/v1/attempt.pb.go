@@ -891,7 +891,7 @@ func file_go_chromium_org_luci_cv_api_bigquery_v1_attempt_proto_rawDescGZIP() []
 
 var file_go_chromium_org_luci_cv_api_bigquery_v1_attempt_proto_enumTypes = make([]protoimpl.EnumInfo, 5)
 var file_go_chromium_org_luci_cv_api_bigquery_v1_attempt_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_go_chromium_org_luci_cv_api_bigquery_v1_attempt_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cv_api_bigquery_v1_attempt_proto_goTypes = []any{
 	(Mode)(0),                      // 0: bigquery.Mode
 	(AttemptStatus)(0),             // 1: bigquery.AttemptStatus
 	(AttemptSubstatus)(0),          // 2: bigquery.AttemptSubstatus
@@ -926,7 +926,7 @@ func file_go_chromium_org_luci_cv_api_bigquery_v1_attempt_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cv_api_bigquery_v1_attempt_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_bigquery_v1_attempt_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Attempt); i {
 			case 0:
 				return &v.state
@@ -938,7 +938,7 @@ func file_go_chromium_org_luci_cv_api_bigquery_v1_attempt_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_bigquery_v1_attempt_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_bigquery_v1_attempt_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*GerritChange); i {
 			case 0:
 				return &v.state
@@ -950,7 +950,7 @@ func file_go_chromium_org_luci_cv_api_bigquery_v1_attempt_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_bigquery_v1_attempt_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_bigquery_v1_attempt_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Build); i {
 			case 0:
 				return &v.state

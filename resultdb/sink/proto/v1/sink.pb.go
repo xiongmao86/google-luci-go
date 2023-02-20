@@ -260,7 +260,7 @@ func file_go_chromium_org_luci_resultdb_sink_proto_v1_sink_proto_rawDescGZIP() [
 }
 
 var file_go_chromium_org_luci_resultdb_sink_proto_v1_sink_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
-var file_go_chromium_org_luci_resultdb_sink_proto_v1_sink_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_resultdb_sink_proto_v1_sink_proto_goTypes = []any{
 	(*ReportTestResultsRequest)(nil),              // 0: luci.resultsink.v1.ReportTestResultsRequest
 	(*ReportTestResultsResponse)(nil),             // 1: luci.resultsink.v1.ReportTestResultsResponse
 	(*ReportInvocationLevelArtifactsRequest)(nil), // 2: luci.resultsink.v1.ReportInvocationLevelArtifactsRequest
@@ -291,7 +291,7 @@ func file_go_chromium_org_luci_resultdb_sink_proto_v1_sink_proto_init() {
 	}
 	file_go_chromium_org_luci_resultdb_sink_proto_v1_test_result_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_resultdb_sink_proto_v1_sink_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_sink_proto_v1_sink_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ReportTestResultsRequest); i {
 			case 0:
 				return &v.state
@@ -303,7 +303,7 @@ func file_go_chromium_org_luci_resultdb_sink_proto_v1_sink_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_sink_proto_v1_sink_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_sink_proto_v1_sink_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*ReportTestResultsResponse); i {
 			case 0:
 				return &v.state
@@ -315,7 +315,7 @@ func file_go_chromium_org_luci_resultdb_sink_proto_v1_sink_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_sink_proto_v1_sink_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_sink_proto_v1_sink_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*ReportInvocationLevelArtifactsRequest); i {
 			case 0:
 				return &v.state
@@ -442,7 +442,7 @@ func RegisterSinkServer(s prpc.Registrar, srv SinkServer) {
 	s.RegisterService(&_Sink_serviceDesc, srv)
 }
 
-func _Sink_ReportTestResults_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Sink_ReportTestResults_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ReportTestResultsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -454,13 +454,13 @@ func _Sink_ReportTestResults_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: "/luci.resultsink.v1.Sink/ReportTestResults",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SinkServer).ReportTestResults(ctx, req.(*ReportTestResultsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Sink_ReportInvocationLevelArtifacts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Sink_ReportInvocationLevelArtifacts_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ReportInvocationLevelArtifactsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -472,7 +472,7 @@ func _Sink_ReportInvocationLevelArtifacts_Handler(srv interface{}, ctx context.C
 		Server:     srv,
 		FullMethod: "/luci.resultsink.v1.Sink/ReportInvocationLevelArtifacts",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SinkServer).ReportInvocationLevelArtifacts(ctx, req.(*ReportInvocationLevelArtifactsRequest))
 	}
 	return interceptor(ctx, in, info, handler)

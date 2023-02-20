@@ -112,7 +112,7 @@ func RegisterAdmissionsServer(s grpc.ServiceRegistrar, srv AdmissionsServer) {
 	s.RegisterService(&Admissions_ServiceDesc, srv)
 }
 
-func _Admissions_ListAdmissions_Handler(srv interface{}, stream grpc.ServerStream) error {
+func _Admissions_ListAdmissions_Handler(srv any, stream grpc.ServerStream) error {
 	m := new(ListAdmissionsRequest)
 	if err := stream.RecvMsg(m); err != nil {
 		return err
@@ -133,7 +133,7 @@ func (x *admissionsListAdmissionsServer) Send(m *Admission) error {
 	return x.ServerStream.SendMsg(m)
 }
 
-func _Admissions_ResolveAdmission_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admissions_ResolveAdmission_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ResolveAdmissionRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -145,7 +145,7 @@ func _Admissions_ResolveAdmission_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/cipd.plugin.Admissions/ResolveAdmission",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdmissionsServer).ResolveAdmission(ctx, req.(*ResolveAdmissionRequest))
 	}
 	return interceptor(ctx, in, info, handler)

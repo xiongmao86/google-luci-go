@@ -347,7 +347,7 @@ func RegisterAdminServer(s grpc.ServiceRegistrar, srv AdminServer) {
 	s.RegisterService(&Admin_ServiceDesc, srv)
 }
 
-func _Admin_GetProject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_GetProject_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetProjectRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -359,13 +359,13 @@ func _Admin_GetProject_Handler(srv interface{}, ctx context.Context, dec func(in
 		Server:     srv,
 		FullMethod: "/cv.internal.rpc.admin.api.Admin/GetProject",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).GetProject(ctx, req.(*GetProjectRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_GetProjectLogs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_GetProjectLogs_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetProjectLogsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -377,13 +377,13 @@ func _Admin_GetProjectLogs_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/cv.internal.rpc.admin.api.Admin/GetProjectLogs",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).GetProjectLogs(ctx, req.(*GetProjectLogsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_GetRun_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_GetRun_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetRunRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -395,13 +395,13 @@ func _Admin_GetRun_Handler(srv interface{}, ctx context.Context, dec func(interf
 		Server:     srv,
 		FullMethod: "/cv.internal.rpc.admin.api.Admin/GetRun",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).GetRun(ctx, req.(*GetRunRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_GetCL_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_GetCL_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetCLRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -413,13 +413,13 @@ func _Admin_GetCL_Handler(srv interface{}, ctx context.Context, dec func(interfa
 		Server:     srv,
 		FullMethod: "/cv.internal.rpc.admin.api.Admin/GetCL",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).GetCL(ctx, req.(*GetCLRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_GetPoller_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_GetPoller_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetPollerRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -431,13 +431,13 @@ func _Admin_GetPoller_Handler(srv interface{}, ctx context.Context, dec func(int
 		Server:     srv,
 		FullMethod: "/cv.internal.rpc.admin.api.Admin/GetPoller",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).GetPoller(ctx, req.(*GetPollerRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_SearchRuns_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_SearchRuns_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(SearchRunsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -449,13 +449,13 @@ func _Admin_SearchRuns_Handler(srv interface{}, ctx context.Context, dec func(in
 		Server:     srv,
 		FullMethod: "/cv.internal.rpc.admin.api.Admin/SearchRuns",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).SearchRuns(ctx, req.(*SearchRunsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_DSMLaunchJob_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_DSMLaunchJob_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DSMLaunchJobRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -467,13 +467,13 @@ func _Admin_DSMLaunchJob_Handler(srv interface{}, ctx context.Context, dec func(
 		Server:     srv,
 		FullMethod: "/cv.internal.rpc.admin.api.Admin/DSMLaunchJob",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).DSMLaunchJob(ctx, req.(*DSMLaunchJobRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_DSMGetJob_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_DSMGetJob_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DSMJobID)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -485,13 +485,13 @@ func _Admin_DSMGetJob_Handler(srv interface{}, ctx context.Context, dec func(int
 		Server:     srv,
 		FullMethod: "/cv.internal.rpc.admin.api.Admin/DSMGetJob",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).DSMGetJob(ctx, req.(*DSMJobID))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_DSMAbortJob_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_DSMAbortJob_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DSMJobID)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -503,13 +503,13 @@ func _Admin_DSMAbortJob_Handler(srv interface{}, ctx context.Context, dec func(i
 		Server:     srv,
 		FullMethod: "/cv.internal.rpc.admin.api.Admin/DSMAbortJob",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).DSMAbortJob(ctx, req.(*DSMJobID))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_RefreshProjectCLs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_RefreshProjectCLs_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(RefreshProjectCLsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -521,13 +521,13 @@ func _Admin_RefreshProjectCLs_Handler(srv interface{}, ctx context.Context, dec 
 		Server:     srv,
 		FullMethod: "/cv.internal.rpc.admin.api.Admin/RefreshProjectCLs",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).RefreshProjectCLs(ctx, req.(*RefreshProjectCLsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_DeleteProjectEvents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_DeleteProjectEvents_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DeleteProjectEventsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -539,13 +539,13 @@ func _Admin_DeleteProjectEvents_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/cv.internal.rpc.admin.api.Admin/DeleteProjectEvents",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).DeleteProjectEvents(ctx, req.(*DeleteProjectEventsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_SendProjectEvent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_SendProjectEvent_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(SendProjectEventRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -557,13 +557,13 @@ func _Admin_SendProjectEvent_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: "/cv.internal.rpc.admin.api.Admin/SendProjectEvent",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).SendProjectEvent(ctx, req.(*SendProjectEventRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_SendRunEvent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_SendRunEvent_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(SendRunEventRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -575,13 +575,13 @@ func _Admin_SendRunEvent_Handler(srv interface{}, ctx context.Context, dec func(
 		Server:     srv,
 		FullMethod: "/cv.internal.rpc.admin.api.Admin/SendRunEvent",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).SendRunEvent(ctx, req.(*SendRunEventRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_ScheduleTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_ScheduleTask_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ScheduleTaskRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -593,7 +593,7 @@ func _Admin_ScheduleTask_Handler(srv interface{}, ctx context.Context, dec func(
 		Server:     srv,
 		FullMethod: "/cv.internal.rpc.admin.api.Admin/ScheduleTask",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).ScheduleTask(ctx, req.(*ScheduleTaskRequest))
 	}
 	return interceptor(ctx, in, info, handler)

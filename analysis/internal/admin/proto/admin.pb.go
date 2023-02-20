@@ -182,7 +182,7 @@ func file_go_chromium_org_luci_analysis_internal_admin_proto_admin_proto_rawDesc
 }
 
 var file_go_chromium_org_luci_analysis_internal_admin_proto_admin_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_analysis_internal_admin_proto_admin_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_internal_admin_proto_admin_proto_goTypes = []any{
 	(*ExportTestVariantsRequest)(nil), // 0: luci.analysis.internal.admin.ExportTestVariantsRequest
 	(*v1.TimeRange)(nil),              // 1: luci.analysis.v1.TimeRange
 	(*emptypb.Empty)(nil),             // 2: google.protobuf.Empty
@@ -204,7 +204,7 @@ func file_go_chromium_org_luci_analysis_internal_admin_proto_admin_proto_init() 
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_internal_admin_proto_admin_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_admin_proto_admin_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ExportTestVariantsRequest); i {
 			case 0:
 				return &v.state

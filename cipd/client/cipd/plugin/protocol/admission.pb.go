@@ -291,7 +291,7 @@ func file_go_chromium_org_luci_cipd_client_cipd_plugin_protocol_admission_proto_
 }
 
 var file_go_chromium_org_luci_cipd_client_cipd_plugin_protocol_admission_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_go_chromium_org_luci_cipd_client_cipd_plugin_protocol_admission_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cipd_client_cipd_plugin_protocol_admission_proto_goTypes = []any{
 	(*ListAdmissionsRequest)(nil),   // 0: cipd.plugin.ListAdmissionsRequest
 	(*Admission)(nil),               // 1: cipd.plugin.Admission
 	(*ResolveAdmissionRequest)(nil), // 2: cipd.plugin.ResolveAdmissionRequest
@@ -319,7 +319,7 @@ func file_go_chromium_org_luci_cipd_client_cipd_plugin_protocol_admission_proto_
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cipd_client_cipd_plugin_protocol_admission_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_client_cipd_plugin_protocol_admission_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ListAdmissionsRequest); i {
 			case 0:
 				return &v.state
@@ -331,7 +331,7 @@ func file_go_chromium_org_luci_cipd_client_cipd_plugin_protocol_admission_proto_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_client_cipd_plugin_protocol_admission_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_client_cipd_plugin_protocol_admission_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Admission); i {
 			case 0:
 				return &v.state
@@ -343,7 +343,7 @@ func file_go_chromium_org_luci_cipd_client_cipd_plugin_protocol_admission_proto_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_client_cipd_plugin_protocol_admission_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_client_cipd_plugin_protocol_admission_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*ResolveAdmissionRequest); i {
 			case 0:
 				return &v.state

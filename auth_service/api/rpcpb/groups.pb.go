@@ -832,7 +832,7 @@ func file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_rawDescGZIP()
 
 var file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
-var file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_goTypes = []any{
 	(PrincipalKind)(0),            // 0: auth.service.PrincipalKind
 	(*ListGroupsResponse)(nil),    // 1: auth.service.ListGroupsResponse
 	(*GetGroupRequest)(nil),       // 2: auth.service.GetGroupRequest
@@ -883,7 +883,7 @@ func file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ListGroupsResponse); i {
 			case 0:
 				return &v.state
@@ -895,7 +895,7 @@ func file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*GetGroupRequest); i {
 			case 0:
 				return &v.state
@@ -907,7 +907,7 @@ func file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateGroupRequest); i {
 			case 0:
 				return &v.state
@@ -919,7 +919,7 @@ func file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*UpdateGroupRequest); i {
 			case 0:
 				return &v.state
@@ -931,7 +931,7 @@ func file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*DeleteGroupRequest); i {
 			case 0:
 				return &v.state
@@ -943,7 +943,7 @@ func file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*AuthGroup); i {
 			case 0:
 				return &v.state
@@ -955,7 +955,7 @@ func file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*GetSubgraphRequest); i {
 			case 0:
 				return &v.state
@@ -967,7 +967,7 @@ func file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*Subgraph); i {
 			case 0:
 				return &v.state
@@ -979,7 +979,7 @@ func file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*Principal); i {
 			case 0:
 				return &v.state
@@ -991,7 +991,7 @@ func file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_rpcpb_groups_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*Node); i {
 			case 0:
 				return &v.state

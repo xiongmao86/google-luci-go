@@ -77,7 +77,7 @@ func RegisterAdminServer(s grpc.ServiceRegistrar, srv AdminServer) {
 	s.RegisterService(&Admin_ServiceDesc, srv)
 }
 
-func _Admin_FlushAll_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_FlushAll_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(FlushAllRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -89,7 +89,7 @@ func _Admin_FlushAll_Handler(srv interface{}, ctx context.Context, dec func(inte
 		Server:     srv,
 		FullMethod: "/server.redisconn.Admin/FlushAll",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).FlushAll(ctx, req.(*FlushAllRequest))
 	}
 	return interceptor(ctx, in, info, handler)

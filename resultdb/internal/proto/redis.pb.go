@@ -208,7 +208,7 @@ func file_go_chromium_org_luci_resultdb_internal_proto_redis_proto_rawDescGZIP()
 }
 
 var file_go_chromium_org_luci_resultdb_internal_proto_redis_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_resultdb_internal_proto_redis_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_resultdb_internal_proto_redis_proto_goTypes = []any{
 	(*ReachableInvocations)(nil),                     // 0: luci.resultdb.internal.ReachableInvocations
 	(*ReachableInvocations_ReachableInvocation)(nil), // 1: luci.resultdb.internal.ReachableInvocations.ReachableInvocation
 }
@@ -227,7 +227,7 @@ func file_go_chromium_org_luci_resultdb_internal_proto_redis_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_resultdb_internal_proto_redis_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_internal_proto_redis_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ReachableInvocations); i {
 			case 0:
 				return &v.state
@@ -239,7 +239,7 @@ func file_go_chromium_org_luci_resultdb_internal_proto_redis_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_internal_proto_redis_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_internal_proto_redis_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*ReachableInvocations_ReachableInvocation); i {
 			case 0:
 				return &v.state

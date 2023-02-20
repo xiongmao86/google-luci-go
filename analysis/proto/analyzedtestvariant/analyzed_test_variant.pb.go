@@ -444,7 +444,7 @@ func file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_analyzed_test_
 
 var file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_analyzed_test_variant_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_analyzed_test_variant_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_analyzed_test_variant_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_analyzed_test_variant_proto_goTypes = []any{
 	(Status)(0),                 // 0: luci.analysis.analyzedtestvariant.Status
 	(*FlakeStatistics)(nil),     // 1: luci.analysis.analyzedtestvariant.FlakeStatistics
 	(*AnalyzedTestVariant)(nil), // 2: luci.analysis.analyzedtestvariant.AnalyzedTestVariant
@@ -475,7 +475,7 @@ func file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_analyzed_test_
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_analyzed_test_variant_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_analyzed_test_variant_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*FlakeStatistics); i {
 			case 0:
 				return &v.state
@@ -487,7 +487,7 @@ func file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_analyzed_test_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_analyzed_test_variant_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_analyzed_test_variant_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*AnalyzedTestVariant); i {
 			case 0:
 				return &v.state

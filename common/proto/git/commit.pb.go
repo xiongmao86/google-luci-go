@@ -508,7 +508,7 @@ func file_go_chromium_org_luci_common_proto_git_commit_proto_rawDescGZIP() []byt
 
 var file_go_chromium_org_luci_common_proto_git_commit_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_common_proto_git_commit_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
-var file_go_chromium_org_luci_common_proto_git_commit_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_common_proto_git_commit_proto_goTypes = []any{
 	(Commit_TreeDiff_ChangeType)(0), // 0: git.Commit.TreeDiff.ChangeType
 	(*Commit)(nil),                  // 1: git.Commit
 	(*File)(nil),                    // 2: git.File
@@ -535,7 +535,7 @@ func file_go_chromium_org_luci_common_proto_git_commit_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_common_proto_git_commit_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_git_commit_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Commit); i {
 			case 0:
 				return &v.state
@@ -547,7 +547,7 @@ func file_go_chromium_org_luci_common_proto_git_commit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_git_commit_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_git_commit_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*File); i {
 			case 0:
 				return &v.state
@@ -559,7 +559,7 @@ func file_go_chromium_org_luci_common_proto_git_commit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_git_commit_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_git_commit_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Commit_User); i {
 			case 0:
 				return &v.state
@@ -571,7 +571,7 @@ func file_go_chromium_org_luci_common_proto_git_commit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_git_commit_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_git_commit_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*Commit_TreeDiff); i {
 			case 0:
 				return &v.state

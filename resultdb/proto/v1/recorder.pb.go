@@ -1233,7 +1233,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_rawDescGZIP() []
 }
 
 var file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
-var file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_goTypes = []any{
 	(*CreateInvocationRequest)(nil),             // 0: luci.resultdb.v1.CreateInvocationRequest
 	(*BatchCreateInvocationsRequest)(nil),       // 1: luci.resultdb.v1.BatchCreateInvocationsRequest
 	(*BatchCreateInvocationsResponse)(nil),      // 2: luci.resultdb.v1.BatchCreateInvocationsResponse
@@ -1307,7 +1307,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_init() {
 	file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateInvocationRequest); i {
 			case 0:
 				return &v.state
@@ -1319,7 +1319,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchCreateInvocationsRequest); i {
 			case 0:
 				return &v.state
@@ -1331,7 +1331,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchCreateInvocationsResponse); i {
 			case 0:
 				return &v.state
@@ -1343,7 +1343,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*UpdateInvocationRequest); i {
 			case 0:
 				return &v.state
@@ -1355,7 +1355,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*FinalizeInvocationRequest); i {
 			case 0:
 				return &v.state
@@ -1367,7 +1367,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*UpdateIncludedInvocationsRequest); i {
 			case 0:
 				return &v.state
@@ -1379,7 +1379,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateTestResultRequest); i {
 			case 0:
 				return &v.state
@@ -1391,7 +1391,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchCreateTestResultsRequest); i {
 			case 0:
 				return &v.state
@@ -1403,7 +1403,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchCreateTestResultsResponse); i {
 			case 0:
 				return &v.state
@@ -1415,7 +1415,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateTestExonerationRequest); i {
 			case 0:
 				return &v.state
@@ -1427,7 +1427,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchCreateTestExonerationsRequest); i {
 			case 0:
 				return &v.state
@@ -1439,7 +1439,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchCreateTestExonerationsResponse); i {
 			case 0:
 				return &v.state
@@ -1451,7 +1451,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateArtifactRequest); i {
 			case 0:
 				return &v.state
@@ -1463,7 +1463,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchCreateArtifactsRequest); i {
 			case 0:
 				return &v.state
@@ -1475,7 +1475,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_recorder_proto_msgTypes[14].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchCreateArtifactsResponse); i {
 			case 0:
 				return &v.state
@@ -1830,7 +1830,7 @@ func RegisterRecorderServer(s prpc.Registrar, srv RecorderServer) {
 	s.RegisterService(&_Recorder_serviceDesc, srv)
 }
 
-func _Recorder_CreateInvocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Recorder_CreateInvocation_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CreateInvocationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1842,13 +1842,13 @@ func _Recorder_CreateInvocation_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.Recorder/CreateInvocation",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RecorderServer).CreateInvocation(ctx, req.(*CreateInvocationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Recorder_BatchCreateInvocations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Recorder_BatchCreateInvocations_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BatchCreateInvocationsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1860,13 +1860,13 @@ func _Recorder_BatchCreateInvocations_Handler(srv interface{}, ctx context.Conte
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.Recorder/BatchCreateInvocations",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RecorderServer).BatchCreateInvocations(ctx, req.(*BatchCreateInvocationsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Recorder_UpdateInvocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Recorder_UpdateInvocation_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(UpdateInvocationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1878,13 +1878,13 @@ func _Recorder_UpdateInvocation_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.Recorder/UpdateInvocation",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RecorderServer).UpdateInvocation(ctx, req.(*UpdateInvocationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Recorder_FinalizeInvocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Recorder_FinalizeInvocation_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(FinalizeInvocationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1896,13 +1896,13 @@ func _Recorder_FinalizeInvocation_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.Recorder/FinalizeInvocation",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RecorderServer).FinalizeInvocation(ctx, req.(*FinalizeInvocationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Recorder_UpdateIncludedInvocations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Recorder_UpdateIncludedInvocations_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(UpdateIncludedInvocationsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1914,13 +1914,13 @@ func _Recorder_UpdateIncludedInvocations_Handler(srv interface{}, ctx context.Co
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.Recorder/UpdateIncludedInvocations",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RecorderServer).UpdateIncludedInvocations(ctx, req.(*UpdateIncludedInvocationsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Recorder_CreateTestResult_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Recorder_CreateTestResult_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CreateTestResultRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1932,13 +1932,13 @@ func _Recorder_CreateTestResult_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.Recorder/CreateTestResult",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RecorderServer).CreateTestResult(ctx, req.(*CreateTestResultRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Recorder_BatchCreateTestResults_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Recorder_BatchCreateTestResults_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BatchCreateTestResultsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1950,13 +1950,13 @@ func _Recorder_BatchCreateTestResults_Handler(srv interface{}, ctx context.Conte
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.Recorder/BatchCreateTestResults",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RecorderServer).BatchCreateTestResults(ctx, req.(*BatchCreateTestResultsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Recorder_CreateTestExoneration_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Recorder_CreateTestExoneration_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CreateTestExonerationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1968,13 +1968,13 @@ func _Recorder_CreateTestExoneration_Handler(srv interface{}, ctx context.Contex
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.Recorder/CreateTestExoneration",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RecorderServer).CreateTestExoneration(ctx, req.(*CreateTestExonerationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Recorder_BatchCreateTestExonerations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Recorder_BatchCreateTestExonerations_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BatchCreateTestExonerationsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1986,13 +1986,13 @@ func _Recorder_BatchCreateTestExonerations_Handler(srv interface{}, ctx context.
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.Recorder/BatchCreateTestExonerations",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RecorderServer).BatchCreateTestExonerations(ctx, req.(*BatchCreateTestExonerationsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Recorder_BatchCreateArtifacts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Recorder_BatchCreateArtifacts_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BatchCreateArtifactsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2004,7 +2004,7 @@ func _Recorder_BatchCreateArtifacts_Handler(srv interface{}, ctx context.Context
 		Server:     srv,
 		FullMethod: "/luci.resultdb.v1.Recorder/BatchCreateArtifacts",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RecorderServer).BatchCreateArtifacts(ctx, req.(*BatchCreateArtifactsRequest))
 	}
 	return interceptor(ctx, in, info, handler)

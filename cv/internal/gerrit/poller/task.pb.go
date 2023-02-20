@@ -130,7 +130,7 @@ func file_go_chromium_org_luci_cv_internal_gerrit_poller_task_proto_rawDescGZIP(
 }
 
 var file_go_chromium_org_luci_cv_internal_gerrit_poller_task_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_cv_internal_gerrit_poller_task_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cv_internal_gerrit_poller_task_proto_goTypes = []any{
 	(*PollGerritTask)(nil),        // 0: cv.internal.gerrit.poller.PollGerritTask
 	(*timestamppb.Timestamp)(nil), // 1: google.protobuf.Timestamp
 }
@@ -149,7 +149,7 @@ func file_go_chromium_org_luci_cv_internal_gerrit_poller_task_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cv_internal_gerrit_poller_task_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_gerrit_poller_task_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*PollGerritTask); i {
 			case 0:
 				return &v.state

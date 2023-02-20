@@ -285,7 +285,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_metrics_proto_rawDescGZIP() []b
 }
 
 var file_go_chromium_org_luci_analysis_proto_v1_metrics_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_go_chromium_org_luci_analysis_proto_v1_metrics_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_proto_v1_metrics_proto_goTypes = []any{
 	(*ListMetricsRequest)(nil),  // 0: luci.analysis.v1.ListMetricsRequest
 	(*ListMetricsResponse)(nil), // 1: luci.analysis.v1.ListMetricsResponse
 	(*Metric)(nil),              // 2: luci.analysis.v1.Metric
@@ -307,7 +307,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_metrics_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_proto_v1_metrics_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_metrics_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ListMetricsRequest); i {
 			case 0:
 				return &v.state
@@ -319,7 +319,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_metrics_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_metrics_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_metrics_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*ListMetricsResponse); i {
 			case 0:
 				return &v.state
@@ -331,7 +331,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_metrics_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_metrics_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_metrics_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Metric); i {
 			case 0:
 				return &v.state
@@ -433,7 +433,7 @@ func RegisterMetricsServer(s prpc.Registrar, srv MetricsServer) {
 	s.RegisterService(&_Metrics_serviceDesc, srv)
 }
 
-func _Metrics_List_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Metrics_List_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListMetricsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -445,7 +445,7 @@ func _Metrics_List_Handler(srv interface{}, ctx context.Context, dec func(interf
 		Server:     srv,
 		FullMethod: "/luci.analysis.v1.Metrics/List",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(MetricsServer).List(ctx, req.(*ListMetricsRequest))
 	}
 	return interceptor(ctx, in, info, handler)

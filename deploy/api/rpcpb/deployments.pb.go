@@ -53,7 +53,7 @@ var file_go_chromium_org_luci_deploy_api_rpcpb_deployments_proto_rawDesc = []byt
 	0x69, 0x2f, 0x72, 0x70, 0x63, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
-var file_go_chromium_org_luci_deploy_api_rpcpb_deployments_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_deploy_api_rpcpb_deployments_proto_goTypes = []any{
 	(*emptypb.Empty)(nil), // 0: google.protobuf.Empty
 }
 var file_go_chromium_org_luci_deploy_api_rpcpb_deployments_proto_depIdxs = []int32{

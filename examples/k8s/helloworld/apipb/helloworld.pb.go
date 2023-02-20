@@ -61,7 +61,7 @@ var file_go_chromium_org_luci_examples_k8s_helloworld_apipb_helloworld_proto_raw
 	0x6c, 0x64, 0x2f, 0x61, 0x70, 0x69, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
-var file_go_chromium_org_luci_examples_k8s_helloworld_apipb_helloworld_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_examples_k8s_helloworld_apipb_helloworld_proto_goTypes = []any{
 	(*emptypb.Empty)(nil), // 0: google.protobuf.Empty
 }
 var file_go_chromium_org_luci_examples_k8s_helloworld_apipb_helloworld_proto_depIdxs = []int32{
@@ -163,7 +163,7 @@ func RegisterGreeterServer(s prpc.Registrar, srv GreeterServer) {
 	s.RegisterService(&_Greeter_serviceDesc, srv)
 }
 
-func _Greeter_SayHi_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Greeter_SayHi_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -175,7 +175,7 @@ func _Greeter_SayHi_Handler(srv interface{}, ctx context.Context, dec func(inter
 		Server:     srv,
 		FullMethod: "/luci.examples.helloworld.Greeter/SayHi",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GreeterServer).SayHi(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)

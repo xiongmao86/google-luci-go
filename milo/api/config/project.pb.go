@@ -953,7 +953,7 @@ func file_go_chromium_org_luci_milo_api_config_project_proto_rawDescGZIP() []byt
 }
 
 var file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
-var file_go_chromium_org_luci_milo_api_config_project_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_milo_api_config_project_proto_goTypes = []any{
 	(*Project)(nil),             // 0: milo.Project
 	(*Link)(nil),                // 1: milo.Link
 	(*Oncall)(nil),              // 2: milo.Oncall
@@ -986,7 +986,7 @@ func file_go_chromium_org_luci_milo_api_config_project_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Project); i {
 			case 0:
 				return &v.state
@@ -998,7 +998,7 @@ func file_go_chromium_org_luci_milo_api_config_project_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Link); i {
 			case 0:
 				return &v.state
@@ -1010,7 +1010,7 @@ func file_go_chromium_org_luci_milo_api_config_project_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Oncall); i {
 			case 0:
 				return &v.state
@@ -1022,7 +1022,7 @@ func file_go_chromium_org_luci_milo_api_config_project_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*LinkGroup); i {
 			case 0:
 				return &v.state
@@ -1034,7 +1034,7 @@ func file_go_chromium_org_luci_milo_api_config_project_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*ConsoleSummaryGroup); i {
 			case 0:
 				return &v.state
@@ -1046,7 +1046,7 @@ func file_go_chromium_org_luci_milo_api_config_project_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*Header); i {
 			case 0:
 				return &v.state
@@ -1058,7 +1058,7 @@ func file_go_chromium_org_luci_milo_api_config_project_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*Console); i {
 			case 0:
 				return &v.state
@@ -1070,7 +1070,7 @@ func file_go_chromium_org_luci_milo_api_config_project_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_config_project_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*Builder); i {
 			case 0:
 				return &v.state

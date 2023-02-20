@@ -6749,7 +6749,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_rawDescGZIP() []
 
 var file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_enumTypes = make([]protoimpl.EnumInfo, 13)
 var file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes = make([]protoimpl.MessageInfo, 71)
-var file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_goTypes = []any{
 	(QueryOption)(0),                        // 0: gerrit.QueryOption
 	(Notify)(0),                             // 1: gerrit.Notify
 	(ChangeStatus)(0),                       // 2: gerrit.ChangeStatus
@@ -6985,7 +6985,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*NotifyDetails); i {
 			case 0:
 				return &v.state
@@ -6997,7 +6997,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*ListChangesRequest); i {
 			case 0:
 				return &v.state
@@ -7009,7 +7009,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*ListChangesResponse); i {
 			case 0:
 				return &v.state
@@ -7021,7 +7021,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*GetChangeRequest); i {
 			case 0:
 				return &v.state
@@ -7033,7 +7033,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*AccountInfo); i {
 			case 0:
 				return &v.state
@@ -7045,7 +7045,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*GitPersonInfo); i {
 			case 0:
 				return &v.state
@@ -7057,7 +7057,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*ChangeInfo); i {
 			case 0:
 				return &v.state
@@ -7069,7 +7069,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*ReviewerStatusMap); i {
 			case 0:
 				return &v.state
@@ -7081,7 +7081,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*RevisionInfo); i {
 			case 0:
 				return &v.state
@@ -7093,7 +7093,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*CommitInfo); i {
 			case 0:
 				return &v.state
@@ -7105,7 +7105,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*LabelInfo); i {
 			case 0:
 				return &v.state
@@ -7117,7 +7117,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*ApprovalInfo); i {
 			case 0:
 				return &v.state
@@ -7129,7 +7129,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*VotingRangeInfo); i {
 			case 0:
 				return &v.state
@@ -7141,7 +7141,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*ChangeMessageInfo); i {
 			case 0:
 				return &v.state
@@ -7153,7 +7153,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[14].Exporter = func(v any, i int) any {
 			switch v := v.(*Requirement); i {
 			case 0:
 				return &v.state
@@ -7165,7 +7165,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[15].Exporter = func(v any, i int) any {
 			switch v := v.(*FileInfo); i {
 			case 0:
 				return &v.state
@@ -7177,7 +7177,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[16].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateChangeRequest); i {
 			case 0:
 				return &v.state
@@ -7189,7 +7189,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[17].Exporter = func(v any, i int) any {
 			switch v := v.(*SubmitChangeRequest); i {
 			case 0:
 				return &v.state
@@ -7201,7 +7201,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[18].Exporter = func(v any, i int) any {
 			switch v := v.(*SubmitRevisionRequest); i {
 			case 0:
 				return &v.state
@@ -7213,7 +7213,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[19].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[19].Exporter = func(v any, i int) any {
 			switch v := v.(*SubmitInfo); i {
 			case 0:
 				return &v.state
@@ -7225,7 +7225,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[20].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[20].Exporter = func(v any, i int) any {
 			switch v := v.(*ChangeEditFileContentRequest); i {
 			case 0:
 				return &v.state
@@ -7237,7 +7237,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[21].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[21].Exporter = func(v any, i int) any {
 			switch v := v.(*DeleteEditFileContentRequest); i {
 			case 0:
 				return &v.state
@@ -7249,7 +7249,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[22].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[22].Exporter = func(v any, i int) any {
 			switch v := v.(*ChangeEditPublishRequest); i {
 			case 0:
 				return &v.state
@@ -7261,7 +7261,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[23].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[23].Exporter = func(v any, i int) any {
 			switch v := v.(*RevertChangeRequest); i {
 			case 0:
 				return &v.state
@@ -7273,7 +7273,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[24].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[24].Exporter = func(v any, i int) any {
 			switch v := v.(*AbandonChangeRequest); i {
 			case 0:
 				return &v.state
@@ -7285,7 +7285,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[25].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[25].Exporter = func(v any, i int) any {
 			switch v := v.(*AddReviewerRequest); i {
 			case 0:
 				return &v.state
@@ -7297,7 +7297,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[26].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[26].Exporter = func(v any, i int) any {
 			switch v := v.(*ReviewerInfo); i {
 			case 0:
 				return &v.state
@@ -7309,7 +7309,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[27].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[27].Exporter = func(v any, i int) any {
 			switch v := v.(*AddReviewerResult); i {
 			case 0:
 				return &v.state
@@ -7321,7 +7321,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[28].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[28].Exporter = func(v any, i int) any {
 			switch v := v.(*DeleteReviewerRequest); i {
 			case 0:
 				return &v.state
@@ -7333,7 +7333,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[29].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[29].Exporter = func(v any, i int) any {
 			switch v := v.(*SetReviewRequest); i {
 			case 0:
 				return &v.state
@@ -7345,7 +7345,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[30].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[30].Exporter = func(v any, i int) any {
 			switch v := v.(*ReviewerInput); i {
 			case 0:
 				return &v.state
@@ -7357,7 +7357,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[31].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[31].Exporter = func(v any, i int) any {
 			switch v := v.(*ReviewResult); i {
 			case 0:
 				return &v.state
@@ -7369,7 +7369,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[32].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[32].Exporter = func(v any, i int) any {
 			switch v := v.(*AttentionSetRequest); i {
 			case 0:
 				return &v.state
@@ -7381,7 +7381,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[33].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[33].Exporter = func(v any, i int) any {
 			switch v := v.(*AttentionSetInput); i {
 			case 0:
 				return &v.state
@@ -7393,7 +7393,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[34].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[34].Exporter = func(v any, i int) any {
 			switch v := v.(*GetMergeableRequest); i {
 			case 0:
 				return &v.state
@@ -7405,7 +7405,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[35].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[35].Exporter = func(v any, i int) any {
 			switch v := v.(*MergeableInfo); i {
 			case 0:
 				return &v.state
@@ -7417,7 +7417,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[36].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[36].Exporter = func(v any, i int) any {
 			switch v := v.(*ListFilesRequest); i {
 			case 0:
 				return &v.state
@@ -7429,7 +7429,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[37].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[37].Exporter = func(v any, i int) any {
 			switch v := v.(*ListFilesResponse); i {
 			case 0:
 				return &v.state
@@ -7441,7 +7441,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[38].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[38].Exporter = func(v any, i int) any {
 			switch v := v.(*GetRelatedChangesRequest); i {
 			case 0:
 				return &v.state
@@ -7453,7 +7453,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[39].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[39].Exporter = func(v any, i int) any {
 			switch v := v.(*GetRelatedChangesResponse); i {
 			case 0:
 				return &v.state
@@ -7465,7 +7465,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[40].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[40].Exporter = func(v any, i int) any {
 			switch v := v.(*ListProjectsRequest); i {
 			case 0:
 				return &v.state
@@ -7477,7 +7477,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[41].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[41].Exporter = func(v any, i int) any {
 			switch v := v.(*WebLinkInfo); i {
 			case 0:
 				return &v.state
@@ -7489,7 +7489,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[42].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[42].Exporter = func(v any, i int) any {
 			switch v := v.(*ProjectInfo); i {
 			case 0:
 				return &v.state
@@ -7501,7 +7501,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[43].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[43].Exporter = func(v any, i int) any {
 			switch v := v.(*ListProjectsResponse); i {
 			case 0:
 				return &v.state
@@ -7513,7 +7513,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[44].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[44].Exporter = func(v any, i int) any {
 			switch v := v.(*RefInfoRequest); i {
 			case 0:
 				return &v.state
@@ -7525,7 +7525,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[45].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[45].Exporter = func(v any, i int) any {
 			switch v := v.(*RefInfo); i {
 			case 0:
 				return &v.state
@@ -7537,7 +7537,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[46].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[46].Exporter = func(v any, i int) any {
 			switch v := v.(*AccountOptions); i {
 			case 0:
 				return &v.state
@@ -7549,7 +7549,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[47].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[47].Exporter = func(v any, i int) any {
 			switch v := v.(*ListFileOwnersRequest); i {
 			case 0:
 				return &v.state
@@ -7561,7 +7561,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[48].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[48].Exporter = func(v any, i int) any {
 			switch v := v.(*OwnerInfo); i {
 			case 0:
 				return &v.state
@@ -7573,7 +7573,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[49].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[49].Exporter = func(v any, i int) any {
 			switch v := v.(*ListOwnersResponse); i {
 			case 0:
 				return &v.state
@@ -7585,7 +7585,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[50].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[50].Exporter = func(v any, i int) any {
 			switch v := v.(*GetPureRevertRequest); i {
 			case 0:
 				return &v.state
@@ -7597,7 +7597,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[51].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[51].Exporter = func(v any, i int) any {
 			switch v := v.(*PureRevertInfo); i {
 			case 0:
 				return &v.state
@@ -7609,7 +7609,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[52].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[52].Exporter = func(v any, i int) any {
 			switch v := v.(*SubmitRequirementResultInfo); i {
 			case 0:
 				return &v.state
@@ -7621,7 +7621,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[53].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[53].Exporter = func(v any, i int) any {
 			switch v := v.(*SubmitRequirementExpressionInfo); i {
 			case 0:
 				return &v.state
@@ -7633,7 +7633,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[54].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[54].Exporter = func(v any, i int) any {
 			switch v := v.(*GetMetaDiffRequest); i {
 			case 0:
 				return &v.state
@@ -7645,7 +7645,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[55].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[55].Exporter = func(v any, i int) any {
 			switch v := v.(*MetaDiff); i {
 			case 0:
 				return &v.state
@@ -7657,7 +7657,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[56].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[56].Exporter = func(v any, i int) any {
 			switch v := v.(*NotifyDetails_Info); i {
 			case 0:
 				return &v.state
@@ -7669,7 +7669,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[57].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[57].Exporter = func(v any, i int) any {
 			switch v := v.(*NotifyDetails_Recipient); i {
 			case 0:
 				return &v.state
@@ -7681,7 +7681,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[61].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[61].Exporter = func(v any, i int) any {
 			switch v := v.(*CommitInfo_Parent); i {
 			case 0:
 				return &v.state
@@ -7693,7 +7693,7 @@ func file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[68].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gerrit_gerrit_proto_msgTypes[68].Exporter = func(v any, i int) any {
 			switch v := v.(*GetRelatedChangesResponse_ChangeAndCommit); i {
 			case 0:
 				return &v.state

@@ -223,7 +223,7 @@ func file_go_chromium_org_luci_logdog_api_config_svcconfig_project_proto_rawDesc
 }
 
 var file_go_chromium_org_luci_logdog_api_config_svcconfig_project_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_logdog_api_config_svcconfig_project_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_logdog_api_config_svcconfig_project_proto_goTypes = []any{
 	(*ProjectConfig)(nil),       // 0: svcconfig.ProjectConfig
 	(*durationpb.Duration)(nil), // 1: google.protobuf.Duration
 	(*ArchiveIndexConfig)(nil),  // 2: svcconfig.ArchiveIndexConfig
@@ -248,7 +248,7 @@ func file_go_chromium_org_luci_logdog_api_config_svcconfig_project_proto_init() 
 	file_go_chromium_org_luci_logdog_api_config_svcconfig_archival_proto_init()
 	file_go_chromium_org_luci_logdog_api_config_svcconfig_cloud_logging_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_logdog_api_config_svcconfig_project_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_logdog_api_config_svcconfig_project_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ProjectConfig); i {
 			case 0:
 				return &v.state

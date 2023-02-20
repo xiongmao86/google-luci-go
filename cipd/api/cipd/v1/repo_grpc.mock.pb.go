@@ -39,7 +39,7 @@ func (m *MockRepositoryClient) EXPECT() *MockRepositoryClientMockRecorder {
 // AttachMetadata mocks base method.
 func (m *MockRepositoryClient) AttachMetadata(ctx context.Context, in *AttachMetadataRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -50,16 +50,16 @@ func (m *MockRepositoryClient) AttachMetadata(ctx context.Context, in *AttachMet
 }
 
 // AttachMetadata indicates an expected call of AttachMetadata.
-func (mr *MockRepositoryClientMockRecorder) AttachMetadata(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) AttachMetadata(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AttachMetadata", reflect.TypeOf((*MockRepositoryClient)(nil).AttachMetadata), varargs...)
 }
 
 // AttachTags mocks base method.
 func (m *MockRepositoryClient) AttachTags(ctx context.Context, in *AttachTagsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -70,16 +70,16 @@ func (m *MockRepositoryClient) AttachTags(ctx context.Context, in *AttachTagsReq
 }
 
 // AttachTags indicates an expected call of AttachTags.
-func (mr *MockRepositoryClientMockRecorder) AttachTags(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) AttachTags(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AttachTags", reflect.TypeOf((*MockRepositoryClient)(nil).AttachTags), varargs...)
 }
 
 // CreateRef mocks base method.
 func (m *MockRepositoryClient) CreateRef(ctx context.Context, in *Ref, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -90,16 +90,16 @@ func (m *MockRepositoryClient) CreateRef(ctx context.Context, in *Ref, opts ...g
 }
 
 // CreateRef indicates an expected call of CreateRef.
-func (mr *MockRepositoryClientMockRecorder) CreateRef(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) CreateRef(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateRef", reflect.TypeOf((*MockRepositoryClient)(nil).CreateRef), varargs...)
 }
 
 // DeletePackage mocks base method.
 func (m *MockRepositoryClient) DeletePackage(ctx context.Context, in *PackageRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -110,16 +110,16 @@ func (m *MockRepositoryClient) DeletePackage(ctx context.Context, in *PackageReq
 }
 
 // DeletePackage indicates an expected call of DeletePackage.
-func (mr *MockRepositoryClientMockRecorder) DeletePackage(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) DeletePackage(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeletePackage", reflect.TypeOf((*MockRepositoryClient)(nil).DeletePackage), varargs...)
 }
 
 // DeleteRef mocks base method.
 func (m *MockRepositoryClient) DeleteRef(ctx context.Context, in *DeleteRefRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -130,16 +130,16 @@ func (m *MockRepositoryClient) DeleteRef(ctx context.Context, in *DeleteRefReque
 }
 
 // DeleteRef indicates an expected call of DeleteRef.
-func (mr *MockRepositoryClientMockRecorder) DeleteRef(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) DeleteRef(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteRef", reflect.TypeOf((*MockRepositoryClient)(nil).DeleteRef), varargs...)
 }
 
 // DescribeBootstrapBundle mocks base method.
 func (m *MockRepositoryClient) DescribeBootstrapBundle(ctx context.Context, in *DescribeBootstrapBundleRequest, opts ...grpc.CallOption) (*DescribeBootstrapBundleResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -150,16 +150,16 @@ func (m *MockRepositoryClient) DescribeBootstrapBundle(ctx context.Context, in *
 }
 
 // DescribeBootstrapBundle indicates an expected call of DescribeBootstrapBundle.
-func (mr *MockRepositoryClientMockRecorder) DescribeBootstrapBundle(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) DescribeBootstrapBundle(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DescribeBootstrapBundle", reflect.TypeOf((*MockRepositoryClient)(nil).DescribeBootstrapBundle), varargs...)
 }
 
 // DescribeClient mocks base method.
 func (m *MockRepositoryClient) DescribeClient(ctx context.Context, in *DescribeClientRequest, opts ...grpc.CallOption) (*DescribeClientResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -170,16 +170,16 @@ func (m *MockRepositoryClient) DescribeClient(ctx context.Context, in *DescribeC
 }
 
 // DescribeClient indicates an expected call of DescribeClient.
-func (mr *MockRepositoryClientMockRecorder) DescribeClient(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) DescribeClient(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DescribeClient", reflect.TypeOf((*MockRepositoryClient)(nil).DescribeClient), varargs...)
 }
 
 // DescribeInstance mocks base method.
 func (m *MockRepositoryClient) DescribeInstance(ctx context.Context, in *DescribeInstanceRequest, opts ...grpc.CallOption) (*DescribeInstanceResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -190,16 +190,16 @@ func (m *MockRepositoryClient) DescribeInstance(ctx context.Context, in *Describ
 }
 
 // DescribeInstance indicates an expected call of DescribeInstance.
-func (mr *MockRepositoryClientMockRecorder) DescribeInstance(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) DescribeInstance(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DescribeInstance", reflect.TypeOf((*MockRepositoryClient)(nil).DescribeInstance), varargs...)
 }
 
 // DetachMetadata mocks base method.
 func (m *MockRepositoryClient) DetachMetadata(ctx context.Context, in *DetachMetadataRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -210,16 +210,16 @@ func (m *MockRepositoryClient) DetachMetadata(ctx context.Context, in *DetachMet
 }
 
 // DetachMetadata indicates an expected call of DetachMetadata.
-func (mr *MockRepositoryClientMockRecorder) DetachMetadata(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) DetachMetadata(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DetachMetadata", reflect.TypeOf((*MockRepositoryClient)(nil).DetachMetadata), varargs...)
 }
 
 // DetachTags mocks base method.
 func (m *MockRepositoryClient) DetachTags(ctx context.Context, in *DetachTagsRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -230,16 +230,16 @@ func (m *MockRepositoryClient) DetachTags(ctx context.Context, in *DetachTagsReq
 }
 
 // DetachTags indicates an expected call of DetachTags.
-func (mr *MockRepositoryClientMockRecorder) DetachTags(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) DetachTags(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DetachTags", reflect.TypeOf((*MockRepositoryClient)(nil).DetachTags), varargs...)
 }
 
 // GetInheritedPrefixMetadata mocks base method.
 func (m *MockRepositoryClient) GetInheritedPrefixMetadata(ctx context.Context, in *PrefixRequest, opts ...grpc.CallOption) (*InheritedPrefixMetadata, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -250,16 +250,16 @@ func (m *MockRepositoryClient) GetInheritedPrefixMetadata(ctx context.Context, i
 }
 
 // GetInheritedPrefixMetadata indicates an expected call of GetInheritedPrefixMetadata.
-func (mr *MockRepositoryClientMockRecorder) GetInheritedPrefixMetadata(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) GetInheritedPrefixMetadata(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetInheritedPrefixMetadata", reflect.TypeOf((*MockRepositoryClient)(nil).GetInheritedPrefixMetadata), varargs...)
 }
 
 // GetInstanceURL mocks base method.
 func (m *MockRepositoryClient) GetInstanceURL(ctx context.Context, in *GetInstanceURLRequest, opts ...grpc.CallOption) (*ObjectURL, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -270,16 +270,16 @@ func (m *MockRepositoryClient) GetInstanceURL(ctx context.Context, in *GetInstan
 }
 
 // GetInstanceURL indicates an expected call of GetInstanceURL.
-func (mr *MockRepositoryClientMockRecorder) GetInstanceURL(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) GetInstanceURL(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetInstanceURL", reflect.TypeOf((*MockRepositoryClient)(nil).GetInstanceURL), varargs...)
 }
 
 // GetPrefixMetadata mocks base method.
 func (m *MockRepositoryClient) GetPrefixMetadata(ctx context.Context, in *PrefixRequest, opts ...grpc.CallOption) (*PrefixMetadata, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -290,16 +290,16 @@ func (m *MockRepositoryClient) GetPrefixMetadata(ctx context.Context, in *Prefix
 }
 
 // GetPrefixMetadata indicates an expected call of GetPrefixMetadata.
-func (mr *MockRepositoryClientMockRecorder) GetPrefixMetadata(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) GetPrefixMetadata(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetPrefixMetadata", reflect.TypeOf((*MockRepositoryClient)(nil).GetPrefixMetadata), varargs...)
 }
 
 // GetRolesInPrefix mocks base method.
 func (m *MockRepositoryClient) GetRolesInPrefix(ctx context.Context, in *PrefixRequest, opts ...grpc.CallOption) (*RolesInPrefixResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -310,16 +310,16 @@ func (m *MockRepositoryClient) GetRolesInPrefix(ctx context.Context, in *PrefixR
 }
 
 // GetRolesInPrefix indicates an expected call of GetRolesInPrefix.
-func (mr *MockRepositoryClientMockRecorder) GetRolesInPrefix(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) GetRolesInPrefix(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRolesInPrefix", reflect.TypeOf((*MockRepositoryClient)(nil).GetRolesInPrefix), varargs...)
 }
 
 // HidePackage mocks base method.
 func (m *MockRepositoryClient) HidePackage(ctx context.Context, in *PackageRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -330,16 +330,16 @@ func (m *MockRepositoryClient) HidePackage(ctx context.Context, in *PackageReque
 }
 
 // HidePackage indicates an expected call of HidePackage.
-func (mr *MockRepositoryClientMockRecorder) HidePackage(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) HidePackage(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "HidePackage", reflect.TypeOf((*MockRepositoryClient)(nil).HidePackage), varargs...)
 }
 
 // ListInstances mocks base method.
 func (m *MockRepositoryClient) ListInstances(ctx context.Context, in *ListInstancesRequest, opts ...grpc.CallOption) (*ListInstancesResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -350,16 +350,16 @@ func (m *MockRepositoryClient) ListInstances(ctx context.Context, in *ListInstan
 }
 
 // ListInstances indicates an expected call of ListInstances.
-func (mr *MockRepositoryClientMockRecorder) ListInstances(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) ListInstances(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListInstances", reflect.TypeOf((*MockRepositoryClient)(nil).ListInstances), varargs...)
 }
 
 // ListMetadata mocks base method.
 func (m *MockRepositoryClient) ListMetadata(ctx context.Context, in *ListMetadataRequest, opts ...grpc.CallOption) (*ListMetadataResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -370,16 +370,16 @@ func (m *MockRepositoryClient) ListMetadata(ctx context.Context, in *ListMetadat
 }
 
 // ListMetadata indicates an expected call of ListMetadata.
-func (mr *MockRepositoryClientMockRecorder) ListMetadata(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) ListMetadata(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListMetadata", reflect.TypeOf((*MockRepositoryClient)(nil).ListMetadata), varargs...)
 }
 
 // ListPrefix mocks base method.
 func (m *MockRepositoryClient) ListPrefix(ctx context.Context, in *ListPrefixRequest, opts ...grpc.CallOption) (*ListPrefixResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -390,16 +390,16 @@ func (m *MockRepositoryClient) ListPrefix(ctx context.Context, in *ListPrefixReq
 }
 
 // ListPrefix indicates an expected call of ListPrefix.
-func (mr *MockRepositoryClientMockRecorder) ListPrefix(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) ListPrefix(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListPrefix", reflect.TypeOf((*MockRepositoryClient)(nil).ListPrefix), varargs...)
 }
 
 // ListRefs mocks base method.
 func (m *MockRepositoryClient) ListRefs(ctx context.Context, in *ListRefsRequest, opts ...grpc.CallOption) (*ListRefsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -410,16 +410,16 @@ func (m *MockRepositoryClient) ListRefs(ctx context.Context, in *ListRefsRequest
 }
 
 // ListRefs indicates an expected call of ListRefs.
-func (mr *MockRepositoryClientMockRecorder) ListRefs(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) ListRefs(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListRefs", reflect.TypeOf((*MockRepositoryClient)(nil).ListRefs), varargs...)
 }
 
 // RegisterInstance mocks base method.
 func (m *MockRepositoryClient) RegisterInstance(ctx context.Context, in *Instance, opts ...grpc.CallOption) (*RegisterInstanceResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -430,16 +430,16 @@ func (m *MockRepositoryClient) RegisterInstance(ctx context.Context, in *Instanc
 }
 
 // RegisterInstance indicates an expected call of RegisterInstance.
-func (mr *MockRepositoryClientMockRecorder) RegisterInstance(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) RegisterInstance(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RegisterInstance", reflect.TypeOf((*MockRepositoryClient)(nil).RegisterInstance), varargs...)
 }
 
 // ResolveVersion mocks base method.
 func (m *MockRepositoryClient) ResolveVersion(ctx context.Context, in *ResolveVersionRequest, opts ...grpc.CallOption) (*Instance, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -450,16 +450,16 @@ func (m *MockRepositoryClient) ResolveVersion(ctx context.Context, in *ResolveVe
 }
 
 // ResolveVersion indicates an expected call of ResolveVersion.
-func (mr *MockRepositoryClientMockRecorder) ResolveVersion(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) ResolveVersion(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ResolveVersion", reflect.TypeOf((*MockRepositoryClient)(nil).ResolveVersion), varargs...)
 }
 
 // SearchInstances mocks base method.
 func (m *MockRepositoryClient) SearchInstances(ctx context.Context, in *SearchInstancesRequest, opts ...grpc.CallOption) (*SearchInstancesResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -470,16 +470,16 @@ func (m *MockRepositoryClient) SearchInstances(ctx context.Context, in *SearchIn
 }
 
 // SearchInstances indicates an expected call of SearchInstances.
-func (mr *MockRepositoryClientMockRecorder) SearchInstances(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) SearchInstances(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SearchInstances", reflect.TypeOf((*MockRepositoryClient)(nil).SearchInstances), varargs...)
 }
 
 // UnhidePackage mocks base method.
 func (m *MockRepositoryClient) UnhidePackage(ctx context.Context, in *PackageRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -490,16 +490,16 @@ func (m *MockRepositoryClient) UnhidePackage(ctx context.Context, in *PackageReq
 }
 
 // UnhidePackage indicates an expected call of UnhidePackage.
-func (mr *MockRepositoryClientMockRecorder) UnhidePackage(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) UnhidePackage(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UnhidePackage", reflect.TypeOf((*MockRepositoryClient)(nil).UnhidePackage), varargs...)
 }
 
 // UpdatePrefixMetadata mocks base method.
 func (m *MockRepositoryClient) UpdatePrefixMetadata(ctx context.Context, in *PrefixMetadata, opts ...grpc.CallOption) (*PrefixMetadata, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -510,9 +510,9 @@ func (m *MockRepositoryClient) UpdatePrefixMetadata(ctx context.Context, in *Pre
 }
 
 // UpdatePrefixMetadata indicates an expected call of UpdatePrefixMetadata.
-func (mr *MockRepositoryClientMockRecorder) UpdatePrefixMetadata(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockRepositoryClientMockRecorder) UpdatePrefixMetadata(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdatePrefixMetadata", reflect.TypeOf((*MockRepositoryClient)(nil).UpdatePrefixMetadata), varargs...)
 }
 
@@ -549,7 +549,7 @@ func (m *MockRepositoryServer) AttachMetadata(arg0 context.Context, arg1 *Attach
 }
 
 // AttachMetadata indicates an expected call of AttachMetadata.
-func (mr *MockRepositoryServerMockRecorder) AttachMetadata(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) AttachMetadata(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AttachMetadata", reflect.TypeOf((*MockRepositoryServer)(nil).AttachMetadata), arg0, arg1)
 }
@@ -564,7 +564,7 @@ func (m *MockRepositoryServer) AttachTags(arg0 context.Context, arg1 *AttachTags
 }
 
 // AttachTags indicates an expected call of AttachTags.
-func (mr *MockRepositoryServerMockRecorder) AttachTags(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) AttachTags(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AttachTags", reflect.TypeOf((*MockRepositoryServer)(nil).AttachTags), arg0, arg1)
 }
@@ -579,7 +579,7 @@ func (m *MockRepositoryServer) CreateRef(arg0 context.Context, arg1 *Ref) (*empt
 }
 
 // CreateRef indicates an expected call of CreateRef.
-func (mr *MockRepositoryServerMockRecorder) CreateRef(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) CreateRef(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateRef", reflect.TypeOf((*MockRepositoryServer)(nil).CreateRef), arg0, arg1)
 }
@@ -594,7 +594,7 @@ func (m *MockRepositoryServer) DeletePackage(arg0 context.Context, arg1 *Package
 }
 
 // DeletePackage indicates an expected call of DeletePackage.
-func (mr *MockRepositoryServerMockRecorder) DeletePackage(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) DeletePackage(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeletePackage", reflect.TypeOf((*MockRepositoryServer)(nil).DeletePackage), arg0, arg1)
 }
@@ -609,7 +609,7 @@ func (m *MockRepositoryServer) DeleteRef(arg0 context.Context, arg1 *DeleteRefRe
 }
 
 // DeleteRef indicates an expected call of DeleteRef.
-func (mr *MockRepositoryServerMockRecorder) DeleteRef(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) DeleteRef(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteRef", reflect.TypeOf((*MockRepositoryServer)(nil).DeleteRef), arg0, arg1)
 }
@@ -624,7 +624,7 @@ func (m *MockRepositoryServer) DescribeBootstrapBundle(arg0 context.Context, arg
 }
 
 // DescribeBootstrapBundle indicates an expected call of DescribeBootstrapBundle.
-func (mr *MockRepositoryServerMockRecorder) DescribeBootstrapBundle(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) DescribeBootstrapBundle(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DescribeBootstrapBundle", reflect.TypeOf((*MockRepositoryServer)(nil).DescribeBootstrapBundle), arg0, arg1)
 }
@@ -639,7 +639,7 @@ func (m *MockRepositoryServer) DescribeClient(arg0 context.Context, arg1 *Descri
 }
 
 // DescribeClient indicates an expected call of DescribeClient.
-func (mr *MockRepositoryServerMockRecorder) DescribeClient(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) DescribeClient(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DescribeClient", reflect.TypeOf((*MockRepositoryServer)(nil).DescribeClient), arg0, arg1)
 }
@@ -654,7 +654,7 @@ func (m *MockRepositoryServer) DescribeInstance(arg0 context.Context, arg1 *Desc
 }
 
 // DescribeInstance indicates an expected call of DescribeInstance.
-func (mr *MockRepositoryServerMockRecorder) DescribeInstance(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) DescribeInstance(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DescribeInstance", reflect.TypeOf((*MockRepositoryServer)(nil).DescribeInstance), arg0, arg1)
 }
@@ -669,7 +669,7 @@ func (m *MockRepositoryServer) DetachMetadata(arg0 context.Context, arg1 *Detach
 }
 
 // DetachMetadata indicates an expected call of DetachMetadata.
-func (mr *MockRepositoryServerMockRecorder) DetachMetadata(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) DetachMetadata(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DetachMetadata", reflect.TypeOf((*MockRepositoryServer)(nil).DetachMetadata), arg0, arg1)
 }
@@ -684,7 +684,7 @@ func (m *MockRepositoryServer) DetachTags(arg0 context.Context, arg1 *DetachTags
 }
 
 // DetachTags indicates an expected call of DetachTags.
-func (mr *MockRepositoryServerMockRecorder) DetachTags(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) DetachTags(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DetachTags", reflect.TypeOf((*MockRepositoryServer)(nil).DetachTags), arg0, arg1)
 }
@@ -699,7 +699,7 @@ func (m *MockRepositoryServer) GetInheritedPrefixMetadata(arg0 context.Context, 
 }
 
 // GetInheritedPrefixMetadata indicates an expected call of GetInheritedPrefixMetadata.
-func (mr *MockRepositoryServerMockRecorder) GetInheritedPrefixMetadata(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) GetInheritedPrefixMetadata(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetInheritedPrefixMetadata", reflect.TypeOf((*MockRepositoryServer)(nil).GetInheritedPrefixMetadata), arg0, arg1)
 }
@@ -714,7 +714,7 @@ func (m *MockRepositoryServer) GetInstanceURL(arg0 context.Context, arg1 *GetIns
 }
 
 // GetInstanceURL indicates an expected call of GetInstanceURL.
-func (mr *MockRepositoryServerMockRecorder) GetInstanceURL(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) GetInstanceURL(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetInstanceURL", reflect.TypeOf((*MockRepositoryServer)(nil).GetInstanceURL), arg0, arg1)
 }
@@ -729,7 +729,7 @@ func (m *MockRepositoryServer) GetPrefixMetadata(arg0 context.Context, arg1 *Pre
 }
 
 // GetPrefixMetadata indicates an expected call of GetPrefixMetadata.
-func (mr *MockRepositoryServerMockRecorder) GetPrefixMetadata(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) GetPrefixMetadata(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetPrefixMetadata", reflect.TypeOf((*MockRepositoryServer)(nil).GetPrefixMetadata), arg0, arg1)
 }
@@ -744,7 +744,7 @@ func (m *MockRepositoryServer) GetRolesInPrefix(arg0 context.Context, arg1 *Pref
 }
 
 // GetRolesInPrefix indicates an expected call of GetRolesInPrefix.
-func (mr *MockRepositoryServerMockRecorder) GetRolesInPrefix(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) GetRolesInPrefix(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRolesInPrefix", reflect.TypeOf((*MockRepositoryServer)(nil).GetRolesInPrefix), arg0, arg1)
 }
@@ -759,7 +759,7 @@ func (m *MockRepositoryServer) HidePackage(arg0 context.Context, arg1 *PackageRe
 }
 
 // HidePackage indicates an expected call of HidePackage.
-func (mr *MockRepositoryServerMockRecorder) HidePackage(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) HidePackage(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "HidePackage", reflect.TypeOf((*MockRepositoryServer)(nil).HidePackage), arg0, arg1)
 }
@@ -774,7 +774,7 @@ func (m *MockRepositoryServer) ListInstances(arg0 context.Context, arg1 *ListIns
 }
 
 // ListInstances indicates an expected call of ListInstances.
-func (mr *MockRepositoryServerMockRecorder) ListInstances(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) ListInstances(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListInstances", reflect.TypeOf((*MockRepositoryServer)(nil).ListInstances), arg0, arg1)
 }
@@ -789,7 +789,7 @@ func (m *MockRepositoryServer) ListMetadata(arg0 context.Context, arg1 *ListMeta
 }
 
 // ListMetadata indicates an expected call of ListMetadata.
-func (mr *MockRepositoryServerMockRecorder) ListMetadata(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) ListMetadata(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListMetadata", reflect.TypeOf((*MockRepositoryServer)(nil).ListMetadata), arg0, arg1)
 }
@@ -804,7 +804,7 @@ func (m *MockRepositoryServer) ListPrefix(arg0 context.Context, arg1 *ListPrefix
 }
 
 // ListPrefix indicates an expected call of ListPrefix.
-func (mr *MockRepositoryServerMockRecorder) ListPrefix(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) ListPrefix(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListPrefix", reflect.TypeOf((*MockRepositoryServer)(nil).ListPrefix), arg0, arg1)
 }
@@ -819,7 +819,7 @@ func (m *MockRepositoryServer) ListRefs(arg0 context.Context, arg1 *ListRefsRequ
 }
 
 // ListRefs indicates an expected call of ListRefs.
-func (mr *MockRepositoryServerMockRecorder) ListRefs(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) ListRefs(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListRefs", reflect.TypeOf((*MockRepositoryServer)(nil).ListRefs), arg0, arg1)
 }
@@ -834,7 +834,7 @@ func (m *MockRepositoryServer) RegisterInstance(arg0 context.Context, arg1 *Inst
 }
 
 // RegisterInstance indicates an expected call of RegisterInstance.
-func (mr *MockRepositoryServerMockRecorder) RegisterInstance(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) RegisterInstance(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RegisterInstance", reflect.TypeOf((*MockRepositoryServer)(nil).RegisterInstance), arg0, arg1)
 }
@@ -849,7 +849,7 @@ func (m *MockRepositoryServer) ResolveVersion(arg0 context.Context, arg1 *Resolv
 }
 
 // ResolveVersion indicates an expected call of ResolveVersion.
-func (mr *MockRepositoryServerMockRecorder) ResolveVersion(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) ResolveVersion(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ResolveVersion", reflect.TypeOf((*MockRepositoryServer)(nil).ResolveVersion), arg0, arg1)
 }
@@ -864,7 +864,7 @@ func (m *MockRepositoryServer) SearchInstances(arg0 context.Context, arg1 *Searc
 }
 
 // SearchInstances indicates an expected call of SearchInstances.
-func (mr *MockRepositoryServerMockRecorder) SearchInstances(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) SearchInstances(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SearchInstances", reflect.TypeOf((*MockRepositoryServer)(nil).SearchInstances), arg0, arg1)
 }
@@ -879,7 +879,7 @@ func (m *MockRepositoryServer) UnhidePackage(arg0 context.Context, arg1 *Package
 }
 
 // UnhidePackage indicates an expected call of UnhidePackage.
-func (mr *MockRepositoryServerMockRecorder) UnhidePackage(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) UnhidePackage(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UnhidePackage", reflect.TypeOf((*MockRepositoryServer)(nil).UnhidePackage), arg0, arg1)
 }
@@ -894,7 +894,7 @@ func (m *MockRepositoryServer) UpdatePrefixMetadata(arg0 context.Context, arg1 *
 }
 
 // UpdatePrefixMetadata indicates an expected call of UpdatePrefixMetadata.
-func (mr *MockRepositoryServerMockRecorder) UpdatePrefixMetadata(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockRepositoryServerMockRecorder) UpdatePrefixMetadata(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdatePrefixMetadata", reflect.TypeOf((*MockRepositoryServer)(nil).UpdatePrefixMetadata), arg0, arg1)
 }

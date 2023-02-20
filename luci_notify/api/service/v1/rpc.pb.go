@@ -210,7 +210,7 @@ func file_go_chromium_org_luci_luci_notify_api_service_v1_rpc_proto_rawDescGZIP(
 }
 
 var file_go_chromium_org_luci_luci_notify_api_service_v1_rpc_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_luci_notify_api_service_v1_rpc_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_luci_notify_api_service_v1_rpc_proto_goTypes = []any{
 	(*CheckTreeCloserRequest)(nil),  // 0: luci.notify.v1.CheckTreeCloserRequest
 	(*CheckTreeCloserResponse)(nil), // 1: luci.notify.v1.CheckTreeCloserResponse
 }
@@ -230,7 +230,7 @@ func file_go_chromium_org_luci_luci_notify_api_service_v1_rpc_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_luci_notify_api_service_v1_rpc_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_luci_notify_api_service_v1_rpc_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*CheckTreeCloserRequest); i {
 			case 0:
 				return &v.state
@@ -242,7 +242,7 @@ func file_go_chromium_org_luci_luci_notify_api_service_v1_rpc_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_luci_notify_api_service_v1_rpc_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_luci_notify_api_service_v1_rpc_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*CheckTreeCloserResponse); i {
 			case 0:
 				return &v.state
@@ -342,7 +342,7 @@ func RegisterTreeCloserServer(s prpc.Registrar, srv TreeCloserServer) {
 	s.RegisterService(&_TreeCloser_serviceDesc, srv)
 }
 
-func _TreeCloser_CheckTreeCloser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _TreeCloser_CheckTreeCloser_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CheckTreeCloserRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -354,7 +354,7 @@ func _TreeCloser_CheckTreeCloser_Handler(srv interface{}, ctx context.Context, d
 		Server:     srv,
 		FullMethod: "/luci.notify.v1.TreeCloser/CheckTreeCloser",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TreeCloserServer).CheckTreeCloser(ctx, req.(*CheckTreeCloserRequest))
 	}
 	return interceptor(ctx, in, info, handler)

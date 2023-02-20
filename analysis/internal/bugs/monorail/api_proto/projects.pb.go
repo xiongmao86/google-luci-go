@@ -792,7 +792,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 }
 
 var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
-var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_goTypes = []any{
 	(*CreateFieldDefRequest)(nil),      // 0: monorail.v3.CreateFieldDefRequest
 	(*GetComponentDefRequest)(nil),     // 1: monorail.v3.GetComponentDefRequest
 	(*CreateComponentDefRequest)(nil),  // 2: monorail.v3.CreateComponentDefRequest
@@ -845,7 +845,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 	}
 	file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateFieldDefRequest); i {
 			case 0:
 				return &v.state
@@ -857,7 +857,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*GetComponentDefRequest); i {
 			case 0:
 				return &v.state
@@ -869,7 +869,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateComponentDefRequest); i {
 			case 0:
 				return &v.state
@@ -881,7 +881,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*DeleteComponentDefRequest); i {
 			case 0:
 				return &v.state
@@ -893,7 +893,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*ListIssueTemplatesRequest); i {
 			case 0:
 				return &v.state
@@ -905,7 +905,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*ListIssueTemplatesResponse); i {
 			case 0:
 				return &v.state
@@ -917,7 +917,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*ListComponentDefsRequest); i {
 			case 0:
 				return &v.state
@@ -929,7 +929,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*ListComponentDefsResponse); i {
 			case 0:
 				return &v.state
@@ -941,7 +941,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*ListProjectsRequest); i {
 			case 0:
 				return &v.state
@@ -953,7 +953,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_projects_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*ListProjectsResponse); i {
 			case 0:
 				return &v.state
@@ -1277,7 +1277,7 @@ func RegisterProjectsServer(s prpc.Registrar, srv ProjectsServer) {
 	s.RegisterService(&_Projects_serviceDesc, srv)
 }
 
-func _Projects_CreateFieldDef_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Projects_CreateFieldDef_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CreateFieldDefRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1289,13 +1289,13 @@ func _Projects_CreateFieldDef_Handler(srv interface{}, ctx context.Context, dec 
 		Server:     srv,
 		FullMethod: "/monorail.v3.Projects/CreateFieldDef",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ProjectsServer).CreateFieldDef(ctx, req.(*CreateFieldDefRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Projects_GetComponentDef_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Projects_GetComponentDef_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetComponentDefRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1307,13 +1307,13 @@ func _Projects_GetComponentDef_Handler(srv interface{}, ctx context.Context, dec
 		Server:     srv,
 		FullMethod: "/monorail.v3.Projects/GetComponentDef",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ProjectsServer).GetComponentDef(ctx, req.(*GetComponentDefRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Projects_CreateComponentDef_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Projects_CreateComponentDef_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CreateComponentDefRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1325,13 +1325,13 @@ func _Projects_CreateComponentDef_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/monorail.v3.Projects/CreateComponentDef",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ProjectsServer).CreateComponentDef(ctx, req.(*CreateComponentDefRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Projects_DeleteComponentDef_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Projects_DeleteComponentDef_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DeleteComponentDefRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1343,13 +1343,13 @@ func _Projects_DeleteComponentDef_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/monorail.v3.Projects/DeleteComponentDef",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ProjectsServer).DeleteComponentDef(ctx, req.(*DeleteComponentDefRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Projects_ListIssueTemplates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Projects_ListIssueTemplates_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListIssueTemplatesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1361,13 +1361,13 @@ func _Projects_ListIssueTemplates_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/monorail.v3.Projects/ListIssueTemplates",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ProjectsServer).ListIssueTemplates(ctx, req.(*ListIssueTemplatesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Projects_ListComponentDefs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Projects_ListComponentDefs_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListComponentDefsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1379,13 +1379,13 @@ func _Projects_ListComponentDefs_Handler(srv interface{}, ctx context.Context, d
 		Server:     srv,
 		FullMethod: "/monorail.v3.Projects/ListComponentDefs",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ProjectsServer).ListComponentDefs(ctx, req.(*ListComponentDefsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Projects_ListProjects_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Projects_ListProjects_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListProjectsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1397,7 +1397,7 @@ func _Projects_ListProjects_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: "/monorail.v3.Projects/ListProjects",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ProjectsServer).ListProjects(ctx, req.(*ListProjectsRequest))
 	}
 	return interceptor(ctx, in, info, handler)

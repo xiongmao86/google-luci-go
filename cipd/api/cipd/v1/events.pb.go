@@ -355,7 +355,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_events_proto_rawDescGZIP() []byt
 
 var file_go_chromium_org_luci_cipd_api_cipd_v1_events_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_cipd_api_cipd_v1_events_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_cipd_api_cipd_v1_events_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cipd_api_cipd_v1_events_proto_goTypes = []any{
 	(EventKind)(0),                // 0: cipd.EventKind
 	(*Event)(nil),                 // 1: cipd.Event
 	(*timestamppb.Timestamp)(nil), // 2: google.protobuf.Timestamp
@@ -380,7 +380,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_events_proto_init() {
 	}
 	file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cipd_api_cipd_v1_events_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_events_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Event); i {
 			case 0:
 				return &v.state

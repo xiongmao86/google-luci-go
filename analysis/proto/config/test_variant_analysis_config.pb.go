@@ -361,7 +361,7 @@ func file_go_chromium_org_luci_analysis_proto_config_test_variant_analysis_confi
 }
 
 var file_go_chromium_org_luci_analysis_proto_config_test_variant_analysis_config_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
-var file_go_chromium_org_luci_analysis_proto_config_test_variant_analysis_config_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_proto_config_test_variant_analysis_config_proto_goTypes = []any{
 	(*BigQueryExport)(nil),                // 0: luci.analysis.config.BigQueryExport
 	(*UpdateTestVariantTask)(nil),         // 1: luci.analysis.config.UpdateTestVariantTask
 	(*TestVariantAnalysisConfig)(nil),     // 2: luci.analysis.config.TestVariantAnalysisConfig
@@ -391,7 +391,7 @@ func file_go_chromium_org_luci_analysis_proto_config_test_variant_analysis_confi
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_proto_config_test_variant_analysis_config_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_config_test_variant_analysis_config_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*BigQueryExport); i {
 			case 0:
 				return &v.state
@@ -403,7 +403,7 @@ func file_go_chromium_org_luci_analysis_proto_config_test_variant_analysis_confi
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_config_test_variant_analysis_config_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_config_test_variant_analysis_config_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*UpdateTestVariantTask); i {
 			case 0:
 				return &v.state
@@ -415,7 +415,7 @@ func file_go_chromium_org_luci_analysis_proto_config_test_variant_analysis_confi
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_config_test_variant_analysis_config_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_config_test_variant_analysis_config_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*TestVariantAnalysisConfig); i {
 			case 0:
 				return &v.state
@@ -427,7 +427,7 @@ func file_go_chromium_org_luci_analysis_proto_config_test_variant_analysis_confi
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_config_test_variant_analysis_config_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_config_test_variant_analysis_config_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*BigQueryExport_BigQueryTable); i {
 			case 0:
 				return &v.state

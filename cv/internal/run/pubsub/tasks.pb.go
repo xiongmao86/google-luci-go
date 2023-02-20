@@ -148,7 +148,7 @@ func file_go_chromium_org_luci_cv_internal_run_pubsub_tasks_proto_rawDescGZIP() 
 }
 
 var file_go_chromium_org_luci_cv_internal_run_pubsub_tasks_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_cv_internal_run_pubsub_tasks_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cv_internal_run_pubsub_tasks_proto_goTypes = []any{
 	(*PublishRunEndedTask)(nil), // 0: cv.internal.run.pubsub.PublishRunEndedTask
 	(run.Status)(0),             // 1: cv.internal.run.Status
 }
@@ -167,7 +167,7 @@ func file_go_chromium_org_luci_cv_internal_run_pubsub_tasks_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cv_internal_run_pubsub_tasks_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_run_pubsub_tasks_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*PublishRunEndedTask); i {
 			case 0:
 				return &v.state

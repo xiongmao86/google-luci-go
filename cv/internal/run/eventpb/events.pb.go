@@ -646,7 +646,7 @@ func file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_rawDescGZIP(
 }
 
 var file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
-var file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_goTypes = []any{
 	(*Event)(nil),                      // 0: cv.internal.run.eventpb.Event
 	(*Start)(nil),                      // 1: cv.internal.run.eventpb.Start
 	(*Cancel)(nil),                     // 2: cv.internal.run.eventpb.Cancel
@@ -687,7 +687,7 @@ func file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_init() {
 	file_go_chromium_org_luci_cv_internal_run_eventpb_longop_proto_init()
 	file_go_chromium_org_luci_cv_internal_run_eventpb_submission_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Event); i {
 			case 0:
 				return &v.state
@@ -699,7 +699,7 @@ func file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Start); i {
 			case 0:
 				return &v.state
@@ -711,7 +711,7 @@ func file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Cancel); i {
 			case 0:
 				return &v.state
@@ -723,7 +723,7 @@ func file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*Poke); i {
 			case 0:
 				return &v.state
@@ -735,7 +735,7 @@ func file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*NewConfig); i {
 			case 0:
 				return &v.state
@@ -747,7 +747,7 @@ func file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*ReadyForSubmission); i {
 			case 0:
 				return &v.state
@@ -759,7 +759,7 @@ func file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*CLsSubmitted); i {
 			case 0:
 				return &v.state
@@ -772,7 +772,7 @@ func file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_init() {
 			}
 		}
 	}
-	file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[0].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_cv_internal_run_eventpb_events_proto_msgTypes[0].OneofWrappers = []any{
 		(*Event_Start)(nil),
 		(*Event_Cancel)(nil),
 		(*Event_Poke)(nil),

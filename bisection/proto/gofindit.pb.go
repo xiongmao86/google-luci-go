@@ -2846,7 +2846,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_rawDescGZIP() []by
 
 var file_go_chromium_org_luci_bisection_proto_gofindit_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
 var file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
-var file_go_chromium_org_luci_bisection_proto_gofindit_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_bisection_proto_gofindit_proto_goTypes = []any{
 	(AnalysisStatus)(0),                    // 0: gofindit.AnalysisStatus
 	(AnalysisRunStatus)(0),                 // 1: gofindit.AnalysisRunStatus
 	(CulpritActionType)(0),                 // 2: gofindit.CulpritActionType
@@ -2965,7 +2965,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*GetAnalysisRequest); i {
 			case 0:
 				return &v.state
@@ -2977,7 +2977,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryAnalysisRequest); i {
 			case 0:
 				return &v.state
@@ -2989,7 +2989,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryAnalysisResponse); i {
 			case 0:
 				return &v.state
@@ -3001,7 +3001,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*ListAnalysesRequest); i {
 			case 0:
 				return &v.state
@@ -3013,7 +3013,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*ListAnalysesResponse); i {
 			case 0:
 				return &v.state
@@ -3025,7 +3025,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*TriggerAnalysisRequest); i {
 			case 0:
 				return &v.state
@@ -3037,7 +3037,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*TriggerAnalysisResponse); i {
 			case 0:
 				return &v.state
@@ -3049,7 +3049,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*UpdateAnalysisRequest); i {
 			case 0:
 				return &v.state
@@ -3061,7 +3061,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*UpdateAnalysisProgressRequest); i {
 			case 0:
 				return &v.state
@@ -3073,7 +3073,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*UpdateAnalysisProgressResponse); i {
 			case 0:
 				return &v.state
@@ -3085,7 +3085,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*Analysis); i {
 			case 0:
 				return &v.state
@@ -3097,7 +3097,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*Culprit); i {
 			case 0:
 				return &v.state
@@ -3109,7 +3109,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*SuspectVerificationDetails); i {
 			case 0:
 				return &v.state
@@ -3121,7 +3121,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*HeuristicAnalysisResult); i {
 			case 0:
 				return &v.state
@@ -3133,7 +3133,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[14].Exporter = func(v any, i int) any {
 			switch v := v.(*HeuristicSuspect); i {
 			case 0:
 				return &v.state
@@ -3145,7 +3145,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[15].Exporter = func(v any, i int) any {
 			switch v := v.(*NthSectionAnalysisResult); i {
 			case 0:
 				return &v.state
@@ -3157,7 +3157,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[16].Exporter = func(v any, i int) any {
 			switch v := v.(*NthSectionSuspect); i {
 			case 0:
 				return &v.state
@@ -3169,7 +3169,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[17].Exporter = func(v any, i int) any {
 			switch v := v.(*BlameList); i {
 			case 0:
 				return &v.state
@@ -3181,7 +3181,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[18].Exporter = func(v any, i int) any {
 			switch v := v.(*BlameListSingleCommit); i {
 			case 0:
 				return &v.state
@@ -3193,7 +3193,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[19].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[19].Exporter = func(v any, i int) any {
 			switch v := v.(*CulpritAction); i {
 			case 0:
 				return &v.state
@@ -3205,7 +3205,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[20].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[20].Exporter = func(v any, i int) any {
 			switch v := v.(*RegressionRange); i {
 			case 0:
 				return &v.state
@@ -3217,7 +3217,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[21].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[21].Exporter = func(v any, i int) any {
 			switch v := v.(*SingleRerun); i {
 			case 0:
 				return &v.state
@@ -3229,7 +3229,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[22].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[22].Exporter = func(v any, i int) any {
 			switch v := v.(*RerunResult); i {
 			case 0:
 				return &v.state
@@ -3241,7 +3241,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[23].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[23].Exporter = func(v any, i int) any {
 			switch v := v.(*BuildFailure); i {
 			case 0:
 				return &v.state
@@ -3253,7 +3253,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[24].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[24].Exporter = func(v any, i int) any {
 			switch v := v.(*BugInfo); i {
 			case 0:
 				return &v.state
@@ -3265,7 +3265,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[25].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[25].Exporter = func(v any, i int) any {
 			switch v := v.(*MonorailBugInfo); i {
 			case 0:
 				return &v.state
@@ -3277,7 +3277,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[26].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[26].Exporter = func(v any, i int) any {
 			switch v := v.(*BuganizerBugInfo); i {
 			case 0:
 				return &v.state
@@ -3290,7 +3290,7 @@ func file_go_chromium_org_luci_bisection_proto_gofindit_proto_init() {
 			}
 		}
 	}
-	file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[24].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_bisection_proto_gofindit_proto_msgTypes[24].OneofWrappers = []any{
 		(*BugInfo_MonorailBugInfo)(nil),
 		(*BugInfo_BuganizerBugInfo)(nil),
 	}
@@ -3500,7 +3500,7 @@ func RegisterGoFinditServiceServer(s prpc.Registrar, srv GoFinditServiceServer) 
 	s.RegisterService(&_GoFinditService_serviceDesc, srv)
 }
 
-func _GoFinditService_GetAnalysis_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _GoFinditService_GetAnalysis_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetAnalysisRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -3512,13 +3512,13 @@ func _GoFinditService_GetAnalysis_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/gofindit.GoFinditService/GetAnalysis",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GoFinditServiceServer).GetAnalysis(ctx, req.(*GetAnalysisRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _GoFinditService_QueryAnalysis_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _GoFinditService_QueryAnalysis_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(QueryAnalysisRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -3530,13 +3530,13 @@ func _GoFinditService_QueryAnalysis_Handler(srv interface{}, ctx context.Context
 		Server:     srv,
 		FullMethod: "/gofindit.GoFinditService/QueryAnalysis",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GoFinditServiceServer).QueryAnalysis(ctx, req.(*QueryAnalysisRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _GoFinditService_ListAnalyses_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _GoFinditService_ListAnalyses_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListAnalysesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -3548,13 +3548,13 @@ func _GoFinditService_ListAnalyses_Handler(srv interface{}, ctx context.Context,
 		Server:     srv,
 		FullMethod: "/gofindit.GoFinditService/ListAnalyses",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GoFinditServiceServer).ListAnalyses(ctx, req.(*ListAnalysesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _GoFinditService_TriggerAnalysis_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _GoFinditService_TriggerAnalysis_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(TriggerAnalysisRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -3566,13 +3566,13 @@ func _GoFinditService_TriggerAnalysis_Handler(srv interface{}, ctx context.Conte
 		Server:     srv,
 		FullMethod: "/gofindit.GoFinditService/TriggerAnalysis",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GoFinditServiceServer).TriggerAnalysis(ctx, req.(*TriggerAnalysisRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _GoFinditService_UpdateAnalysis_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _GoFinditService_UpdateAnalysis_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(UpdateAnalysisRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -3584,7 +3584,7 @@ func _GoFinditService_UpdateAnalysis_Handler(srv interface{}, ctx context.Contex
 		Server:     srv,
 		FullMethod: "/gofindit.GoFinditService/UpdateAnalysis",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GoFinditServiceServer).UpdateAnalysis(ctx, req.(*UpdateAnalysisRequest))
 	}
 	return interceptor(ctx, in, info, handler)
@@ -3678,7 +3678,7 @@ func RegisterGoFinditBotServiceServer(s prpc.Registrar, srv GoFinditBotServiceSe
 	s.RegisterService(&_GoFinditBotService_serviceDesc, srv)
 }
 
-func _GoFinditBotService_UpdateAnalysisProgress_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _GoFinditBotService_UpdateAnalysisProgress_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(UpdateAnalysisProgressRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -3690,7 +3690,7 @@ func _GoFinditBotService_UpdateAnalysisProgress_Handler(srv interface{}, ctx con
 		Server:     srv,
 		FullMethod: "/gofindit.GoFinditBotService/UpdateAnalysisProgress",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GoFinditBotServiceServer).UpdateAnalysisProgress(ctx, req.(*UpdateAnalysisProgressRequest))
 	}
 	return interceptor(ctx, in, info, handler)

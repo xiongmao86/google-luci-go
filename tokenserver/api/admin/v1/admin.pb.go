@@ -597,7 +597,7 @@ func file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_rawDescGZIP(
 }
 
 var file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
-var file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_goTypes = []any{
 	(*ImportedConfigs)(nil),                // 0: tokenserver.admin.ImportedConfigs
 	(*InspectMachineTokenRequest)(nil),     // 1: tokenserver.admin.InspectMachineTokenRequest
 	(*InspectMachineTokenResponse)(nil),    // 2: tokenserver.admin.InspectMachineTokenResponse
@@ -639,7 +639,7 @@ func file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ImportedConfigs); i {
 			case 0:
 				return &v.state
@@ -651,7 +651,7 @@ func file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*InspectMachineTokenRequest); i {
 			case 0:
 				return &v.state
@@ -663,7 +663,7 @@ func file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*InspectMachineTokenResponse); i {
 			case 0:
 				return &v.state
@@ -675,7 +675,7 @@ func file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*InspectDelegationTokenRequest); i {
 			case 0:
 				return &v.state
@@ -687,7 +687,7 @@ func file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*InspectDelegationTokenResponse); i {
 			case 0:
 				return &v.state
@@ -700,7 +700,7 @@ func file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_init() {
 			}
 		}
 	}
-	file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_msgTypes[2].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_tokenserver_api_admin_v1_admin_proto_msgTypes[2].OneofWrappers = []any{
 		(*InspectMachineTokenResponse_LuciMachineToken)(nil),
 	}
 	type x struct{}

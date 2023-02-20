@@ -165,7 +165,7 @@ func RegisterSelfReportServer(s grpc.ServiceRegistrar, srv SelfReportServer) {
 	s.RegisterService(&SelfReport_ServiceDesc, srv)
 }
 
-func _SelfReport_ReportCipd_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _SelfReport_ReportCipd_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ReportCipdRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -177,13 +177,13 @@ func _SelfReport_ReportCipd_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: "/provenance.snooperpb.SelfReport/ReportCipd",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SelfReportServer).ReportCipd(ctx, req.(*ReportCipdRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SelfReport_ReportGit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _SelfReport_ReportGit_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ReportGitRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -195,13 +195,13 @@ func _SelfReport_ReportGit_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/provenance.snooperpb.SelfReport/ReportGit",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SelfReportServer).ReportGit(ctx, req.(*ReportGitRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SelfReport_ReportGcs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _SelfReport_ReportGcs_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ReportGcsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -213,13 +213,13 @@ func _SelfReport_ReportGcs_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/provenance.snooperpb.SelfReport/ReportGcs",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SelfReportServer).ReportGcs(ctx, req.(*ReportGcsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SelfReport_ReportTaskStage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _SelfReport_ReportTaskStage_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ReportTaskStageRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -231,13 +231,13 @@ func _SelfReport_ReportTaskStage_Handler(srv interface{}, ctx context.Context, d
 		Server:     srv,
 		FullMethod: "/provenance.snooperpb.SelfReport/ReportTaskStage",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SelfReportServer).ReportTaskStage(ctx, req.(*ReportTaskStageRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SelfReport_ReportPID_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _SelfReport_ReportPID_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ReportPIDRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -249,13 +249,13 @@ func _SelfReport_ReportPID_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/provenance.snooperpb.SelfReport/ReportPID",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SelfReportServer).ReportPID(ctx, req.(*ReportPIDRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _SelfReport_ReportArtifactDigest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _SelfReport_ReportArtifactDigest_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ReportArtifactDigestRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -267,7 +267,7 @@ func _SelfReport_ReportArtifactDigest_Handler(srv interface{}, ctx context.Conte
 		Server:     srv,
 		FullMethod: "/provenance.snooperpb.SelfReport/ReportArtifactDigest",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SelfReportServer).ReportArtifactDigest(ctx, req.(*ReportArtifactDigestRequest))
 	}
 	return interceptor(ctx, in, info, handler)

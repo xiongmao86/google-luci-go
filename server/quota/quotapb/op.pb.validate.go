@@ -68,7 +68,7 @@ func (m *Op) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetAccountId()).(type) {
+		switch v := any(m.GetAccountId()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, OpValidationError{
@@ -86,7 +86,7 @@ func (m *Op) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetAccountId()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetAccountId()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return OpValidationError{
 				field:  "AccountId",
@@ -97,7 +97,7 @@ func (m *Op) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetPolicyId()).(type) {
+		switch v := any(m.GetPolicyId()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, OpValidationError{
@@ -115,7 +115,7 @@ func (m *Op) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetPolicyId()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetPolicyId()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return OpValidationError{
 				field:  "PolicyId",

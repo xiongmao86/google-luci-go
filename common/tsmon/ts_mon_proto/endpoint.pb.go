@@ -105,7 +105,7 @@ func file_go_chromium_org_luci_common_tsmon_ts_mon_proto_endpoint_proto_rawDescG
 }
 
 var file_go_chromium_org_luci_common_tsmon_ts_mon_proto_endpoint_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_common_tsmon_ts_mon_proto_endpoint_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_common_tsmon_ts_mon_proto_endpoint_proto_goTypes = []any{
 	(*Request)(nil),        // 0: ts_mon.proto.Request
 	(*MetricsPayload)(nil), // 1: ts_mon.proto.MetricsPayload
 }
@@ -125,7 +125,7 @@ func file_go_chromium_org_luci_common_tsmon_ts_mon_proto_endpoint_proto_init() {
 	}
 	file_go_chromium_org_luci_common_tsmon_ts_mon_proto_metrics_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_common_tsmon_ts_mon_proto_endpoint_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_tsmon_ts_mon_proto_endpoint_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Request); i {
 			case 0:
 				return &v.state

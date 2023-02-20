@@ -259,7 +259,7 @@ func file_go_chromium_org_luci_resultdb_proto_config_project_config_proto_rawDes
 }
 
 var file_go_chromium_org_luci_resultdb_proto_config_project_config_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_go_chromium_org_luci_resultdb_proto_config_project_config_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_resultdb_proto_config_project_config_proto_goTypes = []any{
 	(*ProjectConfig)(nil),     // 0: luci.resultdb.config.ProjectConfig
 	(*RealmGcsAllowList)(nil), // 1: luci.resultdb.config.RealmGcsAllowList
 	(*GcsBucketPrefixes)(nil), // 2: luci.resultdb.config.GcsBucketPrefixes
@@ -280,7 +280,7 @@ func file_go_chromium_org_luci_resultdb_proto_config_project_config_proto_init()
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_resultdb_proto_config_project_config_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_config_project_config_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ProjectConfig); i {
 			case 0:
 				return &v.state
@@ -292,7 +292,7 @@ func file_go_chromium_org_luci_resultdb_proto_config_project_config_proto_init()
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_config_project_config_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_config_project_config_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*RealmGcsAllowList); i {
 			case 0:
 				return &v.state
@@ -304,7 +304,7 @@ func file_go_chromium_org_luci_resultdb_proto_config_project_config_proto_init()
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_config_project_config_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_config_project_config_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*GcsBucketPrefixes); i {
 			case 0:
 				return &v.state

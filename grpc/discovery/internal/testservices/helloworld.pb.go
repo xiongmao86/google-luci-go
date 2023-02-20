@@ -276,7 +276,7 @@ func file_go_chromium_org_luci_grpc_discovery_internal_testservices_helloworld_p
 }
 
 var file_go_chromium_org_luci_grpc_discovery_internal_testservices_helloworld_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
-var file_go_chromium_org_luci_grpc_discovery_internal_testservices_helloworld_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_grpc_discovery_internal_testservices_helloworld_proto_goTypes = []any{
 	(*HelloRequest)(nil),     // 0: testservices.HelloRequest
 	(*HelloReply)(nil),       // 1: testservices.HelloReply
 	(*MultiplyRequest)(nil),  // 2: testservices.MultiplyRequest
@@ -300,7 +300,7 @@ func file_go_chromium_org_luci_grpc_discovery_internal_testservices_helloworld_p
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_grpc_discovery_internal_testservices_helloworld_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_grpc_discovery_internal_testservices_helloworld_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*HelloRequest); i {
 			case 0:
 				return &v.state
@@ -312,7 +312,7 @@ func file_go_chromium_org_luci_grpc_discovery_internal_testservices_helloworld_p
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_grpc_discovery_internal_testservices_helloworld_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_grpc_discovery_internal_testservices_helloworld_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*HelloReply); i {
 			case 0:
 				return &v.state
@@ -324,7 +324,7 @@ func file_go_chromium_org_luci_grpc_discovery_internal_testservices_helloworld_p
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_grpc_discovery_internal_testservices_helloworld_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_grpc_discovery_internal_testservices_helloworld_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*MultiplyRequest); i {
 			case 0:
 				return &v.state
@@ -336,7 +336,7 @@ func file_go_chromium_org_luci_grpc_discovery_internal_testservices_helloworld_p
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_grpc_discovery_internal_testservices_helloworld_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_grpc_discovery_internal_testservices_helloworld_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*MultiplyResponse); i {
 			case 0:
 				return &v.state
@@ -436,7 +436,7 @@ func RegisterGreeterServer(s prpc.Registrar, srv GreeterServer) {
 	s.RegisterService(&_Greeter_serviceDesc, srv)
 }
 
-func _Greeter_SayHello_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Greeter_SayHello_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(HelloRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -448,7 +448,7 @@ func _Greeter_SayHello_Handler(srv interface{}, ctx context.Context, dec func(in
 		Server:     srv,
 		FullMethod: "/testservices.Greeter/SayHello",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GreeterServer).SayHello(ctx, req.(*HelloRequest))
 	}
 	return interceptor(ctx, in, info, handler)
@@ -524,7 +524,7 @@ func RegisterCalcServer(s prpc.Registrar, srv CalcServer) {
 	s.RegisterService(&_Calc_serviceDesc, srv)
 }
 
-func _Calc_Multiply_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Calc_Multiply_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(MultiplyRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -536,7 +536,7 @@ func _Calc_Multiply_Handler(srv interface{}, ctx context.Context, dec func(inter
 		Server:     srv,
 		FullMethod: "/testservices.Calc/Multiply",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(CalcServer).Multiply(ctx, req.(*MultiplyRequest))
 	}
 	return interceptor(ctx, in, info, handler)

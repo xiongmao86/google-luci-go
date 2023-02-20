@@ -157,7 +157,7 @@ func file_go_chromium_org_luci_grpc_grpcmon_echo_proto_rawDescGZIP() []byte {
 }
 
 var file_go_chromium_org_luci_grpc_grpcmon_echo_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_grpc_grpcmon_echo_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_grpc_grpcmon_echo_proto_goTypes = []any{
 	(*SayRequest)(nil),  // 0: grpcmon.SayRequest
 	(*SayResponse)(nil), // 1: grpcmon.SayResponse
 }
@@ -177,7 +177,7 @@ func file_go_chromium_org_luci_grpc_grpcmon_echo_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_grpc_grpcmon_echo_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_grpc_grpcmon_echo_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*SayRequest); i {
 			case 0:
 				return &v.state
@@ -189,7 +189,7 @@ func file_go_chromium_org_luci_grpc_grpcmon_echo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_grpc_grpcmon_echo_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_grpc_grpcmon_echo_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*SayResponse); i {
 			case 0:
 				return &v.state
@@ -287,7 +287,7 @@ func RegisterEchoServer(s prpc.Registrar, srv EchoServer) {
 	s.RegisterService(&_Echo_serviceDesc, srv)
 }
 
-func _Echo_Say_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Echo_Say_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(SayRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -299,7 +299,7 @@ func _Echo_Say_Handler(srv interface{}, ctx context.Context, dec func(interface{
 		Server:     srv,
 		FullMethod: "/grpcmon.Echo/Say",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(EchoServer).Say(ctx, req.(*SayRequest))
 	}
 	return interceptor(ctx, in, info, handler)

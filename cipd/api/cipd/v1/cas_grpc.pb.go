@@ -216,7 +216,7 @@ func RegisterStorageServer(s grpc.ServiceRegistrar, srv StorageServer) {
 	s.RegisterService(&Storage_ServiceDesc, srv)
 }
 
-func _Storage_GetObjectURL_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Storage_GetObjectURL_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetObjectURLRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -228,13 +228,13 @@ func _Storage_GetObjectURL_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/cipd.Storage/GetObjectURL",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(StorageServer).GetObjectURL(ctx, req.(*GetObjectURLRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Storage_BeginUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Storage_BeginUpload_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BeginUploadRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -246,13 +246,13 @@ func _Storage_BeginUpload_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/cipd.Storage/BeginUpload",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(StorageServer).BeginUpload(ctx, req.(*BeginUploadRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Storage_FinishUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Storage_FinishUpload_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(FinishUploadRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -264,13 +264,13 @@ func _Storage_FinishUpload_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/cipd.Storage/FinishUpload",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(StorageServer).FinishUpload(ctx, req.(*FinishUploadRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Storage_CancelUpload_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Storage_CancelUpload_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CancelUploadRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -282,7 +282,7 @@ func _Storage_CancelUpload_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/cipd.Storage/CancelUpload",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(StorageServer).CancelUpload(ctx, req.(*CancelUploadRequest))
 	}
 	return interceptor(ctx, in, info, handler)

@@ -312,7 +312,7 @@ func file_go_chromium_org_luci_buildbucket_proto_token_proto_rawDescGZIP() []byt
 
 var file_go_chromium_org_luci_buildbucket_proto_token_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_go_chromium_org_luci_buildbucket_proto_token_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_buildbucket_proto_token_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_buildbucket_proto_token_proto_goTypes = []any{
 	(TokenBody_Purpose)(0),     // 0: buildbucket.v2.TokenBody.Purpose
 	(TokenEnvelope_Version)(0), // 1: buildbucket.v2.TokenEnvelope.Version
 	(*TokenBody)(nil),          // 2: buildbucket.v2.TokenBody
@@ -334,7 +334,7 @@ func file_go_chromium_org_luci_buildbucket_proto_token_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_buildbucket_proto_token_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_token_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*TokenBody); i {
 			case 0:
 				return &v.state
@@ -346,7 +346,7 @@ func file_go_chromium_org_luci_buildbucket_proto_token_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_token_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_token_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*TokenEnvelope); i {
 			case 0:
 				return &v.state

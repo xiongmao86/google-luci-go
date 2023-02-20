@@ -935,7 +935,7 @@ func file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_prot
 
 var file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
 var file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
-var file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_goTypes = []any{
 	(ReservationState)(0),             // 0: google.devtools.remoteworkers.v1test2.ReservationState
 	(CancelReservationIntent)(0),      // 1: google.devtools.remoteworkers.v1test2.CancelReservationIntent
 	(CancelResult)(0),                 // 2: google.devtools.remoteworkers.v1test2.CancelResult
@@ -983,7 +983,7 @@ func file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_prot
 	}
 	file_go_chromium_org_luci_swarming_internal_remoteworkers_worker_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Reservation); i {
 			case 0:
 				return &v.state
@@ -995,7 +995,7 @@ func file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_prot
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Constraint); i {
 			case 0:
 				return &v.state
@@ -1007,7 +1007,7 @@ func file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_prot
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateReservationRequest); i {
 			case 0:
 				return &v.state
@@ -1019,7 +1019,7 @@ func file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_prot
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*GetReservationRequest); i {
 			case 0:
 				return &v.state
@@ -1031,7 +1031,7 @@ func file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_prot
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*CancelReservationRequest); i {
 			case 0:
 				return &v.state
@@ -1043,7 +1043,7 @@ func file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_prot
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*CancelReservationResponse); i {
 			case 0:
 				return &v.state
@@ -1055,7 +1055,7 @@ func file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_prot
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_internal_remoteworkers_reservations_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*PubSubMetadata); i {
 			case 0:
 				return &v.state

@@ -390,7 +390,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_feature
 
 var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_feature_objects_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_feature_objects_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_feature_objects_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_feature_objects_proto_goTypes = []any{
 	(Hotlist_HotlistPrivacy)(0),   // 0: monorail.v3.Hotlist.HotlistPrivacy
 	(*Hotlist)(nil),               // 1: monorail.v3.Hotlist
 	(*HotlistItem)(nil),           // 2: monorail.v3.HotlistItem
@@ -417,7 +417,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_feature
 	}
 	file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issue_objects_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_feature_objects_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_feature_objects_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Hotlist); i {
 			case 0:
 				return &v.state
@@ -429,7 +429,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_feature
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_feature_objects_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_feature_objects_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*HotlistItem); i {
 			case 0:
 				return &v.state

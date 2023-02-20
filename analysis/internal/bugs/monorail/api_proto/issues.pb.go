@@ -1778,7 +1778,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 
 var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
-var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_goTypes = []any{
 	(NotifyType)(0),                           // 0: monorail.v3.NotifyType
 	(*GetIssueRequest)(nil),                   // 1: monorail.v3.GetIssueRequest
 	(*BatchGetIssuesRequest)(nil),             // 2: monorail.v3.BatchGetIssuesRequest
@@ -1869,7 +1869,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 	}
 	file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issue_objects_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*GetIssueRequest); i {
 			case 0:
 				return &v.state
@@ -1881,7 +1881,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchGetIssuesRequest); i {
 			case 0:
 				return &v.state
@@ -1893,7 +1893,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchGetIssuesResponse); i {
 			case 0:
 				return &v.state
@@ -1905,7 +1905,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*SearchIssuesRequest); i {
 			case 0:
 				return &v.state
@@ -1917,7 +1917,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*SearchIssuesResponse); i {
 			case 0:
 				return &v.state
@@ -1929,7 +1929,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*ListCommentsRequest); i {
 			case 0:
 				return &v.state
@@ -1941,7 +1941,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*ListCommentsResponse); i {
 			case 0:
 				return &v.state
@@ -1953,7 +1953,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*AttachmentUpload); i {
 			case 0:
 				return &v.state
@@ -1965,7 +1965,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*IssueDelta); i {
 			case 0:
 				return &v.state
@@ -1977,7 +1977,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*ApprovalDelta); i {
 			case 0:
 				return &v.state
@@ -1989,7 +1989,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*ModifyIssuesRequest); i {
 			case 0:
 				return &v.state
@@ -2001,7 +2001,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*ModifyIssuesResponse); i {
 			case 0:
 				return &v.state
@@ -2013,7 +2013,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*ModifyIssueApprovalValuesRequest); i {
 			case 0:
 				return &v.state
@@ -2025,7 +2025,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*ModifyIssueApprovalValuesResponse); i {
 			case 0:
 				return &v.state
@@ -2037,7 +2037,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[14].Exporter = func(v any, i int) any {
 			switch v := v.(*ListApprovalValuesRequest); i {
 			case 0:
 				return &v.state
@@ -2049,7 +2049,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[15].Exporter = func(v any, i int) any {
 			switch v := v.(*ListApprovalValuesResponse); i {
 			case 0:
 				return &v.state
@@ -2061,7 +2061,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[16].Exporter = func(v any, i int) any {
 			switch v := v.(*ModifyCommentStateRequest); i {
 			case 0:
 				return &v.state
@@ -2073,7 +2073,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[17].Exporter = func(v any, i int) any {
 			switch v := v.(*ModifyCommentStateResponse); i {
 			case 0:
 				return &v.state
@@ -2085,7 +2085,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[18].Exporter = func(v any, i int) any {
 			switch v := v.(*MakeIssueFromTemplateRequest); i {
 			case 0:
 				return &v.state
@@ -2097,7 +2097,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[19].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issues_proto_msgTypes[19].Exporter = func(v any, i int) any {
 			switch v := v.(*MakeIssueRequest); i {
 			case 0:
 				return &v.state
@@ -2583,7 +2583,7 @@ func RegisterIssuesServer(s prpc.Registrar, srv IssuesServer) {
 	s.RegisterService(&_Issues_serviceDesc, srv)
 }
 
-func _Issues_GetIssue_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Issues_GetIssue_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetIssueRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2595,13 +2595,13 @@ func _Issues_GetIssue_Handler(srv interface{}, ctx context.Context, dec func(int
 		Server:     srv,
 		FullMethod: "/monorail.v3.Issues/GetIssue",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssuesServer).GetIssue(ctx, req.(*GetIssueRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Issues_BatchGetIssues_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Issues_BatchGetIssues_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BatchGetIssuesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2613,13 +2613,13 @@ func _Issues_BatchGetIssues_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: "/monorail.v3.Issues/BatchGetIssues",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssuesServer).BatchGetIssues(ctx, req.(*BatchGetIssuesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Issues_SearchIssues_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Issues_SearchIssues_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(SearchIssuesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2631,13 +2631,13 @@ func _Issues_SearchIssues_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/monorail.v3.Issues/SearchIssues",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssuesServer).SearchIssues(ctx, req.(*SearchIssuesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Issues_ListComments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Issues_ListComments_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListCommentsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2649,13 +2649,13 @@ func _Issues_ListComments_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/monorail.v3.Issues/ListComments",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssuesServer).ListComments(ctx, req.(*ListCommentsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Issues_ModifyIssues_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Issues_ModifyIssues_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ModifyIssuesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2667,13 +2667,13 @@ func _Issues_ModifyIssues_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/monorail.v3.Issues/ModifyIssues",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssuesServer).ModifyIssues(ctx, req.(*ModifyIssuesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Issues_ModifyIssueApprovalValues_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Issues_ModifyIssueApprovalValues_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ModifyIssueApprovalValuesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2685,13 +2685,13 @@ func _Issues_ModifyIssueApprovalValues_Handler(srv interface{}, ctx context.Cont
 		Server:     srv,
 		FullMethod: "/monorail.v3.Issues/ModifyIssueApprovalValues",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssuesServer).ModifyIssueApprovalValues(ctx, req.(*ModifyIssueApprovalValuesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Issues_ListApprovalValues_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Issues_ListApprovalValues_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListApprovalValuesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2703,13 +2703,13 @@ func _Issues_ListApprovalValues_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/monorail.v3.Issues/ListApprovalValues",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssuesServer).ListApprovalValues(ctx, req.(*ListApprovalValuesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Issues_ModifyCommentState_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Issues_ModifyCommentState_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ModifyCommentStateRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2721,13 +2721,13 @@ func _Issues_ModifyCommentState_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/monorail.v3.Issues/ModifyCommentState",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssuesServer).ModifyCommentState(ctx, req.(*ModifyCommentStateRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Issues_MakeIssueFromTemplate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Issues_MakeIssueFromTemplate_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(MakeIssueFromTemplateRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2739,13 +2739,13 @@ func _Issues_MakeIssueFromTemplate_Handler(srv interface{}, ctx context.Context,
 		Server:     srv,
 		FullMethod: "/monorail.v3.Issues/MakeIssueFromTemplate",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssuesServer).MakeIssueFromTemplate(ctx, req.(*MakeIssueFromTemplateRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Issues_MakeIssue_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Issues_MakeIssue_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(MakeIssueRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2757,7 +2757,7 @@ func _Issues_MakeIssue_Handler(srv interface{}, ctx context.Context, dec func(in
 		Server:     srv,
 		FullMethod: "/monorail.v3.Issues/MakeIssue",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssuesServer).MakeIssue(ctx, req.(*MakeIssueRequest))
 	}
 	return interceptor(ctx, in, info, handler)

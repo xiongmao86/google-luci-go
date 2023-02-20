@@ -3184,7 +3184,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_rawDescGZIP() []byte 
 
 var file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
 var file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
-var file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_goTypes = []any{
 	(Role)(0),                                             // 0: cipd.Role
 	(RegistrationStatus)(0),                               // 1: cipd.RegistrationStatus
 	(Processor_State)(0),                                  // 2: cipd.Processor.State
@@ -3343,7 +3343,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 	}
 	file_go_chromium_org_luci_cipd_api_cipd_v1_cas_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*PrefixRequest); i {
 			case 0:
 				return &v.state
@@ -3355,7 +3355,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*PrefixMetadata); i {
 			case 0:
 				return &v.state
@@ -3367,7 +3367,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*InheritedPrefixMetadata); i {
 			case 0:
 				return &v.state
@@ -3379,7 +3379,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*RolesInPrefixResponse); i {
 			case 0:
 				return &v.state
@@ -3391,7 +3391,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*ListPrefixRequest); i {
 			case 0:
 				return &v.state
@@ -3403,7 +3403,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*ListPrefixResponse); i {
 			case 0:
 				return &v.state
@@ -3415,7 +3415,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*PackageRequest); i {
 			case 0:
 				return &v.state
@@ -3427,7 +3427,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*Instance); i {
 			case 0:
 				return &v.state
@@ -3439,7 +3439,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*RegisterInstanceResponse); i {
 			case 0:
 				return &v.state
@@ -3451,7 +3451,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*ListInstancesRequest); i {
 			case 0:
 				return &v.state
@@ -3463,7 +3463,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*ListInstancesResponse); i {
 			case 0:
 				return &v.state
@@ -3475,7 +3475,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*SearchInstancesRequest); i {
 			case 0:
 				return &v.state
@@ -3487,7 +3487,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*SearchInstancesResponse); i {
 			case 0:
 				return &v.state
@@ -3499,7 +3499,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*Ref); i {
 			case 0:
 				return &v.state
@@ -3511,7 +3511,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[14].Exporter = func(v any, i int) any {
 			switch v := v.(*DeleteRefRequest); i {
 			case 0:
 				return &v.state
@@ -3523,7 +3523,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[15].Exporter = func(v any, i int) any {
 			switch v := v.(*ListRefsRequest); i {
 			case 0:
 				return &v.state
@@ -3535,7 +3535,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[16].Exporter = func(v any, i int) any {
 			switch v := v.(*ListRefsResponse); i {
 			case 0:
 				return &v.state
@@ -3547,7 +3547,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[17].Exporter = func(v any, i int) any {
 			switch v := v.(*Tag); i {
 			case 0:
 				return &v.state
@@ -3559,7 +3559,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[18].Exporter = func(v any, i int) any {
 			switch v := v.(*AttachTagsRequest); i {
 			case 0:
 				return &v.state
@@ -3571,7 +3571,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[19].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[19].Exporter = func(v any, i int) any {
 			switch v := v.(*DetachTagsRequest); i {
 			case 0:
 				return &v.state
@@ -3583,7 +3583,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[20].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[20].Exporter = func(v any, i int) any {
 			switch v := v.(*InstanceMetadata); i {
 			case 0:
 				return &v.state
@@ -3595,7 +3595,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[21].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[21].Exporter = func(v any, i int) any {
 			switch v := v.(*AttachMetadataRequest); i {
 			case 0:
 				return &v.state
@@ -3607,7 +3607,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[22].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[22].Exporter = func(v any, i int) any {
 			switch v := v.(*DetachMetadataRequest); i {
 			case 0:
 				return &v.state
@@ -3619,7 +3619,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[23].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[23].Exporter = func(v any, i int) any {
 			switch v := v.(*ListMetadataRequest); i {
 			case 0:
 				return &v.state
@@ -3631,7 +3631,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[24].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[24].Exporter = func(v any, i int) any {
 			switch v := v.(*ListMetadataResponse); i {
 			case 0:
 				return &v.state
@@ -3643,7 +3643,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[25].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[25].Exporter = func(v any, i int) any {
 			switch v := v.(*ResolveVersionRequest); i {
 			case 0:
 				return &v.state
@@ -3655,7 +3655,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[26].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[26].Exporter = func(v any, i int) any {
 			switch v := v.(*GetInstanceURLRequest); i {
 			case 0:
 				return &v.state
@@ -3667,7 +3667,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[27].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[27].Exporter = func(v any, i int) any {
 			switch v := v.(*Processor); i {
 			case 0:
 				return &v.state
@@ -3679,7 +3679,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[28].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[28].Exporter = func(v any, i int) any {
 			switch v := v.(*DescribeInstanceRequest); i {
 			case 0:
 				return &v.state
@@ -3691,7 +3691,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[29].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[29].Exporter = func(v any, i int) any {
 			switch v := v.(*DescribeInstanceResponse); i {
 			case 0:
 				return &v.state
@@ -3703,7 +3703,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[30].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[30].Exporter = func(v any, i int) any {
 			switch v := v.(*DescribeClientRequest); i {
 			case 0:
 				return &v.state
@@ -3715,7 +3715,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[31].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[31].Exporter = func(v any, i int) any {
 			switch v := v.(*DescribeClientResponse); i {
 			case 0:
 				return &v.state
@@ -3727,7 +3727,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[32].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[32].Exporter = func(v any, i int) any {
 			switch v := v.(*DescribeBootstrapBundleRequest); i {
 			case 0:
 				return &v.state
@@ -3739,7 +3739,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[33].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[33].Exporter = func(v any, i int) any {
 			switch v := v.(*DescribeBootstrapBundleResponse); i {
 			case 0:
 				return &v.state
@@ -3751,7 +3751,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[34].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[34].Exporter = func(v any, i int) any {
 			switch v := v.(*PrefixMetadata_ACL); i {
 			case 0:
 				return &v.state
@@ -3763,7 +3763,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[35].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[35].Exporter = func(v any, i int) any {
 			switch v := v.(*RolesInPrefixResponse_RoleInPrefix); i {
 			case 0:
 				return &v.state
@@ -3775,7 +3775,7 @@ func file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[36].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_api_cipd_v1_repo_proto_msgTypes[36].Exporter = func(v any, i int) any {
 			switch v := v.(*DescribeBootstrapBundleResponse_BootstrapFile); i {
 			case 0:
 				return &v.state

@@ -72,7 +72,7 @@ func RegisterChangeLogsServer(s grpc.ServiceRegistrar, srv ChangeLogsServer) {
 	s.RegisterService(&ChangeLogs_ServiceDesc, srv)
 }
 
-func _ChangeLogs_ListChangeLogs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ChangeLogs_ListChangeLogs_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListChangeLogsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -84,7 +84,7 @@ func _ChangeLogs_ListChangeLogs_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/auth.service.ChangeLogs/ListChangeLogs",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ChangeLogsServer).ListChangeLogs(ctx, req.(*ListChangeLogsRequest))
 	}
 	return interceptor(ctx, in, info, handler)

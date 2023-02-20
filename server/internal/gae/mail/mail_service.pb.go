@@ -436,7 +436,7 @@ func file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_rawDe
 
 var file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
-var file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_goTypes = []any{
 	(MailServiceError_ErrorCode)(0), // 0: luci.internal.appengine.MailServiceError.ErrorCode
 	(*MailServiceError)(nil),        // 1: luci.internal.appengine.MailServiceError
 	(*MailAttachment)(nil),          // 2: luci.internal.appengine.MailAttachment
@@ -459,7 +459,7 @@ func file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_init(
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*MailServiceError); i {
 			case 0:
 				return &v.state
@@ -471,7 +471,7 @@ func file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_init(
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*MailAttachment); i {
 			case 0:
 				return &v.state
@@ -483,7 +483,7 @@ func file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_init(
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*MailHeader); i {
 			case 0:
 				return &v.state
@@ -495,7 +495,7 @@ func file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_init(
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_internal_gae_mail_mail_service_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*MailMessage); i {
 			case 0:
 				return &v.state

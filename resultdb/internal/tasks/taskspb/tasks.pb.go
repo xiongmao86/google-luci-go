@@ -303,7 +303,7 @@ func file_go_chromium_org_luci_resultdb_internal_tasks_taskspb_tasks_proto_rawDe
 }
 
 var file_go_chromium_org_luci_resultdb_internal_tasks_taskspb_tasks_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
-var file_go_chromium_org_luci_resultdb_internal_tasks_taskspb_tasks_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_resultdb_internal_tasks_taskspb_tasks_proto_goTypes = []any{
 	(*TryFinalizeInvocation)(nil),              // 0: luci.resultdb.internal.tasks.TryFinalizeInvocation
 	(*NotifyInvocationFinalized)(nil),          // 1: luci.resultdb.internal.tasks.NotifyInvocationFinalized
 	(*ExportInvocationTestResultsToBQ)(nil),    // 2: luci.resultdb.internal.tasks.ExportInvocationTestResultsToBQ
@@ -328,7 +328,7 @@ func file_go_chromium_org_luci_resultdb_internal_tasks_taskspb_tasks_proto_init(
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_resultdb_internal_tasks_taskspb_tasks_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_internal_tasks_taskspb_tasks_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*TryFinalizeInvocation); i {
 			case 0:
 				return &v.state
@@ -340,7 +340,7 @@ func file_go_chromium_org_luci_resultdb_internal_tasks_taskspb_tasks_proto_init(
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_internal_tasks_taskspb_tasks_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_internal_tasks_taskspb_tasks_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*NotifyInvocationFinalized); i {
 			case 0:
 				return &v.state
@@ -352,7 +352,7 @@ func file_go_chromium_org_luci_resultdb_internal_tasks_taskspb_tasks_proto_init(
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_internal_tasks_taskspb_tasks_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_internal_tasks_taskspb_tasks_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*ExportInvocationTestResultsToBQ); i {
 			case 0:
 				return &v.state
@@ -364,7 +364,7 @@ func file_go_chromium_org_luci_resultdb_internal_tasks_taskspb_tasks_proto_init(
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_internal_tasks_taskspb_tasks_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_internal_tasks_taskspb_tasks_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*ExportInvocationArtifactsToBQ); i {
 			case 0:
 				return &v.state

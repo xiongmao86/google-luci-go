@@ -270,7 +270,7 @@ func file_go_chromium_org_luci_resultdb_sink_proto_v1_location_tag_proto_rawDesc
 }
 
 var file_go_chromium_org_luci_resultdb_sink_proto_v1_location_tag_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
-var file_go_chromium_org_luci_resultdb_sink_proto_v1_location_tag_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_resultdb_sink_proto_v1_location_tag_proto_goTypes = []any{
 	(*LocationTags)(nil),      // 0: luci.resultsink.v1.LocationTags
 	(*LocationTags_Repo)(nil), // 1: luci.resultsink.v1.LocationTags.Repo
 	(*LocationTags_Dir)(nil),  // 2: luci.resultsink.v1.LocationTags.Dir
@@ -297,7 +297,7 @@ func file_go_chromium_org_luci_resultdb_sink_proto_v1_location_tag_proto_init() 
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_resultdb_sink_proto_v1_location_tag_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_sink_proto_v1_location_tag_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*LocationTags); i {
 			case 0:
 				return &v.state
@@ -309,7 +309,7 @@ func file_go_chromium_org_luci_resultdb_sink_proto_v1_location_tag_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_sink_proto_v1_location_tag_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_sink_proto_v1_location_tag_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*LocationTags_Repo); i {
 			case 0:
 				return &v.state
@@ -321,7 +321,7 @@ func file_go_chromium_org_luci_resultdb_sink_proto_v1_location_tag_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_sink_proto_v1_location_tag_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_sink_proto_v1_location_tag_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*LocationTags_Dir); i {
 			case 0:
 				return &v.state

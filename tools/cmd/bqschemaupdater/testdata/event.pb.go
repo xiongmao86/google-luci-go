@@ -498,7 +498,7 @@ func file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_ra
 
 var file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
-var file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_goTypes = []any{
 	(Status)(0),                   // 0: testdata.Status
 	(*Property)(nil),              // 1: testdata.Property
 	(*Input)(nil),                 // 2: testdata.Input
@@ -535,7 +535,7 @@ func file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_in
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Property); i {
 			case 0:
 				return &v.state
@@ -547,7 +547,7 @@ func file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_in
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Input); i {
 			case 0:
 				return &v.state
@@ -559,7 +559,7 @@ func file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_in
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Output); i {
 			case 0:
 				return &v.state
@@ -571,7 +571,7 @@ func file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_in
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*EmptyContainer); i {
 			case 0:
 				return &v.state
@@ -583,7 +583,7 @@ func file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_in
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_tools_cmd_bqschemaupdater_testdata_event_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*BuildEvent); i {
 			case 0:
 				return &v.state

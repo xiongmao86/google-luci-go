@@ -1656,7 +1656,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_rawDescG
 
 var file_go_chromium_org_luci_common_proto_config_service_config_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
-var file_go_chromium_org_luci_common_proto_config_service_config_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_common_proto_config_service_config_proto_goTypes = []any{
 	(ValidationResponseMessage_Severity)(0),   // 0: config.ValidationResponseMessage.Severity
 	(*GitilesLocation)(nil),                   // 1: config.GitilesLocation
 	(*IdentityConfig)(nil),                    // 2: config.IdentityConfig
@@ -1704,7 +1704,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*GitilesLocation); i {
 			case 0:
 				return &v.state
@@ -1716,7 +1716,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*IdentityConfig); i {
 			case 0:
 				return &v.state
@@ -1728,7 +1728,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Project); i {
 			case 0:
 				return &v.state
@@ -1740,7 +1740,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*Team); i {
 			case 0:
 				return &v.state
@@ -1752,7 +1752,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*ProjectsCfg); i {
 			case 0:
 				return &v.state
@@ -1764,7 +1764,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*Service); i {
 			case 0:
 				return &v.state
@@ -1776,7 +1776,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*ServiceDynamicMetadata); i {
 			case 0:
 				return &v.state
@@ -1788,7 +1788,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*ServicesCfg); i {
 			case 0:
 				return &v.state
@@ -1800,7 +1800,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*AclCfg); i {
 			case 0:
 				return &v.state
@@ -1812,7 +1812,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*ImportCfg); i {
 			case 0:
 				return &v.state
@@ -1824,7 +1824,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*SchemasCfg); i {
 			case 0:
 				return &v.state
@@ -1836,7 +1836,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*ConfigPattern); i {
 			case 0:
 				return &v.state
@@ -1848,7 +1848,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*Validator); i {
 			case 0:
 				return &v.state
@@ -1860,7 +1860,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*ValidationRequestMessage); i {
 			case 0:
 				return &v.state
@@ -1872,7 +1872,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[14].Exporter = func(v any, i int) any {
 			switch v := v.(*ValidationResponseMessage); i {
 			case 0:
 				return &v.state
@@ -1884,7 +1884,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[15].Exporter = func(v any, i int) any {
 			switch v := v.(*Service_JWTAuth); i {
 			case 0:
 				return &v.state
@@ -1896,7 +1896,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[16].Exporter = func(v any, i int) any {
 			switch v := v.(*ImportCfg_Gitiles); i {
 			case 0:
 				return &v.state
@@ -1908,7 +1908,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[17].Exporter = func(v any, i int) any {
 			switch v := v.(*SchemasCfg_Schema); i {
 			case 0:
 				return &v.state
@@ -1920,7 +1920,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[18].Exporter = func(v any, i int) any {
 			switch v := v.(*ValidationResponseMessage_Message); i {
 			case 0:
 				return &v.state
@@ -1933,7 +1933,7 @@ func file_go_chromium_org_luci_common_proto_config_service_config_proto_init() {
 			}
 		}
 	}
-	file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[2].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_common_proto_config_service_config_proto_msgTypes[2].OneofWrappers = []any{
 		(*Project_GitilesLocation)(nil),
 	}
 	type x struct{}

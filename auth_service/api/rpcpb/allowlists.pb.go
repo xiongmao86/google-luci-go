@@ -274,7 +274,7 @@ func file_go_chromium_org_luci_auth_service_api_rpcpb_allowlists_proto_rawDescGZ
 }
 
 var file_go_chromium_org_luci_auth_service_api_rpcpb_allowlists_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_go_chromium_org_luci_auth_service_api_rpcpb_allowlists_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_auth_service_api_rpcpb_allowlists_proto_goTypes = []any{
 	(*ListAllowlistsResponse)(nil), // 0: auth.service.ListAllowlistsResponse
 	(*GetAllowlistRequest)(nil),    // 1: auth.service.GetAllowlistRequest
 	(*Allowlist)(nil),              // 2: auth.service.Allowlist
@@ -301,7 +301,7 @@ func file_go_chromium_org_luci_auth_service_api_rpcpb_allowlists_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_auth_service_api_rpcpb_allowlists_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_rpcpb_allowlists_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ListAllowlistsResponse); i {
 			case 0:
 				return &v.state
@@ -313,7 +313,7 @@ func file_go_chromium_org_luci_auth_service_api_rpcpb_allowlists_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_rpcpb_allowlists_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_rpcpb_allowlists_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*GetAllowlistRequest); i {
 			case 0:
 				return &v.state
@@ -325,7 +325,7 @@ func file_go_chromium_org_luci_auth_service_api_rpcpb_allowlists_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_rpcpb_allowlists_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_rpcpb_allowlists_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Allowlist); i {
 			case 0:
 				return &v.state

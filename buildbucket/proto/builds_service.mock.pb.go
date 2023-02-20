@@ -107,7 +107,7 @@ func (m *MockBuildsClient) EXPECT() *MockBuildsClientMockRecorder {
 // Batch mocks base method.
 func (m *MockBuildsClient) Batch(ctx context.Context, in *BatchRequest, opts ...grpc.CallOption) (*BatchResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -118,16 +118,16 @@ func (m *MockBuildsClient) Batch(ctx context.Context, in *BatchRequest, opts ...
 }
 
 // Batch indicates an expected call of Batch.
-func (mr *MockBuildsClientMockRecorder) Batch(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockBuildsClientMockRecorder) Batch(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Batch", reflect.TypeOf((*MockBuildsClient)(nil).Batch), varargs...)
 }
 
 // CancelBuild mocks base method.
 func (m *MockBuildsClient) CancelBuild(ctx context.Context, in *CancelBuildRequest, opts ...grpc.CallOption) (*Build, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -138,16 +138,16 @@ func (m *MockBuildsClient) CancelBuild(ctx context.Context, in *CancelBuildReque
 }
 
 // CancelBuild indicates an expected call of CancelBuild.
-func (mr *MockBuildsClientMockRecorder) CancelBuild(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockBuildsClientMockRecorder) CancelBuild(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CancelBuild", reflect.TypeOf((*MockBuildsClient)(nil).CancelBuild), varargs...)
 }
 
 // CreateBuild mocks base method.
 func (m *MockBuildsClient) CreateBuild(ctx context.Context, in *CreateBuildRequest, opts ...grpc.CallOption) (*Build, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -158,16 +158,16 @@ func (m *MockBuildsClient) CreateBuild(ctx context.Context, in *CreateBuildReque
 }
 
 // CreateBuild indicates an expected call of CreateBuild.
-func (mr *MockBuildsClientMockRecorder) CreateBuild(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockBuildsClientMockRecorder) CreateBuild(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateBuild", reflect.TypeOf((*MockBuildsClient)(nil).CreateBuild), varargs...)
 }
 
 // GetBuild mocks base method.
 func (m *MockBuildsClient) GetBuild(ctx context.Context, in *GetBuildRequest, opts ...grpc.CallOption) (*Build, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -178,16 +178,16 @@ func (m *MockBuildsClient) GetBuild(ctx context.Context, in *GetBuildRequest, op
 }
 
 // GetBuild indicates an expected call of GetBuild.
-func (mr *MockBuildsClientMockRecorder) GetBuild(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockBuildsClientMockRecorder) GetBuild(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetBuild", reflect.TypeOf((*MockBuildsClient)(nil).GetBuild), varargs...)
 }
 
 // ScheduleBuild mocks base method.
 func (m *MockBuildsClient) ScheduleBuild(ctx context.Context, in *ScheduleBuildRequest, opts ...grpc.CallOption) (*Build, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -198,16 +198,16 @@ func (m *MockBuildsClient) ScheduleBuild(ctx context.Context, in *ScheduleBuildR
 }
 
 // ScheduleBuild indicates an expected call of ScheduleBuild.
-func (mr *MockBuildsClientMockRecorder) ScheduleBuild(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockBuildsClientMockRecorder) ScheduleBuild(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ScheduleBuild", reflect.TypeOf((*MockBuildsClient)(nil).ScheduleBuild), varargs...)
 }
 
 // SearchBuilds mocks base method.
 func (m *MockBuildsClient) SearchBuilds(ctx context.Context, in *SearchBuildsRequest, opts ...grpc.CallOption) (*SearchBuildsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -218,16 +218,16 @@ func (m *MockBuildsClient) SearchBuilds(ctx context.Context, in *SearchBuildsReq
 }
 
 // SearchBuilds indicates an expected call of SearchBuilds.
-func (mr *MockBuildsClientMockRecorder) SearchBuilds(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockBuildsClientMockRecorder) SearchBuilds(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SearchBuilds", reflect.TypeOf((*MockBuildsClient)(nil).SearchBuilds), varargs...)
 }
 
 // SynthesizeBuild mocks base method.
 func (m *MockBuildsClient) SynthesizeBuild(ctx context.Context, in *SynthesizeBuildRequest, opts ...grpc.CallOption) (*Build, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -238,16 +238,16 @@ func (m *MockBuildsClient) SynthesizeBuild(ctx context.Context, in *SynthesizeBu
 }
 
 // SynthesizeBuild indicates an expected call of SynthesizeBuild.
-func (mr *MockBuildsClientMockRecorder) SynthesizeBuild(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockBuildsClientMockRecorder) SynthesizeBuild(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SynthesizeBuild", reflect.TypeOf((*MockBuildsClient)(nil).SynthesizeBuild), varargs...)
 }
 
 // UpdateBuild mocks base method.
 func (m *MockBuildsClient) UpdateBuild(ctx context.Context, in *UpdateBuildRequest, opts ...grpc.CallOption) (*Build, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -258,16 +258,16 @@ func (m *MockBuildsClient) UpdateBuild(ctx context.Context, in *UpdateBuildReque
 }
 
 // UpdateBuild indicates an expected call of UpdateBuild.
-func (mr *MockBuildsClientMockRecorder) UpdateBuild(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockBuildsClientMockRecorder) UpdateBuild(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateBuild", reflect.TypeOf((*MockBuildsClient)(nil).UpdateBuild), varargs...)
 }
 
 // UpdateBuildTask mocks base method.
 func (m *MockBuildsClient) UpdateBuildTask(ctx context.Context, in *UpdateBuildTaskRequest, opts ...grpc.CallOption) (*Task, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -278,9 +278,9 @@ func (m *MockBuildsClient) UpdateBuildTask(ctx context.Context, in *UpdateBuildT
 }
 
 // UpdateBuildTask indicates an expected call of UpdateBuildTask.
-func (mr *MockBuildsClientMockRecorder) UpdateBuildTask(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockBuildsClientMockRecorder) UpdateBuildTask(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateBuildTask", reflect.TypeOf((*MockBuildsClient)(nil).UpdateBuildTask), varargs...)
 }
 
@@ -317,7 +317,7 @@ func (m *MockBuildsServer) Batch(arg0 context.Context, arg1 *BatchRequest) (*Bat
 }
 
 // Batch indicates an expected call of Batch.
-func (mr *MockBuildsServerMockRecorder) Batch(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockBuildsServerMockRecorder) Batch(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Batch", reflect.TypeOf((*MockBuildsServer)(nil).Batch), arg0, arg1)
 }
@@ -332,7 +332,7 @@ func (m *MockBuildsServer) CancelBuild(arg0 context.Context, arg1 *CancelBuildRe
 }
 
 // CancelBuild indicates an expected call of CancelBuild.
-func (mr *MockBuildsServerMockRecorder) CancelBuild(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockBuildsServerMockRecorder) CancelBuild(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CancelBuild", reflect.TypeOf((*MockBuildsServer)(nil).CancelBuild), arg0, arg1)
 }
@@ -347,7 +347,7 @@ func (m *MockBuildsServer) CreateBuild(arg0 context.Context, arg1 *CreateBuildRe
 }
 
 // CreateBuild indicates an expected call of CreateBuild.
-func (mr *MockBuildsServerMockRecorder) CreateBuild(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockBuildsServerMockRecorder) CreateBuild(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateBuild", reflect.TypeOf((*MockBuildsServer)(nil).CreateBuild), arg0, arg1)
 }
@@ -362,7 +362,7 @@ func (m *MockBuildsServer) GetBuild(arg0 context.Context, arg1 *GetBuildRequest)
 }
 
 // GetBuild indicates an expected call of GetBuild.
-func (mr *MockBuildsServerMockRecorder) GetBuild(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockBuildsServerMockRecorder) GetBuild(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetBuild", reflect.TypeOf((*MockBuildsServer)(nil).GetBuild), arg0, arg1)
 }
@@ -377,7 +377,7 @@ func (m *MockBuildsServer) ScheduleBuild(arg0 context.Context, arg1 *ScheduleBui
 }
 
 // ScheduleBuild indicates an expected call of ScheduleBuild.
-func (mr *MockBuildsServerMockRecorder) ScheduleBuild(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockBuildsServerMockRecorder) ScheduleBuild(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ScheduleBuild", reflect.TypeOf((*MockBuildsServer)(nil).ScheduleBuild), arg0, arg1)
 }
@@ -392,7 +392,7 @@ func (m *MockBuildsServer) SearchBuilds(arg0 context.Context, arg1 *SearchBuilds
 }
 
 // SearchBuilds indicates an expected call of SearchBuilds.
-func (mr *MockBuildsServerMockRecorder) SearchBuilds(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockBuildsServerMockRecorder) SearchBuilds(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SearchBuilds", reflect.TypeOf((*MockBuildsServer)(nil).SearchBuilds), arg0, arg1)
 }
@@ -407,7 +407,7 @@ func (m *MockBuildsServer) SynthesizeBuild(arg0 context.Context, arg1 *Synthesiz
 }
 
 // SynthesizeBuild indicates an expected call of SynthesizeBuild.
-func (mr *MockBuildsServerMockRecorder) SynthesizeBuild(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockBuildsServerMockRecorder) SynthesizeBuild(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SynthesizeBuild", reflect.TypeOf((*MockBuildsServer)(nil).SynthesizeBuild), arg0, arg1)
 }
@@ -422,7 +422,7 @@ func (m *MockBuildsServer) UpdateBuild(arg0 context.Context, arg1 *UpdateBuildRe
 }
 
 // UpdateBuild indicates an expected call of UpdateBuild.
-func (mr *MockBuildsServerMockRecorder) UpdateBuild(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockBuildsServerMockRecorder) UpdateBuild(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateBuild", reflect.TypeOf((*MockBuildsServer)(nil).UpdateBuild), arg0, arg1)
 }
@@ -437,7 +437,7 @@ func (m *MockBuildsServer) UpdateBuildTask(arg0 context.Context, arg1 *UpdateBui
 }
 
 // UpdateBuildTask indicates an expected call of UpdateBuildTask.
-func (mr *MockBuildsServerMockRecorder) UpdateBuildTask(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockBuildsServerMockRecorder) UpdateBuildTask(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "UpdateBuildTask", reflect.TypeOf((*MockBuildsServer)(nil).UpdateBuildTask), arg0, arg1)
 }

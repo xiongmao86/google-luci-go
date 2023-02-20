@@ -241,7 +241,7 @@ func RegisterBotsServer(s grpc.ServiceRegistrar, srv BotsServer) {
 	s.RegisterService(&Bots_ServiceDesc, srv)
 }
 
-func _Bots_GetBot_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Bots_GetBot_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BotRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -253,13 +253,13 @@ func _Bots_GetBot_Handler(srv interface{}, ctx context.Context, dec func(interfa
 		Server:     srv,
 		FullMethod: "/swarming.v2.Bots/GetBot",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BotsServer).GetBot(ctx, req.(*BotRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Bots_DeleteBot_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Bots_DeleteBot_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BotRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -271,13 +271,13 @@ func _Bots_DeleteBot_Handler(srv interface{}, ctx context.Context, dec func(inte
 		Server:     srv,
 		FullMethod: "/swarming.v2.Bots/DeleteBot",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BotsServer).DeleteBot(ctx, req.(*BotRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Bots_ListBotEvents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Bots_ListBotEvents_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BotEventsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -289,13 +289,13 @@ func _Bots_ListBotEvents_Handler(srv interface{}, ctx context.Context, dec func(
 		Server:     srv,
 		FullMethod: "/swarming.v2.Bots/ListBotEvents",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BotsServer).ListBotEvents(ctx, req.(*BotEventsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Bots_TerminateBot_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Bots_TerminateBot_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BotRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -307,13 +307,13 @@ func _Bots_TerminateBot_Handler(srv interface{}, ctx context.Context, dec func(i
 		Server:     srv,
 		FullMethod: "/swarming.v2.Bots/TerminateBot",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BotsServer).TerminateBot(ctx, req.(*BotRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Bots_ListBotTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Bots_ListBotTasks_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BotTasksRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -325,13 +325,13 @@ func _Bots_ListBotTasks_Handler(srv interface{}, ctx context.Context, dec func(i
 		Server:     srv,
 		FullMethod: "/swarming.v2.Bots/ListBotTasks",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BotsServer).ListBotTasks(ctx, req.(*BotTasksRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Bots_ListBots_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Bots_ListBots_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BotsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -343,13 +343,13 @@ func _Bots_ListBots_Handler(srv interface{}, ctx context.Context, dec func(inter
 		Server:     srv,
 		FullMethod: "/swarming.v2.Bots/ListBots",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BotsServer).ListBots(ctx, req.(*BotsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Bots_CountBots_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Bots_CountBots_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BotsCountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -361,13 +361,13 @@ func _Bots_CountBots_Handler(srv interface{}, ctx context.Context, dec func(inte
 		Server:     srv,
 		FullMethod: "/swarming.v2.Bots/CountBots",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BotsServer).CountBots(ctx, req.(*BotsCountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Bots_GetBotDimensions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Bots_GetBotDimensions_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BotsDimensionsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -379,7 +379,7 @@ func _Bots_GetBotDimensions_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: "/swarming.v2.Bots/GetBotDimensions",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BotsServer).GetBotDimensions(ctx, req.(*BotsDimensionsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
@@ -649,7 +649,7 @@ func RegisterTasksServer(s grpc.ServiceRegistrar, srv TasksServer) {
 	s.RegisterService(&Tasks_ServiceDesc, srv)
 }
 
-func _Tasks_GetResult_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Tasks_GetResult_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(TaskIdWithPerfRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -661,13 +661,13 @@ func _Tasks_GetResult_Handler(srv interface{}, ctx context.Context, dec func(int
 		Server:     srv,
 		FullMethod: "/swarming.v2.Tasks/GetResult",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TasksServer).GetResult(ctx, req.(*TaskIdWithPerfRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Tasks_GetRequest_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Tasks_GetRequest_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(TaskIdRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -679,13 +679,13 @@ func _Tasks_GetRequest_Handler(srv interface{}, ctx context.Context, dec func(in
 		Server:     srv,
 		FullMethod: "/swarming.v2.Tasks/GetRequest",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TasksServer).GetRequest(ctx, req.(*TaskIdRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Tasks_CancelTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Tasks_CancelTask_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(TaskCancelRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -697,13 +697,13 @@ func _Tasks_CancelTask_Handler(srv interface{}, ctx context.Context, dec func(in
 		Server:     srv,
 		FullMethod: "/swarming.v2.Tasks/CancelTask",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TasksServer).CancelTask(ctx, req.(*TaskCancelRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Tasks_GetStdout_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Tasks_GetStdout_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(TaskIdWithOffsetRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -715,13 +715,13 @@ func _Tasks_GetStdout_Handler(srv interface{}, ctx context.Context, dec func(int
 		Server:     srv,
 		FullMethod: "/swarming.v2.Tasks/GetStdout",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TasksServer).GetStdout(ctx, req.(*TaskIdWithOffsetRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Tasks_NewTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Tasks_NewTask_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(NewTaskRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -733,13 +733,13 @@ func _Tasks_NewTask_Handler(srv interface{}, ctx context.Context, dec func(inter
 		Server:     srv,
 		FullMethod: "/swarming.v2.Tasks/NewTask",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TasksServer).NewTask(ctx, req.(*NewTaskRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Tasks_ListTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Tasks_ListTasks_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(TasksRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -751,13 +751,13 @@ func _Tasks_ListTasks_Handler(srv interface{}, ctx context.Context, dec func(int
 		Server:     srv,
 		FullMethod: "/swarming.v2.Tasks/ListTasks",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TasksServer).ListTasks(ctx, req.(*TasksRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Tasks_ListTaskStates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Tasks_ListTaskStates_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(TaskStatesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -769,13 +769,13 @@ func _Tasks_ListTaskStates_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/swarming.v2.Tasks/ListTaskStates",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TasksServer).ListTaskStates(ctx, req.(*TaskStatesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Tasks_GetTaskRequests_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Tasks_GetTaskRequests_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(TasksRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -787,13 +787,13 @@ func _Tasks_GetTaskRequests_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: "/swarming.v2.Tasks/GetTaskRequests",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TasksServer).GetTaskRequests(ctx, req.(*TasksRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Tasks_CancelTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Tasks_CancelTasks_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(TasksCancelRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -805,13 +805,13 @@ func _Tasks_CancelTasks_Handler(srv interface{}, ctx context.Context, dec func(i
 		Server:     srv,
 		FullMethod: "/swarming.v2.Tasks/CancelTasks",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TasksServer).CancelTasks(ctx, req.(*TasksCancelRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Tasks_CountTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Tasks_CountTasks_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(TasksCountRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -823,7 +823,7 @@ func _Tasks_CountTasks_Handler(srv interface{}, ctx context.Context, dec func(in
 		Server:     srv,
 		FullMethod: "/swarming.v2.Tasks/CountTasks",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TasksServer).CountTasks(ctx, req.(*TasksCountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
@@ -1023,7 +1023,7 @@ func RegisterSwarmingServer(s grpc.ServiceRegistrar, srv SwarmingServer) {
 	s.RegisterService(&Swarming_ServiceDesc, srv)
 }
 
-func _Swarming_ListQueues_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Swarming_ListQueues_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(TaskQueuesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1035,13 +1035,13 @@ func _Swarming_ListQueues_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/swarming.v2.Swarming/ListQueues",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SwarmingServer).ListQueues(ctx, req.(*TaskQueuesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Swarming_GetDetails_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Swarming_GetDetails_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1053,13 +1053,13 @@ func _Swarming_GetDetails_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/swarming.v2.Swarming/GetDetails",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SwarmingServer).GetDetails(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Swarming_GetToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Swarming_GetToken_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1071,13 +1071,13 @@ func _Swarming_GetToken_Handler(srv interface{}, ctx context.Context, dec func(i
 		Server:     srv,
 		FullMethod: "/swarming.v2.Swarming/GetToken",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SwarmingServer).GetToken(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Swarming_GetPermissions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Swarming_GetPermissions_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(PermissionsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1089,13 +1089,13 @@ func _Swarming_GetPermissions_Handler(srv interface{}, ctx context.Context, dec 
 		Server:     srv,
 		FullMethod: "/swarming.v2.Swarming/GetPermissions",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SwarmingServer).GetPermissions(ctx, req.(*PermissionsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Swarming_GetBootstrap_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Swarming_GetBootstrap_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1107,13 +1107,13 @@ func _Swarming_GetBootstrap_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: "/swarming.v2.Swarming/GetBootstrap",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SwarmingServer).GetBootstrap(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Swarming_GetBotConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Swarming_GetBotConfig_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1125,7 +1125,7 @@ func _Swarming_GetBotConfig_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: "/swarming.v2.Swarming/GetBotConfig",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SwarmingServer).GetBotConfig(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)

@@ -2191,7 +2191,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_rawDescGZIP
 }
 
 var file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes = make([]protoimpl.MessageInfo, 26)
-var file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_goTypes = []any{
 	(*GetProjectRequest)(nil),                  // 0: cv.internal.rpc.admin.api.GetProjectRequest
 	(*GetProjectResponse)(nil),                 // 1: cv.internal.rpc.admin.api.GetProjectResponse
 	(*GetProjectLogsRequest)(nil),              // 2: cv.internal.rpc.admin.api.GetProjectLogsRequest
@@ -2338,7 +2338,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*GetProjectRequest); i {
 			case 0:
 				return &v.state
@@ -2350,7 +2350,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*GetProjectResponse); i {
 			case 0:
 				return &v.state
@@ -2362,7 +2362,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*GetProjectLogsRequest); i {
 			case 0:
 				return &v.state
@@ -2374,7 +2374,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*GetProjectLogsResponse); i {
 			case 0:
 				return &v.state
@@ -2386,7 +2386,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*ProjectLog); i {
 			case 0:
 				return &v.state
@@ -2398,7 +2398,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*GetRunRequest); i {
 			case 0:
 				return &v.state
@@ -2410,7 +2410,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*GetRunResponse); i {
 			case 0:
 				return &v.state
@@ -2422,7 +2422,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*GetCLRequest); i {
 			case 0:
 				return &v.state
@@ -2434,7 +2434,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*GetCLResponse); i {
 			case 0:
 				return &v.state
@@ -2446,7 +2446,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*GetPollerRequest); i {
 			case 0:
 				return &v.state
@@ -2458,7 +2458,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*GetPollerResponse); i {
 			case 0:
 				return &v.state
@@ -2470,7 +2470,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*DeleteProjectEventsRequest); i {
 			case 0:
 				return &v.state
@@ -2482,7 +2482,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*DeleteProjectEventsResponse); i {
 			case 0:
 				return &v.state
@@ -2494,7 +2494,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*RefreshProjectCLsRequest); i {
 			case 0:
 				return &v.state
@@ -2506,7 +2506,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[14].Exporter = func(v any, i int) any {
 			switch v := v.(*RefreshProjectCLsResponse); i {
 			case 0:
 				return &v.state
@@ -2518,7 +2518,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[15].Exporter = func(v any, i int) any {
 			switch v := v.(*SendProjectEventRequest); i {
 			case 0:
 				return &v.state
@@ -2530,7 +2530,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[16].Exporter = func(v any, i int) any {
 			switch v := v.(*SendRunEventRequest); i {
 			case 0:
 				return &v.state
@@ -2542,7 +2542,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[17].Exporter = func(v any, i int) any {
 			switch v := v.(*SearchRunsRequest); i {
 			case 0:
 				return &v.state
@@ -2554,7 +2554,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[18].Exporter = func(v any, i int) any {
 			switch v := v.(*RunsResponse); i {
 			case 0:
 				return &v.state
@@ -2566,7 +2566,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[19].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[19].Exporter = func(v any, i int) any {
 			switch v := v.(*ScheduleTaskRequest); i {
 			case 0:
 				return &v.state
@@ -2578,7 +2578,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[20].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[20].Exporter = func(v any, i int) any {
 			switch v := v.(*DSMLaunchJobRequest); i {
 			case 0:
 				return &v.state
@@ -2590,7 +2590,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[21].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[21].Exporter = func(v any, i int) any {
 			switch v := v.(*DSMJobID); i {
 			case 0:
 				return &v.state
@@ -2602,7 +2602,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[22].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[22].Exporter = func(v any, i int) any {
 			switch v := v.(*DSMJob); i {
 			case 0:
 				return &v.state
@@ -2614,7 +2614,7 @@ func file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[23].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_rpc_admin_api_admin_proto_msgTypes[23].Exporter = func(v any, i int) any {
 			switch v := v.(*GetRunResponse_CL); i {
 			case 0:
 				return &v.state

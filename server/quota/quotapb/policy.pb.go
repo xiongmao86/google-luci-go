@@ -368,7 +368,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_policy_proto_rawDescGZIP() [
 
 var file_go_chromium_org_luci_server_quota_quotapb_policy_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_server_quota_quotapb_policy_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_server_quota_quotapb_policy_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_server_quota_quotapb_policy_proto_goTypes = []any{
 	(Policy_Options)(0),         // 0: go.chromium.org.luci.server.quota.quotapb.Policy.Options
 	(*Policy)(nil),              // 1: go.chromium.org.luci.server.quota.quotapb.Policy
 	(*Policy_Refill)(nil),       // 2: go.chromium.org.luci.server.quota.quotapb.Policy.Refill
@@ -390,7 +390,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_policy_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_server_quota_quotapb_policy_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quota_quotapb_policy_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Policy); i {
 			case 0:
 				return &v.state
@@ -402,7 +402,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_policy_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_quota_quotapb_policy_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quota_quotapb_policy_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Policy_Refill); i {
 			case 0:
 				return &v.state

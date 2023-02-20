@@ -808,7 +808,7 @@ func file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_rawDescGZIP() 
 
 var file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
 var file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
-var file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_goTypes = []any{
 	(DataType)(0),                     // 0: cv.legacy.tricium.DataType
 	(Platform)(0),                     // 1: cv.legacy.tricium.Platform
 	(Function_Type)(0),                // 2: cv.legacy.tricium.Function.Type
@@ -846,7 +846,7 @@ func file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ProjectConfig); i {
 			case 0:
 				return &v.state
@@ -858,7 +858,7 @@ func file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Function); i {
 			case 0:
 				return &v.state
@@ -870,7 +870,7 @@ func file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Impl); i {
 			case 0:
 				return &v.state
@@ -882,7 +882,7 @@ func file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*Recipe); i {
 			case 0:
 				return &v.state
@@ -894,7 +894,7 @@ func file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*Selection); i {
 			case 0:
 				return &v.state
@@ -906,7 +906,7 @@ func file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*RepoDetails); i {
 			case 0:
 				return &v.state
@@ -918,7 +918,7 @@ func file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_legacy_tricium_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*RepoDetails_GerritProject); i {
 			case 0:
 				return &v.state

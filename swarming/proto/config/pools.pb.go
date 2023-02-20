@@ -1682,7 +1682,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_rawDescGZIP() [
 
 var file_go_chromium_org_luci_swarming_proto_config_pools_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
-var file_go_chromium_org_luci_swarming_proto_config_pools_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_swarming_proto_config_pools_proto_goTypes = []any{
 	(Pool_SchedulingAlgorithm)(0),     // 0: swarming.config.Pool.SchedulingAlgorithm
 	(*PoolsCfg)(nil),                  // 1: swarming.config.PoolsCfg
 	(*Pool)(nil),                      // 2: swarming.config.Pool
@@ -1738,7 +1738,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_init() {
 	file_go_chromium_org_luci_swarming_proto_config_config_proto_init()
 	file_go_chromium_org_luci_swarming_proto_config_realms_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*PoolsCfg); i {
 			case 0:
 				return &v.state
@@ -1750,7 +1750,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Pool); i {
 			case 0:
 				return &v.state
@@ -1762,7 +1762,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Schedulers); i {
 			case 0:
 				return &v.state
@@ -1774,7 +1774,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*TrustedDelegation); i {
 			case 0:
 				return &v.state
@@ -1786,7 +1786,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskTemplate); i {
 			case 0:
 				return &v.state
@@ -1798,7 +1798,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskTemplateDeployment); i {
 			case 0:
 				return &v.state
@@ -1810,7 +1810,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*BotMonitoring); i {
 			case 0:
 				return &v.state
@@ -1822,7 +1822,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*ExternalSchedulerConfig); i {
 			case 0:
 				return &v.state
@@ -1834,7 +1834,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*ExternalServices); i {
 			case 0:
 				return &v.state
@@ -1846,7 +1846,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*Pool_RBEMigration); i {
 			case 0:
 				return &v.state
@@ -1858,7 +1858,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*TrustedDelegation_TagList); i {
 			case 0:
 				return &v.state
@@ -1870,7 +1870,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskTemplate_CacheEntry); i {
 			case 0:
 				return &v.state
@@ -1882,7 +1882,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskTemplate_CipdPackage); i {
 			case 0:
 				return &v.state
@@ -1894,7 +1894,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskTemplate_Env); i {
 			case 0:
 				return &v.state
@@ -1906,7 +1906,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[14].Exporter = func(v any, i int) any {
 			switch v := v.(*ExternalServices_CIPD); i {
 			case 0:
 				return &v.state
@@ -1919,7 +1919,7 @@ func file_go_chromium_org_luci_swarming_proto_config_pools_proto_init() {
 			}
 		}
 	}
-	file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[1].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_swarming_proto_config_pools_proto_msgTypes[1].OneofWrappers = []any{
 		(*Pool_TaskTemplateDeployment)(nil),
 		(*Pool_TaskTemplateDeploymentInline)(nil),
 	}

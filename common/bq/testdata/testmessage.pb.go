@@ -474,7 +474,7 @@ func file_go_chromium_org_luci_common_bq_testdata_testmessage_proto_rawDescGZIP(
 
 var file_go_chromium_org_luci_common_bq_testdata_testmessage_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_common_bq_testdata_testmessage_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
-var file_go_chromium_org_luci_common_bq_testdata_testmessage_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_common_bq_testdata_testmessage_proto_goTypes = []any{
 	(TestMessage_FOO)(0),          // 0: testdata.TestMessage.FOO
 	(*TestMessage)(nil),           // 1: testdata.TestMessage
 	(*NestedTestMessage)(nil),     // 2: testdata.NestedTestMessage
@@ -522,7 +522,7 @@ func file_go_chromium_org_luci_common_bq_testdata_testmessage_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_common_bq_testdata_testmessage_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_bq_testdata_testmessage_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*TestMessage); i {
 			case 0:
 				return &v.state
@@ -534,7 +534,7 @@ func file_go_chromium_org_luci_common_bq_testdata_testmessage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_bq_testdata_testmessage_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_bq_testdata_testmessage_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*NestedTestMessage); i {
 			case 0:
 				return &v.state
@@ -547,7 +547,7 @@ func file_go_chromium_org_luci_common_bq_testdata_testmessage_proto_init() {
 			}
 		}
 	}
-	file_go_chromium_org_luci_common_bq_testdata_testmessage_proto_msgTypes[0].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_common_bq_testdata_testmessage_proto_msgTypes[0].OneofWrappers = []any{
 		(*TestMessage_First)(nil),
 		(*TestMessage_Second)(nil),
 	}

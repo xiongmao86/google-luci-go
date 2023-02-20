@@ -516,7 +516,7 @@ func file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_rawDescGZIP() [
 }
 
 var file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
-var file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_goTypes = []any{
 	(*BeginActuationRequest)(nil),     // 0: deploy.service.BeginActuationRequest
 	(*AssetToActuate)(nil),            // 1: deploy.service.AssetToActuate
 	(*BeginActuationResponse)(nil),    // 2: deploy.service.BeginActuationResponse
@@ -564,7 +564,7 @@ func file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*BeginActuationRequest); i {
 			case 0:
 				return &v.state
@@ -576,7 +576,7 @@ func file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*AssetToActuate); i {
 			case 0:
 				return &v.state
@@ -588,7 +588,7 @@ func file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*BeginActuationResponse); i {
 			case 0:
 				return &v.state
@@ -600,7 +600,7 @@ func file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*EndActuationRequest); i {
 			case 0:
 				return &v.state
@@ -612,7 +612,7 @@ func file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*ActuatedAsset); i {
 			case 0:
 				return &v.state
@@ -624,7 +624,7 @@ func file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_deploy_api_rpcpb_actuations_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*EndActuationResponse); i {
 			case 0:
 				return &v.state

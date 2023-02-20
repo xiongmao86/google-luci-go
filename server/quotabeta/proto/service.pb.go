@@ -278,7 +278,7 @@ func file_go_chromium_org_luci_server_quotabeta_proto_service_proto_rawDescGZIP(
 }
 
 var file_go_chromium_org_luci_server_quotabeta_proto_service_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_go_chromium_org_luci_server_quotabeta_proto_service_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_server_quotabeta_proto_service_proto_goTypes = []any{
 	(*GetRequest)(nil), // 0: proto.GetRequest
 	(*SetRequest)(nil), // 1: proto.SetRequest
 	(*QuotaEntry)(nil), // 2: proto.QuotaEntry
@@ -301,7 +301,7 @@ func file_go_chromium_org_luci_server_quotabeta_proto_service_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_server_quotabeta_proto_service_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quotabeta_proto_service_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*GetRequest); i {
 			case 0:
 				return &v.state
@@ -313,7 +313,7 @@ func file_go_chromium_org_luci_server_quotabeta_proto_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_quotabeta_proto_service_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quotabeta_proto_service_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*SetRequest); i {
 			case 0:
 				return &v.state
@@ -325,7 +325,7 @@ func file_go_chromium_org_luci_server_quotabeta_proto_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_quotabeta_proto_service_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quotabeta_proto_service_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*QuotaEntry); i {
 			case 0:
 				return &v.state
@@ -450,7 +450,7 @@ func RegisterQuotaAdminServer(s prpc.Registrar, srv QuotaAdminServer) {
 	s.RegisterService(&_QuotaAdmin_serviceDesc, srv)
 }
 
-func _QuotaAdmin_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _QuotaAdmin_Get_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -462,13 +462,13 @@ func _QuotaAdmin_Get_Handler(srv interface{}, ctx context.Context, dec func(inte
 		Server:     srv,
 		FullMethod: "/proto.QuotaAdmin/Get",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(QuotaAdminServer).Get(ctx, req.(*GetRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _QuotaAdmin_Set_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _QuotaAdmin_Set_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(SetRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -480,7 +480,7 @@ func _QuotaAdmin_Set_Handler(srv interface{}, ctx context.Context, dec func(inte
 		Server:     srv,
 		FullMethod: "/proto.QuotaAdmin/Set",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(QuotaAdminServer).Set(ctx, req.(*SetRequest))
 	}
 	return interceptor(ctx, in, info, handler)

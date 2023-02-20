@@ -366,7 +366,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_verdict_proto_rawDescGZIP(
 
 var file_go_chromium_org_luci_analysis_proto_v1_test_verdict_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_go_chromium_org_luci_analysis_proto_v1_test_verdict_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_analysis_proto_v1_test_verdict_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_proto_v1_test_verdict_proto_goTypes = []any{
 	(TestResultStatus)(0),         // 0: luci.analysis.v1.TestResultStatus
 	(TestVerdictStatus)(0),        // 1: luci.analysis.v1.TestVerdictStatus
 	(*TestVerdict)(nil),           // 2: luci.analysis.v1.TestVerdict
@@ -393,7 +393,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_verdict_proto_init() {
 	}
 	file_go_chromium_org_luci_analysis_proto_v1_changelist_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_proto_v1_test_verdict_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_verdict_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*TestVerdict); i {
 			case 0:
 				return &v.state

@@ -3683,7 +3683,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_rawDescGZIP() []byt
 
 var file_google_devtools_issuetracker_v1_issuetracker_proto_enumTypes = make([]protoimpl.EnumInfo, 9)
 var file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
-var file_google_devtools_issuetracker_v1_issuetracker_proto_goTypes = []interface{}{
+var file_google_devtools_issuetracker_v1_issuetracker_proto_goTypes = []any{
 	(IssueRelationshipType)(0),              // 0: google.devtools.issuetracker.v1.IssueRelationshipType
 	(EntityStatus_Status)(0),                // 1: google.devtools.issuetracker.v1.EntityStatus.Status
 	(EntityStatus_Reason)(0),                // 2: google.devtools.issuetracker.v1.EntityStatus.Reason
@@ -3798,7 +3798,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*EntityStatus); i {
 			case 0:
 				return &v.state
@@ -3810,7 +3810,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Component); i {
 			case 0:
 				return &v.state
@@ -3822,7 +3822,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*CustomField); i {
 			case 0:
 				return &v.state
@@ -3834,7 +3834,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*FieldId); i {
 			case 0:
 				return &v.state
@@ -3846,7 +3846,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*CustomFieldValue); i {
 			case 0:
 				return &v.state
@@ -3858,7 +3858,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*Issue); i {
 			case 0:
 				return &v.state
@@ -3870,7 +3870,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*IssueUserData); i {
 			case 0:
 				return &v.state
@@ -3882,7 +3882,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*IssueAccessLimit); i {
 			case 0:
 				return &v.state
@@ -3894,7 +3894,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*IssueState); i {
 			case 0:
 				return &v.state
@@ -3906,7 +3906,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*IssueUpdate); i {
 			case 0:
 				return &v.state
@@ -3918,7 +3918,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*StatusUpdate); i {
 			case 0:
 				return &v.state
@@ -3930,7 +3930,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*IssueComment); i {
 			case 0:
 				return &v.state
@@ -3942,7 +3942,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*FieldUpdate); i {
 			case 0:
 				return &v.state
@@ -3954,7 +3954,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*SingleValueUpdate); i {
 			case 0:
 				return &v.state
@@ -3966,7 +3966,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[14].Exporter = func(v any, i int) any {
 			switch v := v.(*CollectionUpdate); i {
 			case 0:
 				return &v.state
@@ -3978,7 +3978,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[15].Exporter = func(v any, i int) any {
 			switch v := v.(*AttachmentDataRef); i {
 			case 0:
 				return &v.state
@@ -3990,7 +3990,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[16].Exporter = func(v any, i int) any {
 			switch v := v.(*Attachment); i {
 			case 0:
 				return &v.state
@@ -4002,7 +4002,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[17].Exporter = func(v any, i int) any {
 			switch v := v.(*IssueRelationship); i {
 			case 0:
 				return &v.state
@@ -4014,7 +4014,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[18].Exporter = func(v any, i int) any {
 			switch v := v.(*HotlistEntry); i {
 			case 0:
 				return &v.state
@@ -4026,7 +4026,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[19].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[19].Exporter = func(v any, i int) any {
 			switch v := v.(*User); i {
 			case 0:
 				return &v.state
@@ -4038,7 +4038,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[20].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[20].Exporter = func(v any, i int) any {
 			switch v := v.(*Hyperlink); i {
 			case 0:
 				return &v.state
@@ -4050,7 +4050,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[21].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[21].Exporter = func(v any, i int) any {
 			switch v := v.(*IssueReference); i {
 			case 0:
 				return &v.state
@@ -4062,7 +4062,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[22].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[22].Exporter = func(v any, i int) any {
 			switch v := v.(*RelatedLink); i {
 			case 0:
 				return &v.state
@@ -4074,7 +4074,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[23].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[23].Exporter = func(v any, i int) any {
 			switch v := v.(*CustomFieldValue_RepeatedString); i {
 			case 0:
 				return &v.state
@@ -4086,7 +4086,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[24].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[24].Exporter = func(v any, i int) any {
 			switch v := v.(*CustomFieldValue_RepeatedDate); i {
 			case 0:
 				return &v.state
@@ -4098,7 +4098,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[25].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[25].Exporter = func(v any, i int) any {
 			switch v := v.(*CustomFieldValue_RepeatedDouble); i {
 			case 0:
 				return &v.state
@@ -4110,7 +4110,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[26].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[26].Exporter = func(v any, i int) any {
 			switch v := v.(*Issue_SourceIssues); i {
 			case 0:
 				return &v.state
@@ -4123,11 +4123,11 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 			}
 		}
 	}
-	file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[3].OneofWrappers = []interface{}{
+	file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[3].OneofWrappers = []any{
 		(*FieldId_CustomFieldId)(nil),
 		(*FieldId_StandardField_)(nil),
 	}
-	file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[4].OneofWrappers = []interface{}{
+	file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[4].OneofWrappers = []any{
 		(*CustomFieldValue_TextValue)(nil),
 		(*CustomFieldValue_DateValue)(nil),
 		(*CustomFieldValue_EnumValue)(nil),
@@ -4137,13 +4137,13 @@ func file_google_devtools_issuetracker_v1_issuetracker_proto_init() {
 		(*CustomFieldValue_RepeatedEnumValue)(nil),
 		(*CustomFieldValue_RepeatedNumericValue)(nil),
 	}
-	file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[12].OneofWrappers = []interface{}{
+	file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[12].OneofWrappers = []any{
 		(*FieldUpdate_SingleValueUpdate)(nil),
 		(*FieldUpdate_CollectionUpdate)(nil),
 	}
-	file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[20].OneofWrappers = []interface{}{}
-	file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[21].OneofWrappers = []interface{}{}
-	file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[22].OneofWrappers = []interface{}{
+	file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[20].OneofWrappers = []any{}
+	file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[21].OneofWrappers = []any{}
+	file_google_devtools_issuetracker_v1_issuetracker_proto_msgTypes[22].OneofWrappers = []any{
 		(*RelatedLink_Hyperlink)(nil),
 		(*RelatedLink_IssueReference)(nil),
 	}

@@ -118,7 +118,7 @@ func file_go_chromium_org_luci_server_redisconn_adminpb_admin_proto_rawDescGZIP(
 }
 
 var file_go_chromium_org_luci_server_redisconn_adminpb_admin_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_server_redisconn_adminpb_admin_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_server_redisconn_adminpb_admin_proto_goTypes = []any{
 	(*FlushAllRequest)(nil), // 0: server.redisconn.FlushAllRequest
 	(*emptypb.Empty)(nil),   // 1: google.protobuf.Empty
 }
@@ -138,7 +138,7 @@ func file_go_chromium_org_luci_server_redisconn_adminpb_admin_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_server_redisconn_adminpb_admin_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_redisconn_adminpb_admin_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*FlushAllRequest); i {
 			case 0:
 				return &v.state

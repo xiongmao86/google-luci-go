@@ -37,7 +37,7 @@ func (m *MockResultDBClient) EXPECT() *MockResultDBClientMockRecorder {
 // BatchGetTestVariants mocks base method.
 func (m *MockResultDBClient) BatchGetTestVariants(ctx context.Context, in *BatchGetTestVariantsRequest, opts ...grpc.CallOption) (*BatchGetTestVariantsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -48,16 +48,16 @@ func (m *MockResultDBClient) BatchGetTestVariants(ctx context.Context, in *Batch
 }
 
 // BatchGetTestVariants indicates an expected call of BatchGetTestVariants.
-func (mr *MockResultDBClientMockRecorder) BatchGetTestVariants(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockResultDBClientMockRecorder) BatchGetTestVariants(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchGetTestVariants", reflect.TypeOf((*MockResultDBClient)(nil).BatchGetTestVariants), varargs...)
 }
 
 // GetArtifact mocks base method.
 func (m *MockResultDBClient) GetArtifact(ctx context.Context, in *GetArtifactRequest, opts ...grpc.CallOption) (*Artifact, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -68,16 +68,16 @@ func (m *MockResultDBClient) GetArtifact(ctx context.Context, in *GetArtifactReq
 }
 
 // GetArtifact indicates an expected call of GetArtifact.
-func (mr *MockResultDBClientMockRecorder) GetArtifact(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockResultDBClientMockRecorder) GetArtifact(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetArtifact", reflect.TypeOf((*MockResultDBClient)(nil).GetArtifact), varargs...)
 }
 
 // GetInvocation mocks base method.
 func (m *MockResultDBClient) GetInvocation(ctx context.Context, in *GetInvocationRequest, opts ...grpc.CallOption) (*Invocation, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -88,16 +88,16 @@ func (m *MockResultDBClient) GetInvocation(ctx context.Context, in *GetInvocatio
 }
 
 // GetInvocation indicates an expected call of GetInvocation.
-func (mr *MockResultDBClientMockRecorder) GetInvocation(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockResultDBClientMockRecorder) GetInvocation(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetInvocation", reflect.TypeOf((*MockResultDBClient)(nil).GetInvocation), varargs...)
 }
 
 // GetTestExoneration mocks base method.
 func (m *MockResultDBClient) GetTestExoneration(ctx context.Context, in *GetTestExonerationRequest, opts ...grpc.CallOption) (*TestExoneration, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -108,16 +108,16 @@ func (m *MockResultDBClient) GetTestExoneration(ctx context.Context, in *GetTest
 }
 
 // GetTestExoneration indicates an expected call of GetTestExoneration.
-func (mr *MockResultDBClientMockRecorder) GetTestExoneration(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockResultDBClientMockRecorder) GetTestExoneration(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetTestExoneration", reflect.TypeOf((*MockResultDBClient)(nil).GetTestExoneration), varargs...)
 }
 
 // GetTestResult mocks base method.
 func (m *MockResultDBClient) GetTestResult(ctx context.Context, in *GetTestResultRequest, opts ...grpc.CallOption) (*TestResult, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -128,16 +128,16 @@ func (m *MockResultDBClient) GetTestResult(ctx context.Context, in *GetTestResul
 }
 
 // GetTestResult indicates an expected call of GetTestResult.
-func (mr *MockResultDBClientMockRecorder) GetTestResult(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockResultDBClientMockRecorder) GetTestResult(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetTestResult", reflect.TypeOf((*MockResultDBClient)(nil).GetTestResult), varargs...)
 }
 
 // ListArtifacts mocks base method.
 func (m *MockResultDBClient) ListArtifacts(ctx context.Context, in *ListArtifactsRequest, opts ...grpc.CallOption) (*ListArtifactsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -148,16 +148,16 @@ func (m *MockResultDBClient) ListArtifacts(ctx context.Context, in *ListArtifact
 }
 
 // ListArtifacts indicates an expected call of ListArtifacts.
-func (mr *MockResultDBClientMockRecorder) ListArtifacts(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockResultDBClientMockRecorder) ListArtifacts(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListArtifacts", reflect.TypeOf((*MockResultDBClient)(nil).ListArtifacts), varargs...)
 }
 
 // ListTestExonerations mocks base method.
 func (m *MockResultDBClient) ListTestExonerations(ctx context.Context, in *ListTestExonerationsRequest, opts ...grpc.CallOption) (*ListTestExonerationsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -168,16 +168,16 @@ func (m *MockResultDBClient) ListTestExonerations(ctx context.Context, in *ListT
 }
 
 // ListTestExonerations indicates an expected call of ListTestExonerations.
-func (mr *MockResultDBClientMockRecorder) ListTestExonerations(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockResultDBClientMockRecorder) ListTestExonerations(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListTestExonerations", reflect.TypeOf((*MockResultDBClient)(nil).ListTestExonerations), varargs...)
 }
 
 // ListTestResults mocks base method.
 func (m *MockResultDBClient) ListTestResults(ctx context.Context, in *ListTestResultsRequest, opts ...grpc.CallOption) (*ListTestResultsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -188,16 +188,16 @@ func (m *MockResultDBClient) ListTestResults(ctx context.Context, in *ListTestRe
 }
 
 // ListTestResults indicates an expected call of ListTestResults.
-func (mr *MockResultDBClientMockRecorder) ListTestResults(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockResultDBClientMockRecorder) ListTestResults(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListTestResults", reflect.TypeOf((*MockResultDBClient)(nil).ListTestResults), varargs...)
 }
 
 // QueryArtifacts mocks base method.
 func (m *MockResultDBClient) QueryArtifacts(ctx context.Context, in *QueryArtifactsRequest, opts ...grpc.CallOption) (*QueryArtifactsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -208,16 +208,16 @@ func (m *MockResultDBClient) QueryArtifacts(ctx context.Context, in *QueryArtifa
 }
 
 // QueryArtifacts indicates an expected call of QueryArtifacts.
-func (mr *MockResultDBClientMockRecorder) QueryArtifacts(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockResultDBClientMockRecorder) QueryArtifacts(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryArtifacts", reflect.TypeOf((*MockResultDBClient)(nil).QueryArtifacts), varargs...)
 }
 
 // QueryTestExonerations mocks base method.
 func (m *MockResultDBClient) QueryTestExonerations(ctx context.Context, in *QueryTestExonerationsRequest, opts ...grpc.CallOption) (*QueryTestExonerationsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -228,16 +228,16 @@ func (m *MockResultDBClient) QueryTestExonerations(ctx context.Context, in *Quer
 }
 
 // QueryTestExonerations indicates an expected call of QueryTestExonerations.
-func (mr *MockResultDBClientMockRecorder) QueryTestExonerations(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockResultDBClientMockRecorder) QueryTestExonerations(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryTestExonerations", reflect.TypeOf((*MockResultDBClient)(nil).QueryTestExonerations), varargs...)
 }
 
 // QueryTestResultStatistics mocks base method.
 func (m *MockResultDBClient) QueryTestResultStatistics(ctx context.Context, in *QueryTestResultStatisticsRequest, opts ...grpc.CallOption) (*QueryTestResultStatisticsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -248,16 +248,16 @@ func (m *MockResultDBClient) QueryTestResultStatistics(ctx context.Context, in *
 }
 
 // QueryTestResultStatistics indicates an expected call of QueryTestResultStatistics.
-func (mr *MockResultDBClientMockRecorder) QueryTestResultStatistics(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockResultDBClientMockRecorder) QueryTestResultStatistics(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryTestResultStatistics", reflect.TypeOf((*MockResultDBClient)(nil).QueryTestResultStatistics), varargs...)
 }
 
 // QueryTestResults mocks base method.
 func (m *MockResultDBClient) QueryTestResults(ctx context.Context, in *QueryTestResultsRequest, opts ...grpc.CallOption) (*QueryTestResultsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -268,16 +268,16 @@ func (m *MockResultDBClient) QueryTestResults(ctx context.Context, in *QueryTest
 }
 
 // QueryTestResults indicates an expected call of QueryTestResults.
-func (mr *MockResultDBClientMockRecorder) QueryTestResults(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockResultDBClientMockRecorder) QueryTestResults(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryTestResults", reflect.TypeOf((*MockResultDBClient)(nil).QueryTestResults), varargs...)
 }
 
 // QueryTestVariants mocks base method.
 func (m *MockResultDBClient) QueryTestVariants(ctx context.Context, in *QueryTestVariantsRequest, opts ...grpc.CallOption) (*QueryTestVariantsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -288,9 +288,9 @@ func (m *MockResultDBClient) QueryTestVariants(ctx context.Context, in *QueryTes
 }
 
 // QueryTestVariants indicates an expected call of QueryTestVariants.
-func (mr *MockResultDBClientMockRecorder) QueryTestVariants(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockResultDBClientMockRecorder) QueryTestVariants(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryTestVariants", reflect.TypeOf((*MockResultDBClient)(nil).QueryTestVariants), varargs...)
 }
 
@@ -327,7 +327,7 @@ func (m *MockResultDBServer) BatchGetTestVariants(arg0 context.Context, arg1 *Ba
 }
 
 // BatchGetTestVariants indicates an expected call of BatchGetTestVariants.
-func (mr *MockResultDBServerMockRecorder) BatchGetTestVariants(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockResultDBServerMockRecorder) BatchGetTestVariants(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "BatchGetTestVariants", reflect.TypeOf((*MockResultDBServer)(nil).BatchGetTestVariants), arg0, arg1)
 }
@@ -342,7 +342,7 @@ func (m *MockResultDBServer) GetArtifact(arg0 context.Context, arg1 *GetArtifact
 }
 
 // GetArtifact indicates an expected call of GetArtifact.
-func (mr *MockResultDBServerMockRecorder) GetArtifact(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockResultDBServerMockRecorder) GetArtifact(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetArtifact", reflect.TypeOf((*MockResultDBServer)(nil).GetArtifact), arg0, arg1)
 }
@@ -357,7 +357,7 @@ func (m *MockResultDBServer) GetInvocation(arg0 context.Context, arg1 *GetInvoca
 }
 
 // GetInvocation indicates an expected call of GetInvocation.
-func (mr *MockResultDBServerMockRecorder) GetInvocation(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockResultDBServerMockRecorder) GetInvocation(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetInvocation", reflect.TypeOf((*MockResultDBServer)(nil).GetInvocation), arg0, arg1)
 }
@@ -372,7 +372,7 @@ func (m *MockResultDBServer) GetTestExoneration(arg0 context.Context, arg1 *GetT
 }
 
 // GetTestExoneration indicates an expected call of GetTestExoneration.
-func (mr *MockResultDBServerMockRecorder) GetTestExoneration(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockResultDBServerMockRecorder) GetTestExoneration(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetTestExoneration", reflect.TypeOf((*MockResultDBServer)(nil).GetTestExoneration), arg0, arg1)
 }
@@ -387,7 +387,7 @@ func (m *MockResultDBServer) GetTestResult(arg0 context.Context, arg1 *GetTestRe
 }
 
 // GetTestResult indicates an expected call of GetTestResult.
-func (mr *MockResultDBServerMockRecorder) GetTestResult(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockResultDBServerMockRecorder) GetTestResult(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetTestResult", reflect.TypeOf((*MockResultDBServer)(nil).GetTestResult), arg0, arg1)
 }
@@ -402,7 +402,7 @@ func (m *MockResultDBServer) ListArtifacts(arg0 context.Context, arg1 *ListArtif
 }
 
 // ListArtifacts indicates an expected call of ListArtifacts.
-func (mr *MockResultDBServerMockRecorder) ListArtifacts(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockResultDBServerMockRecorder) ListArtifacts(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListArtifacts", reflect.TypeOf((*MockResultDBServer)(nil).ListArtifacts), arg0, arg1)
 }
@@ -417,7 +417,7 @@ func (m *MockResultDBServer) ListTestExonerations(arg0 context.Context, arg1 *Li
 }
 
 // ListTestExonerations indicates an expected call of ListTestExonerations.
-func (mr *MockResultDBServerMockRecorder) ListTestExonerations(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockResultDBServerMockRecorder) ListTestExonerations(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListTestExonerations", reflect.TypeOf((*MockResultDBServer)(nil).ListTestExonerations), arg0, arg1)
 }
@@ -432,7 +432,7 @@ func (m *MockResultDBServer) ListTestResults(arg0 context.Context, arg1 *ListTes
 }
 
 // ListTestResults indicates an expected call of ListTestResults.
-func (mr *MockResultDBServerMockRecorder) ListTestResults(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockResultDBServerMockRecorder) ListTestResults(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListTestResults", reflect.TypeOf((*MockResultDBServer)(nil).ListTestResults), arg0, arg1)
 }
@@ -447,7 +447,7 @@ func (m *MockResultDBServer) QueryArtifacts(arg0 context.Context, arg1 *QueryArt
 }
 
 // QueryArtifacts indicates an expected call of QueryArtifacts.
-func (mr *MockResultDBServerMockRecorder) QueryArtifacts(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockResultDBServerMockRecorder) QueryArtifacts(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryArtifacts", reflect.TypeOf((*MockResultDBServer)(nil).QueryArtifacts), arg0, arg1)
 }
@@ -462,7 +462,7 @@ func (m *MockResultDBServer) QueryTestExonerations(arg0 context.Context, arg1 *Q
 }
 
 // QueryTestExonerations indicates an expected call of QueryTestExonerations.
-func (mr *MockResultDBServerMockRecorder) QueryTestExonerations(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockResultDBServerMockRecorder) QueryTestExonerations(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryTestExonerations", reflect.TypeOf((*MockResultDBServer)(nil).QueryTestExonerations), arg0, arg1)
 }
@@ -477,7 +477,7 @@ func (m *MockResultDBServer) QueryTestResultStatistics(arg0 context.Context, arg
 }
 
 // QueryTestResultStatistics indicates an expected call of QueryTestResultStatistics.
-func (mr *MockResultDBServerMockRecorder) QueryTestResultStatistics(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockResultDBServerMockRecorder) QueryTestResultStatistics(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryTestResultStatistics", reflect.TypeOf((*MockResultDBServer)(nil).QueryTestResultStatistics), arg0, arg1)
 }
@@ -492,7 +492,7 @@ func (m *MockResultDBServer) QueryTestResults(arg0 context.Context, arg1 *QueryT
 }
 
 // QueryTestResults indicates an expected call of QueryTestResults.
-func (mr *MockResultDBServerMockRecorder) QueryTestResults(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockResultDBServerMockRecorder) QueryTestResults(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryTestResults", reflect.TypeOf((*MockResultDBServer)(nil).QueryTestResults), arg0, arg1)
 }
@@ -507,7 +507,7 @@ func (m *MockResultDBServer) QueryTestVariants(arg0 context.Context, arg1 *Query
 }
 
 // QueryTestVariants indicates an expected call of QueryTestVariants.
-func (mr *MockResultDBServerMockRecorder) QueryTestVariants(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockResultDBServerMockRecorder) QueryTestVariants(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "QueryTestVariants", reflect.TypeOf((*MockResultDBServer)(nil).QueryTestVariants), arg0, arg1)
 }

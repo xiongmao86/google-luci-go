@@ -124,7 +124,7 @@ func file_go_chromium_org_luci_cv_internal_buildbucket_listener_task_proto_rawDe
 }
 
 var file_go_chromium_org_luci_cv_internal_buildbucket_listener_task_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_cv_internal_buildbucket_listener_task_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cv_internal_buildbucket_listener_task_proto_goTypes = []any{
 	(*ListenBBPubsubTask)(nil),  // 0: cv.internal.buildbucket.ListenBBPubsubTask
 	(*durationpb.Duration)(nil), // 1: google.protobuf.Duration
 }
@@ -143,7 +143,7 @@ func file_go_chromium_org_luci_cv_internal_buildbucket_listener_task_proto_init(
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cv_internal_buildbucket_listener_task_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_buildbucket_listener_task_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ListenBBPubsubTask); i {
 			case 0:
 				return &v.state

@@ -1090,7 +1090,7 @@ func file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_pro
 
 var file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
-var file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_goTypes = []any{
 	(QueryRequest_Trinary)(0),             // 0: logdog.QueryRequest.Trinary
 	(*GetRequest)(nil),                    // 1: logdog.GetRequest
 	(*TailRequest)(nil),                   // 2: logdog.TailRequest
@@ -1146,7 +1146,7 @@ func file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_pro
 	}
 	file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_state_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*GetRequest); i {
 			case 0:
 				return &v.state
@@ -1158,7 +1158,7 @@ func file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_pro
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*TailRequest); i {
 			case 0:
 				return &v.state
@@ -1170,7 +1170,7 @@ func file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_pro
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*GetResponse); i {
 			case 0:
 				return &v.state
@@ -1182,7 +1182,7 @@ func file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_pro
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryRequest); i {
 			case 0:
 				return &v.state
@@ -1194,7 +1194,7 @@ func file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_pro
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryResponse); i {
 			case 0:
 				return &v.state
@@ -1206,7 +1206,7 @@ func file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_pro
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*GetRequest_SignURLRequest); i {
 			case 0:
 				return &v.state
@@ -1218,7 +1218,7 @@ func file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_pro
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*GetResponse_SignedUrls); i {
 			case 0:
 				return &v.state
@@ -1230,7 +1230,7 @@ func file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_pro
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryRequest_StreamTypeFilter); i {
 			case 0:
 				return &v.state
@@ -1242,7 +1242,7 @@ func file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_pro
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_logs_v1_logs_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryResponse_Stream); i {
 			case 0:
 				return &v.state
@@ -1393,7 +1393,7 @@ func RegisterLogsServer(s prpc.Registrar, srv LogsServer) {
 	s.RegisterService(&_Logs_serviceDesc, srv)
 }
 
-func _Logs_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Logs_Get_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1405,13 +1405,13 @@ func _Logs_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{
 		Server:     srv,
 		FullMethod: "/logdog.Logs/Get",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(LogsServer).Get(ctx, req.(*GetRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Logs_Tail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Logs_Tail_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(TailRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1423,13 +1423,13 @@ func _Logs_Tail_Handler(srv interface{}, ctx context.Context, dec func(interface
 		Server:     srv,
 		FullMethod: "/logdog.Logs/Tail",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(LogsServer).Tail(ctx, req.(*TailRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Logs_Query_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Logs_Query_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(QueryRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1441,7 +1441,7 @@ func _Logs_Query_Handler(srv interface{}, ctx context.Context, dec func(interfac
 		Server:     srv,
 		FullMethod: "/logdog.Logs/Query",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(LogsServer).Query(ctx, req.(*QueryRequest))
 	}
 	return interceptor(ctx, in, info, handler)

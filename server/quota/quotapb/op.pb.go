@@ -366,7 +366,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_op_proto_rawDescGZIP() []byt
 
 var file_go_chromium_org_luci_server_quota_quotapb_op_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_go_chromium_org_luci_server_quota_quotapb_op_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_server_quota_quotapb_op_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_server_quota_quotapb_op_proto_goTypes = []any{
 	(Op_RelativeTo)(0), // 0: go.chromium.org.luci.server.quota.quotapb.Op.RelativeTo
 	(Op_Options)(0),    // 1: go.chromium.org.luci.server.quota.quotapb.Op.Options
 	(*Op)(nil),         // 2: go.chromium.org.luci.server.quota.quotapb.Op
@@ -391,7 +391,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_op_proto_init() {
 	}
 	file_go_chromium_org_luci_server_quota_quotapb_ids_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_server_quota_quotapb_op_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quota_quotapb_op_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Op); i {
 			case 0:
 				return &v.state

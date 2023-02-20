@@ -845,7 +845,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_rawDescGZIP
 }
 
 var file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
-var file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_goTypes = []any{
 	(*QueryTestVariantFailureRateRequest)(nil),            // 0: luci.analysis.v1.QueryTestVariantFailureRateRequest
 	(*TestVariantIdentifier)(nil),                         // 1: luci.analysis.v1.TestVariantIdentifier
 	(*QueryTestVariantFailureRateResponse)(nil),           // 2: luci.analysis.v1.QueryTestVariantFailureRateResponse
@@ -890,7 +890,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_init() {
 	file_go_chromium_org_luci_analysis_proto_v1_common_proto_init()
 	file_go_chromium_org_luci_analysis_proto_v1_changelist_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestVariantFailureRateRequest); i {
 			case 0:
 				return &v.state
@@ -902,7 +902,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*TestVariantIdentifier); i {
 			case 0:
 				return &v.state
@@ -914,7 +914,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestVariantFailureRateResponse); i {
 			case 0:
 				return &v.state
@@ -926,7 +926,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*TestVariantFailureRateAnalysis); i {
 			case 0:
 				return &v.state
@@ -938,7 +938,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestVariantFailureRateResponse_Interval); i {
 			case 0:
 				return &v.state
@@ -950,7 +950,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*TestVariantFailureRateAnalysis_IntervalStats); i {
 			case 0:
 				return &v.state
@@ -962,7 +962,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*TestVariantFailureRateAnalysis_VerdictExample); i {
 			case 0:
 				return &v.state
@@ -974,7 +974,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_variants_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*TestVariantFailureRateAnalysis_RecentVerdict); i {
 			case 0:
 				return &v.state
@@ -1090,7 +1090,7 @@ func RegisterTestVariantsServer(s prpc.Registrar, srv TestVariantsServer) {
 	s.RegisterService(&_TestVariants_serviceDesc, srv)
 }
 
-func _TestVariants_QueryFailureRate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _TestVariants_QueryFailureRate_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(QueryTestVariantFailureRateRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1102,7 +1102,7 @@ func _TestVariants_QueryFailureRate_Handler(srv interface{}, ctx context.Context
 		Server:     srv,
 		FullMethod: "/luci.analysis.v1.TestVariants/QueryFailureRate",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TestVariantsServer).QueryFailureRate(ctx, req.(*QueryTestVariantFailureRateRequest))
 	}
 	return interceptor(ctx, in, info, handler)

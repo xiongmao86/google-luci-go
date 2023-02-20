@@ -72,7 +72,7 @@ func RegisterInternalsServer(s grpc.ServiceRegistrar, srv InternalsServer) {
 	s.RegisterService(&Internals_ServiceDesc, srv)
 }
 
-func _Internals_RefreshXSRFToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Internals_RefreshXSRFToken_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(RefreshXSRFTokenRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -84,7 +84,7 @@ func _Internals_RefreshXSRFToken_Handler(srv interface{}, ctx context.Context, d
 		Server:     srv,
 		FullMethod: "/auth.internals.Internals/RefreshXSRFToken",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(InternalsServer).RefreshXSRFToken(ctx, req.(*RefreshXSRFTokenRequest))
 	}
 	return interceptor(ctx, in, info, handler)

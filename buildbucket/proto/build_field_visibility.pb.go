@@ -177,7 +177,7 @@ func file_go_chromium_org_luci_buildbucket_proto_build_field_visibility_proto_ra
 }
 
 var file_go_chromium_org_luci_buildbucket_proto_build_field_visibility_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_go_chromium_org_luci_buildbucket_proto_build_field_visibility_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_buildbucket_proto_build_field_visibility_proto_goTypes = []any{
 	(BuildFieldVisibility)(0),         // 0: buildbucket.v2.BuildFieldVisibility
 	(*descriptorpb.FieldOptions)(nil), // 1: google.protobuf.FieldOptions
 }

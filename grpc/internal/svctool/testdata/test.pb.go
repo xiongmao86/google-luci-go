@@ -212,7 +212,7 @@ func file_go_chromium_org_luci_grpc_internal_svctool_testdata_test_proto_rawDesc
 }
 
 var file_go_chromium_org_luci_grpc_internal_svctool_testdata_test_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_go_chromium_org_luci_grpc_internal_svctool_testdata_test_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_grpc_internal_svctool_testdata_test_proto_goTypes = []any{
 	(*M1)(nil),            // 0: test.M1
 	(*M2)(nil),            // 1: test.M2
 	(*Void)(nil),          // 2: test.Void
@@ -241,7 +241,7 @@ func file_go_chromium_org_luci_grpc_internal_svctool_testdata_test_proto_init() 
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_grpc_internal_svctool_testdata_test_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_grpc_internal_svctool_testdata_test_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*M1); i {
 			case 0:
 				return &v.state
@@ -253,7 +253,7 @@ func file_go_chromium_org_luci_grpc_internal_svctool_testdata_test_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_grpc_internal_svctool_testdata_test_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_grpc_internal_svctool_testdata_test_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*M2); i {
 			case 0:
 				return &v.state
@@ -265,7 +265,7 @@ func file_go_chromium_org_luci_grpc_internal_svctool_testdata_test_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_grpc_internal_svctool_testdata_test_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_grpc_internal_svctool_testdata_test_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Void); i {
 			case 0:
 				return &v.state
@@ -363,7 +363,7 @@ func RegisterS1Server(s prpc.Registrar, srv S1Server) {
 	s.RegisterService(&_S1_serviceDesc, srv)
 }
 
-func _S1_M_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _S1_M_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(M1)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -375,7 +375,7 @@ func _S1_M_Handler(srv interface{}, ctx context.Context, dec func(interface{}) e
 		Server:     srv,
 		FullMethod: "/test.S1/M",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(S1Server).M(ctx, req.(*M1))
 	}
 	return interceptor(ctx, in, info, handler)
@@ -497,7 +497,7 @@ func RegisterS2Server(s prpc.Registrar, srv S2Server) {
 	s.RegisterService(&_S2_serviceDesc, srv)
 }
 
-func _S2_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _S2_Get_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(Void)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -509,13 +509,13 @@ func _S2_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{})
 		Server:     srv,
 		FullMethod: "/test.S2/Get",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(S2Server).Get(ctx, req.(*Void))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _S2_Set_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _S2_Set_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(M1)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -527,13 +527,13 @@ func _S2_Set_Handler(srv interface{}, ctx context.Context, dec func(interface{})
 		Server:     srv,
 		FullMethod: "/test.S2/Set",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(S2Server).Set(ctx, req.(*M1))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _S2_Imp_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _S2_Imp_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(sub.Sub)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -545,7 +545,7 @@ func _S2_Imp_Handler(srv interface{}, ctx context.Context, dec func(interface{})
 		Server:     srv,
 		FullMethod: "/test.S2/Imp",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(S2Server).Imp(ctx, req.(*sub.Sub))
 	}
 	return interceptor(ctx, in, info, handler)

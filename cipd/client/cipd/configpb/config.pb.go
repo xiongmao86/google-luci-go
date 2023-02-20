@@ -243,7 +243,7 @@ func file_go_chromium_org_luci_cipd_client_cipd_configpb_config_proto_rawDescGZI
 }
 
 var file_go_chromium_org_luci_cipd_client_cipd_configpb_config_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_go_chromium_org_luci_cipd_client_cipd_configpb_config_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cipd_client_cipd_configpb_config_proto_goTypes = []any{
 	(*ClientConfig)(nil),         // 0: cipd.client.config.ClientConfig
 	(*Plugin)(nil),               // 1: cipd.client.config.Plugin
 	(*ClientConfig_Plugins)(nil), // 2: cipd.client.config.ClientConfig.Plugins
@@ -264,7 +264,7 @@ func file_go_chromium_org_luci_cipd_client_cipd_configpb_config_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cipd_client_cipd_configpb_config_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_client_cipd_configpb_config_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ClientConfig); i {
 			case 0:
 				return &v.state
@@ -276,7 +276,7 @@ func file_go_chromium_org_luci_cipd_client_cipd_configpb_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_client_cipd_configpb_config_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_client_cipd_configpb_config_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Plugin); i {
 			case 0:
 				return &v.state
@@ -288,7 +288,7 @@ func file_go_chromium_org_luci_cipd_client_cipd_configpb_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cipd_client_cipd_configpb_config_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_client_cipd_configpb_config_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*ClientConfig_Plugins); i {
 			case 0:
 				return &v.state

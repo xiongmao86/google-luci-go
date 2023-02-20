@@ -93,7 +93,7 @@ func RegisterAllowlistsServer(s grpc.ServiceRegistrar, srv AllowlistsServer) {
 	s.RegisterService(&Allowlists_ServiceDesc, srv)
 }
 
-func _Allowlists_ListAllowlists_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Allowlists_ListAllowlists_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -105,13 +105,13 @@ func _Allowlists_ListAllowlists_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/auth.service.Allowlists/ListAllowlists",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AllowlistsServer).ListAllowlists(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Allowlists_GetAllowlist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Allowlists_GetAllowlist_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetAllowlistRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -123,7 +123,7 @@ func _Allowlists_GetAllowlist_Handler(srv interface{}, ctx context.Context, dec 
 		Server:     srv,
 		FullMethod: "/auth.service.Allowlists/GetAllowlist",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AllowlistsServer).GetAllowlist(ctx, req.(*GetAllowlistRequest))
 	}
 	return interceptor(ctx, in, info, handler)

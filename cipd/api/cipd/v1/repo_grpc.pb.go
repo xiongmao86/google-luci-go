@@ -1069,7 +1069,7 @@ func RegisterRepositoryServer(s grpc.ServiceRegistrar, srv RepositoryServer) {
 	s.RegisterService(&Repository_ServiceDesc, srv)
 }
 
-func _Repository_GetPrefixMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_GetPrefixMetadata_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(PrefixRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1081,13 +1081,13 @@ func _Repository_GetPrefixMetadata_Handler(srv interface{}, ctx context.Context,
 		Server:     srv,
 		FullMethod: "/cipd.Repository/GetPrefixMetadata",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).GetPrefixMetadata(ctx, req.(*PrefixRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_GetInheritedPrefixMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_GetInheritedPrefixMetadata_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(PrefixRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1099,13 +1099,13 @@ func _Repository_GetInheritedPrefixMetadata_Handler(srv interface{}, ctx context
 		Server:     srv,
 		FullMethod: "/cipd.Repository/GetInheritedPrefixMetadata",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).GetInheritedPrefixMetadata(ctx, req.(*PrefixRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_UpdatePrefixMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_UpdatePrefixMetadata_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(PrefixMetadata)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1117,13 +1117,13 @@ func _Repository_UpdatePrefixMetadata_Handler(srv interface{}, ctx context.Conte
 		Server:     srv,
 		FullMethod: "/cipd.Repository/UpdatePrefixMetadata",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).UpdatePrefixMetadata(ctx, req.(*PrefixMetadata))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_GetRolesInPrefix_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_GetRolesInPrefix_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(PrefixRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1135,13 +1135,13 @@ func _Repository_GetRolesInPrefix_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/cipd.Repository/GetRolesInPrefix",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).GetRolesInPrefix(ctx, req.(*PrefixRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_ListPrefix_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_ListPrefix_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListPrefixRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1153,13 +1153,13 @@ func _Repository_ListPrefix_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: "/cipd.Repository/ListPrefix",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).ListPrefix(ctx, req.(*ListPrefixRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_HidePackage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_HidePackage_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(PackageRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1171,13 +1171,13 @@ func _Repository_HidePackage_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: "/cipd.Repository/HidePackage",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).HidePackage(ctx, req.(*PackageRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_UnhidePackage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_UnhidePackage_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(PackageRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1189,13 +1189,13 @@ func _Repository_UnhidePackage_Handler(srv interface{}, ctx context.Context, dec
 		Server:     srv,
 		FullMethod: "/cipd.Repository/UnhidePackage",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).UnhidePackage(ctx, req.(*PackageRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_DeletePackage_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_DeletePackage_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(PackageRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1207,13 +1207,13 @@ func _Repository_DeletePackage_Handler(srv interface{}, ctx context.Context, dec
 		Server:     srv,
 		FullMethod: "/cipd.Repository/DeletePackage",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).DeletePackage(ctx, req.(*PackageRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_RegisterInstance_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_RegisterInstance_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(Instance)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1225,13 +1225,13 @@ func _Repository_RegisterInstance_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/cipd.Repository/RegisterInstance",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).RegisterInstance(ctx, req.(*Instance))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_ListInstances_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_ListInstances_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListInstancesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1243,13 +1243,13 @@ func _Repository_ListInstances_Handler(srv interface{}, ctx context.Context, dec
 		Server:     srv,
 		FullMethod: "/cipd.Repository/ListInstances",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).ListInstances(ctx, req.(*ListInstancesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_SearchInstances_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_SearchInstances_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(SearchInstancesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1261,13 +1261,13 @@ func _Repository_SearchInstances_Handler(srv interface{}, ctx context.Context, d
 		Server:     srv,
 		FullMethod: "/cipd.Repository/SearchInstances",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).SearchInstances(ctx, req.(*SearchInstancesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_CreateRef_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_CreateRef_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(Ref)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1279,13 +1279,13 @@ func _Repository_CreateRef_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/cipd.Repository/CreateRef",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).CreateRef(ctx, req.(*Ref))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_DeleteRef_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_DeleteRef_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DeleteRefRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1297,13 +1297,13 @@ func _Repository_DeleteRef_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/cipd.Repository/DeleteRef",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).DeleteRef(ctx, req.(*DeleteRefRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_ListRefs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_ListRefs_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListRefsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1315,13 +1315,13 @@ func _Repository_ListRefs_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/cipd.Repository/ListRefs",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).ListRefs(ctx, req.(*ListRefsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_AttachTags_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_AttachTags_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(AttachTagsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1333,13 +1333,13 @@ func _Repository_AttachTags_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: "/cipd.Repository/AttachTags",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).AttachTags(ctx, req.(*AttachTagsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_DetachTags_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_DetachTags_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DetachTagsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1351,13 +1351,13 @@ func _Repository_DetachTags_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: "/cipd.Repository/DetachTags",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).DetachTags(ctx, req.(*DetachTagsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_AttachMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_AttachMetadata_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(AttachMetadataRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1369,13 +1369,13 @@ func _Repository_AttachMetadata_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/cipd.Repository/AttachMetadata",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).AttachMetadata(ctx, req.(*AttachMetadataRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_DetachMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_DetachMetadata_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DetachMetadataRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1387,13 +1387,13 @@ func _Repository_DetachMetadata_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/cipd.Repository/DetachMetadata",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).DetachMetadata(ctx, req.(*DetachMetadataRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_ListMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_ListMetadata_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListMetadataRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1405,13 +1405,13 @@ func _Repository_ListMetadata_Handler(srv interface{}, ctx context.Context, dec 
 		Server:     srv,
 		FullMethod: "/cipd.Repository/ListMetadata",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).ListMetadata(ctx, req.(*ListMetadataRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_ResolveVersion_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_ResolveVersion_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ResolveVersionRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1423,13 +1423,13 @@ func _Repository_ResolveVersion_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/cipd.Repository/ResolveVersion",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).ResolveVersion(ctx, req.(*ResolveVersionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_GetInstanceURL_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_GetInstanceURL_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetInstanceURLRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1441,13 +1441,13 @@ func _Repository_GetInstanceURL_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/cipd.Repository/GetInstanceURL",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).GetInstanceURL(ctx, req.(*GetInstanceURLRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_DescribeInstance_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_DescribeInstance_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DescribeInstanceRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1459,13 +1459,13 @@ func _Repository_DescribeInstance_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/cipd.Repository/DescribeInstance",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).DescribeInstance(ctx, req.(*DescribeInstanceRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_DescribeClient_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_DescribeClient_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DescribeClientRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1477,13 +1477,13 @@ func _Repository_DescribeClient_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/cipd.Repository/DescribeClient",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).DescribeClient(ctx, req.(*DescribeClientRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Repository_DescribeBootstrapBundle_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Repository_DescribeBootstrapBundle_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DescribeBootstrapBundleRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1495,7 +1495,7 @@ func _Repository_DescribeBootstrapBundle_Handler(srv interface{}, ctx context.Co
 		Server:     srv,
 		FullMethod: "/cipd.Repository/DescribeBootstrapBundle",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RepositoryServer).DescribeBootstrapBundle(ctx, req.(*DescribeBootstrapBundleRequest))
 	}
 	return interceptor(ctx, in, info, handler)

@@ -423,7 +423,7 @@ func file_go_chromium_org_luci_analysis_internal_ingestion_control_proto_control
 }
 
 var file_go_chromium_org_luci_analysis_internal_ingestion_control_proto_control_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_go_chromium_org_luci_analysis_internal_ingestion_control_proto_control_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_internal_ingestion_control_proto_control_proto_goTypes = []any{
 	(*BuildResult)(nil),           // 0: luci.analysis.internal.ingestion.control.BuildResult
 	(*PresubmitResult)(nil),       // 1: luci.analysis.internal.ingestion.control.PresubmitResult
 	(*InvocationResult)(nil),      // 2: luci.analysis.internal.ingestion.control.InvocationResult
@@ -457,7 +457,7 @@ func file_go_chromium_org_luci_analysis_internal_ingestion_control_proto_control
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_internal_ingestion_control_proto_control_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_ingestion_control_proto_control_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*BuildResult); i {
 			case 0:
 				return &v.state
@@ -469,7 +469,7 @@ func file_go_chromium_org_luci_analysis_internal_ingestion_control_proto_control
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_ingestion_control_proto_control_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_ingestion_control_proto_control_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*PresubmitResult); i {
 			case 0:
 				return &v.state
@@ -481,7 +481,7 @@ func file_go_chromium_org_luci_analysis_internal_ingestion_control_proto_control
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_ingestion_control_proto_control_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_ingestion_control_proto_control_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*InvocationResult); i {
 			case 0:
 				return &v.state

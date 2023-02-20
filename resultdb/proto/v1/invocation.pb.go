@@ -710,7 +710,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_rawDescGZIP() 
 
 var file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
-var file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_goTypes = []any{
 	(Invocation_State)(0),                // 0: luci.resultdb.v1.Invocation.State
 	(*Invocation)(nil),                   // 1: luci.resultdb.v1.Invocation
 	(*BigQueryExport)(nil),               // 2: luci.resultdb.v1.BigQueryExport
@@ -753,7 +753,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_init() {
 	file_go_chromium_org_luci_resultdb_proto_v1_common_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_predicate_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Invocation); i {
 			case 0:
 				return &v.state
@@ -765,7 +765,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*BigQueryExport); i {
 			case 0:
 				return &v.state
@@ -777,7 +777,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*HistoryOptions); i {
 			case 0:
 				return &v.state
@@ -789,7 +789,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*BigQueryExport_TestResults); i {
 			case 0:
 				return &v.state
@@ -801,7 +801,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*BigQueryExport_TextArtifacts); i {
 			case 0:
 				return &v.state
@@ -814,7 +814,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_init() {
 			}
 		}
 	}
-	file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_msgTypes[1].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_resultdb_proto_v1_invocation_proto_msgTypes[1].OneofWrappers = []any{
 		(*BigQueryExport_TestResults_)(nil),
 		(*BigQueryExport_TextArtifacts_)(nil),
 	}

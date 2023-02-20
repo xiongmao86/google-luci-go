@@ -169,7 +169,7 @@ func file_go_chromium_org_luci_grpc_discovery_service_proto_rawDescGZIP() []byte
 }
 
 var file_go_chromium_org_luci_grpc_discovery_service_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_grpc_discovery_service_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_grpc_discovery_service_proto_goTypes = []any{
 	(*Void)(nil),                           // 0: discovery.Void
 	(*DescribeResponse)(nil),               // 1: discovery.DescribeResponse
 	(*descriptorpb.FileDescriptorSet)(nil), // 2: google.protobuf.FileDescriptorSet
@@ -191,7 +191,7 @@ func file_go_chromium_org_luci_grpc_discovery_service_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_grpc_discovery_service_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_grpc_discovery_service_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Void); i {
 			case 0:
 				return &v.state
@@ -203,7 +203,7 @@ func file_go_chromium_org_luci_grpc_discovery_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_grpc_discovery_service_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_grpc_discovery_service_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*DescribeResponse); i {
 			case 0:
 				return &v.state
@@ -305,7 +305,7 @@ func RegisterDiscoveryServer(s prpc.Registrar, srv DiscoveryServer) {
 	s.RegisterService(&_Discovery_serviceDesc, srv)
 }
 
-func _Discovery_Describe_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Discovery_Describe_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(Void)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -317,7 +317,7 @@ func _Discovery_Describe_Handler(srv interface{}, ctx context.Context, dec func(
 		Server:     srv,
 		FullMethod: "/discovery.Discovery/Describe",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(DiscoveryServer).Describe(ctx, req.(*Void))
 	}
 	return interceptor(ctx, in, info, handler)

@@ -765,7 +765,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_service_proto_rawDescGZIP() 
 
 var file_go_chromium_org_luci_server_quota_quotapb_service_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
-var file_go_chromium_org_luci_server_quota_quotapb_service_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_server_quota_quotapb_service_proto_goTypes = []any{
 	(OpError_Status)(0),                      // 0: go.chromium.org.luci.server.quota.quotapb.OpError.Status
 	(*GetAccountsRequest)(nil),               // 1: go.chromium.org.luci.server.quota.quotapb.GetAccountsRequest
 	(*GetAccountsResponse)(nil),              // 2: go.chromium.org.luci.server.quota.quotapb.GetAccountsResponse
@@ -820,7 +820,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_service_proto_init() {
 	file_go_chromium_org_luci_server_quota_quotapb_op_proto_init()
 	file_go_chromium_org_luci_server_quota_quotapb_policy_config_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*GetAccountsRequest); i {
 			case 0:
 				return &v.state
@@ -832,7 +832,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*GetAccountsResponse); i {
 			case 0:
 				return &v.state
@@ -844,7 +844,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*ApplyOpsRequest); i {
 			case 0:
 				return &v.state
@@ -856,7 +856,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*OpError); i {
 			case 0:
 				return &v.state
@@ -868,7 +868,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*ApplyOpsResponse); i {
 			case 0:
 				return &v.state
@@ -880,7 +880,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*WritePolicyConfigRequest); i {
 			case 0:
 				return &v.state
@@ -892,7 +892,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*WritePolicyConfigResponse); i {
 			case 0:
 				return &v.state
@@ -904,7 +904,7 @@ func file_go_chromium_org_luci_server_quota_quotapb_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_quota_quotapb_service_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*GetAccountsResponse_AccountState); i {
 			case 0:
 				return &v.state
@@ -1055,7 +1055,7 @@ func RegisterAdminServer(s prpc.Registrar, srv AdminServer) {
 	s.RegisterService(&_Admin_serviceDesc, srv)
 }
 
-func _Admin_GetAccounts_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_GetAccounts_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetAccountsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1067,13 +1067,13 @@ func _Admin_GetAccounts_Handler(srv interface{}, ctx context.Context, dec func(i
 		Server:     srv,
 		FullMethod: "/go.chromium.org.luci.server.quota.quotapb.Admin/GetAccounts",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).GetAccounts(ctx, req.(*GetAccountsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_ApplyOps_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_ApplyOps_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ApplyOpsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1085,13 +1085,13 @@ func _Admin_ApplyOps_Handler(srv interface{}, ctx context.Context, dec func(inte
 		Server:     srv,
 		FullMethod: "/go.chromium.org.luci.server.quota.quotapb.Admin/ApplyOps",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).ApplyOps(ctx, req.(*ApplyOpsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_WritePolicyConfig_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_WritePolicyConfig_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(WritePolicyConfigRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1103,7 +1103,7 @@ func _Admin_WritePolicyConfig_Handler(srv interface{}, ctx context.Context, dec 
 		Server:     srv,
 		FullMethod: "/go.chromium.org.luci.server.quota.quotapb.Admin/WritePolicyConfig",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).WritePolicyConfig(ctx, req.(*WritePolicyConfigRequest))
 	}
 	return interceptor(ctx, in, info, handler)

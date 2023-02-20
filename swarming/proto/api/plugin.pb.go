@@ -1067,7 +1067,7 @@ func file_go_chromium_org_luci_swarming_proto_api_plugin_proto_rawDescGZIP() []b
 
 var file_go_chromium_org_luci_swarming_proto_api_plugin_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
-var file_go_chromium_org_luci_swarming_proto_api_plugin_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_swarming_proto_api_plugin_proto_goTypes = []any{
 	(GetCancellationsResponse_Cancellation_Reason)(0), // 0: swarming.v1.GetCancellationsResponse.Cancellation.Reason
 	(*TaskSpec)(nil),                              // 1: swarming.v1.TaskSpec
 	(*SliceSpec)(nil),                             // 2: swarming.v1.SliceSpec
@@ -1120,7 +1120,7 @@ func file_go_chromium_org_luci_swarming_proto_api_plugin_proto_init() {
 	}
 	file_go_chromium_org_luci_swarming_proto_api_swarming_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskSpec); i {
 			case 0:
 				return &v.state
@@ -1132,7 +1132,7 @@ func file_go_chromium_org_luci_swarming_proto_api_plugin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*SliceSpec); i {
 			case 0:
 				return &v.state
@@ -1144,7 +1144,7 @@ func file_go_chromium_org_luci_swarming_proto_api_plugin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*IdleBot); i {
 			case 0:
 				return &v.state
@@ -1156,7 +1156,7 @@ func file_go_chromium_org_luci_swarming_proto_api_plugin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*AssignTasksRequest); i {
 			case 0:
 				return &v.state
@@ -1168,7 +1168,7 @@ func file_go_chromium_org_luci_swarming_proto_api_plugin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*AssignTasksResponse); i {
 			case 0:
 				return &v.state
@@ -1180,7 +1180,7 @@ func file_go_chromium_org_luci_swarming_proto_api_plugin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskAssignment); i {
 			case 0:
 				return &v.state
@@ -1192,7 +1192,7 @@ func file_go_chromium_org_luci_swarming_proto_api_plugin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*GetCancellationsRequest); i {
 			case 0:
 				return &v.state
@@ -1204,7 +1204,7 @@ func file_go_chromium_org_luci_swarming_proto_api_plugin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*GetCancellationsResponse); i {
 			case 0:
 				return &v.state
@@ -1216,7 +1216,7 @@ func file_go_chromium_org_luci_swarming_proto_api_plugin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*NotifyTasksItem); i {
 			case 0:
 				return &v.state
@@ -1228,7 +1228,7 @@ func file_go_chromium_org_luci_swarming_proto_api_plugin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*NotifyTasksRequest); i {
 			case 0:
 				return &v.state
@@ -1240,7 +1240,7 @@ func file_go_chromium_org_luci_swarming_proto_api_plugin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*NotifyTasksResponse); i {
 			case 0:
 				return &v.state
@@ -1252,7 +1252,7 @@ func file_go_chromium_org_luci_swarming_proto_api_plugin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*GetCallbacksRequest); i {
 			case 0:
 				return &v.state
@@ -1264,7 +1264,7 @@ func file_go_chromium_org_luci_swarming_proto_api_plugin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*GetCallbacksResponse); i {
 			case 0:
 				return &v.state
@@ -1276,7 +1276,7 @@ func file_go_chromium_org_luci_swarming_proto_api_plugin_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_plugin_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*GetCancellationsResponse_Cancellation); i {
 			case 0:
 				return &v.state
@@ -1458,7 +1458,7 @@ func RegisterExternalSchedulerServer(s prpc.Registrar, srv ExternalSchedulerServ
 	s.RegisterService(&_ExternalScheduler_serviceDesc, srv)
 }
 
-func _ExternalScheduler_AssignTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ExternalScheduler_AssignTasks_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(AssignTasksRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1470,13 +1470,13 @@ func _ExternalScheduler_AssignTasks_Handler(srv interface{}, ctx context.Context
 		Server:     srv,
 		FullMethod: "/swarming.v1.ExternalScheduler/AssignTasks",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ExternalSchedulerServer).AssignTasks(ctx, req.(*AssignTasksRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ExternalScheduler_GetCancellations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ExternalScheduler_GetCancellations_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetCancellationsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1488,13 +1488,13 @@ func _ExternalScheduler_GetCancellations_Handler(srv interface{}, ctx context.Co
 		Server:     srv,
 		FullMethod: "/swarming.v1.ExternalScheduler/GetCancellations",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ExternalSchedulerServer).GetCancellations(ctx, req.(*GetCancellationsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ExternalScheduler_NotifyTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ExternalScheduler_NotifyTasks_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(NotifyTasksRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1506,13 +1506,13 @@ func _ExternalScheduler_NotifyTasks_Handler(srv interface{}, ctx context.Context
 		Server:     srv,
 		FullMethod: "/swarming.v1.ExternalScheduler/NotifyTasks",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ExternalSchedulerServer).NotifyTasks(ctx, req.(*NotifyTasksRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _ExternalScheduler_GetCallbacks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _ExternalScheduler_GetCallbacks_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetCallbacksRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1524,7 +1524,7 @@ func _ExternalScheduler_GetCallbacks_Handler(srv interface{}, ctx context.Contex
 		Server:     srv,
 		FullMethod: "/swarming.v1.ExternalScheduler/GetCallbacks",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ExternalSchedulerServer).GetCallbacks(ctx, req.(*GetCallbacksRequest))
 	}
 	return interceptor(ctx, in, info, handler)

@@ -37,7 +37,7 @@ func (m *MockTreeCloserClient) EXPECT() *MockTreeCloserClientMockRecorder {
 // CheckTreeCloser mocks base method.
 func (m *MockTreeCloserClient) CheckTreeCloser(ctx context.Context, in *CheckTreeCloserRequest, opts ...grpc.CallOption) (*CheckTreeCloserResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -48,9 +48,9 @@ func (m *MockTreeCloserClient) CheckTreeCloser(ctx context.Context, in *CheckTre
 }
 
 // CheckTreeCloser indicates an expected call of CheckTreeCloser.
-func (mr *MockTreeCloserClientMockRecorder) CheckTreeCloser(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockTreeCloserClientMockRecorder) CheckTreeCloser(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CheckTreeCloser", reflect.TypeOf((*MockTreeCloserClient)(nil).CheckTreeCloser), varargs...)
 }
 
@@ -87,7 +87,7 @@ func (m *MockTreeCloserServer) CheckTreeCloser(arg0 context.Context, arg1 *Check
 }
 
 // CheckTreeCloser indicates an expected call of CheckTreeCloser.
-func (mr *MockTreeCloserServerMockRecorder) CheckTreeCloser(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockTreeCloserServerMockRecorder) CheckTreeCloser(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CheckTreeCloser", reflect.TypeOf((*MockTreeCloserServer)(nil).CheckTreeCloser), arg0, arg1)
 }

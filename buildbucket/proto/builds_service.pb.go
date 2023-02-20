@@ -2244,7 +2244,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_rawDescGZI
 }
 
 var file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes = make([]protoimpl.MessageInfo, 19)
-var file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_goTypes = []any{
 	(*GetBuildRequest)(nil),               // 0: buildbucket.v2.GetBuildRequest
 	(*SearchBuildsRequest)(nil),           // 1: buildbucket.v2.SearchBuildsRequest
 	(*SearchBuildsResponse)(nil),          // 2: buildbucket.v2.SearchBuildsResponse
@@ -2380,7 +2380,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 	file_go_chromium_org_luci_buildbucket_proto_notification_proto_init()
 	file_go_chromium_org_luci_buildbucket_proto_task_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*GetBuildRequest); i {
 			case 0:
 				return &v.state
@@ -2392,7 +2392,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*SearchBuildsRequest); i {
 			case 0:
 				return &v.state
@@ -2404,7 +2404,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*SearchBuildsResponse); i {
 			case 0:
 				return &v.state
@@ -2416,7 +2416,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchRequest); i {
 			case 0:
 				return &v.state
@@ -2428,7 +2428,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchResponse); i {
 			case 0:
 				return &v.state
@@ -2440,7 +2440,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*UpdateBuildRequest); i {
 			case 0:
 				return &v.state
@@ -2452,7 +2452,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*ScheduleBuildRequest); i {
 			case 0:
 				return &v.state
@@ -2464,7 +2464,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*CancelBuildRequest); i {
 			case 0:
 				return &v.state
@@ -2476,7 +2476,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateBuildRequest); i {
 			case 0:
 				return &v.state
@@ -2488,7 +2488,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*SynthesizeBuildRequest); i {
 			case 0:
 				return &v.state
@@ -2500,7 +2500,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*BuildMask); i {
 			case 0:
 				return &v.state
@@ -2512,7 +2512,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*BuildPredicate); i {
 			case 0:
 				return &v.state
@@ -2524,7 +2524,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*BuildRange); i {
 			case 0:
 				return &v.state
@@ -2536,7 +2536,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*UpdateBuildTaskRequest); i {
 			case 0:
 				return &v.state
@@ -2548,7 +2548,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[14].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchRequest_Request); i {
 			case 0:
 				return &v.state
@@ -2560,7 +2560,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[15].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchResponse_Response); i {
 			case 0:
 				return &v.state
@@ -2572,7 +2572,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[17].Exporter = func(v any, i int) any {
 			switch v := v.(*ScheduleBuildRequest_Swarming); i {
 			case 0:
 				return &v.state
@@ -2585,13 +2585,13 @@ func file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_init() {
 			}
 		}
 	}
-	file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[14].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[14].OneofWrappers = []any{
 		(*BatchRequest_Request_GetBuild)(nil),
 		(*BatchRequest_Request_SearchBuilds)(nil),
 		(*BatchRequest_Request_ScheduleBuild)(nil),
 		(*BatchRequest_Request_CancelBuild)(nil),
 	}
-	file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[15].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_buildbucket_proto_builds_service_proto_msgTypes[15].OneofWrappers = []any{
 		(*BatchResponse_Response_GetBuild)(nil),
 		(*BatchResponse_Response_SearchBuilds)(nil),
 		(*BatchResponse_Response_ScheduleBuild)(nil),
@@ -2997,7 +2997,7 @@ func RegisterBuildsServer(s prpc.Registrar, srv BuildsServer) {
 	s.RegisterService(&_Builds_serviceDesc, srv)
 }
 
-func _Builds_GetBuild_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Builds_GetBuild_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetBuildRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -3009,13 +3009,13 @@ func _Builds_GetBuild_Handler(srv interface{}, ctx context.Context, dec func(int
 		Server:     srv,
 		FullMethod: "/buildbucket.v2.Builds/GetBuild",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BuildsServer).GetBuild(ctx, req.(*GetBuildRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Builds_SearchBuilds_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Builds_SearchBuilds_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(SearchBuildsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -3027,13 +3027,13 @@ func _Builds_SearchBuilds_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/buildbucket.v2.Builds/SearchBuilds",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BuildsServer).SearchBuilds(ctx, req.(*SearchBuildsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Builds_UpdateBuild_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Builds_UpdateBuild_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(UpdateBuildRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -3045,13 +3045,13 @@ func _Builds_UpdateBuild_Handler(srv interface{}, ctx context.Context, dec func(
 		Server:     srv,
 		FullMethod: "/buildbucket.v2.Builds/UpdateBuild",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BuildsServer).UpdateBuild(ctx, req.(*UpdateBuildRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Builds_ScheduleBuild_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Builds_ScheduleBuild_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ScheduleBuildRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -3063,13 +3063,13 @@ func _Builds_ScheduleBuild_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/buildbucket.v2.Builds/ScheduleBuild",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BuildsServer).ScheduleBuild(ctx, req.(*ScheduleBuildRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Builds_CancelBuild_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Builds_CancelBuild_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CancelBuildRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -3081,13 +3081,13 @@ func _Builds_CancelBuild_Handler(srv interface{}, ctx context.Context, dec func(
 		Server:     srv,
 		FullMethod: "/buildbucket.v2.Builds/CancelBuild",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BuildsServer).CancelBuild(ctx, req.(*CancelBuildRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Builds_Batch_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Builds_Batch_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BatchRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -3099,13 +3099,13 @@ func _Builds_Batch_Handler(srv interface{}, ctx context.Context, dec func(interf
 		Server:     srv,
 		FullMethod: "/buildbucket.v2.Builds/Batch",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BuildsServer).Batch(ctx, req.(*BatchRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Builds_CreateBuild_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Builds_CreateBuild_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CreateBuildRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -3117,13 +3117,13 @@ func _Builds_CreateBuild_Handler(srv interface{}, ctx context.Context, dec func(
 		Server:     srv,
 		FullMethod: "/buildbucket.v2.Builds/CreateBuild",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BuildsServer).CreateBuild(ctx, req.(*CreateBuildRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Builds_SynthesizeBuild_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Builds_SynthesizeBuild_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(SynthesizeBuildRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -3135,13 +3135,13 @@ func _Builds_SynthesizeBuild_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: "/buildbucket.v2.Builds/SynthesizeBuild",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BuildsServer).SynthesizeBuild(ctx, req.(*SynthesizeBuildRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Builds_UpdateBuildTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Builds_UpdateBuildTask_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(UpdateBuildTaskRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -3153,7 +3153,7 @@ func _Builds_UpdateBuildTask_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: "/buildbucket.v2.Builds/UpdateBuildTask",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BuildsServer).UpdateBuildTask(ctx, req.(*UpdateBuildTaskRequest))
 	}
 	return interceptor(ctx, in, info, handler)

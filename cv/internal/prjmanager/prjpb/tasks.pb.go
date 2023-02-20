@@ -294,7 +294,7 @@ func file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_tasks_proto_rawDescG
 }
 
 var file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_tasks_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_tasks_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_tasks_proto_goTypes = []any{
 	(*ManageProjectTask)(nil),     // 0: cv.internal.prjmanager.prjpb.ManageProjectTask
 	(*KickManageProjectTask)(nil), // 1: cv.internal.prjmanager.prjpb.KickManageProjectTask
 	(*PurgeCLTask)(nil),           // 2: cv.internal.prjmanager.prjpb.PurgeCLTask
@@ -321,7 +321,7 @@ func file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_tasks_proto_init() {
 	}
 	file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_storage_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_tasks_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_tasks_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ManageProjectTask); i {
 			case 0:
 				return &v.state
@@ -333,7 +333,7 @@ func file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_tasks_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_tasks_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_tasks_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*KickManageProjectTask); i {
 			case 0:
 				return &v.state
@@ -345,7 +345,7 @@ func file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_tasks_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_tasks_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_tasks_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*PurgeCLTask); i {
 			case 0:
 				return &v.state

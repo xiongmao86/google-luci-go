@@ -402,7 +402,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_fronten
 }
 
 var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_frontend_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
-var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_frontend_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_frontend_proto_goTypes = []any{
 	(*GatherProjectEnvironmentRequest)(nil),         // 0: monorail.v3.GatherProjectEnvironmentRequest
 	(*GatherProjectEnvironmentResponse)(nil),        // 1: monorail.v3.GatherProjectEnvironmentResponse
 	(*GatherProjectMembershipsForUserRequest)(nil),  // 2: monorail.v3.GatherProjectMembershipsForUserRequest
@@ -447,7 +447,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_fronten
 	}
 	file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_frontend_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_frontend_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*GatherProjectEnvironmentRequest); i {
 			case 0:
 				return &v.state
@@ -459,7 +459,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_fronten
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_frontend_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_frontend_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*GatherProjectEnvironmentResponse); i {
 			case 0:
 				return &v.state
@@ -471,7 +471,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_fronten
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_frontend_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_frontend_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*GatherProjectMembershipsForUserRequest); i {
 			case 0:
 				return &v.state
@@ -483,7 +483,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_fronten
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_frontend_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_frontend_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*GatherProjectMembershipsForUserResponse); i {
 			case 0:
 				return &v.state
@@ -630,7 +630,7 @@ func RegisterFrontendServer(s prpc.Registrar, srv FrontendServer) {
 	s.RegisterService(&_Frontend_serviceDesc, srv)
 }
 
-func _Frontend_GatherProjectEnvironment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Frontend_GatherProjectEnvironment_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GatherProjectEnvironmentRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -642,13 +642,13 @@ func _Frontend_GatherProjectEnvironment_Handler(srv interface{}, ctx context.Con
 		Server:     srv,
 		FullMethod: "/monorail.v3.Frontend/GatherProjectEnvironment",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(FrontendServer).GatherProjectEnvironment(ctx, req.(*GatherProjectEnvironmentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Frontend_GatherProjectMembershipsForUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Frontend_GatherProjectMembershipsForUser_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GatherProjectMembershipsForUserRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -660,7 +660,7 @@ func _Frontend_GatherProjectMembershipsForUser_Handler(srv interface{}, ctx cont
 		Server:     srv,
 		FullMethod: "/monorail.v3.Frontend/GatherProjectMembershipsForUser",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(FrontendServer).GatherProjectMembershipsForUser(ctx, req.(*GatherProjectMembershipsForUserRequest))
 	}
 	return interceptor(ctx, in, info, handler)

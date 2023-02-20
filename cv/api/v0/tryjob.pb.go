@@ -450,7 +450,7 @@ func file_go_chromium_org_luci_cv_api_v0_tryjob_proto_rawDescGZIP() []byte {
 
 var file_go_chromium_org_luci_cv_api_v0_tryjob_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_go_chromium_org_luci_cv_api_v0_tryjob_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_go_chromium_org_luci_cv_api_v0_tryjob_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cv_api_v0_tryjob_proto_goTypes = []any{
 	(Tryjob_Status)(0),                // 0: cv.v0.Tryjob.Status
 	(Tryjob_Result_Status)(0),         // 1: cv.v0.Tryjob.Result.Status
 	(*Tryjob)(nil),                    // 2: cv.v0.Tryjob
@@ -475,7 +475,7 @@ func file_go_chromium_org_luci_cv_api_v0_tryjob_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cv_api_v0_tryjob_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_v0_tryjob_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Tryjob); i {
 			case 0:
 				return &v.state
@@ -487,7 +487,7 @@ func file_go_chromium_org_luci_cv_api_v0_tryjob_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_v0_tryjob_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_v0_tryjob_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Tryjob_Result); i {
 			case 0:
 				return &v.state
@@ -499,7 +499,7 @@ func file_go_chromium_org_luci_cv_api_v0_tryjob_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_v0_tryjob_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_v0_tryjob_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Tryjob_Result_Buildbucket); i {
 			case 0:
 				return &v.state
@@ -512,7 +512,7 @@ func file_go_chromium_org_luci_cv_api_v0_tryjob_proto_init() {
 			}
 		}
 	}
-	file_go_chromium_org_luci_cv_api_v0_tryjob_proto_msgTypes[1].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_cv_api_v0_tryjob_proto_msgTypes[1].OneofWrappers = []any{
 		(*Tryjob_Result_Buildbucket_)(nil),
 	}
 	type x struct{}

@@ -356,7 +356,7 @@ func file_go_chromium_org_luci_analysis_proto_bq_test_variant_row_proto_rawDescG
 }
 
 var file_go_chromium_org_luci_analysis_proto_bq_test_variant_row_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_analysis_proto_bq_test_variant_row_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_proto_bq_test_variant_row_proto_goTypes = []any{
 	(*Verdict)(nil),                             // 0: luci.analysis.bq.Verdict
 	(*TestVariantRow)(nil),                      // 1: luci.analysis.bq.TestVariantRow
 	(*timestamppb.Timestamp)(nil),               // 2: google.protobuf.Timestamp
@@ -387,7 +387,7 @@ func file_go_chromium_org_luci_analysis_proto_bq_test_variant_row_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_proto_bq_test_variant_row_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_bq_test_variant_row_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Verdict); i {
 			case 0:
 				return &v.state
@@ -399,7 +399,7 @@ func file_go_chromium_org_luci_analysis_proto_bq_test_variant_row_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_bq_test_variant_row_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_bq_test_variant_row_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*TestVariantRow); i {
 			case 0:
 				return &v.state

@@ -94,7 +94,7 @@ func RegisterMailerServer(s grpc.ServiceRegistrar, srv MailerServer) {
 	s.RegisterService(&Mailer_ServiceDesc, srv)
 }
 
-func _Mailer_SendMail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Mailer_SendMail_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(SendMailRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -106,7 +106,7 @@ func _Mailer_SendMail_Handler(srv interface{}, ctx context.Context, dec func(int
 		Server:     srv,
 		FullMethod: "/luci.mailer.v1.Mailer/SendMail",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(MailerServer).SendMail(ctx, req.(*SendMailRequest))
 	}
 	return interceptor(ctx, in, info, handler)

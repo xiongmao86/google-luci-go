@@ -399,7 +399,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_rawDescGZIP() [
 }
 
 var file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
-var file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_goTypes = []any{
 	(*GenerateInitDataRequest)(nil),  // 0: luci.analysis.v1.GenerateInitDataRequest
 	(*GenerateInitDataResponse)(nil), // 1: luci.analysis.v1.GenerateInitDataResponse
 	(*InitData)(nil),                 // 2: luci.analysis.v1.InitData
@@ -427,7 +427,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*GenerateInitDataRequest); i {
 			case 0:
 				return &v.state
@@ -439,7 +439,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*GenerateInitDataResponse); i {
 			case 0:
 				return &v.state
@@ -451,7 +451,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*InitData); i {
 			case 0:
 				return &v.state
@@ -463,7 +463,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*Hostnames); i {
 			case 0:
 				return &v.state
@@ -475,7 +475,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*User); i {
 			case 0:
 				return &v.state
@@ -487,7 +487,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_init_data_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*AuthUrls); i {
 			case 0:
 				return &v.state
@@ -589,7 +589,7 @@ func RegisterInitDataGeneratorServer(s prpc.Registrar, srv InitDataGeneratorServ
 	s.RegisterService(&_InitDataGenerator_serviceDesc, srv)
 }
 
-func _InitDataGenerator_GenerateInitData_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _InitDataGenerator_GenerateInitData_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GenerateInitDataRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -601,7 +601,7 @@ func _InitDataGenerator_GenerateInitData_Handler(srv interface{}, ctx context.Co
 		Server:     srv,
 		FullMethod: "/luci.analysis.v1.InitDataGenerator/GenerateInitData",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(InitDataGeneratorServer).GenerateInitData(ctx, req.(*GenerateInitDataRequest))
 	}
 	return interceptor(ctx, in, info, handler)

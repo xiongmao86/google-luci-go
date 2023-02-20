@@ -892,7 +892,7 @@ func file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_rawD
 }
 
 var file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
-var file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_goTypes = []any{
 	(*CancelSwarmingTask)(nil),         // 0: taskdefs.CancelSwarmingTask
 	(*CancelSwarmingTaskGo)(nil),       // 1: taskdefs.CancelSwarmingTaskGo
 	(*CreateSwarmingTask)(nil),         // 2: taskdefs.CreateSwarmingTask
@@ -924,7 +924,7 @@ func file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_init
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*CancelSwarmingTask); i {
 			case 0:
 				return &v.state
@@ -936,7 +936,7 @@ func file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_init
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*CancelSwarmingTaskGo); i {
 			case 0:
 				return &v.state
@@ -948,7 +948,7 @@ func file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_init
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateSwarmingTask); i {
 			case 0:
 				return &v.state
@@ -960,7 +960,7 @@ func file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_init
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateSwarmingBuildTask); i {
 			case 0:
 				return &v.state
@@ -972,7 +972,7 @@ func file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_init
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateBackendBuildTask); i {
 			case 0:
 				return &v.state
@@ -984,7 +984,7 @@ func file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_init
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*SyncSwarmingBuildTask); i {
 			case 0:
 				return &v.state
@@ -996,7 +996,7 @@ func file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_init
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*ExportBigQuery); i {
 			case 0:
 				return &v.state
@@ -1008,7 +1008,7 @@ func file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_init
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*ExportBigQueryGo); i {
 			case 0:
 				return &v.state
@@ -1020,7 +1020,7 @@ func file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_init
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*FinalizeResultDB); i {
 			case 0:
 				return &v.state
@@ -1032,7 +1032,7 @@ func file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_init
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*FinalizeResultDBGo); i {
 			case 0:
 				return &v.state
@@ -1044,7 +1044,7 @@ func file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_init
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*NotifyPubSub); i {
 			case 0:
 				return &v.state
@@ -1056,7 +1056,7 @@ func file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_init
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*NotifyPubSubGo); i {
 			case 0:
 				return &v.state
@@ -1068,7 +1068,7 @@ func file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_init
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*CancelBuildTask); i {
 			case 0:
 				return &v.state
@@ -1080,7 +1080,7 @@ func file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_init
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_appengine_tasks_defs_tasks_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*NotifyPubSubGoProxy); i {
 			case 0:
 				return &v.state

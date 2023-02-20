@@ -207,7 +207,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_test_metadata_proto_rawDescGZIP
 }
 
 var file_go_chromium_org_luci_resultdb_proto_v1_test_metadata_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_resultdb_proto_v1_test_metadata_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_resultdb_proto_v1_test_metadata_proto_goTypes = []any{
 	(*TestMetadata)(nil), // 0: luci.resultdb.v1.TestMetadata
 	(*TestLocation)(nil), // 1: luci.resultdb.v1.TestLocation
 }
@@ -226,7 +226,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_test_metadata_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_resultdb_proto_v1_test_metadata_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_test_metadata_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*TestMetadata); i {
 			case 0:
 				return &v.state
@@ -238,7 +238,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_test_metadata_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_test_metadata_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_test_metadata_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*TestLocation); i {
 			case 0:
 				return &v.state

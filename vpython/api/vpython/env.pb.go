@@ -225,7 +225,7 @@ func file_go_chromium_org_luci_vpython_api_vpython_env_proto_rawDescGZIP() []byt
 }
 
 var file_go_chromium_org_luci_vpython_api_vpython_env_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_vpython_api_vpython_env_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_vpython_api_vpython_env_proto_goTypes = []any{
 	(*Environment)(nil), // 0: vpython.Environment
 	(*Runtime)(nil),     // 1: vpython.Runtime
 	(*Spec)(nil),        // 2: vpython.Spec
@@ -250,7 +250,7 @@ func file_go_chromium_org_luci_vpython_api_vpython_env_proto_init() {
 	file_go_chromium_org_luci_vpython_api_vpython_pep425_proto_init()
 	file_go_chromium_org_luci_vpython_api_vpython_spec_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_vpython_api_vpython_env_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_vpython_api_vpython_env_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Environment); i {
 			case 0:
 				return &v.state
@@ -262,7 +262,7 @@ func file_go_chromium_org_luci_vpython_api_vpython_env_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_vpython_api_vpython_env_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_vpython_api_vpython_env_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Runtime); i {
 			case 0:
 				return &v.state

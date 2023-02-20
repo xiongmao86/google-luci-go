@@ -576,7 +576,7 @@ func file_go_chromium_org_luci_common_proto_srcman_manifest_proto_rawDescGZIP() 
 }
 
 var file_go_chromium_org_luci_common_proto_srcman_manifest_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
-var file_go_chromium_org_luci_common_proto_srcman_manifest_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_common_proto_srcman_manifest_proto_goTypes = []any{
 	(*Manifest)(nil),             // 0: srcman.Manifest
 	(*ManifestLink)(nil),         // 1: srcman.ManifestLink
 	(*Manifest_GitCheckout)(nil), // 2: srcman.Manifest.GitCheckout
@@ -604,7 +604,7 @@ func file_go_chromium_org_luci_common_proto_srcman_manifest_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_common_proto_srcman_manifest_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_srcman_manifest_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Manifest); i {
 			case 0:
 				return &v.state
@@ -616,7 +616,7 @@ func file_go_chromium_org_luci_common_proto_srcman_manifest_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_srcman_manifest_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_srcman_manifest_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*ManifestLink); i {
 			case 0:
 				return &v.state
@@ -628,7 +628,7 @@ func file_go_chromium_org_luci_common_proto_srcman_manifest_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_srcman_manifest_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_srcman_manifest_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Manifest_GitCheckout); i {
 			case 0:
 				return &v.state
@@ -640,7 +640,7 @@ func file_go_chromium_org_luci_common_proto_srcman_manifest_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_srcman_manifest_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_srcman_manifest_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*Manifest_CIPDPackage); i {
 			case 0:
 				return &v.state
@@ -652,7 +652,7 @@ func file_go_chromium_org_luci_common_proto_srcman_manifest_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_srcman_manifest_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_srcman_manifest_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*Manifest_Directory); i {
 			case 0:
 				return &v.state

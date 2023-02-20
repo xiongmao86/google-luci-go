@@ -194,7 +194,7 @@ func file_go_chromium_org_luci_swarming_proto_config_realms_proto_rawDescGZIP() 
 }
 
 var file_go_chromium_org_luci_swarming_proto_config_realms_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_go_chromium_org_luci_swarming_proto_config_realms_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_swarming_proto_config_realms_proto_goTypes = []any{
 	(RealmPermission)(0), // 0: swarming.config.RealmPermission
 }
 var file_go_chromium_org_luci_swarming_proto_config_realms_proto_depIdxs = []int32{

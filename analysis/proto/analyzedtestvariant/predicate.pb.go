@@ -153,7 +153,7 @@ func file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_predicate_prot
 }
 
 var file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_predicate_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_predicate_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_predicate_proto_goTypes = []any{
 	(*Predicate)(nil),           // 0: luci.analysis.analyzedtestvariant.Predicate
 	(*v1.VariantPredicate)(nil), // 1: luci.analysis.v1.VariantPredicate
 	(Status)(0),                 // 2: luci.analysis.analyzedtestvariant.Status
@@ -175,7 +175,7 @@ func file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_predicate_prot
 	}
 	file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_analyzed_test_variant_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_predicate_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_analyzedtestvariant_predicate_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Predicate); i {
 			case 0:
 				return &v.state

@@ -892,7 +892,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlist
 }
 
 var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
-var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_goTypes = []any{
 	(*CreateHotlistRequest)(nil),          // 0: monorail.v3.CreateHotlistRequest
 	(*GetHotlistRequest)(nil),             // 1: monorail.v3.GetHotlistRequest
 	(*UpdateHotlistRequest)(nil),          // 2: monorail.v3.UpdateHotlistRequest
@@ -951,7 +951,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlist
 	}
 	file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_feature_objects_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateHotlistRequest); i {
 			case 0:
 				return &v.state
@@ -963,7 +963,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlist
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*GetHotlistRequest); i {
 			case 0:
 				return &v.state
@@ -975,7 +975,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlist
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*UpdateHotlistRequest); i {
 			case 0:
 				return &v.state
@@ -987,7 +987,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlist
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*ListHotlistItemsRequest); i {
 			case 0:
 				return &v.state
@@ -999,7 +999,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlist
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*ListHotlistItemsResponse); i {
 			case 0:
 				return &v.state
@@ -1011,7 +1011,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlist
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*RerankHotlistItemsRequest); i {
 			case 0:
 				return &v.state
@@ -1023,7 +1023,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlist
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*AddHotlistItemsRequest); i {
 			case 0:
 				return &v.state
@@ -1035,7 +1035,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlist
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*RemoveHotlistItemsRequest); i {
 			case 0:
 				return &v.state
@@ -1047,7 +1047,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlist
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*RemoveHotlistEditorsRequest); i {
 			case 0:
 				return &v.state
@@ -1059,7 +1059,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlist
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*GatherHotlistsForUserRequest); i {
 			case 0:
 				return &v.state
@@ -1071,7 +1071,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlist
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_hotlists_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*GatherHotlistsForUserResponse); i {
 			case 0:
 				return &v.state
@@ -1530,7 +1530,7 @@ func RegisterHotlistsServer(s prpc.Registrar, srv HotlistsServer) {
 	s.RegisterService(&_Hotlists_serviceDesc, srv)
 }
 
-func _Hotlists_CreateHotlist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Hotlists_CreateHotlist_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CreateHotlistRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1542,13 +1542,13 @@ func _Hotlists_CreateHotlist_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: "/monorail.v3.Hotlists/CreateHotlist",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(HotlistsServer).CreateHotlist(ctx, req.(*CreateHotlistRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Hotlists_GetHotlist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Hotlists_GetHotlist_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetHotlistRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1560,13 +1560,13 @@ func _Hotlists_GetHotlist_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/monorail.v3.Hotlists/GetHotlist",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(HotlistsServer).GetHotlist(ctx, req.(*GetHotlistRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Hotlists_UpdateHotlist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Hotlists_UpdateHotlist_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(UpdateHotlistRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1578,13 +1578,13 @@ func _Hotlists_UpdateHotlist_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: "/monorail.v3.Hotlists/UpdateHotlist",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(HotlistsServer).UpdateHotlist(ctx, req.(*UpdateHotlistRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Hotlists_DeleteHotlist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Hotlists_DeleteHotlist_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetHotlistRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1596,13 +1596,13 @@ func _Hotlists_DeleteHotlist_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: "/monorail.v3.Hotlists/DeleteHotlist",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(HotlistsServer).DeleteHotlist(ctx, req.(*GetHotlistRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Hotlists_ListHotlistItems_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Hotlists_ListHotlistItems_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListHotlistItemsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1614,13 +1614,13 @@ func _Hotlists_ListHotlistItems_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/monorail.v3.Hotlists/ListHotlistItems",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(HotlistsServer).ListHotlistItems(ctx, req.(*ListHotlistItemsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Hotlists_RerankHotlistItems_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Hotlists_RerankHotlistItems_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(RerankHotlistItemsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1632,13 +1632,13 @@ func _Hotlists_RerankHotlistItems_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/monorail.v3.Hotlists/RerankHotlistItems",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(HotlistsServer).RerankHotlistItems(ctx, req.(*RerankHotlistItemsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Hotlists_AddHotlistItems_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Hotlists_AddHotlistItems_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(AddHotlistItemsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1650,13 +1650,13 @@ func _Hotlists_AddHotlistItems_Handler(srv interface{}, ctx context.Context, dec
 		Server:     srv,
 		FullMethod: "/monorail.v3.Hotlists/AddHotlistItems",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(HotlistsServer).AddHotlistItems(ctx, req.(*AddHotlistItemsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Hotlists_RemoveHotlistItems_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Hotlists_RemoveHotlistItems_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(RemoveHotlistItemsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1668,13 +1668,13 @@ func _Hotlists_RemoveHotlistItems_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/monorail.v3.Hotlists/RemoveHotlistItems",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(HotlistsServer).RemoveHotlistItems(ctx, req.(*RemoveHotlistItemsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Hotlists_RemoveHotlistEditors_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Hotlists_RemoveHotlistEditors_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(RemoveHotlistEditorsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1686,13 +1686,13 @@ func _Hotlists_RemoveHotlistEditors_Handler(srv interface{}, ctx context.Context
 		Server:     srv,
 		FullMethod: "/monorail.v3.Hotlists/RemoveHotlistEditors",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(HotlistsServer).RemoveHotlistEditors(ctx, req.(*RemoveHotlistEditorsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Hotlists_GatherHotlistsForUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Hotlists_GatherHotlistsForUser_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GatherHotlistsForUserRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1704,7 +1704,7 @@ func _Hotlists_GatherHotlistsForUser_Handler(srv interface{}, ctx context.Contex
 		Server:     srv,
 		FullMethod: "/monorail.v3.Hotlists/GatherHotlistsForUser",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(HotlistsServer).GatherHotlistsForUser(ctx, req.(*GatherHotlistsForUserRequest))
 	}
 	return interceptor(ctx, in, info, handler)

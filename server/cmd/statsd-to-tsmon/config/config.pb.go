@@ -422,7 +422,7 @@ func file_go_chromium_org_luci_server_cmd_statsd_to_tsmon_config_config_proto_ra
 
 var file_go_chromium_org_luci_server_cmd_statsd_to_tsmon_config_config_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_go_chromium_org_luci_server_cmd_statsd_to_tsmon_config_config_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
-var file_go_chromium_org_luci_server_cmd_statsd_to_tsmon_config_config_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_server_cmd_statsd_to_tsmon_config_config_proto_goTypes = []any{
 	(Kind)(0),      // 0: statsd_to_tsmon.config.Kind
 	(Unit)(0),      // 1: statsd_to_tsmon.config.Unit
 	(*Config)(nil), // 2: statsd_to_tsmon.config.Config
@@ -449,7 +449,7 @@ func file_go_chromium_org_luci_server_cmd_statsd_to_tsmon_config_config_proto_in
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_server_cmd_statsd_to_tsmon_config_config_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_cmd_statsd_to_tsmon_config_config_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Config); i {
 			case 0:
 				return &v.state
@@ -461,7 +461,7 @@ func file_go_chromium_org_luci_server_cmd_statsd_to_tsmon_config_config_proto_in
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_cmd_statsd_to_tsmon_config_config_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_cmd_statsd_to_tsmon_config_config_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Metric); i {
 			case 0:
 				return &v.state
@@ -473,7 +473,7 @@ func file_go_chromium_org_luci_server_cmd_statsd_to_tsmon_config_config_proto_in
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_cmd_statsd_to_tsmon_config_config_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_cmd_statsd_to_tsmon_config_config_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Rule); i {
 			case 0:
 				return &v.state

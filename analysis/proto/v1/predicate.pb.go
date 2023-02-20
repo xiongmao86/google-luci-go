@@ -280,7 +280,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_predicate_proto_rawDescGZIP() [
 }
 
 var file_go_chromium_org_luci_analysis_proto_v1_predicate_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_analysis_proto_v1_predicate_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_proto_v1_predicate_proto_goTypes = []any{
 	(*VariantPredicate)(nil),     // 0: luci.analysis.v1.VariantPredicate
 	(*TestVerdictPredicate)(nil), // 1: luci.analysis.v1.TestVerdictPredicate
 	(*Variant)(nil),              // 2: luci.analysis.v1.Variant
@@ -307,7 +307,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_predicate_proto_init() {
 	}
 	file_go_chromium_org_luci_analysis_proto_v1_common_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_proto_v1_predicate_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_predicate_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*VariantPredicate); i {
 			case 0:
 				return &v.state
@@ -319,7 +319,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_predicate_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_predicate_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_predicate_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*TestVerdictPredicate); i {
 			case 0:
 				return &v.state
@@ -332,7 +332,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_predicate_proto_init() {
 			}
 		}
 	}
-	file_go_chromium_org_luci_analysis_proto_v1_predicate_proto_msgTypes[0].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_analysis_proto_v1_predicate_proto_msgTypes[0].OneofWrappers = []any{
 		(*VariantPredicate_Equals)(nil),
 		(*VariantPredicate_Contains)(nil),
 		(*VariantPredicate_HashEquals)(nil),

@@ -743,7 +743,7 @@ func file_go_chromium_org_luci_auth_service_api_configspb_config_proto_rawDescGZ
 }
 
 var file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
-var file_go_chromium_org_luci_auth_service_api_configspb_config_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_auth_service_api_configspb_config_proto_goTypes = []any{
 	(*GroupImporterConfig)(nil),                    // 0: auth.configs.GroupImporterConfig
 	(*IPAllowlistConfig)(nil),                      // 1: auth.configs.IPAllowlistConfig
 	(*OAuthConfig)(nil),                            // 2: auth.configs.OAuthConfig
@@ -772,7 +772,7 @@ func file_go_chromium_org_luci_auth_service_api_configspb_config_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*GroupImporterConfig); i {
 			case 0:
 				return &v.state
@@ -784,7 +784,7 @@ func file_go_chromium_org_luci_auth_service_api_configspb_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*IPAllowlistConfig); i {
 			case 0:
 				return &v.state
@@ -796,7 +796,7 @@ func file_go_chromium_org_luci_auth_service_api_configspb_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*OAuthConfig); i {
 			case 0:
 				return &v.state
@@ -808,7 +808,7 @@ func file_go_chromium_org_luci_auth_service_api_configspb_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*GroupImporterConfig_TarballEntry); i {
 			case 0:
 				return &v.state
@@ -820,7 +820,7 @@ func file_go_chromium_org_luci_auth_service_api_configspb_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*GroupImporterConfig_TarballUploadEntry); i {
 			case 0:
 				return &v.state
@@ -832,7 +832,7 @@ func file_go_chromium_org_luci_auth_service_api_configspb_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*GroupImporterConfig_PlainlistEntry); i {
 			case 0:
 				return &v.state
@@ -844,7 +844,7 @@ func file_go_chromium_org_luci_auth_service_api_configspb_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*IPAllowlistConfig_IPAllowlist); i {
 			case 0:
 				return &v.state
@@ -856,7 +856,7 @@ func file_go_chromium_org_luci_auth_service_api_configspb_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_auth_service_api_configspb_config_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*IPAllowlistConfig_Assignment); i {
 			case 0:
 				return &v.state

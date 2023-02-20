@@ -87,7 +87,7 @@ func RegisterAdminServer(s grpc.ServiceRegistrar, srv AdminServer) {
 	s.RegisterService(&Admin_ServiceDesc, srv)
 }
 
-func _Admin_ExportTestVariants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_ExportTestVariants_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ExportTestVariantsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -99,7 +99,7 @@ func _Admin_ExportTestVariants_Handler(srv interface{}, ctx context.Context, dec
 		Server:     srv,
 		FullMethod: "/luci.analysis.internal.admin.Admin/ExportTestVariants",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).ExportTestVariants(ctx, req.(*ExportTestVariantsRequest))
 	}
 	return interceptor(ctx, in, info, handler)

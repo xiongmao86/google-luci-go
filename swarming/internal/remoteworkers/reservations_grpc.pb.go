@@ -108,7 +108,7 @@ func RegisterReservationsServer(s grpc.ServiceRegistrar, srv ReservationsServer)
 	s.RegisterService(&Reservations_ServiceDesc, srv)
 }
 
-func _Reservations_CreateReservation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Reservations_CreateReservation_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CreateReservationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -120,13 +120,13 @@ func _Reservations_CreateReservation_Handler(srv interface{}, ctx context.Contex
 		Server:     srv,
 		FullMethod: "/google.devtools.remoteworkers.v1test2.Reservations/CreateReservation",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ReservationsServer).CreateReservation(ctx, req.(*CreateReservationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Reservations_GetReservation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Reservations_GetReservation_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetReservationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -138,13 +138,13 @@ func _Reservations_GetReservation_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/google.devtools.remoteworkers.v1test2.Reservations/GetReservation",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ReservationsServer).GetReservation(ctx, req.(*GetReservationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Reservations_CancelReservation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Reservations_CancelReservation_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CancelReservationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -156,7 +156,7 @@ func _Reservations_CancelReservation_Handler(srv interface{}, ctx context.Contex
 		Server:     srv,
 		FullMethod: "/google.devtools.remoteworkers.v1test2.Reservations/CancelReservation",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ReservationsServer).CancelReservation(ctx, req.(*CancelReservationRequest))
 	}
 	return interceptor(ctx, in, info, handler)

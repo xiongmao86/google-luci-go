@@ -6070,7 +6070,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_rawDescGZIP(
 
 var file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
 var file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes = make([]protoimpl.MessageInfo, 57)
-var file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_goTypes = []any{
 	(StateQuery)(0),      // 0: swarming.v2.StateQuery
 	(SortQuery)(0),       // 1: swarming.v2.SortQuery
 	(ContainmentType)(0), // 2: swarming.v2.ContainmentType
@@ -6287,7 +6287,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*StringPair); i {
 			case 0:
 				return &v.state
@@ -6299,7 +6299,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*StringListPair); i {
 			case 0:
 				return &v.state
@@ -6311,7 +6311,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*ServerDetails); i {
 			case 0:
 				return &v.state
@@ -6323,7 +6323,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*BootstrapToken); i {
 			case 0:
 				return &v.state
@@ -6335,7 +6335,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*ClientPermissions); i {
 			case 0:
 				return &v.state
@@ -6347,7 +6347,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*FileContent); i {
 			case 0:
 				return &v.state
@@ -6359,7 +6359,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*Digest); i {
 			case 0:
 				return &v.state
@@ -6371,7 +6371,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*CASReference); i {
 			case 0:
 				return &v.state
@@ -6383,7 +6383,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*CipdPackage); i {
 			case 0:
 				return &v.state
@@ -6395,7 +6395,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*CipdInput); i {
 			case 0:
 				return &v.state
@@ -6407,7 +6407,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*CipdPins); i {
 			case 0:
 				return &v.state
@@ -6419,7 +6419,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*CacheEntry); i {
 			case 0:
 				return &v.state
@@ -6431,7 +6431,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*Containment); i {
 			case 0:
 				return &v.state
@@ -6443,7 +6443,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskProperties); i {
 			case 0:
 				return &v.state
@@ -6455,7 +6455,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[14].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskSlice); i {
 			case 0:
 				return &v.state
@@ -6467,7 +6467,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[15].Exporter = func(v any, i int) any {
 			switch v := v.(*ResultDBCfg); i {
 			case 0:
 				return &v.state
@@ -6479,7 +6479,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[16].Exporter = func(v any, i int) any {
 			switch v := v.(*NewTaskRequest); i {
 			case 0:
 				return &v.state
@@ -6491,7 +6491,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[17].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskRequestResponse); i {
 			case 0:
 				return &v.state
@@ -6503,7 +6503,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[18].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskCancelRequest); i {
 			case 0:
 				return &v.state
@@ -6515,7 +6515,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[19].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[19].Exporter = func(v any, i int) any {
 			switch v := v.(*TasksCancelRequest); i {
 			case 0:
 				return &v.state
@@ -6527,7 +6527,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[20].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[20].Exporter = func(v any, i int) any {
 			switch v := v.(*OperationStats); i {
 			case 0:
 				return &v.state
@@ -6539,7 +6539,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[21].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[21].Exporter = func(v any, i int) any {
 			switch v := v.(*CASOperationStats); i {
 			case 0:
 				return &v.state
@@ -6551,7 +6551,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[22].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[22].Exporter = func(v any, i int) any {
 			switch v := v.(*PerformanceStats); i {
 			case 0:
 				return &v.state
@@ -6563,7 +6563,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[23].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[23].Exporter = func(v any, i int) any {
 			switch v := v.(*CancelResponse); i {
 			case 0:
 				return &v.state
@@ -6575,7 +6575,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[24].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[24].Exporter = func(v any, i int) any {
 			switch v := v.(*TasksCancelResponse); i {
 			case 0:
 				return &v.state
@@ -6587,7 +6587,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[25].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[25].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskOutputResponse); i {
 			case 0:
 				return &v.state
@@ -6599,7 +6599,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[26].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[26].Exporter = func(v any, i int) any {
 			switch v := v.(*ResultDBInfo); i {
 			case 0:
 				return &v.state
@@ -6611,7 +6611,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[27].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[27].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskResultResponse); i {
 			case 0:
 				return &v.state
@@ -6623,7 +6623,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[28].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[28].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskStates); i {
 			case 0:
 				return &v.state
@@ -6635,7 +6635,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[29].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[29].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskListResponse); i {
 			case 0:
 				return &v.state
@@ -6647,7 +6647,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[30].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[30].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskRequestsResponse); i {
 			case 0:
 				return &v.state
@@ -6659,7 +6659,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[31].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[31].Exporter = func(v any, i int) any {
 			switch v := v.(*TasksCount); i {
 			case 0:
 				return &v.state
@@ -6671,7 +6671,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[32].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[32].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskRequestMetadataResponse); i {
 			case 0:
 				return &v.state
@@ -6683,7 +6683,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[33].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[33].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskQueue); i {
 			case 0:
 				return &v.state
@@ -6695,7 +6695,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[34].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[34].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskQueueList); i {
 			case 0:
 				return &v.state
@@ -6707,7 +6707,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[35].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[35].Exporter = func(v any, i int) any {
 			switch v := v.(*BotInfo); i {
 			case 0:
 				return &v.state
@@ -6719,7 +6719,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[36].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[36].Exporter = func(v any, i int) any {
 			switch v := v.(*BotInfoListResponse); i {
 			case 0:
 				return &v.state
@@ -6731,7 +6731,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[37].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[37].Exporter = func(v any, i int) any {
 			switch v := v.(*BotsCount); i {
 			case 0:
 				return &v.state
@@ -6743,7 +6743,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[38].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[38].Exporter = func(v any, i int) any {
 			switch v := v.(*BotsDimensions); i {
 			case 0:
 				return &v.state
@@ -6755,7 +6755,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[39].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[39].Exporter = func(v any, i int) any {
 			switch v := v.(*BotEventResponse); i {
 			case 0:
 				return &v.state
@@ -6767,7 +6767,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[40].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[40].Exporter = func(v any, i int) any {
 			switch v := v.(*BotEventsResponse); i {
 			case 0:
 				return &v.state
@@ -6779,7 +6779,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[41].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[41].Exporter = func(v any, i int) any {
 			switch v := v.(*DeleteResponse); i {
 			case 0:
 				return &v.state
@@ -6791,7 +6791,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[42].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[42].Exporter = func(v any, i int) any {
 			switch v := v.(*TerminateResponse); i {
 			case 0:
 				return &v.state
@@ -6803,7 +6803,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[43].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[43].Exporter = func(v any, i int) any {
 			switch v := v.(*BotRequest); i {
 			case 0:
 				return &v.state
@@ -6815,7 +6815,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[44].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[44].Exporter = func(v any, i int) any {
 			switch v := v.(*BotEventsRequest); i {
 			case 0:
 				return &v.state
@@ -6827,7 +6827,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[45].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[45].Exporter = func(v any, i int) any {
 			switch v := v.(*BotTasksRequest); i {
 			case 0:
 				return &v.state
@@ -6839,7 +6839,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[46].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[46].Exporter = func(v any, i int) any {
 			switch v := v.(*BotsRequest); i {
 			case 0:
 				return &v.state
@@ -6851,7 +6851,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[47].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[47].Exporter = func(v any, i int) any {
 			switch v := v.(*BotsCountRequest); i {
 			case 0:
 				return &v.state
@@ -6863,7 +6863,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[48].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[48].Exporter = func(v any, i int) any {
 			switch v := v.(*BotsDimensionsRequest); i {
 			case 0:
 				return &v.state
@@ -6875,7 +6875,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[49].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[49].Exporter = func(v any, i int) any {
 			switch v := v.(*PermissionsRequest); i {
 			case 0:
 				return &v.state
@@ -6887,7 +6887,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[50].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[50].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskStatesRequest); i {
 			case 0:
 				return &v.state
@@ -6899,7 +6899,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[51].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[51].Exporter = func(v any, i int) any {
 			switch v := v.(*TasksRequest); i {
 			case 0:
 				return &v.state
@@ -6911,7 +6911,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[52].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[52].Exporter = func(v any, i int) any {
 			switch v := v.(*TasksCountRequest); i {
 			case 0:
 				return &v.state
@@ -6923,7 +6923,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[53].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[53].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskIdRequest); i {
 			case 0:
 				return &v.state
@@ -6935,7 +6935,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[54].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[54].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskIdWithOffsetRequest); i {
 			case 0:
 				return &v.state
@@ -6947,7 +6947,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[55].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[55].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskIdWithPerfRequest); i {
 			case 0:
 				return &v.state
@@ -6959,7 +6959,7 @@ func file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[56].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_api_v2_swarming_proto_msgTypes[56].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskQueuesRequest); i {
 			case 0:
 				return &v.state

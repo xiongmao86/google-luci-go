@@ -764,7 +764,7 @@ func file_go_chromium_org_luci_analysis_proto_bq_clustered_failure_row_proto_raw
 }
 
 var file_go_chromium_org_luci_analysis_proto_bq_clustered_failure_row_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_analysis_proto_bq_clustered_failure_row_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_proto_bq_clustered_failure_row_proto_goTypes = []any{
 	(*ClusteredFailureRow)(nil),                 // 0: luci.analysis.bq.ClusteredFailureRow
 	(*ClusteredFailureRow_TestExoneration)(nil), // 1: luci.analysis.bq.ClusteredFailureRow.TestExoneration
 	(*timestamppb.Timestamp)(nil),               // 2: google.protobuf.Timestamp
@@ -800,7 +800,7 @@ func file_go_chromium_org_luci_analysis_proto_bq_clustered_failure_row_proto_ini
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_proto_bq_clustered_failure_row_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_bq_clustered_failure_row_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ClusteredFailureRow); i {
 			case 0:
 				return &v.state
@@ -812,7 +812,7 @@ func file_go_chromium_org_luci_analysis_proto_bq_clustered_failure_row_proto_ini
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_bq_clustered_failure_row_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_bq_clustered_failure_row_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*ClusteredFailureRow_TestExoneration); i {
 			case 0:
 				return &v.state

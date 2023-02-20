@@ -168,7 +168,7 @@ func file_go_chromium_org_luci_server_encryptedcookies_internal_encryptedcookies
 }
 
 var file_go_chromium_org_luci_server_encryptedcookies_internal_encryptedcookiespb_state_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_server_encryptedcookies_internal_encryptedcookiespb_state_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_server_encryptedcookies_internal_encryptedcookiespb_state_proto_goTypes = []any{
 	(*OpenIDState)(nil), // 0: luci.server.encryptedcookies.OpenIDState
 }
 var file_go_chromium_org_luci_server_encryptedcookies_internal_encryptedcookiespb_state_proto_depIdxs = []int32{
@@ -187,7 +187,7 @@ func file_go_chromium_org_luci_server_encryptedcookies_internal_encryptedcookies
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_server_encryptedcookies_internal_encryptedcookiespb_state_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_encryptedcookies_internal_encryptedcookiespb_state_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*OpenIDState); i {
 			case 0:
 				return &v.state

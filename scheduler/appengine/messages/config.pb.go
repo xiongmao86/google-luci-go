@@ -1392,7 +1392,7 @@ func file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_rawDesc
 
 var file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
-var file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_goTypes = []any{
 	(Acl_Role)(0),              // 0: scheduler.config.Acl.Role
 	(TriggeringPolicy_Kind)(0), // 1: scheduler.config.TriggeringPolicy.Kind
 	(*ProjectConfig)(nil),      // 2: scheduler.config.ProjectConfig
@@ -1440,7 +1440,7 @@ func file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_init() 
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*ProjectConfig); i {
 			case 0:
 				return &v.state
@@ -1452,7 +1452,7 @@ func file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Acl); i {
 			case 0:
 				return &v.state
@@ -1464,7 +1464,7 @@ func file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*AclSet); i {
 			case 0:
 				return &v.state
@@ -1476,7 +1476,7 @@ func file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*TriggeringPolicy); i {
 			case 0:
 				return &v.state
@@ -1488,7 +1488,7 @@ func file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*Job); i {
 			case 0:
 				return &v.state
@@ -1500,7 +1500,7 @@ func file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*Trigger); i {
 			case 0:
 				return &v.state
@@ -1512,7 +1512,7 @@ func file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*NoopTask); i {
 			case 0:
 				return &v.state
@@ -1524,7 +1524,7 @@ func file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*GitilesTask); i {
 			case 0:
 				return &v.state
@@ -1536,7 +1536,7 @@ func file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*UrlFetchTask); i {
 			case 0:
 				return &v.state
@@ -1548,7 +1548,7 @@ func file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*BuildbucketTask); i {
 			case 0:
 				return &v.state
@@ -1560,7 +1560,7 @@ func file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_scheduler_appengine_messages_config_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*TaskDefWrapper); i {
 			case 0:
 				return &v.state

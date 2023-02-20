@@ -1092,7 +1092,7 @@ func file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_rawDescGZIP() []byt
 }
 
 var file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
-var file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_goTypes = []any{
 	(*QueryBlamelistRequest)(nil),         // 0: luci.milo.v1.QueryBlamelistRequest
 	(*QueryBlamelistResponse)(nil),        // 1: luci.milo.v1.QueryBlamelistResponse
 	(*QueryBlamelistPageToken)(nil),       // 2: luci.milo.v1.QueryBlamelistPageToken
@@ -1150,7 +1150,7 @@ func file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryBlamelistRequest); i {
 			case 0:
 				return &v.state
@@ -1162,7 +1162,7 @@ func file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryBlamelistResponse); i {
 			case 0:
 				return &v.state
@@ -1174,7 +1174,7 @@ func file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryBlamelistPageToken); i {
 			case 0:
 				return &v.state
@@ -1186,7 +1186,7 @@ func file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*GetProjectCfgRequest); i {
 			case 0:
 				return &v.state
@@ -1198,7 +1198,7 @@ func file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryRecentBuildsRequest); i {
 			case 0:
 				return &v.state
@@ -1210,7 +1210,7 @@ func file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryRecentBuildsResponse); i {
 			case 0:
 				return &v.state
@@ -1222,7 +1222,7 @@ func file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*ListBuildersRequest); i {
 			case 0:
 				return &v.state
@@ -1234,7 +1234,7 @@ func file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*ListBuildersResponse); i {
 			case 0:
 				return &v.state
@@ -1246,7 +1246,7 @@ func file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*ListBuildersPageToken); i {
 			case 0:
 				return &v.state
@@ -1258,7 +1258,7 @@ func file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryBuilderStatsRequest); i {
 			case 0:
 				return &v.state
@@ -1270,7 +1270,7 @@ func file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*BuilderStats); i {
 			case 0:
 				return &v.state
@@ -1282,7 +1282,7 @@ func file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchCheckPermissionsRequest); i {
 			case 0:
 				return &v.state
@@ -1294,7 +1294,7 @@ func file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_milo_api_service_v1_rpc_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchCheckPermissionsResponse); i {
 			case 0:
 				return &v.state
@@ -1535,7 +1535,7 @@ func RegisterMiloInternalServer(s prpc.Registrar, srv MiloInternalServer) {
 	s.RegisterService(&_MiloInternal_serviceDesc, srv)
 }
 
-func _MiloInternal_QueryBlamelist_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _MiloInternal_QueryBlamelist_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(QueryBlamelistRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1547,13 +1547,13 @@ func _MiloInternal_QueryBlamelist_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/luci.milo.v1.MiloInternal/QueryBlamelist",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(MiloInternalServer).QueryBlamelist(ctx, req.(*QueryBlamelistRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _MiloInternal_GetProjectCfg_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _MiloInternal_GetProjectCfg_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetProjectCfgRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1565,13 +1565,13 @@ func _MiloInternal_GetProjectCfg_Handler(srv interface{}, ctx context.Context, d
 		Server:     srv,
 		FullMethod: "/luci.milo.v1.MiloInternal/GetProjectCfg",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(MiloInternalServer).GetProjectCfg(ctx, req.(*GetProjectCfgRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _MiloInternal_QueryRecentBuilds_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _MiloInternal_QueryRecentBuilds_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(QueryRecentBuildsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1583,13 +1583,13 @@ func _MiloInternal_QueryRecentBuilds_Handler(srv interface{}, ctx context.Contex
 		Server:     srv,
 		FullMethod: "/luci.milo.v1.MiloInternal/QueryRecentBuilds",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(MiloInternalServer).QueryRecentBuilds(ctx, req.(*QueryRecentBuildsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _MiloInternal_ListBuilders_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _MiloInternal_ListBuilders_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListBuildersRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1601,13 +1601,13 @@ func _MiloInternal_ListBuilders_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/luci.milo.v1.MiloInternal/ListBuilders",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(MiloInternalServer).ListBuilders(ctx, req.(*ListBuildersRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _MiloInternal_QueryBuilderStats_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _MiloInternal_QueryBuilderStats_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(QueryBuilderStatsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1619,13 +1619,13 @@ func _MiloInternal_QueryBuilderStats_Handler(srv interface{}, ctx context.Contex
 		Server:     srv,
 		FullMethod: "/luci.milo.v1.MiloInternal/QueryBuilderStats",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(MiloInternalServer).QueryBuilderStats(ctx, req.(*QueryBuilderStatsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _MiloInternal_BatchCheckPermissions_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _MiloInternal_BatchCheckPermissions_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BatchCheckPermissionsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1637,7 +1637,7 @@ func _MiloInternal_BatchCheckPermissions_Handler(srv interface{}, ctx context.Co
 		Server:     srv,
 		FullMethod: "/luci.milo.v1.MiloInternal/BatchCheckPermissions",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(MiloInternalServer).BatchCheckPermissions(ctx, req.(*BatchCheckPermissionsRequest))
 	}
 	return interceptor(ctx, in, info, handler)

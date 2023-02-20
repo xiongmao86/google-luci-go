@@ -245,7 +245,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permiss
 }
 
 var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permissions_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permissions_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permissions_proto_goTypes = []any{
 	(*GetPermissionSetRequest)(nil),        // 0: monorail.v3.GetPermissionSetRequest
 	(*BatchGetPermissionSetsRequest)(nil),  // 1: monorail.v3.BatchGetPermissionSetsRequest
 	(*BatchGetPermissionSetsResponse)(nil), // 2: monorail.v3.BatchGetPermissionSetsResponse
@@ -273,7 +273,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permiss
 	}
 	file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permission_objects_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permissions_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permissions_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*GetPermissionSetRequest); i {
 			case 0:
 				return &v.state
@@ -285,7 +285,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permiss
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permissions_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permissions_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchGetPermissionSetsRequest); i {
 			case 0:
 				return &v.state
@@ -297,7 +297,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permiss
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permissions_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permissions_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchGetPermissionSetsResponse); i {
 			case 0:
 				return &v.state
@@ -448,7 +448,7 @@ func RegisterPermissionsServer(s prpc.Registrar, srv PermissionsServer) {
 	s.RegisterService(&_Permissions_serviceDesc, srv)
 }
 
-func _Permissions_GetPermissionSet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Permissions_GetPermissionSet_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetPermissionSetRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -460,13 +460,13 @@ func _Permissions_GetPermissionSet_Handler(srv interface{}, ctx context.Context,
 		Server:     srv,
 		FullMethod: "/monorail.v3.Permissions/GetPermissionSet",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(PermissionsServer).GetPermissionSet(ctx, req.(*GetPermissionSetRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Permissions_BatchGetPermissionSets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Permissions_BatchGetPermissionSets_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BatchGetPermissionSetsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -478,7 +478,7 @@ func _Permissions_BatchGetPermissionSets_Handler(srv interface{}, ctx context.Co
 		Server:     srv,
 		FullMethod: "/monorail.v3.Permissions/BatchGetPermissionSets",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(PermissionsServer).BatchGetPermissionSets(ctx, req.(*BatchGetPermissionSetsRequest))
 	}
 	return interceptor(ctx, in, info, handler)

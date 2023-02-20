@@ -172,7 +172,7 @@ func file_go_chromium_org_luci_server_internal_testpb_test_proto_rawDescGZIP() [
 }
 
 var file_go_chromium_org_luci_server_internal_testpb_test_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_server_internal_testpb_test_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_server_internal_testpb_test_proto_goTypes = []any{
 	(*Request)(nil),  // 0: testpb.Request
 	(*Response)(nil), // 1: testpb.Response
 }
@@ -198,7 +198,7 @@ func file_go_chromium_org_luci_server_internal_testpb_test_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_server_internal_testpb_test_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_internal_testpb_test_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Request); i {
 			case 0:
 				return &v.state
@@ -210,7 +210,7 @@ func file_go_chromium_org_luci_server_internal_testpb_test_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_internal_testpb_test_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_internal_testpb_test_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Response); i {
 			case 0:
 				return &v.state

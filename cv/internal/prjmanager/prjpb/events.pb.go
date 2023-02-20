@@ -474,7 +474,7 @@ func file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_rawDesc
 }
 
 var file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
-var file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_goTypes = []any{
 	(*Event)(nil),                      // 0: cv.internal.prjmanager.prjpb.Event
 	(*NewConfig)(nil),                  // 1: cv.internal.prjmanager.prjpb.NewConfig
 	(*Poke)(nil),                       // 2: cv.internal.prjmanager.prjpb.Poke
@@ -503,7 +503,7 @@ func file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_init() 
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Event); i {
 			case 0:
 				return &v.state
@@ -515,7 +515,7 @@ func file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*NewConfig); i {
 			case 0:
 				return &v.state
@@ -527,7 +527,7 @@ func file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Poke); i {
 			case 0:
 				return &v.state
@@ -539,7 +539,7 @@ func file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*RunCreated); i {
 			case 0:
 				return &v.state
@@ -551,7 +551,7 @@ func file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*RunFinished); i {
 			case 0:
 				return &v.state
@@ -563,7 +563,7 @@ func file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_init() 
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*PurgeCompleted); i {
 			case 0:
 				return &v.state
@@ -576,7 +576,7 @@ func file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_init() 
 			}
 		}
 	}
-	file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_msgTypes[0].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_cv_internal_prjmanager_prjpb_events_proto_msgTypes[0].OneofWrappers = []any{
 		(*Event_NewConfig)(nil),
 		(*Event_Poke)(nil),
 		(*Event_ClsUpdated)(nil),

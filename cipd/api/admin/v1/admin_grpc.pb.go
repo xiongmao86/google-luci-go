@@ -121,7 +121,7 @@ func RegisterAdminServer(s grpc.ServiceRegistrar, srv AdminServer) {
 	s.RegisterService(&Admin_ServiceDesc, srv)
 }
 
-func _Admin_LaunchJob_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_LaunchJob_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(JobConfig)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -133,13 +133,13 @@ func _Admin_LaunchJob_Handler(srv interface{}, ctx context.Context, dec func(int
 		Server:     srv,
 		FullMethod: "/cipd.Admin/LaunchJob",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).LaunchJob(ctx, req.(*JobConfig))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_AbortJob_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_AbortJob_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(JobID)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -151,13 +151,13 @@ func _Admin_AbortJob_Handler(srv interface{}, ctx context.Context, dec func(inte
 		Server:     srv,
 		FullMethod: "/cipd.Admin/AbortJob",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).AbortJob(ctx, req.(*JobID))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_GetJobState_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_GetJobState_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(JobID)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -169,13 +169,13 @@ func _Admin_GetJobState_Handler(srv interface{}, ctx context.Context, dec func(i
 		Server:     srv,
 		FullMethod: "/cipd.Admin/GetJobState",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).GetJobState(ctx, req.(*JobID))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Admin_FixMarkedTags_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Admin_FixMarkedTags_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(JobID)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -187,7 +187,7 @@ func _Admin_FixMarkedTags_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/cipd.Admin/FixMarkedTags",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AdminServer).FixMarkedTags(ctx, req.(*JobID))
 	}
 	return interceptor(ctx, in, info, handler)

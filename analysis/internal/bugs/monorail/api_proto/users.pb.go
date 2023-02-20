@@ -597,7 +597,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_p
 }
 
 var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
-var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_goTypes = []any{
 	(*GetUserRequest)(nil),           // 0: monorail.v3.GetUserRequest
 	(*BatchGetUsersRequest)(nil),     // 1: monorail.v3.BatchGetUsersRequest
 	(*BatchGetUsersResponse)(nil),    // 2: monorail.v3.BatchGetUsersResponse
@@ -642,7 +642,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_p
 	}
 	file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_objects_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*GetUserRequest); i {
 			case 0:
 				return &v.state
@@ -654,7 +654,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_p
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchGetUsersRequest); i {
 			case 0:
 				return &v.state
@@ -666,7 +666,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_p
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchGetUsersResponse); i {
 			case 0:
 				return &v.state
@@ -678,7 +678,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_p
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*UpdateUserRequest); i {
 			case 0:
 				return &v.state
@@ -690,7 +690,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_p
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*StarProjectRequest); i {
 			case 0:
 				return &v.state
@@ -702,7 +702,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_p
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*UnStarProjectRequest); i {
 			case 0:
 				return &v.state
@@ -714,7 +714,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_p
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*ListProjectStarsRequest); i {
 			case 0:
 				return &v.state
@@ -726,7 +726,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_p
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_users_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*ListProjectStarsResponse); i {
 			case 0:
 				return &v.state
@@ -1013,7 +1013,7 @@ func RegisterUsersServer(s prpc.Registrar, srv UsersServer) {
 	s.RegisterService(&_Users_serviceDesc, srv)
 }
 
-func _Users_GetUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Users_GetUser_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetUserRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1025,13 +1025,13 @@ func _Users_GetUser_Handler(srv interface{}, ctx context.Context, dec func(inter
 		Server:     srv,
 		FullMethod: "/monorail.v3.Users/GetUser",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(UsersServer).GetUser(ctx, req.(*GetUserRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Users_BatchGetUsers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Users_BatchGetUsers_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BatchGetUsersRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1043,13 +1043,13 @@ func _Users_BatchGetUsers_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/monorail.v3.Users/BatchGetUsers",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(UsersServer).BatchGetUsers(ctx, req.(*BatchGetUsersRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Users_UpdateUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Users_UpdateUser_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(UpdateUserRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1061,13 +1061,13 @@ func _Users_UpdateUser_Handler(srv interface{}, ctx context.Context, dec func(in
 		Server:     srv,
 		FullMethod: "/monorail.v3.Users/UpdateUser",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(UsersServer).UpdateUser(ctx, req.(*UpdateUserRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Users_StarProject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Users_StarProject_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(StarProjectRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1079,13 +1079,13 @@ func _Users_StarProject_Handler(srv interface{}, ctx context.Context, dec func(i
 		Server:     srv,
 		FullMethod: "/monorail.v3.Users/StarProject",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(UsersServer).StarProject(ctx, req.(*StarProjectRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Users_UnStarProject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Users_UnStarProject_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(UnStarProjectRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1097,13 +1097,13 @@ func _Users_UnStarProject_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/monorail.v3.Users/UnStarProject",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(UsersServer).UnStarProject(ctx, req.(*UnStarProjectRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Users_ListProjectStars_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Users_ListProjectStars_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListProjectStarsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1115,7 +1115,7 @@ func _Users_ListProjectStars_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: "/monorail.v3.Users/ListProjectStars",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(UsersServer).ListProjectStars(ctx, req.(*ListProjectStarsRequest))
 	}
 	return interceptor(ctx, in, info, handler)

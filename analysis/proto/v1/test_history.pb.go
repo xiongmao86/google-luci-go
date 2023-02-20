@@ -1041,7 +1041,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_rawDescGZIP(
 }
 
 var file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
-var file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_goTypes = []any{
 	(*QueryTestHistoryRequest)(nil),             // 0: luci.analysis.v1.QueryTestHistoryRequest
 	(*QueryTestHistoryResponse)(nil),            // 1: luci.analysis.v1.QueryTestHistoryResponse
 	(*QueryTestHistoryStatsRequest)(nil),        // 2: luci.analysis.v1.QueryTestHistoryStatsRequest
@@ -1093,7 +1093,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_init() {
 	file_go_chromium_org_luci_analysis_proto_v1_predicate_proto_init()
 	file_go_chromium_org_luci_analysis_proto_v1_test_verdict_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestHistoryRequest); i {
 			case 0:
 				return &v.state
@@ -1105,7 +1105,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestHistoryResponse); i {
 			case 0:
 				return &v.state
@@ -1117,7 +1117,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestHistoryStatsRequest); i {
 			case 0:
 				return &v.state
@@ -1129,7 +1129,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestHistoryStatsResponse); i {
 			case 0:
 				return &v.state
@@ -1141,7 +1141,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryVariantsRequest); i {
 			case 0:
 				return &v.state
@@ -1153,7 +1153,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryVariantsResponse); i {
 			case 0:
 				return &v.state
@@ -1165,7 +1165,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestsRequest); i {
 			case 0:
 				return &v.state
@@ -1177,7 +1177,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestsResponse); i {
 			case 0:
 				return &v.state
@@ -1189,7 +1189,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryTestHistoryStatsResponse_Group); i {
 			case 0:
 				return &v.state
@@ -1201,7 +1201,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_test_history_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*QueryVariantsResponse_VariantInfo); i {
 			case 0:
 				return &v.state
@@ -1388,7 +1388,7 @@ func RegisterTestHistoryServer(s prpc.Registrar, srv TestHistoryServer) {
 	s.RegisterService(&_TestHistory_serviceDesc, srv)
 }
 
-func _TestHistory_Query_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _TestHistory_Query_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(QueryTestHistoryRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1400,13 +1400,13 @@ func _TestHistory_Query_Handler(srv interface{}, ctx context.Context, dec func(i
 		Server:     srv,
 		FullMethod: "/luci.analysis.v1.TestHistory/Query",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TestHistoryServer).Query(ctx, req.(*QueryTestHistoryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _TestHistory_QueryStats_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _TestHistory_QueryStats_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(QueryTestHistoryStatsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1418,13 +1418,13 @@ func _TestHistory_QueryStats_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: "/luci.analysis.v1.TestHistory/QueryStats",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TestHistoryServer).QueryStats(ctx, req.(*QueryTestHistoryStatsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _TestHistory_QueryVariants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _TestHistory_QueryVariants_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(QueryVariantsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1436,13 +1436,13 @@ func _TestHistory_QueryVariants_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/luci.analysis.v1.TestHistory/QueryVariants",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TestHistoryServer).QueryVariants(ctx, req.(*QueryVariantsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _TestHistory_QueryTests_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _TestHistory_QueryTests_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(QueryTestsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1454,7 +1454,7 @@ func _TestHistory_QueryTests_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: "/luci.analysis.v1.TestHistory/QueryTests",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TestHistoryServer).QueryTests(ctx, req.(*QueryTestsRequest))
 	}
 	return interceptor(ctx, in, info, handler)

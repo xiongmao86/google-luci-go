@@ -565,7 +565,7 @@ func file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_raw
 }
 
 var file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
-var file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_goTypes = []any{
 	(*Some)(nil),                  // 0: internal.testing.Some
 	(*Simple)(nil),                // 1: internal.testing.Simple
 	(*Props)(nil),                 // 2: internal.testing.Props
@@ -607,7 +607,7 @@ func file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_ini
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Some); i {
 			case 0:
 				return &v.state
@@ -619,7 +619,7 @@ func file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_ini
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Simple); i {
 			case 0:
 				return &v.state
@@ -631,7 +631,7 @@ func file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_ini
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Props); i {
 			case 0:
 				return &v.state
@@ -643,7 +643,7 @@ func file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_ini
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*WithInner); i {
 			case 0:
 				return &v.state
@@ -655,7 +655,7 @@ func file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_ini
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*Full); i {
 			case 0:
 				return &v.state
@@ -667,7 +667,7 @@ func file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_ini
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*WithInner_Inner); i {
 			case 0:
 				return &v.state
@@ -680,7 +680,7 @@ func file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_ini
 			}
 		}
 	}
-	file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_msgTypes[5].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_common_proto_internal_testingpb_testing_proto_msgTypes[5].OneofWrappers = []any{
 		(*WithInner_Inner_Simple)(nil),
 		(*WithInner_Inner_Props)(nil),
 	}

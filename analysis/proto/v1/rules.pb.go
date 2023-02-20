@@ -780,7 +780,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_rules_proto_rawDescGZIP() []byt
 }
 
 var file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
-var file_go_chromium_org_luci_analysis_proto_v1_rules_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_proto_v1_rules_proto_goTypes = []any{
 	(*Rule)(nil),                  // 0: luci.analysis.v1.Rule
 	(*GetRuleRequest)(nil),        // 1: luci.analysis.v1.GetRuleRequest
 	(*ListRulesRequest)(nil),      // 2: luci.analysis.v1.ListRulesRequest
@@ -829,7 +829,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_rules_proto_init() {
 	}
 	file_go_chromium_org_luci_analysis_proto_v1_common_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Rule); i {
 			case 0:
 				return &v.state
@@ -841,7 +841,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_rules_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*GetRuleRequest); i {
 			case 0:
 				return &v.state
@@ -853,7 +853,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_rules_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*ListRulesRequest); i {
 			case 0:
 				return &v.state
@@ -865,7 +865,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_rules_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*ListRulesResponse); i {
 			case 0:
 				return &v.state
@@ -877,7 +877,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_rules_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateRuleRequest); i {
 			case 0:
 				return &v.state
@@ -889,7 +889,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_rules_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*UpdateRuleRequest); i {
 			case 0:
 				return &v.state
@@ -901,7 +901,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_rules_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*LookupBugRequest); i {
 			case 0:
 				return &v.state
@@ -913,7 +913,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_rules_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_rules_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*LookupBugResponse); i {
 			case 0:
 				return &v.state
@@ -1131,7 +1131,7 @@ func RegisterRulesServer(s prpc.Registrar, srv RulesServer) {
 	s.RegisterService(&_Rules_serviceDesc, srv)
 }
 
-func _Rules_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Rules_Get_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetRuleRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1143,13 +1143,13 @@ func _Rules_Get_Handler(srv interface{}, ctx context.Context, dec func(interface
 		Server:     srv,
 		FullMethod: "/luci.analysis.v1.Rules/Get",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RulesServer).Get(ctx, req.(*GetRuleRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Rules_List_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Rules_List_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListRulesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1161,13 +1161,13 @@ func _Rules_List_Handler(srv interface{}, ctx context.Context, dec func(interfac
 		Server:     srv,
 		FullMethod: "/luci.analysis.v1.Rules/List",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RulesServer).List(ctx, req.(*ListRulesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Rules_Create_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Rules_Create_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CreateRuleRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1179,13 +1179,13 @@ func _Rules_Create_Handler(srv interface{}, ctx context.Context, dec func(interf
 		Server:     srv,
 		FullMethod: "/luci.analysis.v1.Rules/Create",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RulesServer).Create(ctx, req.(*CreateRuleRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Rules_Update_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Rules_Update_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(UpdateRuleRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1197,13 +1197,13 @@ func _Rules_Update_Handler(srv interface{}, ctx context.Context, dec func(interf
 		Server:     srv,
 		FullMethod: "/luci.analysis.v1.Rules/Update",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RulesServer).Update(ctx, req.(*UpdateRuleRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Rules_LookupBug_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Rules_LookupBug_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(LookupBugRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1215,7 +1215,7 @@ func _Rules_LookupBug_Handler(srv interface{}, ctx context.Context, dec func(int
 		Server:     srv,
 		FullMethod: "/luci.analysis.v1.Rules/LookupBug",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RulesServer).LookupBug(ctx, req.(*LookupBugRequest))
 	}
 	return interceptor(ctx, in, info, handler)

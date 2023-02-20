@@ -88,7 +88,7 @@ func RegisterRunsServer(s grpc.ServiceRegistrar, srv RunsServer) {
 	s.RegisterService(&Runs_ServiceDesc, srv)
 }
 
-func _Runs_GetRun_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Runs_GetRun_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetRunRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -100,13 +100,13 @@ func _Runs_GetRun_Handler(srv interface{}, ctx context.Context, dec func(interfa
 		Server:     srv,
 		FullMethod: "/cv.v0.Runs/GetRun",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RunsServer).GetRun(ctx, req.(*GetRunRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Runs_SearchRuns_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Runs_SearchRuns_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(SearchRunsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -118,7 +118,7 @@ func _Runs_SearchRuns_Handler(srv interface{}, ctx context.Context, dec func(int
 		Server:     srv,
 		FullMethod: "/cv.v0.Runs/SearchRuns",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RunsServer).SearchRuns(ctx, req.(*SearchRunsRequest))
 	}
 	return interceptor(ctx, in, info, handler)

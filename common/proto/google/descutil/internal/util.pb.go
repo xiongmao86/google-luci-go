@@ -744,7 +744,7 @@ func file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_
 
 var file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
-var file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_goTypes = []any{
 	(E1)(0),                             // 0: descutil.E1
 	(NestedMessageParent_NestedEnum)(0), // 1: descutil.NestedMessageParent.NestedEnum
 	(*SuperExt)(nil),                    // 2: descutil.SuperExt
@@ -785,7 +785,7 @@ func file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*SuperExt); i {
 			case 0:
 				return &v.state
@@ -797,7 +797,7 @@ func file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*M1); i {
 			case 0:
 				return &v.state
@@ -809,7 +809,7 @@ func file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*M2); i {
 			case 0:
 				return &v.state
@@ -821,7 +821,7 @@ func file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*M3); i {
 			case 0:
 				return &v.state
@@ -833,7 +833,7 @@ func file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*NestedMessageParent); i {
 			case 0:
 				return &v.state
@@ -845,7 +845,7 @@ func file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*ReservedRangeContainer); i {
 			case 0:
 				return &v.state
@@ -857,7 +857,7 @@ func file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*NestedMessageParent_NestedMessage); i {
 			case 0:
 				return &v.state
@@ -870,7 +870,7 @@ func file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_
 			}
 		}
 	}
-	file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes[3].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_common_proto_google_descutil_internal_util_proto_msgTypes[3].OneofWrappers = []any{
 		(*M3_F1)(nil),
 		(*M3_F2)(nil),
 		(*M3_F3)(nil),
@@ -965,7 +965,7 @@ func RegisterS1Server(s prpc.Registrar, srv S1Server) {
 	s.RegisterService(&_S1_serviceDesc, srv)
 }
 
-func _S1_R1_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _S1_R1_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(M1)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -977,7 +977,7 @@ func _S1_R1_Handler(srv interface{}, ctx context.Context, dec func(interface{}) 
 		Server:     srv,
 		FullMethod: "/descutil.S1/R1",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(S1Server).R1(ctx, req.(*M1))
 	}
 	return interceptor(ctx, in, info, handler)
@@ -1080,7 +1080,7 @@ func RegisterS2Server(s prpc.Registrar, srv S2Server) {
 	s.RegisterService(&_S2_serviceDesc, srv)
 }
 
-func _S2_R1_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _S2_R1_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(M1)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1092,13 +1092,13 @@ func _S2_R1_Handler(srv interface{}, ctx context.Context, dec func(interface{}) 
 		Server:     srv,
 		FullMethod: "/descutil.S2/R1",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(S2Server).R1(ctx, req.(*M1))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _S2_R2_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _S2_R2_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(M1)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1110,7 +1110,7 @@ func _S2_R2_Handler(srv interface{}, ctx context.Context, dec func(interface{}) 
 		Server:     srv,
 		FullMethod: "/descutil.S2/R2",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(S2Server).R2(ctx, req.(*M1))
 	}
 	return interceptor(ctx, in, info, handler)

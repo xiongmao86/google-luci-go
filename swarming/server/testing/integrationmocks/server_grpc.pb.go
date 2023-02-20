@@ -73,7 +73,7 @@ func RegisterIntegrationMocksServer(s grpc.ServiceRegistrar, srv IntegrationMock
 	s.RegisterService(&IntegrationMocks_ServiceDesc, srv)
 }
 
-func _IntegrationMocks_GeneratePollToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _IntegrationMocks_GeneratePollToken_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(internals.PollState)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -85,7 +85,7 @@ func _IntegrationMocks_GeneratePollToken_Handler(srv interface{}, ctx context.Co
 		Server:     srv,
 		FullMethod: "/swarming.integrationmocks.IntegrationMocks/GeneratePollToken",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IntegrationMocksServer).GeneratePollToken(ctx, req.(*internals.PollState))
 	}
 	return interceptor(ctx, in, info, handler)

@@ -2711,7 +2711,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 
 var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_enumTypes = make([]protoimpl.EnumInfo, 13)
 var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
-var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_goTypes = []any{
 	(StatusDef_StatusDefType)(0),                    // 0: monorail.v3.StatusDef.StatusDefType
 	(StatusDef_StatusDefState)(0),                   // 1: monorail.v3.StatusDef.StatusDefState
 	(LabelDef_LabelDefState)(0),                     // 2: monorail.v3.LabelDef.LabelDefState
@@ -2792,7 +2792,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 	file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_issue_objects_proto_init()
 	file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permission_objects_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Project); i {
 			case 0:
 				return &v.state
@@ -2804,7 +2804,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*StatusDef); i {
 			case 0:
 				return &v.state
@@ -2816,7 +2816,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*LabelDef); i {
 			case 0:
 				return &v.state
@@ -2828,7 +2828,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*FieldDef); i {
 			case 0:
 				return &v.state
@@ -2840,7 +2840,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*ComponentDef); i {
 			case 0:
 				return &v.state
@@ -2852,7 +2852,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*ApprovalDef); i {
 			case 0:
 				return &v.state
@@ -2864,7 +2864,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*ProjectSavedQuery); i {
 			case 0:
 				return &v.state
@@ -2876,7 +2876,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*IssueTemplate); i {
 			case 0:
 				return &v.state
@@ -2888,7 +2888,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*ProjectConfig); i {
 			case 0:
 				return &v.state
@@ -2900,7 +2900,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*ProjectMember); i {
 			case 0:
 				return &v.state
@@ -2912,7 +2912,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*FieldDef_EnumTypeSettings); i {
 			case 0:
 				return &v.state
@@ -2924,7 +2924,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*FieldDef_IntTypeSettings); i {
 			case 0:
 				return &v.state
@@ -2936,7 +2936,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*FieldDef_StrTypeSettings); i {
 			case 0:
 				return &v.state
@@ -2948,7 +2948,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*FieldDef_UserTypeSettings); i {
 			case 0:
 				return &v.state
@@ -2960,7 +2960,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[14].Exporter = func(v any, i int) any {
 			switch v := v.(*FieldDef_DateTypeSettings); i {
 			case 0:
 				return &v.state
@@ -2972,7 +2972,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[15].Exporter = func(v any, i int) any {
 			switch v := v.(*FieldDef_EnumTypeSettings_Choice); i {
 			case 0:
 				return &v.state
@@ -2984,7 +2984,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_project_objects_proto_msgTypes[16].Exporter = func(v any, i int) any {
 			switch v := v.(*ProjectConfig_GridViewConfig); i {
 			case 0:
 				return &v.state

@@ -116,7 +116,7 @@ func file_go_chromium_org_luci_cipd_appengine_impl_model_tasks_tasks_proto_rawDe
 }
 
 var file_go_chromium_org_luci_cipd_appengine_impl_model_tasks_tasks_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_cipd_appengine_impl_model_tasks_tasks_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cipd_appengine_impl_model_tasks_tasks_proto_goTypes = []any{
 	(*LogEvents)(nil), // 0: tasks.LogEvents
 	(*v1.Event)(nil),  // 1: cipd.Event
 }
@@ -135,7 +135,7 @@ func file_go_chromium_org_luci_cipd_appengine_impl_model_tasks_tasks_proto_init(
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cipd_appengine_impl_model_tasks_tasks_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_appengine_impl_model_tasks_tasks_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*LogEvents); i {
 			case 0:
 				return &v.state

@@ -1918,7 +1918,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_rawDescGZIP
 
 var file_google_devtools_issuetracker_v1_issuetracker_service_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
-var file_google_devtools_issuetracker_v1_issuetracker_service_proto_goTypes = []interface{}{
+var file_google_devtools_issuetracker_v1_issuetracker_service_proto_goTypes = []any{
 	(IssueView)(0),                         // 0: google.devtools.issuetracker.v1.IssueView
 	(IssueCommentView)(0),                  // 1: google.devtools.issuetracker.v1.IssueCommentView
 	(*GetComponentRequest)(nil),            // 2: google.devtools.issuetracker.v1.GetComponentRequest
@@ -2019,7 +2019,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 	}
 	file_google_devtools_issuetracker_v1_issuetracker_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*GetComponentRequest); i {
 			case 0:
 				return &v.state
@@ -2031,7 +2031,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*ListIssuesRequest); i {
 			case 0:
 				return &v.state
@@ -2043,7 +2043,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*ListIssuesResponse); i {
 			case 0:
 				return &v.state
@@ -2055,7 +2055,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchGetIssuesRequest); i {
 			case 0:
 				return &v.state
@@ -2067,7 +2067,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*BatchGetIssuesResponse); i {
 			case 0:
 				return &v.state
@@ -2079,7 +2079,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*GetIssueRequest); i {
 			case 0:
 				return &v.state
@@ -2091,7 +2091,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateIssueRequest); i {
 			case 0:
 				return &v.state
@@ -2103,7 +2103,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*ModifyIssueRequest); i {
 			case 0:
 				return &v.state
@@ -2115,7 +2115,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateIssueRelationshipRequest); i {
 			case 0:
 				return &v.state
@@ -2127,7 +2127,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*ListIssueRelationshipsRequest); i {
 			case 0:
 				return &v.state
@@ -2139,7 +2139,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*ListIssueRelationshipsResponse); i {
 			case 0:
 				return &v.state
@@ -2151,7 +2151,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*ListIssueUpdatesRequest); i {
 			case 0:
 				return &v.state
@@ -2163,7 +2163,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*ListIssueUpdatesResponse); i {
 			case 0:
 				return &v.state
@@ -2175,7 +2175,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*ListIssueCommentsRequest); i {
 			case 0:
 				return &v.state
@@ -2187,7 +2187,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[14].Exporter = func(v any, i int) any {
 			switch v := v.(*ListIssueCommentsResponse); i {
 			case 0:
 				return &v.state
@@ -2199,7 +2199,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[15].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateIssueCommentRequest); i {
 			case 0:
 				return &v.state
@@ -2211,7 +2211,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[16].Exporter = func(v any, i int) any {
 			switch v := v.(*ListAttachmentsRequest); i {
 			case 0:
 				return &v.state
@@ -2223,7 +2223,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[17].Exporter = func(v any, i int) any {
 			switch v := v.(*ListAttachmentsResponse); i {
 			case 0:
 				return &v.state
@@ -2235,7 +2235,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[18].Exporter = func(v any, i int) any {
 			switch v := v.(*CreateHotlistEntryRequest); i {
 			case 0:
 				return &v.state
@@ -2247,7 +2247,7 @@ func file_google_devtools_issuetracker_v1_issuetracker_service_proto_init() {
 				return nil
 			}
 		}
-		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[19].Exporter = func(v interface{}, i int) interface{} {
+		file_google_devtools_issuetracker_v1_issuetracker_service_proto_msgTypes[19].Exporter = func(v any, i int) any {
 			switch v := v.(*DeleteHotlistEntryRequest); i {
 			case 0:
 				return &v.state
@@ -2572,7 +2572,7 @@ func RegisterIssueTrackerServer(s *grpc.Server, srv IssueTrackerServer) {
 	s.RegisterService(&_IssueTracker_serviceDesc, srv)
 }
 
-func _IssueTracker_GetComponent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _IssueTracker_GetComponent_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetComponentRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2584,13 +2584,13 @@ func _IssueTracker_GetComponent_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/google.devtools.issuetracker.v1.IssueTracker/GetComponent",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssueTrackerServer).GetComponent(ctx, req.(*GetComponentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _IssueTracker_ListIssues_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _IssueTracker_ListIssues_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListIssuesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2602,13 +2602,13 @@ func _IssueTracker_ListIssues_Handler(srv interface{}, ctx context.Context, dec 
 		Server:     srv,
 		FullMethod: "/google.devtools.issuetracker.v1.IssueTracker/ListIssues",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssueTrackerServer).ListIssues(ctx, req.(*ListIssuesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _IssueTracker_BatchGetIssues_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _IssueTracker_BatchGetIssues_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BatchGetIssuesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2620,13 +2620,13 @@ func _IssueTracker_BatchGetIssues_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/google.devtools.issuetracker.v1.IssueTracker/BatchGetIssues",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssueTrackerServer).BatchGetIssues(ctx, req.(*BatchGetIssuesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _IssueTracker_GetIssue_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _IssueTracker_GetIssue_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetIssueRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2638,13 +2638,13 @@ func _IssueTracker_GetIssue_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: "/google.devtools.issuetracker.v1.IssueTracker/GetIssue",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssueTrackerServer).GetIssue(ctx, req.(*GetIssueRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _IssueTracker_CreateIssue_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _IssueTracker_CreateIssue_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CreateIssueRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2656,13 +2656,13 @@ func _IssueTracker_CreateIssue_Handler(srv interface{}, ctx context.Context, dec
 		Server:     srv,
 		FullMethod: "/google.devtools.issuetracker.v1.IssueTracker/CreateIssue",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssueTrackerServer).CreateIssue(ctx, req.(*CreateIssueRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _IssueTracker_ModifyIssue_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _IssueTracker_ModifyIssue_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ModifyIssueRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2674,13 +2674,13 @@ func _IssueTracker_ModifyIssue_Handler(srv interface{}, ctx context.Context, dec
 		Server:     srv,
 		FullMethod: "/google.devtools.issuetracker.v1.IssueTracker/ModifyIssue",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssueTrackerServer).ModifyIssue(ctx, req.(*ModifyIssueRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _IssueTracker_CreateIssueRelationship_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _IssueTracker_CreateIssueRelationship_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CreateIssueRelationshipRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2692,13 +2692,13 @@ func _IssueTracker_CreateIssueRelationship_Handler(srv interface{}, ctx context.
 		Server:     srv,
 		FullMethod: "/google.devtools.issuetracker.v1.IssueTracker/CreateIssueRelationship",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssueTrackerServer).CreateIssueRelationship(ctx, req.(*CreateIssueRelationshipRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _IssueTracker_ListIssueRelationships_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _IssueTracker_ListIssueRelationships_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListIssueRelationshipsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2710,13 +2710,13 @@ func _IssueTracker_ListIssueRelationships_Handler(srv interface{}, ctx context.C
 		Server:     srv,
 		FullMethod: "/google.devtools.issuetracker.v1.IssueTracker/ListIssueRelationships",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssueTrackerServer).ListIssueRelationships(ctx, req.(*ListIssueRelationshipsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _IssueTracker_ListIssueUpdates_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _IssueTracker_ListIssueUpdates_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListIssueUpdatesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2728,13 +2728,13 @@ func _IssueTracker_ListIssueUpdates_Handler(srv interface{}, ctx context.Context
 		Server:     srv,
 		FullMethod: "/google.devtools.issuetracker.v1.IssueTracker/ListIssueUpdates",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssueTrackerServer).ListIssueUpdates(ctx, req.(*ListIssueUpdatesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _IssueTracker_CreateIssueComment_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _IssueTracker_CreateIssueComment_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CreateIssueCommentRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2746,13 +2746,13 @@ func _IssueTracker_CreateIssueComment_Handler(srv interface{}, ctx context.Conte
 		Server:     srv,
 		FullMethod: "/google.devtools.issuetracker.v1.IssueTracker/CreateIssueComment",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssueTrackerServer).CreateIssueComment(ctx, req.(*CreateIssueCommentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _IssueTracker_ListIssueComments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _IssueTracker_ListIssueComments_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListIssueCommentsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2764,13 +2764,13 @@ func _IssueTracker_ListIssueComments_Handler(srv interface{}, ctx context.Contex
 		Server:     srv,
 		FullMethod: "/google.devtools.issuetracker.v1.IssueTracker/ListIssueComments",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssueTrackerServer).ListIssueComments(ctx, req.(*ListIssueCommentsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _IssueTracker_ListAttachments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _IssueTracker_ListAttachments_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListAttachmentsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2782,13 +2782,13 @@ func _IssueTracker_ListAttachments_Handler(srv interface{}, ctx context.Context,
 		Server:     srv,
 		FullMethod: "/google.devtools.issuetracker.v1.IssueTracker/ListAttachments",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssueTrackerServer).ListAttachments(ctx, req.(*ListAttachmentsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _IssueTracker_CreateHotlistEntry_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _IssueTracker_CreateHotlistEntry_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CreateHotlistEntryRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2800,13 +2800,13 @@ func _IssueTracker_CreateHotlistEntry_Handler(srv interface{}, ctx context.Conte
 		Server:     srv,
 		FullMethod: "/google.devtools.issuetracker.v1.IssueTracker/CreateHotlistEntry",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssueTrackerServer).CreateHotlistEntry(ctx, req.(*CreateHotlistEntryRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _IssueTracker_DeleteHotlistEntry_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _IssueTracker_DeleteHotlistEntry_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DeleteHotlistEntryRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -2818,7 +2818,7 @@ func _IssueTracker_DeleteHotlistEntry_Handler(srv interface{}, ctx context.Conte
 		Server:     srv,
 		FullMethod: "/google.devtools.issuetracker.v1.IssueTracker/DeleteHotlistEntry",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(IssueTrackerServer).DeleteHotlistEntry(ctx, req.(*DeleteHotlistEntryRequest))
 	}
 	return interceptor(ctx, in, info, handler)

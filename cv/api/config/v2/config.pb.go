@@ -2722,7 +2722,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_rawDescGZIP() []byt
 
 var file_go_chromium_org_luci_cv_api_config_v2_config_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
 var file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes = make([]protoimpl.MessageInfo, 25)
-var file_go_chromium_org_luci_cv_api_config_v2_config_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cv_api_config_v2_config_proto_goTypes = []any{
 	(CommentLevel)(0),                       // 0: cv.config.CommentLevel
 	(Toggle)(0),                             // 1: cv.config.Toggle
 	(Verifiers_GerritCQAbility_CQAction)(0), // 2: cv.config.Verifiers.GerritCQAbility.CQAction
@@ -2802,7 +2802,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Config); i {
 			case 0:
 				return &v.state
@@ -2814,7 +2814,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*ConfigGroup); i {
 			case 0:
 				return &v.state
@@ -2826,7 +2826,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*SubmitOptions); i {
 			case 0:
 				return &v.state
@@ -2838,7 +2838,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*Mode); i {
 			case 0:
 				return &v.state
@@ -2850,7 +2850,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*CombineCLs); i {
 			case 0:
 				return &v.state
@@ -2862,7 +2862,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*Verifiers); i {
 			case 0:
 				return &v.state
@@ -2874,7 +2874,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*UserLimit); i {
 			case 0:
 				return &v.state
@@ -2886,7 +2886,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*ConfigGroup_Gerrit); i {
 			case 0:
 				return &v.state
@@ -2898,7 +2898,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*ConfigGroup_PostAction); i {
 			case 0:
 				return &v.state
@@ -2910,7 +2910,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*ConfigGroup_Gerrit_Project); i {
 			case 0:
 				return &v.state
@@ -2922,7 +2922,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*ConfigGroup_PostAction_TriggeringCondition); i {
 			case 0:
 				return &v.state
@@ -2934,7 +2934,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*ConfigGroup_PostAction_VoteGerritLabel); i {
 			case 0:
 				return &v.state
@@ -2946,7 +2946,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*Verifiers_GerritCQAbility); i {
 			case 0:
 				return &v.state
@@ -2958,7 +2958,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*Verifiers_TreeStatus); i {
 			case 0:
 				return &v.state
@@ -2970,7 +2970,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[14].Exporter = func(v any, i int) any {
 			switch v := v.(*Verifiers_Tryjob); i {
 			case 0:
 				return &v.state
@@ -2982,7 +2982,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[15].Exporter = func(v any, i int) any {
 			switch v := v.(*Verifiers_CQLinter); i {
 			case 0:
 				return &v.state
@@ -2994,7 +2994,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[16].Exporter = func(v any, i int) any {
 			switch v := v.(*Verifiers_Fake); i {
 			case 0:
 				return &v.state
@@ -3006,7 +3006,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[17].Exporter = func(v any, i int) any {
 			switch v := v.(*Verifiers_Tryjob_Builder); i {
 			case 0:
 				return &v.state
@@ -3018,7 +3018,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[18].Exporter = func(v any, i int) any {
 			switch v := v.(*Verifiers_Tryjob_EquivalentBuilder); i {
 			case 0:
 				return &v.state
@@ -3030,7 +3030,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[19].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[19].Exporter = func(v any, i int) any {
 			switch v := v.(*Verifiers_Tryjob_IncludableBuilder); i {
 			case 0:
 				return &v.state
@@ -3042,7 +3042,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[20].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[20].Exporter = func(v any, i int) any {
 			switch v := v.(*Verifiers_Tryjob_RetryConfig); i {
 			case 0:
 				return &v.state
@@ -3054,7 +3054,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[21].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[21].Exporter = func(v any, i int) any {
 			switch v := v.(*Verifiers_Tryjob_Builder_LocationFilter); i {
 			case 0:
 				return &v.state
@@ -3066,7 +3066,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[22].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[22].Exporter = func(v any, i int) any {
 			switch v := v.(*UserLimit_Limit); i {
 			case 0:
 				return &v.state
@@ -3078,7 +3078,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[23].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[23].Exporter = func(v any, i int) any {
 			switch v := v.(*UserLimit_Run); i {
 			case 0:
 				return &v.state
@@ -3090,7 +3090,7 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[24].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[24].Exporter = func(v any, i int) any {
 			switch v := v.(*UserLimit_Tryjob); i {
 			case 0:
 				return &v.state
@@ -3103,10 +3103,10 @@ func file_go_chromium_org_luci_cv_api_config_v2_config_proto_init() {
 			}
 		}
 	}
-	file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[8].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[8].OneofWrappers = []any{
 		(*ConfigGroup_PostAction_VoteGerritLabel_)(nil),
 	}
-	file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[22].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_cv_api_config_v2_config_proto_msgTypes[22].OneofWrappers = []any{
 		(*UserLimit_Limit_Value)(nil),
 		(*UserLimit_Limit_Unlimited)(nil),
 	}

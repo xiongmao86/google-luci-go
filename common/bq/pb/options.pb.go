@@ -136,7 +136,7 @@ func file_go_chromium_org_luci_common_bq_pb_options_proto_rawDescGZIP() []byte {
 }
 
 var file_go_chromium_org_luci_common_bq_pb_options_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_common_bq_pb_options_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_common_bq_pb_options_proto_goTypes = []any{
 	(*FieldOptions)(nil),              // 0: bqschema.FieldOptions
 	(*descriptorpb.FieldOptions)(nil), // 1: google.protobuf.FieldOptions
 }
@@ -156,7 +156,7 @@ func file_go_chromium_org_luci_common_bq_pb_options_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_common_bq_pb_options_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_bq_pb_options_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*FieldOptions); i {
 			case 0:
 				return &v.state

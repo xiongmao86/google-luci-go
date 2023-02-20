@@ -1811,7 +1811,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_rawDescGZIP(
 
 var file_go_chromium_org_luci_cv_internal_changelist_storage_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes = make([]protoimpl.MessageInfo, 20)
-var file_go_chromium_org_luci_cv_internal_changelist_storage_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cv_internal_changelist_storage_proto_goTypes = []any{
 	(DepKind)(0),                              // 0: cv.internal.changelist.DepKind
 	(*Snapshot)(nil),                          // 1: cv.internal.changelist.Snapshot
 	(*Dep)(nil),                               // 2: cv.internal.changelist.Dep
@@ -1876,7 +1876,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Snapshot); i {
 			case 0:
 				return &v.state
@@ -1888,7 +1888,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Dep); i {
 			case 0:
 				return &v.state
@@ -1900,7 +1900,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Gerrit); i {
 			case 0:
 				return &v.state
@@ -1912,7 +1912,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*GerritGitDep); i {
 			case 0:
 				return &v.state
@@ -1924,7 +1924,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*GerritSoftDep); i {
 			case 0:
 				return &v.state
@@ -1936,7 +1936,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*ApplicableConfig); i {
 			case 0:
 				return &v.state
@@ -1948,7 +1948,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*Access); i {
 			case 0:
 				return &v.state
@@ -1960,7 +1960,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*CLError); i {
 			case 0:
 				return &v.state
@@ -1972,7 +1972,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*CLUpdatedEvent); i {
 			case 0:
 				return &v.state
@@ -1984,7 +1984,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*CLUpdatedEvents); i {
 			case 0:
 				return &v.state
@@ -1996,7 +1996,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*StringPair); i {
 			case 0:
 				return &v.state
@@ -2008,7 +2008,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*Snapshot_Outdated); i {
 			case 0:
 				return &v.state
@@ -2020,7 +2020,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*ApplicableConfig_Project); i {
 			case 0:
 				return &v.state
@@ -2032,7 +2032,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*Access_Project); i {
 			case 0:
 				return &v.state
@@ -2044,7 +2044,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[15].Exporter = func(v any, i int) any {
 			switch v := v.(*CLError_WatchedByManyConfigGroups); i {
 			case 0:
 				return &v.state
@@ -2056,7 +2056,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[16].Exporter = func(v any, i int) any {
 			switch v := v.(*CLError_WatchedByManyProjects); i {
 			case 0:
 				return &v.state
@@ -2068,7 +2068,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[17].Exporter = func(v any, i int) any {
 			switch v := v.(*CLError_InvalidDeps); i {
 			case 0:
 				return &v.state
@@ -2080,7 +2080,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[18].Exporter = func(v any, i int) any {
 			switch v := v.(*CLError_ReusedTrigger); i {
 			case 0:
 				return &v.state
@@ -2092,7 +2092,7 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[19].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[19].Exporter = func(v any, i int) any {
 			switch v := v.(*CLError_InvalidDeps_TooMany); i {
 			case 0:
 				return &v.state
@@ -2105,10 +2105,10 @@ func file_go_chromium_org_luci_cv_internal_changelist_storage_proto_init() {
 			}
 		}
 	}
-	file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[0].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[0].OneofWrappers = []any{
 		(*Snapshot_Gerrit)(nil),
 	}
-	file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[7].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_cv_internal_changelist_storage_proto_msgTypes[7].OneofWrappers = []any{
 		(*CLError_OwnerLacksEmail)(nil),
 		(*CLError_WatchedByManyConfigGroups_)(nil),
 		(*CLError_WatchedByManyProjects_)(nil),

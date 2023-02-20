@@ -281,7 +281,7 @@ func RegisterSchedulerServer(s grpc.ServiceRegistrar, srv SchedulerServer) {
 	s.RegisterService(&Scheduler_ServiceDesc, srv)
 }
 
-func _Scheduler_GetJobs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Scheduler_GetJobs_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(JobsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -293,13 +293,13 @@ func _Scheduler_GetJobs_Handler(srv interface{}, ctx context.Context, dec func(i
 		Server:     srv,
 		FullMethod: "/scheduler.Scheduler/GetJobs",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SchedulerServer).GetJobs(ctx, req.(*JobsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Scheduler_GetInvocations_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Scheduler_GetInvocations_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(InvocationsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -311,13 +311,13 @@ func _Scheduler_GetInvocations_Handler(srv interface{}, ctx context.Context, dec
 		Server:     srv,
 		FullMethod: "/scheduler.Scheduler/GetInvocations",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SchedulerServer).GetInvocations(ctx, req.(*InvocationsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Scheduler_GetInvocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Scheduler_GetInvocation_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(InvocationRef)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -329,13 +329,13 @@ func _Scheduler_GetInvocation_Handler(srv interface{}, ctx context.Context, dec 
 		Server:     srv,
 		FullMethod: "/scheduler.Scheduler/GetInvocation",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SchedulerServer).GetInvocation(ctx, req.(*InvocationRef))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Scheduler_PauseJob_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Scheduler_PauseJob_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(JobRef)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -347,13 +347,13 @@ func _Scheduler_PauseJob_Handler(srv interface{}, ctx context.Context, dec func(
 		Server:     srv,
 		FullMethod: "/scheduler.Scheduler/PauseJob",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SchedulerServer).PauseJob(ctx, req.(*JobRef))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Scheduler_ResumeJob_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Scheduler_ResumeJob_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(JobRef)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -365,13 +365,13 @@ func _Scheduler_ResumeJob_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/scheduler.Scheduler/ResumeJob",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SchedulerServer).ResumeJob(ctx, req.(*JobRef))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Scheduler_AbortJob_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Scheduler_AbortJob_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(JobRef)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -383,13 +383,13 @@ func _Scheduler_AbortJob_Handler(srv interface{}, ctx context.Context, dec func(
 		Server:     srv,
 		FullMethod: "/scheduler.Scheduler/AbortJob",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SchedulerServer).AbortJob(ctx, req.(*JobRef))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Scheduler_AbortInvocation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Scheduler_AbortInvocation_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(InvocationRef)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -401,13 +401,13 @@ func _Scheduler_AbortInvocation_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/scheduler.Scheduler/AbortInvocation",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SchedulerServer).AbortInvocation(ctx, req.(*InvocationRef))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Scheduler_EmitTriggers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Scheduler_EmitTriggers_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(EmitTriggersRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -419,7 +419,7 @@ func _Scheduler_EmitTriggers_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: "/scheduler.Scheduler/EmitTriggers",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(SchedulerServer).EmitTriggers(ctx, req.(*EmitTriggersRequest))
 	}
 	return interceptor(ctx, in, info, handler)

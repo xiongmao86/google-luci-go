@@ -39,7 +39,7 @@ func (m *MockGerritClient) EXPECT() *MockGerritClientMockRecorder {
 // AbandonChange mocks base method.
 func (m *MockGerritClient) AbandonChange(ctx context.Context, in *AbandonChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -50,16 +50,16 @@ func (m *MockGerritClient) AbandonChange(ctx context.Context, in *AbandonChangeR
 }
 
 // AbandonChange indicates an expected call of AbandonChange.
-func (mr *MockGerritClientMockRecorder) AbandonChange(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) AbandonChange(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AbandonChange", reflect.TypeOf((*MockGerritClient)(nil).AbandonChange), varargs...)
 }
 
 // AddReviewer mocks base method.
 func (m *MockGerritClient) AddReviewer(ctx context.Context, in *AddReviewerRequest, opts ...grpc.CallOption) (*AddReviewerResult, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -70,16 +70,16 @@ func (m *MockGerritClient) AddReviewer(ctx context.Context, in *AddReviewerReque
 }
 
 // AddReviewer indicates an expected call of AddReviewer.
-func (mr *MockGerritClientMockRecorder) AddReviewer(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) AddReviewer(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AddReviewer", reflect.TypeOf((*MockGerritClient)(nil).AddReviewer), varargs...)
 }
 
 // AddToAttentionSet mocks base method.
 func (m *MockGerritClient) AddToAttentionSet(ctx context.Context, in *AttentionSetRequest, opts ...grpc.CallOption) (*AccountInfo, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -90,16 +90,16 @@ func (m *MockGerritClient) AddToAttentionSet(ctx context.Context, in *AttentionS
 }
 
 // AddToAttentionSet indicates an expected call of AddToAttentionSet.
-func (mr *MockGerritClientMockRecorder) AddToAttentionSet(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) AddToAttentionSet(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AddToAttentionSet", reflect.TypeOf((*MockGerritClient)(nil).AddToAttentionSet), varargs...)
 }
 
 // ChangeEditFileContent mocks base method.
 func (m *MockGerritClient) ChangeEditFileContent(ctx context.Context, in *ChangeEditFileContentRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -110,16 +110,16 @@ func (m *MockGerritClient) ChangeEditFileContent(ctx context.Context, in *Change
 }
 
 // ChangeEditFileContent indicates an expected call of ChangeEditFileContent.
-func (mr *MockGerritClientMockRecorder) ChangeEditFileContent(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) ChangeEditFileContent(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ChangeEditFileContent", reflect.TypeOf((*MockGerritClient)(nil).ChangeEditFileContent), varargs...)
 }
 
 // ChangeEditPublish mocks base method.
 func (m *MockGerritClient) ChangeEditPublish(ctx context.Context, in *ChangeEditPublishRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -130,16 +130,16 @@ func (m *MockGerritClient) ChangeEditPublish(ctx context.Context, in *ChangeEdit
 }
 
 // ChangeEditPublish indicates an expected call of ChangeEditPublish.
-func (mr *MockGerritClientMockRecorder) ChangeEditPublish(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) ChangeEditPublish(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ChangeEditPublish", reflect.TypeOf((*MockGerritClient)(nil).ChangeEditPublish), varargs...)
 }
 
 // CreateChange mocks base method.
 func (m *MockGerritClient) CreateChange(ctx context.Context, in *CreateChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -150,16 +150,16 @@ func (m *MockGerritClient) CreateChange(ctx context.Context, in *CreateChangeReq
 }
 
 // CreateChange indicates an expected call of CreateChange.
-func (mr *MockGerritClientMockRecorder) CreateChange(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) CreateChange(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateChange", reflect.TypeOf((*MockGerritClient)(nil).CreateChange), varargs...)
 }
 
 // DeleteEditFileContent mocks base method.
 func (m *MockGerritClient) DeleteEditFileContent(ctx context.Context, in *DeleteEditFileContentRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -170,16 +170,16 @@ func (m *MockGerritClient) DeleteEditFileContent(ctx context.Context, in *Delete
 }
 
 // DeleteEditFileContent indicates an expected call of DeleteEditFileContent.
-func (mr *MockGerritClientMockRecorder) DeleteEditFileContent(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) DeleteEditFileContent(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteEditFileContent", reflect.TypeOf((*MockGerritClient)(nil).DeleteEditFileContent), varargs...)
 }
 
 // DeleteReviewer mocks base method.
 func (m *MockGerritClient) DeleteReviewer(ctx context.Context, in *DeleteReviewerRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -190,16 +190,16 @@ func (m *MockGerritClient) DeleteReviewer(ctx context.Context, in *DeleteReviewe
 }
 
 // DeleteReviewer indicates an expected call of DeleteReviewer.
-func (mr *MockGerritClientMockRecorder) DeleteReviewer(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) DeleteReviewer(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteReviewer", reflect.TypeOf((*MockGerritClient)(nil).DeleteReviewer), varargs...)
 }
 
 // GetChange mocks base method.
 func (m *MockGerritClient) GetChange(ctx context.Context, in *GetChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -210,16 +210,16 @@ func (m *MockGerritClient) GetChange(ctx context.Context, in *GetChangeRequest, 
 }
 
 // GetChange indicates an expected call of GetChange.
-func (mr *MockGerritClientMockRecorder) GetChange(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) GetChange(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetChange", reflect.TypeOf((*MockGerritClient)(nil).GetChange), varargs...)
 }
 
 // GetMergeable mocks base method.
 func (m *MockGerritClient) GetMergeable(ctx context.Context, in *GetMergeableRequest, opts ...grpc.CallOption) (*MergeableInfo, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -230,16 +230,16 @@ func (m *MockGerritClient) GetMergeable(ctx context.Context, in *GetMergeableReq
 }
 
 // GetMergeable indicates an expected call of GetMergeable.
-func (mr *MockGerritClientMockRecorder) GetMergeable(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) GetMergeable(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetMergeable", reflect.TypeOf((*MockGerritClient)(nil).GetMergeable), varargs...)
 }
 
 // GetMetaDiff mocks base method.
 func (m *MockGerritClient) GetMetaDiff(ctx context.Context, in *GetMetaDiffRequest, opts ...grpc.CallOption) (*MetaDiff, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -250,16 +250,16 @@ func (m *MockGerritClient) GetMetaDiff(ctx context.Context, in *GetMetaDiffReque
 }
 
 // GetMetaDiff indicates an expected call of GetMetaDiff.
-func (mr *MockGerritClientMockRecorder) GetMetaDiff(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) GetMetaDiff(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetMetaDiff", reflect.TypeOf((*MockGerritClient)(nil).GetMetaDiff), varargs...)
 }
 
 // GetPureRevert mocks base method.
 func (m *MockGerritClient) GetPureRevert(ctx context.Context, in *GetPureRevertRequest, opts ...grpc.CallOption) (*PureRevertInfo, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -270,16 +270,16 @@ func (m *MockGerritClient) GetPureRevert(ctx context.Context, in *GetPureRevertR
 }
 
 // GetPureRevert indicates an expected call of GetPureRevert.
-func (mr *MockGerritClientMockRecorder) GetPureRevert(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) GetPureRevert(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetPureRevert", reflect.TypeOf((*MockGerritClient)(nil).GetPureRevert), varargs...)
 }
 
 // GetRefInfo mocks base method.
 func (m *MockGerritClient) GetRefInfo(ctx context.Context, in *RefInfoRequest, opts ...grpc.CallOption) (*RefInfo, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -290,16 +290,16 @@ func (m *MockGerritClient) GetRefInfo(ctx context.Context, in *RefInfoRequest, o
 }
 
 // GetRefInfo indicates an expected call of GetRefInfo.
-func (mr *MockGerritClientMockRecorder) GetRefInfo(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) GetRefInfo(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRefInfo", reflect.TypeOf((*MockGerritClient)(nil).GetRefInfo), varargs...)
 }
 
 // GetRelatedChanges mocks base method.
 func (m *MockGerritClient) GetRelatedChanges(ctx context.Context, in *GetRelatedChangesRequest, opts ...grpc.CallOption) (*GetRelatedChangesResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -310,16 +310,16 @@ func (m *MockGerritClient) GetRelatedChanges(ctx context.Context, in *GetRelated
 }
 
 // GetRelatedChanges indicates an expected call of GetRelatedChanges.
-func (mr *MockGerritClientMockRecorder) GetRelatedChanges(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) GetRelatedChanges(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRelatedChanges", reflect.TypeOf((*MockGerritClient)(nil).GetRelatedChanges), varargs...)
 }
 
 // ListChanges mocks base method.
 func (m *MockGerritClient) ListChanges(ctx context.Context, in *ListChangesRequest, opts ...grpc.CallOption) (*ListChangesResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -330,16 +330,16 @@ func (m *MockGerritClient) ListChanges(ctx context.Context, in *ListChangesReque
 }
 
 // ListChanges indicates an expected call of ListChanges.
-func (mr *MockGerritClientMockRecorder) ListChanges(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) ListChanges(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListChanges", reflect.TypeOf((*MockGerritClient)(nil).ListChanges), varargs...)
 }
 
 // ListFileOwners mocks base method.
 func (m *MockGerritClient) ListFileOwners(ctx context.Context, in *ListFileOwnersRequest, opts ...grpc.CallOption) (*ListOwnersResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -350,16 +350,16 @@ func (m *MockGerritClient) ListFileOwners(ctx context.Context, in *ListFileOwner
 }
 
 // ListFileOwners indicates an expected call of ListFileOwners.
-func (mr *MockGerritClientMockRecorder) ListFileOwners(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) ListFileOwners(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListFileOwners", reflect.TypeOf((*MockGerritClient)(nil).ListFileOwners), varargs...)
 }
 
 // ListFiles mocks base method.
 func (m *MockGerritClient) ListFiles(ctx context.Context, in *ListFilesRequest, opts ...grpc.CallOption) (*ListFilesResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -370,16 +370,16 @@ func (m *MockGerritClient) ListFiles(ctx context.Context, in *ListFilesRequest, 
 }
 
 // ListFiles indicates an expected call of ListFiles.
-func (mr *MockGerritClientMockRecorder) ListFiles(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) ListFiles(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListFiles", reflect.TypeOf((*MockGerritClient)(nil).ListFiles), varargs...)
 }
 
 // ListProjects mocks base method.
 func (m *MockGerritClient) ListProjects(ctx context.Context, in *ListProjectsRequest, opts ...grpc.CallOption) (*ListProjectsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -390,16 +390,16 @@ func (m *MockGerritClient) ListProjects(ctx context.Context, in *ListProjectsReq
 }
 
 // ListProjects indicates an expected call of ListProjects.
-func (mr *MockGerritClientMockRecorder) ListProjects(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) ListProjects(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListProjects", reflect.TypeOf((*MockGerritClient)(nil).ListProjects), varargs...)
 }
 
 // RevertChange mocks base method.
 func (m *MockGerritClient) RevertChange(ctx context.Context, in *RevertChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -410,16 +410,16 @@ func (m *MockGerritClient) RevertChange(ctx context.Context, in *RevertChangeReq
 }
 
 // RevertChange indicates an expected call of RevertChange.
-func (mr *MockGerritClientMockRecorder) RevertChange(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) RevertChange(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RevertChange", reflect.TypeOf((*MockGerritClient)(nil).RevertChange), varargs...)
 }
 
 // SetReview mocks base method.
 func (m *MockGerritClient) SetReview(ctx context.Context, in *SetReviewRequest, opts ...grpc.CallOption) (*ReviewResult, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -430,16 +430,16 @@ func (m *MockGerritClient) SetReview(ctx context.Context, in *SetReviewRequest, 
 }
 
 // SetReview indicates an expected call of SetReview.
-func (mr *MockGerritClientMockRecorder) SetReview(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) SetReview(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetReview", reflect.TypeOf((*MockGerritClient)(nil).SetReview), varargs...)
 }
 
 // SubmitChange mocks base method.
 func (m *MockGerritClient) SubmitChange(ctx context.Context, in *SubmitChangeRequest, opts ...grpc.CallOption) (*ChangeInfo, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -450,16 +450,16 @@ func (m *MockGerritClient) SubmitChange(ctx context.Context, in *SubmitChangeReq
 }
 
 // SubmitChange indicates an expected call of SubmitChange.
-func (mr *MockGerritClientMockRecorder) SubmitChange(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) SubmitChange(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SubmitChange", reflect.TypeOf((*MockGerritClient)(nil).SubmitChange), varargs...)
 }
 
 // SubmitRevision mocks base method.
 func (m *MockGerritClient) SubmitRevision(ctx context.Context, in *SubmitRevisionRequest, opts ...grpc.CallOption) (*SubmitInfo, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -470,9 +470,9 @@ func (m *MockGerritClient) SubmitRevision(ctx context.Context, in *SubmitRevisio
 }
 
 // SubmitRevision indicates an expected call of SubmitRevision.
-func (mr *MockGerritClientMockRecorder) SubmitRevision(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGerritClientMockRecorder) SubmitRevision(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SubmitRevision", reflect.TypeOf((*MockGerritClient)(nil).SubmitRevision), varargs...)
 }
 
@@ -509,7 +509,7 @@ func (m *MockGerritServer) AbandonChange(arg0 context.Context, arg1 *AbandonChan
 }
 
 // AbandonChange indicates an expected call of AbandonChange.
-func (mr *MockGerritServerMockRecorder) AbandonChange(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) AbandonChange(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AbandonChange", reflect.TypeOf((*MockGerritServer)(nil).AbandonChange), arg0, arg1)
 }
@@ -524,7 +524,7 @@ func (m *MockGerritServer) AddReviewer(arg0 context.Context, arg1 *AddReviewerRe
 }
 
 // AddReviewer indicates an expected call of AddReviewer.
-func (mr *MockGerritServerMockRecorder) AddReviewer(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) AddReviewer(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AddReviewer", reflect.TypeOf((*MockGerritServer)(nil).AddReviewer), arg0, arg1)
 }
@@ -539,7 +539,7 @@ func (m *MockGerritServer) AddToAttentionSet(arg0 context.Context, arg1 *Attenti
 }
 
 // AddToAttentionSet indicates an expected call of AddToAttentionSet.
-func (mr *MockGerritServerMockRecorder) AddToAttentionSet(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) AddToAttentionSet(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "AddToAttentionSet", reflect.TypeOf((*MockGerritServer)(nil).AddToAttentionSet), arg0, arg1)
 }
@@ -554,7 +554,7 @@ func (m *MockGerritServer) ChangeEditFileContent(arg0 context.Context, arg1 *Cha
 }
 
 // ChangeEditFileContent indicates an expected call of ChangeEditFileContent.
-func (mr *MockGerritServerMockRecorder) ChangeEditFileContent(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) ChangeEditFileContent(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ChangeEditFileContent", reflect.TypeOf((*MockGerritServer)(nil).ChangeEditFileContent), arg0, arg1)
 }
@@ -569,7 +569,7 @@ func (m *MockGerritServer) ChangeEditPublish(arg0 context.Context, arg1 *ChangeE
 }
 
 // ChangeEditPublish indicates an expected call of ChangeEditPublish.
-func (mr *MockGerritServerMockRecorder) ChangeEditPublish(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) ChangeEditPublish(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ChangeEditPublish", reflect.TypeOf((*MockGerritServer)(nil).ChangeEditPublish), arg0, arg1)
 }
@@ -584,7 +584,7 @@ func (m *MockGerritServer) CreateChange(arg0 context.Context, arg1 *CreateChange
 }
 
 // CreateChange indicates an expected call of CreateChange.
-func (mr *MockGerritServerMockRecorder) CreateChange(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) CreateChange(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateChange", reflect.TypeOf((*MockGerritServer)(nil).CreateChange), arg0, arg1)
 }
@@ -599,7 +599,7 @@ func (m *MockGerritServer) DeleteEditFileContent(arg0 context.Context, arg1 *Del
 }
 
 // DeleteEditFileContent indicates an expected call of DeleteEditFileContent.
-func (mr *MockGerritServerMockRecorder) DeleteEditFileContent(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) DeleteEditFileContent(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteEditFileContent", reflect.TypeOf((*MockGerritServer)(nil).DeleteEditFileContent), arg0, arg1)
 }
@@ -614,7 +614,7 @@ func (m *MockGerritServer) DeleteReviewer(arg0 context.Context, arg1 *DeleteRevi
 }
 
 // DeleteReviewer indicates an expected call of DeleteReviewer.
-func (mr *MockGerritServerMockRecorder) DeleteReviewer(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) DeleteReviewer(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteReviewer", reflect.TypeOf((*MockGerritServer)(nil).DeleteReviewer), arg0, arg1)
 }
@@ -629,7 +629,7 @@ func (m *MockGerritServer) GetChange(arg0 context.Context, arg1 *GetChangeReques
 }
 
 // GetChange indicates an expected call of GetChange.
-func (mr *MockGerritServerMockRecorder) GetChange(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) GetChange(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetChange", reflect.TypeOf((*MockGerritServer)(nil).GetChange), arg0, arg1)
 }
@@ -644,7 +644,7 @@ func (m *MockGerritServer) GetMergeable(arg0 context.Context, arg1 *GetMergeable
 }
 
 // GetMergeable indicates an expected call of GetMergeable.
-func (mr *MockGerritServerMockRecorder) GetMergeable(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) GetMergeable(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetMergeable", reflect.TypeOf((*MockGerritServer)(nil).GetMergeable), arg0, arg1)
 }
@@ -659,7 +659,7 @@ func (m *MockGerritServer) GetMetaDiff(arg0 context.Context, arg1 *GetMetaDiffRe
 }
 
 // GetMetaDiff indicates an expected call of GetMetaDiff.
-func (mr *MockGerritServerMockRecorder) GetMetaDiff(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) GetMetaDiff(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetMetaDiff", reflect.TypeOf((*MockGerritServer)(nil).GetMetaDiff), arg0, arg1)
 }
@@ -674,7 +674,7 @@ func (m *MockGerritServer) GetPureRevert(arg0 context.Context, arg1 *GetPureReve
 }
 
 // GetPureRevert indicates an expected call of GetPureRevert.
-func (mr *MockGerritServerMockRecorder) GetPureRevert(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) GetPureRevert(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetPureRevert", reflect.TypeOf((*MockGerritServer)(nil).GetPureRevert), arg0, arg1)
 }
@@ -689,7 +689,7 @@ func (m *MockGerritServer) GetRefInfo(arg0 context.Context, arg1 *RefInfoRequest
 }
 
 // GetRefInfo indicates an expected call of GetRefInfo.
-func (mr *MockGerritServerMockRecorder) GetRefInfo(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) GetRefInfo(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRefInfo", reflect.TypeOf((*MockGerritServer)(nil).GetRefInfo), arg0, arg1)
 }
@@ -704,7 +704,7 @@ func (m *MockGerritServer) GetRelatedChanges(arg0 context.Context, arg1 *GetRela
 }
 
 // GetRelatedChanges indicates an expected call of GetRelatedChanges.
-func (mr *MockGerritServerMockRecorder) GetRelatedChanges(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) GetRelatedChanges(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetRelatedChanges", reflect.TypeOf((*MockGerritServer)(nil).GetRelatedChanges), arg0, arg1)
 }
@@ -719,7 +719,7 @@ func (m *MockGerritServer) ListChanges(arg0 context.Context, arg1 *ListChangesRe
 }
 
 // ListChanges indicates an expected call of ListChanges.
-func (mr *MockGerritServerMockRecorder) ListChanges(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) ListChanges(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListChanges", reflect.TypeOf((*MockGerritServer)(nil).ListChanges), arg0, arg1)
 }
@@ -734,7 +734,7 @@ func (m *MockGerritServer) ListFileOwners(arg0 context.Context, arg1 *ListFileOw
 }
 
 // ListFileOwners indicates an expected call of ListFileOwners.
-func (mr *MockGerritServerMockRecorder) ListFileOwners(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) ListFileOwners(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListFileOwners", reflect.TypeOf((*MockGerritServer)(nil).ListFileOwners), arg0, arg1)
 }
@@ -749,7 +749,7 @@ func (m *MockGerritServer) ListFiles(arg0 context.Context, arg1 *ListFilesReques
 }
 
 // ListFiles indicates an expected call of ListFiles.
-func (mr *MockGerritServerMockRecorder) ListFiles(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) ListFiles(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListFiles", reflect.TypeOf((*MockGerritServer)(nil).ListFiles), arg0, arg1)
 }
@@ -764,7 +764,7 @@ func (m *MockGerritServer) ListProjects(arg0 context.Context, arg1 *ListProjects
 }
 
 // ListProjects indicates an expected call of ListProjects.
-func (mr *MockGerritServerMockRecorder) ListProjects(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) ListProjects(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListProjects", reflect.TypeOf((*MockGerritServer)(nil).ListProjects), arg0, arg1)
 }
@@ -779,7 +779,7 @@ func (m *MockGerritServer) RevertChange(arg0 context.Context, arg1 *RevertChange
 }
 
 // RevertChange indicates an expected call of RevertChange.
-func (mr *MockGerritServerMockRecorder) RevertChange(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) RevertChange(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "RevertChange", reflect.TypeOf((*MockGerritServer)(nil).RevertChange), arg0, arg1)
 }
@@ -794,7 +794,7 @@ func (m *MockGerritServer) SetReview(arg0 context.Context, arg1 *SetReviewReques
 }
 
 // SetReview indicates an expected call of SetReview.
-func (mr *MockGerritServerMockRecorder) SetReview(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) SetReview(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetReview", reflect.TypeOf((*MockGerritServer)(nil).SetReview), arg0, arg1)
 }
@@ -809,7 +809,7 @@ func (m *MockGerritServer) SubmitChange(arg0 context.Context, arg1 *SubmitChange
 }
 
 // SubmitChange indicates an expected call of SubmitChange.
-func (mr *MockGerritServerMockRecorder) SubmitChange(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) SubmitChange(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SubmitChange", reflect.TypeOf((*MockGerritServer)(nil).SubmitChange), arg0, arg1)
 }
@@ -824,7 +824,7 @@ func (m *MockGerritServer) SubmitRevision(arg0 context.Context, arg1 *SubmitRevi
 }
 
 // SubmitRevision indicates an expected call of SubmitRevision.
-func (mr *MockGerritServerMockRecorder) SubmitRevision(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGerritServerMockRecorder) SubmitRevision(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SubmitRevision", reflect.TypeOf((*MockGerritServer)(nil).SubmitRevision), arg0, arg1)
 }

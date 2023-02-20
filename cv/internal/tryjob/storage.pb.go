@@ -2032,7 +2032,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_rawDescGZIP() []
 
 var file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
 var file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
-var file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_goTypes = []any{
 	(Status)(0),                                   // 0: cv.internal.tryjob.Status
 	(Result_Status)(0),                            // 1: cv.internal.tryjob.Result.Status
 	(ExecutionState_Status)(0),                    // 2: cv.internal.tryjob.ExecutionState.Status
@@ -2117,7 +2117,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Definition); i {
 			case 0:
 				return &v.state
@@ -2129,7 +2129,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Requirement); i {
 			case 0:
 				return &v.state
@@ -2141,7 +2141,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Result); i {
 			case 0:
 				return &v.state
@@ -2153,7 +2153,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*ExecutionState); i {
 			case 0:
 				return &v.state
@@ -2165,7 +2165,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*ExecutionLogEntries); i {
 			case 0:
 				return &v.state
@@ -2177,7 +2177,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*ExecutionLogEntry); i {
 			case 0:
 				return &v.state
@@ -2189,7 +2189,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*TryjobUpdatedEvent); i {
 			case 0:
 				return &v.state
@@ -2201,7 +2201,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*TryjobUpdatedEvents); i {
 			case 0:
 				return &v.state
@@ -2213,7 +2213,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*Definition_Buildbucket); i {
 			case 0:
 				return &v.state
@@ -2225,7 +2225,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*Result_Buildbucket); i {
 			case 0:
 				return &v.state
@@ -2237,7 +2237,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*ExecutionState_Execution); i {
 			case 0:
 				return &v.state
@@ -2249,7 +2249,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*ExecutionState_Execution_Attempt); i {
 			case 0:
 				return &v.state
@@ -2261,7 +2261,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*ExecutionLogEntry_RequirementChanged); i {
 			case 0:
 				return &v.state
@@ -2273,7 +2273,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*ExecutionLogEntry_TryjobSnapshot); i {
 			case 0:
 				return &v.state
@@ -2285,7 +2285,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[14].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[14].Exporter = func(v any, i int) any {
 			switch v := v.(*ExecutionLogEntry_TryjobsLaunched); i {
 			case 0:
 				return &v.state
@@ -2297,7 +2297,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[15].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[15].Exporter = func(v any, i int) any {
 			switch v := v.(*ExecutionLogEntry_TryjobsLaunchFailed); i {
 			case 0:
 				return &v.state
@@ -2309,7 +2309,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[16].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[16].Exporter = func(v any, i int) any {
 			switch v := v.(*ExecutionLogEntry_TryjobLaunchFailed); i {
 			case 0:
 				return &v.state
@@ -2321,7 +2321,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[17].Exporter = func(v any, i int) any {
 			switch v := v.(*ExecutionLogEntry_TryjobsReused); i {
 			case 0:
 				return &v.state
@@ -2333,7 +2333,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[18].Exporter = func(v any, i int) any {
 			switch v := v.(*ExecutionLogEntry_TryjobsEnded); i {
 			case 0:
 				return &v.state
@@ -2345,7 +2345,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[19].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[19].Exporter = func(v any, i int) any {
 			switch v := v.(*ExecutionLogEntry_TryjobDiscarded); i {
 			case 0:
 				return &v.state
@@ -2357,7 +2357,7 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[20].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[20].Exporter = func(v any, i int) any {
 			switch v := v.(*ExecutionLogEntry_RetryDenied); i {
 			case 0:
 				return &v.state
@@ -2370,13 +2370,13 @@ func file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_init() {
 			}
 		}
 	}
-	file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[0].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[0].OneofWrappers = []any{
 		(*Definition_Buildbucket_)(nil),
 	}
-	file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[2].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[2].OneofWrappers = []any{
 		(*Result_Buildbucket_)(nil),
 	}
-	file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[5].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_cv_internal_tryjob_storage_proto_msgTypes[5].OneofWrappers = []any{
 		(*ExecutionLogEntry_RequirementChanged_)(nil),
 		(*ExecutionLogEntry_TryjobsLaunched_)(nil),
 		(*ExecutionLogEntry_TryjobsLaunchFailed_)(nil),

@@ -125,7 +125,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_failure_reason_proto_rawDescGZI
 }
 
 var file_go_chromium_org_luci_analysis_proto_v1_failure_reason_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_analysis_proto_v1_failure_reason_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_proto_v1_failure_reason_proto_goTypes = []any{
 	(*FailureReason)(nil), // 0: luci.analysis.v1.FailureReason
 }
 var file_go_chromium_org_luci_analysis_proto_v1_failure_reason_proto_depIdxs = []int32{
@@ -142,7 +142,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_failure_reason_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_proto_v1_failure_reason_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_failure_reason_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*FailureReason); i {
 			case 0:
 				return &v.state

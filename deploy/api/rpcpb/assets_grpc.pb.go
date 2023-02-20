@@ -105,7 +105,7 @@ func RegisterAssetsServer(s grpc.ServiceRegistrar, srv AssetsServer) {
 	s.RegisterService(&Assets_ServiceDesc, srv)
 }
 
-func _Assets_GetAsset_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Assets_GetAsset_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetAssetRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -117,13 +117,13 @@ func _Assets_GetAsset_Handler(srv interface{}, ctx context.Context, dec func(int
 		Server:     srv,
 		FullMethod: "/deploy.service.Assets/GetAsset",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AssetsServer).GetAsset(ctx, req.(*GetAssetRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Assets_ListAssets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Assets_ListAssets_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListAssetsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -135,13 +135,13 @@ func _Assets_ListAssets_Handler(srv interface{}, ctx context.Context, dec func(i
 		Server:     srv,
 		FullMethod: "/deploy.service.Assets/ListAssets",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AssetsServer).ListAssets(ctx, req.(*ListAssetsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Assets_ListAssetHistory_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Assets_ListAssetHistory_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListAssetHistoryRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -153,7 +153,7 @@ func _Assets_ListAssetHistory_Handler(srv interface{}, ctx context.Context, dec 
 		Server:     srv,
 		FullMethod: "/deploy.service.Assets/ListAssetHistory",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(AssetsServer).ListAssetHistory(ctx, req.(*ListAssetHistoryRequest))
 	}
 	return interceptor(ctx, in, info, handler)

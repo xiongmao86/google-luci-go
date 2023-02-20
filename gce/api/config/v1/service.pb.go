@@ -451,7 +451,7 @@ func file_go_chromium_org_luci_gce_api_config_v1_service_proto_rawDescGZIP() []b
 }
 
 var file_go_chromium_org_luci_gce_api_config_v1_service_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
-var file_go_chromium_org_luci_gce_api_config_v1_service_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_gce_api_config_v1_service_proto_goTypes = []any{
 	(*DeleteRequest)(nil),         // 0: config.DeleteRequest
 	(*EnsureRequest)(nil),         // 1: config.EnsureRequest
 	(*GetRequest)(nil),            // 2: config.GetRequest
@@ -491,7 +491,7 @@ func file_go_chromium_org_luci_gce_api_config_v1_service_proto_init() {
 	}
 	file_go_chromium_org_luci_gce_api_config_v1_config_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_gce_api_config_v1_service_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_gce_api_config_v1_service_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*DeleteRequest); i {
 			case 0:
 				return &v.state
@@ -503,7 +503,7 @@ func file_go_chromium_org_luci_gce_api_config_v1_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_gce_api_config_v1_service_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_gce_api_config_v1_service_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*EnsureRequest); i {
 			case 0:
 				return &v.state
@@ -515,7 +515,7 @@ func file_go_chromium_org_luci_gce_api_config_v1_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_gce_api_config_v1_service_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_gce_api_config_v1_service_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*GetRequest); i {
 			case 0:
 				return &v.state
@@ -527,7 +527,7 @@ func file_go_chromium_org_luci_gce_api_config_v1_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_gce_api_config_v1_service_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_gce_api_config_v1_service_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*ListRequest); i {
 			case 0:
 				return &v.state
@@ -539,7 +539,7 @@ func file_go_chromium_org_luci_gce_api_config_v1_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_gce_api_config_v1_service_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_gce_api_config_v1_service_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*ListResponse); i {
 			case 0:
 				return &v.state
@@ -551,7 +551,7 @@ func file_go_chromium_org_luci_gce_api_config_v1_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_gce_api_config_v1_service_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_gce_api_config_v1_service_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*UpdateRequest); i {
 			case 0:
 				return &v.state
@@ -757,7 +757,7 @@ func RegisterConfigurationServer(s prpc.Registrar, srv ConfigurationServer) {
 	s.RegisterService(&_Configuration_serviceDesc, srv)
 }
 
-func _Configuration_Delete_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Configuration_Delete_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DeleteRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -769,13 +769,13 @@ func _Configuration_Delete_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/config.Configuration/Delete",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ConfigurationServer).Delete(ctx, req.(*DeleteRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Configuration_Ensure_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Configuration_Ensure_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(EnsureRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -787,13 +787,13 @@ func _Configuration_Ensure_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/config.Configuration/Ensure",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ConfigurationServer).Ensure(ctx, req.(*EnsureRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Configuration_Get_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Configuration_Get_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -805,13 +805,13 @@ func _Configuration_Get_Handler(srv interface{}, ctx context.Context, dec func(i
 		Server:     srv,
 		FullMethod: "/config.Configuration/Get",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ConfigurationServer).Get(ctx, req.(*GetRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Configuration_List_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Configuration_List_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -823,13 +823,13 @@ func _Configuration_List_Handler(srv interface{}, ctx context.Context, dec func(
 		Server:     srv,
 		FullMethod: "/config.Configuration/List",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ConfigurationServer).List(ctx, req.(*ListRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Configuration_Update_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Configuration_Update_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(UpdateRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -841,7 +841,7 @@ func _Configuration_Update_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/config.Configuration/Update",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ConfigurationServer).Update(ctx, req.(*UpdateRequest))
 	}
 	return interceptor(ctx, in, info, handler)

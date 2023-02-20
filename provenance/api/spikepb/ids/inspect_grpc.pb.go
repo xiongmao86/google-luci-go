@@ -75,7 +75,7 @@ func RegisterInspectServer(s grpc.ServiceRegistrar, srv InspectServer) {
 	s.RegisterService(&Inspect_ServiceDesc, srv)
 }
 
-func _Inspect_InspectionReport_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Inspect_InspectionReport_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(InspectionReportRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -87,7 +87,7 @@ func _Inspect_InspectionReport_Handler(srv interface{}, ctx context.Context, dec
 		Server:     srv,
 		FullMethod: "/spike.ids.Inspect/InspectionReport",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(InspectServer).InspectionReport(ctx, req.(*InspectionReportRequest))
 	}
 	return interceptor(ctx, in, info, handler)

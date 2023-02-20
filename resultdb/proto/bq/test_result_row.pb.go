@@ -372,7 +372,7 @@ func file_go_chromium_org_luci_resultdb_proto_bq_test_result_row_proto_rawDescGZ
 }
 
 var file_go_chromium_org_luci_resultdb_proto_bq_test_result_row_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_resultdb_proto_bq_test_result_row_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_resultdb_proto_bq_test_result_row_proto_goTypes = []any{
 	(*TestResultRow)(nil),         // 0: luci.resultdb.bq.TestResultRow
 	(*InvocationRecord)(nil),      // 1: luci.resultdb.bq.InvocationRecord
 	(*v1.StringPair)(nil),         // 2: luci.resultdb.v1.StringPair
@@ -407,7 +407,7 @@ func file_go_chromium_org_luci_resultdb_proto_bq_test_result_row_proto_init() {
 	}
 	file_go_chromium_org_luci_resultdb_proto_bq_common_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_resultdb_proto_bq_test_result_row_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_bq_test_result_row_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*TestResultRow); i {
 			case 0:
 				return &v.state

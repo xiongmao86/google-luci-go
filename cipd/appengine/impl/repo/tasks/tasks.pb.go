@@ -117,7 +117,7 @@ func file_go_chromium_org_luci_cipd_appengine_impl_repo_tasks_tasks_proto_rawDes
 }
 
 var file_go_chromium_org_luci_cipd_appengine_impl_repo_tasks_tasks_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_cipd_appengine_impl_repo_tasks_tasks_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cipd_appengine_impl_repo_tasks_tasks_proto_goTypes = []any{
 	(*RunProcessors)(nil), // 0: tasks.RunProcessors
 	(*v1.Instance)(nil),   // 1: cipd.Instance
 }
@@ -136,7 +136,7 @@ func file_go_chromium_org_luci_cipd_appengine_impl_repo_tasks_tasks_proto_init()
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cipd_appengine_impl_repo_tasks_tasks_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cipd_appengine_impl_repo_tasks_tasks_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*RunProcessors); i {
 			case 0:
 				return &v.state

@@ -447,7 +447,7 @@ func file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_r
 
 var file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
-var file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_goTypes = []any{
 	(RpcError_ErrorCode)(0),  // 0: luci.internal.remote_api.RpcError.ErrorCode
 	(*Request)(nil),          // 1: luci.internal.remote_api.Request
 	(*ApplicationError)(nil), // 2: luci.internal.remote_api.ApplicationError
@@ -470,7 +470,7 @@ func file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_i
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Request); i {
 			case 0:
 				return &v.state
@@ -482,7 +482,7 @@ func file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_i
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*ApplicationError); i {
 			case 0:
 				return &v.state
@@ -494,7 +494,7 @@ func file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_i
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*RpcError); i {
 			case 0:
 				return &v.state
@@ -506,7 +506,7 @@ func file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_i
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_internal_gae_remote_api_remote_api_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*Response); i {
 			case 0:
 				return &v.state

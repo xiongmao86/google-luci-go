@@ -182,7 +182,7 @@ func RegisterTestServer(s grpc.ServiceRegistrar, srv TestServer) {
 	s.RegisterService(&Test_ServiceDesc, srv)
 }
 
-func _Test_Unary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Test_Unary_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(Request)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -194,13 +194,13 @@ func _Test_Unary_Handler(srv interface{}, ctx context.Context, dec func(interfac
 		Server:     srv,
 		FullMethod: "/testpb.Test/Unary",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TestServer).Unary(ctx, req.(*Request))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Test_ServerStream_Handler(srv interface{}, stream grpc.ServerStream) error {
+func _Test_ServerStream_Handler(srv any, stream grpc.ServerStream) error {
 	m := new(Request)
 	if err := stream.RecvMsg(m); err != nil {
 		return err
@@ -221,7 +221,7 @@ func (x *testServerStreamServer) Send(m *Response) error {
 	return x.ServerStream.SendMsg(m)
 }
 
-func _Test_ClientStream_Handler(srv interface{}, stream grpc.ServerStream) error {
+func _Test_ClientStream_Handler(srv any, stream grpc.ServerStream) error {
 	return srv.(TestServer).ClientStream(&testClientStreamServer{stream})
 }
 
@@ -247,7 +247,7 @@ func (x *testClientStreamServer) Recv() (*Request, error) {
 	return m, nil
 }
 
-func _Test_ClientServerStream_Handler(srv interface{}, stream grpc.ServerStream) error {
+func _Test_ClientServerStream_Handler(srv any, stream grpc.ServerStream) error {
 	return srv.(TestServer).ClientServerStream(&testClientServerStreamServer{stream})
 }
 

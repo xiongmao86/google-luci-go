@@ -207,7 +207,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_changelist_proto_rawDescGZIP() 
 
 var file_go_chromium_org_luci_analysis_proto_v1_changelist_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_analysis_proto_v1_changelist_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_analysis_proto_v1_changelist_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_proto_v1_changelist_proto_goTypes = []any{
 	(ChangelistOwnerKind)(0), // 0: luci.analysis.v1.ChangelistOwnerKind
 	(*Changelist)(nil),       // 1: luci.analysis.v1.Changelist
 }
@@ -226,7 +226,7 @@ func file_go_chromium_org_luci_analysis_proto_v1_changelist_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_proto_v1_changelist_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_proto_v1_changelist_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Changelist); i {
 			case 0:
 				return &v.state

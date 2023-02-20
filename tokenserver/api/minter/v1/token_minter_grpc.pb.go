@@ -212,7 +212,7 @@ func RegisterTokenMinterServer(s grpc.ServiceRegistrar, srv TokenMinterServer) {
 	s.RegisterService(&TokenMinter_ServiceDesc, srv)
 }
 
-func _TokenMinter_MintMachineToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _TokenMinter_MintMachineToken_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(MintMachineTokenRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -224,13 +224,13 @@ func _TokenMinter_MintMachineToken_Handler(srv interface{}, ctx context.Context,
 		Server:     srv,
 		FullMethod: "/tokenserver.minter.TokenMinter/MintMachineToken",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TokenMinterServer).MintMachineToken(ctx, req.(*MintMachineTokenRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _TokenMinter_MintDelegationToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _TokenMinter_MintDelegationToken_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(MintDelegationTokenRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -242,13 +242,13 @@ func _TokenMinter_MintDelegationToken_Handler(srv interface{}, ctx context.Conte
 		Server:     srv,
 		FullMethod: "/tokenserver.minter.TokenMinter/MintDelegationToken",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TokenMinterServer).MintDelegationToken(ctx, req.(*MintDelegationTokenRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _TokenMinter_MintProjectToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _TokenMinter_MintProjectToken_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(MintProjectTokenRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -260,13 +260,13 @@ func _TokenMinter_MintProjectToken_Handler(srv interface{}, ctx context.Context,
 		Server:     srv,
 		FullMethod: "/tokenserver.minter.TokenMinter/MintProjectToken",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TokenMinterServer).MintProjectToken(ctx, req.(*MintProjectTokenRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _TokenMinter_MintServiceAccountToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _TokenMinter_MintServiceAccountToken_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(MintServiceAccountTokenRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -278,7 +278,7 @@ func _TokenMinter_MintServiceAccountToken_Handler(srv interface{}, ctx context.C
 		Server:     srv,
 		FullMethod: "/tokenserver.minter.TokenMinter/MintServiceAccountToken",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TokenMinterServer).MintServiceAccountToken(ctx, req.(*MintServiceAccountTokenRequest))
 	}
 	return interceptor(ctx, in, info, handler)

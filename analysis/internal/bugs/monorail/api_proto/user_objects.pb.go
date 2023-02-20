@@ -922,7 +922,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_ob
 
 var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_objects_proto_enumTypes = make([]protoimpl.EnumInfo, 6)
 var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_objects_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
-var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_objects_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_objects_proto_goTypes = []any{
 	(UserSettings_SiteRole)(0),              // 0: monorail.v3.UserSettings.SiteRole
 	(UserSettings_NotificationTraits)(0),    // 1: monorail.v3.UserSettings.NotificationTraits
 	(UserSettings_PrivacyTraits)(0),         // 2: monorail.v3.UserSettings.PrivacyTraits
@@ -958,7 +958,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_ob
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_objects_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_objects_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*User); i {
 			case 0:
 				return &v.state
@@ -970,7 +970,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_ob
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_objects_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_objects_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*UserSettings); i {
 			case 0:
 				return &v.state
@@ -982,7 +982,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_ob
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_objects_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_objects_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*UserSavedQuery); i {
 			case 0:
 				return &v.state
@@ -994,7 +994,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_ob
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_objects_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_objects_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*ProjectStar); i {
 			case 0:
 				return &v.state
@@ -1006,7 +1006,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_ob
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_objects_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_user_objects_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*UserSettings_SiteAccess); i {
 			case 0:
 				return &v.state

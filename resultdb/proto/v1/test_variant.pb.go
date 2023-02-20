@@ -422,7 +422,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_test_variant_proto_rawDescGZIP(
 
 var file_go_chromium_org_luci_resultdb_proto_v1_test_variant_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_resultdb_proto_v1_test_variant_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_go_chromium_org_luci_resultdb_proto_v1_test_variant_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_resultdb_proto_v1_test_variant_proto_goTypes = []any{
 	(TestVariantStatus)(0),       // 0: luci.resultdb.v1.TestVariantStatus
 	(*TestVariant)(nil),          // 1: luci.resultdb.v1.TestVariant
 	(*TestResultBundle)(nil),     // 2: luci.resultdb.v1.TestResultBundle
@@ -456,7 +456,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_test_variant_proto_init() {
 	file_go_chromium_org_luci_resultdb_proto_v1_test_metadata_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_resultdb_proto_v1_test_variant_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_test_variant_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*TestVariant); i {
 			case 0:
 				return &v.state
@@ -468,7 +468,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_test_variant_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_test_variant_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_test_variant_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*TestResultBundle); i {
 			case 0:
 				return &v.state
@@ -480,7 +480,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_test_variant_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_test_variant_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_test_variant_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*TestVariantPredicate); i {
 			case 0:
 				return &v.state

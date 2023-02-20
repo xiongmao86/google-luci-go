@@ -107,7 +107,7 @@ func file_go_chromium_org_luci_luci_notify_api_config_settings_proto_rawDescGZIP
 }
 
 var file_go_chromium_org_luci_luci_notify_api_config_settings_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_luci_notify_api_config_settings_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_luci_notify_api_config_settings_proto_goTypes = []any{
 	(*Settings)(nil), // 0: notify.Settings
 }
 var file_go_chromium_org_luci_luci_notify_api_config_settings_proto_depIdxs = []int32{
@@ -124,7 +124,7 @@ func file_go_chromium_org_luci_luci_notify_api_config_settings_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_luci_notify_api_config_settings_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_luci_notify_api_config_settings_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Settings); i {
 			case 0:
 				return &v.state

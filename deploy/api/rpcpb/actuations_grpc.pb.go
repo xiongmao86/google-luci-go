@@ -100,7 +100,7 @@ func RegisterActuationsServer(s grpc.ServiceRegistrar, srv ActuationsServer) {
 	s.RegisterService(&Actuations_ServiceDesc, srv)
 }
 
-func _Actuations_BeginActuation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Actuations_BeginActuation_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(BeginActuationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -112,13 +112,13 @@ func _Actuations_BeginActuation_Handler(srv interface{}, ctx context.Context, de
 		Server:     srv,
 		FullMethod: "/deploy.service.Actuations/BeginActuation",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ActuationsServer).BeginActuation(ctx, req.(*BeginActuationRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Actuations_EndActuation_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Actuations_EndActuation_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(EndActuationRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -130,7 +130,7 @@ func _Actuations_EndActuation_Handler(srv interface{}, ctx context.Context, dec 
 		Server:     srv,
 		FullMethod: "/deploy.service.Actuations/EndActuation",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(ActuationsServer).EndActuation(ctx, req.(*EndActuationRequest))
 	}
 	return interceptor(ctx, in, info, handler)

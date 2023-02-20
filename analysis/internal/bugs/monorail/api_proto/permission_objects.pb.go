@@ -202,7 +202,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permiss
 
 var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permission_objects_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permission_objects_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permission_objects_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permission_objects_proto_goTypes = []any{
 	(Permission)(0),       // 0: monorail.v3.Permission
 	(*PermissionSet)(nil), // 1: monorail.v3.PermissionSet
 }
@@ -223,7 +223,7 @@ func file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permiss
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permission_objects_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_analysis_internal_bugs_monorail_api_proto_permission_objects_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*PermissionSet); i {
 			case 0:
 				return &v.state

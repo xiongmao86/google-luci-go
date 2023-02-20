@@ -267,7 +267,7 @@ func file_go_chromium_org_luci_logdog_api_endpoints_coordinator_registration_v1_
 }
 
 var file_go_chromium_org_luci_logdog_api_endpoints_coordinator_registration_v1_service_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_logdog_api_endpoints_coordinator_registration_v1_service_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_logdog_api_endpoints_coordinator_registration_v1_service_proto_goTypes = []any{
 	(*RegisterPrefixRequest)(nil),  // 0: logdog.RegisterPrefixRequest
 	(*RegisterPrefixResponse)(nil), // 1: logdog.RegisterPrefixResponse
 	(*durationpb.Duration)(nil),    // 2: google.protobuf.Duration
@@ -291,7 +291,7 @@ func file_go_chromium_org_luci_logdog_api_endpoints_coordinator_registration_v1_
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_registration_v1_service_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_registration_v1_service_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*RegisterPrefixRequest); i {
 			case 0:
 				return &v.state
@@ -303,7 +303,7 @@ func file_go_chromium_org_luci_logdog_api_endpoints_coordinator_registration_v1_
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_registration_v1_service_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_logdog_api_endpoints_coordinator_registration_v1_service_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*RegisterPrefixResponse); i {
 			case 0:
 				return &v.state
@@ -423,7 +423,7 @@ func RegisterRegistrationServer(s prpc.Registrar, srv RegistrationServer) {
 	s.RegisterService(&_Registration_serviceDesc, srv)
 }
 
-func _Registration_RegisterPrefix_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Registration_RegisterPrefix_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(RegisterPrefixRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -435,7 +435,7 @@ func _Registration_RegisterPrefix_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/logdog.Registration/RegisterPrefix",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(RegistrationServer).RegisterPrefix(ctx, req.(*RegisterPrefixRequest))
 	}
 	return interceptor(ctx, in, info, handler)

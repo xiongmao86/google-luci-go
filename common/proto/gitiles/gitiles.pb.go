@@ -1172,7 +1172,7 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_rawDescGZIP() 
 
 var file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
-var file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_goTypes = []any{
 	(ArchiveRequest_Format)(0),   // 0: gitiles.ArchiveRequest.Format
 	(*LogRequest)(nil),           // 1: gitiles.LogRequest
 	(*LogResponse)(nil),          // 2: gitiles.LogResponse
@@ -1224,7 +1224,7 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*LogRequest); i {
 			case 0:
 				return &v.state
@@ -1236,7 +1236,7 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*LogResponse); i {
 			case 0:
 				return &v.state
@@ -1248,7 +1248,7 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*RefsRequest); i {
 			case 0:
 				return &v.state
@@ -1260,7 +1260,7 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*RefsResponse); i {
 			case 0:
 				return &v.state
@@ -1272,7 +1272,7 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*ArchiveRequest); i {
 			case 0:
 				return &v.state
@@ -1284,7 +1284,7 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*ArchiveResponse); i {
 			case 0:
 				return &v.state
@@ -1296,7 +1296,7 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*DownloadFileRequest); i {
 			case 0:
 				return &v.state
@@ -1308,7 +1308,7 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*DownloadFileResponse); i {
 			case 0:
 				return &v.state
@@ -1320,7 +1320,7 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*DownloadDiffRequest); i {
 			case 0:
 				return &v.state
@@ -1332,7 +1332,7 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*DownloadDiffResponse); i {
 			case 0:
 				return &v.state
@@ -1344,7 +1344,7 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*ProjectsRequest); i {
 			case 0:
 				return &v.state
@@ -1356,7 +1356,7 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*ProjectsResponse); i {
 			case 0:
 				return &v.state
@@ -1368,7 +1368,7 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*ListFilesRequest); i {
 			case 0:
 				return &v.state
@@ -1380,7 +1380,7 @@ func file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[13].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_gitiles_gitiles_proto_msgTypes[13].Exporter = func(v any, i int) any {
 			switch v := v.(*ListFilesResponse); i {
 			case 0:
 				return &v.state
@@ -1641,7 +1641,7 @@ func RegisterGitilesServer(s prpc.Registrar, srv GitilesServer) {
 	s.RegisterService(&_Gitiles_serviceDesc, srv)
 }
 
-func _Gitiles_Log_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gitiles_Log_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(LogRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1653,13 +1653,13 @@ func _Gitiles_Log_Handler(srv interface{}, ctx context.Context, dec func(interfa
 		Server:     srv,
 		FullMethod: "/gitiles.Gitiles/Log",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GitilesServer).Log(ctx, req.(*LogRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gitiles_Refs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gitiles_Refs_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(RefsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1671,13 +1671,13 @@ func _Gitiles_Refs_Handler(srv interface{}, ctx context.Context, dec func(interf
 		Server:     srv,
 		FullMethod: "/gitiles.Gitiles/Refs",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GitilesServer).Refs(ctx, req.(*RefsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gitiles_Archive_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gitiles_Archive_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ArchiveRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1689,13 +1689,13 @@ func _Gitiles_Archive_Handler(srv interface{}, ctx context.Context, dec func(int
 		Server:     srv,
 		FullMethod: "/gitiles.Gitiles/Archive",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GitilesServer).Archive(ctx, req.(*ArchiveRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gitiles_DownloadFile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gitiles_DownloadFile_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DownloadFileRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1707,13 +1707,13 @@ func _Gitiles_DownloadFile_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/gitiles.Gitiles/DownloadFile",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GitilesServer).DownloadFile(ctx, req.(*DownloadFileRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gitiles_DownloadDiff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gitiles_DownloadDiff_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DownloadDiffRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1725,13 +1725,13 @@ func _Gitiles_DownloadDiff_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/gitiles.Gitiles/DownloadDiff",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GitilesServer).DownloadDiff(ctx, req.(*DownloadDiffRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gitiles_Projects_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gitiles_Projects_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ProjectsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1743,13 +1743,13 @@ func _Gitiles_Projects_Handler(srv interface{}, ctx context.Context, dec func(in
 		Server:     srv,
 		FullMethod: "/gitiles.Gitiles/Projects",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GitilesServer).Projects(ctx, req.(*ProjectsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gitiles_ListFiles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gitiles_ListFiles_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListFilesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1761,7 +1761,7 @@ func _Gitiles_ListFiles_Handler(srv interface{}, ctx context.Context, dec func(i
 		Server:     srv,
 		FullMethod: "/gitiles.Gitiles/ListFiles",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GitilesServer).ListFiles(ctx, req.(*ListFilesRequest))
 	}
 	return interceptor(ctx, in, info, handler)

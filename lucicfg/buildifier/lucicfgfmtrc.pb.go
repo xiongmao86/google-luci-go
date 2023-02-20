@@ -270,7 +270,7 @@ func file_lucicfgfmtrc_proto_rawDescGZIP() []byte {
 }
 
 var file_lucicfgfmtrc_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_lucicfgfmtrc_proto_goTypes = []interface{}{
+var file_lucicfgfmtrc_proto_goTypes = []any{
 	(*LucicfgFmtConfig)(nil),                        // 0: lucicfgfmtconfig.LucicfgFmtConfig
 	(*LucicfgFmtConfig_Rules)(nil),                  // 1: lucicfgfmtconfig.LucicfgFmtConfig.Rules
 	(*LucicfgFmtConfig_Rules_FunctionArgsSort)(nil), // 2: lucicfgfmtconfig.LucicfgFmtConfig.Rules.FunctionArgsSort
@@ -291,7 +291,7 @@ func file_lucicfgfmtrc_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_lucicfgfmtrc_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_lucicfgfmtrc_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*LucicfgFmtConfig); i {
 			case 0:
 				return &v.state
@@ -303,7 +303,7 @@ func file_lucicfgfmtrc_proto_init() {
 				return nil
 			}
 		}
-		file_lucicfgfmtrc_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_lucicfgfmtrc_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*LucicfgFmtConfig_Rules); i {
 			case 0:
 				return &v.state
@@ -315,7 +315,7 @@ func file_lucicfgfmtrc_proto_init() {
 				return nil
 			}
 		}
-		file_lucicfgfmtrc_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_lucicfgfmtrc_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*LucicfgFmtConfig_Rules_FunctionArgsSort); i {
 			case 0:
 				return &v.state

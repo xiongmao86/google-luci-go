@@ -128,7 +128,7 @@ func RegisterLoginSessionsServer(s grpc.ServiceRegistrar, srv LoginSessionsServe
 	s.RegisterService(&LoginSessions_ServiceDesc, srv)
 }
 
-func _LoginSessions_CreateLoginSession_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _LoginSessions_CreateLoginSession_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CreateLoginSessionRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -140,13 +140,13 @@ func _LoginSessions_CreateLoginSession_Handler(srv interface{}, ctx context.Cont
 		Server:     srv,
 		FullMethod: "/luci.auth.loginsessions.LoginSessions/CreateLoginSession",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(LoginSessionsServer).CreateLoginSession(ctx, req.(*CreateLoginSessionRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _LoginSessions_GetLoginSession_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _LoginSessions_GetLoginSession_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetLoginSessionRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -158,7 +158,7 @@ func _LoginSessions_GetLoginSession_Handler(srv interface{}, ctx context.Context
 		Server:     srv,
 		FullMethod: "/luci.auth.loginsessions.LoginSessions/GetLoginSession",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(LoginSessionsServer).GetLoginSession(ctx, req.(*GetLoginSessionRequest))
 	}
 	return interceptor(ctx, in, info, handler)

@@ -533,7 +533,7 @@ func file_go_chromium_org_luci_cv_api_v0_run_proto_rawDescGZIP() []byte {
 
 var file_go_chromium_org_luci_cv_api_v0_run_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_cv_api_v0_run_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_go_chromium_org_luci_cv_api_v0_run_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_cv_api_v0_run_proto_goTypes = []any{
 	(Run_Status)(0),               // 0: cv.v0.Run.Status
 	(*Run)(nil),                   // 1: cv.v0.Run
 	(*GerritChange)(nil),          // 2: cv.v0.GerritChange
@@ -564,7 +564,7 @@ func file_go_chromium_org_luci_cv_api_v0_run_proto_init() {
 	}
 	file_go_chromium_org_luci_cv_api_v0_tryjob_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_cv_api_v0_run_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_v0_run_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Run); i {
 			case 0:
 				return &v.state
@@ -576,7 +576,7 @@ func file_go_chromium_org_luci_cv_api_v0_run_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_v0_run_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_v0_run_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*GerritChange); i {
 			case 0:
 				return &v.state
@@ -588,7 +588,7 @@ func file_go_chromium_org_luci_cv_api_v0_run_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_cv_api_v0_run_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_cv_api_v0_run_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*Run_Submission); i {
 			case 0:
 				return &v.state

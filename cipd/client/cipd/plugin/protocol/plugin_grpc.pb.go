@@ -103,7 +103,7 @@ func RegisterHostServer(s grpc.ServiceRegistrar, srv HostServer) {
 	s.RegisterService(&Host_ServiceDesc, srv)
 }
 
-func _Host_Log_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Host_Log_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(LogRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -115,13 +115,13 @@ func _Host_Log_Handler(srv interface{}, ctx context.Context, dec func(interface{
 		Server:     srv,
 		FullMethod: "/cipd.plugin.Host/Log",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(HostServer).Log(ctx, req.(*LogRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Host_ListMetadata_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Host_ListMetadata_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListMetadataRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -133,7 +133,7 @@ func _Host_ListMetadata_Handler(srv interface{}, ctx context.Context, dec func(i
 		Server:     srv,
 		FullMethod: "/cipd.plugin.Host/ListMetadata",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(HostServer).ListMetadata(ctx, req.(*ListMetadataRequest))
 	}
 	return interceptor(ctx, in, info, handler)

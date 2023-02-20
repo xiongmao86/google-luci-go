@@ -224,7 +224,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_rawDescGZIP() []
 }
 
 var file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_goTypes = []any{
 	(*Artifact)(nil),              // 0: luci.resultdb.v1.Artifact
 	(*timestamppb.Timestamp)(nil), // 1: google.protobuf.Timestamp
 }
@@ -243,7 +243,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_artifact_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Artifact); i {
 			case 0:
 				return &v.state

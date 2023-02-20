@@ -39,7 +39,7 @@ func (m *MockGitilesClient) EXPECT() *MockGitilesClientMockRecorder {
 // Archive mocks base method.
 func (m *MockGitilesClient) Archive(ctx context.Context, in *gitiles.ArchiveRequest, opts ...grpc.CallOption) (*gitiles.ArchiveResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -50,16 +50,16 @@ func (m *MockGitilesClient) Archive(ctx context.Context, in *gitiles.ArchiveRequ
 }
 
 // Archive indicates an expected call of Archive.
-func (mr *MockGitilesClientMockRecorder) Archive(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGitilesClientMockRecorder) Archive(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Archive", reflect.TypeOf((*MockGitilesClient)(nil).Archive), varargs...)
 }
 
 // DownloadDiff mocks base method.
 func (m *MockGitilesClient) DownloadDiff(ctx context.Context, in *gitiles.DownloadDiffRequest, opts ...grpc.CallOption) (*gitiles.DownloadDiffResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -70,16 +70,16 @@ func (m *MockGitilesClient) DownloadDiff(ctx context.Context, in *gitiles.Downlo
 }
 
 // DownloadDiff indicates an expected call of DownloadDiff.
-func (mr *MockGitilesClientMockRecorder) DownloadDiff(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGitilesClientMockRecorder) DownloadDiff(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DownloadDiff", reflect.TypeOf((*MockGitilesClient)(nil).DownloadDiff), varargs...)
 }
 
 // DownloadFile mocks base method.
 func (m *MockGitilesClient) DownloadFile(ctx context.Context, in *gitiles.DownloadFileRequest, opts ...grpc.CallOption) (*gitiles.DownloadFileResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -90,16 +90,16 @@ func (m *MockGitilesClient) DownloadFile(ctx context.Context, in *gitiles.Downlo
 }
 
 // DownloadFile indicates an expected call of DownloadFile.
-func (mr *MockGitilesClientMockRecorder) DownloadFile(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGitilesClientMockRecorder) DownloadFile(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DownloadFile", reflect.TypeOf((*MockGitilesClient)(nil).DownloadFile), varargs...)
 }
 
 // ListFiles mocks base method.
 func (m *MockGitilesClient) ListFiles(ctx context.Context, in *gitiles.ListFilesRequest, opts ...grpc.CallOption) (*gitiles.ListFilesResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -110,16 +110,16 @@ func (m *MockGitilesClient) ListFiles(ctx context.Context, in *gitiles.ListFiles
 }
 
 // ListFiles indicates an expected call of ListFiles.
-func (mr *MockGitilesClientMockRecorder) ListFiles(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGitilesClientMockRecorder) ListFiles(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListFiles", reflect.TypeOf((*MockGitilesClient)(nil).ListFiles), varargs...)
 }
 
 // Log mocks base method.
 func (m *MockGitilesClient) Log(ctx context.Context, in *gitiles.LogRequest, opts ...grpc.CallOption) (*gitiles.LogResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -130,16 +130,16 @@ func (m *MockGitilesClient) Log(ctx context.Context, in *gitiles.LogRequest, opt
 }
 
 // Log indicates an expected call of Log.
-func (mr *MockGitilesClientMockRecorder) Log(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGitilesClientMockRecorder) Log(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Log", reflect.TypeOf((*MockGitilesClient)(nil).Log), varargs...)
 }
 
 // Projects mocks base method.
 func (m *MockGitilesClient) Projects(ctx context.Context, in *gitiles.ProjectsRequest, opts ...grpc.CallOption) (*gitiles.ProjectsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -150,16 +150,16 @@ func (m *MockGitilesClient) Projects(ctx context.Context, in *gitiles.ProjectsRe
 }
 
 // Projects indicates an expected call of Projects.
-func (mr *MockGitilesClientMockRecorder) Projects(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGitilesClientMockRecorder) Projects(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Projects", reflect.TypeOf((*MockGitilesClient)(nil).Projects), varargs...)
 }
 
 // Refs mocks base method.
 func (m *MockGitilesClient) Refs(ctx context.Context, in *gitiles.RefsRequest, opts ...grpc.CallOption) (*gitiles.RefsResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -170,9 +170,9 @@ func (m *MockGitilesClient) Refs(ctx context.Context, in *gitiles.RefsRequest, o
 }
 
 // Refs indicates an expected call of Refs.
-func (mr *MockGitilesClientMockRecorder) Refs(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockGitilesClientMockRecorder) Refs(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Refs", reflect.TypeOf((*MockGitilesClient)(nil).Refs), varargs...)
 }
 
@@ -209,7 +209,7 @@ func (m *MockGitilesServer) Archive(arg0 context.Context, arg1 *gitiles.ArchiveR
 }
 
 // Archive indicates an expected call of Archive.
-func (mr *MockGitilesServerMockRecorder) Archive(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGitilesServerMockRecorder) Archive(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Archive", reflect.TypeOf((*MockGitilesServer)(nil).Archive), arg0, arg1)
 }
@@ -224,7 +224,7 @@ func (m *MockGitilesServer) DownloadDiff(arg0 context.Context, arg1 *gitiles.Dow
 }
 
 // DownloadDiff indicates an expected call of DownloadDiff.
-func (mr *MockGitilesServerMockRecorder) DownloadDiff(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGitilesServerMockRecorder) DownloadDiff(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DownloadDiff", reflect.TypeOf((*MockGitilesServer)(nil).DownloadDiff), arg0, arg1)
 }
@@ -239,7 +239,7 @@ func (m *MockGitilesServer) DownloadFile(arg0 context.Context, arg1 *gitiles.Dow
 }
 
 // DownloadFile indicates an expected call of DownloadFile.
-func (mr *MockGitilesServerMockRecorder) DownloadFile(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGitilesServerMockRecorder) DownloadFile(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DownloadFile", reflect.TypeOf((*MockGitilesServer)(nil).DownloadFile), arg0, arg1)
 }
@@ -254,7 +254,7 @@ func (m *MockGitilesServer) ListFiles(arg0 context.Context, arg1 *gitiles.ListFi
 }
 
 // ListFiles indicates an expected call of ListFiles.
-func (mr *MockGitilesServerMockRecorder) ListFiles(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGitilesServerMockRecorder) ListFiles(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListFiles", reflect.TypeOf((*MockGitilesServer)(nil).ListFiles), arg0, arg1)
 }
@@ -269,7 +269,7 @@ func (m *MockGitilesServer) Log(arg0 context.Context, arg1 *gitiles.LogRequest) 
 }
 
 // Log indicates an expected call of Log.
-func (mr *MockGitilesServerMockRecorder) Log(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGitilesServerMockRecorder) Log(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Log", reflect.TypeOf((*MockGitilesServer)(nil).Log), arg0, arg1)
 }
@@ -284,7 +284,7 @@ func (m *MockGitilesServer) Projects(arg0 context.Context, arg1 *gitiles.Project
 }
 
 // Projects indicates an expected call of Projects.
-func (mr *MockGitilesServerMockRecorder) Projects(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGitilesServerMockRecorder) Projects(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Projects", reflect.TypeOf((*MockGitilesServer)(nil).Projects), arg0, arg1)
 }
@@ -299,7 +299,7 @@ func (m *MockGitilesServer) Refs(arg0 context.Context, arg1 *gitiles.RefsRequest
 }
 
 // Refs indicates an expected call of Refs.
-func (mr *MockGitilesServerMockRecorder) Refs(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockGitilesServerMockRecorder) Refs(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Refs", reflect.TypeOf((*MockGitilesServer)(nil).Refs), arg0, arg1)
 }

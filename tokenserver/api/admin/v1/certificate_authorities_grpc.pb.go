@@ -138,7 +138,7 @@ func RegisterCertificateAuthoritiesServer(s grpc.ServiceRegistrar, srv Certifica
 	s.RegisterService(&CertificateAuthorities_ServiceDesc, srv)
 }
 
-func _CertificateAuthorities_FetchCRL_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _CertificateAuthorities_FetchCRL_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(FetchCRLRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -150,13 +150,13 @@ func _CertificateAuthorities_FetchCRL_Handler(srv interface{}, ctx context.Conte
 		Server:     srv,
 		FullMethod: "/tokenserver.admin.CertificateAuthorities/FetchCRL",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(CertificateAuthoritiesServer).FetchCRL(ctx, req.(*FetchCRLRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _CertificateAuthorities_ListCAs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _CertificateAuthorities_ListCAs_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(emptypb.Empty)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -168,13 +168,13 @@ func _CertificateAuthorities_ListCAs_Handler(srv interface{}, ctx context.Contex
 		Server:     srv,
 		FullMethod: "/tokenserver.admin.CertificateAuthorities/ListCAs",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(CertificateAuthoritiesServer).ListCAs(ctx, req.(*emptypb.Empty))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _CertificateAuthorities_GetCAStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _CertificateAuthorities_GetCAStatus_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetCAStatusRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -186,13 +186,13 @@ func _CertificateAuthorities_GetCAStatus_Handler(srv interface{}, ctx context.Co
 		Server:     srv,
 		FullMethod: "/tokenserver.admin.CertificateAuthorities/GetCAStatus",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(CertificateAuthoritiesServer).GetCAStatus(ctx, req.(*GetCAStatusRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _CertificateAuthorities_IsRevokedCert_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _CertificateAuthorities_IsRevokedCert_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(IsRevokedCertRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -204,13 +204,13 @@ func _CertificateAuthorities_IsRevokedCert_Handler(srv interface{}, ctx context.
 		Server:     srv,
 		FullMethod: "/tokenserver.admin.CertificateAuthorities/IsRevokedCert",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(CertificateAuthoritiesServer).IsRevokedCert(ctx, req.(*IsRevokedCertRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _CertificateAuthorities_CheckCertificate_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _CertificateAuthorities_CheckCertificate_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CheckCertificateRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -222,7 +222,7 @@ func _CertificateAuthorities_CheckCertificate_Handler(srv interface{}, ctx conte
 		Server:     srv,
 		FullMethod: "/tokenserver.admin.CertificateAuthorities/CheckCertificate",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(CertificateAuthoritiesServer).CheckCertificate(ctx, req.(*CheckCertificateRequest))
 	}
 	return interceptor(ctx, in, info, handler)

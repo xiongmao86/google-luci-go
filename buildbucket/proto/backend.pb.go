@@ -1022,7 +1022,7 @@ func file_go_chromium_org_luci_buildbucket_proto_backend_proto_rawDescGZIP() []b
 }
 
 var file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
-var file_go_chromium_org_luci_buildbucket_proto_backend_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_buildbucket_proto_backend_proto_goTypes = []any{
 	(*RunTaskRequest)(nil),                             // 0: buildbucket.v2.RunTaskRequest
 	(*FetchTasksRequest)(nil),                          // 1: buildbucket.v2.FetchTasksRequest
 	(*FetchTasksResponse)(nil),                         // 2: buildbucket.v2.FetchTasksResponse
@@ -1087,7 +1087,7 @@ func file_go_chromium_org_luci_buildbucket_proto_backend_proto_init() {
 	file_go_chromium_org_luci_buildbucket_proto_launcher_proto_init()
 	file_go_chromium_org_luci_buildbucket_proto_task_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*RunTaskRequest); i {
 			case 0:
 				return &v.state
@@ -1099,7 +1099,7 @@ func file_go_chromium_org_luci_buildbucket_proto_backend_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*FetchTasksRequest); i {
 			case 0:
 				return &v.state
@@ -1111,7 +1111,7 @@ func file_go_chromium_org_luci_buildbucket_proto_backend_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*FetchTasksResponse); i {
 			case 0:
 				return &v.state
@@ -1123,7 +1123,7 @@ func file_go_chromium_org_luci_buildbucket_proto_backend_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*CancelTasksRequest); i {
 			case 0:
 				return &v.state
@@ -1135,7 +1135,7 @@ func file_go_chromium_org_luci_buildbucket_proto_backend_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*CancelTasksResponse); i {
 			case 0:
 				return &v.state
@@ -1147,7 +1147,7 @@ func file_go_chromium_org_luci_buildbucket_proto_backend_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[5].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[5].Exporter = func(v any, i int) any {
 			switch v := v.(*ValidateConfigsRequest); i {
 			case 0:
 				return &v.state
@@ -1159,7 +1159,7 @@ func file_go_chromium_org_luci_buildbucket_proto_backend_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[6].Exporter = func(v any, i int) any {
 			switch v := v.(*ValidateConfigsResponse); i {
 			case 0:
 				return &v.state
@@ -1171,7 +1171,7 @@ func file_go_chromium_org_luci_buildbucket_proto_backend_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[7].Exporter = func(v any, i int) any {
 			switch v := v.(*RunTaskRequest_AgentExecutable); i {
 			case 0:
 				return &v.state
@@ -1183,7 +1183,7 @@ func file_go_chromium_org_luci_buildbucket_proto_backend_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[8].Exporter = func(v any, i int) any {
 			switch v := v.(*RunTaskRequest_AgentExecutable_AgentSource); i {
 			case 0:
 				return &v.state
@@ -1195,7 +1195,7 @@ func file_go_chromium_org_luci_buildbucket_proto_backend_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[10].Exporter = func(v any, i int) any {
 			switch v := v.(*ValidateConfigsRequest_ConfigContext); i {
 			case 0:
 				return &v.state
@@ -1207,7 +1207,7 @@ func file_go_chromium_org_luci_buildbucket_proto_backend_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_backend_proto_msgTypes[11].Exporter = func(v any, i int) any {
 			switch v := v.(*ValidateConfigsResponse_ErrorDetail); i {
 			case 0:
 				return &v.state
@@ -1442,7 +1442,7 @@ func RegisterTaskBackendServer(s prpc.Registrar, srv TaskBackendServer) {
 	s.RegisterService(&_TaskBackend_serviceDesc, srv)
 }
 
-func _TaskBackend_RunTask_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _TaskBackend_RunTask_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(RunTaskRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1454,13 +1454,13 @@ func _TaskBackend_RunTask_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/buildbucket.v2.TaskBackend/RunTask",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TaskBackendServer).RunTask(ctx, req.(*RunTaskRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _TaskBackend_FetchTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _TaskBackend_FetchTasks_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(FetchTasksRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1472,13 +1472,13 @@ func _TaskBackend_FetchTasks_Handler(srv interface{}, ctx context.Context, dec f
 		Server:     srv,
 		FullMethod: "/buildbucket.v2.TaskBackend/FetchTasks",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TaskBackendServer).FetchTasks(ctx, req.(*FetchTasksRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _TaskBackend_CancelTasks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _TaskBackend_CancelTasks_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CancelTasksRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1490,13 +1490,13 @@ func _TaskBackend_CancelTasks_Handler(srv interface{}, ctx context.Context, dec 
 		Server:     srv,
 		FullMethod: "/buildbucket.v2.TaskBackend/CancelTasks",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TaskBackendServer).CancelTasks(ctx, req.(*CancelTasksRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _TaskBackend_ValidateConfigs_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _TaskBackend_ValidateConfigs_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ValidateConfigsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -1508,7 +1508,7 @@ func _TaskBackend_ValidateConfigs_Handler(srv interface{}, ctx context.Context, 
 		Server:     srv,
 		FullMethod: "/buildbucket.v2.TaskBackend/ValidateConfigs",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(TaskBackendServer).ValidateConfigs(ctx, req.(*ValidateConfigsRequest))
 	}
 	return interceptor(ctx, in, info, handler)

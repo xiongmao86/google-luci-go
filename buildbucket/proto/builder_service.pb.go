@@ -291,7 +291,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builder_service_proto_rawDescGZ
 }
 
 var file_go_chromium_org_luci_buildbucket_proto_builder_service_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_go_chromium_org_luci_buildbucket_proto_builder_service_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_buildbucket_proto_builder_service_proto_goTypes = []any{
 	(*GetBuilderRequest)(nil),    // 0: buildbucket.v2.GetBuilderRequest
 	(*ListBuildersRequest)(nil),  // 1: buildbucket.v2.ListBuildersRequest
 	(*ListBuildersResponse)(nil), // 2: buildbucket.v2.ListBuildersResponse
@@ -319,7 +319,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builder_service_proto_init() {
 	}
 	file_go_chromium_org_luci_buildbucket_proto_builder_common_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_buildbucket_proto_builder_service_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builder_service_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*GetBuilderRequest); i {
 			case 0:
 				return &v.state
@@ -331,7 +331,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builder_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builder_service_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builder_service_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*ListBuildersRequest); i {
 			case 0:
 				return &v.state
@@ -343,7 +343,7 @@ func file_go_chromium_org_luci_buildbucket_proto_builder_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_builder_service_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_builder_service_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*ListBuildersResponse); i {
 			case 0:
 				return &v.state
@@ -468,7 +468,7 @@ func RegisterBuildersServer(s prpc.Registrar, srv BuildersServer) {
 	s.RegisterService(&_Builders_serviceDesc, srv)
 }
 
-func _Builders_GetBuilder_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Builders_GetBuilder_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetBuilderRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -480,13 +480,13 @@ func _Builders_GetBuilder_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/buildbucket.v2.Builders/GetBuilder",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BuildersServer).GetBuilder(ctx, req.(*GetBuilderRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Builders_ListBuilders_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Builders_ListBuilders_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListBuildersRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -498,7 +498,7 @@ func _Builders_ListBuilders_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: "/buildbucket.v2.Builders/ListBuilders",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(BuildersServer).ListBuilders(ctx, req.(*ListBuildersRequest))
 	}
 	return interceptor(ctx, in, info, handler)

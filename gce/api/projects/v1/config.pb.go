@@ -197,7 +197,7 @@ func file_go_chromium_org_luci_gce_api_projects_v1_config_proto_rawDescGZIP() []
 }
 
 var file_go_chromium_org_luci_gce_api_projects_v1_config_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_gce_api_projects_v1_config_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_gce_api_projects_v1_config_proto_goTypes = []any{
 	(*Config)(nil),  // 0: projects.Config
 	(*Configs)(nil), // 1: projects.Configs
 }
@@ -216,7 +216,7 @@ func file_go_chromium_org_luci_gce_api_projects_v1_config_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_gce_api_projects_v1_config_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_gce_api_projects_v1_config_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*Config); i {
 			case 0:
 				return &v.state
@@ -228,7 +228,7 @@ func file_go_chromium_org_luci_gce_api_projects_v1_config_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_gce_api_projects_v1_config_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_gce_api_projects_v1_config_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*Configs); i {
 			case 0:
 				return &v.state

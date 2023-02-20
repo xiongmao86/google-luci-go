@@ -37,7 +37,7 @@ func (m *MockBuildersClient) EXPECT() *MockBuildersClientMockRecorder {
 // GetBuilder mocks base method.
 func (m *MockBuildersClient) GetBuilder(ctx context.Context, in *GetBuilderRequest, opts ...grpc.CallOption) (*BuilderItem, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -48,16 +48,16 @@ func (m *MockBuildersClient) GetBuilder(ctx context.Context, in *GetBuilderReque
 }
 
 // GetBuilder indicates an expected call of GetBuilder.
-func (mr *MockBuildersClientMockRecorder) GetBuilder(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockBuildersClientMockRecorder) GetBuilder(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetBuilder", reflect.TypeOf((*MockBuildersClient)(nil).GetBuilder), varargs...)
 }
 
 // ListBuilders mocks base method.
 func (m *MockBuildersClient) ListBuilders(ctx context.Context, in *ListBuildersRequest, opts ...grpc.CallOption) (*ListBuildersResponse, error) {
 	m.ctrl.T.Helper()
-	varargs := []interface{}{ctx, in}
+	varargs := []any{ctx, in}
 	for _, a := range opts {
 		varargs = append(varargs, a)
 	}
@@ -68,9 +68,9 @@ func (m *MockBuildersClient) ListBuilders(ctx context.Context, in *ListBuildersR
 }
 
 // ListBuilders indicates an expected call of ListBuilders.
-func (mr *MockBuildersClientMockRecorder) ListBuilders(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+func (mr *MockBuildersClientMockRecorder) ListBuilders(ctx, in any, opts ...any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
-	varargs := append([]interface{}{ctx, in}, opts...)
+	varargs := append([]any{ctx, in}, opts...)
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListBuilders", reflect.TypeOf((*MockBuildersClient)(nil).ListBuilders), varargs...)
 }
 
@@ -107,7 +107,7 @@ func (m *MockBuildersServer) GetBuilder(arg0 context.Context, arg1 *GetBuilderRe
 }
 
 // GetBuilder indicates an expected call of GetBuilder.
-func (mr *MockBuildersServerMockRecorder) GetBuilder(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockBuildersServerMockRecorder) GetBuilder(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetBuilder", reflect.TypeOf((*MockBuildersServer)(nil).GetBuilder), arg0, arg1)
 }
@@ -122,7 +122,7 @@ func (m *MockBuildersServer) ListBuilders(arg0 context.Context, arg1 *ListBuilde
 }
 
 // ListBuilders indicates an expected call of ListBuilders.
-func (mr *MockBuildersServerMockRecorder) ListBuilders(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockBuildersServerMockRecorder) ListBuilders(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListBuilders", reflect.TypeOf((*MockBuildersServer)(nil).ListBuilders), arg0, arg1)
 }

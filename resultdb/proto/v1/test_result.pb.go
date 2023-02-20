@@ -718,7 +718,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_rawDescGZIP()
 
 var file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
 var file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_goTypes = []any{
 	(TestStatus)(0),               // 0: luci.resultdb.v1.TestStatus
 	(ExonerationReason)(0),        // 1: luci.resultdb.v1.ExonerationReason
 	(*TestResult)(nil),            // 2: luci.resultdb.v1.TestResult
@@ -758,7 +758,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_init() {
 	file_go_chromium_org_luci_resultdb_proto_v1_test_metadata_proto_init()
 	file_go_chromium_org_luci_resultdb_proto_v1_failure_reason_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*TestResult); i {
 			case 0:
 				return &v.state
@@ -770,7 +770,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_resultdb_proto_v1_test_result_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*TestExoneration); i {
 			case 0:
 				return &v.state

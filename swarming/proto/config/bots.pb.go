@@ -683,7 +683,7 @@ func file_go_chromium_org_luci_swarming_proto_config_bots_proto_rawDescGZIP() []
 }
 
 var file_go_chromium_org_luci_swarming_proto_config_bots_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
-var file_go_chromium_org_luci_swarming_proto_config_bots_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_swarming_proto_config_bots_proto_goTypes = []any{
 	(*BotsCfg)(nil),               // 0: swarming.config.BotsCfg
 	(*BotGroup)(nil),              // 1: swarming.config.BotGroup
 	(*BotAuth)(nil),               // 2: swarming.config.BotAuth
@@ -708,7 +708,7 @@ func file_go_chromium_org_luci_swarming_proto_config_bots_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_swarming_proto_config_bots_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_bots_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*BotsCfg); i {
 			case 0:
 				return &v.state
@@ -720,7 +720,7 @@ func file_go_chromium_org_luci_swarming_proto_config_bots_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_bots_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_bots_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*BotGroup); i {
 			case 0:
 				return &v.state
@@ -732,7 +732,7 @@ func file_go_chromium_org_luci_swarming_proto_config_bots_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_bots_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_bots_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*BotAuth); i {
 			case 0:
 				return &v.state
@@ -744,7 +744,7 @@ func file_go_chromium_org_luci_swarming_proto_config_bots_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_bots_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_bots_proto_msgTypes[3].Exporter = func(v any, i int) any {
 			switch v := v.(*BotGroup_RBEMigration); i {
 			case 0:
 				return &v.state
@@ -756,7 +756,7 @@ func file_go_chromium_org_luci_swarming_proto_config_bots_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_swarming_proto_config_bots_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_swarming_proto_config_bots_proto_msgTypes[4].Exporter = func(v any, i int) any {
 			switch v := v.(*BotAuth_GCE); i {
 			case 0:
 				return &v.state

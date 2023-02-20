@@ -178,7 +178,7 @@ func file_go_chromium_org_luci_common_tsmon_ts_mon_proto_service_proto_rawDescGZ
 }
 
 var file_go_chromium_org_luci_common_tsmon_ts_mon_proto_service_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_common_tsmon_ts_mon_proto_service_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_common_tsmon_ts_mon_proto_service_proto_goTypes = []any{
 	(*MonitoringInsertRequest)(nil),  // 0: google.internal.prodx.mon.v1.MonitoringInsertRequest
 	(*MonitoringInsertResponse)(nil), // 1: google.internal.prodx.mon.v1.MonitoringInsertResponse
 	(*MetricsPayload)(nil),           // 2: ts_mon.proto.MetricsPayload
@@ -203,7 +203,7 @@ func file_go_chromium_org_luci_common_tsmon_ts_mon_proto_service_proto_init() {
 	}
 	file_go_chromium_org_luci_common_tsmon_ts_mon_proto_metrics_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_common_tsmon_ts_mon_proto_service_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_tsmon_ts_mon_proto_service_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*MonitoringInsertRequest); i {
 			case 0:
 				return &v.state
@@ -215,7 +215,7 @@ func file_go_chromium_org_luci_common_tsmon_ts_mon_proto_service_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_tsmon_ts_mon_proto_service_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_tsmon_ts_mon_proto_service_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*MonitoringInsertResponse); i {
 			case 0:
 				return &v.state
@@ -313,7 +313,7 @@ func RegisterMonitoringServiceServer(s prpc.Registrar, srv MonitoringServiceServ
 	s.RegisterService(&_MonitoringService_serviceDesc, srv)
 }
 
-func _MonitoringService_Insert_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _MonitoringService_Insert_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(MonitoringInsertRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -325,7 +325,7 @@ func _MonitoringService_Insert_Handler(srv interface{}, ctx context.Context, dec
 		Server:     srv,
 		FullMethod: "/google.internal.prodx.mon.v1.MonitoringService/Insert",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(MonitoringServiceServer).Insert(ctx, req.(*MonitoringInsertRequest))
 	}
 	return interceptor(ctx, in, info, handler)

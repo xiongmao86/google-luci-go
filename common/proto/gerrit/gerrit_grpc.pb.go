@@ -517,7 +517,7 @@ func RegisterGerritServer(s grpc.ServiceRegistrar, srv GerritServer) {
 	s.RegisterService(&Gerrit_ServiceDesc, srv)
 }
 
-func _Gerrit_ListProjects_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_ListProjects_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListProjectsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -529,13 +529,13 @@ func _Gerrit_ListProjects_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/ListProjects",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).ListProjects(ctx, req.(*ListProjectsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_GetRefInfo_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_GetRefInfo_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(RefInfoRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -547,13 +547,13 @@ func _Gerrit_GetRefInfo_Handler(srv interface{}, ctx context.Context, dec func(i
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/GetRefInfo",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).GetRefInfo(ctx, req.(*RefInfoRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_ListFileOwners_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_ListFileOwners_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListFileOwnersRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -565,13 +565,13 @@ func _Gerrit_ListFileOwners_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/ListFileOwners",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).ListFileOwners(ctx, req.(*ListFileOwnersRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_ListChanges_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_ListChanges_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListChangesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -583,13 +583,13 @@ func _Gerrit_ListChanges_Handler(srv interface{}, ctx context.Context, dec func(
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/ListChanges",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).ListChanges(ctx, req.(*ListChangesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_GetChange_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_GetChange_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetChangeRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -601,13 +601,13 @@ func _Gerrit_GetChange_Handler(srv interface{}, ctx context.Context, dec func(in
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/GetChange",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).GetChange(ctx, req.(*GetChangeRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_GetMergeable_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_GetMergeable_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetMergeableRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -619,13 +619,13 @@ func _Gerrit_GetMergeable_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/GetMergeable",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).GetMergeable(ctx, req.(*GetMergeableRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_ListFiles_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_ListFiles_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ListFilesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -637,13 +637,13 @@ func _Gerrit_ListFiles_Handler(srv interface{}, ctx context.Context, dec func(in
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/ListFiles",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).ListFiles(ctx, req.(*ListFilesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_GetRelatedChanges_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_GetRelatedChanges_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetRelatedChangesRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -655,13 +655,13 @@ func _Gerrit_GetRelatedChanges_Handler(srv interface{}, ctx context.Context, dec
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/GetRelatedChanges",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).GetRelatedChanges(ctx, req.(*GetRelatedChangesRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_GetPureRevert_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_GetPureRevert_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetPureRevertRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -673,13 +673,13 @@ func _Gerrit_GetPureRevert_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/GetPureRevert",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).GetPureRevert(ctx, req.(*GetPureRevertRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_GetMetaDiff_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_GetMetaDiff_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(GetMetaDiffRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -691,13 +691,13 @@ func _Gerrit_GetMetaDiff_Handler(srv interface{}, ctx context.Context, dec func(
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/GetMetaDiff",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).GetMetaDiff(ctx, req.(*GetMetaDiffRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_CreateChange_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_CreateChange_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(CreateChangeRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -709,13 +709,13 @@ func _Gerrit_CreateChange_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/CreateChange",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).CreateChange(ctx, req.(*CreateChangeRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_ChangeEditFileContent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_ChangeEditFileContent_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ChangeEditFileContentRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -727,13 +727,13 @@ func _Gerrit_ChangeEditFileContent_Handler(srv interface{}, ctx context.Context,
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/ChangeEditFileContent",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).ChangeEditFileContent(ctx, req.(*ChangeEditFileContentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_DeleteEditFileContent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_DeleteEditFileContent_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DeleteEditFileContentRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -745,13 +745,13 @@ func _Gerrit_DeleteEditFileContent_Handler(srv interface{}, ctx context.Context,
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/DeleteEditFileContent",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).DeleteEditFileContent(ctx, req.(*DeleteEditFileContentRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_ChangeEditPublish_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_ChangeEditPublish_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(ChangeEditPublishRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -763,13 +763,13 @@ func _Gerrit_ChangeEditPublish_Handler(srv interface{}, ctx context.Context, dec
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/ChangeEditPublish",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).ChangeEditPublish(ctx, req.(*ChangeEditPublishRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_AddReviewer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_AddReviewer_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(AddReviewerRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -781,13 +781,13 @@ func _Gerrit_AddReviewer_Handler(srv interface{}, ctx context.Context, dec func(
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/AddReviewer",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).AddReviewer(ctx, req.(*AddReviewerRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_DeleteReviewer_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_DeleteReviewer_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(DeleteReviewerRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -799,13 +799,13 @@ func _Gerrit_DeleteReviewer_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/DeleteReviewer",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).DeleteReviewer(ctx, req.(*DeleteReviewerRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_SetReview_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_SetReview_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(SetReviewRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -817,13 +817,13 @@ func _Gerrit_SetReview_Handler(srv interface{}, ctx context.Context, dec func(in
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/SetReview",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).SetReview(ctx, req.(*SetReviewRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_AddToAttentionSet_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_AddToAttentionSet_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(AttentionSetRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -835,13 +835,13 @@ func _Gerrit_AddToAttentionSet_Handler(srv interface{}, ctx context.Context, dec
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/AddToAttentionSet",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).AddToAttentionSet(ctx, req.(*AttentionSetRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_SubmitChange_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_SubmitChange_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(SubmitChangeRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -853,13 +853,13 @@ func _Gerrit_SubmitChange_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/SubmitChange",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).SubmitChange(ctx, req.(*SubmitChangeRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_RevertChange_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_RevertChange_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(RevertChangeRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -871,13 +871,13 @@ func _Gerrit_RevertChange_Handler(srv interface{}, ctx context.Context, dec func
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/RevertChange",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).RevertChange(ctx, req.(*RevertChangeRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_AbandonChange_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_AbandonChange_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(AbandonChangeRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -889,13 +889,13 @@ func _Gerrit_AbandonChange_Handler(srv interface{}, ctx context.Context, dec fun
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/AbandonChange",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).AbandonChange(ctx, req.(*AbandonChangeRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
-func _Gerrit_SubmitRevision_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _Gerrit_SubmitRevision_Handler(srv any, ctx context.Context, dec func(any) error, interceptor grpc.UnaryServerInterceptor) (any, error) {
 	in := new(SubmitRevisionRequest)
 	if err := dec(in); err != nil {
 		return nil, err
@@ -907,7 +907,7 @@ func _Gerrit_SubmitRevision_Handler(srv interface{}, ctx context.Context, dec fu
 		Server:     srv,
 		FullMethod: "/gerrit.Gerrit/SubmitRevision",
 	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+	handler := func(ctx context.Context, req any) (any, error) {
 		return srv.(GerritServer).SubmitRevision(ctx, req.(*SubmitRevisionRequest))
 	}
 	return interceptor(ctx, in, info, handler)

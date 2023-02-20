@@ -424,7 +424,7 @@ func file_go_chromium_org_luci_server_loginsessions_internal_statepb_state_proto
 }
 
 var file_go_chromium_org_luci_server_loginsessions_internal_statepb_state_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
-var file_go_chromium_org_luci_server_loginsessions_internal_statepb_state_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_server_loginsessions_internal_statepb_state_proto_goTypes = []any{
 	(*LoginSession)(nil),                    // 0: luci.server.loginsessions.LoginSession
 	(*OpenIDState)(nil),                     // 1: luci.server.loginsessions.OpenIDState
 	(*LoginSession_ConfirmationCode)(nil),   // 2: luci.server.loginsessions.LoginSession.ConfirmationCode
@@ -452,7 +452,7 @@ func file_go_chromium_org_luci_server_loginsessions_internal_statepb_state_proto
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_server_loginsessions_internal_statepb_state_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_loginsessions_internal_statepb_state_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*LoginSession); i {
 			case 0:
 				return &v.state
@@ -464,7 +464,7 @@ func file_go_chromium_org_luci_server_loginsessions_internal_statepb_state_proto
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_loginsessions_internal_statepb_state_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_loginsessions_internal_statepb_state_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*OpenIDState); i {
 			case 0:
 				return &v.state
@@ -476,7 +476,7 @@ func file_go_chromium_org_luci_server_loginsessions_internal_statepb_state_proto
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_server_loginsessions_internal_statepb_state_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_server_loginsessions_internal_statepb_state_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*LoginSession_ConfirmationCode); i {
 			case 0:
 				return &v.state

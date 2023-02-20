@@ -47,7 +47,7 @@ var file_go_chromium_org_luci_scheduler_appengine_messages_cron_proto_rawDesc = 
 	0x73, 0x61, 0x67, 0x65, 0x73, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
-var file_go_chromium_org_luci_scheduler_appengine_messages_cron_proto_goTypes = []interface{}{}
+var file_go_chromium_org_luci_scheduler_appengine_messages_cron_proto_goTypes = []any{}
 var file_go_chromium_org_luci_scheduler_appengine_messages_cron_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for method output_type
 	0, // [0:0] is the sub-list for method input_type

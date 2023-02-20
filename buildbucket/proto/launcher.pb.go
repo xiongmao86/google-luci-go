@@ -243,7 +243,7 @@ func file_go_chromium_org_luci_buildbucket_proto_launcher_proto_rawDescGZIP() []
 }
 
 var file_go_chromium_org_luci_buildbucket_proto_launcher_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_buildbucket_proto_launcher_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_buildbucket_proto_launcher_proto_goTypes = []any{
 	(*BuildSecrets)(nil), // 0: buildbucket.v2.BuildSecrets
 	(*BBAgentArgs)(nil),  // 1: buildbucket.v2.BBAgentArgs
 	(*Build)(nil),        // 2: buildbucket.v2.Build
@@ -264,7 +264,7 @@ func file_go_chromium_org_luci_buildbucket_proto_launcher_proto_init() {
 	}
 	file_go_chromium_org_luci_buildbucket_proto_build_proto_init()
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_buildbucket_proto_launcher_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_launcher_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*BuildSecrets); i {
 			case 0:
 				return &v.state
@@ -276,7 +276,7 @@ func file_go_chromium_org_luci_buildbucket_proto_launcher_proto_init() {
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_buildbucket_proto_launcher_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_buildbucket_proto_launcher_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*BBAgentArgs); i {
 			case 0:
 				return &v.state
