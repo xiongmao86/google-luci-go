@@ -27,7 +27,7 @@ import (
 type FakeClient struct {
 	Insertions []*bqpb.FailureAssociationRulesHistoryRow
 
-	lastUpdate bigquery.NullTimestamp
+	lastUpdate NewestLastUpdatedResult
 	errs       []error
 }
 
@@ -35,17 +35,17 @@ type FakeClient struct {
 func NewFakeClient() *FakeClient {
 	return &FakeClient{
 		Insertions: make([]*bqpb.FailureAssociationRulesHistoryRow, 0),
-		lastUpdate: bigquery.NullTimestamp{},
+		lastUpdate: NewestLastUpdatedResult{},
 		errs:       []error{},
 	}
 }
 
 // LastUpdate set the output of NewestLastUpdated in future calls.
 func (fc *FakeClient) LastUpdate(t time.Time) *FakeClient {
-	fc.lastUpdate = bigquery.NullTimestamp{
+	fc.lastUpdate = NewestLastUpdatedResult{LastUpdated: bigquery.NullTimestamp{
 		Timestamp: t,
 		Valid:     true,
-	}
+	}}
 	return fc
 }
 
@@ -67,7 +67,7 @@ func (fc *FakeClient) Insert(ctx context.Context, rows []*bqpb.FailureAssociatio
 }
 
 // NewestLastUpdated get the largest value in the lastUpdated field from the BigQuery table.
-func (fc *FakeClient) NewestLastUpdated(ctx context.Context) (bigquery.NullTimestamp, error) {
+func (fc *FakeClient) NewestLastUpdated(ctx context.Context) (NewestLastUpdatedResult, error) {
 	var e error
 	if len(fc.errs) > 0 {
 		e = fc.errs[0]

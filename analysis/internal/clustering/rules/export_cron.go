@@ -18,7 +18,6 @@ import (
 	"context"
 	"time"
 
-	"cloud.google.com/go/bigquery"
 	"go.chromium.org/luci/analysis/internal/clustering/rules/exporter"
 	bqpb "go.chromium.org/luci/analysis/proto/bq"
 	analysispb "go.chromium.org/luci/analysis/proto/v1"
@@ -31,7 +30,7 @@ type exporterClient interface {
 	// Insert inserts the given rows into BigQuery.
 	Insert(ctx context.Context, rows []*bqpb.FailureAssociationRulesHistoryRow) error
 	// NewestLastUpdated get the largest value in the lastUpdated field from the BigQuery table.
-	NewestLastUpdated(ctx context.Context) (bigquery.NullTimestamp, error)
+	NewestLastUpdated(ctx context.Context) (exporter.NewestLastUpdatedResult, error)
 }
 
 // ExportRulesCron is the entry-point to the export failure association rules. It is triggered by a cron job configured in
@@ -47,14 +46,14 @@ func ExportRulesCron(ctx context.Context, projectID string) error {
 }
 
 func exportRules(ctx context.Context, client exporterClient, exportTime time.Time) error {
-	lastUpdate, err := client.NewestLastUpdated(ctx)
+	lastUpdateResult, err := client.NewestLastUpdated(ctx)
 	if err != nil {
 		logging.Errorf(ctx, "failed to get newest lastUpdate: %s", err)
 		return err
 	}
 	deltaSince := StartingEpoch
-	if lastUpdate.Valid {
-		deltaSince = lastUpdate.Timestamp
+	if lastUpdateResult.LastUpdated.Valid {
+		deltaSince = lastUpdateResult.LastUpdated.Timestamp
 	}
 	txn := span.Single(ctx)
 	updatedRules, err := ReadDeltaAllProjects(txn, deltaSince)

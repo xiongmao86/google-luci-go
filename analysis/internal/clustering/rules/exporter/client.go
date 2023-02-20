@@ -91,34 +91,39 @@ func (s *Client) Insert(ctx context.Context, rows []*bqpb.FailureAssociationRule
 	return writer.AppendRowsWithPendingStream(ctx, payload)
 }
 
+// NewestLastUpdatedResult is the result struct of the NewestLastUpdated method.
+type NewestLastUpdatedResult struct {
+	LastUpdated bigquery.NullTimestamp
+}
+
 // NewestLastUpdated get the largest value in the lastUpdated field from the BigQuery table.
 // The last_updated field is synced from the spanner table which is a spanner commit timestamp.
 // This the newest last_updated field indicate newest update of the failureAssociationRules spanner table
 // which has been synced to BigQuery.
-func (s *Client) NewestLastUpdated(ctx context.Context) (bigquery.NullTimestamp, error) {
+func (s *Client) NewestLastUpdated(ctx context.Context) (NewestLastUpdatedResult, error) {
 	if err := s.ensureSchema(ctx); err != nil {
-		return bigquery.NullTimestamp{}, errors.Annotate(err, "ensure schema").Err()
+		return NewestLastUpdatedResult{}, errors.Annotate(err, "ensure schema").Err()
 	}
 	q := s.bqClient.Query(`
-		SELECT MAX(last_updated) as bqLastUpdated
+		SELECT MAX(last_updated) as LastUpdated
 		FROM failure_association_rules_history
 	`)
 	q.DefaultDatasetID = datasetID
 	job, err := q.Run(ctx)
 	if err != nil {
-		return bigquery.NullTimestamp{}, errors.Annotate(err, "querying max last update").Err()
+		return NewestLastUpdatedResult{}, errors.Annotate(err, "querying max last update").Err()
 	}
 	it, err := job.Read(ctx)
 
 	if err != nil {
-		return bigquery.NullTimestamp{}, err
+		return NewestLastUpdatedResult{}, err
 	}
-	var lastUpdate bigquery.NullTimestamp
-	err = it.Next(&lastUpdate)
+	var lastUpdateResult NewestLastUpdatedResult
+	err = it.Next(&lastUpdateResult)
 	if err != nil {
-		return bigquery.NullTimestamp{}, errors.Annotate(err, "obtain next row").Err()
+		return NewestLastUpdatedResult{}, errors.Annotate(err, "obtain next row").Err()
 	}
-	return lastUpdate, nil
+	return lastUpdateResult, nil
 }
 
 func (s *Client) ensureSchema(ctx context.Context) error {
