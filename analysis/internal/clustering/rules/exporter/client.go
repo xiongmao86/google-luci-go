@@ -113,12 +113,12 @@ func (s *Client) NewestLastUpdated(ctx context.Context) (*bigquery.NullTimestamp
 	if err != nil {
 		return nil, err
 	}
-	var lastUpdate *bigquery.NullTimestamp
-	err = it.Next(lastUpdate)
+	var lastUpdate bigquery.NullTimestamp
+	err = it.Next(&lastUpdate)
 	if err != nil {
 		return nil, errors.Annotate(err, "obtain next row").Err()
 	}
-	return lastUpdate, nil
+	return &lastUpdate, nil
 }
 
 func (s *Client) ensureSchema(ctx context.Context) error {
