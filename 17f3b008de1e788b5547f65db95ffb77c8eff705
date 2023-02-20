@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65b6667_508f41b4",
+        "filename": "analysis/rpc/buganizer_tester.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-20T04:10:00Z",
+      "side": 1,
+      "message": "\u003e ST1003: var issueId should be issueID\n\nPlease fix.",
+      "parentUuid": "cf19dea9_cc078ce2",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "17f3b008de1e788b5547f65db95ffb77c8eff705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
