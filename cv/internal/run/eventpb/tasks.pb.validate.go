@@ -162,7 +162,7 @@ func (m *KickManageRunTask) validate(all bool) error {
 	// no validation rules for RunId
 
 	if all {
-		switch v := interface{}(m.GetEta()).(type) {
+		switch v := any(m.GetEta()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, KickManageRunTaskValidationError{
@@ -180,7 +180,7 @@ func (m *KickManageRunTask) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetEta()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetEta()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return KickManageRunTaskValidationError{
 				field:  "Eta",

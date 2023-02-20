@@ -357,7 +357,7 @@ func file_go_chromium_org_luci_common_proto_msgpackpb_msg_test_proto_rawDescGZIP
 
 var file_go_chromium_org_luci_common_proto_msgpackpb_msg_test_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_go_chromium_org_luci_common_proto_msgpackpb_msg_test_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
-var file_go_chromium_org_luci_common_proto_msgpackpb_msg_test_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_common_proto_msgpackpb_msg_test_proto_goTypes = []any{
 	(VALUE)(0),                  // 0: go.chromium.org.luci.common.proto.msgpackpb.VALUE
 	(*TestMessage)(nil),         // 1: go.chromium.org.luci.common.proto.msgpackpb.TestMessage
 	nil,                         // 2: go.chromium.org.luci.common.proto.msgpackpb.TestMessage.MapfieldEntry
@@ -383,7 +383,7 @@ func file_go_chromium_org_luci_common_proto_msgpackpb_msg_test_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_common_proto_msgpackpb_msg_test_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_msgpackpb_msg_test_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*TestMessage); i {
 			case 0:
 				return &v.state
@@ -396,7 +396,7 @@ func file_go_chromium_org_luci_common_proto_msgpackpb_msg_test_proto_init() {
 			}
 		}
 	}
-	file_go_chromium_org_luci_common_proto_msgpackpb_msg_test_proto_msgTypes[0].OneofWrappers = []interface{}{
+	file_go_chromium_org_luci_common_proto_msgpackpb_msg_test_proto_msgTypes[0].OneofWrappers = []any{
 		(*TestMessage_Intchoice)(nil),
 		(*TestMessage_Strchoice)(nil),
 	}

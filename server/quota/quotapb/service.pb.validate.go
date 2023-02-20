@@ -61,7 +61,7 @@ func (m *GetAccountsRequest) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, GetAccountsRequestValidationError{
@@ -79,7 +79,7 @@ func (m *GetAccountsRequest) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return GetAccountsRequestValidationError{
 					field:  fmt.Sprintf("Account[%v]", idx),
@@ -197,7 +197,7 @@ func (m *GetAccountsResponse) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, GetAccountsResponseValidationError{
@@ -215,7 +215,7 @@ func (m *GetAccountsResponse) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return GetAccountsResponseValidationError{
 					field:  fmt.Sprintf("Accounts[%v]", idx),
@@ -365,7 +365,7 @@ func (m *ApplyOpsRequest) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ApplyOpsRequestValidationError{
@@ -383,7 +383,7 @@ func (m *ApplyOpsRequest) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ApplyOpsRequestValidationError{
 					field:  fmt.Sprintf("Ops[%v]", idx),
@@ -600,7 +600,7 @@ func (m *ApplyOpsResponse) validate(all bool) error {
 	var errors []error
 
 	if all {
-		switch v := interface{}(m.GetOriginallySet()).(type) {
+		switch v := any(m.GetOriginallySet()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ApplyOpsResponseValidationError{
@@ -618,7 +618,7 @@ func (m *ApplyOpsResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetOriginallySet()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetOriginallySet()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ApplyOpsResponseValidationError{
 				field:  "OriginallySet",
@@ -643,7 +643,7 @@ func (m *ApplyOpsResponse) validate(all bool) error {
 			// no validation rules for Errors[key]
 
 			if all {
-				switch v := interface{}(val).(type) {
+				switch v := any(val).(type) {
 				case interface{ ValidateAll() error }:
 					if err := v.ValidateAll(); err != nil {
 						errors = append(errors, ApplyOpsResponseValidationError{
@@ -661,7 +661,7 @@ func (m *ApplyOpsResponse) validate(all bool) error {
 						})
 					}
 				}
-			} else if v, ok := interface{}(val).(interface{ Validate() error }); ok {
+			} else if v, ok := any(val).(interface{ Validate() error }); ok {
 				if err := v.Validate(); err != nil {
 					return ApplyOpsResponseValidationError{
 						field:  fmt.Sprintf("Errors[%v]", key),
@@ -786,7 +786,7 @@ func (m *WritePolicyConfigRequest) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetId()).(type) {
+		switch v := any(m.GetId()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, WritePolicyConfigRequestValidationError{
@@ -804,7 +804,7 @@ func (m *WritePolicyConfigRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetId()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetId()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return WritePolicyConfigRequestValidationError{
 				field:  "Id",
@@ -826,7 +826,7 @@ func (m *WritePolicyConfigRequest) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetPolicyConfig()).(type) {
+		switch v := any(m.GetPolicyConfig()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, WritePolicyConfigRequestValidationError{
@@ -844,7 +844,7 @@ func (m *WritePolicyConfigRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetPolicyConfig()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetPolicyConfig()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return WritePolicyConfigRequestValidationError{
 				field:  "PolicyConfig",
@@ -1073,7 +1073,7 @@ func (m *GetAccountsResponse_AccountState) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetId()).(type) {
+		switch v := any(m.GetId()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetAccountsResponse_AccountStateValidationError{
@@ -1091,7 +1091,7 @@ func (m *GetAccountsResponse_AccountState) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetId()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetId()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetAccountsResponse_AccountStateValidationError{
 				field:  "Id",
@@ -1102,7 +1102,7 @@ func (m *GetAccountsResponse_AccountState) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetAccount()).(type) {
+		switch v := any(m.GetAccount()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetAccountsResponse_AccountStateValidationError{
@@ -1120,7 +1120,7 @@ func (m *GetAccountsResponse_AccountState) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetAccount()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetAccount()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetAccountsResponse_AccountStateValidationError{
 				field:  "Account",

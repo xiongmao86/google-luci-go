@@ -66,7 +66,7 @@ func (m *Definition) validate(all bool) error {
 	var errors []error
 
 	if all {
-		switch v := interface{}(m.GetEquivalentTo()).(type) {
+		switch v := any(m.GetEquivalentTo()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, DefinitionValidationError{
@@ -84,7 +84,7 @@ func (m *Definition) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetEquivalentTo()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetEquivalentTo()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return DefinitionValidationError{
 				field:  "EquivalentTo",
@@ -118,7 +118,7 @@ func (m *Definition) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetBuildbucket()).(type) {
+			switch v := any(m.GetBuildbucket()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, DefinitionValidationError{
@@ -136,7 +136,7 @@ func (m *Definition) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetBuildbucket()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetBuildbucket()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return DefinitionValidationError{
 					field:  "Buildbucket",
@@ -253,7 +253,7 @@ func (m *Requirement) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, RequirementValidationError{
@@ -271,7 +271,7 @@ func (m *Requirement) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return RequirementValidationError{
 					field:  fmt.Sprintf("Definitions[%v]", idx),
@@ -284,7 +284,7 @@ func (m *Requirement) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetRetryConfig()).(type) {
+		switch v := any(m.GetRetryConfig()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, RequirementValidationError{
@@ -302,7 +302,7 @@ func (m *Requirement) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetRetryConfig()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetRetryConfig()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return RequirementValidationError{
 				field:  "RetryConfig",
@@ -413,7 +413,7 @@ func (m *Result) validate(all bool) error {
 	// no validation rules for Status
 
 	if all {
-		switch v := interface{}(m.GetCreateTime()).(type) {
+		switch v := any(m.GetCreateTime()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ResultValidationError{
@@ -431,7 +431,7 @@ func (m *Result) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetCreateTime()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetCreateTime()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ResultValidationError{
 				field:  "CreateTime",
@@ -442,7 +442,7 @@ func (m *Result) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetUpdateTime()).(type) {
+		switch v := any(m.GetUpdateTime()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ResultValidationError{
@@ -460,7 +460,7 @@ func (m *Result) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetUpdateTime()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetUpdateTime()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ResultValidationError{
 				field:  "UpdateTime",
@@ -471,7 +471,7 @@ func (m *Result) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetOutput()).(type) {
+		switch v := any(m.GetOutput()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ResultValidationError{
@@ -489,7 +489,7 @@ func (m *Result) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetOutput()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetOutput()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ResultValidationError{
 				field:  "Output",
@@ -513,7 +513,7 @@ func (m *Result) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetBuildbucket()).(type) {
+			switch v := any(m.GetBuildbucket()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ResultValidationError{
@@ -531,7 +531,7 @@ func (m *Result) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetBuildbucket()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetBuildbucket()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ResultValidationError{
 					field:  "Buildbucket",
@@ -648,7 +648,7 @@ func (m *ExecutionState) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ExecutionStateValidationError{
@@ -666,7 +666,7 @@ func (m *ExecutionState) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ExecutionStateValidationError{
 					field:  fmt.Sprintf("Executions[%v]", idx),
@@ -679,7 +679,7 @@ func (m *ExecutionState) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetRequirement()).(type) {
+		switch v := any(m.GetRequirement()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ExecutionStateValidationError{
@@ -697,7 +697,7 @@ func (m *ExecutionState) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetRequirement()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetRequirement()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ExecutionStateValidationError{
 				field:  "Requirement",
@@ -817,7 +817,7 @@ func (m *ExecutionLogEntries) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ExecutionLogEntriesValidationError{
@@ -835,7 +835,7 @@ func (m *ExecutionLogEntries) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ExecutionLogEntriesValidationError{
 					field:  fmt.Sprintf("Entries[%v]", idx),
@@ -950,7 +950,7 @@ func (m *ExecutionLogEntry) validate(all bool) error {
 	var errors []error
 
 	if all {
-		switch v := interface{}(m.GetTime()).(type) {
+		switch v := any(m.GetTime()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ExecutionLogEntryValidationError{
@@ -968,7 +968,7 @@ func (m *ExecutionLogEntry) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetTime()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetTime()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ExecutionLogEntryValidationError{
 				field:  "Time",
@@ -992,7 +992,7 @@ func (m *ExecutionLogEntry) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetRequirementChanged()).(type) {
+			switch v := any(m.GetRequirementChanged()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ExecutionLogEntryValidationError{
@@ -1010,7 +1010,7 @@ func (m *ExecutionLogEntry) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetRequirementChanged()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetRequirementChanged()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ExecutionLogEntryValidationError{
 					field:  "RequirementChanged",
@@ -1033,7 +1033,7 @@ func (m *ExecutionLogEntry) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetTryjobsLaunched()).(type) {
+			switch v := any(m.GetTryjobsLaunched()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ExecutionLogEntryValidationError{
@@ -1051,7 +1051,7 @@ func (m *ExecutionLogEntry) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetTryjobsLaunched()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetTryjobsLaunched()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ExecutionLogEntryValidationError{
 					field:  "TryjobsLaunched",
@@ -1074,7 +1074,7 @@ func (m *ExecutionLogEntry) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetTryjobsLaunchFailed()).(type) {
+			switch v := any(m.GetTryjobsLaunchFailed()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ExecutionLogEntryValidationError{
@@ -1092,7 +1092,7 @@ func (m *ExecutionLogEntry) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetTryjobsLaunchFailed()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetTryjobsLaunchFailed()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ExecutionLogEntryValidationError{
 					field:  "TryjobsLaunchFailed",
@@ -1115,7 +1115,7 @@ func (m *ExecutionLogEntry) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetTryjobsReused()).(type) {
+			switch v := any(m.GetTryjobsReused()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ExecutionLogEntryValidationError{
@@ -1133,7 +1133,7 @@ func (m *ExecutionLogEntry) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetTryjobsReused()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetTryjobsReused()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ExecutionLogEntryValidationError{
 					field:  "TryjobsReused",
@@ -1156,7 +1156,7 @@ func (m *ExecutionLogEntry) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetTryjobsEnded()).(type) {
+			switch v := any(m.GetTryjobsEnded()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ExecutionLogEntryValidationError{
@@ -1174,7 +1174,7 @@ func (m *ExecutionLogEntry) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetTryjobsEnded()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetTryjobsEnded()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ExecutionLogEntryValidationError{
 					field:  "TryjobsEnded",
@@ -1197,7 +1197,7 @@ func (m *ExecutionLogEntry) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetTryjobDiscarded()).(type) {
+			switch v := any(m.GetTryjobDiscarded()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ExecutionLogEntryValidationError{
@@ -1215,7 +1215,7 @@ func (m *ExecutionLogEntry) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetTryjobDiscarded()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetTryjobDiscarded()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ExecutionLogEntryValidationError{
 					field:  "TryjobDiscarded",
@@ -1238,7 +1238,7 @@ func (m *ExecutionLogEntry) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetRetryDenied()).(type) {
+			switch v := any(m.GetRetryDenied()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ExecutionLogEntryValidationError{
@@ -1256,7 +1256,7 @@ func (m *ExecutionLogEntry) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetRetryDenied()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetRetryDenied()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ExecutionLogEntryValidationError{
 					field:  "RetryDenied",
@@ -1480,7 +1480,7 @@ func (m *TryjobUpdatedEvents) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, TryjobUpdatedEventsValidationError{
@@ -1498,7 +1498,7 @@ func (m *TryjobUpdatedEvents) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return TryjobUpdatedEventsValidationError{
 					field:  fmt.Sprintf("Events[%v]", idx),
@@ -1615,7 +1615,7 @@ func (m *Definition_Buildbucket) validate(all bool) error {
 	// no validation rules for Host
 
 	if all {
-		switch v := interface{}(m.GetBuilder()).(type) {
+		switch v := any(m.GetBuilder()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, Definition_BuildbucketValidationError{
@@ -1633,7 +1633,7 @@ func (m *Definition_Buildbucket) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetBuilder()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetBuilder()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return Definition_BuildbucketValidationError{
 				field:  "Builder",
@@ -1748,7 +1748,7 @@ func (m *Result_Buildbucket) validate(all bool) error {
 	// no validation rules for Id
 
 	if all {
-		switch v := interface{}(m.GetBuilder()).(type) {
+		switch v := any(m.GetBuilder()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, Result_BuildbucketValidationError{
@@ -1766,7 +1766,7 @@ func (m *Result_Buildbucket) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetBuilder()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetBuilder()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return Result_BuildbucketValidationError{
 				field:  "Builder",
@@ -1886,7 +1886,7 @@ func (m *ExecutionState_Execution) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ExecutionState_ExecutionValidationError{
@@ -1904,7 +1904,7 @@ func (m *ExecutionState_Execution) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ExecutionState_ExecutionValidationError{
 					field:  fmt.Sprintf("Attempts[%v]", idx),
@@ -2028,7 +2028,7 @@ func (m *ExecutionState_Execution_Attempt) validate(all bool) error {
 	// no validation rules for Status
 
 	if all {
-		switch v := interface{}(m.GetResult()).(type) {
+		switch v := any(m.GetResult()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ExecutionState_Execution_AttemptValidationError{
@@ -2046,7 +2046,7 @@ func (m *ExecutionState_Execution_Attempt) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetResult()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetResult()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ExecutionState_Execution_AttemptValidationError{
 				field:  "Result",
@@ -2273,7 +2273,7 @@ func (m *ExecutionLogEntry_TryjobSnapshot) validate(all bool) error {
 	// no validation rules for ExternalId
 
 	if all {
-		switch v := interface{}(m.GetDefinition()).(type) {
+		switch v := any(m.GetDefinition()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ExecutionLogEntry_TryjobSnapshotValidationError{
@@ -2291,7 +2291,7 @@ func (m *ExecutionLogEntry_TryjobSnapshot) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetDefinition()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetDefinition()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ExecutionLogEntry_TryjobSnapshotValidationError{
 				field:  "Definition",
@@ -2304,7 +2304,7 @@ func (m *ExecutionLogEntry_TryjobSnapshot) validate(all bool) error {
 	// no validation rules for Status
 
 	if all {
-		switch v := interface{}(m.GetResult()).(type) {
+		switch v := any(m.GetResult()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ExecutionLogEntry_TryjobSnapshotValidationError{
@@ -2322,7 +2322,7 @@ func (m *ExecutionLogEntry_TryjobSnapshot) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetResult()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetResult()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ExecutionLogEntry_TryjobSnapshotValidationError{
 				field:  "Result",
@@ -2443,7 +2443,7 @@ func (m *ExecutionLogEntry_TryjobsLaunched) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ExecutionLogEntry_TryjobsLaunchedValidationError{
@@ -2461,7 +2461,7 @@ func (m *ExecutionLogEntry_TryjobsLaunched) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ExecutionLogEntry_TryjobsLaunchedValidationError{
 					field:  fmt.Sprintf("Tryjobs[%v]", idx),
@@ -2582,7 +2582,7 @@ func (m *ExecutionLogEntry_TryjobsLaunchFailed) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ExecutionLogEntry_TryjobsLaunchFailedValidationError{
@@ -2600,7 +2600,7 @@ func (m *ExecutionLogEntry_TryjobsLaunchFailed) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ExecutionLogEntry_TryjobsLaunchFailedValidationError{
 					field:  fmt.Sprintf("Tryjobs[%v]", idx),
@@ -2718,7 +2718,7 @@ func (m *ExecutionLogEntry_TryjobLaunchFailed) validate(all bool) error {
 	var errors []error
 
 	if all {
-		switch v := interface{}(m.GetDefinition()).(type) {
+		switch v := any(m.GetDefinition()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ExecutionLogEntry_TryjobLaunchFailedValidationError{
@@ -2736,7 +2736,7 @@ func (m *ExecutionLogEntry_TryjobLaunchFailed) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetDefinition()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetDefinition()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ExecutionLogEntry_TryjobLaunchFailedValidationError{
 				field:  "Definition",
@@ -2856,7 +2856,7 @@ func (m *ExecutionLogEntry_TryjobsReused) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ExecutionLogEntry_TryjobsReusedValidationError{
@@ -2874,7 +2874,7 @@ func (m *ExecutionLogEntry_TryjobsReused) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ExecutionLogEntry_TryjobsReusedValidationError{
 					field:  fmt.Sprintf("Tryjobs[%v]", idx),
@@ -2993,7 +2993,7 @@ func (m *ExecutionLogEntry_TryjobsEnded) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ExecutionLogEntry_TryjobsEndedValidationError{
@@ -3011,7 +3011,7 @@ func (m *ExecutionLogEntry_TryjobsEnded) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ExecutionLogEntry_TryjobsEndedValidationError{
 					field:  fmt.Sprintf("Tryjobs[%v]", idx),
@@ -3128,7 +3128,7 @@ func (m *ExecutionLogEntry_TryjobDiscarded) validate(all bool) error {
 	var errors []error
 
 	if all {
-		switch v := interface{}(m.GetSnapshot()).(type) {
+		switch v := any(m.GetSnapshot()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ExecutionLogEntry_TryjobDiscardedValidationError{
@@ -3146,7 +3146,7 @@ func (m *ExecutionLogEntry_TryjobDiscarded) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetSnapshot()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetSnapshot()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ExecutionLogEntry_TryjobDiscardedValidationError{
 				field:  "Snapshot",
@@ -3266,7 +3266,7 @@ func (m *ExecutionLogEntry_RetryDenied) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ExecutionLogEntry_RetryDeniedValidationError{
@@ -3284,7 +3284,7 @@ func (m *ExecutionLogEntry_RetryDenied) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ExecutionLogEntry_RetryDeniedValidationError{
 					field:  fmt.Sprintf("Tryjobs[%v]", idx),

@@ -70,7 +70,7 @@ func (m *Event) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetNewConfig()).(type) {
+			switch v := any(m.GetNewConfig()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, EventValidationError{
@@ -88,7 +88,7 @@ func (m *Event) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetNewConfig()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetNewConfig()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return EventValidationError{
 					field:  "NewConfig",
@@ -111,7 +111,7 @@ func (m *Event) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetPoke()).(type) {
+			switch v := any(m.GetPoke()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, EventValidationError{
@@ -129,7 +129,7 @@ func (m *Event) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetPoke()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetPoke()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return EventValidationError{
 					field:  "Poke",
@@ -152,7 +152,7 @@ func (m *Event) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetClsUpdated()).(type) {
+			switch v := any(m.GetClsUpdated()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, EventValidationError{
@@ -170,7 +170,7 @@ func (m *Event) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetClsUpdated()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetClsUpdated()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return EventValidationError{
 					field:  "ClsUpdated",
@@ -193,7 +193,7 @@ func (m *Event) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetRunCreated()).(type) {
+			switch v := any(m.GetRunCreated()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, EventValidationError{
@@ -211,7 +211,7 @@ func (m *Event) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetRunCreated()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetRunCreated()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return EventValidationError{
 					field:  "RunCreated",
@@ -234,7 +234,7 @@ func (m *Event) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetRunFinished()).(type) {
+			switch v := any(m.GetRunFinished()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, EventValidationError{
@@ -252,7 +252,7 @@ func (m *Event) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetRunFinished()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetRunFinished()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return EventValidationError{
 					field:  "RunFinished",
@@ -275,7 +275,7 @@ func (m *Event) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetPurgeCompleted()).(type) {
+			switch v := any(m.GetPurgeCompleted()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, EventValidationError{
@@ -293,7 +293,7 @@ func (m *Event) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetPurgeCompleted()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetPurgeCompleted()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return EventValidationError{
 					field:  "PurgeCompleted",
