@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c2e272_74ca82bb",
+        "filename": "analysis/internal/bqutil/storagewrite.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-20T02:07:53Z",
+      "side": 1,
+      "message": "Getting the results of each append needs to occur before we Finalize the stream. If any append fails, we must not finalize, but instead exit early.\n\nSuggest refactoring so that this .GetResult() loop is inside batchAppendRows.",
+      "revId": "16dcbf7c543a48b531ab8b60c680644ece37258f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31154382_4ae56248",
+        "filename": "analysis/proto/bq/failure_association_rules_history_row.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-20T02:07:53Z",
+      "side": 1,
+      "message": "nit: delete trailing whitespace",
+      "range": {
+        "startLine": 60,
+        "startChar": 58,
+        "endLine": 60,
+        "endChar": 59
+      },
+      "revId": "16dcbf7c543a48b531ab8b60c680644ece37258f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
