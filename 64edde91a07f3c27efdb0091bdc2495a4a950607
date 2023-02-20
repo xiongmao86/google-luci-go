@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b744224_c9a38ae6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-20T05:34:45Z",
+      "side": 1,
+      "message": "If you get this with automatic way, could you write how to create this CL?",
+      "revId": "64edde91a07f3c27efdb0091bdc2495a4a950607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e443f2_1a71b652",
+        "filename": "analysis/internal/admin/proto/admin.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-20T05:34:45Z",
+      "side": 1,
+      "message": "Do not change generated files?",
+      "revId": "64edde91a07f3c27efdb0091bdc2495a4a950607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
