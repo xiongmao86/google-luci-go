@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4954ae36_7fe6c12d",
+        "filename": "analysis/internal/clustering/rules/exporter/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-20T04:37:48Z",
+      "side": 1,
+      "message": "prefer to drop the pointer and return the value directly, see:\ngo/go-style/decisions#pass-values\n\nWe can return bigquery.NullTimestamp{} if we ever encounter an error",
+      "range": {
+        "startLine": 98,
+        "startChar": 57,
+        "endLine": 98,
+        "endChar": 58
+      },
+      "revId": "3506398a16a7762e7c2f8a84c4b28e7fd51d96c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
