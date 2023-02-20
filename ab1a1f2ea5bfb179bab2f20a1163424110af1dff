@@ -153,6 +153,24 @@
       "parentUuid": "68e9ca4e_8f62675a",
       "revId": "ab1a1f2ea5bfb179bab2f20a1163424110af1dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "888f5529_54d97a9e",
+        "filename": "server/tq/internal/testutil/db.mock.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-20T09:01:00Z",
+      "side": 1,
+      "message": "Could you make `go generate` CL from current HEAD first?\n\nThen apply your replacement command and `go generate` in this CL.",
+      "parentUuid": "91ce7ed8_d497d93f",
+      "revId": "ab1a1f2ea5bfb179bab2f20a1163424110af1dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
