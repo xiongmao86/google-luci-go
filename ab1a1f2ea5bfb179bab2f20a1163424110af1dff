@@ -171,6 +171,24 @@
       "parentUuid": "91ce7ed8_d497d93f",
       "revId": "ab1a1f2ea5bfb179bab2f20a1163424110af1dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e21e4008_434e86cf",
+        "filename": "server/tq/internal/testutil/db.mock.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-20T11:06:10Z",
+      "side": 1,
+      "message": "Done https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4270513/15..16",
+      "parentUuid": "888f5529_54d97a9e",
+      "revId": "ab1a1f2ea5bfb179bab2f20a1163424110af1dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
