@@ -23,6 +23,30 @@
       },
       "revId": "17f3b008de1e788b5547f65db95ffb77c8eff705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "616bb15d_811f9dfd",
+        "filename": "analysis/rpc/buganizer_tester.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-20T04:10:25Z",
+      "side": 1,
+      "message": "*Only if it is convenient 😊",
+      "parentUuid": "b65b6667_508f41b4",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "17f3b008de1e788b5547f65db95ffb77c8eff705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
