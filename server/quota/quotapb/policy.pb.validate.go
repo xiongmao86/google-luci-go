@@ -79,7 +79,7 @@ func (m *Policy) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetRefill()).(type) {
+		switch v := any(m.GetRefill()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, PolicyValidationError{
@@ -97,7 +97,7 @@ func (m *Policy) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetRefill()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetRefill()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return PolicyValidationError{
 				field:  "Refill",
@@ -110,7 +110,7 @@ func (m *Policy) validate(all bool) error {
 	// no validation rules for Options
 
 	if all {
-		switch v := interface{}(m.GetLifetime()).(type) {
+		switch v := any(m.GetLifetime()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, PolicyValidationError{
@@ -128,7 +128,7 @@ func (m *Policy) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetLifetime()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetLifetime()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return PolicyValidationError{
 				field:  "Lifetime",

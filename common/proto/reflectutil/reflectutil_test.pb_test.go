@@ -526,7 +526,7 @@ func file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_r
 }
 
 var file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_msgTypes = make([]protoimpl.MessageInfo, 15)
-var file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_goTypes = []any{
 	(*TestMapMessage)(nil),               // 0: reflectutil.TestMapMessage
 	(*TestPathMessage)(nil),              // 1: reflectutil.TestPathMessage
 	(*TestShallowCopyMessage)(nil),       // 2: reflectutil.TestShallowCopyMessage
@@ -574,7 +574,7 @@ func file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_i
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*TestMapMessage); i {
 			case 0:
 				return &v.state
@@ -586,7 +586,7 @@ func file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_i
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_msgTypes[1].Exporter = func(v any, i int) any {
 			switch v := v.(*TestPathMessage); i {
 			case 0:
 				return &v.state
@@ -598,7 +598,7 @@ func file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_i
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_msgTypes[2].Exporter = func(v any, i int) any {
 			switch v := v.(*TestShallowCopyMessage); i {
 			case 0:
 				return &v.state
@@ -610,7 +610,7 @@ func file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_i
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_msgTypes[9].Exporter = func(v any, i int) any {
 			switch v := v.(*TestPathMessage_Inner); i {
 			case 0:
 				return &v.state
@@ -622,7 +622,7 @@ func file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_i
 				return nil
 			}
 		}
-		file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_msgTypes[12].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_common_proto_reflectutil_reflectutil_test_proto_msgTypes[12].Exporter = func(v any, i int) any {
 			switch v := v.(*TestShallowCopyMessage_Inner); i {
 			case 0:
 				return &v.state

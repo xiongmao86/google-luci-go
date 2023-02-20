@@ -60,7 +60,7 @@ func (m *ManageProjectTask) validate(all bool) error {
 	// no validation rules for LuciProject
 
 	if all {
-		switch v := interface{}(m.GetEta()).(type) {
+		switch v := any(m.GetEta()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ManageProjectTaskValidationError{
@@ -78,7 +78,7 @@ func (m *ManageProjectTask) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetEta()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetEta()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ManageProjectTaskValidationError{
 				field:  "Eta",
@@ -193,7 +193,7 @@ func (m *KickManageProjectTask) validate(all bool) error {
 	// no validation rules for LuciProject
 
 	if all {
-		switch v := interface{}(m.GetEta()).(type) {
+		switch v := any(m.GetEta()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, KickManageProjectTaskValidationError{
@@ -211,7 +211,7 @@ func (m *KickManageProjectTask) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetEta()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetEta()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return KickManageProjectTaskValidationError{
 				field:  "Eta",
@@ -326,7 +326,7 @@ func (m *PurgeCLTask) validate(all bool) error {
 	// no validation rules for LuciProject
 
 	if all {
-		switch v := interface{}(m.GetPurgingCl()).(type) {
+		switch v := any(m.GetPurgingCl()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, PurgeCLTaskValidationError{
@@ -344,7 +344,7 @@ func (m *PurgeCLTask) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetPurgingCl()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetPurgingCl()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return PurgeCLTaskValidationError{
 				field:  "PurgingCl",
@@ -358,7 +358,7 @@ func (m *PurgeCLTask) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, PurgeCLTaskValidationError{
@@ -376,7 +376,7 @@ func (m *PurgeCLTask) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return PurgeCLTaskValidationError{
 					field:  fmt.Sprintf("PurgeReasons[%v]", idx),

@@ -75,7 +75,7 @@ func (m *LongOpCompleted) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetPostStartMessage()).(type) {
+			switch v := any(m.GetPostStartMessage()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, LongOpCompletedValidationError{
@@ -93,7 +93,7 @@ func (m *LongOpCompleted) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetPostStartMessage()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetPostStartMessage()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return LongOpCompletedValidationError{
 					field:  "PostStartMessage",
@@ -116,7 +116,7 @@ func (m *LongOpCompleted) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetCancelTriggers()).(type) {
+			switch v := any(m.GetCancelTriggers()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, LongOpCompletedValidationError{
@@ -134,7 +134,7 @@ func (m *LongOpCompleted) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetCancelTriggers()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetCancelTriggers()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return LongOpCompletedValidationError{
 					field:  "CancelTriggers",
@@ -157,7 +157,7 @@ func (m *LongOpCompleted) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetExecuteTryjobs()).(type) {
+			switch v := any(m.GetExecuteTryjobs()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, LongOpCompletedValidationError{
@@ -175,7 +175,7 @@ func (m *LongOpCompleted) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetExecuteTryjobs()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetExecuteTryjobs()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return LongOpCompletedValidationError{
 					field:  "ExecuteTryjobs",
@@ -293,7 +293,7 @@ func (m *LongOpCompleted_PostStartMessage) validate(all bool) error {
 	// no validation rules for PermanentErrors
 
 	if all {
-		switch v := interface{}(m.GetTime()).(type) {
+		switch v := any(m.GetTime()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, LongOpCompleted_PostStartMessageValidationError{
@@ -311,7 +311,7 @@ func (m *LongOpCompleted_PostStartMessage) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetTime()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetTime()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return LongOpCompleted_PostStartMessageValidationError{
 				field:  "Time",
@@ -429,7 +429,7 @@ func (m *LongOpCompleted_CancelTriggers) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, LongOpCompleted_CancelTriggersValidationError{
@@ -447,7 +447,7 @@ func (m *LongOpCompleted_CancelTriggers) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return LongOpCompleted_CancelTriggersValidationError{
 					field:  fmt.Sprintf("Results[%v]", idx),
@@ -581,7 +581,7 @@ func (m *LongOpCompleted_CancelTriggers_Result) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetSuccessInfo()).(type) {
+			switch v := any(m.GetSuccessInfo()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, LongOpCompleted_CancelTriggers_ResultValidationError{
@@ -599,7 +599,7 @@ func (m *LongOpCompleted_CancelTriggers_Result) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetSuccessInfo()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetSuccessInfo()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return LongOpCompleted_CancelTriggers_ResultValidationError{
 					field:  "SuccessInfo",
@@ -622,7 +622,7 @@ func (m *LongOpCompleted_CancelTriggers_Result) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetFailureInfo()).(type) {
+			switch v := any(m.GetFailureInfo()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, LongOpCompleted_CancelTriggers_ResultValidationError{
@@ -640,7 +640,7 @@ func (m *LongOpCompleted_CancelTriggers_Result) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetFailureInfo()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetFailureInfo()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return LongOpCompleted_CancelTriggers_ResultValidationError{
 					field:  "FailureInfo",
@@ -761,7 +761,7 @@ func (m *LongOpCompleted_CancelTriggers_Result_Success) validate(all bool) error
 	var errors []error
 
 	if all {
-		switch v := interface{}(m.GetCancelledAt()).(type) {
+		switch v := any(m.GetCancelledAt()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, LongOpCompleted_CancelTriggers_Result_SuccessValidationError{
@@ -779,7 +779,7 @@ func (m *LongOpCompleted_CancelTriggers_Result_Success) validate(all bool) error
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetCancelledAt()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetCancelledAt()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return LongOpCompleted_CancelTriggers_Result_SuccessValidationError{
 				field:  "CancelledAt",

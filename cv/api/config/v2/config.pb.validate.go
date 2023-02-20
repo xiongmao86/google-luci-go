@@ -65,7 +65,7 @@ func (m *Config) validate(all bool) error {
 	// no validation rules for CqStatusHost
 
 	if all {
-		switch v := interface{}(m.GetSubmitOptions()).(type) {
+		switch v := any(m.GetSubmitOptions()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ConfigValidationError{
@@ -83,7 +83,7 @@ func (m *Config) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetSubmitOptions()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetSubmitOptions()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ConfigValidationError{
 				field:  "SubmitOptions",
@@ -97,7 +97,7 @@ func (m *Config) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ConfigValidationError{
@@ -115,7 +115,7 @@ func (m *Config) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ConfigValidationError{
 					field:  fmt.Sprintf("ConfigGroups[%v]", idx),
@@ -234,7 +234,7 @@ func (m *ConfigGroup) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ConfigGroupValidationError{
@@ -252,7 +252,7 @@ func (m *ConfigGroup) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ConfigGroupValidationError{
 					field:  fmt.Sprintf("Gerrit[%v]", idx),
@@ -265,7 +265,7 @@ func (m *ConfigGroup) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetCombineCls()).(type) {
+		switch v := any(m.GetCombineCls()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ConfigGroupValidationError{
@@ -283,7 +283,7 @@ func (m *ConfigGroup) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetCombineCls()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetCombineCls()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ConfigGroupValidationError{
 				field:  "CombineCls",
@@ -294,7 +294,7 @@ func (m *ConfigGroup) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetVerifiers()).(type) {
+		switch v := any(m.GetVerifiers()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ConfigGroupValidationError{
@@ -312,7 +312,7 @@ func (m *ConfigGroup) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetVerifiers()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetVerifiers()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ConfigGroupValidationError{
 				field:  "Verifiers",
@@ -328,7 +328,7 @@ func (m *ConfigGroup) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ConfigGroupValidationError{
@@ -346,7 +346,7 @@ func (m *ConfigGroup) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ConfigGroupValidationError{
 					field:  fmt.Sprintf("AdditionalModes[%v]", idx),
@@ -362,7 +362,7 @@ func (m *ConfigGroup) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ConfigGroupValidationError{
@@ -380,7 +380,7 @@ func (m *ConfigGroup) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ConfigGroupValidationError{
 					field:  fmt.Sprintf("UserLimits[%v]", idx),
@@ -393,7 +393,7 @@ func (m *ConfigGroup) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetUserLimitDefault()).(type) {
+		switch v := any(m.GetUserLimitDefault()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ConfigGroupValidationError{
@@ -411,7 +411,7 @@ func (m *ConfigGroup) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetUserLimitDefault()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetUserLimitDefault()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ConfigGroupValidationError{
 				field:  "UserLimitDefault",
@@ -436,7 +436,7 @@ func (m *ConfigGroup) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ConfigGroupValidationError{
@@ -454,7 +454,7 @@ func (m *ConfigGroup) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ConfigGroupValidationError{
 					field:  fmt.Sprintf("PostActions[%v]", idx),
@@ -568,7 +568,7 @@ func (m *SubmitOptions) validate(all bool) error {
 	// no validation rules for MaxBurst
 
 	if all {
-		switch v := interface{}(m.GetBurstDelay()).(type) {
+		switch v := any(m.GetBurstDelay()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, SubmitOptionsValidationError{
@@ -586,7 +586,7 @@ func (m *SubmitOptions) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetBurstDelay()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetBurstDelay()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return SubmitOptionsValidationError{
 				field:  "BurstDelay",
@@ -861,7 +861,7 @@ func (m *CombineCLs) validate(all bool) error {
 	var errors []error
 
 	if all {
-		switch v := interface{}(m.GetStabilizationDelay()).(type) {
+		switch v := any(m.GetStabilizationDelay()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, CombineCLsValidationError{
@@ -879,7 +879,7 @@ func (m *CombineCLs) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetStabilizationDelay()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetStabilizationDelay()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return CombineCLsValidationError{
 				field:  "StabilizationDelay",
@@ -989,7 +989,7 @@ func (m *Verifiers) validate(all bool) error {
 	var errors []error
 
 	if all {
-		switch v := interface{}(m.GetGerritCqAbility()).(type) {
+		switch v := any(m.GetGerritCqAbility()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, VerifiersValidationError{
@@ -1007,7 +1007,7 @@ func (m *Verifiers) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetGerritCqAbility()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetGerritCqAbility()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return VerifiersValidationError{
 				field:  "GerritCqAbility",
@@ -1018,7 +1018,7 @@ func (m *Verifiers) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetTreeStatus()).(type) {
+		switch v := any(m.GetTreeStatus()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, VerifiersValidationError{
@@ -1036,7 +1036,7 @@ func (m *Verifiers) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetTreeStatus()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetTreeStatus()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return VerifiersValidationError{
 				field:  "TreeStatus",
@@ -1047,7 +1047,7 @@ func (m *Verifiers) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetTryjob()).(type) {
+		switch v := any(m.GetTryjob()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, VerifiersValidationError{
@@ -1065,7 +1065,7 @@ func (m *Verifiers) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetTryjob()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetTryjob()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return VerifiersValidationError{
 				field:  "Tryjob",
@@ -1076,7 +1076,7 @@ func (m *Verifiers) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetCqlinter()).(type) {
+		switch v := any(m.GetCqlinter()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, VerifiersValidationError{
@@ -1094,7 +1094,7 @@ func (m *Verifiers) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetCqlinter()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetCqlinter()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return VerifiersValidationError{
 				field:  "Cqlinter",
@@ -1105,7 +1105,7 @@ func (m *Verifiers) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetFake()).(type) {
+		switch v := any(m.GetFake()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, VerifiersValidationError{
@@ -1123,7 +1123,7 @@ func (m *Verifiers) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetFake()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetFake()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return VerifiersValidationError{
 				field:  "Fake",
@@ -1235,7 +1235,7 @@ func (m *UserLimit) validate(all bool) error {
 	// no validation rules for Name
 
 	if all {
-		switch v := interface{}(m.GetRun()).(type) {
+		switch v := any(m.GetRun()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, UserLimitValidationError{
@@ -1253,7 +1253,7 @@ func (m *UserLimit) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetRun()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetRun()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return UserLimitValidationError{
 				field:  "Run",
@@ -1264,7 +1264,7 @@ func (m *UserLimit) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetTryjob()).(type) {
+		switch v := any(m.GetTryjob()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, UserLimitValidationError{
@@ -1282,7 +1282,7 @@ func (m *UserLimit) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetTryjob()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetTryjob()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return UserLimitValidationError{
 				field:  "Tryjob",
@@ -1397,7 +1397,7 @@ func (m *ConfigGroup_Gerrit) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ConfigGroup_GerritValidationError{
@@ -1415,7 +1415,7 @@ func (m *ConfigGroup_Gerrit) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ConfigGroup_GerritValidationError{
 					field:  fmt.Sprintf("Projects[%v]", idx),
@@ -1566,7 +1566,7 @@ func (m *ConfigGroup_PostAction) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ConfigGroup_PostActionValidationError{
@@ -1584,7 +1584,7 @@ func (m *ConfigGroup_PostAction) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ConfigGroup_PostActionValidationError{
 					field:  fmt.Sprintf("Conditions[%v]", idx),
@@ -1612,7 +1612,7 @@ func (m *ConfigGroup_PostAction) validate(all bool) error {
 		oneofActionPresent = true
 
 		if all {
-			switch v := interface{}(m.GetVoteGerritLabel()).(type) {
+			switch v := any(m.GetVoteGerritLabel()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ConfigGroup_PostActionValidationError{
@@ -1630,7 +1630,7 @@ func (m *ConfigGroup_PostAction) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetVoteGerritLabel()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetVoteGerritLabel()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ConfigGroup_PostActionValidationError{
 					field:  "VoteGerritLabel",
@@ -2337,7 +2337,7 @@ func (m *Verifiers_Tryjob) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, Verifiers_TryjobValidationError{
@@ -2355,7 +2355,7 @@ func (m *Verifiers_Tryjob) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return Verifiers_TryjobValidationError{
 					field:  fmt.Sprintf("Builders[%v]", idx),
@@ -2368,7 +2368,7 @@ func (m *Verifiers_Tryjob) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetRetryConfig()).(type) {
+		switch v := any(m.GetRetryConfig()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, Verifiers_TryjobValidationError{
@@ -2386,7 +2386,7 @@ func (m *Verifiers_Tryjob) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetRetryConfig()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetRetryConfig()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return Verifiers_TryjobValidationError{
 				field:  "RetryConfig",
@@ -2721,7 +2721,7 @@ func (m *Verifiers_Tryjob_Builder) validate(all bool) error {
 	// no validation rules for ExperimentPercentage
 
 	if all {
-		switch v := interface{}(m.GetEquivalentTo()).(type) {
+		switch v := any(m.GetEquivalentTo()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, Verifiers_Tryjob_BuilderValidationError{
@@ -2739,7 +2739,7 @@ func (m *Verifiers_Tryjob_Builder) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetEquivalentTo()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetEquivalentTo()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return Verifiers_Tryjob_BuilderValidationError{
 				field:  "EquivalentTo",
@@ -2753,7 +2753,7 @@ func (m *Verifiers_Tryjob_Builder) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, Verifiers_Tryjob_BuilderValidationError{
@@ -2771,7 +2771,7 @@ func (m *Verifiers_Tryjob_Builder) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return Verifiers_Tryjob_BuilderValidationError{
 					field:  fmt.Sprintf("LocationFilters[%v]", idx),
@@ -3460,7 +3460,7 @@ func (m *UserLimit_Run) validate(all bool) error {
 	var errors []error
 
 	if all {
-		switch v := interface{}(m.GetMaxActive()).(type) {
+		switch v := any(m.GetMaxActive()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, UserLimit_RunValidationError{
@@ -3478,7 +3478,7 @@ func (m *UserLimit_Run) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetMaxActive()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetMaxActive()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return UserLimit_RunValidationError{
 				field:  "MaxActive",
@@ -3589,7 +3589,7 @@ func (m *UserLimit_Tryjob) validate(all bool) error {
 	var errors []error
 
 	if all {
-		switch v := interface{}(m.GetMaxActive()).(type) {
+		switch v := any(m.GetMaxActive()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, UserLimit_TryjobValidationError{
@@ -3607,7 +3607,7 @@ func (m *UserLimit_Tryjob) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetMaxActive()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetMaxActive()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return UserLimit_TryjobValidationError{
 				field:  "MaxActive",
