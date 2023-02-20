@@ -101,7 +101,7 @@ func (m *Account) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetPolicyRef()).(type) {
+		switch v := any(m.GetPolicyRef()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, AccountValidationError{
@@ -119,7 +119,7 @@ func (m *Account) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetPolicyRef()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetPolicyRef()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return AccountValidationError{
 				field:  "PolicyRef",
@@ -141,7 +141,7 @@ func (m *Account) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetPolicy()).(type) {
+		switch v := any(m.GetPolicy()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, AccountValidationError{
@@ -159,7 +159,7 @@ func (m *Account) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetPolicy()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetPolicy()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return AccountValidationError{
 				field:  "Policy",

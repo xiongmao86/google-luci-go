@@ -213,7 +213,7 @@ func (m *PolicyID) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetConfig()).(type) {
+		switch v := any(m.GetConfig()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, PolicyIDValidationError{
@@ -231,7 +231,7 @@ func (m *PolicyID) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetConfig()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetConfig()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return PolicyIDValidationError{
 				field:  "Config",
@@ -253,7 +253,7 @@ func (m *PolicyID) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetKey()).(type) {
+		switch v := any(m.GetKey()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, PolicyIDValidationError{
@@ -271,7 +271,7 @@ func (m *PolicyID) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetKey()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetKey()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return PolicyIDValidationError{
 				field:  "Key",

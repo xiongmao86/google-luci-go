@@ -109,7 +109,7 @@ func file_go_chromium_org_luci_lucictx_lucictx_test_proto_rawDescGZIP() []byte {
 }
 
 var file_go_chromium_org_luci_lucictx_lucictx_test_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
-var file_go_chromium_org_luci_lucictx_lucictx_test_proto_goTypes = []interface{}{
+var file_go_chromium_org_luci_lucictx_lucictx_test_proto_goTypes = []any{
 	(*TestStructure)(nil), // 0: lucictx.TestStructure
 }
 var file_go_chromium_org_luci_lucictx_lucictx_test_proto_depIdxs = []int32{
@@ -126,7 +126,7 @@ func file_go_chromium_org_luci_lucictx_lucictx_test_proto_init() {
 		return
 	}
 	if !protoimpl.UnsafeEnabled {
-		file_go_chromium_org_luci_lucictx_lucictx_test_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
+		file_go_chromium_org_luci_lucictx_lucictx_test_proto_msgTypes[0].Exporter = func(v any, i int) any {
 			switch v := v.(*TestStructure); i {
 			case 0:
 				return &v.state
