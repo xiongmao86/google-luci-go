@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d447bfa_e87104e6",
+        "filename": "analysis/internal/clustering/rules/exporter/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-20T06:42:44Z",
+      "side": 1,
+      "message": "nit: Prefer to leave this as bigquery.NullTimestamp,\n\nyou can define the type inline in your method:\n```\ntype result struct {\n   LastUpdated bigquery.NullTimestamp\n}\n```\nand use it locally.",
+      "range": {
+        "startLine": 103,
+        "startChar": 57,
+        "endLine": 103,
+        "endChar": 80
+      },
+      "revId": "814ed7670151c7e5961b287456074ebaf73e064b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
