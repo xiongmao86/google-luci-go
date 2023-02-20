@@ -39,6 +39,24 @@
       "message": "This is auto generated code too.\n\nI think it is better to run `go generate ./...` after replacement.",
       "revId": "ab1a1f2ea5bfb179bab2f20a1163424110af1dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "819086ae_35f0ca13",
+        "filename": "server/tq/internal/testutil/db.mock.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-20T07:56:32Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to work.\n\n```\nclient/flagpb/generate.go:17: running \"cproto\": exit status 1\ncommon/api/generate.go:16: running \"apigen\": exec: \"apigen\": executable file not found in $PATH\n--go_out: protoc-gen-go: plugins are not supported; use \u0027protoc --go-grpc_out\u003d...\u0027 to generate gRPC\n\nSee https://grpc.io/docs/languages/go/quickstart/#regenerate-grpc-code for more information.\nexit status 1\ncommon/bq/pb/gen.go:15: running \"cproto\": exit status 1\n--go_out: protoc-gen-go: plugins are not supported; use \u0027protoc --go-grpc_out\u003d...\u0027 to generate gRPC\n\nSee https://grpc.io/docs/languages/go/quickstart/#regenerate-grpc-code for more information.\nexit status 1\ncommon/data/text/templateproto/gen.go:17: running \"cproto\": exit status 1\n--go_out: protoc-gen-go: plugins are not supported; use \u0027protoc --go-grpc_out\u003d...\u0027 to generate gRPC\n\nSee https://grpc.io/docs/languages/go/quickstart/#regenerate-grpc-code for more information.\nexit status 1\ncommon/proto/doc.go:18: running \"cproto\": exit status 1\n--go_out: protoc-gen-go: plugins are not supported; use \u0027protoc --go-grpc_out\u003d...\u0027 to generate gRPC\n\nSee https://grpc.io/docs/languages/go/quickstart/#regenerate-grpc-code for more information.\nexit status 1\ncommon/proto/config/generate.go:26: running \"cproto\": exit status 1\n--go_out: protoc-gen-go: plugins are not supported; use \u0027protoc --go-grpc_out\u003d...\u0027 to generate gRPC\n\nSee https://grpc.io/docs/languages/go/quickstart/#regenerate-grpc-code for more information.\n```",
+      "parentUuid": "fe914fde_a3b36c4a",
+      "revId": "ab1a1f2ea5bfb179bab2f20a1163424110af1dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
