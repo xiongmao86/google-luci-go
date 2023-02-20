@@ -44,7 +44,7 @@ func (m *MockClient) Log(c context.Context, host, project, commitish string, inp
 }
 
 // Log indicates an expected call of Log.
-func (mr *MockClientMockRecorder) Log(c, host, project, commitish, inputOptions interface{}) *gomock.Call {
+func (mr *MockClientMockRecorder) Log(c, host, project, commitish, inputOptions any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Log", reflect.TypeOf((*MockClient)(nil).Log), c, host, project, commitish, inputOptions)
 }
@@ -59,7 +59,7 @@ func (m *MockClient) CombinedLogs(c context.Context, host, project, excludeRef s
 }
 
 // CombinedLogs indicates an expected call of CombinedLogs.
-func (mr *MockClientMockRecorder) CombinedLogs(c, host, project, excludeRef, refs, limit interface{}) *gomock.Call {
+func (mr *MockClientMockRecorder) CombinedLogs(c, host, project, excludeRef, refs, limit any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CombinedLogs", reflect.TypeOf((*MockClient)(nil).CombinedLogs), c, host, project, excludeRef, refs, limit)
 }
@@ -74,7 +74,7 @@ func (m *MockClient) CLEmail(c context.Context, host string, changeNumber int64)
 }
 
 // CLEmail indicates an expected call of CLEmail.
-func (mr *MockClientMockRecorder) CLEmail(c, host, changeNumber interface{}) *gomock.Call {
+func (mr *MockClientMockRecorder) CLEmail(c, host, changeNumber any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CLEmail", reflect.TypeOf((*MockClient)(nil).CLEmail), c, host, changeNumber)
 }
