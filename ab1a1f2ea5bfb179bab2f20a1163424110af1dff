@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76563df1_d0557879",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-20T08:58:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97070011_dc660000",
+      "range": {
+        "startLine": 11,
+        "startChar": 94,
+        "endLine": 11,
+        "endChar": 144
+      },
+      "revId": "ab1a1f2ea5bfb179bab2f20a1163424110af1dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe914fde_a3b36c4a",
@@ -109,6 +133,24 @@
       "side": 1,
       "message": "How did you run env.py and what is shown from `which apigen` after you ran env.py?",
       "parentUuid": "8afc720f_40fe1132",
+      "revId": "ab1a1f2ea5bfb179bab2f20a1163424110af1dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ce7ed8_d497d93f",
+        "filename": "server/tq/internal/testutil/db.mock.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-20T08:58:23Z",
+      "side": 1,
+      "message": "Resolved.\n\nAny proto-related go binaries in path will take precedence over setup from env.py.\n\nCreated https://crrev.com/c/4270520",
+      "parentUuid": "68e9ca4e_8f62675a",
       "revId": "ab1a1f2ea5bfb179bab2f20a1163424110af1dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
