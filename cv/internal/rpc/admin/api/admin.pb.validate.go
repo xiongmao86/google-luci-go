@@ -166,7 +166,7 @@ func (m *GetProjectResponse) validate(all bool) error {
 	var errors []error
 
 	if all {
-		switch v := interface{}(m.GetState()).(type) {
+		switch v := any(m.GetState()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetProjectResponseValidationError{
@@ -184,7 +184,7 @@ func (m *GetProjectResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetState()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetState()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetProjectResponseValidationError{
 				field:  "State",
@@ -198,7 +198,7 @@ func (m *GetProjectResponse) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, GetProjectResponseValidationError{
@@ -216,7 +216,7 @@ func (m *GetProjectResponse) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return GetProjectResponseValidationError{
 					field:  fmt.Sprintf("Events[%v]", idx),
@@ -446,7 +446,7 @@ func (m *GetProjectLogsResponse) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, GetProjectLogsResponseValidationError{
@@ -464,7 +464,7 @@ func (m *GetProjectLogsResponse) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return GetProjectLogsResponseValidationError{
 					field:  fmt.Sprintf("Logs[%v]", idx),
@@ -581,7 +581,7 @@ func (m *ProjectLog) validate(all bool) error {
 	// no validation rules for Eversion
 
 	if all {
-		switch v := interface{}(m.GetState()).(type) {
+		switch v := any(m.GetState()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ProjectLogValidationError{
@@ -599,7 +599,7 @@ func (m *ProjectLog) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetState()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetState()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ProjectLogValidationError{
 				field:  "State",
@@ -610,7 +610,7 @@ func (m *ProjectLog) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetUpdateTime()).(type) {
+		switch v := any(m.GetUpdateTime()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ProjectLogValidationError{
@@ -628,7 +628,7 @@ func (m *ProjectLog) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetUpdateTime()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetUpdateTime()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ProjectLogValidationError{
 				field:  "UpdateTime",
@@ -639,7 +639,7 @@ func (m *ProjectLog) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetReasons()).(type) {
+		switch v := any(m.GetReasons()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ProjectLogValidationError{
@@ -657,7 +657,7 @@ func (m *ProjectLog) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetReasons()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetReasons()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ProjectLogValidationError{
 				field:  "Reasons",
@@ -877,7 +877,7 @@ func (m *GetRunResponse) validate(all bool) error {
 	// no validation rules for Status
 
 	if all {
-		switch v := interface{}(m.GetCreateTime()).(type) {
+		switch v := any(m.GetCreateTime()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetRunResponseValidationError{
@@ -895,7 +895,7 @@ func (m *GetRunResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetCreateTime()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetCreateTime()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetRunResponseValidationError{
 				field:  "CreateTime",
@@ -906,7 +906,7 @@ func (m *GetRunResponse) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetStartTime()).(type) {
+		switch v := any(m.GetStartTime()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetRunResponseValidationError{
@@ -924,7 +924,7 @@ func (m *GetRunResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetStartTime()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetStartTime()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetRunResponseValidationError{
 				field:  "StartTime",
@@ -935,7 +935,7 @@ func (m *GetRunResponse) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetUpdateTime()).(type) {
+		switch v := any(m.GetUpdateTime()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetRunResponseValidationError{
@@ -953,7 +953,7 @@ func (m *GetRunResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetUpdateTime()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetUpdateTime()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetRunResponseValidationError{
 				field:  "UpdateTime",
@@ -964,7 +964,7 @@ func (m *GetRunResponse) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetEndTime()).(type) {
+		switch v := any(m.GetEndTime()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetRunResponseValidationError{
@@ -982,7 +982,7 @@ func (m *GetRunResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetEndTime()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetEndTime()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetRunResponseValidationError{
 				field:  "EndTime",
@@ -1000,7 +1000,7 @@ func (m *GetRunResponse) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, GetRunResponseValidationError{
@@ -1018,7 +1018,7 @@ func (m *GetRunResponse) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return GetRunResponseValidationError{
 					field:  fmt.Sprintf("Cls[%v]", idx),
@@ -1031,7 +1031,7 @@ func (m *GetRunResponse) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetOptions()).(type) {
+		switch v := any(m.GetOptions()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetRunResponseValidationError{
@@ -1049,7 +1049,7 @@ func (m *GetRunResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetOptions()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetOptions()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetRunResponseValidationError{
 				field:  "Options",
@@ -1060,7 +1060,7 @@ func (m *GetRunResponse) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetTryjobs()).(type) {
+		switch v := any(m.GetTryjobs()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetRunResponseValidationError{
@@ -1078,7 +1078,7 @@ func (m *GetRunResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetTryjobs()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetTryjobs()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetRunResponseValidationError{
 				field:  "Tryjobs",
@@ -1089,7 +1089,7 @@ func (m *GetRunResponse) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetOngoingLongOps()).(type) {
+		switch v := any(m.GetOngoingLongOps()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetRunResponseValidationError{
@@ -1107,7 +1107,7 @@ func (m *GetRunResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetOngoingLongOps()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetOngoingLongOps()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetRunResponseValidationError{
 				field:  "OngoingLongOps",
@@ -1118,7 +1118,7 @@ func (m *GetRunResponse) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetSubmission()).(type) {
+		switch v := any(m.GetSubmission()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetRunResponseValidationError{
@@ -1136,7 +1136,7 @@ func (m *GetRunResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetSubmission()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetSubmission()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetRunResponseValidationError{
 				field:  "Submission",
@@ -1147,7 +1147,7 @@ func (m *GetRunResponse) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetLatestClsRefresh()).(type) {
+		switch v := any(m.GetLatestClsRefresh()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetRunResponseValidationError{
@@ -1165,7 +1165,7 @@ func (m *GetRunResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetLatestClsRefresh()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetLatestClsRefresh()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetRunResponseValidationError{
 				field:  "LatestClsRefresh",
@@ -1179,7 +1179,7 @@ func (m *GetRunResponse) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, GetRunResponseValidationError{
@@ -1197,7 +1197,7 @@ func (m *GetRunResponse) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return GetRunResponseValidationError{
 					field:  fmt.Sprintf("LogEntries[%v]", idx),
@@ -1213,7 +1213,7 @@ func (m *GetRunResponse) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, GetRunResponseValidationError{
@@ -1231,7 +1231,7 @@ func (m *GetRunResponse) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return GetRunResponseValidationError{
 					field:  fmt.Sprintf("Events[%v]", idx),
@@ -1455,7 +1455,7 @@ func (m *GetCLResponse) validate(all bool) error {
 	// no validation rules for ExternalId
 
 	if all {
-		switch v := interface{}(m.GetUpdateTime()).(type) {
+		switch v := any(m.GetUpdateTime()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetCLResponseValidationError{
@@ -1473,7 +1473,7 @@ func (m *GetCLResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetUpdateTime()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetUpdateTime()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetCLResponseValidationError{
 				field:  "UpdateTime",
@@ -1484,7 +1484,7 @@ func (m *GetCLResponse) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetSnapshot()).(type) {
+		switch v := any(m.GetSnapshot()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetCLResponseValidationError{
@@ -1502,7 +1502,7 @@ func (m *GetCLResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetSnapshot()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetSnapshot()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetCLResponseValidationError{
 				field:  "Snapshot",
@@ -1513,7 +1513,7 @@ func (m *GetCLResponse) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetApplicableConfig()).(type) {
+		switch v := any(m.GetApplicableConfig()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetCLResponseValidationError{
@@ -1531,7 +1531,7 @@ func (m *GetCLResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetApplicableConfig()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetApplicableConfig()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetCLResponseValidationError{
 				field:  "ApplicableConfig",
@@ -1542,7 +1542,7 @@ func (m *GetCLResponse) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetAccess()).(type) {
+		switch v := any(m.GetAccess()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetCLResponseValidationError{
@@ -1560,7 +1560,7 @@ func (m *GetCLResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetAccess()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetAccess()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetCLResponseValidationError{
 				field:  "Access",
@@ -1777,7 +1777,7 @@ func (m *GetPollerResponse) validate(all bool) error {
 	// no validation rules for Eversion
 
 	if all {
-		switch v := interface{}(m.GetUpdateTime()).(type) {
+		switch v := any(m.GetUpdateTime()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetPollerResponseValidationError{
@@ -1795,7 +1795,7 @@ func (m *GetPollerResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetUpdateTime()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetUpdateTime()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetPollerResponseValidationError{
 				field:  "UpdateTime",
@@ -1808,7 +1808,7 @@ func (m *GetPollerResponse) validate(all bool) error {
 	// no validation rules for ConfigHash
 
 	if all {
-		switch v := interface{}(m.GetQueryStates()).(type) {
+		switch v := any(m.GetQueryStates()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetPollerResponseValidationError{
@@ -1826,7 +1826,7 @@ func (m *GetPollerResponse) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetQueryStates()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetQueryStates()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetPollerResponseValidationError{
 				field:  "QueryStates",
@@ -2360,7 +2360,7 @@ func (m *SendProjectEventRequest) validate(all bool) error {
 	// no validation rules for Project
 
 	if all {
-		switch v := interface{}(m.GetEvent()).(type) {
+		switch v := any(m.GetEvent()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, SendProjectEventRequestValidationError{
@@ -2378,7 +2378,7 @@ func (m *SendProjectEventRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetEvent()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetEvent()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return SendProjectEventRequestValidationError{
 				field:  "Event",
@@ -2493,7 +2493,7 @@ func (m *SendRunEventRequest) validate(all bool) error {
 	// no validation rules for Run
 
 	if all {
-		switch v := interface{}(m.GetEvent()).(type) {
+		switch v := any(m.GetEvent()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, SendRunEventRequestValidationError{
@@ -2511,7 +2511,7 @@ func (m *SendRunEventRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetEvent()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetEvent()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return SendRunEventRequestValidationError{
 				field:  "Event",
@@ -2632,7 +2632,7 @@ func (m *SearchRunsRequest) validate(all bool) error {
 	// no validation rules for Status
 
 	if all {
-		switch v := interface{}(m.GetCl()).(type) {
+		switch v := any(m.GetCl()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, SearchRunsRequestValidationError{
@@ -2650,7 +2650,7 @@ func (m *SearchRunsRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetCl()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetCl()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return SearchRunsRequestValidationError{
 				field:  "Cl",
@@ -2768,7 +2768,7 @@ func (m *RunsResponse) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, RunsResponseValidationError{
@@ -2786,7 +2786,7 @@ func (m *RunsResponse) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return RunsResponseValidationError{
 					field:  fmt.Sprintf("Runs[%v]", idx),
@@ -2900,7 +2900,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 	var errors []error
 
 	if all {
-		switch v := interface{}(m.GetUpdateCl()).(type) {
+		switch v := any(m.GetUpdateCl()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ScheduleTaskRequestValidationError{
@@ -2918,7 +2918,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetUpdateCl()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetUpdateCl()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ScheduleTaskRequestValidationError{
 				field:  "UpdateCl",
@@ -2929,7 +2929,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetBatchUpdateCl()).(type) {
+		switch v := any(m.GetBatchUpdateCl()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ScheduleTaskRequestValidationError{
@@ -2947,7 +2947,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetBatchUpdateCl()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetBatchUpdateCl()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ScheduleTaskRequestValidationError{
 				field:  "BatchUpdateCl",
@@ -2958,7 +2958,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetBatchOnClUpdated()).(type) {
+		switch v := any(m.GetBatchOnClUpdated()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ScheduleTaskRequestValidationError{
@@ -2976,7 +2976,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetBatchOnClUpdated()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetBatchOnClUpdated()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ScheduleTaskRequestValidationError{
 				field:  "BatchOnClUpdated",
@@ -2987,7 +2987,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetRefreshProjectConfig()).(type) {
+		switch v := any(m.GetRefreshProjectConfig()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ScheduleTaskRequestValidationError{
@@ -3005,7 +3005,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetRefreshProjectConfig()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetRefreshProjectConfig()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ScheduleTaskRequestValidationError{
 				field:  "RefreshProjectConfig",
@@ -3016,7 +3016,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetPollGerrit()).(type) {
+		switch v := any(m.GetPollGerrit()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ScheduleTaskRequestValidationError{
@@ -3034,7 +3034,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetPollGerrit()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetPollGerrit()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ScheduleTaskRequestValidationError{
 				field:  "PollGerrit",
@@ -3045,7 +3045,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetManageProject()).(type) {
+		switch v := any(m.GetManageProject()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ScheduleTaskRequestValidationError{
@@ -3063,7 +3063,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetManageProject()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetManageProject()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ScheduleTaskRequestValidationError{
 				field:  "ManageProject",
@@ -3074,7 +3074,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetKickManageProject()).(type) {
+		switch v := any(m.GetKickManageProject()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ScheduleTaskRequestValidationError{
@@ -3092,7 +3092,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetKickManageProject()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetKickManageProject()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ScheduleTaskRequestValidationError{
 				field:  "KickManageProject",
@@ -3103,7 +3103,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetPurgeCl()).(type) {
+		switch v := any(m.GetPurgeCl()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ScheduleTaskRequestValidationError{
@@ -3121,7 +3121,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetPurgeCl()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetPurgeCl()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ScheduleTaskRequestValidationError{
 				field:  "PurgeCl",
@@ -3132,7 +3132,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetExportRunToBq()).(type) {
+		switch v := any(m.GetExportRunToBq()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ScheduleTaskRequestValidationError{
@@ -3150,7 +3150,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetExportRunToBq()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetExportRunToBq()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ScheduleTaskRequestValidationError{
 				field:  "ExportRunToBq",
@@ -3161,7 +3161,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetManageRun()).(type) {
+		switch v := any(m.GetManageRun()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ScheduleTaskRequestValidationError{
@@ -3179,7 +3179,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetManageRun()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetManageRun()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ScheduleTaskRequestValidationError{
 				field:  "ManageRun",
@@ -3190,7 +3190,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetKickManageRun()).(type) {
+		switch v := any(m.GetKickManageRun()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ScheduleTaskRequestValidationError{
@@ -3208,7 +3208,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetKickManageRun()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetKickManageRun()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ScheduleTaskRequestValidationError{
 				field:  "KickManageRun",
@@ -3219,7 +3219,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetManageRunLongOp()).(type) {
+		switch v := any(m.GetManageRunLongOp()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ScheduleTaskRequestValidationError{
@@ -3237,7 +3237,7 @@ func (m *ScheduleTaskRequest) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetManageRunLongOp()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetManageRunLongOp()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ScheduleTaskRequestValidationError{
 				field:  "ManageRunLongOp",
@@ -3558,7 +3558,7 @@ func (m *DSMJob) validate(all bool) error {
 	// no validation rules for Name
 
 	if all {
-		switch v := interface{}(m.GetInfo()).(type) {
+		switch v := any(m.GetInfo()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, DSMJobValidationError{
@@ -3576,7 +3576,7 @@ func (m *DSMJob) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetInfo()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetInfo()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return DSMJobValidationError{
 				field:  "Info",
@@ -3690,7 +3690,7 @@ func (m *GetRunResponse_CL) validate(all bool) error {
 	// no validation rules for ExternalId
 
 	if all {
-		switch v := interface{}(m.GetDetail()).(type) {
+		switch v := any(m.GetDetail()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetRunResponse_CLValidationError{
@@ -3708,7 +3708,7 @@ func (m *GetRunResponse_CL) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetDetail()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetDetail()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetRunResponse_CLValidationError{
 				field:  "Detail",
@@ -3719,7 +3719,7 @@ func (m *GetRunResponse_CL) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetTrigger()).(type) {
+		switch v := any(m.GetTrigger()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, GetRunResponse_CLValidationError{
@@ -3737,7 +3737,7 @@ func (m *GetRunResponse_CL) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetTrigger()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetTrigger()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return GetRunResponse_CLValidationError{
 				field:  "Trigger",

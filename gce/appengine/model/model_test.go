@@ -392,7 +392,7 @@ func TestVM(t *testing.T) {
 			Convey("empty", func() {
 				v := &VM{
 					Attributes: config.VM{
-						NetworkInterface: []*config.NetworkInterface{},
+						NetworkInterface: []*config.Networkany,
 					},
 				}
 				n := v.getNetworkInterfaces()
