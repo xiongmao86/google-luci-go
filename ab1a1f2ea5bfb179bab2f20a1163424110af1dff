@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97070011_dc660000",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-20T07:24:55Z",
+      "side": 1,
+      "message": "Hmm, why not use command line tools?",
+      "range": {
+        "startLine": 11,
+        "startChar": 94,
+        "endLine": 11,
+        "endChar": 144
+      },
+      "revId": "ab1a1f2ea5bfb179bab2f20a1163424110af1dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe914fde_a3b36c4a",
+        "filename": "server/tq/internal/testutil/db.mock.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-20T07:24:55Z",
+      "side": 1,
+      "message": "This is auto generated code too.\n\nI think it is better to run `go generate ./...` after replacement.",
+      "revId": "ab1a1f2ea5bfb179bab2f20a1163424110af1dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
