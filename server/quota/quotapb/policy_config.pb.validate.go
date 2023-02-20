@@ -61,7 +61,7 @@ func (m *PolicyConfig) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, PolicyConfigValidationError{
@@ -79,7 +79,7 @@ func (m *PolicyConfig) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return PolicyConfigValidationError{
 					field:  fmt.Sprintf("Policies[%v]", idx),
@@ -191,7 +191,7 @@ func (m *PolicyConfig_Entry) validate(all bool) error {
 	var errors []error
 
 	if all {
-		switch v := interface{}(m.GetKey()).(type) {
+		switch v := any(m.GetKey()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, PolicyConfig_EntryValidationError{
@@ -209,7 +209,7 @@ func (m *PolicyConfig_Entry) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetKey()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetKey()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return PolicyConfig_EntryValidationError{
 				field:  "Key",
@@ -220,7 +220,7 @@ func (m *PolicyConfig_Entry) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetPolicy()).(type) {
+		switch v := any(m.GetPolicy()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, PolicyConfig_EntryValidationError{
@@ -238,7 +238,7 @@ func (m *PolicyConfig_Entry) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetPolicy()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetPolicy()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return PolicyConfig_EntryValidationError{
 				field:  "Policy",

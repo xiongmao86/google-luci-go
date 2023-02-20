@@ -66,7 +66,7 @@ func (m *PState) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, PStateValidationError{
@@ -84,7 +84,7 @@ func (m *PState) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return PStateValidationError{
 					field:  fmt.Sprintf("Pcls[%v]", idx),
@@ -100,7 +100,7 @@ func (m *PState) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, PStateValidationError{
@@ -118,7 +118,7 @@ func (m *PState) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return PStateValidationError{
 					field:  fmt.Sprintf("Components[%v]", idx),
@@ -134,7 +134,7 @@ func (m *PState) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, PStateValidationError{
@@ -152,7 +152,7 @@ func (m *PState) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return PStateValidationError{
 					field:  fmt.Sprintf("PurgingCls[%v]", idx),
@@ -170,7 +170,7 @@ func (m *PState) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, PStateValidationError{
@@ -188,7 +188,7 @@ func (m *PState) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return PStateValidationError{
 					field:  fmt.Sprintf("CreatedPruns[%v]", idx),
@@ -201,7 +201,7 @@ func (m *PState) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetNextEvalTime()).(type) {
+		switch v := any(m.GetNextEvalTime()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, PStateValidationError{
@@ -219,7 +219,7 @@ func (m *PState) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetNextEvalTime()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetNextEvalTime()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return PStateValidationError{
 				field:  "NextEvalTime",
@@ -436,7 +436,7 @@ func (m *PCL) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, PCLValidationError{
@@ -454,7 +454,7 @@ func (m *PCL) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return PCLValidationError{
 					field:  fmt.Sprintf("Deps[%v]", idx),
@@ -467,7 +467,7 @@ func (m *PCL) validate(all bool) error {
 	}
 
 	if all {
-		switch v := interface{}(m.GetTriggers()).(type) {
+		switch v := any(m.GetTriggers()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, PCLValidationError{
@@ -485,7 +485,7 @@ func (m *PCL) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetTriggers()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetTriggers()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return PCLValidationError{
 				field:  "Triggers",
@@ -501,7 +501,7 @@ func (m *PCL) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, PCLValidationError{
@@ -519,7 +519,7 @@ func (m *PCL) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return PCLValidationError{
 					field:  fmt.Sprintf("Errors[%v]", idx),
@@ -535,7 +535,7 @@ func (m *PCL) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, PCLValidationError{
@@ -553,7 +553,7 @@ func (m *PCL) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return PCLValidationError{
 					field:  fmt.Sprintf("PurgeReasons[%v]", idx),
@@ -767,7 +767,7 @@ func (m *Component) validate(all bool) error {
 	var errors []error
 
 	if all {
-		switch v := interface{}(m.GetDecisionTime()).(type) {
+		switch v := any(m.GetDecisionTime()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, ComponentValidationError{
@@ -785,7 +785,7 @@ func (m *Component) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetDecisionTime()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetDecisionTime()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return ComponentValidationError{
 				field:  "DecisionTime",
@@ -799,7 +799,7 @@ func (m *Component) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, ComponentValidationError{
@@ -817,7 +817,7 @@ func (m *Component) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return ComponentValidationError{
 					field:  fmt.Sprintf("Pruns[%v]", idx),
@@ -935,7 +935,7 @@ func (m *PurgingCL) validate(all bool) error {
 	// no validation rules for OperationId
 
 	if all {
-		switch v := interface{}(m.GetDeadline()).(type) {
+		switch v := any(m.GetDeadline()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, PurgingCLValidationError{
@@ -953,7 +953,7 @@ func (m *PurgingCL) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetDeadline()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetDeadline()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return PurgingCLValidationError{
 				field:  "Deadline",
@@ -977,7 +977,7 @@ func (m *PurgingCL) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetTriggers()).(type) {
+			switch v := any(m.GetTriggers()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, PurgingCLValidationError{
@@ -995,7 +995,7 @@ func (m *PurgingCL) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetTriggers()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetTriggers()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return PurgingCLValidationError{
 					field:  "Triggers",
@@ -1121,7 +1121,7 @@ func (m *PurgeReason) validate(all bool) error {
 	var errors []error
 
 	if all {
-		switch v := interface{}(m.GetClError()).(type) {
+		switch v := any(m.GetClError()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, PurgeReasonValidationError{
@@ -1139,7 +1139,7 @@ func (m *PurgeReason) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetClError()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetClError()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return PurgeReasonValidationError{
 				field:  "ClError",
@@ -1163,7 +1163,7 @@ func (m *PurgeReason) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetTriggers()).(type) {
+			switch v := any(m.GetTriggers()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, PurgeReasonValidationError{
@@ -1181,7 +1181,7 @@ func (m *PurgeReason) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetTriggers()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetTriggers()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return PurgeReasonValidationError{
 					field:  "Triggers",

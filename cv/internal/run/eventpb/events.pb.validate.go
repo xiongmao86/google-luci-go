@@ -57,7 +57,7 @@ func (m *Event) validate(all bool) error {
 	var errors []error
 
 	if all {
-		switch v := interface{}(m.GetProcessAfter()).(type) {
+		switch v := any(m.GetProcessAfter()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, EventValidationError{
@@ -75,7 +75,7 @@ func (m *Event) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetProcessAfter()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetProcessAfter()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return EventValidationError{
 				field:  "ProcessAfter",
@@ -99,7 +99,7 @@ func (m *Event) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetStart()).(type) {
+			switch v := any(m.GetStart()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, EventValidationError{
@@ -117,7 +117,7 @@ func (m *Event) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetStart()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetStart()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return EventValidationError{
 					field:  "Start",
@@ -140,7 +140,7 @@ func (m *Event) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetCancel()).(type) {
+			switch v := any(m.GetCancel()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, EventValidationError{
@@ -158,7 +158,7 @@ func (m *Event) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetCancel()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetCancel()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return EventValidationError{
 					field:  "Cancel",
@@ -181,7 +181,7 @@ func (m *Event) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetPoke()).(type) {
+			switch v := any(m.GetPoke()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, EventValidationError{
@@ -199,7 +199,7 @@ func (m *Event) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetPoke()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetPoke()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return EventValidationError{
 					field:  "Poke",
@@ -222,7 +222,7 @@ func (m *Event) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetNewConfig()).(type) {
+			switch v := any(m.GetNewConfig()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, EventValidationError{
@@ -240,7 +240,7 @@ func (m *Event) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetNewConfig()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetNewConfig()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return EventValidationError{
 					field:  "NewConfig",
@@ -263,7 +263,7 @@ func (m *Event) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetClsUpdated()).(type) {
+			switch v := any(m.GetClsUpdated()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, EventValidationError{
@@ -281,7 +281,7 @@ func (m *Event) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetClsUpdated()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetClsUpdated()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return EventValidationError{
 					field:  "ClsUpdated",
@@ -304,7 +304,7 @@ func (m *Event) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetReadyForSubmission()).(type) {
+			switch v := any(m.GetReadyForSubmission()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, EventValidationError{
@@ -322,7 +322,7 @@ func (m *Event) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetReadyForSubmission()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetReadyForSubmission()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return EventValidationError{
 					field:  "ReadyForSubmission",
@@ -345,7 +345,7 @@ func (m *Event) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetClsSubmitted()).(type) {
+			switch v := any(m.GetClsSubmitted()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, EventValidationError{
@@ -363,7 +363,7 @@ func (m *Event) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetClsSubmitted()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetClsSubmitted()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return EventValidationError{
 					field:  "ClsSubmitted",
@@ -386,7 +386,7 @@ func (m *Event) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetSubmissionCompleted()).(type) {
+			switch v := any(m.GetSubmissionCompleted()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, EventValidationError{
@@ -404,7 +404,7 @@ func (m *Event) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetSubmissionCompleted()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetSubmissionCompleted()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return EventValidationError{
 					field:  "SubmissionCompleted",
@@ -427,7 +427,7 @@ func (m *Event) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetLongOpCompleted()).(type) {
+			switch v := any(m.GetLongOpCompleted()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, EventValidationError{
@@ -445,7 +445,7 @@ func (m *Event) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetLongOpCompleted()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetLongOpCompleted()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return EventValidationError{
 					field:  "LongOpCompleted",
@@ -468,7 +468,7 @@ func (m *Event) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetTryjobsUpdated()).(type) {
+			switch v := any(m.GetTryjobsUpdated()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, EventValidationError{
@@ -486,7 +486,7 @@ func (m *Event) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetTryjobsUpdated()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetTryjobsUpdated()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return EventValidationError{
 					field:  "TryjobsUpdated",

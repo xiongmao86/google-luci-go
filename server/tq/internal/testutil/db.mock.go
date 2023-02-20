@@ -41,7 +41,7 @@ func (m *MockDB) Defer(arg0 context.Context, arg1 func(context.Context)) {
 }
 
 // Defer indicates an expected call of Defer.
-func (mr *MockDBMockRecorder) Defer(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockDBMockRecorder) Defer(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "Defer", reflect.TypeOf((*MockDB)(nil).Defer), arg0, arg1)
 }
@@ -55,7 +55,7 @@ func (m *MockDB) DeleteReminder(arg0 context.Context, arg1 *reminder.Reminder) e
 }
 
 // DeleteReminder indicates an expected call of DeleteReminder.
-func (mr *MockDBMockRecorder) DeleteReminder(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockDBMockRecorder) DeleteReminder(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteReminder", reflect.TypeOf((*MockDB)(nil).DeleteReminder), arg0, arg1)
 }
@@ -70,7 +70,7 @@ func (m *MockDB) FetchReminderRawPayloads(arg0 context.Context, arg1 []*reminder
 }
 
 // FetchReminderRawPayloads indicates an expected call of FetchReminderRawPayloads.
-func (mr *MockDBMockRecorder) FetchReminderRawPayloads(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockDBMockRecorder) FetchReminderRawPayloads(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "FetchReminderRawPayloads", reflect.TypeOf((*MockDB)(nil).FetchReminderRawPayloads), arg0, arg1)
 }
@@ -85,7 +85,7 @@ func (m *MockDB) FetchRemindersMeta(ctx context.Context, low, high string, limit
 }
 
 // FetchRemindersMeta indicates an expected call of FetchRemindersMeta.
-func (mr *MockDBMockRecorder) FetchRemindersMeta(ctx, low, high, limit interface{}) *gomock.Call {
+func (mr *MockDBMockRecorder) FetchRemindersMeta(ctx, low, high, limit any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "FetchRemindersMeta", reflect.TypeOf((*MockDB)(nil).FetchRemindersMeta), ctx, low, high, limit)
 }
@@ -113,7 +113,7 @@ func (m *MockDB) SaveReminder(arg0 context.Context, arg1 *reminder.Reminder) err
 }
 
 // SaveReminder indicates an expected call of SaveReminder.
-func (mr *MockDBMockRecorder) SaveReminder(arg0, arg1 interface{}) *gomock.Call {
+func (mr *MockDBMockRecorder) SaveReminder(arg0, arg1 any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SaveReminder", reflect.TypeOf((*MockDB)(nil).SaveReminder), arg0, arg1)
 }

@@ -60,7 +60,7 @@ func (m *UpdateAccountsInput) validate(all bool) error {
 	// no validation rules for RequestKey
 
 	if all {
-		switch v := interface{}(m.GetRequestKeyTtl()).(type) {
+		switch v := any(m.GetRequestKeyTtl()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, UpdateAccountsInputValidationError{
@@ -78,7 +78,7 @@ func (m *UpdateAccountsInput) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetRequestKeyTtl()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetRequestKeyTtl()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return UpdateAccountsInputValidationError{
 				field:  "RequestKeyTtl",
@@ -96,7 +96,7 @@ func (m *UpdateAccountsInput) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, UpdateAccountsInputValidationError{
@@ -114,7 +114,7 @@ func (m *UpdateAccountsInput) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return UpdateAccountsInputValidationError{
 					field:  fmt.Sprintf("Ops[%v]", idx),
@@ -230,7 +230,7 @@ func (m *RawOp) validate(all bool) error {
 	// no validation rules for AccountRef
 
 	if all {
-		switch v := interface{}(m.GetPolicyRef()).(type) {
+		switch v := any(m.GetPolicyRef()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, RawOpValidationError{
@@ -248,7 +248,7 @@ func (m *RawOp) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetPolicyRef()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetPolicyRef()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return RawOpValidationError{
 				field:  "PolicyRef",
