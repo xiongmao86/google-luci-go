@@ -44,7 +44,7 @@ func (m *MockSwarmingClient) CancelTask(ctx context.Context, taskID string, req 
 }
 
 // CancelTask indicates an expected call of CancelTask.
-func (mr *MockSwarmingClientMockRecorder) CancelTask(ctx, taskID, req interface{}) *gomock.Call {
+func (mr *MockSwarmingClientMockRecorder) CancelTask(ctx, taskID, req any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CancelTask", reflect.TypeOf((*MockSwarmingClient)(nil).CancelTask), ctx, taskID, req)
 }
@@ -59,7 +59,7 @@ func (m *MockSwarmingClient) CreateTask(c context.Context, createTaskReq *swarmi
 }
 
 // CreateTask indicates an expected call of CreateTask.
-func (mr *MockSwarmingClientMockRecorder) CreateTask(c, createTaskReq interface{}) *gomock.Call {
+func (mr *MockSwarmingClientMockRecorder) CreateTask(c, createTaskReq any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "CreateTask", reflect.TypeOf((*MockSwarmingClient)(nil).CreateTask), c, createTaskReq)
 }
@@ -74,7 +74,7 @@ func (m *MockSwarmingClient) GetTaskResult(ctx context.Context, taskID string) (
 }
 
 // GetTaskResult indicates an expected call of GetTaskResult.
-func (mr *MockSwarmingClientMockRecorder) GetTaskResult(ctx, taskID interface{}) *gomock.Call {
+func (mr *MockSwarmingClientMockRecorder) GetTaskResult(ctx, taskID any) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetTaskResult", reflect.TypeOf((*MockSwarmingClient)(nil).GetTaskResult), ctx, taskID)
 }

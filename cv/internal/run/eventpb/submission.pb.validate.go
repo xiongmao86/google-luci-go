@@ -60,7 +60,7 @@ func (m *SubmissionCompleted) validate(all bool) error {
 	// no validation rules for Result
 
 	if all {
-		switch v := interface{}(m.GetQueueReleaseTimestamp()).(type) {
+		switch v := any(m.GetQueueReleaseTimestamp()).(type) {
 		case interface{ ValidateAll() error }:
 			if err := v.ValidateAll(); err != nil {
 				errors = append(errors, SubmissionCompletedValidationError{
@@ -78,7 +78,7 @@ func (m *SubmissionCompleted) validate(all bool) error {
 				})
 			}
 		}
-	} else if v, ok := interface{}(m.GetQueueReleaseTimestamp()).(interface{ Validate() error }); ok {
+	} else if v, ok := any(m.GetQueueReleaseTimestamp()).(interface{ Validate() error }); ok {
 		if err := v.Validate(); err != nil {
 			return SubmissionCompletedValidationError{
 				field:  "QueueReleaseTimestamp",
@@ -114,7 +114,7 @@ func (m *SubmissionCompleted) validate(all bool) error {
 		}
 
 		if all {
-			switch v := interface{}(m.GetClFailures()).(type) {
+			switch v := any(m.GetClFailures()).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, SubmissionCompletedValidationError{
@@ -132,7 +132,7 @@ func (m *SubmissionCompleted) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(m.GetClFailures()).(interface{ Validate() error }); ok {
+		} else if v, ok := any(m.GetClFailures()).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return SubmissionCompletedValidationError{
 					field:  "ClFailures",
@@ -364,7 +364,7 @@ func (m *SubmissionCompleted_CLSubmissionFailures) validate(all bool) error {
 		_, _ = idx, item
 
 		if all {
-			switch v := interface{}(item).(type) {
+			switch v := any(item).(type) {
 			case interface{ ValidateAll() error }:
 				if err := v.ValidateAll(); err != nil {
 					errors = append(errors, SubmissionCompleted_CLSubmissionFailuresValidationError{
@@ -382,7 +382,7 @@ func (m *SubmissionCompleted_CLSubmissionFailures) validate(all bool) error {
 					})
 				}
 			}
-		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+		} else if v, ok := any(item).(interface{ Validate() error }); ok {
 			if err := v.Validate(); err != nil {
 				return SubmissionCompleted_CLSubmissionFailuresValidationError{
 					field:  fmt.Sprintf("Failures[%v]", idx),
