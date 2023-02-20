@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518872f6_74e44d4c",
+        "filename": "common/proto/msgpackpb/msg_test.pb_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-20T07:11:19Z",
+      "side": 1,
+      "message": "There is still modified auto generated file?",
+      "revId": "e4ac1775fb9708f152c0a82b4e6dcbca265fb086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1f06689_e26e50eb",
+        "filename": "server/quota/quotapb/service.pb.validate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-20T07:11:19Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "e4ac1775fb9708f152c0a82b4e6dcbca265fb086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
