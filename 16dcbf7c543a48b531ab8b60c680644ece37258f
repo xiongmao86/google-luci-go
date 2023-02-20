@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc8c3c6d_a32cb716",
+        "filename": "analysis/internal/bqutil/storagewrite.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11c2e272_74ca82bb",
+      "revId": "16dcbf7c543a48b531ab8b60c680644ece37258f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31154382_4ae56248",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-02-20T02:07:53Z",
       "side": 1,
       "message": "nit: delete trailing whitespace",
+      "range": {
+        "startLine": 60,
+        "startChar": 58,
+        "endLine": 60,
+        "endChar": 59
+      },
+      "revId": "16dcbf7c543a48b531ab8b60c680644ece37258f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cead2a9c_f3428602",
+        "filename": "analysis/proto/bq/failure_association_rules_history_row.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31154382_4ae56248",
       "range": {
         "startLine": 60,
         "startChar": 58,
