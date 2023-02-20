@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { useContext, useState } from 'react';
+import React, { useContext, useState } from 'react';
 import {
   Link as RouterLink,
 } from 'react-router-dom';
@@ -25,12 +25,14 @@ import Typography from '@mui/material/Typography';
 import {
   Checkbox,
   FormControl,
+  FormControlLabel,
   InputLabel,
   ListItemText,
   MenuItem,
   OutlinedInput,
   Select,
   SelectChangeEvent,
+  Switch,
 } from '@mui/material';
 import {
   XAxis,
@@ -40,6 +42,7 @@ import {
   BarChart,
   Bar,
   ResponsiveContainer,
+  LabelList,
 } from 'recharts';
 
 import PanelHeading from '@/components/headings/panel_heading/panel_heading';
@@ -80,6 +83,10 @@ const OverviewTab = ({
   // TODO: move days and selectedMetrics into the URL.
   const [days, setDays] = useState(7);
   const [selectedMetrics, setSelectedMetrics] = useState([...metricIds]);
+<<<<<<< PATCH SET (32b6e9 [Analysis] Separated metric charts and added value annotatio)
+  const [showAnnotations, setShowAnnotations] = useState(true);
+=======
+>>>>>>> BASE      (64cba9 analysis: use metric names rather than metric ids in charts)
 
   // FIXME: normally we fix this up on the server where we have access to the
   // latest version number.  Is there a way to do the same in the client?
@@ -101,11 +108,16 @@ const OverviewTab = ({
     const {
       target: { value },
     } = event;
-    setSelectedMetrics(
-      // On autofill we get a stringified value.
-      typeof value === 'string' ? value.split(',') : value,
-    );
+    // On autofill we get a stringified value.
+    const selected = typeof value === 'string' ? value.split(',') : value;
+    // Keep the order of the selected metrics consistent.
+    const orderedSelection = metricIds.filter(m => selected.indexOf(m) > -1);
+    setSelectedMetrics(orderedSelection);
   };
+
+  const handleShowAnnotationsChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setShowAnnotations(event.target.checked);
+  }
 
   return (
     <TabPanel value={value}>
@@ -113,6 +125,13 @@ const OverviewTab = ({
         <PanelHeading>History</PanelHeading>
         <Typography color="GrayText">All dates and times are in UTC.</Typography>
         <div style={{ flexGrow: 1 }}></div>
+        <FormControlLabel
+          control={
+            <Switch checked={showAnnotations} onChange={handleShowAnnotationsChange} />
+          }
+          label="Show value annotations"
+          labelPlacement="end"
+        />
         <FormControl sx={{ m: 1, width: 300 }}>
           <InputLabel id="date-range-label">Date Range</InputLabel>
           <Select
@@ -167,6 +186,23 @@ const OverviewTab = ({
       {
         isSuccess && data && (
           <div data-testid="history-chart">
+<<<<<<< PATCH SET (32b6e9 [Analysis] Separated metric charts and added value annotatio)
+            {selectedMetrics.map((m) => {
+              const mk = m as keyof (typeof metricColors);
+              return (
+                <ResponsiveContainer key={m} width="100%" height={400}>
+                  <BarChart data={data.days} margin={{ top: 20, bottom: 20 }} maxBarSize={40} syncId="impactMetrics">
+                    <XAxis dataKey="date" />
+                    <YAxis />
+                    <Legend />
+                    <Tooltip />
+                    <Bar name={metric(m)?.humanReadableName || m} dataKey={`metrics.${m}`} fill={metricColors[mk]}>
+                      {showAnnotations && <LabelList dataKey={`metrics.${m}`} position="top"/>}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>);
+            })}
+=======
             <ResponsiveContainer width="100%" height={400}>
               <BarChart data={data.days} margin={{ top: 20, bottom: 20 }}>
                 <XAxis dataKey="date" />
@@ -179,6 +215,7 @@ const OverviewTab = ({
                 })}
               </BarChart>
             </ResponsiveContainer>
+>>>>>>> BASE      (64cba9 analysis: use metric names rather than metric ids in charts)
           </div>
         )
       }
