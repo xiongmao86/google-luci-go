@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabfad45_338f6469",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "All comments resolves, please review the change.",
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36fa6d28_ea10ee1d",
@@ -24,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27e1391a_49bdc4fa",
+        "filename": "analysis/frontend/cron.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36fa6d28_ea10ee1d",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 54
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7556263_9c08c95c",
@@ -37,6 +78,24 @@
       "writtenOn": "2023-02-17T03:24:46Z",
       "side": 1,
       "message": "optional: Now you have written this lovely library type to write protos to a ManagedStream (and create a managedwriter.Client), it might be nice to refactor the existing clustered failures BigQuery client to use it too.\n\n(Something for a follow-up CL?)",
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "673df406_8035e307",
+        "filename": "analysis/internal/bqutil/storagewrite.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f7556263_9c08c95c",
       "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -77,6 +136,48 @@
         "endLine": 49,
         "endChar": 17
       },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "293ac185_ffb26776",
+        "filename": "analysis/internal/bqutil/storagewrite.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "782b269d_ad5478e3",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 17
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9298dcfd_a6803649",
+        "filename": "analysis/internal/bqutil/storagewrite.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3cf587e_dbc51f42",
       "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -127,6 +228,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0df4836_e636cdb9",
+        "filename": "analysis/internal/clustering/rules/testutils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "This is used in analysis/internal/clustering/rules/span_test.go to sort the expected and the actual query result from spanner for comparison.",
+      "parentUuid": "6db1f339_9fbaca41",
+      "range": {
+        "startLine": 217,
+        "startChar": 5,
+        "endLine": 217,
+        "endChar": 13
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41c15b5a_5b7335f9",
+        "filename": "analysis/internal/clustering/rules/testutils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "064f44b8_f65b8885",
+      "range": {
+        "startLine": 217,
+        "startChar": 14,
+        "endLine": 217,
+        "endChar": 18
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "616087c2_e0f50a10",
@@ -140,6 +289,24 @@
       "writtenOn": "2023-02-17T03:24:46Z",
       "side": 1,
       "message": "Note that this may make multiple AppendRows to BigQuery, which means we are not guaranteed all-or-nothing semantics. In rare cases this means the export will not be eventually consistent (as discussed in the design doc, this occurs when a row with a later LastUpdated time is inserted before one with an earlier LastUpdated time, and the latter insert fails).\n\nFortunately, this should be fairly simple to fix -- \n1. Set the ManagedStream type to PENDING with \nhttps://pkg.go.dev/cloud.google.com/go/bigquery/storage/managedwriter#WithType\n2. Append the rows as you do now.\n3. Finalize and BatchCommit the write streams as per:\nhttps://pkg.go.dev/cloud.google.com/go/bigquery/storage/managedwriter#hdr-Pending_Stream_Management\n\n(N.B. Sometimes guaranteed consistency is a lot of work to achieve and so we deliberately defer the work to do it, because of business priorities. But here it should be pretty simple to do things right so let\u0027s put it in?)",
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa35368_e9f1e1cc",
+        "filename": "analysis/internal/rulebq/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "616087c2_e0f50a10",
       "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -167,6 +334,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6951571d_c658de64",
+        "filename": "analysis/internal/rulebq/client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92efd778_febedc4a",
+      "range": {
+        "startLine": 110,
+        "startChar": 17,
+        "endLine": 110,
+        "endChar": 20
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de5abe6e_11de43ba",
@@ -180,6 +371,24 @@
       "writtenOn": "2023-02-17T03:24:46Z",
       "side": 1,
       "message": "Can we move the files in this folder to analysis/internal/rules/exporter/ ? (renaming the package as appropriate)",
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b586dac3_09a5e740",
+        "filename": "analysis/internal/rulebq/schema.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de5abe6e_11de43ba",
       "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -201,6 +410,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d27276e_2f3ead8f",
+        "filename": "analysis/internal/services/failureassociationrulesexporter/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79480e9c_afe7e009",
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "274f5c9b_e1a5df90",
@@ -214,6 +441,30 @@
       "writtenOn": "2023-02-17T03:24:46Z",
       "side": 1,
       "message": "nit: 2023, delete empty line above.",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2fa8dd6_aeed9f7a",
+        "filename": "analysis/proto/bq/failure_association_rules_history_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "274f5c9b_e1a5df90",
       "range": {
         "startLine": 2,
         "startChar": 13,
@@ -247,6 +498,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56cdc966_6906a4c1",
+        "filename": "analysis/proto/bq/failure_association_rules_history_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb1a4cac_132b859d",
+      "range": {
+        "startLine": 31,
+        "startChar": 39,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac283f9a_6e8638a5",
@@ -260,6 +535,30 @@
       "writtenOn": "2023-02-17T03:24:46Z",
       "side": 1,
       "message": "This bit relates to the representation in Spanner, probably best deleted.",
+      "range": {
+        "startLine": 62,
+        "startChar": 26,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b3499d1_33e950cc",
+        "filename": "analysis/proto/bq/failure_association_rules_history_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac283f9a_6e8638a5",
       "range": {
         "startLine": 62,
         "startChar": 26,
@@ -293,6 +592,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03bccfbd_e9955e0a",
+        "filename": "analysis/proto/bq/failure_association_rules_history_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98b808d3_76f9a25b",
+      "range": {
+        "startLine": 68,
+        "startChar": 43,
+        "endLine": 68,
+        "endChar": 47
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90efcb81_de0001e3",
@@ -316,6 +639,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b42e3285_31857dd8",
+        "filename": "analysis/proto/bq/failure_association_rules_history_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90efcb81_de0001e3",
+      "range": {
+        "startLine": 74,
+        "startChar": 32,
+        "endLine": 74,
+        "endChar": 36
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a339172_d4ceae72",
@@ -329,6 +676,30 @@
       "writtenOn": "2023-02-17T03:24:46Z",
       "side": 1,
       "message": "can we rename this export-rules ?",
+      "range": {
+        "startLine": 114,
+        "startChar": 24,
+        "endLine": 114,
+        "endChar": 56
+      },
+      "revId": "d0519dfc9a59012875dc5a117eb4bf4e37e92abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2b8155c_c7a1cd7a",
+        "filename": "analysis/server/server.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a339172_d4ceae72",
       "range": {
         "startLine": 114,
         "startChar": 24,

@@ -23,6 +23,30 @@
       },
       "revId": "8fd7dd1ff4f5bde1fbf0fc3f963bbb44e07a0698",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c12818b_bb2ebd7e",
+        "filename": "analysis/internal/bqutil/storagewrite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-20T02:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd7727e1_3aaa3df5",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "8fd7dd1ff4f5bde1fbf0fc3f963bbb44e07a0698",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
