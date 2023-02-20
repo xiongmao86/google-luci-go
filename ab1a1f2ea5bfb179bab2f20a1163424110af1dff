@@ -75,6 +75,24 @@
       "parentUuid": "819086ae_35f0ca13",
       "revId": "ab1a1f2ea5bfb179bab2f20a1163424110af1dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8afc720f_40fe1132",
+        "filename": "server/tq/internal/testutil/db.mock.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-02-20T07:59:52Z",
+      "side": 1,
+      "message": "Same error.",
+      "parentUuid": "daf36c2b_770d64be",
+      "revId": "ab1a1f2ea5bfb179bab2f20a1163424110af1dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
