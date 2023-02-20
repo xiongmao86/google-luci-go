@@ -16,6 +16,24 @@
       "message": "nit: the `@/` should be before relative imports",
       "revId": "64cba97eb10a2315b1dcf69e01f6f83fee18a537",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50fbe6b_c956dc36",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-20T23:45:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69c6fb8d_98152809",
+      "revId": "64cba97eb10a2315b1dcf69e01f6f83fee18a537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
