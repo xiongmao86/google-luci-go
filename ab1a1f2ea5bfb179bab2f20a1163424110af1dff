@@ -93,6 +93,24 @@
       "parentUuid": "daf36c2b_770d64be",
       "revId": "ab1a1f2ea5bfb179bab2f20a1163424110af1dff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e9ca4e_8f62675a",
+        "filename": "server/tq/internal/testutil/db.mock.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-02-20T08:01:01Z",
+      "side": 1,
+      "message": "How did you run env.py and what is shown from `which apigen` after you ran env.py?",
+      "parentUuid": "8afc720f_40fe1132",
+      "revId": "ab1a1f2ea5bfb179bab2f20a1163424110af1dff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
