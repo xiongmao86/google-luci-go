@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfe5b2e9_5e9717a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-21T18:39:00Z",
+      "side": 1,
+      "message": "lgtm w/ a nit",
+      "revId": "ba37e76badc60578fcc2e9e10356329c446ee4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c19c6a23_0917bdf3",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-02-21T18:39:00Z",
+      "side": 1,
+      "message": "GetSecond()",
+      "range": {
+        "startLine": 213,
+        "startChar": 40,
+        "endLine": 213,
+        "endChar": 47
+      },
+      "revId": "ba37e76badc60578fcc2e9e10356329c446ee4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
