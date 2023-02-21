@@ -77,6 +77,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72d47397_4fe44401",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-21T05:25:38Z",
+      "side": 1,
+      "message": "I wanted updateFailureFilterParam to not have side effect logic and just update and get the URL state of this param.",
+      "parentUuid": "3d1c5b9b_c58908ae",
+      "revId": "145fa01784d28519cea761e351fbd1602f389d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "238575f4_64c1b1ff",
         "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
         "patchSetId": 2
@@ -88,6 +106,24 @@
       "writtenOn": "2023-02-21T05:16:34Z",
       "side": 1,
       "message": "shouldn\u0027t this use useSelectedMetrics?  If not, please comment as to why not, since this is unusual.",
+      "revId": "145fa01784d28519cea761e351fbd1602f389d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1d202b_e15609b3",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-21T05:25:38Z",
+      "side": 1,
+      "message": "yeah this should be that, I must have missed it.",
+      "parentUuid": "238575f4_64c1b1ff",
       "revId": "145fa01784d28519cea761e351fbd1602f389d0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +147,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb3ff134_35fe34e1",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/hooks.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-21T05:25:38Z",
+      "side": 1,
+      "message": "This hook is mainly for updating and getting the selected metrics URL state, setting the default is another form of setting. The other file useEffect follows that logic.",
+      "parentUuid": "176c1a7a_b0155d12",
+      "revId": "145fa01784d28519cea761e351fbd1602f389d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d163d2a3_46868377",
         "filename": "analysis/frontend/ui/src/components/clusters_table/hooks.tsx",
         "patchSetId": 2
@@ -122,6 +176,30 @@
       "writtenOn": "2023-02-21T05:16:34Z",
       "side": 1,
       "message": "Why return the ids here?  It deviates from the common const [value, setter]  \u003d use... pattern which makes the code harder to understand.",
+      "range": {
+        "startLine": 123,
+        "startChar": 27,
+        "endLine": 123,
+        "endChar": 45
+      },
+      "revId": "145fa01784d28519cea761e351fbd1602f389d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ce4ad3d_043e3362",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/hooks.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-21T05:25:38Z",
+      "side": 1,
+      "message": "yeah will change this, forgot to change it back.",
+      "parentUuid": "d163d2a3_46868377",
       "range": {
         "startLine": 123,
         "startChar": 27,
