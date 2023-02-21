@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "449d15f2_f2fd96d2",
+        "filename": "auth_service/services/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-02-21T19:40:17Z",
+      "side": 1,
+      "message": "Not too happy with this but since the check happens lower down I just checked that it wasn\u0027t anonymous. LMK if you have any suggestions.",
+      "range": {
+        "startLine": 249,
+        "startChar": 1,
+        "endLine": 249,
+        "endChar": 106
+      },
+      "revId": "2ccab91b48dee1464061970265bcbc746995db16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
