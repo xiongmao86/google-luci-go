@@ -28,7 +28,7 @@ const DEBUG_SW = process.env.DEBUG_SW === 'true';
 
 export default merge(common, {
   mode: 'development',
-  devtool: 'eval-source-map',
+  devtool: 'cheap-module-source-map',
   output: {
     crossOriginLoading: 'anonymous',
   },
