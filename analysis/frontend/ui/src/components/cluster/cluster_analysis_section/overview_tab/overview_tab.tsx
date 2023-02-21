@@ -13,9 +13,7 @@
 // limitations under the License.
 
 import { useContext, useState } from 'react';
-import {
-  Link as RouterLink,
-} from 'react-router-dom';
+import { Link as RouterLink } from 'react-router-dom';
 
 import CircularProgress from '@mui/material/CircularProgress';
 import Grid from '@mui/material/Grid';
@@ -25,12 +23,14 @@ import Typography from '@mui/material/Typography';
 import {
   Checkbox,
   FormControl,
+  FormControlLabel,
   InputLabel,
   ListItemText,
   MenuItem,
   OutlinedInput,
   Select,
   SelectChangeEvent,
+  Switch,
 } from '@mui/material';
 import {
   XAxis,
@@ -40,14 +40,15 @@ import {
   BarChart,
   Bar,
   ResponsiveContainer,
+  LabelList,
 } from 'recharts';
 
 import PanelHeading from '@/components/headings/panel_heading/panel_heading';
 import LoadErrorAlert from '@/components/load_error_alert/load_error_alert';
-import { ClusterContext } from '../../cluster_context';
 import useQueryClusterHistory from '@/hooks/use_query_cluster_history';
 import useFetchMetrics from '@/hooks/use_fetch_metrics';
 import { Metric } from '@/services/metrics';
+import { ClusterContext } from '../../cluster_context';
 
 import './style.css';
 
@@ -68,58 +69,79 @@ interface Props {
 }
 
 const metricColors = {
-  'human-cls-failed-presubmit': "#6c40bf",
-  'critical-failures-exonerated': "#0084ff",
-  'test-runs-failed': "#d23a2d",
-}
-const metricIds = ['human-cls-failed-presubmit', 'critical-failures-exonerated', 'test-runs-failed'];
-const OverviewTab = ({
-  value,
-}: Props) => {
+  'human-cls-failed-presubmit': '#6c40bf',
+  'critical-failures-exonerated': '#0084ff',
+  'test-runs-failed': '#d23a2d',
+};
+const metricIds = [
+  'human-cls-failed-presubmit',
+  'critical-failures-exonerated',
+  'test-runs-failed',
+];
+const OverviewTab = ({ value }: Props) => {
   const clusterId = useContext(ClusterContext);
   // TODO: move days and selectedMetrics into the URL.
   const [days, setDays] = useState(7);
   const [selectedMetrics, setSelectedMetrics] = useState([...metricIds]);
+  // The values will not be annotated by default.
+  const [isAnnotated, setIsAnnotated] = useState(false);
 
   // FIXME: normally we fix this up on the server where we have access to the
   // latest version number.  Is there a way to do the same in the client?
-  const algorithm = clusterId.algorithm == 'rules' ? 'rules-v2' : clusterId.algorithm;
+  const algorithm =
+    clusterId.algorithm == 'rules' ? 'rules-v2' : clusterId.algorithm;
 
   // Note that querying the history of a single cluster is faster and cheaper.
-  const {
-    isLoading,
-    isSuccess,
-    data,
-    error,
-  } = useQueryClusterHistory(clusterId.project, `cluster_algorithm="${algorithm}" cluster_id="${clusterId.id}"`, days, metricIds);
+  const { isLoading, isSuccess, data, error } = useQueryClusterHistory(
+    clusterId.project,
+    `cluster_algorithm="${algorithm}" cluster_id="${clusterId.id}"`,
+    days,
+    metricIds
+  );
 
   const fetchedMetrics = useFetchMetrics();
   const metric = (metricId: string): Metric | undefined =>
-    fetchedMetrics?.data?.filter(m => m.metricId == metricId)?.[0];
+    fetchedMetrics?.data?.filter((m) => m.metricId == metricId)?.[0];
 
-  const handleMetricChange = (event: SelectChangeEvent<typeof selectedMetrics>) => {
+  const handleMetricChange = (
+    event: SelectChangeEvent<typeof selectedMetrics>
+  ) => {
     const {
       target: { value },
     } = event;
-    setSelectedMetrics(
-      // On autofill we get a stringified value.
-      typeof value === 'string' ? value.split(',') : value,
-    );
+    // On autofill we get a stringified value.
+    const selected = typeof value === 'string' ? value.split(',') : value;
+    // Keep the order of the selected metrics consistent.
+    const orderedSelection = metricIds.filter((m) => selected.indexOf(m) > -1);
+    setSelectedMetrics(orderedSelection);
+  };
+
+  const handleAnnotationsChange = () => {
+    setIsAnnotated(!isAnnotated);
   };
 
   return (
     <TabPanel value={value}>
-      <div className="overview-tab-toolbar">
+      <div className='overview-tab-toolbar'>
         <PanelHeading>History</PanelHeading>
-        <Typography color="GrayText">All dates and times are in UTC.</Typography>
+        <Typography color='GrayText'>
+          All dates and times are in UTC.
+        </Typography>
         <div style={{ flexGrow: 1 }}></div>
+        <FormControlLabel
+          control={
+            <Switch checked={isAnnotated} onChange={handleAnnotationsChange} />
+          }
+          label='Annotate values'
+          labelPlacement='end'
+        />
         <FormControl sx={{ m: 1, width: 300 }}>
-          <InputLabel id="date-range-label">Date Range</InputLabel>
+          <InputLabel id='date-range-label'>Date Range</InputLabel>
           <Select
-            labelId="date-range-label"
+            labelId='date-range-label'
             value={days}
-            label="Date Range"
-            onChange={e => setDays(e.target.value as number)}
+            label='Date Range'
+            onChange={(e) => setDays(e.target.value as number)}
           >
             <MenuItem value={7}>7 days</MenuItem>
             <MenuItem value={30}>30 days</MenuItem>
@@ -127,63 +149,93 @@ const OverviewTab = ({
           </Select>
         </FormControl>
         <FormControl sx={{ m: 1, width: 300 }}>
-          <InputLabel id="metric-label">Metrics</InputLabel>
+          <InputLabel id='metric-label'>Metrics</InputLabel>
           <Select
-            labelId="metric-label"
+            labelId='metric-label'
             multiple
             value={selectedMetrics}
             onChange={handleMetricChange}
-            input={<OutlinedInput label="Name" />}
-            renderValue={(selected) => selected.map(m => metric(m)?.humanReadableName || m).join(', ')}
+            input={<OutlinedInput label='Name' />}
+            renderValue={(selected) =>
+              selected.map((m) => metric(m)?.humanReadableName || m).join(', ')
+            }
             MenuProps={MenuProps}
           >
-            {metricIds.map(m => {
-              return <MenuItem
-                key={m}
-                value={m}
-              >
-                <Checkbox checked={selectedMetrics.indexOf(m) > -1} />
-                <ListItemText primary={metric(m)?.humanReadableName || m} />
-              </MenuItem>
+            {metricIds.map((m) => {
+              return (
+                <MenuItem key={m} value={m}>
+                  <Checkbox checked={selectedMetrics.indexOf(m) > -1} />
+                  <ListItemText primary={metric(m)?.humanReadableName || m} />
+                </MenuItem>
+              );
             })}
           </Select>
         </FormControl>
       </div>
-      {
-        isLoading && (
-          <Grid container item alignItems="center" justifyContent="center">
-            <CircularProgress />
-          </Grid>
-        )
-      }
-      {
-        !isLoading && error && (
-          <LoadErrorAlert
-            entityName="metrics"
-            error={error}
-          />
-        )
-      }
-      {
-        isSuccess && data && (
-          <div data-testid="history-chart">
-            <ResponsiveContainer width="100%" height={400}>
-              <BarChart data={data.days} margin={{ top: 20, bottom: 20 }}>
-                <XAxis dataKey="date" />
-                <YAxis />
-                <Legend />
-                <Tooltip />
-                {selectedMetrics.map(m => {
-                  const mk = m as keyof (typeof metricColors);
-                  return <Bar key={m} name={metric(m)?.humanReadableName || m} dataKey={`metrics.${m}`} fill={metricColors[mk]} />;
-                })}
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        )
-      }
-      <Typography paddingTop='2rem'>This chart shows the history of metrics for this cluster for each day in the selected time period.</Typography>
-      <Typography>To see examples of failures in this cluster, view <Link component={RouterLink} to='#recent-failures'>Recent Failures</Link>.</Typography>
+      {isLoading && (
+        <Grid container item alignItems='center' justifyContent='center'>
+          <CircularProgress />
+        </Grid>
+      )}
+      {!isLoading && error && (
+        <LoadErrorAlert entityName='metrics' error={error} />
+      )}
+      {isSuccess && data && (
+        <div
+          className='overview-tab-charts-container'
+          data-testid='history-chart'
+        >
+          {selectedMetrics.map((m) => {
+            const mk = m as keyof typeof metricColors;
+            // Calculate the relative minimum width of the chart based on the
+            // number of days (90 days is the max).
+            const chartMinWidth = (days / 90) * 100;
+            // Reduce chart height if all charts don't fit in 1 row.
+            const chartHeight =
+              chartMinWidth * selectedMetrics.length > 100 ? 200 : 400;
+            return (
+              <div
+                key={m}
+                className='overview-tab-charts-item'
+                style={{ minWidth: `${chartMinWidth}%` }}
+              >
+                <ResponsiveContainer width='100%' height={chartHeight}>
+                  <BarChart
+                    data={data.days}
+                    margin={{ top: 20, bottom: 20 }}
+                    syncId='impactMetrics'
+                  >
+                    <XAxis dataKey='date' />
+                    <YAxis />
+                    <Legend />
+                    <Tooltip />
+                    <Bar
+                      name={metric(m)?.humanReadableName || m}
+                      dataKey={`metrics.${m}`}
+                      fill={metricColors[mk]}
+                    >
+                      {isAnnotated && (
+                        <LabelList dataKey={`metrics.${m}`} position='top' />
+                      )}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            );
+          })}
+        </div>
+      )}
+      <Typography paddingTop='2rem'>
+        This chart shows the history of metrics for this cluster for each day in
+        the selected time period.
+      </Typography>
+      <Typography>
+        To see examples of failures in this cluster, view{' '}
+        <Link component={RouterLink} to='#recent-failures'>
+          Recent Failures
+        </Link>
+        .
+      </Typography>
     </TabPanel>
   );
 };
