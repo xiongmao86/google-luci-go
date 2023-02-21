@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "016e898d_8d1c8999",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-02-21T06:02:21Z",
+      "side": 1,
+      "message": "Screenshot: https://screenshot.googleplex.com/49mzjkzSNnu6PVH\n\nDemo at https://aredulla-dot-luci-analysis-dev.uc.r.appspot.com/",
+      "revId": "451e9ae73e30d22005615341c629f2183fad2a17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
