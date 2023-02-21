@@ -34,6 +34,7 @@ import (
 	"go.chromium.org/luci/auth_service/impl/servers/authdb"
 	"go.chromium.org/luci/auth_service/impl/servers/changelogs"
 	"go.chromium.org/luci/auth_service/impl/servers/groups"
+	"go.chromium.org/luci/auth_service/impl/servers/imports"
 	"go.chromium.org/luci/auth_service/impl/servers/internals"
 	"go.chromium.org/luci/auth_service/impl/servers/oauth"
 	"go.chromium.org/luci/common/logging"
@@ -112,6 +113,22 @@ func main() {
 			authorizeUIAccess,
 		}
 
+		// The middleware chain for API like routes.
+		apiMw := router.MiddlewareChain{
+			auth.Authenticate(
+				// The preferred authentication method.
+				&openid.GoogleIDTokenAuthMethod{
+					AudienceCheck: openid.AudienceMatchesHost,
+					SkipNonJWT:    true, // pass OAuth2 access tokens through
+				},
+				// Backward compatibility for the RPC Explorer and old clients.
+				&auth.GoogleOAuth2Method{
+					Scopes: []string{"https://www.googleapis.com/auth/userinfo.email"},
+				},
+			),
+			authorizeAPIAccess,
+		}
+
 		srv.Routes.GET("/", mw, func(ctx *router.Context) {
 			http.Redirect(ctx.Writer, ctx.Request, "/groups", http.StatusFound)
 		})
@@ -133,8 +150,9 @@ func main() {
 
 		// Legacy authdbrevision serving.
 		// TODO(cjacomet): Add smoke test for this endpoint
-		srv.Routes.GET("/auth_service/api/v1/authdb/revisions/:revID", mw, adaptGrpcErr(authdbServer.HandleLegacyAuthDBServing))
-		srv.Routes.GET("/auth/api/v1/server/oauth_config", mw, adaptGrpcErr(oauth.HandleLegacyOAuthEndpoint))
+		srv.Routes.GET("/auth_service/api/v1/authdb/revisions/:revID", apiMw, adaptGrpcErr(authdbServer.HandleLegacyAuthDBServing))
+		srv.Routes.GET("/auth/api/v1/server/oauth_config", nil, adaptGrpcErr(oauth.HandleLegacyOAuthEndpoint))
+		srv.Routes.PUT("/auth_service/api/v1/importer/ingest_tarball/:tarballName", apiMw, adaptGrpcErr(imports.HandleTarballIngestHandler))
 		return nil
 	})
 }
@@ -212,6 +230,18 @@ func authorizeUIAccess(ctx *router.Context, next router.Handler) {
 	case !yes:
 		templates.MustRender(ctx.Context, ctx.Writer, "pages/access_denied.html", nil)
 	default:
+		next(ctx)
+	}
+}
+
+// authorizeAPIAccess checks the user is allowed to access the API endpoints.
+func authorizeAPIAccess(ctx *router.Context, next router.Handler) {
+	w := ctx.Writer
+	// Make sure caller is not anonymous, real authorization check is inside
+	// IngestTarball, this just rejects anonymous calls early.
+	if auth.CurrentIdentity(ctx.Context) == identity.AnonymousIdentity {
+		http.Error(w, `{"text": "Error: anonymous identity"}`, http.StatusForbidden)
+	} else {
 		next(ctx)
 	}
 }
