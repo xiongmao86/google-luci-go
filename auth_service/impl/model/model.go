@@ -201,6 +201,49 @@ type AuthReplicationState struct {
 	ShardIDs   []string `gae:"shard_ids,noindex"`
 }
 
+// AuthRealmsGlobals is a singleton entity with global portions of realms configuration.
+//
+// Data here does not relate to any individual realm or project. Currently
+// contains a list of all defined permissions (with their metadata).
+type AuthRealmsGlobals struct {
+	// AuthVersionedEntityMixin is embedded
+	// to include modification details related to this entity.
+	AuthVersionedEntityMixin
+
+	Kind string `gae:"$kind,AuthRealmsGlobal"`
+	ID   string `gae:"$id,self"`
+
+	Parent *datastore.Key `gae:"$parent"`
+
+	// Permissions is all globally defined permissions, in alphabetical order.
+	Permissions []string `gae:"permissions,noindex"`
+}
+
+// AuthProjectRealms is all realms of a single LUCI project.
+//
+// They are defined as Realms proto message reduced to a single project:
+//   - Only project's realms are listed in `realms` field.
+//   - Only permissions used by the project are listed in `permissions` field.
+//   - Permissions have their metadata stripped, they have only names.
+type AuthProjectRealms struct {
+	// AuthVersionedEntityMixin is embedded
+	// to include modification details related to this entity.
+	AuthVersionedEntityMixin
+
+	Kind string `gae:"$kind,AuthProjectRealms"`
+	ID   string `gae:"$id,self"`
+
+	Parent *datastore.Key `gae:"$parent"`
+
+	Realms []byte `gae:"realms,noindex"`
+
+	// ConfigRev is the git revision the config was picked up from.
+	ConfigRev string `gae:"config_rev,noindex"`
+
+	// PermsRev is the revision of permissions DB used to expand roles.
+	PermsRev string `gae:"perms_rev,noindex"`
+}
+
 // AuthGroup is a group of identities, the entity id is the group name.
 type AuthGroup struct {
 	// AuthVersionedEntityMixin is embedded
@@ -1170,6 +1213,45 @@ func GetAuthDBSnapshotLatest(ctx context.Context) (*AuthDBSnapshotLatest, error)
 		return nil, err
 	default:
 		return nil, errors.Annotate(err, "error getting AuthDBSnapshotLatest").Err()
+	}
+}
+
+// GetAuthRealmsGlobals returns the AuthRealmsGlobals singleton datastore entity.
+//
+// Returns datastore.ErrNoSuchEntity if the AuthRealmsGlobals entity is not present.
+// Returns an annotated error for other errors.
+func GetAuthRealmsGlobals(ctx context.Context) (*AuthRealmsGlobals, error) {
+	authRealmsGlobals := &AuthRealmsGlobals{
+		Kind:   "AuthRealmsGlobals",
+		ID:     "globals",
+		Parent: RootKey(ctx),
+	}
+	switch err := datastore.Get(ctx, authRealmsGlobals); {
+	case err == nil:
+		return authRealmsGlobals, nil
+	case err == datastore.ErrNoSuchEntity:
+		return nil, err
+	default:
+		return nil, errors.Annotate(err, "error getting AuthRealmsGlobals").Err()
+	}
+}
+
+// GetAuthProjectRealms returns the AuthProjectRealms datastore entity for a given project.
+//
+// Returns datastore.ErrNoSuchEntity if the AuthProjectRealms entity is not present.
+// Returns an annotated error for other errors.
+func GetAuthProjectRealms(ctx context.Context, project string) (*AuthProjectRealms, error) {
+	authProjectRealms := &AuthProjectRealms{
+		Kind: "AuthProjectRealms",
+		ID:   project,
+	}
+	switch err := datastore.Get(ctx, authProjectRealms); {
+	case err == nil:
+		return authProjectRealms, nil
+	case err == datastore.ErrNoSuchEntity:
+		return nil, err
+	default:
+		return nil, errors.Annotate(err, "error getting AuthProjectRealms %s", project).Err()
 	}
 }
 
