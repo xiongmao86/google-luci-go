@@ -25,12 +25,14 @@ import Typography from '@mui/material/Typography';
 import {
   Checkbox,
   FormControl,
+  FormControlLabel,
   InputLabel,
   ListItemText,
   MenuItem,
   OutlinedInput,
   Select,
   SelectChangeEvent,
+  Switch,
 } from '@mui/material';
 import {
   XAxis,
@@ -40,14 +42,15 @@ import {
   BarChart,
   Bar,
   ResponsiveContainer,
+  LabelList,
 } from 'recharts';
 
 import PanelHeading from '@/components/headings/panel_heading/panel_heading';
 import LoadErrorAlert from '@/components/load_error_alert/load_error_alert';
-import { ClusterContext } from '../../cluster_context';
 import useQueryClusterHistory from '@/hooks/use_query_cluster_history';
 import useFetchMetrics from '@/hooks/use_fetch_metrics';
 import { Metric } from '@/services/metrics';
+import { ClusterContext } from '../../cluster_context';
 
 import './style.css';
 
@@ -80,6 +83,8 @@ const OverviewTab = ({
   // TODO: move days and selectedMetrics into the URL.
   const [days, setDays] = useState(7);
   const [selectedMetrics, setSelectedMetrics] = useState([...metricIds]);
+  // The values will not be annotated by default.
+  const [isAnnotated, setIsAnnotated] = useState(false);
 
   // FIXME: normally we fix this up on the server where we have access to the
   // latest version number.  Is there a way to do the same in the client?
@@ -101,11 +106,16 @@ const OverviewTab = ({
     const {
       target: { value },
     } = event;
-    setSelectedMetrics(
-      // On autofill we get a stringified value.
-      typeof value === 'string' ? value.split(',') : value,
-    );
+    // On autofill we get a stringified value.
+    const selected = typeof value === 'string' ? value.split(',') : value;
+    // Keep the order of the selected metrics consistent.
+    const orderedSelection = metricIds.filter(m => selected.indexOf(m) > -1);
+    setSelectedMetrics(orderedSelection);
   };
+
+  const handleAnnotationsChange = () => {
+    setIsAnnotated(!isAnnotated);
+  }
 
   return (
     <TabPanel value={value}>
@@ -113,6 +123,13 @@ const OverviewTab = ({
         <PanelHeading>History</PanelHeading>
         <Typography color="GrayText">All dates and times are in UTC.</Typography>
         <div style={{ flexGrow: 1 }}></div>
+        <FormControlLabel
+          control={
+            <Switch checked={isAnnotated} onChange={handleAnnotationsChange} />
+          }
+          label="Annotate values"
+          labelPlacement="end"
+        />
         <FormControl sx={{ m: 1, width: 300 }}>
           <InputLabel id="date-range-label">Date Range</InputLabel>
           <Select
@@ -166,19 +183,29 @@ const OverviewTab = ({
       }
       {
         isSuccess && data && (
-          <div data-testid="history-chart">
-            <ResponsiveContainer width="100%" height={400}>
-              <BarChart data={data.days} margin={{ top: 20, bottom: 20 }}>
-                <XAxis dataKey="date" />
-                <YAxis />
-                <Legend />
-                <Tooltip />
-                {selectedMetrics.map(m => {
-                  const mk = m as keyof (typeof metricColors);
-                  return <Bar key={m} name={metric(m)?.humanReadableName || m} dataKey={`metrics.${m}`} fill={metricColors[mk]} />;
-                })}
-              </BarChart>
-            </ResponsiveContainer>
+          <div className="overview-tab-charts-container" data-testid="history-chart">
+            {selectedMetrics.map((m) => {
+              const mk = m as keyof (typeof metricColors);
+              // Calculate the relative minimum width of the chart based on the
+              // number of days (90 days is the max).
+              const chartMinWidth = (days/90) * 100;
+              // Reduce chart height if all charts don't fit in 1 row.
+              const chartHeight = chartMinWidth * selectedMetrics.length > 100 ? 200 : 400;
+              return (
+                <div key={m} className="overview-tab-charts-item" style={{minWidth: `${chartMinWidth}%`}}>
+                  <ResponsiveContainer width="100%" height={chartHeight}>
+                    <BarChart data={data.days} margin={{ top: 20, bottom: 20 }} syncId="impactMetrics">
+                      <XAxis dataKey="date" />
+                      <YAxis />
+                      <Legend />
+                      <Tooltip />
+                      <Bar name={metric(m)?.humanReadableName || m} dataKey={`metrics.${m}`} fill={metricColors[mk]}>
+                        {isAnnotated && <LabelList dataKey={`metrics.${m}`} position="top"/>}
+                      </Bar>
+                    </BarChart>
+                  </ResponsiveContainer>
+                </div>);
+            })}
           </div>
         )
       }
