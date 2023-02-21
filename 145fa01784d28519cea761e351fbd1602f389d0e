@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c765a36b_ff063f3f",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-21T23:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15fd516e_ff94e955",
+      "revId": "145fa01784d28519cea761e351fbd1602f389d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "752dc5f3_53ede70e",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-02-21T05:16:34Z",
       "side": 1,
       "message": "nit: Typo",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 33
+      },
+      "revId": "145fa01784d28519cea761e351fbd1602f389d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0cee3d3_0415c0d9",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-21T23:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "752dc5f3_53ede70e",
       "range": {
         "startLine": 87,
         "startChar": 6,
@@ -93,6 +135,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba662962_009e65c8",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-21T23:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72d47397_4fe44401",
+      "revId": "145fa01784d28519cea761e351fbd1602f389d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "238575f4_64c1b1ff",
@@ -128,6 +188,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b5653a3_2b2667eb",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-21T23:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae1d202b_e15609b3",
+      "revId": "145fa01784d28519cea761e351fbd1602f389d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "176c1a7a_b0155d12",
@@ -159,6 +237,24 @@
       "side": 1,
       "message": "This hook is mainly for updating and getting the selected metrics URL state, setting the default is another form of setting. The other file useEffect follows that logic.",
       "parentUuid": "176c1a7a_b0155d12",
+      "revId": "145fa01784d28519cea761e351fbd1602f389d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee00888a_a24636a3",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/hooks.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-21T23:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb3ff134_35fe34e1",
       "revId": "145fa01784d28519cea761e351fbd1602f389d0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -200,6 +296,30 @@
       "side": 1,
       "message": "yeah will change this, forgot to change it back.",
       "parentUuid": "d163d2a3_46868377",
+      "range": {
+        "startLine": 123,
+        "startChar": 27,
+        "endLine": 123,
+        "endChar": 45
+      },
+      "revId": "145fa01784d28519cea761e351fbd1602f389d0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d592a2b2_6dd1cb4f",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/hooks.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-21T23:37:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ce4ad3d_043e3362",
       "range": {
         "startLine": 123,
         "startChar": 27,
