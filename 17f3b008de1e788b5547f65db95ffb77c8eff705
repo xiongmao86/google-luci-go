@@ -47,6 +47,30 @@
       },
       "revId": "17f3b008de1e788b5547f65db95ffb77c8eff705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c300797b_4e93d5d9",
+        "filename": "analysis/rpc/buganizer_tester.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-21T02:33:45Z",
+      "side": 1,
+      "message": "will do in a follow up CL",
+      "parentUuid": "616bb15d_811f9dfd",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 0
+      },
+      "revId": "17f3b008de1e788b5547f65db95ffb77c8eff705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
