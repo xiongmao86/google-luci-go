@@ -16,6 +16,24 @@
       "message": "LGTM! IIUC we there should be another CL which will hook up task creation in swarming python to write to this queue if RBE is enabled?",
       "revId": "68854c6e790d79aff0fbac01712ef7fa67d59a50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f453a7_9b463f80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-21T20:26:32Z",
+      "side": 1,
+      "message": "It has already landed: https://chromium.googlesource.com/infra/luci/luci-py/+/d01e80ad7963f340e999d278b8c222bf02eac7da",
+      "parentUuid": "4b2463fb_c53a989e",
+      "revId": "68854c6e790d79aff0fbac01712ef7fa67d59a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
