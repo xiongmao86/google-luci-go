@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5704a0ce_3a9ab258",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_context.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-21T04:37:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a291642a_935d0669",
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ddfab6a_d1252fc0",
@@ -120,6 +138,30 @@
       "side": 1,
       "message": "since we are using a `\u003cp\u003e` tag, it makes sense to keep the `\u003cb\u003e` tag as they are often used in conjuction.",
       "parentUuid": "88b3f1c3_581bded9",
+      "range": {
+        "startLine": 39,
+        "startChar": 113,
+        "endLine": 39,
+        "endChar": 114
+      },
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01f5598_0619f5bf",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-21T04:37:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51d68ad9_e1e7d234",
       "range": {
         "startLine": 39,
         "startChar": 113,
@@ -225,6 +267,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9380c15_66342771",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_filter/clusters_table_filter.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-21T04:37:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "317897d0_05713f3a",
+      "range": {
+        "startLine": 66,
+        "startChar": 24,
+        "endLine": 66,
+        "endChar": 52
+      },
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "29335db5_76690daf",
@@ -296,6 +362,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "336fbeb3_4befcc49",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_metric_selection/clusters_table_metric_selection.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-21T04:37:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac425eb4_109fb8ea",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 62
+      },
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ce8e48d_6121a6af",
@@ -357,6 +447,30 @@
       "side": 1,
       "message": "This feels like it is prone to copy paste errors when someone pastes this code somewhere else that you didn\u0027t expect and it runs before the useEffect.  \n\nI also think putting things in the URL when they are the default is a little messy, but thats a very minor nit.\n\nI think wrapping these in custom hooks is probably going to be the best approach.",
       "parentUuid": "b54a58a9_fd076411",
+      "range": {
+        "startLine": 42,
+        "startChar": 67,
+        "endLine": 42,
+        "endChar": 73
+      },
+      "revId": "f23a6d85ba638121bcb82cec7f339d70f46a2270",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "372e3a2a_64d46190",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-21T04:37:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "911768ac_44389ed4",
       "range": {
         "startLine": 42,
         "startChar": 67,
