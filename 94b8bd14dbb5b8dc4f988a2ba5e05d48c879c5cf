@@ -16,6 +16,24 @@
       "message": "nit: split into lines",
       "revId": "94b8bd14dbb5b8dc4f988a2ba5e05d48c879c5cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "660e7c76_baae0a23",
+        "filename": "milo/ui/src/pages/build_page/related_builds_tab.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-02-21T04:38:34Z",
+      "side": 1,
+      "message": "this is formatted automatically.\nthe col limit is 120.\nThis is higher than usually but it is necessary because lit-html template is pretty verbose.\nWe can reduce the col limit to 100 or 80 once we migrated most things to React.",
+      "parentUuid": "670df1c1_9b7defbf",
+      "revId": "94b8bd14dbb5b8dc4f988a2ba5e05d48c879c5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
