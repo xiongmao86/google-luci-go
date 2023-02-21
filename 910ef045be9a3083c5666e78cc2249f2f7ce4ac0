@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42c421d1_f156ef5a",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-21T16:36:12Z",
+      "side": 1,
+      "message": "sgtm.",
+      "parentUuid": "51b9b122_5186a022",
+      "range": {
+        "startLine": 180,
+        "startChar": 1,
+        "endLine": 185,
+        "endChar": 74
+      },
+      "revId": "910ef045be9a3083c5666e78cc2249f2f7ce4ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34de65f4_6a70852c",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-02-17T18:38:03Z",
       "side": 1,
       "message": "We may need to add extra time for bbagentReservedGracePeriod here.\n\nSee https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/tasks/swarming.go;l\u003d768",
+      "revId": "910ef045be9a3083c5666e78cc2249f2f7ce4ac0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d0f9cd_8130a17f",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-21T16:36:12Z",
+      "side": 1,
+      "message": "fixed!",
+      "parentUuid": "34de65f4_6a70852c",
       "revId": "910ef045be9a3083c5666e78cc2249f2f7ce4ac0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
