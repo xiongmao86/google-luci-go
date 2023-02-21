@@ -38,6 +38,7 @@ import (
 	"go.chromium.org/luci/auth_service/impl/servers/authdb"
 	"go.chromium.org/luci/auth_service/impl/servers/changelogs"
 	"go.chromium.org/luci/auth_service/impl/servers/groups"
+	"go.chromium.org/luci/auth_service/impl/servers/imports"
 	"go.chromium.org/luci/auth_service/impl/servers/internals"
 	"go.chromium.org/luci/auth_service/impl/servers/oauth"
 	"go.chromium.org/luci/common/logging"
@@ -155,7 +156,7 @@ func main() {
 		// TODO(cjacomet): Add smoke test for this endpoint
 		srv.Routes.GET("/auth_service/api/v1/authdb/revisions/:revID", apiMw, adaptGrpcErr(authdbServer.HandleLegacyAuthDBServing))
 		srv.Routes.GET("/auth/api/v1/server/oauth_config", nil, adaptGrpcErr(oauth.HandleLegacyOAuthEndpoint))
-		srv.Routes.PUT("/auth_service/api/v1/importer/ingest_tarball/:tarballName", apiMw, nil)
+		srv.Routes.PUT("/auth_service/api/v1/importer/ingest_tarball/:tarballName", apiMw, adaptGrpcErr(imports.HandleTarballIngestHandler))
 		return nil
 	})
 }
