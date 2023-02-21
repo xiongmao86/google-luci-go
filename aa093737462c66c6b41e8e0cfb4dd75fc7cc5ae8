@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "468a7ff5_7092ad2f",
+        "filename": "milo/ui/src/App.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-02-21T22:49:22Z",
+      "side": 1,
+      "message": "This is sorted automatically. This is the first import statement because ESLint got confused because the import path starts with \u0027!\u0027. Why is it necessary to put it last?\n\nThe weird syntax is needed because by default, the css file will be loaded as a constructive style sheet by lit-css-loader. This doesn\u0027t work with React. So we need to tell webpack which loader to use.",
+      "parentUuid": "6f6a15cf_518b16f5",
+      "revId": "aa093737462c66c6b41e8e0cfb4dd75fc7cc5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "89756778_030ce03d",
         "filename": "milo/ui/src/components/lit_env_provider.tsx",
         "patchSetId": 4
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-21T04:33:37Z",
       "side": 1,
       "message": "nit: do we need the file extension?",
+      "revId": "aa093737462c66c6b41e8e0cfb4dd75fc7cc5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf0a0274_27e45892",
+        "filename": "milo/ui/src/components/lit_env_provider.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-02-21T22:49:22Z",
+      "side": 1,
+      "message": "Yes. otherwise it won\u0027t work. not sure why that\u0027s the case though.\nFor our own files, removing the extension would work just fine.",
+      "parentUuid": "89756778_030ce03d",
       "revId": "aa093737462c66c6b41e8e0cfb4dd75fc7cc5ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -54,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd0af8fd_a50cbc91",
+        "filename": "milo/ui/src/components/tooltip.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-02-21T22:49:22Z",
+      "side": 1,
+      "message": "I think it\u0027s better to keep this in the component file because\n1. they are closely related. changes made to the component can be done in a single file if it also changes the interface of the component.\n2. the interface of the component may rely on the other items declare in the component file. e.g. {ref: React.MutableRefObject\u003cFooElement | null\u003e}. Moving this to a separate file may create import cycles.",
+      "parentUuid": "31af0d81_7555e6ed",
+      "revId": "aa093737462c66c6b41e8e0cfb4dd75fc7cc5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eac81b4a_9dbad2f2",
         "filename": "milo/ui/src/pages/builders_page/index.tsx",
         "patchSetId": 4
@@ -65,6 +119,24 @@
       "writtenOn": "2023-02-21T04:33:37Z",
       "side": 1,
       "message": "That\u0027s a very neat solution to the issue of rendering lit in React.",
+      "revId": "aa093737462c66c6b41e8e0cfb4dd75fc7cc5ae8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ccf6c4_409d6e24",
+        "filename": "milo/ui/src/pages/builders_page/index.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-02-21T22:49:22Z",
+      "side": 1,
+      "message": "Actually this is not needed for this particular component because it doesn\u0027t require passing an reference to the component.\nThis pattern is still useful in other cases.\nI will fix this in the next CL.",
+      "parentUuid": "eac81b4a_9dbad2f2",
       "revId": "aa093737462c66c6b41e8e0cfb4dd75fc7cc5ae8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
