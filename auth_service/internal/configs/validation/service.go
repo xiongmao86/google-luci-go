@@ -235,6 +235,82 @@ func validateImportsCfg(ctx *validation.Context, configSet, path string, content
 	return nil
 }
 
+func validatePermissionsCfg(ctx *validation.Context, configSet, path string, content []byte) error {
+	ctx.SetFile(path)
+	cfg := configspb.PermissionsConfig{}
+
+	nameErr := errors.New("name is required")
+	invalidName := errors.New(`invalid name must contain correct prefix... ("role/", "customRole/", "role/luci.internal")`)
+	alreadyDefinedErr := func(s string) error {
+		return fmt.Errorf("%s is already defined", s)
+	}
+
+	invalidFormat := func(s string) error {
+		return fmt.Errorf("invalid format: %s", s)
+	}
+
+	notDefinedErr := func(s string) error {
+		return fmt.Errorf("%s not defined", s)
+	}
+
+	rolePrefixes := []string{
+		"role/",
+		"customRole/",
+		"role/luci.internal",
+	}
+
+	testPrefixes := func(s string, prefixes ...string) bool {
+		for _, p := range prefixes {
+			if strings.HasPrefix(s, p) {
+				return true
+			}
+		}
+		return false
+	}
+
+	ctx.Enter("validating permissions.cfg")
+	defer ctx.Exit()
+
+	if err := prototext.Unmarshal(content, &cfg); err != nil {
+		ctx.Error(err)
+	}
+
+	roleMap := make(map[string]*configspb.PermissionsConfig_Role, len(cfg.GetRole()))
+
+	ctx.Enter("checking role names and building map")
+	for _, role := range cfg.GetRole() {
+		if role.GetName() == "" {
+			ctx.Error(nameErr)
+		}
+
+		if !testPrefixes(role.GetName(), rolePrefixes...) {
+			ctx.Error(invalidName)
+		}
+
+		if _, ok := roleMap[role.GetName()]; ok {
+			ctx.Error(alreadyDefinedErr(role.GetName()))
+		}
+
+		roleMap[role.GetName()] = role
+	}
+
+	for _, roleObj := range roleMap {
+		for _, perm := range roleObj.GetPermissions() {
+			if strings.Count(perm, ".") != 2 {
+				ctx.Error(invalidFormat("Permissions must have the form <service>.<subject>.<verb>"))
+			}
+		}
+
+		for _, inc := range roleObj.GetIncludes() {
+			if _, ok := roleMap[inc]; !ok {
+				ctx.Error(notDefinedErr(inc))
+			}
+		}
+	}
+
+	return nil
+}
+
 func validateSystems(systems []string, seenSystems map[string]bool, title string) error {
 	if systems == nil {
 		return errors.New(fmt.Sprintf(`%s needs a "systems" field`, title))

@@ -525,3 +525,91 @@ func TestImportsConfigValidation(t *testing.T) {
 		})
 	})
 }
+
+func TestPermissionsConfigValidation(t *testing.T) {
+	t.Parallel()
+
+	ctx := context.Background()
+
+	Convey("validate permissions.cfg", t, func() {
+		vctx := &validation.Context{Context: ctx}
+		path := "permissions.cfg"
+		configSet := ""
+
+		Convey("loading bad proto", func() {
+			content := []byte(` bad: "config" `)
+			So(validatePermissionsCfg(vctx, configSet, path, content), ShouldBeNil)
+			So(vctx.Finalize().Error(), ShouldContainSubstring, "unknown field")
+		})
+
+		Convey("load config bad config structure", func() {
+			Convey("name undefined", func() {
+				content := []byte(`
+					role {
+						permissions: [
+							"test.state.create"
+							"test.state.delete"
+						]
+						includes: [
+							"role/testproject.state.creator"
+						]
+					}
+				`)
+				So(validatePermissionsCfg(vctx, configSet, path, content), ShouldBeNil)
+				So(vctx.Finalize().Error(), ShouldContainSubstring, "name is required")
+			})
+
+			Convey("testing prefixes", func() {
+				content := []byte(`
+					role {
+						name: "notRole/test.role"
+					}
+				`)
+				So(validatePermissionsCfg(vctx, configSet, path, content), ShouldBeNil)
+				So(vctx.Finalize().Error(), ShouldContainSubstring, "invalid name must contain correct prefix")
+			})
+
+			Convey("role defined twice", func() {
+				content := []byte(`
+					role {
+						name: "role/test.role"
+					}
+					role {
+						name: "role/role.two"
+					}
+					role {
+						name: "role/test.role"
+					}
+				`)
+				So(validatePermissionsCfg(vctx, configSet, path, content), ShouldBeNil)
+				So(vctx.Finalize().Error(), ShouldContainSubstring, "role/test.role is already defined")
+			})
+
+			Convey("invalid permissions format", func() {
+				content := []byte(`
+					role {
+						name: "role/test.role"
+						permissions: [
+							"examplePermission"
+						]
+					}
+				`)
+				So(validatePermissionsCfg(vctx, configSet, path, content), ShouldBeNil)
+				So(vctx.Finalize().Error(), ShouldContainSubstring, "Permissions must have the form <service>.<subject>.<verb>")
+			})
+
+			Convey("role not defined in includes", func() {
+				content := []byte(`
+					role {
+						name: "role/test.role"
+						includes: [
+							"role/not.defined"
+						]
+					}
+				`)
+				So(validatePermissionsCfg(vctx, configSet, path, content), ShouldBeNil)
+				So(vctx.Finalize().Error(), ShouldContainSubstring, "role/not.defined not defined")
+			})
+		})
+	})
+}
