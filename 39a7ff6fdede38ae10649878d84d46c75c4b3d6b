@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "39a7ff6fdede38ae10649878d84d46c75c4b3d6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49a88f96_c3ec2f3e",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-22T22:19:03Z",
+      "side": 1,
+      "message": "This will cause the existing cloud tasks scheduled with CANCEL_CL_TRIGGER in trouble. Can CV handle both CANCEL_CL_TRIGGER and RESET_CL_TRIGGER and then deprecate CANCEL_CL_TRIGGER later?",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "39a7ff6fdede38ae10649878d84d46c75c4b3d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
