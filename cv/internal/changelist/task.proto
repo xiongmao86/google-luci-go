@@ -35,6 +35,7 @@ message UpdateCLTask {
   reserved 4; // updated_hint
 
   enum Requester {
+    reserved 9; // CANCEL_CL_TRIGGER
     REQUESTER_CLASS_UNSPECIFIED = 0;
     INCR_POLL_MATCHED = 1;
     FULL_POLL_MATCHED = 2;
@@ -44,7 +45,7 @@ message UpdateCLTask {
     RPC_ADMIN = 6;
     RUN_POKE = 7;
     RUN_REMOVAL = 8;
-    CANCEL_CL_TRIGGER = 9;
+    RESET_CL_TRIGGER = 11;
     UPDATE_CONFIG = 10;
   }
   // Requester identifies various scenarios that enqueue UpdateCLTask(s).
