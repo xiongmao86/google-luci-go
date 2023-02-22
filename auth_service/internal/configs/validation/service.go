@@ -235,6 +235,158 @@ func validateImportsCfg(ctx *validation.Context, configSet, path string, content
 	return nil
 }
 
+func validatePermissionsCfg(ctx *validation.Context, configSet, path string, content []byte) error {
+	ctx.SetFile(path)
+	cfg := configspb.PermissionsConfig{}
+
+	nameErr := errors.New("name is required")
+	invalidName := errors.New(`invalid name must contain correct prefix... ("role/", "customRole/", "role/luci.internal")`)
+	alreadyDefinedErr := func(s string) error {
+		return fmt.Errorf("%s is already defined", s)
+	}
+
+	invalidFormat := func(s string) error {
+		return fmt.Errorf("invalid format: %s", s)
+	}
+
+	notDefinedErr := func(s string) error {
+		return fmt.Errorf("%s not defined", s)
+	}
+
+	rolePrefixes := []string{
+		"role/",
+		"customRole/",
+		"role/luci.internal",
+	}
+
+	testPrefixes := func(s string, prefixes ...string) bool {
+		for _, p := range prefixes {
+			if strings.HasPrefix(s, p) {
+				return true
+			}
+		}
+		return false
+	}
+
+	ctx.Enter("validating permissions.cfg")
+	defer ctx.Exit()
+
+	if err := prototext.Unmarshal(content, &cfg); err != nil {
+		ctx.Error(err)
+	}
+
+	roleMap := make(map[string]*configspb.PermissionsConfig_Role, len(cfg.GetRole()))
+	var startPoint string
+
+	ctx.Enter("checking role names and building map")
+	for _, role := range cfg.GetRole() {
+		if role.GetName() == "" {
+			ctx.Error(nameErr)
+		}
+
+		if !testPrefixes(role.GetName(), rolePrefixes...) {
+			ctx.Error(invalidName)
+		}
+
+		if _, ok := roleMap[role.GetName()]; ok {
+			ctx.Error(alreadyDefinedErr(role.GetName()))
+		}
+
+		if startPoint == "" {
+			startPoint = role.GetName()
+		}
+		roleMap[role.GetName()] = role
+	}
+
+	for _, roleObj := range roleMap {
+		for _, perm := range roleObj.GetPermissions() {
+			if strings.Count(perm, ".") != 2 {
+				ctx.Error(invalidFormat("Permissions must have the form <service>.<subject>.<verb>"))
+			}
+		}
+
+		for _, inc := range roleObj.GetIncludes() {
+			if _, ok := roleMap[inc]; !ok {
+				ctx.Error(notDefinedErr(inc))
+			}
+		}
+	}
+
+	if startPoint != "" {
+		cycle, err := findRoleDependencyCycle(startPoint, roleMap)
+		if err != nil {
+			ctx.Error(err)
+		}
+		if cycle != nil {
+			cycleStr := strings.Join(cycle, " -> ")
+			ctx.Errorf(fmt.Sprintf("cycle found: %s", cycleStr))
+		}
+	}
+
+	return nil
+}
+
+func findRoleDependencyCycle(startPoint string, roleMap map[string]*configspb.PermissionsConfig_Role) ([]string, error) {
+	visited := stringset.Set{}
+
+	stack := []*configspb.PermissionsConfig_Role{}
+
+	indexOf := func(roles []*configspb.PermissionsConfig_Role, name string) int {
+		for i, r := range roles {
+			if r.GetName() == name {
+				return i
+			}
+		}
+		return -1
+	}
+
+	var visit func(roleName string) (bool, error)
+	visit = func(roleName string) (bool, error) {
+		// Push the current group onto the stack
+		stack = append(stack, roleMap[roleName])
+
+		// Examine children.
+		for _, included := range roleMap[roleName].GetIncludes() {
+			if visited.Has(included) {
+				return true, nil
+			}
+
+			if i := indexOf(stack, included); i > -1 {
+				stack = append(stack, stack[i])
+				return true, nil
+			}
+
+			cycle, err := visit(included)
+			if err != nil {
+				return false, err
+			}
+			if cycle {
+				return true, nil
+			}
+		}
+		stack = stack[:len(stack)-1]
+		visited.Add(roleName)
+
+		return false, nil
+	}
+
+	cycle, err := visit(startPoint)
+	if err != nil {
+		return nil, err
+	}
+	if cycle {
+		if len(stack) == 0 {
+			panic(cycle)
+		}
+		names := make([]string, len(stack))
+		for i, g := range stack {
+			names[i] = g.GetName()
+		}
+		return names, nil
+	}
+	return nil, nil
+}
+
 func validateSystems(systems []string, seenSystems map[string]bool, title string) error {
 	if systems == nil {
 		return errors.New(fmt.Sprintf(`%s needs a "systems" field`, title))
