@@ -135,3 +135,14 @@ message OAuthConfig {
   // URL of a token server to use to generate delegation tokens.
   string token_server_url = 4;
 }
+
+// Provided via 'permissions.cfg' config file.
+message PermissionsConfig {
+  message Role {
+    string name = 1;
+    repeated string perms = 2;
+    repeated Role includes = 3;
+  }
+
+  repeated Role roles = 1;
+}
