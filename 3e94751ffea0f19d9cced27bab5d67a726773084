@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abdf50e9_371f1695",
+        "filename": "milo/ui/src/pages/build_page/build_default_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-02-22T05:51:36Z",
+      "side": 1,
+      "message": "Thanks. Didn\u0027t know that\u0027s a thing.",
+      "parentUuid": "d2294bde_76c02a0f",
+      "revId": "3e94751ffea0f19d9cced27bab5d67a726773084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66a36071_1c3cf057",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-02-22T01:22:41Z",
       "side": 1,
       "message": "ditto here for the URL.",
+      "revId": "3e94751ffea0f19d9cced27bab5d67a726773084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb197d5d_80eb2724",
+        "filename": "milo/ui/src/pages/build_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-02-22T05:51:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66a36071_1c3cf057",
       "revId": "3e94751ffea0f19d9cced27bab5d67a726773084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d09e51e5_c31ce82b",
+        "filename": "milo/ui/src/pages/build_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-02-22T05:51:36Z",
+      "side": 1,
+      "message": "it\u0027s easier to match against window.location.href.\n\nthe location obj returned from useLocation does not have the href atrribute.\nWe can match against pathname, search, etc.\nThe prober may inject the javascript anywhere. It\u0027s easier to match against href directly.",
+      "parentUuid": "fdd6e729_27105b88",
+      "revId": "3e94751ffea0f19d9cced27bab5d67a726773084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6334b968_cb2cf2f0",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c5070e3_f68e3b47",
+        "filename": "milo/ui/src/pages/build_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-02-22T05:51:36Z",
+      "side": 1,
+      "message": "Do you mean it will *NOT* update anyway?\n\nIt could trigger update from the store.\nIn practice this won\u0027t happen because there\u0027s a single store instance and this component does not access any properties of the store that might get updated.\n\nBut it\u0027s safer to wrap this in a useEffect in case the implementation is changed in the future and those conditions no longer hold.",
+      "parentUuid": "6334b968_cb2cf2f0",
+      "revId": "3e94751ffea0f19d9cced27bab5d67a726773084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0bb7465_311bc7ab",
@@ -82,6 +154,24 @@
       "writtenOn": "2023-02-22T01:22:41Z",
       "side": 1,
       "message": "ditto here, we can just call the `store.buildPage.setParams` or is there something I am missing?",
+      "revId": "3e94751ffea0f19d9cced27bab5d67a726773084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b4063a_d46c277b",
+        "filename": "milo/ui/src/pages/build_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-02-22T05:51:36Z",
+      "side": 1,
+      "message": "Same reason as above.\nThis line of code won\u0027t get trigger twice now. But the implementation may change in the future. It is more correct to only set the params only when the dependencies are changed.",
+      "parentUuid": "a0bb7465_311bc7ab",
       "revId": "3e94751ffea0f19d9cced27bab5d67a726773084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
