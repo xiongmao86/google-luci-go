@@ -525,3 +525,21 @@ func TestImportsConfigValidation(t *testing.T) {
 		})
 	})
 }
+
+func TestPermissionsConfigValidation(t *testing.T) {
+	t.Parallel()
+
+	ctx := context.Background()
+
+	Convey("validate permissions.cfg", t, func() {
+		vctx := &validation.Context{Context: ctx}
+		path := "permissions.cfg"
+		configSet := ""
+
+		Convey("Loading bad proto", func() {
+			content := []byte(` bad: "config" `)
+			So(validatePermissionsCfg(vctx, configSet, path, content), ShouldBeNil)
+			So(vctx.Finalize().Error(), ShouldContainSubstring, "unknown field")
+		})
+	})
+}
