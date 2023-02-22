@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03c176b9_e04da48f",
+        "filename": "analysis/rpc/decorator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-22T01:42:24Z",
+      "side": 1,
+      "message": "This group does not actually exist in prod.\n\nI think you want `service-luci-analysis-admins`.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/admin/server.go?q\u003dservice-luci-analysis-admins\u0026type\u003dcs",
+      "range": {
+        "startLine": 29,
+        "startChar": 31,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "3235b6cfa9c527a005876e2231ee4b9a74f9b1bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
