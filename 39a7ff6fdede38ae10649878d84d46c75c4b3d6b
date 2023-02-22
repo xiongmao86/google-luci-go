@@ -39,6 +39,30 @@
       },
       "revId": "39a7ff6fdede38ae10649878d84d46c75c4b3d6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20cacc12_f62a2005",
+        "filename": "cv/internal/changelist/task.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-22T22:43:39Z",
+      "side": 1,
+      "message": "I think it won\u0027t be in deep trouble. LUCI CV will just emit a few metrics with requester \u003d\u003d UNSPECIFIED. But this is a good point, to be safe, I have recovered `CANCEL_CL_TRIGGER`.",
+      "parentUuid": "49a88f96_c3ec2f3e",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "39a7ff6fdede38ae10649878d84d46c75c4b3d6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
