@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2294bde_76c02a0f",
+        "filename": "milo/ui/src/pages/build_page/build_default_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-22T01:22:41Z",
+      "side": 1,
+      "message": "should this just be `navigate(newUrl, {replace: true})`",
+      "revId": "3e94751ffea0f19d9cced27bab5d67a726773084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a36071_1c3cf057",
+        "filename": "milo/ui/src/pages/build_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-22T01:22:41Z",
+      "side": 1,
+      "message": "ditto here for the URL.",
+      "revId": "3e94751ffea0f19d9cced27bab5d67a726773084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdd6e729_27105b88",
+        "filename": "milo/ui/src/pages/build_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-22T01:22:41Z",
+      "side": 1,
+      "message": "is this information not available from `useLocation`?",
+      "revId": "3e94751ffea0f19d9cced27bab5d67a726773084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6334b968_cb2cf2f0",
+        "filename": "milo/ui/src/pages/build_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-22T01:22:41Z",
+      "side": 1,
+      "message": "this component will update anyway, why do we need the useEffect?",
+      "revId": "3e94751ffea0f19d9cced27bab5d67a726773084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0bb7465_311bc7ab",
+        "filename": "milo/ui/src/pages/build_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 524,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-22T01:22:41Z",
+      "side": 1,
+      "message": "ditto here, we can just call the `store.buildPage.setParams` or is there something I am missing?",
+      "revId": "3e94751ffea0f19d9cced27bab5d67a726773084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
