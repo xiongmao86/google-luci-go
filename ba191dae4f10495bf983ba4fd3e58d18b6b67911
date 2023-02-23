@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "ba191dae4f10495bf983ba4fd3e58d18b6b67911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b4ae1f_95d71175",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-23T19:30:20Z",
+      "side": 1,
+      "message": "this should be OngoingLongOps_Op_ResetTriggers_Request?",
+      "range": {
+        "startLine": 236,
+        "startChar": 21,
+        "endLine": 236,
+        "endChar": 67
+      },
+      "revId": "ba191dae4f10495bf983ba4fd3e58d18b6b67911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eda7244_df00dd03",
+        "filename": "cv/internal/run/impl/handler/triggers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-23T19:30:20Z",
+      "side": 1,
+      "message": "This will work, if we assume that onCompletedResetTriggers() and longops/reset_triggers.go:Do() are performed within one session. However, I\u0027d still add CancelTriggers types, just to be safe. There will be a cleanup stage to remove all the deprecated field and enums, anyways.\n\n\n```\ncase *eventpb.LongOpCompleted_CancelTriggers_Result_SuccessInfo, *eventpb.LongOpCompleted_ResetTriggers_Result_SuccessInfo:\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 18,
+        "endLine": 61,
+        "endChar": 66
+      },
+      "revId": "ba191dae4f10495bf983ba4fd3e58d18b6b67911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
