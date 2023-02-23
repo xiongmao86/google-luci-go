@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebec1c26_dde003dc",
+        "filename": "milo/ui/src/components/status_bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-23T04:10:30Z",
+      "side": 1,
+      "message": "Why not use the progress indicators by MUI?",
+      "revId": "8750cdbe17c707b4a83a997b8fec80c5ba19736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2ed6d51_7c3987e6",
+        "filename": "milo/ui/src/components/tab_bar.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-23T04:10:30Z",
+      "side": 1,
+      "message": "also here, why not use MUI\u0027s Tabs?",
+      "revId": "8750cdbe17c707b4a83a997b8fec80c5ba19736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a60f321_ed60ea7c",
+        "filename": "milo/ui/src/libs/url_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-23T04:10:30Z",
+      "side": 1,
+      "message": "should all of this be inside ``",
+      "revId": "8750cdbe17c707b4a83a997b8fec80c5ba19736e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
