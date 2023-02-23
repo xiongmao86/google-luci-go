@@ -33,6 +33,24 @@
       "message": "I think you need to re-retrieve the Metadata here because of the Etag check below.",
       "revId": "74c3eefd514e1c433a6d7a30c9b993a6a1bebebe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26dcd93c_4a9f9915",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-23T04:39:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bd07f9b_657fd45f",
+      "revId": "74c3eefd514e1c433a6d7a30c9b993a6a1bebebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
