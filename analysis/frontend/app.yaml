@@ -52,6 +52,10 @@ luci_gae_vars:
     DISABLE_PROJECT_SCOPED_AUTH: TRUE
     BUGANIZER_MODE: disable
     BUGANIZER_ENDPOINT_BASE: placeholder-issuetracker-c2p
+<<<<<<< HEAD
+=======
+    BUGANIZER_ENDPOINT_OAUTH_SCOPE: https://www.googleapis.com/auth/placeholder
+>>>>>>> fdb721d04 ([Analysis] Use S2A library to connect to Buganizer)
     SERVICE_ACCOUNT: luci-analysis-dev@appspot.gserviceaccount.com
 
 # IMPORTANT: Except for /static, keep in sync between app.yaml and service-result-ingestion.yaml.
@@ -85,3 +89,7 @@ entrypoint: >
   -disable-project-scoped-auth=${DISABLE_PROJECT_SCOPED_AUTH}
   -buganizer-mode=${BUGANIZER_MODE}
   -buganizer-endpoint-base=${BUGANIZER_ENDPOINT_BASE}
+<<<<<<< HEAD
+=======
+  -buganizer-endpoint-oauth-scope=${BUGANIZER_ENDPOINT_OAUTH_SCOPE}
+>>>>>>> fdb721d04 ([Analysis] Use S2A library to connect to Buganizer)
