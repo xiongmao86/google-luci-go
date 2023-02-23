@@ -24,6 +24,7 @@ import (
 	"strings"
 	"time"
 
+	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -36,6 +37,7 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/proto/realms"
 	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth"
@@ -1249,6 +1251,57 @@ func GetAuthRealmsGlobals(ctx context.Context) (*AuthRealmsGlobals, error) {
 	default:
 		return nil, errors.Annotate(err, "error getting AuthRealmsGlobals").Err()
 	}
+}
+
+func UpdateAuthRealmsGlobals(ctx context.Context, realmscfg *realms.RealmsCfg, permcfg *configspb.PermissionsConfig) error {
+	permsMap := make(map[string]string)
+	permsToSet := stringset.Set{}
+
+	for _, r := range permcfg.GetRole() {
+		for _, p := range r.GetPermissions() {
+			isInternal := strings.HasPrefix(r.GetName(), "role/luci.internal")
+			permProto, err := prototext.Marshal(&protocol.Permission{
+				Name:     p,
+				Internal: isInternal,
+			})
+			if err != nil {
+				return err
+			}
+			permsMap[p] = string(permProto)
+		}
+		permsToSet.AddAll(r.GetPermissions())
+	}
+
+	return runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
+		stored, err := GetAuthRealmsGlobals(ctx)
+		if err != nil && err != datastore.ErrNoSuchEntity {
+			return err
+		}
+
+		// Convert from proto to compare...
+		storedPermsSet := stringset.New(len(stored.Permissions))
+		for _, p := range stored.Permissions {
+			permProto := protocol.Permission{}
+			if err := prototext.Unmarshal([]byte(p), &permProto); err != nil {
+				return err
+			}
+			storedPermsSet.Add(permProto.GetName())
+		}
+
+		// Nothing to do.
+		if len(permsToSet) == len(storedPermsSet) && permsToSet.Contains(storedPermsSet) {
+			return nil
+		}
+
+		stored.Permissions = make([]string, len(permsToSet))
+
+		for i, p := range permsToSet.ToSortedSlice() {
+			stored.Permissions[i] = permsMap[p]
+		}
+
+		return commitEntity(stored, time.Now(), auth.CurrentIdentity(ctx), false)
+	})
+
 }
 
 // GetAuthProjectRealms returns the AuthProjectRealms datastore entity for a given project.
