@@ -349,6 +349,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a16d857_3745b379",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T04:15:07Z",
+      "side": 1,
+      "message": "In variable names, follow go/go-style/decisions#initialisms (i.e. use luciProject in unexported variables where LUCI appears as the first part of the variable name).\n\nIn English text, prefer to capitalise.",
+      "parentUuid": "1ebbc8bb_171abed7",
+      "range": {
+        "startLine": 91,
+        "startChar": 45,
+        "endLine": 91,
+        "endChar": 49
+      },
+      "revId": "216ca8eb06446c226a97de263e0617d40dd850cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af7eaffd_b469aec6",
         "filename": "analysis/internal/views/ensure_views_cron.go",
         "patchSetId": 4
