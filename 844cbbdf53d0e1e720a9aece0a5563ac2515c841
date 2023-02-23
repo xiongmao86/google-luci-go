@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81cc4e52_694ffbf1",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "just unclear use of `if`",
+      "parentUuid": "c4ab9e06_8f271da4",
+      "range": {
+        "startLine": 48,
+        "startChar": 26,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e929d50_09d0f159",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-02-15T00:41:19Z",
       "side": 1,
       "message": "Shouldn\u0027t this be `setmetatable(entry, entry.pb)`, so that the PB properties can be accessed as if they are the props of the returned entry?",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2d8cde0_1be140bc",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "Er, no; entry.pb will still have the protobuf; This is so that we can do things like `entry:applyOp()`.",
+      "parentUuid": "4e929d50_09d0f159",
       "range": {
         "startLine": 62,
         "startChar": 3,
@@ -106,6 +154,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88157f70_1dc42850",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "This one lets e.g. `self:someMethod` work from within another method.\n\nlua is dumb 😞",
+      "parentUuid": "3bc96597_c78c99f8",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 23
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4afffa48_1479d74d",
         "filename": "server/quota/internal/lua/account.lua",
         "patchSetId": 9
@@ -117,6 +189,30 @@
       "writtenOn": "2023-02-15T00:41:19Z",
       "side": 1,
       "message": "I think this op should be done inside entry:applyRefill(). Get() shouldn\u0027t assume that applyRefill() would actually update the balance.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 27
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0deee5_07eaf9e1",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "Yeah, this was confusing and kind of wrong. Fixed with refactor and comment.",
+      "parentUuid": "4afffa48_1479d74d",
       "range": {
         "startLine": 67,
         "startChar": 2,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55da5c12_7a7afccb",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8987eb6c_10c1e68d",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 19
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "60b01e92_6e64982c",
@@ -163,6 +283,30 @@
       "writtenOn": "2023-02-14T23:58:20Z",
       "side": 1,
       "message": "Is this hit in tests? I believe Policy is undefined here.",
+      "range": {
+        "startLine": 99,
+        "startChar": 4,
+        "endLine": 99,
+        "endChar": 45
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cf641a5_07968733",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "wow good catch; it was not covered. Fixed and added test to cover this.",
+      "parentUuid": "60b01e92_6e64982c",
       "range": {
         "startLine": 99,
         "startChar": 4,
@@ -196,6 +340,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d56596f7_23ed39bb",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "This is specifically a policy with 0 interval and a positive `units` -\u003e Any positive amount of units with \"0\" interval means that they will always bring the balance to the policy limit \u0027immediately\u0027.\n\nI think this clause is actually from a previous iteration though, when we didn\u0027t do applyRefill uniformly when loading the Account, and after applying a new Policy.\n\nI\u0027ve cleaned this section up a bit and removed the tests which were exercising this, with the rationale why (that is: applyRefill and applyOp will always leave balance in the \u0027infinite\u0027 state, so we don\u0027t need to have this \u0027what if\u0027 case)",
+      "parentUuid": "59f927b6_be80993b",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 40
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "023baead_94fa089d",
@@ -209,6 +377,30 @@
       "writtenOn": "2023-02-14T23:58:20Z",
       "side": 1,
       "message": "Should this update self.pb.updated_ts as well to be NOW? My assumption was that:\n\n```\napplyRefill() -- refills\napplyRefill() -- does nothing, already caught up\n```",
+      "range": {
+        "startLine": 261,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 5
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68a16a4_3df41c7e",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "Yes, but updated_ts also needs to be set even for the other return cases (including when we just created a brand new account without a policy yet); I added a comment about this in the Account constructor function.",
+      "parentUuid": "023baead_94fa089d",
       "range": {
         "startLine": 261,
         "startChar": 0,
@@ -242,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "217f7694_ae5f5a92",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "yeah you\u0027re right; this was vestigial from before I moved the `if policy then` condition to the outside of this function",
+      "parentUuid": "ddbe0607_fa9680c2",
+      "range": {
+        "startLine": 290,
+        "startChar": 6,
+        "endLine": 292,
+        "endChar": 9
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa7f448c_d75ef8b0",
@@ -255,6 +471,30 @@
       "writtenOn": "2023-02-15T00:41:19Z",
       "side": 1,
       "message": "use SET instead?\n\n```\nredis_call(\u0027SET\u0027, self.key, raw, \u0027PX\u0027, lifetime_ms)\n```",
+      "range": {
+        "startLine": 320,
+        "startChar": 15,
+        "endLine": 320,
+        "endChar": 51
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd8ee39_faa171e0",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "Hm... I think I used this because miniredis didn\u0027t support it, but looking again I see that it does. Fixed.",
+      "parentUuid": "aa7f448c_d75ef8b0",
       "range": {
         "startLine": 320,
         "startChar": 15,
@@ -290,6 +530,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a90c572_46a4c7a9",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "Hm... I think maybe we should treat a broken record the same as a missing record?",
+      "parentUuid": "ad2663b1_6023f996",
+      "range": {
+        "startLine": 330,
+        "startChar": 4,
+        "endLine": 330,
+        "endChar": 47
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0e7b1540_7216ebcd",
         "filename": "server/quota/internal/lua/account.lua",
         "patchSetId": 9
@@ -301,6 +565,30 @@
       "writtenOn": "2023-02-14T23:58:20Z",
       "side": 1,
       "message": "huh\nis this avoidance of 1-based indexes? :)",
+      "range": {
+        "startLine": 335,
+        "startChar": 19,
+        "endLine": 335,
+        "endChar": 22
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5980efb_3764e817",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "ret.errors is a `map\u003c0-index, error\u003e`",
+      "parentUuid": "0e7b1540_7216ebcd",
       "range": {
         "startLine": 335,
         "startChar": 19,
@@ -336,6 +624,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fa57d89_28468b67",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "ret.balances is a \u0027list\u0027\n\nI hate lua 😞",
+      "parentUuid": "1b85569c_aaeeead2",
+      "range": {
+        "startLine": 343,
+        "startChar": 19,
+        "endLine": 343,
+        "endChar": 20
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61105543_f77b34fc",
         "filename": "server/quota/internal/lua/account.lua",
         "patchSetId": 9
@@ -347,6 +659,30 @@
       "writtenOn": "2023-02-14T23:58:20Z",
       "side": 1,
       "message": "Do I understand correctly that errors will be \"cached\" for deduplication as well? If so, originally_set should probably be set too.",
+      "range": {
+        "startLine": 346,
+        "startChar": 5,
+        "endLine": 346,
+        "endChar": 10
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69cfe49d_bbafb377",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "No: if any errors occur, caching is skipped entirely. This allows a request ID to be reused for the same delta operation (e.g. \"add 10 to account A\"). The server can retry this delta operation, and as soon as it succeeds, the success state is cached.",
+      "parentUuid": "61105543_f77b34fc",
       "range": {
         "startLine": 346,
         "startChar": 5,
@@ -380,6 +716,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff139d74_a777b882",
+        "filename": "server/quota/internal/lua/update-accounts.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "Yeah this was a mistake; it should have been passed to Account",
+      "parentUuid": "c948481e_4bfd8afb",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62e7a872_a8ffc79c",
@@ -393,6 +753,30 @@
       "writtenOn": "2023-02-14T23:58:20Z",
       "side": 1,
       "message": "Is there a reason these are \"loaded\" inside a function instead of the top-level scope?",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3689dcb8_5bbac399",
+        "filename": "server/quota/internal/lua/update-accounts.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "Hm... No I don\u0027t think so... I\u0027ll move them and maybe I\u0027ll remember when I rebase the next CL and can leave a comment 😊\n\nedit: as soon as I did, I remembered, so now there is a comment 😋",
+      "parentUuid": "62e7a872_a8ffc79c",
       "range": {
         "startLine": 28,
         "startChar": 18,
@@ -428,6 +812,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a63bba9f_2cd6a65e",
+        "filename": "server/quota/internal/lua/utils.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "The requestid and body are supplied directly by the application code; I wanted to have a simple check here which prevented accidental (or intentional) misuse where applications generate different requests with the same request id (e.g. maybe they have a flawed requestid algorithm, or have non-deterministic behavior).\n\nThe hash scheme is because I\u0027m not 100% confident that we will never need to change the way the hash value is computed; In cases where the hashing algorithm DOES need to change, I want to err on the side of caution (i.e. just assume that the application code is doing everything right)... such hash scheme changes should be extremely infrequent and short lived.\n\nRequestDedupKey is just used by the Go code to synthesize this key, it doesn\u0027t need to be parsed by anything.",
+      "parentUuid": "6a1cf064_dab22caa",
+      "range": {
+        "startLine": 53,
+        "startChar": 10,
+        "endLine": 53,
+        "endChar": 59
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "acf93ccf_bc8c8c35",
         "filename": "server/quota/internal/lua/utils.lua",
         "patchSetId": 9
@@ -439,6 +847,30 @@
       "writtenOn": "2023-02-14T23:58:20Z",
       "side": 1,
       "message": "nit: assuming errors are rare, consider converting Error into a function that does looping inside (or set it a metatable with getter implementation, forgot how to do it exactly). That way we won\u0027t be looping over error needlessly all the time (but only if they happen).",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 13
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ce9d61_6fdb676a",
+        "filename": "server/quota/internal/lua/utils.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "Done (lua is actually insane, but not in a good way...)",
+      "parentUuid": "acf93ccf_bc8c8c35",
       "range": {
         "startLine": 112,
         "startChar": 0,
@@ -463,6 +895,30 @@
       "side": 1,
       "message": "\u003e ST1003: should not use MixedCaps in package name; luaMsgpack should be luamsgpack\n\nPlease fix.",
       "parentUuid": "5f5f7db8_1795f220",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c58350a_4a90963b",
+        "filename": "server/quota/internal/luatest/testdata/lua-MessagePack/gen.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-23T09:33:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41843bfb_a046d92b",
       "range": {
         "startLine": 17,
         "startChar": 0,
