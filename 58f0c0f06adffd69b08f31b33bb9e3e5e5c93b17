@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ffee75c_865bae5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-23T19:56:44Z",
+      "side": 1,
+      "message": "lgtm with nit",
+      "revId": "58f0c0f06adffd69b08f31b33bb9e3e5e5c93b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098043a3_f532c997",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-23T19:56:44Z",
+      "side": 1,
+      "message": "`... schema (or a view query for view tables) ...`",
+      "range": {
+        "startLine": 56,
+        "startChar": 3,
+        "endLine": 56,
+        "endChar": 12
+      },
+      "revId": "58f0c0f06adffd69b08f31b33bb9e3e5e5c93b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45ef77f4_06ead522",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-23T19:56:44Z",
+      "side": 1,
+      "message": "here too",
+      "range": {
+        "startLine": 117,
+        "startChar": 3,
+        "endLine": 117,
+        "endChar": 9
+      },
+      "revId": "58f0c0f06adffd69b08f31b33bb9e3e5e5c93b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
