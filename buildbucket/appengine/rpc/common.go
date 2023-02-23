@@ -292,6 +292,8 @@ var tokenHeaders = map[pb.TokenBody_Purpose][]string{
 		// TODO(crbug.com/1031205): remove buildbucket.BuildTokenHeader.
 		buildbucket.BuildTokenHeader,
 	},
+	pb.TokenBody_REGISTER_TASK: {buildbucket.BuildbucketTokenHeader},
+	pb.TokenBody_START_BUILD:   {buildbucket.BuildbucketTokenHeader},
 }
 
 // validateToken validates the update token from the header.
@@ -351,6 +353,11 @@ func validateToken(ctx context.Context, bID int64, purpose pb.TokenBody_Purpose)
 
 	if bID == 0 {
 		return nil, nil, errors.Reason("failed to get build id to validate the build token").Err()
+	}
+
+	// REGISTER_TASK and START_BUILD tokens are not saved in datastore.
+	if purpose == pb.TokenBody_REGISTER_TASK || purpose == pb.TokenBody_START_BUILD {
+		return tokBody, nil, nil
 	}
 
 	bld, err := getBuild(ctx, bID)
