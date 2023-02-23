@@ -73,7 +73,7 @@ func (s *dsTxnState) release(sc *supportContext) {
 }
 
 func (s *dsTxnState) add(sc *supportContext, keys []*ds.Key) {
-	if itemKeys := sc.mkAllKeys(keys); len(itemKeys) != 0 {
+	if itemKeys := sc.mkKeys(keys, nil); len(itemKeys) != 0 {
 		s.Lock()
 		defer s.Unlock()
 		s.toLock.AddAll(itemKeys)

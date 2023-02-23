@@ -40,19 +40,13 @@ const (
 	// compression kicks in.
 	CompressionThreshold = 16 * 1024
 
-	// DefaultShards is the default number of key sharding to do.
-	DefaultShards = 1
-
-	// MaxShards is the maximum number of shards a single entity can have.
-	MaxShards = 256
-
 	// MemcacheVersion will be incremented in the event that the in-memcache
 	// representation of the cache data is modified.
-	MemcacheVersion = "1"
+	MemcacheVersion = "2"
 
 	// KeyFormat is the format string used to generate memcache keys. It's
-	//   gae:<version>:<shard#>:<base64_std_nopad(sha1(datastore.Key))>
-	KeyFormat = "gae:" + MemcacheVersion + ":%x:%s"
+	//   gae:<version>:<base64_std_nopad(sha1(datastore.Key))>
+	KeyFormat = "gae:" + MemcacheVersion + ":%s"
 
 	// ValueSizeLimit is the maximum encoded size a datastore key+entry may
 	// occupy. If a datastore entity is too large, it will have an indefinite
@@ -120,9 +114,8 @@ type CacheItem interface {
 type Cache interface {
 	// PutLocks is called before mutating entities during Put/Delete/Commit.
 	//
-	// `keys` represent CacheItem keys of all shards of all to-be-mutated
-	// entities. The implementation should unconditionally write locks into all
-	// these keys keys.
+	// `keys` represent CacheItem keys of all to-be-mutated entities. The
+	// implementation should unconditionally write locks into all these keys keys.
 	//
 	// Errors are treated as fatal.
 	PutLocks(ctx context.Context, keys []string, timeout time.Duration) error
@@ -137,9 +130,9 @@ type Cache interface {
 
 	// TryLockAndFetch is called before executing Get.
 	//
-	// Each key is either empty, or contains some random shard of a to-be-fetched
-	// entity (one such key per entity). For each non-empty key, if it doesn't
-	// exist yet, the implementation should try to write a lock with the nonce.
+	// Each key is either empty, or contains the key for a to-be-fetched entity
+	// (one such key per entity). For each non-empty key, if it doesn't exist yet,
+	// the implementation should try to write a lock with the nonce.
 	// It then should fetch all keys (whatever they might be).
 	//
 	// Should always return len(keys) items, even on errors. Items matching empty

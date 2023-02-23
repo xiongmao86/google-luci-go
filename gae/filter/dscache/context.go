@@ -21,19 +21,14 @@ import (
 )
 
 var dsTxnCacheKey = "holds a *dsCache"
-var dsShardFunctionsKey = "holds []ShardFunction"
+var enablementFunctionsKey = "holds []EnablementFunction"
 var defaultImpl Cache = memcacheImpl{}
 
-// ShardFunction is a user-controllable function which calculates the number of
-// shards to use for a certain datastore key. The provided key will always be
-// valid and complete. It should return ok=true if it recognized the Key, and
+// EnablementFunction is a user-controllable function which calculates if
+// dscache should be used for a given key, or not. The provided key will always
+// be valid and complete. It should return ok=true if it recognized the Key, and
 // false otherwise.
-//
-// The # of shards returned may be between 1 and 256. Values above this range
-// will be clamped into that range. A return value of 0 means that NO cache
-// operations should be done for this key, regardless of the dscache.enable
-// setting.
-type ShardFunction func(*ds.Key) (shards int, ok bool)
+type EnablementFunction func(*ds.Key) (enabled, ok bool)
 
 // FilterRDS installs a caching RawDatastore filter in the context.
 //
@@ -43,13 +38,13 @@ func FilterRDS(ctx context.Context, impl Cache) context.Context {
 		impl = defaultImpl
 	}
 	return ds.AddRawFilters(ctx, func(ctx context.Context, rds ds.RawInterface) ds.RawInterface {
-		shardFns, _ := ctx.Value(&dsShardFunctionsKey).([]ShardFunction)
+		enablementFns, _ := ctx.Value(&enablementFunctionsKey).([]EnablementFunction)
 
 		sc := &supportContext{
 			ds.GetKeyContext(ctx),
 			ctx,
 			impl,
-			shardFns,
+			enablementFns,
 		}
 
 		v := ctx.Value(&dsTxnCacheKey)
@@ -60,24 +55,24 @@ func FilterRDS(ctx context.Context, impl Cache) context.Context {
 	})
 }
 
-// AddShardFunctions appends the provided shardFn functions to the internal list
-// of shard functions. They are evaluated left to right, bottom to top.
+// AddEnablementFunctions appends the provided functions to the internal list
+// of enablement functions. They are evaluated left to right, bottom to top.
 //
 // nil functions will cause a panic.
 //
 // So:
 //
-//	ctx = AddShardFunctions(ctx, A, B, C)
-//	ctx = AddShardFunctions(ctx, D, E, F)
+//	ctx = AddEnablementFunctions(ctx, A, B, C)
+//	ctx = AddEnablementFunctions(ctx, D, E, F)
 //
 // Would evaluate `D, E, F, A, B, C`
-func AddShardFunctions(ctx context.Context, shardFns ...ShardFunction) context.Context {
-	cur, _ := ctx.Value(&dsShardFunctionsKey).([]ShardFunction)
-	new := make([]ShardFunction, 0, len(cur)+len(shardFns))
-	for _, fn := range shardFns {
+func AddEnablementFunctions(ctx context.Context, fns ...EnablementFunction) context.Context {
+	cur, _ := ctx.Value(&enablementFunctionsKey).([]EnablementFunction)
+	new := make([]EnablementFunction, 0, len(cur)+len(fns))
+	for _, fn := range fns {
 		if fn == nil {
-			panic("nil function provided to AddShardFunctions")
+			panic("nil function provided to AddEnablementFunctions")
 		}
 	}
-	return context.WithValue(ctx, &dsShardFunctionsKey, append(append(new, shardFns...), cur...))
+	return context.WithValue(ctx, &enablementFunctionsKey, append(append(new, fns...), cur...))
 }

@@ -68,8 +68,8 @@ type settingsEntity struct {
 // may not be available when modifying settings).
 func defaultContext(ctx context.Context) context.Context {
 	ctx = ds.WithoutTransaction(info.MustNamespace(ctx, ""))
-	return dscache.AddShardFunctions(ctx, func(*ds.Key) (shards int, ok bool) {
-		return 0, true
+	return dscache.AddEnablementFunctions(ctx, func(*ds.Key) (enabled, ok bool) {
+		return false, true
 	})
 }
 

@@ -42,29 +42,15 @@ type object struct {
 	BigData []byte
 }
 
-type shardObj struct {
-	ID int64 `gae:"$id"`
-
-	Value string
-}
-
-func shardObjFn(k *ds.Key) (amt int, ok bool) {
-	if last := k.LastTok(); last.Kind == "shardObj" {
-		amt = int(last.IntID)
-		ok = true
-	}
-	return
-}
-
 type noCacheObj struct {
 	ID string `gae:"$id"`
 
 	Value bool
 }
 
-func noCacheObjFn(k *ds.Key) (amt int, ok bool) {
+func noCacheObjFn(k *ds.Key) (enabled, ok bool) {
 	if k.Kind() == "noCacheObj" {
-		ok = true
+		return false, true
 	}
 	return
 }
@@ -98,7 +84,7 @@ func TestDSCache(t *testing.T) {
 		}
 
 		c = FilterRDS(c, nil)
-		c = AddShardFunctions(c, shardObjFn, noCacheObjFn)
+		c = AddEnablementFunctions(c, noCacheObjFn)
 
 		Convey("basically works", func() {
 			pm := ds.PropertyMap{
@@ -114,7 +100,7 @@ func TestDSCache(t *testing.T) {
 			So(ds.Get(underCtx, &o), ShouldBeNil)
 			So(o.Value, ShouldEqual, "hi")
 
-			itm, err := mc.GetKey(c, makeMemcacheKey(0, ds.KeyForObj(c, &o)))
+			itm, err := mc.GetKey(c, makeMemcacheKey(ds.KeyForObj(c, &o)))
 			So(err, ShouldEqual, mc.ErrCacheMiss)
 
 			o = object{ID: 1}
@@ -132,7 +118,7 @@ func TestDSCache(t *testing.T) {
 				// unless you want a crappy cache.
 				So(ds.Delete(underCtx, ds.KeyForObj(underCtx, &o)), ShouldBeNil)
 
-				itm, err := mc.GetKey(c, makeMemcacheKey(0, ds.KeyForObj(c, &o)))
+				itm, err := mc.GetKey(c, makeMemcacheKey(ds.KeyForObj(c, &o)))
 				So(err, ShouldBeNil)
 				So(itm.Value(), ShouldResemble, encoded)
 
@@ -144,7 +130,7 @@ func TestDSCache(t *testing.T) {
 				o := object{ID: 1}
 				So(ds.Delete(c, ds.KeyForObj(c, &o)), ShouldBeNil)
 
-				itm, err := mc.GetKey(c, makeMemcacheKey(0, ds.KeyForObj(c, &o)))
+				itm, err := mc.GetKey(c, makeMemcacheKey(ds.KeyForObj(c, &o)))
 				So(err, ShouldEqual, mc.ErrCacheMiss)
 				So(ds.Get(c, &o), ShouldEqual, ds.ErrNoSuchEntity)
 
@@ -169,7 +155,7 @@ func TestDSCache(t *testing.T) {
 			So(ds.Put(c, &o), ShouldBeNil)
 			So(ds.Get(c, &o), ShouldBeNil)
 
-			itm, err := mc.GetKey(c, makeMemcacheKey(0, ds.KeyForObj(c, &o)))
+			itm, err := mc.GetKey(c, makeMemcacheKey(ds.KeyForObj(c, &o)))
 			So(err, ShouldBeNil)
 
 			algo := compressionZlib
@@ -226,9 +212,9 @@ func TestDSCache(t *testing.T) {
 					return nil
 				}, nil), ShouldBeNil)
 
-				_, err := mc.GetKey(c, makeMemcacheKey(0, ds.KeyForObj(c, &object{ID: 1})))
+				_, err := mc.GetKey(c, makeMemcacheKey(ds.KeyForObj(c, &object{ID: 1})))
 				So(err, ShouldEqual, mc.ErrCacheMiss)
-				_, err = mc.GetKey(c, makeMemcacheKey(0, ds.KeyForObj(c, &object{ID: 2})))
+				_, err = mc.GetKey(c, makeMemcacheKey(ds.KeyForObj(c, &object{ID: 2})))
 				So(err, ShouldEqual, mc.ErrCacheMiss)
 				o := &object{ID: 1}
 				So(ds.Get(c, o), ShouldBeNil)
@@ -279,18 +265,6 @@ func TestDSCache(t *testing.T) {
 				So(numMemcacheItems(), ShouldEqual, 1)
 			})
 
-			Convey("per-key shard count", func() {
-				s := &shardObj{ID: 4, Value: "hi"}
-				So(ds.Put(c, s), ShouldBeNil)
-				So(ds.Get(c, s), ShouldBeNil)
-
-				So(numMemcacheItems(), ShouldEqual, 1)
-				for i := 0; i < 20; i++ {
-					So(ds.Get(c, s), ShouldBeNil)
-				}
-				So(numMemcacheItems(), ShouldEqual, 4)
-			})
-
 			Convey("per-key cache disablement", func() {
 				n := &noCacheObj{ID: "nurbs", Value: true}
 				So(ds.Put(c, n), ShouldBeNil)
@@ -309,7 +283,7 @@ func TestDSCache(t *testing.T) {
 				So(ds.Put(c, &model{ID: 1, Value: "mooo"}), ShouldBeNil)
 				So(ds.Get(c, &model{ID: 1}), ShouldBeNil)
 
-				itm, err := mc.GetKey(c, makeMemcacheKey(0, ds.KeyForObj(c, &model{ID: 1})))
+				itm, err := mc.GetKey(c, makeMemcacheKey(ds.KeyForObj(c, &model{ID: 1})))
 				So(err, ShouldBeNil)
 
 				clk.Add(10 * time.Second)
@@ -324,7 +298,7 @@ func TestDSCache(t *testing.T) {
 				So(ds.Put(c, o), ShouldBeNil)
 
 				sekret := []byte("I am a banana")
-				itm := mc.NewItem(c, makeMemcacheKey(0, ds.KeyForObj(c, o))).SetValue(sekret)
+				itm := mc.NewItem(c, makeMemcacheKey(ds.KeyForObj(c, o))).SetValue(sekret)
 				So(mc.Set(c, itm), ShouldBeNil)
 
 				o = &object{ID: 1}
@@ -342,7 +316,7 @@ func TestDSCache(t *testing.T) {
 				So(ds.Put(c, o), ShouldBeNil)
 
 				sekret := []byte("I am a banana")
-				itm := (mc.NewItem(c, makeMemcacheKey(0, ds.KeyForObj(c, o))).
+				itm := (mc.NewItem(c, makeMemcacheKey(ds.KeyForObj(c, o))).
 					SetValue(sekret).
 					SetFlags(itemFlagHasData))
 				So(mc.Set(c, itm), ShouldBeNil)
@@ -362,7 +336,7 @@ func TestDSCache(t *testing.T) {
 				So(ds.Put(c, o), ShouldBeNil)
 
 				sekret := []byte("r@vmarod!#)%9T")
-				itm := (mc.NewItem(c, makeMemcacheKey(0, ds.KeyForObj(c, o))).
+				itm := (mc.NewItem(c, makeMemcacheKey(ds.KeyForObj(c, o))).
 					SetValue(sekret).
 					SetFlags(itemFlagHasLock))
 				So(mc.Set(c, itm), ShouldBeNil)
@@ -391,7 +365,7 @@ func TestDSCache(t *testing.T) {
 				o.BigData = nil
 				So(ds.Get(c, o), ShouldBeNil)
 
-				itm, err := mc.GetKey(c, makeMemcacheKey(0, ds.KeyForObj(c, o)))
+				itm, err := mc.GetKey(c, makeMemcacheKey(ds.KeyForObj(c, o)))
 				So(err, ShouldBeNil)
 
 				// Is locked until the next put, forcing all access to the datastore.
@@ -422,11 +396,6 @@ func TestDSCache(t *testing.T) {
 					// body quits.
 					return nil
 				}, nil).Error(), ShouldContainSubstring, "SetMulti")
-			})
-
-			Convey("verify numShards caps at MaxShards", func() {
-				sc := supportContext{shardsForKey: []ShardFunction{shardObjFn}}
-				So(sc.numShards(ds.KeyForObj(c, &shardObj{ID: 9001})), ShouldEqual, MaxShards)
 			})
 		})
 	})

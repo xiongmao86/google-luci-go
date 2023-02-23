@@ -148,8 +148,8 @@ const (
 // either in transactions or through queries - dscache is useless anyhow.
 func dsContext(ctx context.Context) context.Context {
 	ctx = info.MustNamespace(ctx, DatastoreNamespace)
-	return dscache.AddShardFunctions(ctx, func(*datastore.Key) (shards int, ok bool) {
-		return 0, true
+	return dscache.AddEnablementFunctions(ctx, func(*datastore.Key) (enabled, ok bool) {
+		return false, true
 	})
 }
 

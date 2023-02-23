@@ -111,7 +111,7 @@ func (d *dsCache) makeFetchPlan(f facts) *plan {
 
 		if lockItm == nil {
 			// this item wasn't cacheable (e.g. the model had caching disabled,
-			// shardsForKey returned 0, etc.)
+			// enablementForKey returned false, etc.)
 			p.add(i, getKey, m, nil)
 			continue
 		}

@@ -49,14 +49,12 @@ func (d *dsCache) PutMulti(keys []*ds.Key, vals []ds.PropertyMap, cb ds.NewKeyCB
 }
 
 func (d *dsCache) GetMulti(keys []*ds.Key, metas ds.MultiMetaGetter, cb ds.GetMultiCB) error {
-	rnd := mathrand.Get(d.c)
-
-	itemKeys := d.mkRandKeys(keys, metas, rnd)
+	itemKeys := d.mkKeys(keys, metas)
 	if len(itemKeys) == 0 {
 		return d.RawInterface.GetMulti(keys, metas, cb)
 	}
 
-	nonce := generateNonce(rnd)
+	nonce := generateNonce(mathrand.Get(d.c))
 	lockItems, err := d.impl.TryLockAndFetch(d.c, itemKeys, nonce, RefreshLockTimeout)
 	if err != nil {
 		logging.WithError(err).Debugf(d.c, "dscache: GetMulti: TryLockAndFetch")

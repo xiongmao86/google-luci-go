@@ -78,11 +78,11 @@ func main() {
 
 		// Enable dscache on Project entities only. Other datastore entities aren't
 		// ready.
-		srv.Context = dscache.AddShardFunctions(srv.Context, func(k *datastore.Key) (shards int, ok bool) {
+		srv.Context = dscache.AddEnablementFunctions(srv.Context, func(k *datastore.Key) (enabled, ok bool) {
 			if k.Kind() == "Project" {
-				return 1, true
+				return true, true
 			}
-			return 0, true
+			return false, true
 		})
 
 		srv.SetRPCAuthMethods([]auth.Method{

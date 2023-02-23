@@ -29,77 +29,41 @@ import (
 type supportContext struct {
 	ds.KeyContext
 
-	c            context.Context
-	impl         Cache
-	shardsForKey []ShardFunction
+	c                context.Context
+	impl             Cache
+	enablementForKey []EnablementFunction
 }
 
-func (s *supportContext) numShards(k *ds.Key) int {
-	ret := DefaultShards
-	for _, fn := range s.shardsForKey {
-		if amt, ok := fn(k); ok {
-			ret = amt
+func (s *supportContext) enabled(k *ds.Key) bool {
+	for _, fn := range s.enablementForKey {
+		enabled, ok := fn(k)
+		if ok {
+			return enabled
 		}
 	}
-	if ret < 1 {
-		return 0 // disable caching entirely
-	}
-	if ret > MaxShards {
-		ret = MaxShards
-	}
-	return ret
+	return true
 }
 
-func (s *supportContext) mkRandKeys(keys []*ds.Key, metas ds.MultiMetaGetter, rnd mathrand.Rand) []string {
+func (s *supportContext) mkKeys(keys []*ds.Key, metas ds.MultiMetaGetter) []string {
 	ret := []string(nil)
 	for i, key := range keys {
 		mg := metas.GetSingle(i)
 		if !ds.GetMetaDefault(mg, CacheEnableMeta, true).(bool) {
 			continue
 		}
-		shards := s.numShards(key)
-		if shards == 0 {
+		if !s.enabled(key) {
 			continue
-		}
-		shard := 0
-		if shards > 1 {
-			shard = rnd.Intn(shards)
 		}
 		if ret == nil {
 			ret = make([]string, len(keys))
 		}
-		ret[i] = makeMemcacheKey(shard, key)
-	}
-	return ret
-}
-
-func (s *supportContext) mkAllKeys(keys []*ds.Key) []string {
-	size := 0
-	nums := make([]int, len(keys))
-	for i, key := range keys {
-		if !key.IsIncomplete() {
-			shards := s.numShards(key)
-			nums[i] = shards
-			size += shards
-		}
-	}
-	if size == 0 {
-		return nil
-	}
-	ret := make([]string, 0, size)
-	for i, key := range keys {
-		if !key.IsIncomplete() {
-			keySuffix := hashKey(key)
-			for shard := 0; shard < nums[i]; shard++ {
-				ret = append(ret, fmt.Sprintf(KeyFormat, shard, keySuffix))
-			}
-		}
+		ret[i] = makeMemcacheKey(key)
 	}
 	return ret
 }
 
 func (s *supportContext) mutation(keys []*ds.Key, f func() error) error {
-	itemKeys := s.mkAllKeys(keys)
+	itemKeys := s.mkKeys(keys, nil)
 	if len(itemKeys) == 0 {
 		return f()
 	}
@@ -132,8 +96,8 @@ func generateNonce(rnd mathrand.Rand) []byte {
 }
 
 // makeMemcacheKey generates a memcache key for the given datastore Key.
-func makeMemcacheKey(shard int, k *ds.Key) string {
-	return fmt.Sprintf(KeyFormat, shard, hashKey(k))
+func makeMemcacheKey(k *ds.Key) string {
+	return fmt.Sprintf(KeyFormat, hashKey(k))
 }
 
 // hashKey generates just the hashed portion of the memcache key.

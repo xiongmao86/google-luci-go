@@ -28,11 +28,10 @@
 // Memcache contains cache entries for single datastore entities. The memcache
 // key looks like
 //
-//	"gae:" | vers | ":" | shard | ":" | Base64_std_nopad(SHA1(datastore.Key))
+//	"gae:" | vers | ":" | Base64_std_nopad(SHA1(datastore.Key))
 //
 // Where:
 //   - vers is an ascii-hex-encoded number (currently 1).
-//   - shard is a zero-based ascii-hex-encoded number (depends on shardsForKey).
 //   - SHA1 has been chosen as unlikely (p == 1e-18) to collide, given dedicated
 //     memcache sizes of up to 170 Exabytes (assuming an average entry size of
 //     100KB including the memcache key). This is clearly overkill, but MD5
@@ -115,17 +114,10 @@
 //     persistence to use when this item is cached. 0 is infinite. If omitted,
 //     defaults to CacheDuration.
 //
-// In addition, the application may set a function shardsForKey(key) which
-// returns the number of shards to use for a given datastore key. This function
-// is set with the invocation of AddShardFunctions.
-//
-// Shards have the effect that all write (Put/Delete) operations clear all
-// memcache entries for the given datastore entry, and all reads read (and
-// possibly populate) one of the memcache entries. So if an entity has 4 shards,
-// a datastore Get for it will pull from one of the 4 possible memcache keys
-// at random. This is good for heavily-read, but infrequently updated, entities.
-// The purpose of sharding is to alleviate hot memcache keys, as recommended by
-// https://cloud.google.com/appengine/articles/best-practices-for-app-engine-memcache#distribute-load .
+// In addition, the application may set a set of functions Enabled(key) which
+// allows global enablement or exclusion of all cache activity for keys of a
+// certain kind (even when doing a Get into a PropertyMap without the
+// `$dscache.enable` metadata).
 //
 // # Caveats
 //
@@ -177,4 +169,17 @@
 // the lifetime of cached datastore entries. This would cause dscache items
 // created around the time of a flush to expire quickly (instead of never),
 // bounding the period of time when poisoned data may reside in the cache.
+//
+// NOTE: It used to be the case that this package supported 'shards' where read
+// operations would randomly select between one of multiple key shards, and write
+// operations would clear all of the key shards. However, we removed this
+// functionality because of correctness concerns for memcache implementations
+// (specifically, multiple shards still needed to coordinate around one 'main'
+// key for locking correctness... at which point this 'main' key would become
+// the hotspot that shards nominally was solving!). At the same time, the other
+// implementation (using Redis) would not clearly benefit from this setup; in
+// Redis the recommended way to alleviate this sort of issue would be to use
+// Read-only Replicas of the Redis datastore (meaning that application level
+// sharding like this wouldn't help; in fact write amplification would make
+// a sharded key behave worse than a single key).
 package dscache
