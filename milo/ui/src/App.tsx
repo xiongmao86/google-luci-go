@@ -16,6 +16,7 @@
 // lit-css-loader. This doesn't work for React, so we need to tell webpack the
 // exact loaders to use.
 import '!!style-loader!css-loader?modules=global!./styles/common_style.css';
+import '!!style-loader!css-loader?modules=global!./styles/color_classes.css';
 import { destroy } from 'mobx-state-tree';
 import { useEffect, useState } from 'react';
 import { Route, Routes } from 'react-router-dom';
