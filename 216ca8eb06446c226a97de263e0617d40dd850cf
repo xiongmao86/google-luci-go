@@ -242,6 +242,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d2c2003_c04312ac",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T02:45:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0faf2882_9def58c2",
+      "revId": "216ca8eb06446c226a97de263e0617d40dd850cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84ecf0d5_4eee7c01",
