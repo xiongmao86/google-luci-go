@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f9a94fe_ca3b299e",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-02-23T00:08:57Z",
+      "side": 1,
+      "message": "maybe consts ? since you use them in the err message aswell.",
+      "range": {
+        "startLine": 244,
+        "startChar": 26,
+        "endLine": 244,
+        "endChar": 70
+      },
+      "revId": "58d625de00d742fd5aed2df2b73d11853dd9beff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
