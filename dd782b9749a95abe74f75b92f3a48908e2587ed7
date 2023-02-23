@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "180e9250_1e3217a8",
+        "filename": "analysis/internal/bugs/updater/updater_buganizer_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-23T03:45:46Z",
+      "side": 0,
+      "message": "I needed to remove that test as the S2A library connection would always fail",
+      "revId": "dd782b9749a95abe74f75b92f3a48908e2587ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
