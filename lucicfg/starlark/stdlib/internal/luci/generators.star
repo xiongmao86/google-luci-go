@@ -325,7 +325,9 @@ def gen_buildbucket_cfg(ctx):
     shadow_bucket_constraints = _buildbucket_shadow_bucket_constraints(buckets)
     for bucket in buckets:
         swarming = _buildbucket_builders(bucket)
-        dynamic_builder_template = {} if bucket.props.dynamic else None
+        if swarming == None:
+            print("swarming is generated: %r bucket: %s" % (swarming == None, bucket.props.name))
+        dynamic_builder_template = buildbucket_pb.Bucket.DynamicBuilderTemplate() if bucket.props.dynamic else None
         if dynamic_builder_template != None and swarming != None:
             error("dynamic bucket \"%s\" must not have pre-defined builders" % bucket.props.name, trace = bucket.trace)
 
@@ -348,6 +350,7 @@ def gen_buildbucket_cfg(ctx):
             dynamic_builder_template = dynamic_builder_template,
         ))
 
+<<<<<<< HEAD
     if shadow_bucket_constraints:
         _gen_shadow_service_account_bindings(
             ctx.output[output_path(realms_cfg(get_project()))],
@@ -365,6 +368,10 @@ def gen_buildbucket_cfg(ctx):
         cfg.common_config = buildbucket_pb.BuildbucketCfg.CommonConfig(
             builds_notification_topics = topics,
         )
+=======
+    for b in cfg.buckets:
+        print("aftergeneration: %r %r %r %r %r bucket: %s" % (b.constraints == None, b.swarming == None, b.swarming == buildbucket_pb.Swarming(), b.dynamic_builder_template == None, b.dynamic_builder_template == buildbucket_pb.Bucket.DynamicBuilderTemplate(), b.name))
+>>>>>>> a06d1c00ef0d1e1e2e384c71c1db956fc994fa2d
 
 def _buildbucket_check_connections():
     """Ensures all luci.bucket_constraints(...) are connected to one and only one luci.bucket(...)."""
