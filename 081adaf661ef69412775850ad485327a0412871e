@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f1136f7_b6de8b23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-23T21:05:22Z",
+      "side": 1,
+      "message": "lgtm with a question!",
+      "revId": "081adaf661ef69412775850ad485327a0412871e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69519a38_b40bec93",
+        "filename": "buildbucket/appengine/rpc/register_build_task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-23T21:05:22Z",
+      "side": 1,
+      "message": "how does this get used?",
+      "revId": "081adaf661ef69412775850ad485327a0412871e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
