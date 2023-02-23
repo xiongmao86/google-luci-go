@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57f67767_d2fba7bb",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-23T23:40:15Z",
+      "side": 1,
+      "message": "got it.",
+      "parentUuid": "e2d8cde0_1be140bc",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 28
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bc96597_c78c99f8",
@@ -166,6 +190,30 @@
       "side": 1,
       "message": "This one lets e.g. `self:someMethod` work from within another method.\n\nlua is dumb 😞",
       "parentUuid": "3bc96597_c78c99f8",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 23
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "967f74a4_fe007d69",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-23T23:40:15Z",
+      "side": 1,
+      "message": "hm....so, L65 and L66 are to transform a table, entry, to be an instance of Account, so that Account member functions can be called over entry. 😊",
+      "parentUuid": "88157f70_1dc42850",
       "range": {
         "startLine": 63,
         "startChar": 4,
@@ -354,6 +402,30 @@
       "side": 1,
       "message": "This is specifically a policy with 0 interval and a positive `units` -\u003e Any positive amount of units with \"0\" interval means that they will always bring the balance to the policy limit \u0027immediately\u0027.\n\nI think this clause is actually from a previous iteration though, when we didn\u0027t do applyRefill uniformly when loading the Account, and after applying a new Policy.\n\nI\u0027ve cleaned this section up a bit and removed the tests which were exercising this, with the rationale why (that is: applyRefill and applyOp will always leave balance in the \u0027infinite\u0027 state, so we don\u0027t need to have this \u0027what if\u0027 case)",
       "parentUuid": "59f927b6_be80993b",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 40
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabdbf37_266e9adc",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-23T23:40:15Z",
+      "side": 1,
+      "message": "ah, ~\u003d is !\u003d, not equivalent. I misread the lua code.",
+      "parentUuid": "d56596f7_23ed39bb",
       "range": {
         "startLine": 148,
         "startChar": 6,
@@ -636,6 +708,30 @@
       "side": 1,
       "message": "ret.balances is a \u0027list\u0027\n\nI hate lua 😞",
       "parentUuid": "1b85569c_aaeeead2",
+      "range": {
+        "startLine": 343,
+        "startChar": 19,
+        "endLine": 343,
+        "endChar": 20
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc6f6fa0_b8a72fbc",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-23T23:40:15Z",
+      "side": 1,
+      "message": "😞\n\nMaybe, it\u0027d be helpful to leave a comment for future engineers who may read this code.\n\nAt L328,\n```\n-- Note that\n-- * ret.errors is a map, which uses 0-based index, whereas\n-- * ret.balances is a list, which uses 1-based index.\n```",
+      "parentUuid": "3fa57d89_28468b67",
       "range": {
         "startLine": 343,
         "startChar": 19,

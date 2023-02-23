@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8dec359_a08b5fb8",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-23T23:40:15Z",
+      "side": 1,
+      "message": "shorter;\n\n```\n-- An infinite policy is one with zero `interval`.\n--\n-- Raises an error if the policy is infinite, but the `units` is not positive.\n-- ....\n```\n\n(I would not include units \u003c\u003d 0 in the definition of an infinite policy, as it\u0027s an error condition)",
+      "range": {
+        "startLine": 101,
+        "startChar": 29,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "df827bbecd5c793f3dd832fc972a8b3c4386cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b294c2f_7c881741",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 11
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-23T23:40:15Z",
+      "side": 1,
+      "message": "I\u0027d move these to either of the locations.\n(1) L140, if the validity of these options should be checked only if the ops were applicable\n(2) L129, if setting these options together is prohibited, by the definition, regardless of the policy config and delta value.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 7
+      },
+      "revId": "df827bbecd5c793f3dd832fc972a8b3c4386cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70b3c069_0a9465bc",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 11
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-23T23:40:15Z",
+      "side": 1,
+      "message": "Is it necessary to set new with false here? L302 ensures that the policy is provided and L315 sets the balance with the policy default.\n\napplyOp() would be happy with a new entry and an op with RELATIVE_TO_CURRENT_BALANCE, if policy is given.\n\nBy removing L314, the meaning of a new entry can remain as ones that don\u0027t exist in Redis. I\u0027m not sure if `new` is an internal property that is only used within account.lua, but if it\u0027s not a big deal to remove L314, then I\u0027d consider removing it to keep the meaning of new.",
+      "range": {
+        "startLine": 312,
+        "startChar": 6,
+        "endLine": 314,
+        "endChar": 22
+      },
+      "revId": "df827bbecd5c793f3dd832fc972a8b3c4386cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
