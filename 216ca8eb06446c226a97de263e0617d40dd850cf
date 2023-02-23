@@ -1,0 +1,262 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f0f7092_9ae309eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T02:44:57Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "216ca8eb06446c226a97de263e0617d40dd850cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2320e6f_ce512be2",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T02:44:57Z",
+      "side": 1,
+      "message": "nit: Queries is the plural form of Query",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 21
+      },
+      "revId": "216ca8eb06446c226a97de263e0617d40dd850cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93995214_4eed4931",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T02:44:57Z",
+      "side": 1,
+      "message": "nit: the query would be more slightly readable if we start the first line on a new line and indent the query inside the WITH relative to the outer query. Consider extracting the whole query out into a constant, so we don\u0027t have to deal with the three levels of indentation caused by the map initialisation.",
+      "range": {
+        "startLine": 36,
+        "startChar": 14,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "216ca8eb06446c226a97de263e0617d40dd850cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d760f2_500b0cb9",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T02:44:57Z",
+      "side": 1,
+      "message": "small nit: it would be better to capitalise all keywords consistently (e.g. \u0027AS\u0027) 😊",
+      "range": {
+        "startLine": 36,
+        "startChar": 26,
+        "endLine": 36,
+        "endChar": 28
+      },
+      "revId": "216ca8eb06446c226a97de263e0617d40dd850cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e6acba_df0c5a2f",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T02:44:57Z",
+      "side": 1,
+      "message": "In the other query I used \u0027cfr\u0027 for clustered failure row, but in this case another name would be better. E.g. \u0027rh\u0027.",
+      "range": {
+        "startLine": 39,
+        "startChar": 54,
+        "endLine": 39,
+        "endChar": 58
+      },
+      "revId": "216ca8eb06446c226a97de263e0617d40dd850cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94a9c491_ba6d1ee0",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T02:44:57Z",
+      "side": 1,
+      "message": "directly injecting strings into SQL like this always makes me a bit nervous about SQL Injection attacks. I guess we can\u0027t do parameterised queries in views, but I would suggest either:\n- Using the regex we have for valid LUCI project names and applying it against the input. If it does not match, panic (instead of allowing a possible SQL injection).\n- Clearly commenting that the luciProject input must be sanitised by the caller.\n\nWhat you are doing is safe (for now anyway), but from the perspective of someone auditing the codebase it is always preferable if there are clearly no bugs rather than no clear bugs. Validating the input with the regex is probably the clearest in this case. This ensures that even if the calling code is modified later, it should remain safe.",
+      "range": {
+        "startLine": 55,
+        "startChar": 24,
+        "endLine": 55,
+        "endChar": 35
+      },
+      "revId": "216ca8eb06446c226a97de263e0617d40dd850cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "075a174a_21f44bb1",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T02:44:57Z",
+      "side": 1,
+      "message": "optional: I\u0027m not a fan of prepending \"failed to\" to every error annotation. \n\nI am going to leave it as a personal choice, but the reasons why I don\u0027t like it:\n- The resultant string is something like \"failed to X: failed to Y: failed to Z\". The \"failed to\" just adds visual noise, when it is already clear from the fact an error is being output that something went wrong.\n- Errors from go code are often displayed on UIs with a limited screen width, and the added space taken up by the repeated \"failed to\"s may push the meaningful part of the error out.\n\nIn this case, the alternative annotation would be something like \"creating bq client\".",
+      "range": {
+        "startLine": 64,
+        "startChar": 31,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "216ca8eb06446c226a97de263e0617d40dd850cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "050cb86b_bbfb4e57",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T02:44:57Z",
+      "side": 1,
+      "message": "LUCI should be capitalised, here and elsewhere",
+      "range": {
+        "startLine": 91,
+        "startChar": 45,
+        "endLine": 91,
+        "endChar": 49
+      },
+      "revId": "216ca8eb06446c226a97de263e0617d40dd850cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af7eaffd_b469aec6",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T02:44:57Z",
+      "side": 1,
+      "message": "nit: createViewsForLUCIDataset ?",
+      "range": {
+        "startLine": 102,
+        "startChar": 3,
+        "endLine": 102,
+        "endChar": 24
+      },
+      "revId": "216ca8eb06446c226a97de263e0617d40dd850cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa1fd4a_999017ac",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T02:44:57Z",
+      "side": 1,
+      "message": "nit: LUCI is an initialism (Layered Universal Continuous Integration), please use \u0027LUCI\u0027 not \u0027Luci\u0027.\ngo/go-style/decisions#initialisms.",
+      "range": {
+        "startLine": 103,
+        "startChar": 19,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "216ca8eb06446c226a97de263e0617d40dd850cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0faf2882_9def58c2",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T02:44:57Z",
+      "side": 1,
+      "message": "Please add vadimsh@ to review this.",
+      "revId": "216ca8eb06446c226a97de263e0617d40dd850cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84ecf0d5_4eee7c01",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T02:44:57Z",
+      "side": 1,
+      "message": "In ensureBQTableFields, when we call t.Update, we do so in a retry loop, handling errors like  apiErr.Code \u003d\u003d http.StatusConflict if we encounter an update race.\nWe also do logging if we do an update.\n\nWe should probably do the same here.",
+      "revId": "216ca8eb06446c226a97de263e0617d40dd850cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
