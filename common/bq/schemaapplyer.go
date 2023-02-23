@@ -120,7 +120,7 @@ func (s *SchemaApplyer) EnsureTable(ctx context.Context, t Table, spec *bigquery
 //
 // Existing fields will not be deleted.
 func EnsureTable(ctx context.Context, t Table, spec *bigquery.TableMetadata) error {
-	_, err := t.Metadata(ctx)
+	md, err := t.Metadata(ctx)
 	apiErr, ok := err.(*googleapi.Error)
 	switch {
 	case ok && apiErr.Code == http.StatusNotFound:
@@ -138,8 +138,14 @@ func EnsureTable(ctx context.Context, t Table, spec *bigquery.TableMetadata) err
 
 	// Table exists and is accessible.
 	// Ensure its schema is up to date.
-	if err = ensureBQTableFields(ctx, t, spec.Schema); err != nil {
-		return errors.Annotate(err, "ensure bq table fields").Err()
+	if md.Type == bigquery.ViewTable {
+		if err = ensureBQTableViewQuery(ctx, t, spec.ViewQuery, md); err != nil {
+			return errors.Annotate(err, "ensure bq table view query").Err()
+		}
+	} else {
+		if err = ensureBQTableFields(ctx, t, spec.Schema); err != nil {
+			return errors.Annotate(err, "ensure bq table fields").Err()
+		}
 	}
 	return nil
 }
@@ -160,6 +166,16 @@ func createBQTable(ctx context.Context, t Table, spec *bigquery.TableMetadata) e
 		logging.Infof(ctx, "Created BigQuery table %s", t.FullyQualifiedName())
 		return nil
 	}
+}
+
+func ensureBQTableViewQuery(ctx context.Context, t Table, viewQuery string, md *bigquery.TableMetadata) error {
+	if viewQuery == md.ViewQuery {
+		return nil
+	}
+	if _, err := t.Update(ctx, bigquery.TableMetadataToUpdate{ViewQuery: viewQuery}, md.ETag); err != nil {
+		return err
+	}
+	return nil
 }
 
 // ensureBQTableFields adds missing fields to t.
