@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b2870a_8e217b86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T04:29:34Z",
+      "side": 1,
+      "message": "Sorry, I should have checked this bit as well before I re-approved.",
+      "revId": "74c3eefd514e1c433a6d7a30c9b993a6a1bebebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bd07f9b_657fd45f",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T04:29:34Z",
+      "side": 1,
+      "message": "I think you need to re-retrieve the Metadata here because of the Etag check below.",
+      "revId": "74c3eefd514e1c433a6d7a30c9b993a6a1bebebe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
