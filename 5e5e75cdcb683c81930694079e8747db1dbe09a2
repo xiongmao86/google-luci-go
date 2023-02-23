@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00bcf291_e49fba5d",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-23T04:18:00Z",
+      "side": 1,
+      "message": "small nit (for next time): I usually like to indent the columns in a select clause.\n\nE.g. \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/analysis/clusters.go;l\u003d401?q\u003dSELECT%20%20lang:go",
+      "revId": "5e5e75cdcb683c81930694079e8747db1dbe09a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
