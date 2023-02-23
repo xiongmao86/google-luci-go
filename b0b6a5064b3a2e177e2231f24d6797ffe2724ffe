@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d05ff8_43e53e81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-23T15:58:02Z",
+      "side": 1,
+      "message": "PTAL. Small cipd pRPC call change. I tested this using prpc cli using\n\n```\necho \u0027{\"prefix\": \"infra/tools/luci/bbagent\", \"version\": \"latest\"}\u0027 | prpc call chrome-infra-packages.appspot.com cipd.Repository.DescribeBootstrapBundle\n```\n\nwhich returned the expected result.",
+      "revId": "b0b6a5064b3a2e177e2231f24d6797ffe2724ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
