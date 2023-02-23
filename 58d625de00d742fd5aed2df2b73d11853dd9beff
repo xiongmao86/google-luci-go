@@ -22,6 +22,29 @@
       },
       "revId": "58d625de00d742fd5aed2df2b73d11853dd9beff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8544fc98_6faa4c61",
+        "filename": "auth_service/internal/configs/validation/service.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-02-23T00:18:10Z",
+      "side": 1,
+      "message": "do we normally panic in a situation like this ? or just return err ?",
+      "range": {
+        "startLine": 371,
+        "startChar": 3,
+        "endLine": 371,
+        "endChar": 8
+      },
+      "revId": "58d625de00d742fd5aed2df2b73d11853dd9beff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
