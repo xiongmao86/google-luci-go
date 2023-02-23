@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "802807c5_18e533f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-23T20:36:57Z",
+      "side": 1,
+      "message": "PTAL. This fixes the issue where the cached value was being set, but wasn\u0027t able to retrieve it due to a mismatch in types.",
+      "revId": "7f6d6c29229bcc61da9cc5088dc8c58b15c61156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
