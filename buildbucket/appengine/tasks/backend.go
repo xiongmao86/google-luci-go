@@ -68,8 +68,8 @@ type cipdPackageDetails struct {
 	Hash string `json:"hash,omitempty"`
 }
 
-var cipdDescribeBootstrapBundleCache = layered.Cache{
-	ProcessLRUCache: caching.RegisterLRUCache(1000),
+var cipdDescribeBootstrapBundleCache = layered.RegisterCache(layered.Parameters{
+	ProcessCacheCapacity:  1000,
 	GlobalNamespace: "cipd-describeBootstrapBundle-v1",
 	Marshal:         json.Marshal,
 	Unmarshal: func(blob []byte) (any, error) {
@@ -77,7 +77,7 @@ var cipdDescribeBootstrapBundleCache = layered.Cache{
 		err := json.Unmarshal(blob, &res)
 		return res, err
 	},
-}
+})
 
 type MockTaskBackendClientKey struct{}
 
