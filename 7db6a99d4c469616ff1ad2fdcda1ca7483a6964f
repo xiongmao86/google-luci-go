@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "7db6a99d4c469616ff1ad2fdcda1ca7483a6964f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "810df539_74285f69",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1532,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-24T00:00:45Z",
+      "side": 1,
+      "message": "`scheduleBuilds` func may return some appstatus error (i.e at L1299, it returns badStatus err). To better propagate the correct code, I\u0027d suggest we do something like this \n```\nif _, isAppStatusErr :\u003d appstatus.Get(err); isAppStatusErr {\n\treturn err\n} else {\n\treturn appstatus.Errorf(codes.Internal, \"error in schedule batch: %s\", err)\n}\n```",
+      "range": {
+        "startLine": 1532,
+        "startChar": 4,
+        "endLine": 1532,
+        "endChar": 79
+      },
+      "revId": "7db6a99d4c469616ff1ad2fdcda1ca7483a6964f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
