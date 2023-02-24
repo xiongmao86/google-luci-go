@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "225cec59_a3cc3443",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-24T01:01:33Z",
+      "side": 1,
+      "message": "No. because the migration is broken down to 4 stages.\n\n1. LUCI CV handle the completion of the new ResetTrigger op and old CancelTrigger op\n1. The long op executor can accept the request of both ResetTrigger and CancelTrigger long op and act on them.\n1. Instead of enqueueing a CancelTrigger longop, enqueue the new ResetTrigger longop\n1. Cleanup everything regarding CancelTrigger longop\n\nWhat you point out is part of stage 3 so it should be in the grand children CL of this CL 😊",
+      "parentUuid": "d2b4ae1f_95d71175",
+      "range": {
+        "startLine": 236,
+        "startChar": 21,
+        "endLine": 236,
+        "endChar": 67
+      },
+      "revId": "ba191dae4f10495bf983ba4fd3e58d18b6b67911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6eda7244_df00dd03",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-02-23T19:30:20Z",
       "side": 1,
       "message": "This will work, if we assume that onCompletedResetTriggers() and longops/reset_triggers.go:Do() are performed within one session. However, I\u0027d still add CancelTriggers types, just to be safe. There will be a cleanup stage to remove all the deprecated field and enums, anyways.\n\n\n```\ncase *eventpb.LongOpCompleted_CancelTriggers_Result_SuccessInfo, *eventpb.LongOpCompleted_ResetTriggers_Result_SuccessInfo:\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 18,
+        "endLine": 61,
+        "endChar": 66
+      },
+      "revId": "ba191dae4f10495bf983ba4fd3e58d18b6b67911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a67eb44_a61e3052",
+        "filename": "cv/internal/run/impl/handler/triggers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-24T01:01:33Z",
+      "side": 1,
+      "message": "I don\u0027t think I\u0027m following this comment. The old type of CancelTriggers types are handled from L70-L80. I think the proposed code is saying it\u0027s possible the [new message](https://chromium.googlesource.com/infra/luci/luci-go/+/b0e80e31ca6ab81568943ca7544f7f91118d151f/cv/internal/run/eventpb/longop.proto#52) would carry a field with type in old message. I don\u0027t think that\u0027s even possible and the compiler won\u0027t be able to compile at all.",
+      "parentUuid": "6eda7244_df00dd03",
       "range": {
         "startLine": 61,
         "startChar": 18,
