@@ -200,6 +200,23 @@ export class ResultEntryElement extends MobxLitElement {
     `;
   }
 
+  private renderLogLinkArtifacts() {
+    if (this.testhausLogArtifact || this.stainlessLogArtifact) {
+      return html`
+        <div class="summary-log-link">
+          View logs in:
+          ${this.testhausLogArtifact &&
+          html`<milo-link-artifact .artifact=${this.testhausLogArtifact} .label=${'Testhaus'}></milo-link-artifact>`}
+          ${this.testhausLogArtifact && this.stainlessLogArtifact && ','}
+          ${this.stainlessLogArtifact &&
+          html`<milo-link-artifact .artifact=${this.stainlessLogArtifact} .label=${'Stainless'}></milo-link-artifact>`}
+        </div>
+      `;
+    }
+
+    return null;
+  }
+
   private renderSummaryHtml() {
     if (!this.testResult.summaryHtml) {
       return html``;
@@ -217,18 +234,7 @@ export class ResultEntryElement extends MobxLitElement {
               ${unsafeHTML(this.testResult.summaryHtml)}
             </milo-artifact-provider>
           </div>
-          ${this.testhausLogArtifact &&
-          html`
-            <div class="summary-log-link">
-              <milo-link-artifact .artifact=${this.testhausLogArtifact}></milo-link-artifact>
-            </div>
-          `}
-          ${this.stainlessLogArtifact &&
-          html`
-            <div class="summary-log-link">
-              <milo-link-artifact .artifact=${this.stainlessLogArtifact}></milo-link-artifact>
-            </div>
-          `}
+          ${this.renderLogLinkArtifacts()}
         </div>
       </milo-expandable-entry>
     `;
