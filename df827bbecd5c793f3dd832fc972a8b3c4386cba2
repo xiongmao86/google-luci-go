@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b59a7a0a_187fb062",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 11
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-24T00:19:12Z",
+      "side": 1,
+      "message": "this still looks undefined, is there a test for it?",
+      "range": {
+        "startLine": 131,
+        "startChar": 19,
+        "endLine": 131,
+        "endChar": 25
+      },
+      "revId": "df827bbecd5c793f3dd832fc972a8b3c4386cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b294c2f_7c881741",
         "filename": "server/quota/internal/lua/account.lua",
         "patchSetId": 11
@@ -65,6 +88,29 @@
         "startChar": 6,
         "endLine": 314,
         "endChar": 22
+      },
+      "revId": "df827bbecd5c793f3dd832fc972a8b3c4386cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19ff9100_72b92f4f",
+        "filename": "server/quota/internal/lua/policy.lua",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-24T00:19:12Z",
+      "side": 1,
+      "message": "what puts policies there? Will the client populate this entry and retry if it sees UNKNOWN_POLICY error? Also curios why a single hash and not a bunch of different entries.",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 32
       },
       "revId": "df827bbecd5c793f3dd832fc972a8b3c4386cba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

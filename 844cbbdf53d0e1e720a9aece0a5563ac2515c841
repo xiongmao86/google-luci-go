@@ -744,6 +744,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e82764a_8a011bc4",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-24T00:19:12Z",
+      "side": 1,
+      "message": "🤦",
+      "parentUuid": "fc6f6fa0_b8a72fbc",
+      "range": {
+        "startLine": 343,
+        "startChar": 19,
+        "endLine": 343,
+        "endChar": 20
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61105543_f77b34fc",
         "filename": "server/quota/internal/lua/account.lua",
         "patchSetId": 9
@@ -779,6 +803,30 @@
       "side": 1,
       "message": "No: if any errors occur, caching is skipped entirely. This allows a request ID to be reused for the same delta operation (e.g. \"add 10 to account A\"). The server can retry this delta operation, and as soon as it succeeds, the success state is cached.",
       "parentUuid": "61105543_f77b34fc",
+      "range": {
+        "startLine": 346,
+        "startChar": 5,
+        "endLine": 346,
+        "endChar": 10
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb7cd92d_92dd2042",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-24T00:19:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "69cfe49d_bbafb377",
       "range": {
         "startLine": 346,
         "startChar": 5,
