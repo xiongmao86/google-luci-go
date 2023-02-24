@@ -16,6 +16,24 @@
       "message": "The documentation says the task will execute post action**s**. However, here, only a single post action is available. So if multiple post actions will be taken, are CV supposed to enqueue len(actions) of long ops or CV just enqueue one long op that executes all actions?",
       "revId": "a7ebb27ab1889d9016eba8550ceeef24eaae209a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e24e4518_b7ccd797",
+        "filename": "cv/internal/run/postaction/tasks.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-24T01:15:57Z",
+      "side": 1,
+      "message": "\u003e\u003e CV supposed to enqueue len(actions) of long ops or CV just enqueue one long op that executes all actions?\n\nYes, that\u0027s what I claimed in the description of https://crrev.com/c/4279601.",
+      "parentUuid": "1d211743_7a22c3e6",
+      "revId": "a7ebb27ab1889d9016eba8550ceeef24eaae209a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
