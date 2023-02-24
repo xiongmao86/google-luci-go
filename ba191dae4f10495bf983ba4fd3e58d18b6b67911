@@ -110,6 +110,30 @@
       },
       "revId": "ba191dae4f10495bf983ba4fd3e58d18b6b67911",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24fcb8eb_5f2ad856",
+        "filename": "cv/internal/run/impl/handler/triggers.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-24T01:05:32Z",
+      "side": 1,
+      "message": "ah, I missed that part. nvm 😂",
+      "parentUuid": "7a67eb44_a61e3052",
+      "range": {
+        "startLine": 61,
+        "startChar": 18,
+        "endLine": 61,
+        "endChar": 66
+      },
+      "revId": "ba191dae4f10495bf983ba4fd3e58d18b6b67911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
