@@ -52,6 +52,24 @@
       "parentUuid": "e24e4518_b7ccd797",
       "revId": "a7ebb27ab1889d9016eba8550ceeef24eaae209a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04fb4822_84d27495",
+        "filename": "cv/internal/run/postaction/tasks.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-24T19:43:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77b00033_9d119560",
+      "revId": "a7ebb27ab1889d9016eba8550ceeef24eaae209a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
