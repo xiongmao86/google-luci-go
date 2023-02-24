@@ -16,6 +16,29 @@
       "message": "Screenshots:\n- no logs: https://screenshot.googleplex.com/7qA6zb6nUApyLx7\n- single log: https://screenshot.googleplex.com/BM6QrKaK95Gn4UA\n- both logs: https://screenshot.googleplex.com/AMAML2PF9iiPErN",
       "revId": "2c9f15b5a2fbb932c8a7bbe686289eef0110233c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0907b4f6_42baf893",
+        "filename": "milo/ui/src/components/result_entry/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-02-24T01:04:34Z",
+      "side": 1,
+      "message": "super nit: there seems to be a space in front of this comma in the screenshot which ideally shouldn\u0027t be there.  perhaps it is in the milo-link-artifact component margin/padding?\n\nNot essential to fix if you can\u0027t find where it is coming from quickly.",
+      "range": {
+        "startLine": 210,
+        "startChar": 70,
+        "endLine": 210,
+        "endChar": 71
+      },
+      "revId": "2c9f15b5a2fbb932c8a7bbe686289eef0110233c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
