@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "589c67f7_d62bbbb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-24T21:19:45Z",
+      "side": 1,
+      "message": "Finishing the rest of the owl started in the previous CL...",
+      "revId": "adf491033893db3a7cd480bb31852d4c70e2e880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a88cbf0_d783db69",
+        "filename": "common/data/caching/lru/lru.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-24T21:19:45Z",
+      "side": 1,
+      "message": "This is the real change #1.",
+      "range": {
+        "startLine": 69,
+        "startChar": 10,
+        "endLine": 69,
+        "endChar": 32
+      },
+      "revId": "adf491033893db3a7cd480bb31852d4c70e2e880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dba1f2c_70fa369a",
+        "filename": "server/caching/layered/layered.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-24T21:19:45Z",
+      "side": 1,
+      "message": "this is the real change #2",
+      "range": {
+        "startLine": 58,
+        "startChar": 15,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "adf491033893db3a7cd480bb31852d4c70e2e880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "712ecdc0_d76f512f",
+        "filename": "server/caching/process.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-24T21:19:45Z",
+      "side": 1,
+      "message": "This is the real change #3, perhaps the most interesting one (since I had to use `any` internally to add type safety publicly, paradox).",
+      "range": {
+        "startLine": 71,
+        "startChar": 14,
+        "endLine": 71,
+        "endChar": 35
+      },
+      "revId": "adf491033893db3a7cd480bb31852d4c70e2e880",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
