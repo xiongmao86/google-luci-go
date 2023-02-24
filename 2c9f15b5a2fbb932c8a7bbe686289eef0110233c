@@ -39,6 +39,30 @@
       },
       "revId": "2c9f15b5a2fbb932c8a7bbe686289eef0110233c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffff7d41_3f1bba11",
+        "filename": "milo/ui/src/components/result_entry/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-02-24T02:47:47Z",
+      "side": 1,
+      "message": "I believe this was due to the linebreaks around the link artifacts. I\u0027ve compacted this into one line instead. Screenshot: https://screenshot.googleplex.com/6NGmsDYsvedkZ9m",
+      "parentUuid": "0907b4f6_42baf893",
+      "range": {
+        "startLine": 210,
+        "startChar": 70,
+        "endLine": 210,
+        "endChar": 71
+      },
+      "revId": "2c9f15b5a2fbb932c8a7bbe686289eef0110233c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
