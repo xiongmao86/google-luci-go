@@ -23,7 +23,7 @@ import "go.chromium.org/luci/cv/api/config/v2/config.proto";
 // ExecutePostActionPayload is the payload of a long-op task that executes
 // a given post action.
 message ExecutePostActionPayload {
-  cv.config.ConfigGroup.PostAction post_action = 1;
+  cv.config.ConfigGroup.PostAction action = 1;
 }
 
 message ExecutePostActionResult {}
