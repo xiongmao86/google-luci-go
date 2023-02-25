@@ -90,6 +90,9 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status)
 			}
 		},
 		func(ctx context.Context) error {
+			return enqueuePostActionTask(ctx, rs)
+		},
+		func(ctx context.Context) error {
 			// If this Run is successfully ended (i.e. saved successfully to
 			// Datastore), the EVersion will be increased by 1 based on how
 			// eventbox works. If this eventbox behavior is changed in the future,

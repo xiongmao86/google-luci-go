@@ -16,11 +16,18 @@ package handler
 
 import (
 	"context"
+	"time"
 
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
+	"go.chromium.org/luci/cv/internal/run/postaction"
+	"google.golang.org/protobuf/types/known/timestamppb"
 )
+
+const maxPostActionExecutionDuration = 8 * time.Minute
 
 func (impl *Impl) onCompletedPostAction(ctx context.Context, rs *state.RunState, op *run.OngoingLongOps_Op, opCompleted *eventpb.LongOpCompleted) (*Result, error) {
 	opID := opCompleted.GetOperationId()
@@ -28,4 +35,48 @@ func (impl *Impl) onCompletedPostAction(ctx context.Context, rs *state.RunState,
 	rs.RemoveCompletedLongOp(opID)
 	// TODO(ddoman): handle errors
 	return &Result{State: rs}, nil
+}
+
+// enqueuePostActionTask enqueus long-ops for the PostActions, of which
+// triggering conditions are met.
+//
+// The payload is made of the project config associated with the Run
+// at the time of this call. Even if a new project config is pushed with new
+// PostAction configs, the changes won't affect the ongoing PostActions.
+//
+// PostActions are executed for ended Runs. New config changes have no impact
+// on ended Runs, and new project configs with PostAction shouldn't affect
+// already ended Runs and their ongoing PostActions, either.
+func enqueuePostActionTask(ctx context.Context, rs *state.RunState) error {
+	cg, err := prjcfg.GetConfigGroup(ctx, rs.ID.LUCIProject(), rs.ConfigGroupID)
+	if err != nil {
+		return err
+	}
+
+	// If the PostActions from the previous Runs were still in progress, they
+	// can race the post actions enqueued by this run. The resolution depends
+	// on the post action.
+	//
+	// If the action is to export the Run records to BQ, each of the Run records
+	// should be exported, and CV should still attempt to execute post actions
+	// for all the patchsets.
+	//
+	// If the action is to vote a label, the postaction handler should check if
+	// the originated patchset is still the latest at the time of the long-op
+	// processing time, and skip the action, if the patchset is no longer the
+	// latest.
+	for _, pacfg := range cg.Content.GetPostActions() {
+		apiSt := run.ToAPIRunStatus(rs.Status)
+		if postaction.IsTriggeringConditionMet(pacfg, string(rs.Mode), apiSt) {
+			rs.EnqueueLongOp(&run.OngoingLongOps_Op{
+				Deadline: timestamppb.New(clock.Now(ctx).UTC().Add(maxTryjobExecutorDuration)),
+				Work: &run.OngoingLongOps_Op_ExecutePostAction{
+					ExecutePostAction: &postaction.ExecutePostActionPayload{
+						Action: pacfg,
+					},
+				},
+			})
+		}
+	}
+	return nil
 }
