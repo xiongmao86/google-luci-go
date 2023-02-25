@@ -49,7 +49,8 @@ const (
 	// was given.
 	OpError_MISSING_ACCOUNT OpError_Status = 4
 	// The Op failed because it used relative_to=DEFAULT or LIMIT, but the Account
-	// had no Policy attached to it.
+	// had no Policy attached to it, or if the Op did not include the
+	// IGNORE_POLICY_BOUNDS option.
 	OpError_POLICY_REQUIRED OpError_Status = 5
 )
 
