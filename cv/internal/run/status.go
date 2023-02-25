@@ -14,9 +14,39 @@
 
 package run
 
+import (
+	"go.chromium.org/luci/common/errors"
+	apipb "go.chromium.org/luci/cv/api/v1"
+)
+
+var (
+	finalStatuses = []Status{Status_SUCCEEDED, Status_CANCELLED, Status_FAILED}
+	runStatusMap  = map[Status]apipb.Run_Status{
+		Status_STATUS_UNSPECIFIED:     apipb.Run_STATUS_UNSPECIFIED,
+		Status_PENDING:                apipb.Run_PENDING,
+		Status_RUNNING:                apipb.Run_RUNNING,
+		Status_WAITING_FOR_SUBMISSION: apipb.Run_WAITING_FOR_SUBMISSION,
+		Status_SUBMITTING:             apipb.Run_SUBMITTING,
+		Status_ENDED_MASK:             apipb.Run_ENDED_MASK,
+		Status_SUCCEEDED:              apipb.Run_SUCCEEDED,
+		Status_FAILED:                 apipb.Run_FAILED,
+		Status_CANCELLED:              apipb.Run_CANCELLED,
+	}
+)
+
 // IsEnded returns true if the given status is final.
 func IsEnded(status Status) bool {
 	return status&Status_ENDED_MASK == Status_ENDED_MASK
 }
 
-var finalStatuses = []Status{Status_SUCCEEDED, Status_CANCELLED, Status_FAILED}
+// ToAPIRunStatus returns the corresponding API Run status enum for a given
+// internal Run status.
+//
+// panic if there is no corresponding status
+func ToAPIRunStatus(status Status) apipb.Run_Status {
+	ret, ok := runStatusMap[status]
+	if !ok {
+		panic(errors.Reason("ToAPIRunStatus: no corresponding API Run status for %s", status))
+	}
+	return ret
+}
