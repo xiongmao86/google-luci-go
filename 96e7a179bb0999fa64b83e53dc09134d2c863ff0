@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4483466a_b142c918",
+        "filename": "cv/internal/cvtesting/e2e/large_cl_stack_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-25T02:59:15Z",
+      "side": 1,
+      "message": "enqueueExecutePostActionTask() calls prjcfg.GetConfigGroup(), which increases # of DS entities to be fetched. Hence, this test panics w/ \"too many entities in a single transaction\", and I had to decrease this by 1.\n\n17 isn\u0027t really large, and I wish that we can refactor this e2e framework such that we can actually test with 100 CLs. 😞",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 14
+      },
+      "revId": "96e7a179bb0999fa64b83e53dc09134d2c863ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
