@@ -624,6 +624,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6993ad3a_8cd20f28",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-25T08:01:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a90c572_46a4c7a9",
+      "range": {
+        "startLine": 330,
+        "startChar": 4,
+        "endLine": 330,
+        "endChar": 47
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e7b1540_7216ebcd",
@@ -661,6 +685,30 @@
       "side": 1,
       "message": "ret.errors is a `map\u003c0-index, error\u003e`",
       "parentUuid": "0e7b1540_7216ebcd",
+      "range": {
+        "startLine": 335,
+        "startChar": 19,
+        "endLine": 335,
+        "endChar": 22
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "080f841e_4a23e979",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-25T08:01:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5980efb_3764e817",
       "range": {
         "startLine": 335,
         "startChar": 19,
@@ -756,6 +804,30 @@
       "side": 1,
       "message": "🤦",
       "parentUuid": "fc6f6fa0_b8a72fbc",
+      "range": {
+        "startLine": 343,
+        "startChar": 19,
+        "endLine": 343,
+        "endChar": 20
+      },
+      "revId": "844cbbdf53d0e1e720a9aece0a5563ac2515c841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a34a7c_b81818d3",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 9
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-25T08:01:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e82764a_8a011bc4",
       "range": {
         "startLine": 343,
         "startChar": 19,

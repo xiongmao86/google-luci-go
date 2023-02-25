@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cb7cb4f_a987c8fb",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-25T08:01:45Z",
+      "side": 1,
+      "message": "I was meaning to say that a \u0027negatively infinite\u0027 policy (i.e. \u0027immediately drains to 0\u0027) is invalid in this context, even though it logically extends from how we\u0027re representing positive infinity. Clarified.",
+      "parentUuid": "e8dec359_a08b5fb8",
+      "range": {
+        "startLine": 101,
+        "startChar": 29,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "df827bbecd5c793f3dd832fc972a8b3c4386cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b59a7a0a_187fb062",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-02-24T00:19:12Z",
       "side": 1,
       "message": "this still looks undefined, is there a test for it?",
+      "range": {
+        "startLine": 131,
+        "startChar": 19,
+        "endLine": 131,
+        "endChar": 25
+      },
+      "revId": "df827bbecd5c793f3dd832fc972a8b3c4386cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a2e007f_dbdc42e4",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 11
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-25T08:01:45Z",
+      "side": 1,
+      "message": "What the... I definitely added a test for this, which is passing (and is definitely running because changing the assertion makes it fail), and I swear I added a reference to this at the top (I definitely updated the callsite in the update-accounts.lua file)\n\nedit: it was a bug in the test fixture design which made `Policy` a global 😐. And it \u0027happened\u0027 to work in the integration test... because of the way all the files get preprocessed together. Fixed.",
+      "parentUuid": "b59a7a0a_187fb062",
       "range": {
         "startLine": 131,
         "startChar": 19,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0600fcb_e6a73c82",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 11
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-25T08:01:45Z",
+      "side": 1,
+      "message": "I refactored this whole method to hopefully be a lot clearer.",
+      "parentUuid": "8b294c2f_7c881741",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 7
+      },
+      "revId": "df827bbecd5c793f3dd832fc972a8b3c4386cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70b3c069_0a9465bc",
@@ -93,6 +165,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4841da62_af61a483",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 11
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-25T08:01:45Z",
+      "side": 1,
+      "message": "As discussed in chat; I moved the update of `self.new` to a single place (the very end of applyOp) with an appropriate comment.",
+      "parentUuid": "70b3c069_0a9465bc",
+      "range": {
+        "startLine": 312,
+        "startChar": 6,
+        "endLine": 314,
+        "endChar": 22
+      },
+      "revId": "df827bbecd5c793f3dd832fc972a8b3c4386cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19ff9100_72b92f4f",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-02-24T00:19:12Z",
       "side": 1,
       "message": "what puts policies there? Will the client populate this entry and retry if it sees UNKNOWN_POLICY error? Also curios why a single hash and not a bunch of different entries.",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "df827bbecd5c793f3dd832fc972a8b3c4386cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5d0a2d_8b4a2542",
+        "filename": "server/quota/internal/lua/policy.lua",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-02-25T08:01:45Z",
+      "side": 1,
+      "message": "Policies are written by the application in a discrete operation (e.g. at config ingestion time).\n\nPresumably, if the application is written so that operations can use policies which have not yet been written, it would have to retry UNKNOWN_POLICY... though I would probably try to build applications so that, by construction, this can\u0027t happen (e.g. ingest policy and write the ingested hash to datastore, which is then used to populate operations going forward).  Other cases could occur where the user misconfigures something and typo\u0027s a policy name or something like that. The application could check this as well, but we need to reflect the error here anyway (there isn\u0027t really a sensible way to proceed if the policy is unreadable).\nApplications should be written so that they can repopulate the policies in the event of a cache flush though... this may be tricky enough that it requires extra care, somehow.\n\nEach \u0027ingestion\u0027 event is named (with the `configkey`) and contains ALL the policies in that event as a single hash (e.g. ingesting the chromium cv config would generate a big pile of policies, all sharing the same config key). At this point in the lua program, we have a (likely small) list of operations, and we are applying them. Only in the case where the account\u0027s current policy ref doesn\u0027t match the operation\u0027s policy ref would we actually need to load this policy... I expect this to be pretty infrequent (i.e. 100s of ops will have matching policy ref for the same account).\n\nSo, this logic is lazily getting the policy objects which don\u0027t match the policies that the accounts already have. The cache is just because, technically, multiple operations could apply to the same account in the same transaction (for example, if the application applies quota updates asynchronously in batches, which could be a way to remove quota from the main RPC path, assuming applications used an estimator for the quota balance and decided that the account \"probably\" has enough quota in it to fire off the quota change async\u0027ly while letting the RPC anyway, allowing for the possibility that the account could go out of bounds)",
+      "parentUuid": "19ff9100_72b92f4f",
       "range": {
         "startLine": 49,
         "startChar": 28,
