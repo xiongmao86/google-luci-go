@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e5e9898_acfcdd7f",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-27T21:02:46Z",
+      "side": 1,
+      "message": "seeing that you modified `b` after you added it to `toSave`, would it be cleaner to add `infra` when `toSave` is created?\n\ni.e. `toSave :\u003d []any{b, infra}`\n\nor should `toSave` be empty and after modifications to `b`, only then can we add `b` to `toSave`?",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "7a178cf9a18d2d1b5508ce814c3bb846b8ffea06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
