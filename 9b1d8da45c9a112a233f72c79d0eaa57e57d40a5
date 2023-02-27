@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "718e8b12_80accc4a",
+        "filename": "analysis/proto/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-27T05:39:36Z",
+      "side": 1,
+      "message": "nit: Prefer to drop \"_config\", everything in this file is config so this is redundant information.",
+      "range": {
+        "startLine": 46,
+        "startChar": 40,
+        "endLine": 46,
+        "endChar": 47
+      },
+      "revId": "9b1d8da45c9a112a233f72c79d0eaa57e57d40a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd5d4253_1f068423",
+        "filename": "analysis/proto/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-27T05:39:36Z",
+      "side": 1,
+      "message": "nit: Everything in this folder is Config, so prefer to drop this word from the name (redundant). Suggestion: rename to TestVariantAnalysis (also expanding the initialism TV).\n\nsmall nit: insert space before open curly brace \u0027{\u0027",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 24
+      },
+      "revId": "9b1d8da45c9a112a233f72c79d0eaa57e57d40a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f868a16c_57d84937",
+        "filename": "analysis/proto/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-27T05:39:36Z",
+      "side": 1,
+      "message": "This is inside a configuration block called test_variant_analysis, prefer to drop \"test_variant_analysis\" from the property name as this information is already given by the context.\n\nSuggestion: rename to \"enabled\"\n\nThe resulting config would then be:\n```\n  test_variant_analysis: {\n     enabled: true\n  }\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 7,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "9b1d8da45c9a112a233f72c79d0eaa57e57d40a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
