@@ -68,7 +68,7 @@ var testCfg = &cfgpb.Config{
 	},
 }
 
-func TestupdateProject(t *testing.T) {
+func TestUpdateProject(t *testing.T) {
 	Convey("Update Project", t, func() {
 		ctx, testClock, _ := mkTestingCtx()
 		chromiumConfig := &cfgpb.Config{
@@ -284,7 +284,7 @@ func TestupdateProject(t *testing.T) {
 	})
 }
 
-func TestdisableProject(t *testing.T) {
+func TestDisableProject(t *testing.T) {
 	Convey("Disable", t, func() {
 		ctx, testClock, _ := mkTestingCtx()
 		writeProjectConfig := func(enabled bool) {
