@@ -234,6 +234,30 @@
       },
       "revId": "df827bbecd5c793f3dd832fc972a8b3c4386cba2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3705bf3_e95e0ada",
+        "filename": "server/quota/internal/lua/policy.lua",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-27T21:12:07Z",
+      "side": 1,
+      "message": "\u003e Applications should be written so that they can repopulate the policies in the event of a cache flush though... this may be tricky enough that it requires extra care, somehow.\n\nYes, this is the main point of my question. So far all data we have in Redis is transient: if it is wiped, nothing bad would happen, everything will keep working. If we are requiring durability for Redis data now, we will need to change how we deploy and manage Redis (in particular, right now we allow Redis to evict old keys if it is close to the memory limit).\n\nI don\u0027t want to do that. I think we either need to make UNKNOWN_POLICY a \"fail open\" error (i.e. log, emit monitoring metric, but do not block the request, just skip doing quota checks). Or we need the library to deal with UNKNOWN_POLICY errors automatically by repopulating the policy in Redis based on data in some persistent policy store (e.g. datastore). This is what I meant by \"retry\": on UNKNOWN_POLICY, repopulate the policy hash and call the check again.\n\nEither way this is a general question, it doesn\u0027t block this CL.",
+      "parentUuid": "dd5d0a2d_8b4a2542",
+      "range": {
+        "startLine": 49,
+        "startChar": 28,
+        "endLine": 49,
+        "endChar": 32
+      },
+      "revId": "df827bbecd5c793f3dd832fc972a8b3c4386cba2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
