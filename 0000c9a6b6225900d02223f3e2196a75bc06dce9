@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1caac17_b0ebae6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-27T18:30:20Z",
+      "side": 1,
+      "message": "Looks like this broke Milo build: https://logs.chromium.org/logs/infra-internal/buildbucket/cr-buildbucket/8788028473072450049/+/u/cloudbuildhelper_upload_milo/stdout\n\n```\nERROR in /b/s/w/ir/cache/builder/repo/milo/ui/src/theme.tsx\n./src/theme.tsx 52:4-11\n[tsl] ERROR in /b/s/w/ir/cache/builder/repo/milo/ui/src/theme.tsx(52,5)\n      TS2687: All declarations of \u0027success\u0027 must have identical modifiers.\n```",
+      "revId": "0000c9a6b6225900d02223f3e2196a75bc06dce9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
