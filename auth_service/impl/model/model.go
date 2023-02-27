@@ -216,7 +216,7 @@ type AuthRealmsGlobals struct {
 	Parent *datastore.Key `gae:"$parent"`
 
 	// Permissions is all globally defined permissions, in alphabetical order.
-	Permissions []string `gae:"permissions,noindex"`
+	Permissions []*protocol.Permission `gae:"permissions,noindex"`
 }
 
 // AuthProjectRealms is all realms of a single LUCI project.
@@ -1249,6 +1249,53 @@ func GetAuthRealmsGlobals(ctx context.Context) (*AuthRealmsGlobals, error) {
 	default:
 		return nil, errors.Annotate(err, "error getting AuthRealmsGlobals").Err()
 	}
+}
+
+func UpdateAuthRealmsGlobals(ctx context.Context, permcfg *configspb.PermissionsConfig) error {
+	return runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
+		permsMap := make(map[string]*protocol.Permission)
+		permsToSet := stringset.Set{}
+
+		for _, r := range permcfg.GetRole() {
+			for _, p := range r.GetPermissions() {
+				isInternal := strings.HasPrefix(r.GetName(), "role/luci.internal")
+				permsMap[p] = &protocol.Permission{
+					Name:     p,
+					Internal: isInternal,
+				}
+			}
+			permsToSet.AddAll(r.GetPermissions())
+		}
+
+		stored, err := GetAuthRealmsGlobals(ctx)
+		if err != nil && err != datastore.ErrNoSuchEntity {
+			return err
+		}
+
+		if stored == nil {
+			stored = makeAuthRealmsGlobals(ctx)
+		}
+
+		// Convert from proto to compare...
+		storedPermsSet := stringset.New(len(stored.Permissions))
+		for _, p := range stored.Permissions {
+			storedPermsSet.Add(p.GetName())
+		}
+
+		// Nothing to do.
+		if len(permsToSet) == len(storedPermsSet) && permsToSet.Contains(storedPermsSet) {
+			return nil
+		}
+
+		stored.Permissions = make([]*protocol.Permission, len(permsToSet))
+
+		for i, p := range permsToSet.ToSortedSlice() {
+			stored.Permissions[i] = permsMap[p]
+		}
+
+		return commitEntity(stored, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), false)
+	})
+
 }
 
 // GetAuthProjectRealms returns the AuthProjectRealms datastore entity for a given project.
