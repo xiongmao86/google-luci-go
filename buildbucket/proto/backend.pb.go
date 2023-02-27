@@ -50,8 +50,8 @@ type RunTaskRequest struct {
 	// In this example, we use 'swarming://' to allow for the possibility
 	// of a single backend handling multiple different protocols.
 	Target string `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
-	// A token that the backend can use to preemptively report status back
-	// to Buildbucket via the UpdateBuildTask RPC.
+	// A REGISTER_TASK token that the backend can use to register the backend task
+	// to Buildbucket via the RegisterBuildTask RPC.
 	BackendToken string `protobuf:"bytes,2,opt,name=backend_token,json=backendToken,proto3" json:"backend_token,omitempty"`
 	// The LUCI Realm that the created task should be associated with.
 	Realm string `protobuf:"bytes,3,opt,name=realm,proto3" json:"realm,omitempty"`

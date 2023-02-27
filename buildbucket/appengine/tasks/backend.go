@@ -187,17 +187,17 @@ func computeAgentArgs(build *pb.Build, infra *pb.BuildInfra) (args []string) {
 
 func computeBackendNewTaskReq(ctx context.Context, build *model.Build, infra *model.BuildInfra) (*pb.RunTaskRequest, error) {
 	// Create task token and secrets.
-	taskToken, err := buildtoken.GenerateToken(ctx, build.ID, pb.TokenBody_TASK)
+	registerTaskToken, err := buildtoken.GenerateToken(ctx, build.ID, pb.TokenBody_REGISTER_TASK)
 	if err != nil {
 		return nil, err
 	}
-	buildToken, err := buildtoken.GenerateToken(ctx, build.ID, pb.TokenBody_BUILD)
+	startBuildToken, err := buildtoken.GenerateToken(ctx, build.ID, pb.TokenBody_START_BUILD)
 	if err != nil {
 		return nil, err
 	}
 
 	secrets := &pb.BuildSecrets{
-		BuildToken:                    buildToken,
+		StartBuildToken:               startBuildToken,
 		ResultdbInvocationUpdateToken: build.ResultDBUpdateToken,
 	}
 	backend := infra.Proto.GetBackend()
@@ -218,7 +218,7 @@ func computeBackendNewTaskReq(ctx context.Context, build *model.Build, infra *mo
 
 	taskReq := &pb.RunTaskRequest{
 		BuildbucketHost:  infra.Proto.Buildbucket.Hostname,
-		BackendToken:     taskToken,
+		BackendToken:     registerTaskToken,
 		Secrets:          secrets,
 		Target:           backend.Task.Id.Target,
 		RequestId:        uuid.New().String(),
