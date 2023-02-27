@@ -31,6 +31,7 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/auth/service/protocol"
 	"go.chromium.org/luci/server/tq"
+	"google.golang.org/protobuf/encoding/prototext"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
@@ -1435,9 +1436,20 @@ func TestAuthGlobalConfig(t *testing.T) {
 
 func TestAuthRealmsConfig(t *testing.T) {
 	t.Parallel()
-	ctx := memory.Use(context.Background())
+
+	getCtx := func() context.Context {
+		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
+			Identity: "user:someone@example.com",
+		})
+		ctx = clock.Set(ctx, testclock.New(testCreatedTS))
+		ctx = info.SetImageVersion(ctx, "test-version")
+		ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
+		return ctx
+	}
 
 	Convey("Testing GetAuthRealmsGlobals", t, func() {
+		ctx := memory.Use(context.Background())
+
 		_, err := GetAuthRealmsGlobals(ctx)
 		So(err, ShouldEqual, datastore.ErrNoSuchEntity)
 
@@ -1451,6 +1463,8 @@ func TestAuthRealmsConfig(t *testing.T) {
 	})
 
 	Convey("Testing GetAuthProjectRealms", t, func() {
+		ctx := memory.Use(context.Background())
+
 		testProject := "testproject"
 		_, err := GetAuthProjectRealms(ctx, testProject)
 		So(err, ShouldEqual, datastore.ErrNoSuchEntity)
@@ -1462,6 +1476,60 @@ func TestAuthRealmsConfig(t *testing.T) {
 		actual, err := GetAuthProjectRealms(ctx, testProject)
 		So(err, ShouldBeNil)
 		So(actual, ShouldResemble, projectRealms)
+	})
+
+	Convey("Testing UpdateAuthRealmsGlobals", t, func() {
+		Convey("no previous AuthRealmsGlobals entity present", func() {
+			ctx := getCtx()
+
+			permCfg := &configspb.PermissionsConfig{
+				Role: []*configspb.PermissionsConfig_Role{
+					{
+						Name: "role/test.role",
+						Permissions: []string{
+							"test.perm.create",
+						},
+						Includes: []string{},
+					},
+				},
+			}
+			protoPerm, err := prototext.Marshal(&protocol.Permission{
+				Name:     "test.perm.create",
+				Internal: false,
+			})
+
+			err = UpdateAuthRealmsGlobals(ctx, permCfg)
+			So(err, ShouldBeNil)
+			So(taskScheduler.Tasks(), ShouldHaveLength, 2)
+
+			fetchedARG, err := GetAuthRealmsGlobals(ctx)
+			So(err, ShouldBeNil)
+			So(fetchedARG.Permissions[0], ShouldResemble, string(protoPerm))
+		})
+
+		Convey("updating permissions entity already present", func() {
+			ctx := getCtx()
+
+			authRealmGlobals := testAuthRealmsGlobals(ctx)
+			authRealmGlobals.Permissions = []string{
+				"test.perm.delete",
+				"test.perm.update",
+			}
+
+			datastore.Put(ctx, authRealmGlobals)
+
+			permsCfg := &configspb.PermissionsConfig{
+				Role: []*configspb.PermissionsConfig_Role{
+					{
+						Name: "role/test.role",
+						Permissions: []string{
+							"test.perm.create",
+						},
+						Includes: []string{},
+					},
+				},
+			}
+		})
 	})
 }
 
