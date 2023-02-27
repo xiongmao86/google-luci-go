@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd479ff6_14048b80",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-02-27T04:27:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "858aacb8_5253566a",
+      "range": {
+        "startLine": 764,
+        "startChar": 24,
+        "endLine": 764,
+        "endChar": 32
+      },
+      "revId": "75a234b3a8bdfee56a1ea4a2e3e2b7368eedc426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecd3156f_6116ed27",
@@ -72,6 +96,30 @@
       "writtenOn": "2023-02-27T04:16:06Z",
       "side": 1,
       "message": "maybe: the (test, variant, branch) combination?",
+      "range": {
+        "startLine": 765,
+        "startChar": 28,
+        "endLine": 765,
+        "endChar": 51
+      },
+      "revId": "75a234b3a8bdfee56a1ea4a2e3e2b7368eedc426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d58bb3c_59f2d3b3",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-02-27T04:27:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecd3156f_6116ed27",
       "range": {
         "startLine": 765,
         "startChar": 28,
@@ -105,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a81fadb6_36de19ce",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-02-27T04:27:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eec6df50_4fbd7951",
+      "range": {
+        "startLine": 784,
+        "startChar": 97,
+        "endLine": 784,
+        "endChar": 98
+      },
+      "revId": "75a234b3a8bdfee56a1ea4a2e3e2b7368eedc426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecec8ed8_bdb1246b",
@@ -118,6 +190,30 @@
       "writtenOn": "2023-02-27T04:16:06Z",
       "side": 1,
       "message": "small nit: trailing whitespace should be deleted.",
+      "range": {
+        "startLine": 788,
+        "startChar": 75,
+        "endLine": 788,
+        "endChar": 76
+      },
+      "revId": "75a234b3a8bdfee56a1ea4a2e3e2b7368eedc426",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c45116f0_7ff9a169",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-02-27T04:27:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecec8ed8_bdb1246b",
       "range": {
         "startLine": 788,
         "startChar": 75,
