@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "703eaefd_acd2e6c9",
+        "filename": "milo/ui/src/pages/login_page_test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-02-27T07:11:30Z",
+      "side": 0,
+      "message": "removed the test because useNavigation from \u0027react-router-dom\u0027 cannot be stubbed/spied.\n\nLet me know if you have a solution for this.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 52
+      },
+      "revId": "6331195dc00dbef170694cacfda9074189c05046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
