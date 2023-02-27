@@ -34,6 +34,98 @@
       "parentUuid": "16813ca1_e2e0ad55",
       "revId": "0f812614155f62a749cd71e9403872c968a74603",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484d3718_32aa9485",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 12
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-27T21:02:57Z",
+      "side": 1,
+      "message": "👍 It\u0027d be handy if this section add something to the reply such that the application can at least know the account got reset.",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 63,
+        "endChar": 68
+      },
+      "revId": "0f812614155f62a749cd71e9403872c968a74603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a7851d0_a8051985",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 12
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-27T21:02:57Z",
+      "side": 1,
+      "message": "I don\u0027t see this in the function parameter list?",
+      "range": {
+        "startLine": 177,
+        "startChar": 11,
+        "endLine": 177,
+        "endChar": 17
+      },
+      "revId": "0f812614155f62a749cd71e9403872c968a74603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7206904d_d2b0ddd5",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 12
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-27T21:02:57Z",
+      "side": 1,
+      "message": "what if the op was RELATIVE_TO_ZERO? It can still apply a value to an account w/o a policy?",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 28
+      },
+      "revId": "0f812614155f62a749cd71e9403872c968a74603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d316e21c_40ab60ef",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-27T21:02:57Z",
+      "side": 1,
+      "message": "unless the op is RELATIVE_TO_ZREO?",
+      "range": {
+        "startLine": 120,
+        "startChar": 68,
+        "endLine": 120,
+        "endChar": 74
+      },
+      "revId": "0f812614155f62a749cd71e9403872c968a74603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
