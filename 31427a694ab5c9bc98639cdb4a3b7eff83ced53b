@@ -34,6 +34,24 @@
       "parentUuid": "42372686_3b4fd8fe",
       "revId": "31427a694ab5c9bc98639cdb4a3b7eff83ced53b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef9dbc2_cc0485c6",
+        "filename": "analysis/proto/bq/clustered_failure_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-02-28T06:52:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c6637b2_aa68ffff",
+      "revId": "31427a694ab5c9bc98639cdb4a3b7eff83ced53b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
