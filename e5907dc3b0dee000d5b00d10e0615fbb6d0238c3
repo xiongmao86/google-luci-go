@@ -22,6 +22,30 @@
       },
       "revId": "e5907dc3b0dee000d5b00d10e0615fbb6d0238c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5ab5b6a_733fdbfd",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-28T20:06:53Z",
+      "side": 1,
+      "message": "Marking as unresolved.",
+      "parentUuid": "6da4e1e1_334b396a",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "e5907dc3b0dee000d5b00d10e0615fbb6d0238c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
