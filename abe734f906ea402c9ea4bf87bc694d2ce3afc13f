@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4e33750_4ec8fc8d",
+        "filename": "analysis/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-02-28T04:34:27Z",
+      "side": 1,
+      "message": "Just make sure I understand your point correctly, do you mean even if the ingestion task (taskspb.IngestTestResults) is retried, we should not insert into the TestVariantBranch twice? \n\nI think approach 1 leads to cleaner code, and less dependency. I am thinking of creating a new `TestVariantBranchCheckpoint` table (or something like that), with the primary key as (invocation_id, test_id, variant_hash, branch), and short retention period (a few days?). Whenever we update the `TestVariantBranch` table, we will also update the `TestVariantBranchCheckpoint` table in the same transaction.\n\nBefore running the change point analysis for a test verdict, we will check if it is in the `TestVariantBranchCheckpoint` or not, if it is, then we can skip the analysis.\n\nWDYT?",
+      "parentUuid": "1a7c09f0_347a950a",
+      "revId": "abe734f906ea402c9ea4bf87bc694d2ce3afc13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ecf9533d_02833749",
         "filename": "analysis/internal/services/resultingester/ingest_test_results_test.go",
         "patchSetId": 1
