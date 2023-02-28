@@ -22,6 +22,30 @@
       },
       "revId": "153a5ef39f0b5169be1008035bf367ecaa074cca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e53b3c0_47907a55",
+        "filename": "swarming/proto/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-02-28T21:47:39Z",
+      "side": 1,
+      "message": "Most Swarming development still happens in luci-py. I think it will be more inconvenient to keep protos in luci-go. We\u0027ll move protos to luci-go once we start migrating the main bulk of Swarming (i.e. existing Python code) to Go.",
+      "parentUuid": "bb9b37ec_e47b3e75",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "153a5ef39f0b5169be1008035bf367ecaa074cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
