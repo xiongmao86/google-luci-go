@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ab2a62_c78d231e",
+        "filename": "analysis/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-02-28T06:20:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5cf5df08_8adbd03e",
+      "revId": "abe734f906ea402c9ea4bf87bc694d2ce3afc13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a7c09f0_347a950a",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf85c62_af44f8ba",
+        "filename": "analysis/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-02-28T06:20:20Z",
+      "side": 1,
+      "message": "Agreed. I will do it in separate CLs.",
+      "parentUuid": "9fe53813_d4859a57",
+      "revId": "abe734f906ea402c9ea4bf87bc694d2ce3afc13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecf9533d_02833749",
@@ -88,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22a1d5b3_91602041",
+        "filename": "analysis/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-02-28T06:20:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecf9533d_02833749",
+      "revId": "abe734f906ea402c9ea4bf87bc694d2ce3afc13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7845dec2_60363a7f",
@@ -101,6 +155,24 @@
       "writtenOn": "2023-02-28T02:20:15Z",
       "side": 1,
       "message": "Suggest moving to analysis/internal/changepoints or analysis/internal/testvariants and naming package accordingly.\n\nServices directory is normally reserved for the top-level task queue handler.",
+      "revId": "abe734f906ea402c9ea4bf87bc694d2ce3afc13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "975f0989_c98509e0",
+        "filename": "analysis/internal/services/testvariantanalysis/analyze_test_variant.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-02-28T06:20:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7845dec2_60363a7f",
       "revId": "abe734f906ea402c9ea4bf87bc694d2ce3afc13f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -128,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a83b26c_83d3ef5b",
+        "filename": "analysis/internal/services/testvariantanalysis/analyze_test_variant.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-02-28T06:20:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30e31b4a_d65d4558",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "abe734f906ea402c9ea4bf87bc694d2ce3afc13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79ce980a_78a1b117",
@@ -141,6 +237,30 @@
       "writtenOn": "2023-02-28T02:20:15Z",
       "side": 1,
       "message": "nit: comment sentences should end with full stops.\ngo/go-style/decisions#comment-sentences\n\n(very minor, feel free to fix whenever you land the next CL.)",
+      "range": {
+        "startLine": 26,
+        "startChar": 33,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "abe734f906ea402c9ea4bf87bc694d2ce3afc13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f28bff_2c93977d",
+        "filename": "analysis/internal/services/testvariantanalysis/analyze_test_variant.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-02-28T06:20:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79ce980a_78a1b117",
       "range": {
         "startLine": 26,
         "startChar": 33,
