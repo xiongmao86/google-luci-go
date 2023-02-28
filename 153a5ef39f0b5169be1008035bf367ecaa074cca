@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb9b37ec_e47b3e75",
+        "filename": "swarming/proto/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-02-28T21:37:36Z",
+      "side": 1,
+      "message": "any thoughts on making the luci-go swarming protos the source of truth for swarming protos (i.e. import them into luci-py and update them, similar to what the bb protos script is doing)?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 54
+      },
+      "revId": "153a5ef39f0b5169be1008035bf367ecaa074cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
