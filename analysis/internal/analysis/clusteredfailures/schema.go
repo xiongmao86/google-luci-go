@@ -33,18 +33,24 @@ import (
 // tableName is the name of the exported BigQuery table.
 const tableName = "clustered_failures"
 
+// datasetID is the name of the exported BigQuery dataset.
+const datasetID = "internal"
+
 // schemaApplyer ensures BQ schema matches the row proto definitions.
 var schemaApplyer = bq.NewSchemaApplyer(caching.RegisterLRUCache(50))
 
 const partitionExpirationTime = 90 * 24 * time.Hour
 
 const rowMessage = "luci.analysis.bq.ClusteredFailureRow"
+const rowMessageDeprecated = "luci.analysis.bq.ClusteredFailureRowDeprecated"
 
 var tableMetadata *bigquery.TableMetadata
+var tableMetadataDeprecated *bigquery.TableMetadata
 
 // tableSchemaDescriptor is a self-contained DescriptorProto for describing
 // row protocol buffers sent to the BigQuery Write API.
 var tableSchemaDescriptor *descriptorpb.DescriptorProto
+var tableSchemaDescriptorDeprecated *descriptorpb.DescriptorProto
 
 func init() {
 	var err error
@@ -57,6 +63,31 @@ func init() {
 	}
 
 	tableMetadata = &bigquery.TableMetadata{
+		TimePartitioning: &bigquery.TimePartitioning{
+			Type:       bigquery.DayPartitioningType,
+			Expiration: partitionExpirationTime,
+			Field:      "partition_time",
+		},
+		Clustering: &bigquery.Clustering{
+			Fields: []string{"project", "cluster_algorithm", "cluster_id", "test_result_system", "test_result_id"},
+		},
+		// Relax ensures no fields are marked "required".
+		Schema: schema.Relax(),
+	}
+	initDeprecated()
+}
+
+func initDeprecated() {
+	var err error
+	var schema bigquery.Schema
+	if schema, err = generateRowSchemaDeprecated(); err != nil {
+		panic(err)
+	}
+	if tableSchemaDescriptorDeprecated, err = generateRowSchemaDescriptorDeprecated(); err != nil {
+		panic(err)
+	}
+
+	tableMetadataDeprecated = &bigquery.TableMetadata{
 		TimePartitioning: &bigquery.TimePartitioning{
 			Type:       bigquery.DayPartitioningType,
 			Expiration: partitionExpirationTime,
@@ -83,8 +114,30 @@ func generateRowSchema() (schema bigquery.Schema, err error) {
 	return bqutil.GenerateSchema(fdset, rowMessage)
 }
 
+func generateRowSchemaDeprecated() (schema bigquery.Schema, err error) {
+	fd, _ := descriptor.MessageDescriptorProto(&bqpb.ClusteredFailureRowDeprecated{})
+	// We also need to get FileDescriptorProto for StringPair, BugTrackingComponent, FailureReason
+	// and PresubmitRunId because they are defined in different files.
+	fdsp, _ := descriptor.MessageDescriptorProto(&pb.StringPair{})
+	fdbtc, _ := descriptor.MessageDescriptorProto(&pb.BugTrackingComponent{})
+	fdfr, _ := descriptor.MessageDescriptorProto(&pb.FailureReason{})
+	fdprid, _ := descriptor.MessageDescriptorProto(&pb.PresubmitRunId{})
+	fdcl, _ := descriptor.MessageDescriptorProto(&pb.Changelist{})
+	fdset := &desc.FileDescriptorSet{File: []*desc.FileDescriptorProto{fd, fdsp, fdbtc, fdfr, fdprid, fdcl}}
+	return bqutil.GenerateSchema(fdset, rowMessageDeprecated)
+}
+
 func generateRowSchemaDescriptor() (*desc.DescriptorProto, error) {
 	m := &bqpb.ClusteredFailureRow{}
+	descriptorProto, err := adapt.NormalizeDescriptor(m.ProtoReflect().Descriptor())
+	if err != nil {
+		return nil, err
+	}
+	return descriptorProto, nil
+}
+
+func generateRowSchemaDescriptorDeprecated() (*desc.DescriptorProto, error) {
+	m := &bqpb.ClusteredFailureRowDeprecated{}
 	descriptorProto, err := adapt.NormalizeDescriptor(m.ProtoReflect().Descriptor())
 	if err != nil {
 		return nil, err

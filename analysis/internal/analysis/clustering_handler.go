@@ -37,7 +37,9 @@ type ClusteringHandler struct {
 // further analysis.
 type ClusteredFailuresClient interface {
 	// Insert inserts the given rows into BigQuery.
-	Insert(ctx context.Context, luciProject string, rows []*bqpb.ClusteredFailureRow) error
+	Insert(ctx context.Context, rows []*bqpb.ClusteredFailureRow) error
+	// InsertDeprecated inserts the given rows into BigQuery.
+	InsertDeprecated(ctx context.Context, luciProject string, rows []*bqpb.ClusteredFailureRowDeprecated) error
 }
 
 func NewClusteringHandler(cf ClusteredFailuresClient) *ClusteringHandler {
@@ -57,7 +59,10 @@ func NewClusteringHandler(cf ClusteredFailuresClient) *ClusteringHandler {
 // a later point if they do not succeed).
 func (r *ClusteringHandler) HandleUpdatedClusters(ctx context.Context, updates *clustering.Update, commitTime time.Time) error {
 	rowUpdates := prepareInserts(updates, commitTime)
-	return r.cfClient.Insert(ctx, updates.Project, rowUpdates)
+	if err := r.cfClient.InsertDeprecated(ctx, updates.Project, toClusteredFailureRowDeprecated(rowUpdates)); err != nil {
+		return err
+	}
+	return r.cfClient.Insert(ctx, rowUpdates)
 }
 
 // prepareInserts prepares entries into the BigQuery clustered failures table
@@ -147,6 +152,7 @@ func entryFromUpdate(project, chunkID string, cluster clustering.ClusterID, fail
 		TestResultSystem: failure.TestResultId.System,
 		TestResultId:     failure.TestResultId.Id,
 		LastUpdated:      timestamppb.New(commitTime),
+		Project:          project,
 
 		PartitionTime: failure.PartitionTime,
 
@@ -195,6 +201,58 @@ func variantPairs(v *pb.Variant) []*pb.StringPair {
 			Key:   k,
 			Value: v,
 		})
+	}
+	return result
+}
+
+func toClusteredFailureRowDeprecated(rows []*bqpb.ClusteredFailureRow) []*bqpb.ClusteredFailureRowDeprecated {
+	var result []*bqpb.ClusteredFailureRowDeprecated
+	for _, row := range rows {
+
+		exonerations := make([]*bqpb.ClusteredFailureRowDeprecated_TestExoneration, 0, len(row.Exonerations))
+		for _, e := range row.Exonerations {
+			exonerations = append(exonerations, &bqpb.ClusteredFailureRowDeprecated_TestExoneration{
+				Reason: e.Reason,
+			})
+		}
+		rowDeprecated := &bqpb.ClusteredFailureRowDeprecated{
+			ClusterAlgorithm:              row.ClusterAlgorithm,
+			ClusterId:                     row.ClusterId,
+			TestResultSystem:              row.TestResultSystem,
+			TestResultId:                  row.TestResultId,
+			LastUpdated:                   row.LastUpdated,
+			PartitionTime:                 row.PartitionTime,
+			IsIncluded:                    row.IsIncluded,
+			IsIncludedWithHighPriority:    row.IsIncludedWithHighPriority,
+			ChunkId:                       row.ChunkId,
+			ChunkIndex:                    row.ChunkIndex,
+			Realm:                         row.Realm,
+			TestId:                        row.TestId,
+			Variant:                       row.Variant,
+			Tags:                          row.Tags,
+			VariantHash:                   row.VariantHash,
+			FailureReason:                 row.FailureReason,
+			BugTrackingComponent:          row.BugTrackingComponent,
+			StartTime:                     row.StartTime,
+			Duration:                      row.Duration,
+			Exonerations:                  exonerations,
+			PresubmitRunId:                row.PresubmitRunId,
+			PresubmitRunOwner:             row.PresubmitRunOwner,
+			PresubmitRunMode:              row.PresubmitRunMode,
+			PresubmitRunStatus:            row.PresubmitRunStatus,
+			BuildStatus:                   row.BuildStatus,
+			BuildCritical:                 row.BuildCritical,
+			Changelists:                   row.Changelists,
+			IngestedInvocationId:          row.IngestedInvocationId,
+			IngestedInvocationResultIndex: row.IngestedInvocationResultIndex,
+			IngestedInvocationResultCount: row.IngestedInvocationResultCount,
+			IsIngestedInvocationBlocked:   row.IsIngestedInvocationBlocked,
+			TestRunId:                     row.TestRunId,
+			TestRunResultIndex:            row.TestRunResultIndex,
+			TestRunResultCount:            row.TestRunResultCount,
+			IsTestRunBlocked:              row.IsTestRunBlocked,
+		}
+		result = append(result, rowDeprecated)
 	}
 	return result
 }
