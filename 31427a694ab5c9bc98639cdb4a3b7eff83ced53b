@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42372686_3b4fd8fe",
+        "filename": "analysis/proto/bq/clustered_failure_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-28T06:34:12Z",
+      "side": 1,
+      "message": "Looking at this now...\nThere is no real harm adding this column to the existing table, and it would reduce the amount of code you have to write/modify. I\u0027d suggest keeping just the one proto and writing it to both tables.",
+      "revId": "31427a694ab5c9bc98639cdb4a3b7eff83ced53b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
