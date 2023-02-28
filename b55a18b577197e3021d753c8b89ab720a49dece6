@@ -16,6 +16,46 @@
       "message": "removed the ClusteredFailureRowDeprecated Proto",
       "revId": "b55a18b577197e3021d753c8b89ab720a49dece6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c35c590_7997ddaf",
+        "filename": "analysis/internal/analysis/clusteredfailures/fake.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-28T22:46:39Z",
+      "side": 1,
+      "message": "It seems this field is only written to, not read. Do we need it?",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "b55a18b577197e3021d753c8b89ab720a49dece6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fffa9dad_1f220508",
+        "filename": "analysis/internal/analysis/clusteredfailures/schema.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-28T22:46:39Z",
+      "side": 1,
+      "message": "Can we update the clustering fields to just: \"project\", \"cluster_algorithm\", \"cluster_id\"?\n\nIIRC, the number of clustering columns is at most 4. Moreover, there is almost no value to (test_result_system, test_result_id), as the BigQuery storage block size is ~1GB and basically all clusters will have \u003c\u003d1GB of data per day.\n\n(I was responsible for picking the four columns in the old schema, but at the time I was still a BigQuery novice :))",
+      "revId": "b55a18b577197e3021d753c8b89ab720a49dece6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
