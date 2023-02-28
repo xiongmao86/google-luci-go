@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cf5df08_8adbd03e",
+        "filename": "analysis/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-28T02:20:15Z",
+      "side": 1,
+      "message": "nit: comment sentences should end with full stops.\ngo/go-style/decisions#comment-sentences",
+      "revId": "abe734f906ea402c9ea4bf87bc694d2ce3afc13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a7c09f0_347a950a",
+        "filename": "analysis/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-28T02:20:15Z",
+      "side": 1,
+      "message": "Have you considered yet how we will ensure exactly-once ingestion?\n\nTwo approaches came to mind:\n1. Use a separate checkpointing table, which we will update in the same transaction as TestVariantBranches.\n2. Make inserts atomic with ingestion into the TestResults table.\n\n(1) may require a new table.\n(2) does not require a new table, but does introduce a dependency on an existing table (for which eventual removal is considered).\n\nIf taking approach (2), the current code structure may not be suitable as you need to share a Spanner transaction with the test result ingestion.",
+      "revId": "abe734f906ea402c9ea4bf87bc694d2ce3afc13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecf9533d_02833749",
+        "filename": "analysis/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-28T02:20:15Z",
+      "side": 1,
+      "message": "This should probably have an\nerr :\u003d config.SetTestConfig(...)\nSo(err, ShouldBeNil)\n\ngo/go-style/decisions#handle-errors",
+      "revId": "abe734f906ea402c9ea4bf87bc694d2ce3afc13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7845dec2_60363a7f",
+        "filename": "analysis/internal/services/testvariantanalysis/analyze_test_variant.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-28T02:20:15Z",
+      "side": 1,
+      "message": "Suggest moving to analysis/internal/changepoints or analysis/internal/testvariants and naming package accordingly.\n\nServices directory is normally reserved for the top-level task queue handler.",
+      "revId": "abe734f906ea402c9ea4bf87bc694d2ce3afc13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e31b4a_d65d4558",
+        "filename": "analysis/internal/services/testvariantanalysis/analyze_test_variant.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-28T02:20:15Z",
+      "side": 1,
+      "message": "nit: The package name already contains the same words, which is repetitive. \n(The full call will be testvariantanalysis.AnalyzeTestVariant(...).)\n\nSuggest renaming to something like changepoints.Analyze or testvariants.Analyze\n\ngo/go-style/decisions#repetition",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "abe734f906ea402c9ea4bf87bc694d2ce3afc13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ce980a_78a1b117",
+        "filename": "analysis/internal/services/testvariantanalysis/analyze_test_variant.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-02-28T02:20:15Z",
+      "side": 1,
+      "message": "nit: comment sentences should end with full stops.\ngo/go-style/decisions#comment-sentences\n\n(very minor, feel free to fix whenever you land the next CL.)",
+      "range": {
+        "startLine": 26,
+        "startChar": 33,
+        "endLine": 26,
+        "endChar": 34
+      },
+      "revId": "abe734f906ea402c9ea4bf87bc694d2ce3afc13f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
