@@ -22,6 +22,121 @@
       },
       "revId": "96e7a179bb0999fa64b83e53dc09134d2c863ff0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a1eaa71_1719a078",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-28T02:41:08Z",
+      "side": 1,
+      "message": "I think we\u0027d better skip cancelling ops for post action for clarity and defensive coding even though in practice there shouldn\u0027t be any at this moment.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 2
+      },
+      "revId": "96e7a179bb0999fa64b83e53dc09134d2c863ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4442be4e_26e3f0a7",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-28T02:41:08Z",
+      "side": 1,
+      "message": "Since enqueueExecutePostActionTask is just modifying the run state. Why don\u0027t put it above L73 instead of doing it in the side effect?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 4
+      },
+      "revId": "96e7a179bb0999fa64b83e53dc09134d2c863ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1262cbf9_0f420e10",
+        "filename": "cv/internal/run/impl/handler/post_action.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-28T02:41:08Z",
+      "side": 1,
+      "message": "Consider export it through post action package.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "96e7a179bb0999fa64b83e53dc09134d2c863ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0d1dcc_03c79e72",
+        "filename": "cv/internal/run/impl/handler/post_action.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-28T02:41:08Z",
+      "side": 1,
+      "message": "This is a good comment but I think it\u0027s better to put it [here](https://chromium.googlesource.com/infra/luci/luci-go/+/0d00b63b349b3d53bad66742a6103cc743066835/cv/internal/run/storage.proto#432) or in the task proto. The comment within the function would hardly draw any attention.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 11
+      },
+      "revId": "96e7a179bb0999fa64b83e53dc09134d2c863ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0836df3_6f7706de",
+        "filename": "cv/internal/run/postaction/conditions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-28T02:41:08Z",
+      "side": 1,
+      "message": "move to next line as this line exceeds 80 chars.",
+      "range": {
+        "startLine": 22,
+        "startChar": 75,
+        "endLine": 22,
+        "endChar": 85
+      },
+      "revId": "96e7a179bb0999fa64b83e53dc09134d2c863ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
