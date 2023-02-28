@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da4e1e1_334b396a",
+        "filename": "cv/internal/run/eventpb/longop.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-28T19:48:48Z",
+      "side": 1,
+      "message": "protocAt L56,  complains that ExecutePostActionResult doesn\u0027t exist if this message is defined below L58. Surprisingly, if I add fields into ExecutePostActionResult, it finds the message definition, even if it is placed below L58, like it does for  PostStartMessage.\n\nI may move this message down to L94 later, not in this CL.",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "e5907dc3b0dee000d5b00d10e0615fbb6d0238c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
