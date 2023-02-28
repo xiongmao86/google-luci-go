@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fd535adb_aadaba82",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-02-28T23:43:44Z",
+      "side": 1,
+      "message": "emm, it seems we don\u0027t strictly follow it. I\u0027m fine either way. \n\nBut here, the using of buildbucket specific tags makes me think of it. One benefit of defining a custom tag is that it can help mapping errors from inner levels to user-facing errors at the most outer level. E.g. all errors with a `DuplicateTask` tag can be convert to  `codes.AlreadyExists` later at **one** place. \n\nOr is there any other purpose we are using `buildbucket.DuplicateTask` tag?",
+      "parentUuid": "cdf63cd2_e8c353b3",
+      "range": {
+        "startLine": 55,
+        "startChar": 41,
+        "endLine": 55,
+        "endChar": 78
+      },
+      "revId": "8687df152a2266d0984e58025fa46c77591323cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "daab19db_d15eb2ed",
         "filename": "buildbucket/appengine/rpc/start_build.go",
         "patchSetId": 3
