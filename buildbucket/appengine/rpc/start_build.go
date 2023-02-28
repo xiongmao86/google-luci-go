@@ -46,6 +46,63 @@ func validateStartBuildRequest(ctx context.Context, req *pb.StartBuildRequest) e
 	return nil
 }
 
+// startBuildOnSwarming starts a build if it runs on swarming.
+//
+// For builds on Swarming, the swarming task id and update_token have been
+// saved in datastore during task creation.
+func startBuildOnSwarming(ctx context.Context, req *pb.StartBuildRequest) (*model.Build, bool, error) {
+	_, _, err := validateToken(ctx, req.BuildId, pb.TokenBody_BUILD)
+	if err != nil {
+		if _, isAppStatusErr := appstatus.Get(err); isAppStatusErr {
+			return nil, false, err
+		} else {
+			return nil, false, appstatus.BadRequest(errors.Annotate(err, "invalid build token for starting build %d", req.BuildId).Err())
+		}
+	}
+
+	var b *model.Build
+	buildStatusChanged := false
+	txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
+		var infra *model.BuildInfra
+		b, infra, err = getBuildAndInfra(ctx, req.BuildId)
+		if err != nil {
+			if _, isAppStatusErr := appstatus.Get(err); isAppStatusErr {
+				return err
+			}
+			return appstatus.Errorf(codes.Internal, "failed to get build %d: %s", req.BuildId, err)
+		}
+
+		if infra.Proto.GetSwarming() == nil {
+			return appstatus.Errorf(codes.Internal, "the build %d does not run on swarming", req.BuildId)
+		}
+
+		// First StartBuild request.
+		if b.StartBuildRequestID == "" {
+			if infra.Proto.Swarming.TaskId == req.TaskId {
+				// Start the build.
+				b.StartBuildRequestID = req.RequestId
+				protoutil.SetStatus(clock.Now(ctx), b.Proto, pb.Status_STARTED)
+				buildStatusChanged = true
+				if err = datastore.Put(ctx, b); err != nil {
+					return appstatus.Errorf(codes.Internal, "failed to start build %d: %s", b.ID, err)
+				}
+				// Notify Pubsub.
+				// NotifyPubSub is a Transactional task, so do it inside the transaction.
+				_ = tasks.NotifyPubSub(ctx, b)
+				return nil
+			}
+
+			// Duplicated task.
+			return buildbucket.DuplicateTask.Apply(appstatus.Errorf(codes.AlreadyExists, "build %d has associated with task %q", req.BuildId, infra.Proto.Swarming.TaskId))
+		}
+		return checkSubsequentRequest(req, b.StartBuildRequestID, infra.Proto.Swarming.TaskId)
+	}, nil)
+	if txErr != nil {
+		return nil, false, txErr
+	}
+	return b, buildStatusChanged, nil
+}
+
 func startBuildOnBackendOnFirstReq(ctx context.Context, req *pb.StartBuildRequest, b *model.Build, infra *model.BuildInfra) error {
 	taskID := infra.Proto.Backend.Task.GetId()
 
@@ -142,9 +199,17 @@ func (*Builds) StartBuild(ctx context.Context, req *pb.StartBuildRequest) (*pb.S
 	var b *model.Build
 	var buildStatusChanged bool
 	var err error
-	// TODO(crbug.com/1416971): support build on swarming.
 	_, _, err = validateToken(ctx, req.BuildId, pb.TokenBody_START_BUILD)
+
+	var tokPurpose pb.TokenBody_Purpose
+	if err != nil {
+		if purpose, ok := errors.TagValueIn(buildtoken.TokenPurpose, err); ok {
+			tokPurpose = purpose.(pb.TokenBody_Purpose)
+		}
+	}
 	switch {
+	case tokPurpose == pb.TokenBody_BUILD:
+		b, buildStatusChanged, err = startBuildOnSwarming(ctx, req)
 	case err != nil:
 		return nil, appstatus.BadRequest(errors.Annotate(err, "invalid start build token for starting build %d", req.BuildId).Err())
 	default:
