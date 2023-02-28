@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e67eddb_40c94aaf",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-28T20:16:55Z",
+      "side": 1,
+      "message": "Good idea; done",
+      "parentUuid": "5a1eaa71_1719a078",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 2
+      },
+      "revId": "96e7a179bb0999fa64b83e53dc09134d2c863ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4442be4e_26e3f0a7",
@@ -72,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1de70284_257aace0",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-28T20:16:55Z",
+      "side": 1,
+      "message": "enqueueExecutePostAction() needs to fetch the ConfigGroup and returns an error, if the fetch fails. By calling it inside the side effect, transient fetch failures can be retried. Did you mean that I could modify endRun() such that it returns an error?",
+      "parentUuid": "4442be4e_26e3f0a7",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 4
+      },
+      "revId": "96e7a179bb0999fa64b83e53dc09134d2c863ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1262cbf9_0f420e10",
         "filename": "cv/internal/run/impl/handler/post_action.go",
         "patchSetId": 4
@@ -83,6 +131,30 @@
       "writtenOn": "2023-02-28T02:41:08Z",
       "side": 1,
       "message": "Consider export it through post action package.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "96e7a179bb0999fa64b83e53dc09134d2c863ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a34fa1a_69dcd3ec",
+        "filename": "cv/internal/run/impl/handler/post_action.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-28T20:16:55Z",
+      "side": 1,
+      "message": "I am on the fence. The deadline is a property of the long-op, but PostAction only takes the long-op payload. Thus, even if this constant is moved to the package, the package won\u0027t have a logic to use the constant. I can possibly add a helper function to the package.\n\n```\npackage postaction\n\nconst deadline \u003d ...\n\nfunc NewLongOp(...) *run.OngoingLongOps_Op {\n    return \u0026run.OngoingLongOps_Op{\n        Deadline: ...\n```\n\nHowever, It doesn\u0027t feel super necessary. I guess that\u0027s the same reason why the deadline for other longops are defined in this package?\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/start.go;l\u003d44\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/tryjobs.go;l\u003d40\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/triggers.go;l\u003d32",
+      "parentUuid": "1262cbf9_0f420e10",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -129,6 +201,30 @@
       "writtenOn": "2023-02-28T02:41:08Z",
       "side": 1,
       "message": "move to next line as this line exceeds 80 chars.",
+      "range": {
+        "startLine": 22,
+        "startChar": 75,
+        "endLine": 22,
+        "endChar": 85
+      },
+      "revId": "96e7a179bb0999fa64b83e53dc09134d2c863ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "523f131f_9dfc9b59",
+        "filename": "cv/internal/run/postaction/conditions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-02-28T20:16:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0836df3_6f7706de",
       "range": {
         "startLine": 22,
         "startChar": 75,
