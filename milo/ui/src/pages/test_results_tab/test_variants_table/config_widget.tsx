@@ -16,6 +16,7 @@ import '@material/mwc-button';
 import '@material/mwc-dialog';
 import '@material/mwc-icon';
 import { MobxLitElement } from '@adobe/lit-mobx';
+import { Interpolation, Theme } from '@emotion/react';
 import { css, html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import { makeObservable, observable } from 'mobx';
@@ -188,4 +189,25 @@ export class TestVariantsTableConfigWidgetElement extends MobxLitElement {
       }
     `,
   ];
+}
+
+declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
+  namespace JSX {
+    interface IntrinsicElements {
+      'milo-th-config-widget': {
+        css?: Interpolation<Theme>;
+        class?: string;
+      };
+    }
+  }
+}
+
+export interface ConfigWidgetParams {
+  readonly css?: Interpolation<Theme>;
+  readonly className?: string;
+}
+
+export function ConfigWidget(props: ConfigWidgetParams) {
+  return <milo-th-config-widget {...props} class={props.className} />;
 }
