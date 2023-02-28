@@ -54,6 +54,7 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status)
 		panic(fmt.Errorf("can't end run with non-final status %s", st))
 	}
 
+	origSt := rs.Status
 	rs.Status = st
 	now := datastore.RoundTime(clock.Now(ctx).UTC())
 	rs.EndTime = now
@@ -64,15 +65,24 @@ func (impl *Impl) endRun(ctx context.Context, rs *state.RunState, st run.Status)
 		},
 	})
 	for id, op := range rs.OngoingLongOps.GetOps() {
-		if !op.GetCancelRequested() {
+		switch pa := op.GetExecutePostAction(); {
+		case pa != nil:
+			// Must be a bug.
+			logging.Errorf(ctx, "BUG: Run with a non-final status(%q) has ongoing PostActions %s",
+				origSt, pa.Action.Name)
+		case !op.GetCancelRequested():
 			logging.Warningf(ctx, "Requesting best-effort cancellation of long op %q %T", id, op.GetWork())
 			op.CancelRequested = true
+
 		}
 	}
 
 	return eventbox.Chain(
 		func(ctx context.Context) error {
 			return impl.removeRunFromCLs(ctx, rs.ID, rs.CLs)
+		},
+		func(ctx context.Context) error {
+			return enqueueExecutePostActionTask(ctx, rs)
 		},
 		func(ctx context.Context) error {
 			txndefer.Defer(ctx, func(postTransCtx context.Context) {
