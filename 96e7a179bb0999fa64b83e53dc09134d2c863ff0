@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d5ee2b_34a748e7",
+        "filename": "cv/internal/cvtesting/e2e/large_cl_stack_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-28T21:20:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4483466a_b142c918",
+      "range": {
+        "startLine": 47,
+        "startChar": 12,
+        "endLine": 47,
+        "endChar": 14
+      },
+      "revId": "96e7a179bb0999fa64b83e53dc09134d2c863ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a1eaa71_1719a078",
@@ -120,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "346f1e49_7cf66a19",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-28T21:20:41Z",
+      "side": 1,
+      "message": "Correct because I think SideEffect function is not intended for making Run State change (and enqueueExecutePostActionTask is actually doing that). I\u0027d even consider making endRun accept ConfigGroup as an input since some of the callsite may already have config group in hand.",
+      "parentUuid": "1de70284_257aace0",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 4
+      },
+      "revId": "96e7a179bb0999fa64b83e53dc09134d2c863ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1262cbf9_0f420e10",
         "filename": "cv/internal/run/impl/handler/post_action.go",
         "patchSetId": 4
@@ -155,6 +203,30 @@
       "side": 1,
       "message": "I am on the fence. The deadline is a property of the long-op, but PostAction only takes the long-op payload. Thus, even if this constant is moved to the package, the package won\u0027t have a logic to use the constant. I can possibly add a helper function to the package.\n\n```\npackage postaction\n\nconst deadline \u003d ...\n\nfunc NewLongOp(...) *run.OngoingLongOps_Op {\n    return \u0026run.OngoingLongOps_Op{\n        Deadline: ...\n```\n\nHowever, It doesn\u0027t feel super necessary. I guess that\u0027s the same reason why the deadline for other longops are defined in this package?\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/start.go;l\u003d44\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/tryjobs.go;l\u003d40\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/triggers.go;l\u003d32",
       "parentUuid": "1262cbf9_0f420e10",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "96e7a179bb0999fa64b83e53dc09134d2c863ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "965c003c_72eafcfd",
+        "filename": "cv/internal/run/impl/handler/post_action.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-02-28T21:20:41Z",
+      "side": 1,
+      "message": "Fair enough. Eventually all of those magic values should be moved to service configuration though I don\u0027t have time for it at this moment. Therefore, I don\u0027t insist for this comment.",
+      "parentUuid": "1a34fa1a_69dcd3ec",
       "range": {
         "startLine": 30,
         "startChar": 0,
