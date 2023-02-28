@@ -16,6 +16,23 @@
       "message": "Should we move those css to a separate file?",
       "revId": "6331195dc00dbef170694cacfda9074189c05046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94241954_13d85d8a",
+        "filename": "milo/ui/src/pages/invocation_page/inv_lit_env_provider.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-02-28T00:48:58Z",
+      "side": 1,
+      "message": "nit: not sure how big of a change this is to Milo, and this is definitely for a separate CL, but have you considered using path imports? such as using `@/` for example?",
+      "revId": "6331195dc00dbef170694cacfda9074189c05046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
