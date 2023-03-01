@@ -132,6 +132,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa357a43_94f033f9",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-01T07:20:02Z",
+      "side": 1,
+      "message": "The advice I believe is largely motivated by limiting the duration for which exclusive write locks need to be held, as this can reduce performance. (Also for very long-lived transactions the transaction might eventually be aborted.) However, for the checkpoint record we do not expect any lock contention (unless the rare case of two tasks trying to use the same checkpoint, which is what we are trying to prevent).\n\nThe analysis should take a small amount of time (on the same order as serialisation/deserialisation of the data, which we don\u0027t normally worry about). Certainly less than one second for 1000 verdicts. In this sense, the transaction should still be short-lived.\n\nIt is also worth noting that regardless of what we do here, we will need to read the TestVariantBranch records in the same transaction as the updates to prevent cross-task data races. The cost of locking the checkpoint record should be insignificant compared to this.\n\nRegarding the two instances of the task. This is possible in some circumstances since we cannot guarantee exactly once delivery of tasks (either in creation or in execution). E.g. for execution:\nhttps://cloud.google.com/tasks/docs/common-pitfalls#duplicate_execution.",
+      "parentUuid": "8f8eb89f_ea2cd2ff",
+      "revId": "52c17ecdeb15f2611879a47f9c3bf18bf37da5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b0bb9a3_f861b2b4",
         "filename": "analysis/internal/changepoints/span.go",
         "patchSetId": 3
