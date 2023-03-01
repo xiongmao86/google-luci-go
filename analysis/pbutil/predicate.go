@@ -16,10 +16,13 @@
 package pbutil
 
 import (
+	"context"
+	"fmt"
 	"regexp"
 	"regexp/syntax"
 	"strings"
 
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 
 	atvpb "go.chromium.org/luci/analysis/proto/analyzedtestvariant"
@@ -27,7 +30,7 @@ import (
 )
 
 var (
-	// Unspecified is the error to be used when something is unpeicified when it's
+	// Unspecified is the error to be used when something is unspecified when it's
 	// supposed to.
 	Unspecified = errors.Reason("unspecified").Err()
 
@@ -159,5 +162,32 @@ func ValidateAnalyzedTestVariantPredicate(p *atvpb.Predicate) error {
 	if err := ValidateAnalyzedTestVariantStatus(p.Status); err != nil {
 		return errors.Annotate(err, "status").Err()
 	}
+	return nil
+}
+
+// ValidateTimeRange returns a non-nil error if tr is determined to be invalid.
+func ValidateTimeRange(ctx context.Context, tr *pb.TimeRange) error {
+	if tr == nil {
+		return Unspecified
+	}
+
+	earliest, err := AsTime(tr.Earliest)
+	if err != nil {
+		return errors.Annotate(err, "TimeRange.Earliest").Err()
+	}
+
+	latest, err := AsTime(tr.Latest)
+	if err != nil {
+		return errors.Annotate(err, "TimeRange.Latest").Err()
+	}
+
+	if !earliest.Before(latest) {
+		return fmt.Errorf("TimeRange: earliest must be before latest")
+	}
+
+	if !latest.Before(clock.Now(ctx)) {
+		return fmt.Errorf("TimeRange: latest must not be in the future")
+	}
+
 	return nil
 }

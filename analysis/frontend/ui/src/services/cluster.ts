@@ -132,6 +132,11 @@ export interface ClusteringVersion {
   algorithmsVersion: number;
 }
 
+export interface TimeRange {
+  earliest: string; // RFC 3339 encoded date/time.
+  latest: string; // RFC 3339 encoded date/time.
+}
+
 export interface QueryClusterSummariesRequest {
   // The LUCI project.
   project: string;
@@ -143,6 +148,9 @@ export interface QueryClusterSummariesRequest {
   // An AIP-132-style order_by clause, which specifies the sort order
   // of the result.
   orderBy: string;
+
+  // The time range over which to get the cluster summaries.
+  timeRange: TimeRange;
 
   // The resource name(s) of the metrics to include for each cluster
   // in the response.
