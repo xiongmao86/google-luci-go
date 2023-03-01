@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f814b0aa_fed1c393",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-01T07:06:55Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ve updated the batch size to 1000.",
+      "parentUuid": "0eb68779_f3209af8",
+      "revId": "3129c666d7f03bff9ef89fe9bb14ae7b15e49780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d0f63b4_79df4a75",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-01T06:21:48Z",
       "side": 1,
       "message": "ditto here",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 20
+      },
+      "revId": "3129c666d7f03bff9ef89fe9bb14ae7b15e49780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df797d07_b8052d1d",
+        "filename": "analysis/internal/changepoints/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-01T07:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d0f63b4_79df4a75",
       "range": {
         "startLine": 44,
         "startChar": 8,

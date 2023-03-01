@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6753814f_adb35aa4",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-01T07:06:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a3cb36d_c0ee5dad",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 6
+      },
+      "revId": "52c17ecdeb15f2611879a47f9c3bf18bf37da5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1e35952_410571b5",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-01T06:18:03Z",
       "side": 1,
       "message": "The Spanner mutations per transaction limit (formerly 20,000, now 40,000 [1]) is also a limit here. The mutation includes the value of the primary key, which is four components (Project, TestId, Variant, GitReferenceHash). So updating e.g. HotInputBuffer and RecentChangepointCount for all 10,000 test variant branches, we would need (4 + 2) * 10,000 \u003d 60,000 mutations. Which exceeds the limit.\n\n[1] https://cloud.google.com/blog/products/databases/cloud-spanner-doubles-the-number-of-updates-per-transaction",
+      "range": {
+        "startLine": 41,
+        "startChar": 71,
+        "endLine": 41,
+        "endChar": 78
+      },
+      "revId": "52c17ecdeb15f2611879a47f9c3bf18bf37da5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93042cd0_aaa1df8e",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-01T07:06:55Z",
+      "side": 1,
+      "message": "Thank you for the info. I have updated the comment.",
+      "parentUuid": "f1e35952_410571b5",
       "range": {
         "startLine": 41,
         "startChar": 71,
@@ -66,6 +114,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8f8eb89f_ea2cd2ff",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-01T07:06:55Z",
+      "side": 1,
+      "message": "At this point, the read and write transaction happen next to each other, but later, when we implement the change point analysis, the write only happens after all the analysis.\n\nIt means if we keep the read and write in the same transaction, the transaction can live quite long. In [1], it states that \"Clients should attempt to minimize the amount of time a transaction is active\".\n\n\u003e Otherwise if for some reason two instances of the task are running, they can race and both insert the same batches.\n\nI wonder in which scenario it may happen. Is it because something are wrong with the task queue, or pubsub?\n\n[1] https://pkg.go.dev/cloud.google.com/go/spanner#ReadWriteTransaction",
+      "parentUuid": "1710306e_c2a15d34",
+      "revId": "52c17ecdeb15f2611879a47f9c3bf18bf37da5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b0bb9a3_f861b2b4",
         "filename": "analysis/internal/changepoints/span.go",
         "patchSetId": 3
@@ -77,6 +143,30 @@
       "writtenOn": "2023-03-01T06:18:03Z",
       "side": 1,
       "message": "We break this rule in various places in LUCI Analysis because we were not aware of it at the time. But generally it is better to just pass values unless you really need the pointer for semantic reasons.\ngo/go-style/decisions#pass-values",
+      "range": {
+        "startLine": 30,
+        "startChar": 43,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "52c17ecdeb15f2611879a47f9c3bf18bf37da5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd68c13_e606cd15",
+        "filename": "analysis/internal/changepoints/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-01T07:06:55Z",
+      "side": 1,
+      "message": "Interesting. Not only for LUCI Analysis, I have seen pointer passing in many other projects.\n\nIt\u0027s curious that go/go-style/decisions#pass-values only advises not to do it, but does not state the reason behind. I think maybe it\u0027s safer, and it may have some performance implication as well.",
+      "parentUuid": "8b0bb9a3_f861b2b4",
       "range": {
         "startLine": 30,
         "startChar": 43,
