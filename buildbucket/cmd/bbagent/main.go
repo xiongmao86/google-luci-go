@@ -495,6 +495,7 @@ func mainImpl() int {
 	hostname := flag.String("host", "", "Buildbucket server hostname")
 	buildID := flag.Int64("build-id", 0, "Buildbucket build ID")
 	useGCEAccount := flag.Bool("use-gce-account", false, "Use GCE metadata service account for all calls")
+	cacheBase := flag.String("cache-base", "", "Directory where all the named caches are mounted for the build")
 	outputFile := luciexe.AddOutputFlagToSet(flag.CommandLine)
 
 	flag.Parse()
@@ -645,11 +646,15 @@ func mainImpl() int {
 	var statusDetails *bbpb.StatusDetails
 	var subprocErr error
 	builds, err := host.Run(cctx, opts, func(ctx context.Context, hostOpts host.Options, deadlineEvntCh <-chan lucictx.DeadlineEvent, shutdown func()) {
+		cache := bbclientInput.input.GetCacheDir()
+		if bbclientInput.input.Build.GetInfra().GetBackend() != nil && *cacheBase != "" {
+			cache = *cacheBase
+		}
 		logging.Infof(ctx, "running luciexe: %q", exeArgs)
-		logging.Infof(ctx, "  (cache dir): %q", bbclientInput.input.CacheDir)
+		logging.Infof(ctx, "  (cache dir): %q", cache)
 		invokeOpts := &invoke.Options{
 			BaseDir:  hostOpts.BaseDir,
-			CacheDir: bbclientInput.input.CacheDir,
+			CacheDir: cache,
 			Env:      environ.System(),
 		}
 		experiments := stringset.NewFromSlice(bbclientInput.input.Build.Input.Experiments...)
