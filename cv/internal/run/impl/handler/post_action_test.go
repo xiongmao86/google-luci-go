@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package postaction
+package handler
 
 import (
 	"testing"
@@ -27,7 +27,7 @@ import (
 func TestIsTriggeringConditionMet(t *testing.T) {
 	t.Parallel()
 
-	Convey("IsTriggeringConditionMet", t, func() {
+	Convey("isTriggeringConditionMet", t, func() {
 		pa := &cfgpb.ConfigGroup_PostAction{Name: "action q"}
 		addCond := func(m string, sts ...apipb.Run_Status) {
 			pa.Conditions = append(pa.Conditions, &cfgpb.ConfigGroup_PostAction_TriggeringCondition{
@@ -38,11 +38,11 @@ func TestIsTriggeringConditionMet(t *testing.T) {
 		r := &run.Run{}
 		shouldMeet := func(m run.Mode, st run.Status) {
 			r.Mode, r.Status = m, st
-			So(IsTriggeringConditionMet(pa, r), ShouldBeTrue)
+			So(isTriggeringConditionMet(pa, r), ShouldBeTrue)
 		}
 		shouldNotMeet := func(m run.Mode, st run.Status) {
 			r.Mode, r.Status = m, st
-			So(IsTriggeringConditionMet(pa, r), ShouldBeFalse)
+			So(isTriggeringConditionMet(pa, r), ShouldBeFalse)
 		}
 		addCond("DRY_RUN", apipb.Run_SUCCEEDED, apipb.Run_CANCELLED)
 		addCond("FULL_RUN", apipb.Run_SUCCEEDED, apipb.Run_FAILED)
