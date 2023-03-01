@@ -128,3 +128,16 @@ export class TestHistoryDurationGraphElement extends MiloBaseElement {
     `,
   ];
 }
+
+declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
+  namespace JSX {
+    interface IntrinsicElements {
+      'milo-th-duration-graph': {};
+    }
+  }
+}
+
+export function DurationGraph() {
+  return <milo-th-duration-graph />;
+}
