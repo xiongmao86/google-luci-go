@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7f0e52e4_10a2585c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-01T19:29:27Z",
+      "side": 1,
+      "message": "Yes, roughly correct.\n\n`handleEnqueueRBETask` is invoked via Cloud Tasks services as a handler for a Cloud Task transactionally enqueued from Swarming Python side when submitting a Swarming task that uses RBE.\n\nCloud Tasks by default will keep retrying the handler until it succeeds (basically).\n\n`InternalsService.ExpireSlice` currently has a bug (calls `logging.info`, but `logging` module is not actually imported; stupid python, stupid useless pylint). It always fails with INTERNAL error due to that.\n\n`CreateReservation` is API implemented by the RBE service. \"Reservation\" is basically \"a task\". This API returns FAILED_PRECONDITION in some circumstances (if there are no RBE bots that match constraints on dimensions specified in the reservation).\n\nWhen submitting a Swarming task with e.g. 5m expiration time and non-fullfillable constraints, Swarming Python creates a Cloud Task that calls `handleEnqueueRBETask`, which calls `CreateReservation`, which returns FAILED_PRECONDITION, resulting in a call to `InternalsService.ExpireSlice`, which fails with INTERNAL error, which is returned as an overall outcome of `handleEnqueueRBETask`, which triggers a retry on Cloud Tasks level (with exponential delay between attempts).\n\nIf nothing changes (i.e. the reservation is still non-fullfillable, `InternalsService.ExpireSlice` is still crashing), this retry loop will keep happening ~\u003d forever. In particular it will keep happening after 5m, when the original Swarming task expires and we don\u0027t care about it anymore.\n\nThis CL is makes sure retry loops (caused by whatever reason) always end if the original Swarming task is no longer relevant (was expired, was canceled, actually already running).",
+      "parentUuid": "93e58617_bc542f3e",
+      "revId": "faa617fe643bfce7d2d39af3c7e36f25502333c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b8836d47_715ff8d4",
         "filename": "swarming/server/model/taskrequest.go",
         "patchSetId": 1
