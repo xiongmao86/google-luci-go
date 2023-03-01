@@ -16,6 +16,29 @@
       "message": "For the TestHistory ingestion, I think we went with the largest batch size we could get away with. But the row size was small, a few hundred bytes typically.\n\nThe official guidance says we should aim for 1-5 MB of mutations at a time, with tuning thereafter based on measured throughput.\nhttps://cloud.google.com/spanner/docs/bulk-loading#commit-size\n\nAssuming 2KB per row, 1-5MB translates to around 500-2500 at a time.",
       "revId": "3129c666d7f03bff9ef89fe9bb14ae7b15e49780",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d0f63b4_79df4a75",
+        "filename": "analysis/internal/changepoints/span.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-01T06:21:48Z",
+      "side": 1,
+      "message": "ditto here",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 20
+      },
+      "revId": "3129c666d7f03bff9ef89fe9bb14ae7b15e49780",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
