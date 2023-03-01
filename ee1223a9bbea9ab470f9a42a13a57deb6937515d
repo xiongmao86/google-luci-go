@@ -22,6 +22,30 @@
       },
       "revId": "ee1223a9bbea9ab470f9a42a13a57deb6937515d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cf2cafe_6b7fc98a",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 834,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-01T00:11:44Z",
+      "side": 1,
+      "message": "Thanks. Fixed that.\n\nI also deleted the table in integration tests. For that, this CL will need to be +1 again.",
+      "parentUuid": "c5bc2c8f_6c0f6ce0",
+      "range": {
+        "startLine": 834,
+        "startChar": 34,
+        "endLine": 834,
+        "endChar": 45
+      },
+      "revId": "ee1223a9bbea9ab470f9a42a13a57deb6937515d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
