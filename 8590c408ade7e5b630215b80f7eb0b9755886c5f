@@ -16,6 +16,80 @@
       "message": "Demo: https://aredulla-dot-luci-analysis-dev.appspot.com/",
       "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e92b421e_56fbddf2",
+        "filename": "analysis/internal/analysis/cluster_summaries.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-01T07:04:06Z",
+      "side": 1,
+      "message": "If the client specifies a before and after time that is more than 90 days ago, they will get an error like \"earliest must be before latest\". I guess we could add yet more validation to solve this, but I am tempted to instead remove the bounding and instead reject requests that ask for \u003e90 day old data (we don\u0027t have it).\n\nIf we do this, we should probably be slightly tolerant about the time range (e.g allow up to 90 days + 30 minutes) to allow for some client clock drift.",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e7c5a5d_5ef6e6d2",
+        "filename": "analysis/pbutil/predicate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-01T07:04:06Z",
+      "side": 1,
+      "message": "I think we should be a little bit permissive of times in the future, perhaps half an hour. This will allow for some client clock drift while identifying anyone who did something actually weird (e.g. specified a timestamp in a wrong (non-UTC) timezone).",
+      "range": {
+        "startLine": 188,
+        "startChar": 19,
+        "endLine": 188,
+        "endChar": 33
+      },
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "692395cc_730a2ee7",
+        "filename": "analysis/pbutil/predicate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-01T07:04:06Z",
+      "side": 1,
+      "message": "nit: I think that this is probably best moved into the RPC. Alternatively, the \nthe method should be named to indicate we disallow times in the future. \n(There is nothing inherently invalid about a TimeRange that describes the future, it is more a property of the RPC.)",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "240d2319_6479ddb6",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-01T07:04:06Z",
+      "side": 1,
+      "message": "nit: Please document the range of data we can provide. (E.g. valid values are from 90 days ago until now.)",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
