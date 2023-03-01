@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5270e400_5ae0c46c",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-03-01T00:13:29Z",
+      "side": 1,
+      "message": "bbagent and backend should check `buildbucket.DuplicateTask` and `buildbucket.TaskWithCollidedRequestID` tags so that they could abandon double scheduled tasks.",
+      "parentUuid": "fd535adb_aadaba82",
+      "range": {
+        "startLine": 55,
+        "startChar": 41,
+        "endLine": 55,
+        "endChar": 78
+      },
+      "revId": "8687df152a2266d0984e58025fa46c77591323cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "daab19db_d15eb2ed",
