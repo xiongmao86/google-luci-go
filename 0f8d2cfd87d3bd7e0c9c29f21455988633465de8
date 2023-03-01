@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85a87a1e_0c064a0b",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-01T22:33:39Z",
+      "side": 1,
+      "message": "nit: refer to my another comment. It can be moved out to an upper level.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 2
+      },
+      "revId": "0f8d2cfd87d3bd7e0c9c29f21455988633465de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb3079c_57caedc0",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-01T22:33:39Z",
+      "side": 1,
+      "message": "Just tested. Actually, we can directly use `return errors.Annotate(err, \"failed to get build %d\", req.BuildId).Err()` without checking `isAppStatusErr` or not. Thus, the 4 lines can be shrinked to 1 line. The application knows what grpc code to use as long as the err hasn\u0027t discarded the appstatus tag.\n\nSame for other places in this CL and yesterday\u0027s CL.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 90
+      },
+      "revId": "0f8d2cfd87d3bd7e0c9c29f21455988633465de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67435970_7ee8d3a3",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-01T22:33:39Z",
+      "side": 1,
+      "message": "This whole part is confusing and took me quite a while to understand. It seems we rely on the error to determine which token it is. emmm, Looks weird. It\u0027s like a hidden magic. Neither `validateToken` function name or the comment doesn\u0027t imply it. \n\nHow about directly call `validateToken(ctx, req.BuildId, pb.TokenBody_BUILD)` here if L221 returns err?",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 2
+      },
+      "revId": "0f8d2cfd87d3bd7e0c9c29f21455988633465de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
