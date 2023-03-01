@@ -56,6 +56,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "3a1a1a8b_47f4e491",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-03-01T19:40:04Z",
+      "side": 1,
+      "message": "got it, thanks for the explanation! makes sense to me",
+      "parentUuid": "7f0e52e4_10a2585c",
+      "revId": "faa617fe643bfce7d2d39af3c7e36f25502333c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b8836d47_715ff8d4",
         "filename": "swarming/server/model/taskrequest.go",
         "patchSetId": 1
