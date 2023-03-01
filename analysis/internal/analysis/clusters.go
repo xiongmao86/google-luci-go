@@ -83,14 +83,24 @@ type TopCount struct {
 }
 
 // RebuildAnalysis re-builds the cluster summaries analysis from
-// clustered test results.
-func (c *Client) RebuildAnalysis(ctx context.Context, luciProject string) error {
+// clustered test results for all LUCI projects.
+func (c *Client) RebuildAnalysis(ctx context.Context) error {
+	dataset := c.client.Dataset("internal")
+	return c.rebuildAnalysisForDataset(ctx, dataset, true)
+}
+
+// RebuildAnalysisDeprecated re-builds the cluster summaries analysis from
+// clustered test results for a given LUCI project.
+func (c *Client) RebuildAnalysisDeprecated(ctx context.Context, luciProject string) error {
 	datasetID, err := bqutil.DatasetForProject(luciProject)
 	if err != nil {
 		return errors.Annotate(err, "getting dataset").Err()
 	}
 	dataset := c.client.Dataset(datasetID)
+	return c.rebuildAnalysisForDataset(ctx, dataset, false)
+}
 
+func (c *Client) rebuildAnalysisForDataset(ctx context.Context, dataset *bigquery.Dataset, aggregateByProject bool) error {
 	dstTable := dataset.Table("cluster_summaries")
 
 	var precomputeList []string
@@ -130,10 +140,15 @@ func (c *Client) RebuildAnalysis(ctx context.Context, luciProject string) error 
 		expr := `TO_JSON(STRUCT(` + strings.Join(selectLists[i], ",\n") + `))`
 		selectList = append(selectList, fmt.Sprintf("%s AS %s,", expr, columnName))
 	}
+	projectSelection := ""
+	if aggregateByProject {
+		projectSelection = "project, "
+	}
 
 	q := c.client.Query(`
 		WITH clustered_failures_latest AS (
 		  SELECT
+		  	` + projectSelection + `
 			cluster_algorithm,
 			cluster_id,
 			test_result_system,
@@ -142,11 +157,12 @@ func (c *Client) RebuildAnalysis(ctx context.Context, luciProject string) error 
 			ARRAY_AGG(cf ORDER BY last_updated DESC LIMIT 1)[OFFSET(0)] as f
 		  FROM clustered_failures cf
 		  WHERE partition_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)
-		  GROUP BY cluster_algorithm, cluster_id, test_result_system, test_result_id, partition_time
+		  GROUP BY ` + projectSelection + ` cluster_algorithm, cluster_id, test_result_system, test_result_id, partition_time
 		  HAVING f.is_included
 		),
 		clustered_failures_precompute AS (
 		  SELECT
+		  ` + projectSelection + `
 			cluster_algorithm,
 			cluster_id,
 			f,
@@ -166,6 +182,7 @@ func (c *Client) RebuildAnalysis(ctx context.Context, luciProject string) error 
 		  FROM clustered_failures_latest
 		)
 		SELECT
+			` + projectSelection + `
 			cluster_algorithm,
 			cluster_id,
 			` + strings.Join(selectList, "\n") + `
@@ -183,7 +200,7 @@ func (c *Client) RebuildAnalysis(ctx context.Context, luciProject string) error 
 			APPROX_TOP_COUNT(f.test_id, 5) as top_test_ids,
 			APPROX_TOP_COUNT(IF(f.bug_tracking_component.system = 'monorail', f.bug_tracking_component.component, NULL), 5) as top_monorail_components,
 		FROM clustered_failures_precompute
-		GROUP BY cluster_algorithm, cluster_id
+		GROUP BY ` + projectSelection + ` cluster_algorithm, cluster_id
 	`)
 	q.DefaultDatasetID = dataset.DatasetID
 	q.Dst = dstTable
@@ -219,13 +236,110 @@ func (c *Client) RebuildAnalysis(ctx context.Context, luciProject string) error 
 //
 // We currently only purge the last 7 days to keep purging costs to a minimum and
 // as this is as far as QueryClusterSummaries looks back.
-func (c *Client) PurgeStaleRows(ctx context.Context, luciProject string) error {
+func (c *Client) PurgeStaleRows(ctx context.Context) error {
+	dataset := c.client.Dataset("internal")
+	// If something goes wrong with this statement it deletes everything
+	// for some reason, the system can be restored as follows:
+	// - Fix the statement.
+	// - Bump the algorithm version on all algorithms, to trigger a
+	//   re-clustering and re-export of all test results.
+	q := c.client.Query(`
+		DELETE FROM clustered_failures cf1
+		WHERE
+			-- Delete from the last 7 days only for cost reasons.
+			cf1.partition_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY) AND (
+				(
+					-- Not the latest (project, cluster, test result) entry.
+					cf1.last_updated < (
+						SELECT MAX(cf2.last_updated)
+						FROM clustered_failures cf2
+						WHERE cf2.partition_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)
+							AND cf2.partition_time = cf1.partition_time
+							AND cf2.project = cf1.project
+							AND cf2.cluster_algorithm = cf1.cluster_algorithm
+							AND cf2.cluster_id = cf1.cluster_id
+							AND cf2.chunk_id = cf1.chunk_id
+							AND cf2.chunk_index = cf1.chunk_index
+					)
+				) OR (
+					-- Or is the latest (project, cluster, test result) entry, but test result
+					-- is no longer in cluster.
+					NOT COALESCE(cf1.is_included, FALSE) AND
+					-- It is possible to have multiple rows exported for the same
+					-- clustered failure in close time proximity (for example,
+					-- a failure is added into a rule cluster, and then removed
+					-- again in response to a rule change).
+					-- Even though in the Spanner ClusteringState table the insert
+					-- will occur become visible before the delete, there is no
+					-- similar guarantee for the BigQuery export: the delete could
+					-- become visible before the insert.
+					-- To avoid us deleting the deletion before the insert lands,
+					-- and as a result never deleting the insert, we wait a short time.
+					cf1.last_updated < TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 20 MINUTE)
+				)
+			) AND
+			-- Don't try to delete rows in the BigQuery streaming buffer unless fastDeletion enabled.
+			(@fastDeletion OR cf1.last_updated < TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 40 MINUTE))
+	`)
+	q.DefaultDatasetID = dataset.DatasetID
+	q.Parameters = []bigquery.QueryParameter{
+		{Name: "fastDeletion", Value: c.fastDeletionEnabled},
+	}
+
+	job, err := q.Run(ctx)
+	if err != nil {
+		return errors.Annotate(err, "purge stale rows").Err()
+	}
+
+	waitCtx, cancel := context.WithTimeout(ctx, time.Minute*5)
+	defer cancel()
+
+	js, err := job.Wait(waitCtx)
+	if err != nil {
+		// BigQuery specifies that rows are kept in the streaming buffer for
+		// 30 minutes, but sometimes exceeds this SLO. We could be less
+		// aggressive at deleting rows, but that would make the average-case
+		// experience worse. These errors should only occur occasionally,
+		// so it is better to ignore them.
+		if strings.Contains(err.Error(), "would affect rows in the streaming buffer, which is not supported") {
+			logging.Warningf(ctx, "Row purge failed because rows were in the streaming buffer for over 30 minutes. "+
+				"If this message occurs more than 25 percent of the time, it should be investigated.")
+			return nil
+		}
+		return errors.Annotate(err, "waiting for stale row purge to complete").Err()
+	}
+	if js.Err() != nil {
+		return errors.Annotate(err, "purge stale rows failed").Err()
+	}
+	return nil
+}
+
+// PurgeStaleRowsDeprecated purges stale clustered failure rows from the per-project table.
+// Stale rows are those rows which have been superseded by a new row with a later
+// version, or where the latest version of the row has the row not included in a
+// cluster.
+// This is necessary for:
+//   - Our QueryClusterSummaries query, which for performance reasons (UI-interactive)
+//     does not do filtering to fetch the latest version of rows and instead uses all
+//     rows.
+//   - Keeping the size of the BigQuery table to a minimum.
+//
+// We currently only purge the last 7 days to keep purging costs to a minimum and
+// as this is as far as QueryClusterSummaries looks back.
+func (c *Client) PurgeStaleRowsDeprecated(ctx context.Context, luciProject string) error {
 	datasetID, err := bqutil.DatasetForProject(luciProject)
 	if err != nil {
 		return errors.Annotate(err, "getting dataset").Err()
 	}
 	dataset := c.client.Dataset(datasetID)
+	return c.purgeStaleRowsForDataset(ctx, dataset, false)
+}
 
+func (c *Client) purgeStaleRowsForDataset(ctx context.Context, dataset *bigquery.Dataset, requireProjectEqual bool) error {
+	projectEqualStatement := ""
+	if requireProjectEqual {
+		projectEqualStatement = "AND cf2.project = cf1.project"
+	}
 	// If something goes wrong with this statement it deletes everything
 	// for some reason, the system can be restored as follows:
 	// - Fix the statement.
@@ -243,6 +357,7 @@ func (c *Client) PurgeStaleRows(ctx context.Context, luciProject string) error {
 						FROM clustered_failures cf2
 						WHERE cf2.partition_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)
 							AND cf2.partition_time = cf1.partition_time
+							` + projectEqualStatement + `
 							AND cf2.cluster_algorithm = cf1.cluster_algorithm
 							AND cf2.cluster_id = cf1.cluster_id
 							AND cf2.chunk_id = cf1.chunk_id
@@ -290,7 +405,7 @@ func (c *Client) PurgeStaleRows(ctx context.Context, luciProject string) error {
 		// so it is better to ignore them.
 		if strings.Contains(err.Error(), "would affect rows in the streaming buffer, which is not supported") {
 			logging.Warningf(ctx, "Row purge failed for %v because rows were in the streaming buffer for over 30 minutes. "+
-				"If this message occurs more than 25 percent of the time, it should be investigated.", luciProject)
+				"If this message occurs more than 25 percent of the time, it should be investigated.", dataset.DatasetID)
 			return nil
 		}
 		return errors.Annotate(err, "waiting for stale row purge to complete").Err()
