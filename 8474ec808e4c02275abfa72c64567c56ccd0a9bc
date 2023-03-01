@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8e306b3_4bf1400b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-01T01:29:24Z",
+      "side": 1,
+      "message": "Spanner tables created in luci-analysis and chops-weetbix-dev. Landing this CL now.",
+      "revId": "8474ec808e4c02275abfa72c64567c56ccd0a9bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
