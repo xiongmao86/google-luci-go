@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "93e58617_bc542f3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-03-01T15:14:21Z",
+      "side": 1,
+      "message": "Trying to understand the bug and how this CL fixes it... \n\nSo my understanding is that `handleEnqueueRBETask` is called to create a reservation for an RBE task. Then `CreateReservation` responds by calling `reservationDenied`? Which calls python swarming `InternalsService.ExpireSlice`, which does nothing and is essentially noop. And then `handleEnqueueRBETask` gets called again and loop continues...\n\n\n(also where is `CreateReservation` implemented? I found the proto but no implementation) \n\nlmk if that is correct",
+      "parentUuid": "6fbb2160_f4419a05",
+      "revId": "faa617fe643bfce7d2d39af3c7e36f25502333c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b8836d47_715ff8d4",
         "filename": "swarming/server/model/taskrequest.go",
         "patchSetId": 1
