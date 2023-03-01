@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cda5f764_3074262d",
+        "filename": "analysis/internal/analysis/clusters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-01T06:31:39Z",
+      "side": 1,
+      "message": "Do we need to copy the entire method? Would it be possible to refactor them to share most of the implementation but only pass the bit that is different (e.g. the dataset?).",
+      "revId": "3c0ab1f2480c18189252edb3918dfbaeb4c81d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
