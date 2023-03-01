@@ -25,6 +25,11 @@ export interface OrderBy {
   isAscending: boolean,
 }
 
+export interface TimeInterval {
+  id: string; // ID for the time interval, e.g. '3d'
+  label: string; // Human-readable name for the time interval, e.g. '3 days'
+  duration: number; // Duration of the time interval in hours
+}
 
 export function useFilterParam(): [string, (failureFilter: string) => void] {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -46,6 +51,33 @@ export function useFilterParam(): [string, (failureFilter: string) => void] {
   }
 
   return [failureFilter, updateFailureFilterParam];
+}
+
+export function useIntervalParam(intervals: TimeInterval[]): [TimeInterval, (selectedInterval: TimeInterval) => void] {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const intervalParam = searchParams.get('interval') || '';
+  let interval = intervals[0];
+  if (intervalParam) {
+    const match = intervals.find((option) => option.id === intervalParam);
+    if (match) {
+      interval = match;
+    }
+  }
+
+  function updateIntervalParam(selectedInterval: TimeInterval) {
+    const params : ParamKeyValuePair[] = [];
+
+    for (const [k, v] of searchParams.entries()) {
+      if (k !== 'interval') {
+        params.push([k, v]);
+      }
+    }
+
+    params.push(['interval', selectedInterval.id]);
+    setSearchParams(params);
+  }
+
+  return [interval, updateIntervalParam];
 }
 
 export function useOrderByParam(metrics: Metric[]): [OrderBy | undefined, (orderBy: OrderBy) => void] {

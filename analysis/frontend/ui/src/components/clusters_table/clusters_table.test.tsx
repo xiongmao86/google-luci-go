@@ -15,6 +15,7 @@
 import '@testing-library/jest-dom';
 
 import fetchMock from 'fetch-mock-jest';
+import MockDate from 'mockdate';
 
 import {
   fireEvent,
@@ -23,9 +24,11 @@ import {
   within,
 } from '@testing-library/react';
 
+import dayjs from 'dayjs';
 import {
   QueryClusterSummariesRequest,
   QueryClusterSummariesResponse,
+  TimeRange,
 } from '@/services/cluster';
 import { Metric } from '@/services/metrics';
 import { renderWithRouterAndClient } from '@/testing_tools/libs/mock_router';
@@ -38,8 +41,14 @@ import {
 import { mockFetchMetrics } from '@/testing_tools/mocks/metrics_mock';
 
 import ClustersTable from './clusters_table';
+import { TimeIntervalOptions } from './clusters_table_form/clusters_table_interval_selection/clusters_table_interval_selection';
 
 describe('Test ClustersTable component', () => {
+  const testNow = '2023-02-01 04:05:06.789+10:00';
+
+  beforeAll(() => {
+    MockDate.set(testNow);
+  });
   beforeEach(() => {
     mockFetchAuthState();
   });
@@ -47,6 +56,14 @@ describe('Test ClustersTable component', () => {
     fetchMock.mockClear();
     fetchMock.reset();
   });
+  afterAll(() => {
+    MockDate.reset();
+  });
+
+  const timeRange : TimeRange = {
+    earliest: dayjs(testNow).subtract(TimeIntervalOptions[0].duration, 'hours').toISOString(),
+    latest: dayjs(testNow).toISOString(),
+  };
 
   it('should display column headings reflecting the system metrics', async () => {
     const metrics : Metric[] = [{
@@ -76,6 +93,7 @@ describe('Test ClustersTable component', () => {
     // Only default metrics (i.e. metric A and B) should be queried and shown.
     const request: QueryClusterSummariesRequest = {
       project: 'testproject',
+      timeRange: timeRange,
       orderBy: 'metrics.`metric-b`.value desc',
       failureFilter: '',
       metrics: ['metrics/metric-a', 'metrics/metric-b'],
@@ -100,6 +118,7 @@ describe('Test ClustersTable component', () => {
     ];
     const request: QueryClusterSummariesRequest = {
       project: 'testproject',
+      timeRange: timeRange,
       orderBy: 'metrics.`critical-failures-exonerated`.value desc',
       failureFilter: '',
       metrics: ['metrics/human-cls-failed-presubmit',
@@ -122,6 +141,7 @@ describe('Test ClustersTable component', () => {
 
     const request: QueryClusterSummariesRequest = {
       project: 'testproject',
+      timeRange: timeRange,
       orderBy: 'metrics.`critical-failures-exonerated`.value desc',
       failureFilter: '',
       metrics: ['metrics/human-cls-failed-presubmit',
@@ -147,6 +167,7 @@ describe('Test ClustersTable component', () => {
     const ruleCluster = getMockRuleClusterSummary('10000000000000001000000000000000');
     const request: QueryClusterSummariesRequest = {
       project: 'testproject',
+      timeRange: timeRange,
       orderBy: 'metrics.`critical-failures-exonerated`.value desc',
       failureFilter: '',
       metrics: ['metrics/human-cls-failed-presubmit',
@@ -167,6 +188,7 @@ describe('Test ClustersTable component', () => {
     // Prepare an updated set of clusters to show after sorting.
     const updatedRequest: QueryClusterSummariesRequest = {
       project: 'testproject',
+      timeRange: timeRange,
       orderBy: 'metrics.`failures`.value desc',
       failureFilter: '',
       metrics: ['metrics/human-cls-failed-presubmit',
@@ -196,6 +218,7 @@ describe('Test ClustersTable component', () => {
     const ruleCluster = getMockRuleClusterSummary('10000000000000001000000000000000');
     const request: QueryClusterSummariesRequest = {
       project: 'testproject',
+      timeRange: timeRange,
       orderBy: 'metrics.`critical-failures-exonerated`.value desc',
       failureFilter: '',
       metrics: ['metrics/human-cls-failed-presubmit',
@@ -216,6 +239,7 @@ describe('Test ClustersTable component', () => {
     // Prepare an updated set of clusters to show after filtering.
     const updatedRequest: QueryClusterSummariesRequest = {
       project: 'testproject',
+      timeRange: timeRange,
       orderBy: 'metrics.`critical-failures-exonerated`.value desc',
       failureFilter: 'new_criteria',
       metrics: ['metrics/human-cls-failed-presubmit',
@@ -245,6 +269,7 @@ describe('Test ClustersTable component', () => {
     ];
     const request: QueryClusterSummariesRequest = {
       project: 'testproject',
+      timeRange: timeRange,
       orderBy: 'metrics.`critical-failures-exonerated`.value desc',
       failureFilter: '',
       metrics: ['metrics/human-cls-failed-presubmit',
@@ -266,6 +291,7 @@ describe('Test ClustersTable component', () => {
 
     const request2 = {
       project: 'testproject',
+      timeRange: timeRange,
       failureFilter: '',
       orderBy: 'metrics.`critical-failures-exonerated`.value desc',
       metrics: ['metrics/critical-failures-exonerated', 'metrics/failures'],
@@ -312,6 +338,7 @@ describe('Test ClustersTable component', () => {
     // Only default metrics (i.e. metric A and B) should be queried and shown.
     const request: QueryClusterSummariesRequest = {
       project: 'testproject',
+      timeRange: timeRange,
       orderBy: 'metrics.`metric-a`.value desc',
       failureFilter: '',
       metrics: ['metrics/metric-a', 'metrics/metric-b'],
@@ -328,10 +355,12 @@ describe('Test ClustersTable component', () => {
 
     fireEvent.mouseDown(within(screen.getByTestId('metrics-selection')).getByRole('button'));
 
-    const request2: QueryClusterSummariesRequest = { 'project': 'testproject',
-      'failureFilter': '',
-      'orderBy': 'metrics.`metric-a`.value desc',
-      'metrics': ['metrics/metric-a', 'metrics/metric-b', 'metrics/metric-c'],
+    const request2: QueryClusterSummariesRequest = {
+      project: 'testproject',
+      failureFilter: '',
+      timeRange: timeRange,
+      orderBy: 'metrics.`metric-a`.value desc',
+      metrics: ['metrics/metric-a', 'metrics/metric-b', 'metrics/metric-c'],
     };
     const response2 = { clusterSummaries: [] };
 
@@ -343,6 +372,7 @@ describe('Test ClustersTable component', () => {
 
     const request3 = {
       project: 'testproject',
+      timeRange: timeRange,
       failureFilter: '',
       orderBy: 'metrics.`metric-c`.value desc',
       metrics: ['metrics/metric-b', 'metrics/metric-c'],
