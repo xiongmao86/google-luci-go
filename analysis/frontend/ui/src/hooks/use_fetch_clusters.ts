@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import dayjs from 'dayjs';
 import { useQuery, UseQueryResult } from 'react-query';
 
 import {
@@ -60,13 +61,19 @@ const useFetchClusters = (
     failureFilter: string,
     orderBy: OrderBy | undefined,
     metrics: Metric[],
+    duration: number,
 ): UseQueryResult<QueryClusterSummariesResponse, Error> => {
   const clustersService = getClustersService();
   return useQuery(
-      ['clusters', project, failureFilter, orderByClause(orderBy), metricsKey(metrics)],
+      ['clusters', project, failureFilter, orderByClause(orderBy), metricsKey(metrics), duration],
       async () => {
+        const now = dayjs();
         const request : QueryClusterSummariesRequest = {
           project: project,
+          timeRange: {
+            earliest: now.subtract(duration, 'hours').toISOString(),
+            latest: now.toISOString(),
+          },
           failureFilter: failureFilter,
           orderBy: orderByClause(orderBy),
           metrics: metrics.map((m) => m.name),

@@ -23,7 +23,6 @@ import (
 	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 
-	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/appstatus"
@@ -87,34 +86,6 @@ func validateTable(ctx context.Context, realm, cloudProject, dataset, table stri
 	return err
 }
 
-func validateTimeRange(ctx context.Context, timeRange *pb.TimeRange) error {
-	switch {
-	case timeRange.GetEarliest() == nil:
-		return unspecified("timeRange.Earliest")
-	case timeRange.GetLatest() == nil:
-		return unspecified("timeRange.Latest")
-	}
-
-	earliest, err := pbutil.AsTime(timeRange.Earliest)
-	if err != nil {
-		return err
-	}
-
-	latest, err := pbutil.AsTime(timeRange.Latest)
-	if err != nil {
-		return err
-	}
-
-	if !earliest.Before(latest) {
-		return fmt.Errorf("timeRange: earliest must be before latest")
-	}
-
-	if !latest.Before(clock.Now(ctx)) {
-		return fmt.Errorf("timeRange: latest must not be in the future")
-	}
-	return nil
-}
-
 func validateExportTestVariantsRequest(ctx context.Context, req *adminpb.ExportTestVariantsRequest) error {
 	if req.GetRealm() == "" {
 		return unspecified("realm")
@@ -123,7 +94,7 @@ func validateExportTestVariantsRequest(ctx context.Context, req *adminpb.ExportT
 		return err
 	}
 
-	return validateTimeRange(ctx, req.GetTimeRange())
+	return pbutil.ValidateTimeRange(ctx, req.GetTimeRange())
 }
 
 type rangeInTime struct {
