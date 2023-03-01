@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cebb321_19935953",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-03-01T18:08:52Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m still trying to figure out where/how to enforce I\u0027m thinking on the model side before any changes happen to it I\u0027ll check that they\u0027re the exact same. I still have to poke around at that.",
+      "parentUuid": "4a75d335_4f9bb6e0",
+      "revId": "d068424ad6b113d4c4326534129d035b313df3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9f816d0_db0c3ccd",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-02-28T20:59:00Z",
       "side": 1,
       "message": "Nit: run-on sentence",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 70
+      },
+      "revId": "d068424ad6b113d4c4326534129d035b313df3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1d55f84_e11db504",
+        "filename": "auth_service/internal/permissions/proto/permissions.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-03-01T18:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9f816d0_db0c3ccd",
       "range": {
         "startLine": 25,
         "startChar": 0,
