@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c935af_40d3d315",
+        "filename": "cv/internal/run/impl/handler/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-01T00:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "346f1e49_7cf66a19",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 4
+      },
+      "revId": "96e7a179bb0999fa64b83e53dc09134d2c863ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1262cbf9_0f420e10",
@@ -250,6 +274,30 @@
       "writtenOn": "2023-02-28T02:41:08Z",
       "side": 1,
       "message": "This is a good comment but I think it\u0027s better to put it [here](https://chromium.googlesource.com/infra/luci/luci-go/+/0d00b63b349b3d53bad66742a6103cc743066835/cv/internal/run/storage.proto#432) or in the task proto. The comment within the function would hardly draw any attention.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 11
+      },
+      "revId": "96e7a179bb0999fa64b83e53dc09134d2c863ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d41e1911_249c0d76",
+        "filename": "cv/internal/run/impl/handler/post_action.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-01T00:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da0d1dcc_03c79e72",
       "range": {
         "startLine": 56,
         "startChar": 0,
