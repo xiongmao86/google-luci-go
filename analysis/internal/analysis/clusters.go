@@ -83,8 +83,131 @@ type TopCount struct {
 }
 
 // RebuildAnalysis re-builds the cluster summaries analysis from
-// clustered test results.
-func (c *Client) RebuildAnalysis(ctx context.Context, luciProject string) error {
+// clustered test results for all LUCI projects.
+func (c *Client) RebuildAnalysis(ctx context.Context) error {
+	dataset := c.client.Dataset("internal")
+	dstTable := dataset.Table("cluster_summaries")
+
+	var precomputeList []string
+	selectLists := make([][]string, len(metrics.CalculationBases))
+	for _, metric := range metrics.ComputedMetrics {
+		metricFilterIdentifier := "TRUE"
+		if metric.FilterSQL != "" {
+			metricFilterIdentifier = metric.ColumnName("filter")
+			precomputeList = append(precomputeList, fmt.Sprintf("%s AS %s,", metric.FilterSQL, metricFilterIdentifier))
+		}
+		var itemIdentifier string
+		if metric.CountSQL != "" {
+			itemIdentifier = metric.ColumnName("item")
+			precomputeList = append(precomputeList, fmt.Sprintf("%s AS %s,", metric.CountSQL, itemIdentifier))
+		}
+
+		for i, calculationBasis := range metrics.CalculationBases {
+			// Further restrict to last 1/3/7 days.
+			furtherFilter := fmt.Sprintf("is_%vd", calculationBasis.IntervalDays)
+			if calculationBasis.Residual {
+				furtherFilter += " AND f.is_included_with_high_priority"
+			}
+			var metricExpr string
+			if metric.CountSQL != "" {
+				metricExpr = fmt.Sprintf("COUNT(DISTINCT IF(%s AND %s, %s, NULL))", furtherFilter, metricFilterIdentifier, itemIdentifier)
+			} else {
+				metricExpr = fmt.Sprintf("COUNTIF(%s AND %s)", furtherFilter, metricFilterIdentifier)
+			}
+			// Each permutation will produce one JSON column,
+			// inside of which there will be one field per metric.
+			selectLists[i] = append(selectLists[i], fmt.Sprintf("%s AS %s", metricExpr, metric.BaseColumnName))
+		}
+	}
+	var selectList []string
+	for i, calculationBasis := range metrics.CalculationBases {
+		columnName := fmt.Sprintf("metrics_%s", calculationBasis.ColumnSuffix())
+		expr := `TO_JSON(STRUCT(` + strings.Join(selectLists[i], ",\n") + `))`
+		selectList = append(selectList, fmt.Sprintf("%s AS %s,", expr, columnName))
+	}
+
+	q := c.client.Query(`
+		WITH clustered_failures_latest AS (
+		  SELECT
+		  	project,
+			cluster_algorithm,
+			cluster_id,
+			test_result_system,
+			test_result_id,
+			partition_time,
+			ARRAY_AGG(cf ORDER BY last_updated DESC LIMIT 1)[OFFSET(0)] as f
+		  FROM clustered_failures cf
+		  WHERE partition_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)
+		  GROUP BY project, cluster_algorithm, cluster_id, test_result_system, test_result_id, partition_time
+		  HAVING f.is_included
+		),
+		clustered_failures_precompute AS (
+		  SELECT
+		    project,
+			cluster_algorithm,
+			cluster_id,
+			f,
+			f.partition_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 1 DAY) as is_1d,
+			f.partition_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 3 DAY) as is_3d,
+			f.partition_time >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY) as is_7d,
+			` + strings.Join(precomputeList, "\n") + `
+			-- The identity of the first changelist that was tested, assuming the
+			-- result was part of a presubmit run, and the owner of the presubmit
+			-- run was a user and not automation. Note SAFE_OFFSET runs NULL
+			-- if the item does not exist, and CONCAT returns NULL if any argument
+			-- is null.
+			IF(f.presubmit_run_owner='user',
+				CONCAT(f.changelists[SAFE_OFFSET(0)].host, '/', f.changelists[SAFE_OFFSET(0)].change),
+				NULL) as presubmit_run_user_cl_id,
+			f.changelists IS NULL OR ARRAY_LENGTH(f.changelists) = 0 AS is_postsubmit,
+		  FROM clustered_failures_latest
+		)
+		SELECT
+		    project
+			cluster_algorithm,
+			cluster_id,
+			` + strings.Join(selectList, "\n") + `
+
+			-- Analysis of whether the cluster occurs within the tree or only in isolated CLs.
+			-- TODO(b/260631527): Determine whether we still need these metrics.
+			COUNT(DISTINCT IF(is_7d, presubmit_run_user_cl_id, NULL)) as distinct_user_cls_with_failures_7d,
+			COUNT(DISTINCT IF(is_7d AND is_postsubmit, f.ingested_invocation_id, NULL)) as postsubmit_builds_with_failures_7d,
+			COUNT(DISTINCT IF(is_7d AND f.is_included_with_high_priority, presubmit_run_user_cl_id, NULL)) as distinct_user_cls_with_failures_residual_7d,
+			COUNT(DISTINCT IF(is_7d AND is_postsubmit AND f.is_included_with_high_priority, f.ingested_invocation_id, NULL)) as postsubmit_builds_with_failures_residual_7d,
+
+			-- Other analysis.
+			ANY_VALUE(f.failure_reason) as example_failure_reason,
+			ARRAY_AGG(DISTINCT f.realm) as realms,
+			APPROX_TOP_COUNT(f.test_id, 5) as top_test_ids,
+			APPROX_TOP_COUNT(IF(f.bug_tracking_component.system = 'monorail', f.bug_tracking_component.component, NULL), 5) as top_monorail_components,
+		FROM clustered_failures_precompute
+		GROUP BY project, cluster_algorithm, cluster_id
+	`)
+	q.DefaultDatasetID = dataset.DatasetID
+	q.Dst = dstTable
+	q.CreateDisposition = bigquery.CreateIfNeeded
+	q.WriteDisposition = bigquery.WriteTruncate
+	job, err := q.Run(ctx)
+	if err != nil {
+		return errors.Annotate(err, "starting cluster summary analysis").Err()
+	}
+
+	waitCtx, cancel := context.WithTimeout(ctx, time.Minute*5)
+	defer cancel()
+
+	js, err := job.Wait(waitCtx)
+	if err != nil {
+		return errors.Annotate(err, "waiting for cluster summary analysis to complete").Err()
+	}
+	if js.Err() != nil {
+		return errors.Annotate(err, "cluster summary analysis failed").Err()
+	}
+	return nil
+}
+
+// RebuildAnalysisDeprecated re-builds the cluster summaries analysis from
+// clustered test results for a given LUCI project.
+func (c *Client) RebuildAnalysisDeprecated(ctx context.Context, luciProject string) error {
 	datasetID, err := bqutil.DatasetForProject(luciProject)
 	if err != nil {
 		return errors.Annotate(err, "getting dataset").Err()
@@ -219,7 +342,97 @@ func (c *Client) RebuildAnalysis(ctx context.Context, luciProject string) error 
 //
 // We currently only purge the last 7 days to keep purging costs to a minimum and
 // as this is as far as QueryClusterSummaries looks back.
-func (c *Client) PurgeStaleRows(ctx context.Context, luciProject string) error {
+func (c *Client) PurgeStaleRows(ctx context.Context) error {
+	dataset := c.client.Dataset("internal")
+	// If something goes wrong with this statement it deletes everything
+	// for some reason, the system can be restored as follows:
+	// - Fix the statement.
+	// - Bump the algorithm version on all algorithms, to trigger a
+	//   re-clustering and re-export of all test results.
+	q := c.client.Query(`
+		DELETE FROM clustered_failures cf1
+		WHERE
+			-- Delete from the last 7 days only for cost reasons.
+			cf1.partition_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY) AND (
+				(
+					-- Not the latest (project, cluster, test result) entry.
+					cf1.last_updated < (
+						SELECT MAX(cf2.last_updated)
+						FROM clustered_failures cf2
+						WHERE cf2.partition_time > TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)
+							AND cf2.partition_time = cf1.partition_time
+							AND cf2.project = cf1.project
+							AND cf2.cluster_algorithm = cf1.cluster_algorithm
+							AND cf2.cluster_id = cf1.cluster_id
+							AND cf2.chunk_id = cf1.chunk_id
+							AND cf2.chunk_index = cf1.chunk_index
+					)
+				) OR (
+					-- Or is the latest (project, cluster, test result) entry, but test result
+					-- is no longer in cluster.
+					NOT COALESCE(cf1.is_included, FALSE) AND
+					-- It is possible to have multiple rows exported for the same
+					-- clustered failure in close time proximity (for example,
+					-- a failure is added into a rule cluster, and then removed
+					-- again in response to a rule change).
+					-- Even though in the Spanner ClusteringState table the insert
+					-- will occur become visible before the delete, there is no
+					-- similar guarantee for the BigQuery export: the delete could
+					-- become visible before the insert.
+					-- To avoid us deleting the deletion before the insert lands,
+					-- and as a result never deleting the insert, we wait a short time.
+					cf1.last_updated < TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 20 MINUTE)
+				)
+			) AND
+			-- Don't try to delete rows in the BigQuery streaming buffer unless fastDeletion enabled.
+			(@fastDeletion OR cf1.last_updated < TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 40 MINUTE))
+	`)
+	q.DefaultDatasetID = dataset.DatasetID
+	q.Parameters = []bigquery.QueryParameter{
+		{Name: "fastDeletion", Value: c.fastDeletionEnabled},
+	}
+
+	job, err := q.Run(ctx)
+	if err != nil {
+		return errors.Annotate(err, "purge stale rows").Err()
+	}
+
+	waitCtx, cancel := context.WithTimeout(ctx, time.Minute*5)
+	defer cancel()
+
+	js, err := job.Wait(waitCtx)
+	if err != nil {
+		// BigQuery specifies that rows are kept in the streaming buffer for
+		// 30 minutes, but sometimes exceeds this SLO. We could be less
+		// aggressive at deleting rows, but that would make the average-case
+		// experience worse. These errors should only occur occasionally,
+		// so it is better to ignore them.
+		if strings.Contains(err.Error(), "would affect rows in the streaming buffer, which is not supported") {
+			logging.Warningf(ctx, "Row purge failed because rows were in the streaming buffer for over 30 minutes. "+
+				"If this message occurs more than 25 percent of the time, it should be investigated.")
+			return nil
+		}
+		return errors.Annotate(err, "waiting for stale row purge to complete").Err()
+	}
+	if js.Err() != nil {
+		return errors.Annotate(err, "purge stale rows failed").Err()
+	}
+	return nil
+}
+
+// PurgeStaleRowsDeprecated purges stale clustered failure rows from the per-project table.
+// Stale rows are those rows which have been superseded by a new row with a later
+// version, or where the latest version of the row has the row not included in a
+// cluster.
+// This is necessary for:
+//   - Our QueryClusterSummaries query, which for performance reasons (UI-interactive)
+//     does not do filtering to fetch the latest version of rows and instead uses all
+//     rows.
+//   - Keeping the size of the BigQuery table to a minimum.
+//
+// We currently only purge the last 7 days to keep purging costs to a minimum and
+// as this is as far as QueryClusterSummaries looks back.
+func (c *Client) PurgeStaleRowsDeprecated(ctx context.Context, luciProject string) error {
 	datasetID, err := bqutil.DatasetForProject(luciProject)
 	if err != nil {
 		return errors.Annotate(err, "getting dataset").Err()
