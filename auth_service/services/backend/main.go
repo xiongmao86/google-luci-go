@@ -21,6 +21,7 @@ import (
 	// Ensure registration of validation rules.
 	// NOTE: this must go before anything that depends on validation globals,
 	// e.g. cfgcache.Register in srvcfg files in allowlistcfg/ or oauthcfg/.
+
 	"go.chromium.org/luci/auth_service/internal/configs/validation"
 
 	"context"
@@ -30,9 +31,11 @@ import (
 	"go.chromium.org/luci/server/module"
 
 	"go.chromium.org/luci/auth_service/impl"
+	"go.chromium.org/luci/auth_service/impl/info"
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/allowlistcfg"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/oauthcfg"
+	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/permissionscfg"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/securitycfg"
 )
 
@@ -42,6 +45,7 @@ func main() {
 	}
 
 	impl.Main(modules, func(srv *server.Server) error {
+		srv.Context = info.SetImageVersion(srv.Context, srv.Options.ImageVersion())
 		cron.RegisterHandler("update-config", func(ctx context.Context) error {
 			// ip_allowlist.cfg handling.
 			if err := allowlistcfg.Update(ctx); err != nil {
@@ -77,11 +81,27 @@ func main() {
 				return err
 			}
 
-			if err := model.UpdateAuthGlobalConfig(ctx, oauthcfg, securitycfg, true); err != nil {
+			if err := model.UpdateAuthGlobalConfig(ctx, oauthcfg, securitycfg, false); err != nil {
 				return err
 			}
 			return nil
 		})
+
+		cron.RegisterHandler("update-realms", func(ctx context.Context) error {
+			// permissions.cfg handling.
+			if err := permissionscfg.Update(ctx); err != nil {
+				return err
+			}
+			permscfg, err := permissionscfg.Get(ctx)
+			if err != nil {
+				return err
+			}
+			if err := model.UpdateAuthRealmsGlobals(ctx, permscfg); err != nil {
+				return err
+			}
+			return nil
+		})
+
 		return nil
 	})
 }
