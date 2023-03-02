@@ -219,3 +219,16 @@ Click to view test details.</title>`;
     `,
   ];
 }
+
+declare global {
+  // eslint-disable-next-line @typescript-eslint/no-namespace
+  namespace JSX {
+    interface IntrinsicElements {
+      'milo-th-status-graph': {};
+    }
+  }
+}
+
+export function StatusGraph() {
+  return <milo-th-status-graph />;
+}
