@@ -22,6 +22,30 @@
       },
       "revId": "9a00d73385da58b8cf1b8fa1af08a64774d5bf62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d344b264_736b21ae",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-02T20:00:41Z",
+      "side": 1,
+      "message": "Not sure if bbagent is able to extract those custom error tags e.g `errMissingToken` or other BB custom tags in the previous CL. After all, gRPC server replied error is just the error which implements `type error interface { Error() string }`. I\u0027d suggest to test if this way will work.",
+      "parentUuid": "7aa42644_7a841c89",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 219,
+        "endChar": 61
+      },
+      "revId": "9a00d73385da58b8cf1b8fa1af08a64774d5bf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
