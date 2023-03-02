@@ -1267,6 +1267,75 @@ func GetAuthRealmsGlobals(ctx context.Context) (*AuthRealmsGlobals, error) {
 	}
 }
 
+// UpdateAuthRealmsGlobals updates and creates the AuthRealmsGlobals singleton entity in datastore.
+func UpdateAuthRealmsGlobals(ctx context.Context, permcfg *configspb.PermissionsConfig) error {
+	return runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
+		// map the permission name to the protobuf.
+		permsMap := make(map[string]*protocol.Permission)
+
+		// set of permission names found in config
+		permsToSet := stringset.Set{}
+
+		// All permissions from cfg
+		for _, r := range permcfg.GetRole() {
+			for _, p := range r.GetPermissions() {
+				isInternal := strings.HasPrefix(r.GetName(), "role/luci.internal.")
+				permsMap[p] = &protocol.Permission{
+					Name:     p,
+					Internal: isInternal,
+				}
+			}
+			permsToSet.AddAll(r.GetPermissions())
+		}
+
+		stored, err := GetAuthRealmsGlobals(ctx)
+		if err != nil && err != datastore.ErrNoSuchEntity {
+			return err
+		}
+
+		if stored == nil {
+			stored = makeAuthRealmsGlobals(ctx)
+		}
+
+		// convert what is stored by Python to proto to compare to cfg we pulled
+		storedPermProto := make([]*protocol.Permission, len(stored.Permissions))
+
+		for i, s := range stored.Permissions {
+			tempProto := &protocol.Permission{}
+			err := proto.Unmarshal([]byte(s), tempProto)
+			if err != nil {
+				return err
+			}
+			storedPermProto[i] = tempProto
+		}
+
+		// make a set of the permission names
+		storedPermsSet := stringset.New(len(storedPermProto))
+		for _, p := range storedPermProto {
+			storedPermsSet.Add(p.GetName())
+		}
+
+		diff := storedPermsSet.Difference(permsToSet)
+		if len(diff) != 0 {
+			return fmt.Errorf("the stored permissions and the permissions.cfg are not the same... diff %v", diff)
+		}
+
+		if permsToSet.Contains(storedPermsSet) {
+			logging.Infof(ctx, "they're the same, normally we would write")
+			if stored.PermissionsList.GetPermissions() == nil {
+				stored.PermissionsList = &permissions.PermissionsList{
+					Permissions: make([]*protocol.Permission, len(permsToSet)),
+				}
+				for i, p := range storedPermsSet.ToSortedSlice() {
+					stored.PermissionsList.Permissions[i] = permsMap[p]
+				}
+			}
+		}
+		return commitEntity(stored, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), false)
+	})
+
+}
+
 // GetAuthProjectRealms returns the AuthProjectRealms datastore entity for a given project.
 //
 // Returns datastore.ErrNoSuchEntity if the AuthProjectRealms entity is not present.
