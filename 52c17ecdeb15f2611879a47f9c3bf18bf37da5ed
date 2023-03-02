@@ -150,6 +150,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94051aa7_d8b8c5a6",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-02T01:09:02Z",
+      "side": 1,
+      "message": "It sounds reasonable. I have moved the read into the same transaction as the write.",
+      "parentUuid": "aa357a43_94f033f9",
+      "revId": "52c17ecdeb15f2611879a47f9c3bf18bf37da5ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b0bb9a3_f861b2b4",
         "filename": "analysis/internal/changepoints/span.go",
         "patchSetId": 3
