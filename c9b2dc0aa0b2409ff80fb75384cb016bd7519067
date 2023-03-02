@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45bea907_243684a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-03-02T22:47:45Z",
+      "side": 1,
+      "message": "In the future this call, and the call in the following CL with the cron will be part of a bigger update-realms process where we update both this singleton entity and each per project realm entity.",
+      "revId": "c9b2dc0aa0b2409ff80fb75384cb016bd7519067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
