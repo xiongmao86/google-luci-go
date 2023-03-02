@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bac95892_f8331c8c",
+        "filename": "milo/ui/src/pages/test_history_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-02T21:28:53Z",
+      "side": 1,
+      "message": "Adding a default case means typescript compiler won\u0027t catch an error if we add more variants in the future.\nWithout the default case, the compiler will let us know when there are missing cases.\n\nI\u0027ve moved other parts to separate components.\nFor this part, I think it\u0027s fine to leave it here.\nThe Page component now will simply control what type of graph is displayed (and corresponding components).\n\nI wish JS/TS has a better way to make a switch case expression. But alas, (() \u003d\u003e {switch ...})() is the best solution we have.\n\nI chose this over moving the switch statement to a separate line/component because\n1. I think the (() \u003d\u003e {...})() pattern is common enough in the JS/TS world.\n2. Inline the switch statement that way makes it easier to tell what\u0027s going on without jumping through code in different regions/files.",
+      "parentUuid": "9e60be61_883b6f38",
+      "revId": "dbd6cee739fce447b7fdf826e4b470a9b72b0f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e193ae9d_cc257319",
         "filename": "milo/ui/src/pages/test_history_page/index.tsx",
         "patchSetId": 3
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-02T02:50:58Z",
       "side": 1,
       "message": "nit: don\u0027t use `? :`, instead use `\u0026\u0026`, as in:\n```js\n{pageState.graphType \u003d\u003d\u003d GraphType.DURATION \u0026\u0026 (\n    \u003cDurationLegend css\u003d{{ gridArea: \u0027extra\u0027 }} /\u003e\n)}\n```",
+      "revId": "dbd6cee739fce447b7fdf826e4b470a9b72b0f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5a9853c_87fd057c",
+        "filename": "milo/ui/src/pages/test_history_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-02T21:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e193ae9d_cc257319",
       "revId": "dbd6cee739fce447b7fdf826e4b470a9b72b0f9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df486eea_f0227249",
+        "filename": "milo/ui/src/pages/test_history_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-02T21:28:53Z",
+      "side": 1,
+      "message": "Using \u0026nbsp; works. But because \u0026nbsp; is treated like normal characters by the code formatter, there might be extra space if the code formatter decides to insert a line break in an inappropriate place (which can happen if the line becomes longer or shorter).\n\nSimplified the logic to reduce this to a single line so we don\u0027t need to deal with \u0026nbsp;",
+      "parentUuid": "416bea9c_7e4fc66c",
+      "revId": "dbd6cee739fce447b7fdf826e4b470a9b72b0f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b47cf6d1_e5c3424e",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc2abe9_9fc86093",
+        "filename": "milo/ui/src/pages/test_history_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-02T21:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b47cf6d1_e5c3424e",
+      "revId": "dbd6cee739fce447b7fdf826e4b470a9b72b0f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e380507_553b3ca4",
@@ -82,6 +154,24 @@
       "writtenOn": "2023-03-02T02:50:58Z",
       "side": 1,
       "message": "The dialogue could become it\u0027s own component too.",
+      "revId": "dbd6cee739fce447b7fdf826e4b470a9b72b0f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f897624_bd88198f",
+        "filename": "milo/ui/src/pages/test_history_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-02T21:28:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e380507_553b3ca4",
       "revId": "dbd6cee739fce447b7fdf826e4b470a9b72b0f9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
