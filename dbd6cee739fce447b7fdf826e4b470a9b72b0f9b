@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e60be61_883b6f38",
+        "filename": "milo/ui/src/pages/test_history_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-02T02:50:58Z",
+      "side": 1,
+      "message": "nit: add a default? Also this could probably be moved to a component or a function as it would improve readability of the component.",
+      "revId": "dbd6cee739fce447b7fdf826e4b470a9b72b0f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e193ae9d_cc257319",
+        "filename": "milo/ui/src/pages/test_history_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-02T02:50:58Z",
+      "side": 1,
+      "message": "nit: don\u0027t use `? :`, instead use `\u0026\u0026`, as in:\n```js\n{pageState.graphType \u003d\u003d\u003d GraphType.DURATION \u0026\u0026 (\n    \u003cDurationLegend css\u003d{{ gridArea: \u0027extra\u0027 }} /\u003e\n)}\n```",
+      "revId": "dbd6cee739fce447b7fdf826e4b470a9b72b0f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "416bea9c_7e4fc66c",
+        "filename": "milo/ui/src/pages/test_history_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-02T02:50:58Z",
+      "side": 1,
+      "message": "nit: since this is technically a paragraph, then perhaps use regular HTML semantics such as \u0026nbsp;?",
+      "revId": "dbd6cee739fce447b7fdf826e4b470a9b72b0f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47cf6d1_e5c3424e",
+        "filename": "milo/ui/src/pages/test_history_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-02T02:50:58Z",
+      "side": 1,
+      "message": "This should also probably extracted to a function or a component.",
+      "revId": "dbd6cee739fce447b7fdf826e4b470a9b72b0f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e380507_553b3ca4",
+        "filename": "milo/ui/src/pages/test_history_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-02T02:50:58Z",
+      "side": 1,
+      "message": "The dialogue could become it\u0027s own component too.",
+      "revId": "dbd6cee739fce447b7fdf826e4b470a9b72b0f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
