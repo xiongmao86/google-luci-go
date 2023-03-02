@@ -260,6 +260,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98caa49d_5098871e",
+        "filename": "analysis/internal/analysis/cluster_summaries.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-02T03:15:21Z",
+      "side": 1,
+      "message": "This also SGTM (don\u0027t validate the range other than end \u003e\u003d start, worst case the user won\u0027t get data).",
+      "parentUuid": "3ce5141c_e30d3579",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4e7c5a5d_5ef6e6d2",
         "filename": "analysis/pbutil/predicate.go",
         "patchSetId": 3
