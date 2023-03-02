@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa42644_7a841c89",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-03-02T17:08:48Z",
+      "side": 1,
+      "message": "what are we expecting this error to be if it is a swarming build? `errMissingToken` or `token is for purpose %s, but expected %s` ? I know validateToken is called again inside `startBuildOnSwarming`, but from a readability point of view, this is a little confusing",
+      "range": {
+        "startLine": 218,
+        "startChar": 1,
+        "endLine": 219,
+        "endChar": 61
+      },
+      "revId": "9a00d73385da58b8cf1b8fa1af08a64774d5bf62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
