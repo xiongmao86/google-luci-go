@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d54c01f_fbedd669",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-02T22:52:08Z",
+      "side": 1,
+      "message": "sigh.. my IDE did it automatically every time...  Done",
+      "parentUuid": "7975ddb0_38ccaaae",
+      "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3703b55e_3329ffb1",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2bed43a_bcb4b8a9",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-02T22:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3703b55e_3329ffb1",
+      "range": {
+        "startLine": 198,
+        "startChar": 28,
+        "endLine": 198,
+        "endChar": 33
+      },
+      "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fb74a4c_938d792a",
@@ -54,6 +96,24 @@
       "writtenOn": "2023-03-02T19:42:51Z",
       "side": 1,
       "message": "can you make a check here or in `tryjob.BuildbucketID` to make sure hostname is non-empty. I have a bit concern that `build.Infra.Buildbucket.Hostname` may not gets populated in some cases. I\u0027d do something like\n\n```\nif hostname \u003d\u003d \"\" {\n  logging.Errorf(ctx, \"received pubsub message with empty hostname for build %d\", build.GetId)\n  hostname \u003d chromeinfra.BuildbucketHost\n}\n```",
+      "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91c63394_ec45de60",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-02T22:52:08Z",
+      "side": 1,
+      "message": "Although, it\u0027s unlikely, I added just in case. Buildbucket should guarantee the Infra.Buildbucket.Hostname exists.",
+      "parentUuid": "2fb74a4c_938d792a",
       "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +164,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98507d13_8ca1b713",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-02T22:52:08Z",
+      "side": 1,
+      "message": "ah, right. removed it.",
+      "parentUuid": "b18ec3e1_84a34756",
+      "range": {
+        "startLine": 233,
+        "startChar": 39,
+        "endLine": 233,
+        "endChar": 57
+      },
+      "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b9d9ba_ab81abc7",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-02T22:52:08Z",
+      "side": 1,
+      "message": "Actually, it can\u0027t be shorter. L233 is protojson.Unmarshal while L241 is proto.Unmarshal",
+      "parentUuid": "cb3d98ba_608ac397",
+      "range": {
+        "startLine": 233,
+        "startChar": 12,
+        "endLine": 233,
+        "endChar": 80
+      },
+      "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89b4ef7b_8cf28a95",
@@ -117,6 +225,30 @@
       "writtenOn": "2023-03-02T19:42:51Z",
       "side": 1,
       "message": "nit: I\u0027d use `defer r.Close()` before L278 so that the reader is closed even if io.ReadAll returns error.",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 2
+      },
+      "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd8a328_9c0c875f",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-02T22:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89b4ef7b_8cf28a95",
       "range": {
         "startLine": 282,
         "startChar": 0,
@@ -150,6 +282,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f218d2c_09804d82",
+        "filename": "cv/internal/buildbucket/listener/listener_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-02T22:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79c6f706_74fcf87e",
+      "range": {
+        "startLine": 256,
+        "startChar": 82,
+        "endLine": 256,
+        "endChar": 85
+      },
+      "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "000d3071_20ae24ab",
@@ -163,6 +319,30 @@
       "writtenOn": "2023-03-02T19:42:51Z",
       "side": 1,
       "message": "tjUpdater.updated",
+      "range": {
+        "startLine": 263,
+        "startChar": 7,
+        "endLine": 263,
+        "endChar": 26
+      },
+      "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cef2c04a_651f7fe5",
+        "filename": "cv/internal/buildbucket/listener/listener_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-02T22:52:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "000d3071_20ae24ab",
       "range": {
         "startLine": 263,
         "startChar": 7,
