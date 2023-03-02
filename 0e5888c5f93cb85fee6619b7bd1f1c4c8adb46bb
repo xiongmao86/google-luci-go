@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed846aa_6439d6ed",
+        "filename": "led/job/edit_buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-03-02T16:54:14Z",
+      "side": 1,
+      "message": "this is being edited twice? was there supposed to be an else statement?",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 161,
+        "endChar": 8
+      },
+      "revId": "0e5888c5f93cb85fee6619b7bd1f1c4c8adb46bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38a9af7d_e52f2b71",
+        "filename": "led/ledcmd/get_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-03-02T16:54:14Z",
+      "side": 1,
+      "message": "is this resetting agent.output to be nil for the job to run?",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 45
+      },
+      "revId": "0e5888c5f93cb85fee6619b7bd1f1c4c8adb46bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
