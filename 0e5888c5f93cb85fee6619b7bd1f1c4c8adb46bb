@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "90b181bb_3b2f2714",
+        "filename": "led/job/edit_buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-03-02T21:35:25Z",
+      "side": 1,
+      "message": "oh yes line 152, i didn\u0027t register that haha. lgtm.",
+      "parentUuid": "c8dadcf0_a6f4e76d",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 161,
+        "endChar": 8
+      },
+      "revId": "0e5888c5f93cb85fee6619b7bd1f1c4c8adb46bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "38a9af7d_e52f2b71",
         "filename": "led/ledcmd/get_build.go",
         "patchSetId": 2
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Yes. The led build doesn\u0027t need it, and bbagent would overwrite it when downloading CIPD packages. And it\u0027s confusing for users.",
       "parentUuid": "38a9af7d_e52f2b71",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 45
+      },
+      "revId": "0e5888c5f93cb85fee6619b7bd1f1c4c8adb46bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c07e68_a4963d68",
+        "filename": "led/ledcmd/get_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-03-02T21:35:25Z",
+      "side": 1,
+      "message": "good call, users thinking they have to edit agent.output was confusing.",
+      "parentUuid": "ebef5f21_8ad0f2f6",
       "range": {
         "startLine": 79,
         "startChar": 2,
