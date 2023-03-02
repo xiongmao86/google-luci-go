@@ -16,6 +16,53 @@
       "message": "addressed the comment. PTAL, thanks.",
       "revId": "6800e824d100509ac4444d37f1cc9758792df112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362e67eb_b40ee896",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-02T22:56:27Z",
+      "side": 1,
+      "message": "\u003e Error return value of `r.Close` is not checked\n\nah. should be defer `func(){_ \u003d r.Close()}()`",
+      "parentUuid": "63588d63_b4f513cc",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 283,
+        "endChar": 0
+      },
+      "revId": "6800e824d100509ac4444d37f1cc9758792df112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b388cb56_1b8e64d4",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-02T22:56:27Z",
+      "side": 1,
+      "message": "return io.ReadAll(r)",
+      "range": {
+        "startLine": 284,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 25
+      },
+      "revId": "6800e824d100509ac4444d37f1cc9758792df112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
