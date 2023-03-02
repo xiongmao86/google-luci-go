@@ -850,6 +850,14 @@ message BuildInfra {
     repeated RequestedDimension task_dimensions = 5;
   }
 
+  // Led specific information, if the build is a led build.
+  //
+  // Only be set by SynthesizeBuild.
+  message Led {
+    // Bucket of the original build/builder the led build replicates from.
+    string shadowed_bucket = 1;
+  }
+
   Buildbucket buildbucket = 1 [ (buildbucket.v2.create_build_field_option).field_behavior = REQUIRED ];
   Swarming swarming = 2;
   LogDog logdog = 3 [ (buildbucket.v2.create_build_field_option).field_behavior = REQUIRED ];
@@ -857,4 +865,5 @@ message BuildInfra {
   ResultDB resultdb = 5 [ (visible_with) = BUILDS_GET_LIMITED_PERMISSION ];
   BBAgent bbagent = 6;
   Backend backend = 7;
+  Led led = 8;
 }
