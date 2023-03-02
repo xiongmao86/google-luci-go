@@ -1268,7 +1268,19 @@ func GetAuthRealmsGlobals(ctx context.Context) (*AuthRealmsGlobals, error) {
 }
 
 // UpdateAuthRealmsGlobals updates and creates the AuthRealmsGlobals singleton entity in datastore.
-func UpdateAuthRealmsGlobals(ctx context.Context, permcfg *configspb.PermissionsConfig) error {
+//
+// NOTE:
+// Since the original property that is used to store permissions was
+// of type []*protocol.Permission, we have to convert twice. This is because
+// slices of pointers are not supported in luci-go gae/datastore package
+// and it converts to a weird format when using datastore.Get.
+// As a result we will also use the dryRun flag to just log the results
+// until we don't depend on it, then once we switch we'll just stop
+// writing to the entity.
+//
+// TODO(crbug/1336137): Remove all references and checks to old permissions
+// once Python version knows how to work with permissions.cfg.
+func UpdateAuthRealmsGlobals(ctx context.Context, permcfg *configspb.PermissionsConfig, dryRun bool) error {
 	return runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
 		// map the permission name to the protobuf.
 		permsMap := make(map[string]*protocol.Permission)
@@ -1300,6 +1312,7 @@ func UpdateAuthRealmsGlobals(ctx context.Context, permcfg *configspb.Permissions
 		// convert what is stored by Python to proto to compare to cfg we pulled
 		storedPermProto := make([]*protocol.Permission, len(stored.Permissions))
 
+		// converting again from format we got from datastore.Get
 		for i, s := range stored.Permissions {
 			tempProto := &protocol.Permission{}
 			err := proto.Unmarshal([]byte(s), tempProto)
@@ -1315,23 +1328,25 @@ func UpdateAuthRealmsGlobals(ctx context.Context, permcfg *configspb.Permissions
 			storedPermsSet.Add(p.GetName())
 		}
 
+		// enforce that permissions match each other
 		diff := storedPermsSet.Difference(permsToSet)
 		if len(diff) != 0 {
 			return fmt.Errorf("the stored permissions and the permissions.cfg are not the same... diff %v", diff)
 		}
 
-		if permsToSet.Contains(storedPermsSet) {
-			logging.Infof(ctx, "they're the same, normally we would write")
-			if stored.PermissionsList.GetPermissions() == nil {
-				stored.PermissionsList = &permissions.PermissionsList{
-					Permissions: make([]*protocol.Permission, len(permsToSet)),
-				}
-				for i, p := range storedPermsSet.ToSortedSlice() {
-					stored.PermissionsList.Permissions[i] = permsMap[p]
-				}
-			}
+		stored.PermissionsList = &permissions.PermissionsList{
+			Permissions: make([]*protocol.Permission, len(permsToSet)),
 		}
-		return commitEntity(stored, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), false)
+		for i, p := range storedPermsSet.ToSortedSlice() {
+			stored.PermissionsList.Permissions[i] = permsMap[p]
+		}
+
+		if dryRun {
+			logging.Infof(ctx, "(dryRun) entity: %v", stored)
+			return nil
+		} else {
+			return commitEntity(stored, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), false)
+		}
 	})
 
 }

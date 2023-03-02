@@ -23,6 +23,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/trace"
+	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/server/auth/authdb"
 
 	"go.chromium.org/luci/auth_service/impl/model"
@@ -46,6 +47,16 @@ func (a *AuthDBProvider) GetAuthDB(ctx context.Context) (db authdb.DB, err error
 
 	// Grab the latest AuthDB revision number in the datastore.
 	latestState, err := model.GetReplicationState(ctx)
+	if err == datastore.ErrNoSuchEntity {
+		if err := datastore.Put(ctx, &model.AuthReplicationState{
+			Kind:      "AuthReplicationState",
+			ID:        "self",
+			Parent:    model.RootKey(ctx),
+			AuthDBRev: 0,
+		}); err != nil {
+			return nil, errors.Annotate(err, "couldn't put AuthReplicationState").Err()
+		}
+	}
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to check the latest AuthDB revision").Err()
 	}
