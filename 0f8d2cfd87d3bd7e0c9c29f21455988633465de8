@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32f1a9f_d803565d",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-03-02T00:40:26Z",
+      "side": 1,
+      "message": "see my other comment",
+      "parentUuid": "85a87a1e_0c064a0b",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 2
+      },
+      "revId": "0f8d2cfd87d3bd7e0c9c29f21455988633465de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cb3079c_57caedc0",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9e9350_0609c213",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-03-02T00:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cb3079c_57caedc0",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 90
+      },
+      "revId": "0f8d2cfd87d3bd7e0c9c29f21455988633465de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67435970_7ee8d3a3",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-03-01T22:33:39Z",
       "side": 1,
       "message": "This whole part is confusing and took me quite a while to understand. It seems we rely on the error to determine which token it is. emmm, Looks weird. It\u0027s like a hidden magic. Neither `validateToken` function name or the comment doesn\u0027t imply it. \n\nHow about directly call `validateToken(ctx, req.BuildId, pb.TokenBody_BUILD)` here if L221 returns err?",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 228,
+        "endChar": 2
+      },
+      "revId": "0f8d2cfd87d3bd7e0c9c29f21455988633465de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6950b196_769ab002",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-03-02T00:40:26Z",
+      "side": 1,
+      "message": "The build read out side of the transaction can not be used, we\u0027ll have to read the build inside the transaction.\n\nSo calling validateToken(ctx, req.BuildId, pb.TokenBody_BUILD) here just means an extra datastore read for every build.\n\nBut if checking purpose in error tag is confusing, I could remove this.",
+      "parentUuid": "67435970_7ee8d3a3",
       "range": {
         "startLine": 223,
         "startChar": 0,
