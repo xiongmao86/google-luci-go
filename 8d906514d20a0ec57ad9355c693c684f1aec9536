@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7975ddb0_38ccaaae",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-02T19:42:51Z",
+      "side": 1,
+      "message": "move to next block.",
+      "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3703b55e_3329ffb1",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-02T19:42:51Z",
+      "side": 1,
+      "message": "nit: GetInfra() for consistency.",
+      "range": {
+        "startLine": 198,
+        "startChar": 28,
+        "endLine": 198,
+        "endChar": 33
+      },
+      "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb74a4c_938d792a",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-02T19:42:51Z",
+      "side": 1,
+      "message": "can you make a check here or in `tryjob.BuildbucketID` to make sure hostname is non-empty. I have a bit concern that `build.Infra.Buildbucket.Hostname` may not gets populated in some cases. I\u0027d do something like\n\n```\nif hostname \u003d\u003d \"\" {\n  logging.Errorf(ctx, \"received pubsub message with empty hostname for build %d\", build.GetId)\n  hostname \u003d chromeinfra.BuildbucketHost\n}\n```",
+      "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b18ec3e1_84a34756",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-02T19:42:51Z",
+      "side": 1,
+      "message": "Will this option be useful? I don\u0027t think there is required semantic in proto 3 anymore.",
+      "range": {
+        "startLine": 233,
+        "startChar": 39,
+        "endLine": 233,
+        "endChar": 57
+      },
+      "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb3d98ba_608ac397",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-02T19:42:51Z",
+      "side": 1,
+      "message": "nit-nit: you may make L233 and L241 shorter by making a `unmarshalOpts` struct. I.e.\n\n```\nunmarshalOpts :\u003d protojson.UnmarshalOptions{\n  AllowPartial: true,\n  DiscardUnknown: true\n}\nif err :\u003d unmarshalOpts.Unmarshal(...) {\n  // ...\n}\n```",
+      "range": {
+        "startLine": 233,
+        "startChar": 12,
+        "endLine": 233,
+        "endChar": 80
+      },
+      "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b4ef7b_8cf28a95",
+        "filename": "cv/internal/buildbucket/listener/listener.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-02T19:42:51Z",
+      "side": 1,
+      "message": "nit: I\u0027d use `defer r.Close()` before L278 so that the reader is closed even if io.ReadAll returns error.",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 2
+      },
+      "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79c6f706_74fcf87e",
+        "filename": "cv/internal/buildbucket/listener/listener_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-02T19:42:51Z",
+      "side": 1,
+      "message": "`makeBuildsV2PubsubAttrs(b)`?",
+      "range": {
+        "startLine": 256,
+        "startChar": 82,
+        "endLine": 256,
+        "endChar": 85
+      },
+      "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "000d3071_20ae24ab",
+        "filename": "cv/internal/buildbucket/listener/listener_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-02T19:42:51Z",
+      "side": 1,
+      "message": "tjUpdater.updated",
+      "range": {
+        "startLine": 263,
+        "startChar": 7,
+        "endLine": 263,
+        "endChar": 26
+      },
+      "revId": "8d906514d20a0ec57ad9355c693c684f1aec9536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
