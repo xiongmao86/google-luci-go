@@ -34,6 +34,29 @@
       "parentUuid": "45bea907_243684a7",
       "revId": "c9b2dc0aa0b2409ff80fb75384cb016bd7519067",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "075dae8f_c5c362dc",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 1354,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-03-03T02:22:52Z",
+      "side": 1,
+      "message": "Maybe a more go friendly way, completely optional.\n\nif !dryRun {\n  return commit...\n}\nlogging.Info(\nreturn nil",
+      "range": {
+        "startLine": 1354,
+        "startChar": 2,
+        "endLine": 1354,
+        "endChar": 10
+      },
+      "revId": "c9b2dc0aa0b2409ff80fb75384cb016bd7519067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
