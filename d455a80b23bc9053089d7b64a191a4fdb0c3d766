@@ -41,6 +41,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb4e25ac_4ddc60e2",
+        "filename": "analysis/proto/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-03T00:46:25Z",
+      "side": 1,
+      "message": "Yes, that is the intended configuration.",
+      "parentUuid": "01f57d1a_aed3a632",
+      "revId": "d455a80b23bc9053089d7b64a191a4fdb0c3d766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07dbd3bc_22c22c1a",
+        "filename": "analysis/proto/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-03T00:46:25Z",
+      "side": 1,
+      "message": "Thanks :). Done",
+      "parentUuid": "ebde0c3b_6b4428a2",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "d455a80b23bc9053089d7b64a191a4fdb0c3d766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "839611d8_ed635929",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-03-03T00:43:50Z",
       "side": 1,
       "message": "project_allowlist_enabled?",
+      "range": {
+        "startLine": 69,
+        "startChar": 18,
+        "endLine": 69,
+        "endChar": 42
+      },
+      "revId": "d455a80b23bc9053089d7b64a191a4fdb0c3d766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6703a421_39e70577",
+        "filename": "analysis/proto/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-03T00:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "839611d8_ed635929",
       "range": {
         "startLine": 69,
         "startChar": 18,
