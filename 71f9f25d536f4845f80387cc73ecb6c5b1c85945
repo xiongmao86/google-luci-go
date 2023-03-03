@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb83bdf_4e88e95f",
+        "filename": "analysis/internal/services/resultingester/ingest_test_results.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-03T02:06:57Z",
+      "side": 1,
+      "message": "FYI .GetEnabled() also works the same, but I\u0027ll leave this choice to personal style",
+      "range": {
+        "startLine": 474,
+        "startChar": 39,
+        "endLine": 474,
+        "endChar": 80
+      },
+      "revId": "71f9f25d536f4845f80387cc73ecb6c5b1c85945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
