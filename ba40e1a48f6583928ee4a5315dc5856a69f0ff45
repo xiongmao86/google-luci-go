@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f4b9a1e_d1deeef3",
+        "filename": "analysis/internal/changepoints/input_buffer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-03T00:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ce3c46e_9bf586ce",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 4
+      },
+      "revId": "ba40e1a48f6583928ee4a5315dc5856a69f0ff45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08d0e1cb_7a8e96f8",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77eecd05_fb47be44",
+        "filename": "analysis/internal/changepoints/input_buffer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-03T00:06:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08d0e1cb_7a8e96f8",
+      "range": {
+        "startLine": 123,
+        "startChar": 30,
+        "endLine": 123,
+        "endChar": 74
+      },
+      "revId": "ba40e1a48f6583928ee4a5315dc5856a69f0ff45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6753c6a4_e41731b8",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-03-02T23:32:16Z",
       "side": 1,
       "message": "minor: there is some inconsistency in the errors in this file between using camelCase, spaced lower case and spaced Camel Case. Maybe pick one and apply consistently?\n\n(I\u0027d go for plain english/ lower case with spaces.)",
+      "range": {
+        "startLine": 207,
+        "startChar": 38,
+        "endLine": 207,
+        "endChar": 53
+      },
+      "revId": "ba40e1a48f6583928ee4a5315dc5856a69f0ff45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf7fd07_4b29ad33",
+        "filename": "analysis/internal/changepoints/input_buffer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-03T00:06:02Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ve updated them.",
+      "parentUuid": "6753c6a4_e41731b8",
       "range": {
         "startLine": 207,
         "startChar": 38,
