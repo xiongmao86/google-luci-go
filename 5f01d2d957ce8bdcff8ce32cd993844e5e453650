@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "040b6cce_dbe38c26",
+        "filename": "analysis/internal/aip/datamodel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-03T03:27:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ba69f0a_cfb2e538",
+      "range": {
+        "startLine": 76,
+        "startChar": 41,
+        "endLine": 76,
+        "endChar": 46
+      },
+      "revId": "5f01d2d957ce8bdcff8ce32cd993844e5e453650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b50fa82_18be26bb",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-03T03:01:07Z",
       "side": 1,
       "message": "Maybe update description to: \n\"WithArgumentSubstitutor specifies a substitution that should happen to the user-specified filter argument before it is matched against the database value. If this option is enabled, the filter operators permitted will be limited to \u003d (equals) and !\u003d (not equals).\"",
+      "revId": "5f01d2d957ce8bdcff8ce32cd993844e5e453650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e2303c_f2128477",
+        "filename": "analysis/internal/aip/datamodel_builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-03T03:27:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b50fa82_18be26bb",
       "revId": "5f01d2d957ce8bdcff8ce32cd993844e5e453650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece03ca8_aa813257",
+        "filename": "analysis/internal/aip/datamodel_builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-03T03:27:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "249ba39c_2b6a4d76",
+      "range": {
+        "startLine": 87,
+        "startChar": 24,
+        "endLine": 87,
+        "endChar": 37
+      },
+      "revId": "5f01d2d957ce8bdcff8ce32cd993844e5e453650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65f5d60f_c7212398",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea8c75e7_1e314dfa",
+        "filename": "analysis/internal/aip/filter_generator_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-03T03:27:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65f5d60f_c7212398",
+      "revId": "5f01d2d957ce8bdcff8ce32cd993844e5e453650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "475d7241_556262f5",
@@ -94,6 +178,24 @@
       "writtenOn": "2023-03-03T03:01:07Z",
       "side": 1,
       "message": "Add assertion about query parameters to confirm the substitution did occur?",
+      "revId": "5f01d2d957ce8bdcff8ce32cd993844e5e453650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "026e9ad3_cb0b569a",
+        "filename": "analysis/internal/aip/filter_generator_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-03T03:27:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "475d7241_556262f5",
       "revId": "5f01d2d957ce8bdcff8ce32cd993844e5e453650",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
