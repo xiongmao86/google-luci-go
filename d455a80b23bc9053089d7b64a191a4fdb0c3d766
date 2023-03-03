@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f57d1a_aed3a632",
+        "filename": "analysis/proto/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-03T00:43:50Z",
+      "side": 1,
+      "message": "I assume that this is only enabled for chops-weetbix-dev and disabled for luci-analysis and luci-analysis-dev?",
+      "revId": "d455a80b23bc9053089d7b64a191a4fdb0c3d766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebde0c3b_6b4428a2",
+        "filename": "analysis/proto/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-03T00:43:50Z",
+      "side": 1,
+      "message": "Nits: project_allowlist_enabled? For consistency with bug_updates_enabled and TestVariantAnalysis.enabled",
+      "range": {
+        "startLine": 66,
+        "startChar": 7,
+        "endLine": 66,
+        "endChar": 31
+      },
+      "revId": "d455a80b23bc9053089d7b64a191a4fdb0c3d766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839611d8_ed635929",
+        "filename": "analysis/proto/config/config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-03T00:43:50Z",
+      "side": 1,
+      "message": "project_allowlist_enabled?",
+      "range": {
+        "startLine": 69,
+        "startChar": 18,
+        "endLine": 69,
+        "endChar": 42
+      },
+      "revId": "d455a80b23bc9053089d7b64a191a4fdb0c3d766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
