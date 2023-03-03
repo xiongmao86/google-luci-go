@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c58b0127_156d8cd2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-03T04:47:38Z",
+      "side": 1,
+      "message": "Please re-create the clustered_failures table on chops-weetbix-dev before landing this change. The project column is out of order in the schema.",
+      "revId": "c1a10cd35460d0df7b3921db58ea6c8b848dbe00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f81c4da8_bf4fa40c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-03T04:47:38Z",
+      "side": 1,
+      "message": "up? 😊",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "c1a10cd35460d0df7b3921db58ea6c8b848dbe00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
