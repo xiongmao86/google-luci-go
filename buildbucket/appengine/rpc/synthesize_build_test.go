@@ -350,6 +350,10 @@ func TestSynthesizeBuild(t *testing.T) {
 							Key:   "builder",
 							Value: "builder",
 						},
+						{
+							Key:   "shadowed_bucket",
+							Value: "bucket",
+						},
 					},
 				}
 				req := &pb.SynthesizeBuildRequest{
@@ -451,6 +455,10 @@ func TestSynthesizeBuild(t *testing.T) {
 						{
 							Key:   "builder",
 							Value: "builder",
+						},
+						{
+							Key:   "shadowed_bucket",
+							Value: "bucket",
 						},
 					},
 				}
