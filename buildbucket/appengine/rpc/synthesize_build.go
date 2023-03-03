@@ -32,7 +32,7 @@ import (
 	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
-func validateSynthesize(req *pb.SynthesizeBuildRequest) error {
+func validateSynthesize(req *pb.SynthesizeBuildRequest, parent *model.Build) error {
 	if req.GetBuilder() == nil && req.GetTemplateBuildId() == 0 {
 		return errors.Reason("builder or template_build_id is required").Err()
 	}
@@ -44,10 +44,13 @@ func validateSynthesize(req *pb.SynthesizeBuildRequest) error {
 			return errors.Annotate(err, "builder").Err()
 		}
 	}
+	if parent == nil && req.CanOutliveParent != pb.Trinary_UNSET {
+		return errors.Reason("can_outlive_parent is specified without parent build token").Err()
+	}
 	return nil
 }
 
-func synthesizeBuild(ctx context.Context, schReq *pb.ScheduleBuildRequest) (*pb.Build, error) {
+func synthesizeBuild(ctx context.Context, schReq *pb.ScheduleBuildRequest, parent *model.Build) (*pb.Build, error) {
 	builder := schReq.GetBuilder()
 	if builder == nil {
 		return nil, errors.Reason("builder must be specified").Err()
@@ -72,7 +75,12 @@ func synthesizeBuild(ctx context.Context, schReq *pb.ScheduleBuildRequest) (*pb.
 		return nil, errors.Annotate(err, "failed to get builder config").Err()
 	}
 
-	bld := buildFromScheduleRequest(ctx, schReq, nil, "", bldrCfg.Config, globalCfg)
+	ancestors, pRunID, err := getParentInfo(ctx, parent)
+	if err != nil {
+		return nil, err
+	}
+
+	bld := buildFromScheduleRequest(ctx, schReq, ancestors, pRunID, bldrCfg.Config, globalCfg)
 
 	if bktCfg.Proto.GetShadow() != "" && bktCfg.Proto.Shadow != builder.Bucket {
 		bld.Input.Properties.Fields["$recipe_engine/led"] = &structpb.Value{
@@ -115,7 +123,7 @@ func synthesizeBuild(ctx context.Context, schReq *pb.ScheduleBuildRequest) (*pb.
 // synthesizeBuildFromTemplate returns a request with fields populated by the
 // given template_build_id if there is one. Fields set in the request override
 // fields populated from the template. Does not modify the incoming request.
-func synthesizeBuildFromTemplate(ctx context.Context, req *pb.SynthesizeBuildRequest) (*pb.Build, error) {
+func synthesizeBuildFromTemplate(ctx context.Context, req *pb.SynthesizeBuildRequest, parent *model.Build) (*pb.Build, error) {
 	ret, err := scheduleRequestFromBuildID(ctx, req.TemplateBuildId)
 	if err != nil {
 		return nil, err
@@ -126,17 +134,22 @@ func synthesizeBuildFromTemplate(ctx context.Context, req *pb.SynthesizeBuildReq
 	} else {
 		ret.Experiments = map[string]bool{}
 	}
-	return synthesizeBuild(ctx, ret)
+	return synthesizeBuild(ctx, ret, parent)
 }
 
 // SynthesizeBuild handles a request to synthesize a build. Implements pb.BuildsServer.
 func (*Builds) SynthesizeBuild(ctx context.Context, req *pb.SynthesizeBuildRequest) (*pb.Build, error) {
-	if err := validateSynthesize(req); err != nil {
+	pBld, err := validateParent(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := validateSynthesize(req, pBld); err != nil {
 		return nil, appstatus.BadRequest(err)
 	}
 
 	if req.GetTemplateBuildId() != 0 {
-		return synthesizeBuildFromTemplate(ctx, req)
+		return synthesizeBuildFromTemplate(ctx, req, pBld)
 	}
 
 	exps := map[string]bool{}
@@ -146,5 +159,5 @@ func (*Builds) SynthesizeBuild(ctx context.Context, req *pb.SynthesizeBuildReque
 	return synthesizeBuild(ctx, &pb.ScheduleBuildRequest{
 		Builder:     req.GetBuilder(),
 		Experiments: exps,
-	})
+	}, pBld)
 }

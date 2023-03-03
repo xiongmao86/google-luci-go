@@ -19,6 +19,7 @@ import (
 	"math/rand"
 	"testing"
 
+	"google.golang.org/grpc/metadata"
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/structpb"
 
@@ -31,6 +32,8 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 
+	"go.chromium.org/luci/buildbucket"
+	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	"go.chromium.org/luci/buildbucket/bbperms"
@@ -45,7 +48,7 @@ func TestValidateSynthesize(t *testing.T) {
 
 	Convey("validateSynthesize", t, func() {
 		Convey("nil", func() {
-			So(validateSynthesize(&pb.SynthesizeBuildRequest{}), ShouldErrLike, "builder or template_build_id is required")
+			So(validateSynthesize(&pb.SynthesizeBuildRequest{}, nil), ShouldErrLike, "builder or template_build_id is required")
 		})
 
 		Convey("invalid Builder", func() {
@@ -55,7 +58,7 @@ func TestValidateSynthesize(t *testing.T) {
 					Builder: "builder",
 				},
 			}
-			So(validateSynthesize(req), ShouldErrLike, "builder:")
+			So(validateSynthesize(req, nil), ShouldErrLike, "builder:")
 		})
 	})
 
@@ -500,6 +503,145 @@ func TestSynthesizeBuild(t *testing.T) {
 				b, err := srv.SynthesizeBuild(ctx, req)
 				So(err, ShouldBeNil)
 
+				So(b, ShouldResembleProto, expected)
+			})
+
+			Convey("template build with parent", func() {
+				So(datastore.Put(ctx, &model.Build{
+					Proto: &pb.Build{
+						Id: 1,
+						Builder: &pb.BuilderID{
+							Project: "project",
+							Bucket:  "bucket",
+							Builder: "builder",
+						},
+						Input: &pb.Build_Input{
+							GerritChanges: []*pb.GerritChange{
+								{
+									Host:     "host",
+									Patchset: 1,
+									Project:  "project",
+								},
+							},
+						},
+					},
+				}), ShouldBeNil)
+
+				// parent
+				pTok, err := buildtoken.GenerateToken(ctx, 2, pb.TokenBody_BUILD)
+				So(err, ShouldBeNil)
+				So(datastore.Put(ctx, &model.Build{
+					Proto: &pb.Build{
+						Id: 2,
+						Builder: &pb.BuilderID{
+							Project: "project",
+							Bucket:  "bucket",
+							Builder: "parent",
+						},
+						Input: &pb.Build_Input{
+							GerritChanges: []*pb.GerritChange{
+								{
+									Host:     "host",
+									Patchset: 1,
+									Project:  "project",
+								},
+							},
+						},
+					},
+					UpdateToken: pTok,
+				}), ShouldBeNil)
+
+				d := &model.Build{ID: 2}
+				So(datastore.Get(ctx, d), ShouldBeNil)
+
+				ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, pTok))
+				req := &pb.SynthesizeBuildRequest{
+					TemplateBuildId: 1,
+				}
+				b, err := srv.SynthesizeBuild(ctx, req)
+				So(err, ShouldBeNil)
+
+				expected := &pb.Build{
+					Builder: &pb.BuilderID{
+						Project: "project",
+						Bucket:  "bucket",
+						Builder: "builder",
+					},
+					Exe: &pb.Executable{
+						Cmd: []string{"recipes"},
+					},
+					ExecutionTimeout: &durationpb.Duration{
+						Seconds: 10800,
+					},
+					GracePeriod: &durationpb.Duration{
+						Seconds: 30,
+					},
+					Infra: &pb.BuildInfra{
+						Bbagent: &pb.BuildInfra_BBAgent{
+							CacheDir:    "cache",
+							PayloadPath: "kitchen-checkout",
+						},
+						Buildbucket: &pb.BuildInfra_Buildbucket{
+							Hostname: "app.appspot.com",
+							Agent: &pb.BuildInfra_Buildbucket_Agent{
+								Input: &pb.BuildInfra_Buildbucket_Agent_Input{},
+								Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
+									"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+								},
+							},
+						},
+						Logdog: &pb.BuildInfra_LogDog{
+							Project: "project",
+						},
+						Resultdb: &pb.BuildInfra_ResultDB{
+							Hostname: "rdbHost",
+						},
+						Swarming: &pb.BuildInfra_Swarming{
+							Caches: []*pb.BuildInfra_Swarming_CacheEntry{
+								{
+									Name: "builder_1809c38861a9996b1748e4640234fbd089992359f6f23f62f68deb98528f5f2b_v2",
+									Path: "builder",
+									WaitForWarmCache: &durationpb.Duration{
+										Seconds: 240,
+									},
+								},
+							},
+							Priority:           30,
+							TaskServiceAccount: "sa@chops-service-accounts.iam.gserviceaccount.com",
+							TaskDimensions: []*pb.RequestedDimension{
+								{
+									Key:   "pool",
+									Value: "pool1",
+								},
+							},
+						},
+					},
+					Input: &pb.Build_Input{
+						Properties: &structpb.Struct{},
+						GerritChanges: []*pb.GerritChange{
+							{
+								Host:     "host",
+								Patchset: 1,
+								Project:  "project",
+							},
+						},
+					},
+					SchedulingTimeout: &durationpb.Duration{
+						Seconds: 21600,
+					},
+					Tags: []*pb.StringPair{
+						{
+							Key:   "builder",
+							Value: "builder",
+						},
+						{
+							Key:   "buildset",
+							Value: "patch/gerrit/host/0/1",
+						},
+					},
+					CanOutliveParent: true,
+					AncestorIds:      []int64{2},
+				}
 				So(b, ShouldResembleProto, expected)
 			})
 
