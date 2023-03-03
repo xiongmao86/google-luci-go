@@ -82,6 +82,13 @@ func (c *ColumnBuilder) FilterableImplicitly() *ColumnBuilder {
 	return c
 }
 
+// Substitutable specifies a string manipulation required for the given column.
+// The given function takes in the input argument, and output a new string comparable.
+func (c *ColumnBuilder) Substitutable(f func(sub string) string) *ColumnBuilder {
+	c.column.argSubstitute = f
+	return c
+}
+
 // Build returns the built column.
 func (c *ColumnBuilder) Build() *Column {
 	result := &Column{}
