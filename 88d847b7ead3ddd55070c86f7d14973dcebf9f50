@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5554e406_7634c5c0",
+        "filename": "analysis/internal/changepoints/input_buffer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-03T05:50:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "936e649b_c093f85f",
+      "range": {
+        "startLine": 79,
+        "startChar": 39,
+        "endLine": 79,
+        "endChar": 43
+      },
+      "revId": "88d847b7ead3ddd55070c86f7d14973dcebf9f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "290e3d12_35105f7f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-03T05:31:36Z",
       "side": 1,
       "message": "as below, maybe change to \u0027compaction\u0027?",
+      "range": {
+        "startLine": 81,
+        "startChar": 32,
+        "endLine": 81,
+        "endChar": 36
+      },
+      "revId": "88d847b7ead3ddd55070c86f7d14973dcebf9f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16c71ad7_142273e0",
+        "filename": "analysis/internal/changepoints/input_buffer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-03T05:50:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "290e3d12_35105f7f",
       "range": {
         "startLine": 81,
         "startChar": 32,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db16cc2_d6ce3e7a",
+        "filename": "analysis/internal/changepoints/input_buffer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-03T05:50:09Z",
+      "side": 1,
+      "message": "SGTM. I added a flag for it.",
+      "parentUuid": "19543455_2eddbd3f",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 98,
+        "endChar": 9
+      },
+      "revId": "88d847b7ead3ddd55070c86f7d14973dcebf9f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67f3453c_357ffb53",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-03-03T05:31:36Z",
       "side": 1,
       "message": "A name like \u0027Compact\u0027 makes more sense to me for this method (where A gets compacted into B). Swap to me suggests something more like double buffering (where we swap buffer A and B).",
+      "range": {
+        "startLine": 107,
+        "startChar": 23,
+        "endLine": 107,
+        "endChar": 27
+      },
+      "revId": "88d847b7ead3ddd55070c86f7d14973dcebf9f50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16f7b9b_5c524e95",
+        "filename": "analysis/internal/changepoints/input_buffer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-03T05:50:09Z",
+      "side": 1,
+      "message": "Thanks. Renamed to \"Compact\".",
+      "parentUuid": "67f3453c_357ffb53",
       "range": {
         "startLine": 107,
         "startChar": 23,
