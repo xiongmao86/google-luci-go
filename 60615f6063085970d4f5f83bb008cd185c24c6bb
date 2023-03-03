@@ -34,6 +34,29 @@
       "parentUuid": "812adfce_161e45f7",
       "revId": "60615f6063085970d4f5f83bb008cd185c24c6bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42b35fb0_b6e2d5c8",
+        "filename": "cv/internal/run/impl/handler/cl_update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-03T20:30:07Z",
+      "side": 1,
+      "message": "Doesn\u0027t this still need to cancel the Run by impl.Cancel(...)? scheudleTriggerReset() doesn\u0027t cancel the Run.",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 32
+      },
+      "revId": "60615f6063085970d4f5f83bb008cd185c24c6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
