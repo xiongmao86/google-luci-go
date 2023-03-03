@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ba69f0a_cfb2e538",
+        "filename": "analysis/internal/aip/datamodel.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-03T03:01:07Z",
+      "side": 1,
+      "message": "replace with: \u0027filter\u0027?",
+      "range": {
+        "startLine": 76,
+        "startChar": 41,
+        "endLine": 76,
+        "endChar": 46
+      },
+      "revId": "5f01d2d957ce8bdcff8ce32cd993844e5e453650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b50fa82_18be26bb",
+        "filename": "analysis/internal/aip/datamodel_builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-03T03:01:07Z",
+      "side": 1,
+      "message": "Maybe update description to: \n\"WithArgumentSubstitutor specifies a substitution that should happen to the user-specified filter argument before it is matched against the database value. If this option is enabled, the filter operators permitted will be limited to \u003d (equals) and !\u003d (not equals).\"",
+      "revId": "5f01d2d957ce8bdcff8ce32cd993844e5e453650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "249ba39c_2b6a4d76",
+        "filename": "analysis/internal/aip/datamodel_builder.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-03T03:01:07Z",
+      "side": 1,
+      "message": "nit: WithArgumentSubstitutor\n\n(in this code we use the pattern that the prefix With...() is used for method that take arguments.)",
+      "range": {
+        "startLine": 87,
+        "startChar": 24,
+        "endLine": 87,
+        "endChar": 37
+      },
+      "revId": "5f01d2d957ce8bdcff8ce32cd993844e5e453650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f5d60f_c7212398",
+        "filename": "analysis/internal/aip/filter_generator_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-03T03:01:07Z",
+      "side": 1,
+      "message": "Add assertion about the parameters to confirm the substitution did occur?",
+      "revId": "5f01d2d957ce8bdcff8ce32cd993844e5e453650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475d7241_556262f5",
+        "filename": "analysis/internal/aip/filter_generator_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-03T03:01:07Z",
+      "side": 1,
+      "message": "Add assertion about query parameters to confirm the substitution did occur?",
+      "revId": "5f01d2d957ce8bdcff8ce32cd993844e5e453650",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
