@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59020b03_b82100ff",
+        "filename": "milo/ui/src/pages/test_history_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-03T04:39:15Z",
+      "side": 1,
+      "message": "Fixed. Changed to use a dictionary for mapping and moved it to before the return statement.",
+      "parentUuid": "0ec91625_b12d6129",
+      "revId": "dbd6cee739fce447b7fdf826e4b470a9b72b0f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e193ae9d_cc257319",
