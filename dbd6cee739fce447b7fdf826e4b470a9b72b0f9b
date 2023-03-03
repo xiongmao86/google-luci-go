@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0ec91625_b12d6129",
+        "filename": "milo/ui/src/pages/test_history_page/index.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-03T01:39:12Z",
+      "side": 1,
+      "message": "The main downside of this approach is that it makes the rendering part of the component include more logic than it should.\nPreferrably components returns should only include minimal logic. and should look more as a streamlined HTML, this is to improve readability of the template.",
+      "parentUuid": "bac95892_f8331c8c",
+      "revId": "dbd6cee739fce447b7fdf826e4b470a9b72b0f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e193ae9d_cc257319",
         "filename": "milo/ui/src/pages/test_history_page/index.tsx",
         "patchSetId": 3
