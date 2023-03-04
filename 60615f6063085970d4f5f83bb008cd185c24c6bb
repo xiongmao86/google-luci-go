@@ -81,6 +81,30 @@
       },
       "revId": "60615f6063085970d4f5f83bb008cd185c24c6bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a4b11be_f46bf636",
+        "filename": "cv/internal/run/impl/handler/cl_update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-04T01:02:10Z",
+      "side": 1,
+      "message": "aha; I was meaning that this should also call endRun, which impl.Cancel() calls. That said, I realized that onCompletedResetTriggers() calls endRun.",
+      "parentUuid": "4f40fcf8_845ffba3",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 32
+      },
+      "revId": "60615f6063085970d4f5f83bb008cd185c24c6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
