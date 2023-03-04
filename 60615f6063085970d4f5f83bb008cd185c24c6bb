@@ -57,6 +57,30 @@
       },
       "revId": "60615f6063085970d4f5f83bb008cd185c24c6bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f40fcf8_845ffba3",
+        "filename": "cv/internal/run/impl/handler/cl_update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-04T00:48:55Z",
+      "side": 1,
+      "message": "right, but I have already passed CANCELLED status to `scheduleTriggersReset` which means the Run will be brought to CANCELLED status after resetting the trigger is done. `impl.Cancel` does nothing fancy but setting the status and cancellation reason.",
+      "parentUuid": "42b35fb0_b6e2d5c8",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 32
+      },
+      "revId": "60615f6063085970d4f5f83bb008cd185c24c6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
