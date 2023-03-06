@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "54cad9cb_49e261ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-06T23:53:51Z",
+      "side": 1,
+      "message": "update: I tried this workaround locally and it appears that the buildbucket config alone after base64 encoding has breached the 32 MiB limit already. We really need compression now 😞",
+      "parentUuid": "7b4a4f9d_382e31e8",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "efc328fa18ea2960777e0053d14968624b24b0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ead622a_954e2609",
         "filename": "lucicfg/configset.go",
         "patchSetId": 2
