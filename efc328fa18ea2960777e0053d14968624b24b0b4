@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a72ccd6e_468c1b97",
+        "filename": "lucicfg/configset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-06T22:28:25Z",
+      "side": 1,
+      "message": "It happens on Cloud Endpoints level. The field with the file body [1] has type BytesField, which is represented by base64-encoded string in Cloud Endpoints JSON, e.g. here how BytesField shows up in a response message https://screenshot.googleplex.com/7tAdzrWHexkjHea\n\n[1]: https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/config_service/api.py#161",
+      "parentUuid": "a9aa7822_adc56719",
+      "range": {
+        "startLine": 161,
+        "startChar": 46,
+        "endLine": 161,
+        "endChar": 52
+      },
+      "revId": "efc328fa18ea2960777e0053d14968624b24b0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5965c5d3_19baaef4",
