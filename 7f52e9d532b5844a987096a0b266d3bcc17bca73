@@ -16,6 +16,63 @@
       "message": "super nit: Maybe use Buganizer in at least one test?",
       "revId": "7f52e9d532b5844a987096a0b266d3bcc17bca73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10a59b14_08eff238",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-06T05:48:34Z",
+      "side": 1,
+      "message": "nit: errors.Annotate(err, \"bug_component\").Err() ?",
+      "range": {
+        "startLine": 151,
+        "startChar": 10,
+        "endLine": 151,
+        "endChar": 13
+      },
+      "revId": "7f52e9d532b5844a987096a0b266d3bcc17bca73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75093f7d_99743d43",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-06T05:48:34Z",
+      "side": 1,
+      "message": "nit: Prefer to use a switch statement like the following, they are slightly more readable:\n\n```\nswitch c :\u003d bugComponent.System.(type) {\n  case *pb.BugComponent_Monorail:\n    if c.Monorail.Project \u003d\u003d \"\" {\n       ...\n    }\n    ...\n  case *pb.BugComponent_IssueTracker:\n    if c.ComponentId \u003c\u003d 0 {\n       ...\n    }\n  default:\n     return errors.New(\"unsupported bug component system\")\n}\n```",
+      "revId": "7f52e9d532b5844a987096a0b266d3bcc17bca73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65dd4357_25cb092d",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-06T05:48:34Z",
+      "side": 1,
+      "message": "Rather than simply check if the project is empty, consider validating the monorail project against this regex and the 63 byte length limit:\nhttps://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/project/project_constants.py;l\u003d19\nhttps://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/project/project_helpers.py;l\u003d224\n\nRather than simply checking for an empty component value, consider validating it against this regex:\nhttps://source.chromium.org/chromium/infra/infra/+/main:appengine/monorail/tracker/tracker_constants.py;l\u003d77?q\u003dCOMPONENT_NAME_RE\u0026ss\u003dchromium%2Finfra%2Finfra\nand applying a reasonable length limit (e.g. 500 bytes).",
+      "revId": "7f52e9d532b5844a987096a0b266d3bcc17bca73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
