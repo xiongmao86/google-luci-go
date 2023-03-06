@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d61dc226_c60436d9",
+        "filename": "cv/internal/run/impl/handler/post_action.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-06T17:38:50Z",
+      "side": 1,
+      "message": "🙈",
+      "range": {
+        "startLine": 56,
+        "startChar": 55,
+        "endLine": 56,
+        "endChar": 85
+      },
+      "revId": "542dfa54a9c14c85514cc98a9402fb774bb1d697",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
