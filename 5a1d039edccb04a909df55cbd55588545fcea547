@@ -118,6 +118,30 @@
       },
       "revId": "5a1d039edccb04a909df55cbd55588545fcea547",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6308cfc9_b22e95ed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-06T22:20:39Z",
+      "side": 1,
+      "message": "tbh, if for b), in the current code, CV doesn\u0027t change the returned status at all because it will go to the default block and since the result is NOT nil, CV will just send the notification event without touching the result status.\n\nThat said, I think this code is not super readable given that it confused you for both a) and b). I think a simple refactoring can make it reads better. WDYT of\n\n```\nswitch {\ncase err \u003d\u003d nil:\ncase transient.Tag.In(err):\n  // Just retry.\n  return err\ncase result !\u003d nil:\n  // honor the result status returned by long op\ncase errors.Unwrap(err) \u003d\u003d dctx.Err():\n  logging.Warningf(ctx, \"Failed long op due to hitting a deadline, setting result as EXPIRED\")\n  result \u003d \u0026eventpb.LongOpCompleted{Status: eventpb.LongOpCompleted_EXPIRED}\ndefault:\n  // permanent failure\n  result \u003d \u0026eventpb.LongOpCompleted{Status: eventpb.LongOpCompleted_FAILED}\n}\n\nnerr :\u003d notifyCompleted(result)\nif nerr !\u003d nil {\n  logging.Errorf(ctx, \"Failed to notify run completion with %s for op %T: %s\", result.Status, op.GetWork(), err)\n}\nreturn nerr\n```",
+      "parentUuid": "d04ba213_a40321b4",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "5a1d039edccb04a909df55cbd55588545fcea547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
