@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dafc62ff_dbc6d395",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-06T20:40:32Z",
+      "side": 0,
+      "message": "This fallthrough will move the flow to L119, and the result is always set to FAILED, as result \u003d\u003d nil.",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 13
+      },
+      "revId": "36f106670f42e05fb01ffe5995ce119937d80265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

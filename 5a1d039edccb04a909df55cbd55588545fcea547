@@ -46,6 +46,30 @@
       },
       "revId": "5a1d039edccb04a909df55cbd55588545fcea547",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bc2f724_5447b40d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-06T20:40:32Z",
+      "side": 1,
+      "message": "\u003e\u003e the behavior before the change and after the change is exactly the same. \n\nI left another comment to show how (a) will be different after this change.\n\n\u003e\u003e Even for scenario b, the existing code don\u0027t touch the status at all which sounds like is what you want to achieve. \n\nSure. The claim is that the handler returned the result with a status. If RunManager believes that the status must be EXPIRED when the parent context was cancelled, then can it honor whatever status the handler returned?\n\nWhat I\u0027m claiming here is that RunManager should honor the status that handler returned, and this logic should only override the returned status when the handler didn\u0027t return result. If it returned a result, RunManager should just keep it as it was.\n\nIf so, then this switch could be as simple as\n\n```\n// if the handler returned nil result, guess the best status.\nif result \u003d\u003d nil {\n  switch err {\n  case nil:\n      status \u003d SUCCEEDED  // err \u003d\u003d nil \u0026\u0026 result \u003d\u003d nil ???\n  case context.Canceled:\n      status \u003d FAILED\n  default:\n      status \u003d FAILED\n}\nnotifyCompletion(...)\n```",
+      "parentUuid": "141b13aa_5251cdde",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "5a1d039edccb04a909df55cbd55588545fcea547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
