@@ -68,6 +68,29 @@
       },
       "revId": "efc328fa18ea2960777e0053d14968624b24b0b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5965c5d3_19baaef4",
+        "filename": "lucicfg/configset_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-06T22:10:56Z",
+      "side": 1,
+      "message": "use https://pkg.go.dev/testing#T.TempDir?",
+      "range": {
+        "startLine": 39,
+        "startChar": 17,
+        "endLine": 39,
+        "endChar": 26
+      },
+      "revId": "efc328fa18ea2960777e0053d14968624b24b0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
