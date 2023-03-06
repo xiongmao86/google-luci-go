@@ -22,6 +22,30 @@
       },
       "revId": "5a1d039edccb04a909df55cbd55588545fcea547",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "141b13aa_5251cdde",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-06T20:24:39Z",
+      "side": 1,
+      "message": "I don\u0027t think I\u0027m following the problem you described very well. If I read correctly, the behavior before the change and after the change is exactly the same. For scenario a), even without this change, the status is set to EXPIRED already. Even for scenario b, the existing code don\u0027t touch the status at all which sounds like is what you want to achieve. Let me know if I miss anything.",
+      "parentUuid": "9272baa1_ed67d1df",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "5a1d039edccb04a909df55cbd55588545fcea547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
