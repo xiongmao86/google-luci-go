@@ -228,7 +228,23 @@ func (f *RewriterFactory) GetRewriter(path string) (*build.Rewriter, error) {
 	rules := f.rules
 	// Check if path is abs, if not, fix it
 	if !filepath.IsAbs(path) {
-		path = filepath.Join(f.configFilePath, path)
+		potentialFixPath := filepath.Join(f.configFilePath, path)
+		_, err := os.Lstat(potentialFixPath)
+		// There is a case where the config file path repeats the same directories
+		// with the file path. In that case, utilize the abs path of the file.
+		if err != nil {
+			if errors.Is(err, os.ErrNotExist) {
+				absPath, err := filepath.Abs(path)
+				if err != nil {
+					return nil, err
+				}
+				path = absPath
+			} else {
+				return nil, err
+			}
+		} else {
+			path = potentialFixPath
+		}
 	}
 	longestPathMatch := ""
 	var matchingRule *buildifier.LucicfgFmtConfig_Rules
