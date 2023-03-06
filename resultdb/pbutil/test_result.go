@@ -146,11 +146,37 @@ func ValidateTestResultStatus(s pb.TestStatus) error {
 
 // ValidateTestMetadata returns a non-nil error if tmd is invalid.
 func ValidateTestMetadata(tmd *pb.TestMetadata) error {
-	if tmd.Location == nil {
-		return nil
+	if tmd.BugComponent != nil {
+		if err := ValidateBugComponent(tmd.BugComponent); err != nil {
+			return err
+		}
 	}
-	if err := ValidateTestLocation(tmd.Location); err != nil {
-		return errors.Annotate(err, "location").Err()
+	if tmd.Location != nil {
+		if err := ValidateTestLocation(tmd.Location); err != nil {
+			return errors.Annotate(err, "location").Err()
+		}
+	}
+	return nil
+}
+
+// ValidateBugComponent returns a non-nil error if bug component is invalid.
+func ValidateBugComponent(bugComponent *pb.BugComponent) error {
+	if bugComponent.System == nil {
+		return errors.New("bug system is required for bug components")
+	}
+	if monorailSystem, ok := bugComponent.System.(*pb.BugComponent_Monorail); ok {
+		if monorailSystem.Monorail.Project == "" {
+			return errors.New("monorail.project: is invalid")
+		}
+		if monorailSystem.Monorail.Value == "" {
+			return errors.New("monorail.value: is invalid")
+		}
+	} else if issuetrackerSystem, ok := bugComponent.System.(*pb.BugComponent_IssueTracker); ok {
+		if issuetrackerSystem.IssueTracker.ComponentId <= 0 {
+			return errors.New("issuetracker.componentId: is invalid")
+		}
+	} else {
+		return errors.New("unsupported bug component system")
 	}
 	return nil
 }
