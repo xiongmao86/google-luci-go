@@ -40,6 +40,10 @@ type Base struct {
 	// supposed to be be cancelled.
 	IsCancelRequested func() bool
 
+	// WaitCancelRequest returns a channel that gets closed if a cancellation
+	// is requested or the long operation context is expired.
+	WaitCancelRequest func() chan struct{}
+
 	alreadyCalled int32
 }
 
