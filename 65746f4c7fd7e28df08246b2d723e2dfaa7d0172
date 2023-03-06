@@ -22,6 +22,30 @@
       },
       "revId": "65746f4c7fd7e28df08246b2d723e2dfaa7d0172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a2fbb6_d314a349",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-06T22:58:43Z",
+      "side": 1,
+      "message": "done, and I also realized that L122 missed returning nerr, if notifyCompleted() failed. PTAL for a confirmation. My brain is not having a good day, today. 😂",
+      "parentUuid": "48943049_44a07ee4",
+      "range": {
+        "startLine": 124,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 12
+      },
+      "revId": "65746f4c7fd7e28df08246b2d723e2dfaa7d0172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
