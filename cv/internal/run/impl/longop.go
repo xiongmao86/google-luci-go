@@ -105,24 +105,30 @@ func (rm *RunManager) doLongOperation(ctx context.Context, task *eventpb.ManageR
 
 	switch {
 	case err == nil:
-		return notifyCompleted(result)
 	case transient.Tag.In(err):
 		// Just retry.
 		return err
-	case errors.Unwrap(err) == dctx.Err() && result == nil:
+	case result != nil:
+		// honor the result status returned by the long op
+	case errors.Unwrap(err) == dctx.Err():
 		logging.Warningf(ctx, "Failed long op due to hitting a deadline, setting result as EXPIRED")
 		result = &eventpb.LongOpCompleted{Status: eventpb.LongOpCompleted_EXPIRED}
-		fallthrough
 	default:
-		// On permanent failure, don't fail the task until the Run Manager is
-		// notified.
-		if result == nil {
-			result = &eventpb.LongOpCompleted{Status: eventpb.LongOpCompleted_FAILED}
-		}
-		if nerr := notifyCompleted(result); nerr != nil {
-			logging.Errorf(ctx, "Long op %T permanently failed with %s, but also failed to notify Run Manager", op.GetWork(), err)
-			return nerr
-		}
+		// permanent failure
+		result = &eventpb.LongOpCompleted{Status: eventpb.LongOpCompleted_FAILED}
+	}
+
+	nerr := notifyCompleted(result)
+	switch {
+	case nerr == nil:
+		return err
+	case err == nil:
+		// the op suceeded, but notifyCompleted() failed.
+		logging.Errorf(ctx, "notifyCompleted() failed for result(%s) and op %T: %s", result.Status, op.GetWork(), err)
+		return nerr
+	default:
+		// both op and notify failed.
+		logging.Errorf(ctx, "long-op and notifyCompleted() failed for result(%s) and op %T: %s, %s", result.Status, op.GetWork(), err, nerr)
 		return err
 	}
 }
