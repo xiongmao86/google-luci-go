@@ -113,10 +113,15 @@ func (r *remoteValidator) Validate(ctx context.Context, req *ValidationRequest) 
 		curSize = 0
 	}
 	for _, f := range files {
-		curFiles = append(curFiles, f)
-		curSize += int64(len(f.Content))
-		if curSize >= r.requestSizeLimitBytes {
+		switch contentSize := int64(len(f.Content)); {
+		case contentSize > r.requestSizeLimitBytes:
+			return nil, errors.Reason("the size of file %q is %s that is exceeding the limit of %s", f.Path, humanize.Bytes(uint64(contentSize)), humanize.Bytes(uint64(r.requestSizeLimitBytes))).Err()
+		case curSize+contentSize > r.requestSizeLimitBytes:
 			flush()
+			fallthrough
+		default:
+			curFiles = append(curFiles, f)
+			curSize += int64(len(f.Content))
 		}
 	}
 	flush()
@@ -153,7 +158,7 @@ func (r *remoteValidator) Validate(ctx context.Context, req *ValidationRequest) 
 // RemoteValidator returns ConfigSetValidator that makes RPCs to LUCI Config.
 func RemoteValidator(svc *config.Service) ConfigSetValidator {
 	return &remoteValidator{
-		requestSizeLimitBytes: 8 * 1024 * 1024,
+		requestSizeLimitBytes: 32 * 1024 * 1024, // 32 MiB
 		validateConfig: func(ctx context.Context, req *ValidationRequest) (*config.LuciConfigValidateConfigResponseMessage, error) {
 			debug := make([]string, len(req.Files))
 			for i, f := range req.Files {
