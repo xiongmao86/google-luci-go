@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70db226c_d0a65d6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-06T20:08:52Z",
+      "side": 1,
+      "message": "I have different opinion on this. The handler package has grown way too big and I believe we\u0027d like to break it down into smaller packages. I think post action can have its own package because it is a well contained concept.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 8
+      },
+      "revId": "f39f9d70e00a9cfd4e25d7e8de5de7a9abd388d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
