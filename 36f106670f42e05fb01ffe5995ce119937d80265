@@ -22,6 +22,30 @@
       },
       "revId": "36f106670f42e05fb01ffe5995ce119937d80265",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6270b00_e2e81d0f",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-06T21:42:50Z",
+      "side": 0,
+      "message": "But this result has been assigned to a new value with status \u003d\u003d EXPIRED on L114. When L119 is evaluated, result \u003d\u003d nil will be evaluated to false so the result status continues to be EXPIRED.",
+      "parentUuid": "dafc62ff_dbc6d395",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 13
+      },
+      "revId": "36f106670f42e05fb01ffe5995ce119937d80265",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
