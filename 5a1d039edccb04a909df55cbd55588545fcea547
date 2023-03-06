@@ -94,6 +94,30 @@
       },
       "revId": "5a1d039edccb04a909df55cbd55588545fcea547",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d04ba213_a40321b4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-06T21:51:56Z",
+      "side": 1,
+      "message": "\u003e\u003e I believe the existing logic already does what you\u0027ve claimed\n\n- (a)\nYes, It does what I claimed. I misread the code.\n- (b)\nIt doesn\u0027t honor the returned status, but the handler returned a non-nil error and non-nil result. This logic could still honor the returned status.\n- (c) and (d)\nThey do what I claimed.\n\nWe can make a change for (b) but I don\u0027t feel like it\u0027s a big deal, especially when a change for (a) is unnecessary. I will abandon this CL. thanks for reviewing this CL.",
+      "parentUuid": "8ccbd3c6_290a06df",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "5a1d039edccb04a909df55cbd55588545fcea547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
