@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c3d8f9_fb826697",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-06T22:07:40Z",
+      "side": 1,
+      "message": "Could you follow\nhttps://chromium.googlesource.com/chromium/src/+/main/docs/contributing.md#:~:text\u003dLong%20lines%20should%20be%20wrapped%20to%2072%20columns%20for%20easier%20log%20message%0Aviewing%20in%20terminals.\n?",
+      "revId": "c6118bc9910dc6d049ebf57ee48aa4daef277d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d723273_41eaed82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-06T22:07:40Z",
+      "side": 1,
+      "message": "What is the subject of this?",
+      "range": {
+        "startLine": 9,
+        "startChar": 285,
+        "endLine": 9,
+        "endChar": 294
+      },
+      "revId": "c6118bc9910dc6d049ebf57ee48aa4daef277d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "522b63a0_7206110c",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-03-06T22:07:40Z",
+      "side": 1,
+      "message": "Can we write like \n```\nif err !\u003d nil {\n  if (!errors.Is(err, os.ErrNotExist)) {\n    return nil, err\n  }\n  path, err \u003d filepath.Abs(path)\n  if err !\u003d nil {\n    return nil, err\n  }\n} else {\n  path \u003d potentialFixPath\n}\n```\nto reduce depth of nest and utilize early return?",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 3
+      },
+      "revId": "c6118bc9910dc6d049ebf57ee48aa4daef277d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
