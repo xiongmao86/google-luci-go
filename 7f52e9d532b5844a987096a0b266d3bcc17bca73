@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf09bdfe_3fa070c3",
+        "filename": "resultdb/internal/testresults/query_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-03-06T05:43:44Z",
+      "side": 1,
+      "message": "super nit: Maybe use Buganizer in at least one test?",
+      "revId": "7f52e9d532b5844a987096a0b266d3bcc17bca73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
