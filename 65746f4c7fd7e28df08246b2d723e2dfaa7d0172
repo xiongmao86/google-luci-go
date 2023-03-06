@@ -46,6 +46,30 @@
       },
       "revId": "65746f4c7fd7e28df08246b2d723e2dfaa7d0172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f71b9c8_028b2daf",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-06T23:21:45Z",
+      "side": 1,
+      "message": "ah. it is omitted by intention. If the original long op err and notification error are both present, I think we should return the long op err for this function if only one error can be returned. Alternative, you can create a composite error that contains both long op error and notification error. \n\nThat said, I realized that we should add back `return notifyCompleted(result)` after L107 because long op returns no error, we should return the notification error if any.",
+      "parentUuid": "f5a2fbb6_d314a349",
+      "range": {
+        "startLine": 124,
+        "startChar": 8,
+        "endLine": 124,
+        "endChar": 12
+      },
+      "revId": "65746f4c7fd7e28df08246b2d723e2dfaa7d0172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
