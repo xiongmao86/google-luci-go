@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e2b1a6e_bc04966f",
+        "filename": "cv/internal/run/impl/longop.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-06T23:56:18Z",
+      "side": 1,
+      "message": "nit:\n```\nswitch nerr :\u003d notifyCompleted(result); {\ncase nerr \u003d\u003d nil:\n// ...\n}\n```",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 7
+      },
+      "revId": "7636e9fd23d7f4ef7c3b9e39cc959c2330e073b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
