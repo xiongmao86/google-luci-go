@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "369a8cb5_e982a8cd",
+        "filename": "milo/ui/src/components/timestamp.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-06T02:37:20Z",
+      "side": 1,
+      "message": "do we still need this to be a lit element web component?\n\nCan we also add a test for this?",
+      "revId": "ded9a96d15c1eebff9b20b19087f440e010d118f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5182b683_2750accc",
+        "filename": "milo/ui/src/components/timestamp.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-06T02:37:20Z",
+      "side": 1,
+      "message": "can we use MUI\u0027s tooltip component https://mui.com/material-ui/react-tooltip/?",
+      "revId": "ded9a96d15c1eebff9b20b19087f440e010d118f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
