@@ -34,6 +34,24 @@
       "parentUuid": "fdfceea5_949ab0bd",
       "revId": "188fff57175cf5dab163d89f5ae0466c3184d1b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16159cc3_0bd49f8b",
+        "filename": "resultdb/proto/v1/test_metadata.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-06T05:19:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51b005a2_a2fa84cf",
+      "revId": "188fff57175cf5dab163d89f5ae0466c3184d1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
