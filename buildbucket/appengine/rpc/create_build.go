@@ -427,11 +427,28 @@ func validateExe(exe *pb.Executable, agent *pb.BuildInfra_Buildbucket_Agent) err
 	return nil
 }
 
+func validateBuildParent(ctx context.Context, ancestors []int64) error {
+	if len(ancestors) == 0 {
+		return nil
+	}
+	pBID := ancestors[len(ancestors)-1]
+	pBld, err := getBuild(ctx, pBID)
+	if err != nil {
+		return err
+	}
+	if protoutil.IsEnded(pBld.Proto.Status) {
+		return errors.Reason("%d has ended, cannot add child to it", pBld.ID).Err()
+	}
+	return nil
+}
+
 func validateBuild(ctx context.Context, wellKnownExperiments stringset.Set, b *pb.Build) error {
 	var err error
 	switch {
 	case teeErr(protoutil.ValidateRequiredBuilderID(b.Builder), &err) != nil:
 		return errors.Annotate(err, "builder").Err()
+	case teeErr(validateBuildParent(ctx, b.AncestorIds), &err) != nil:
+		return errors.Annotate(err, "parent").Err()
 	case teeErr(validateExe(b.Exe, b.GetInfra().GetBuildbucket().GetAgent()), &err) != nil:
 		return errors.Annotate(err, "exe").Err()
 	case teeErr(validateInput(wellKnownExperiments, b.Input), &err) != nil:
@@ -458,6 +475,7 @@ func validateCreateBuildRequest(ctx context.Context, wellKnownExperiments string
 	}
 
 	if err := validateBuild(ctx, wellKnownExperiments, req.GetBuild()); err != nil {
+
 		return nil, errors.Annotate(err, "build").Err()
 	}
 
@@ -591,6 +609,18 @@ func (bc *buildCreator) createBuilds(ctx context.Context) ([]*model.Build, error
 						return appstatus.Errorf(codes.AlreadyExists, "build already exists: %d", b.ID)
 					case err != datastore.ErrNoSuchEntity:
 						return errors.Annotate(err, "failed to fetch build: %d", b.ID).Err()
+					}
+
+					// Check parent again.
+					if len(b.Proto.AncestorIds) > 0 {
+						pID := b.Proto.AncestorIds[len(b.Proto.AncestorIds)-1]
+						pBld := &model.Build{ID: pID}
+						switch err := datastore.Get(ctx, pBld); {
+						case err != nil:
+							return errors.Annotate(err, "failed to fetch build: %d", pID).Err()
+						case protoutil.IsEnded(pBld.Proto.Status):
+							return errors.Reason("%d has ended, cannot add child to it", pID).Err()
+						}
 					}
 
 					// Drop the infra, input.properties when storing into Build entity, as

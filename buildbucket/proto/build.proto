@@ -359,7 +359,6 @@ message Build {
   // This does not include any "siblings" at higher levels of the tree, just
   // the direct chain of ancestors from root to this build.
   repeated int64 ancestor_ids = 31 [
-    (google.api.field_behavior) = OUTPUT_ONLY,
     (visible_with) = BUILDS_LIST_PERMISSION ];
 }
 

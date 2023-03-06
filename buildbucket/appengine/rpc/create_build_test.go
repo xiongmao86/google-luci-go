@@ -151,9 +151,15 @@ func TestValidateCreateBuildRequest(t *testing.T) {
 	Convey("validateCreateBuildRequest", t, func() {
 		req := validCreateBuildRequest()
 		wellknownExps := stringset.NewFromSlice("luci.wellknown.exp")
-		ctx := memory.Use(context.Background())
+		ctx := txndefer.FilterRDS(memory.Use(context.Background()))
+		ctx = metrics.WithServiceInfo(ctx, "svc", "job", "ins")
+		ctx = mathrand.Set(ctx, rand.New(rand.NewSource(0)))
+		ctx, _ = testclock.UseTime(ctx, testclock.TestRecentTimeUTC)
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
+		ctx = auth.WithState(ctx, &authtest.FakeState{
+			Identity: "user:caller@example.com",
+		})
 
 		testutil.PutBucket(ctx, "project", "bucket", &pb.Bucket{
 			Acls: []*pb.Acl{
@@ -222,6 +228,26 @@ func TestValidateCreateBuildRequest(t *testing.T) {
 					_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
 					So(err, ShouldErrLike, `.build.builder: required`)
 				})
+			})
+
+			Convey("ended parent", func() {
+				testutil.PutBucket(ctx, "project", "bucket", &pb.Bucket{})
+				testutil.PutBuilder(ctx, "project", "bucket", "parent", "")
+				So(datastore.Put(ctx, &model.Build{
+					ID: 97654321,
+					Proto: &pb.Build{
+						Id: 97654321,
+						Builder: &pb.BuilderID{
+							Project: "project",
+							Bucket:  "bucket",
+							Builder: "parent",
+						},
+						Status: pb.Status_SUCCESS,
+					},
+				}), ShouldBeNil)
+				req.Build.AncestorIds = []int64{97654321}
+				_, err := validateCreateBuildRequest(ctx, wellknownExps, req)
+				So(err, ShouldErrLike, `build: parent: 97654321 has ended, cannot add child to it`)
 			})
 
 			Convey("Exe", func() {
