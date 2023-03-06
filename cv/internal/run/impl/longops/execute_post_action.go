@@ -17,11 +17,8 @@ package longops
 import (
 	"context"
 
-	"go.chromium.org/luci/common/errors"
-
 	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
-	"go.chromium.org/luci/cv/internal/run/postaction"
 )
 
 // ExecutePostActionOp executes a PostAction.
@@ -32,10 +29,10 @@ type ExecutePostActionOp struct {
 
 // Do implements Operation interface.
 func (op *ExecutePostActionOp) Do(ctx context.Context) (*eventpb.LongOpCompleted, error) {
-	exe := postaction.NewExecutor(op.GFactory)
-	err := exe.Do(ctx, op.Op.GetExecutePostAction())
-	if err == nil {
-		return &eventpb.LongOpCompleted{Status: eventpb.LongOpCompleted_SUCCEEDED}, nil
+	if op.IsCancelRequested() {
+		return &eventpb.LongOpCompleted{Status: eventpb.LongOpCompleted_CANCELLED}, nil
 	}
-	return nil, errors.Annotate(err, "postaction.Executor.Do").Err()
+
+	// TODO(ddoman): implement me
+	return &eventpb.LongOpCompleted{Status: eventpb.LongOpCompleted_SUCCEEDED}, nil
 }

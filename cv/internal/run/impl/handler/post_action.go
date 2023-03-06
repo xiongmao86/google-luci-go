@@ -21,11 +21,12 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
+	cfgpb "go.chromium.org/luci/cv/api/config/v2"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
+	"go.chromium.org/luci/cv/internal/rpc/versioning"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
 	"go.chromium.org/luci/cv/internal/run/impl/state"
-	"go.chromium.org/luci/cv/internal/run/postaction"
 )
 
 const maxPostActionExecutionDuration = 8 * time.Minute
@@ -50,7 +51,7 @@ func (impl *Impl) onCompletedPostAction(ctx context.Context, rs *state.RunState,
 // already ended Runs and their ongoing PostActions, either.
 func enqueueExecutePostActionTask(ctx context.Context, rs *state.RunState, cg *prjcfg.ConfigGroup) {
 	for _, pacfg := range cg.Content.GetPostActions() {
-		if postaction.IsTriggeringConditionMet(pacfg, &rs.Run) {
+		if isTriggeringConditionMet(pacfg, &rs.Run) {
 			rs.EnqueueLongOp(&run.OngoingLongOps_Op{
 				Deadline: timestamppb.New(clock.Now(ctx).UTC().Add(maxTryjobExecutorDuration)),
 				Work: &run.OngoingLongOps_Op_ExecutePostAction{
@@ -61,4 +62,21 @@ func enqueueExecutePostActionTask(ctx context.Context, rs *state.RunState, cg *p
 			})
 		}
 	}
+}
+
+// isTriggeringConditionMet returns true if at least one of the triggering
+// conditions in a given PostAction config is met.
+func isTriggeringConditionMet(act *cfgpb.ConfigGroup_PostAction, r *run.Run) bool {
+	runSt := versioning.RunStatusV1(r.Status)
+	for _, cond := range act.GetConditions() {
+		if cond.GetMode() != string(r.Mode) {
+			continue
+		}
+		for _, st := range cond.GetStatuses() {
+			if st == runSt {
+				return true
+			}
+		}
+	}
+	return false
 }
