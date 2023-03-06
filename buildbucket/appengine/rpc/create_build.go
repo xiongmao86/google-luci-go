@@ -30,6 +30,7 @@ import (
 	cipdCommon "go.chromium.org/luci/cipd/common"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/protowalk"
@@ -482,6 +483,9 @@ type buildCreator struct {
 	reqIDs []string
 	// errors when creating the builds.
 	merr errors.MultiError
+
+	// parent of the builds to be created.
+	parent *model.Build
 }
 
 // createBuilds saves the builds to datastore and triggers swarming task creation
@@ -591,6 +595,16 @@ func (bc *buildCreator) createBuilds(ctx context.Context) ([]*model.Build, error
 						return appstatus.Errorf(codes.AlreadyExists, "build already exists: %d", b.ID)
 					case err != datastore.ErrNoSuchEntity:
 						return errors.Annotate(err, "failed to fetch build: %d", b.ID).Err()
+					}
+
+					// Check the parent again.
+					if bc.parent != nil {
+						switch err := datastore.Get(ctx, bc.parent); {
+						case err != nil:
+							return errors.Annotate(err, "failed to fetch parent build: %d", bc.parent.ID).Err()
+						case protoutil.IsEnded(bc.parent.Proto.Status):
+							return errors.Reason("%d has ended, cannot add child to it", bc.parent.ID).Err()
+						}
 					}
 
 					// Drop the infra, input.properties when storing into Build entity, as
@@ -744,18 +758,38 @@ func (*Builds) CreateBuild(ctx context.Context, req *pb.CreateBuildRequest) (*pb
 	bld := &model.Build{
 		Proto: req.Build,
 	}
+
+	// Update ancestors info.
+	pBld, err := validateParent(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "build parent").Err()
+	}
+	ancestors, pRunID, err := getParentInfo(ctx, pBld)
+	if err != nil {
+		return nil, errors.Annotate(err, "build ancestors").Err()
+	}
+	if len(ancestors) > 0 {
+		bld.Proto.AncestorIds = ancestors
+	}
+
 	setExperimentsFromProto(bld)
 	// Tags are stored in the outer struct (see model/build.go).
-	tags := protoutil.StringPairMap(bld.Proto.Tags).Format()
+	tagMap := protoutil.StringPairMap(bld.Proto.Tags)
+	if pRunID != "" {
+		tagMap.Add("parent_task_id", pRunID)
+	}
+	tags := tagMap.Format()
 	tags = stringset.NewFromSlice(tags...).ToSlice() // Deduplicate tags.
 	sort.Strings(tags)
 	bld.Tags = tags
+	bld.Proto.Tags = protoutil.StringPairs(strpair.ParseMap(tags))
 
 	bc := &buildCreator{
 		blds:           []*model.Build{bld},
 		idxMapBldToReq: []int{0},
 		reqIDs:         []string{req.RequestId},
 		merr:           make(errors.MultiError, 1),
+		parent:         pBld,
 	}
 	blds, err := bc.createBuilds(ctx)
 	if err != nil {
