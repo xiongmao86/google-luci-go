@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49ad744b_04ef2e08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-06T20:29:59Z",
+      "side": 1,
+      "message": "This CL does fix a bug in lucicfg. But I\u0027m worried about this build may still fail. Based on my experience on depot_tools side, a 23MB file can become a ~30MB validation request (req.files[i].content is base64 encoded. The size increases). Now, their cr-buildbucket.cfg size is 24.7MB and Takuto\u0027s CL will add 26696 lines more. Then the entire req for a single file will large than 32MB. \n\nWe can merge this CL and see. Meanwhile, I\u0027ll see if there are other ways to utilize the `application/json-zlib` header.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "efc328fa18ea2960777e0053d14968624b24b0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ead622a_954e2609",
+        "filename": "lucicfg/configset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-06T20:29:59Z",
+      "side": 1,
+      "message": "32MiB is for the entire req, while it only compare req.files[i].content here. So the actually req size is larger than 32MiB. We should lower the `requestSizeLimitBytes`.",
+      "range": {
+        "startLine": 117,
+        "startChar": 23,
+        "endLine": 117,
+        "endChar": 44
+      },
+      "revId": "efc328fa18ea2960777e0053d14968624b24b0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
