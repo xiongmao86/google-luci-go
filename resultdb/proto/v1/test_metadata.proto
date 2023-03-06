@@ -26,6 +26,11 @@ message TestMetadata {
   // Where the test is defined, e.g. the file name.
   // location.repo MUST be specified.
   TestLocation location = 2;
+
+  // The Buganizer bug component of the test.
+  // If this value is not available, the project's
+  // default component will be used.
+  string bug_component = 3;
 }
 
 // Location of the test definition.

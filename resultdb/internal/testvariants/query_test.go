@@ -160,7 +160,9 @@ func TestQueryTestVariants(t *testing.T) {
 			Location: &pb.TestLocation{
 				FileName: "//t4.go",
 				Line:     54,
-			}}
+			},
+			BugComponent: "b:1234",
+		}
 		tmdBytes, _ := proto.Marshal(tmd)
 
 		failureReason := &pb.FailureReason{

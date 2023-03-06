@@ -350,6 +350,7 @@ func TestQueryTestResults(t *testing.T) {
 					FileName: "//a_test.go",
 					Line:     54,
 				},
+				BugComponent: "b:1234",
 			}
 			testutil.MustApply(ctx, insert.Invocation("inv", pb.Invocation_ACTIVE, nil))
 			testutil.MustApply(ctx, insert.TestResultMessages(expected)...)
@@ -594,6 +595,7 @@ func TestToLimitedData(t *testing.T) {
 						FileName: "//artifact_dir/a_test.cc",
 						Line:     54,
 					},
+					BugComponent: "b:1234",
 				},
 				FailureReason: &pb.FailureReason{
 					PrimaryErrorMessage: "an error message",
@@ -647,6 +649,7 @@ func TestToLimitedData(t *testing.T) {
 						FileName: "//artifact_dir/a_test.cc",
 						Line:     54,
 					},
+					BugComponent: "b:1234",
 				},
 				FailureReason: &pb.FailureReason{
 					PrimaryErrorMessage: strings.Repeat("a very long error message", 10),

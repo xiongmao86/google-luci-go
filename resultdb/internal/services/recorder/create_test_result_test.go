@@ -74,7 +74,9 @@ func validCreateTestResultRequest(now time.Time, invName, testID string) *pb.Cre
 					Repo:     "https://chromium.googlesource.com/chromium/src",
 					FileName: "//a_test.go",
 					Line:     54,
-				}},
+				},
+				BugComponent: "b:123435",
+			},
 			FailureReason: &pb.FailureReason{
 				PrimaryErrorMessage: "got 1, want 0",
 			},

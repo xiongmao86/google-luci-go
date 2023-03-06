@@ -53,6 +53,7 @@ func validTestResult(now time.Time) *pb.TestResult {
 				FileName: "//a_test.go",
 				Line:     54,
 			},
+			BugComponent: "b:1234",
 		},
 		Tags: StringPairs("k1", "v1"),
 	}
@@ -287,7 +288,10 @@ func TestValidateTestResult(t *testing.T) {
 			})
 
 			Convey("no location", func() {
-				msg.TestMetadata = &pb.TestMetadata{Name: "name"}
+				msg.TestMetadata = &pb.TestMetadata{
+					Name:         "name",
+					BugComponent: "b:1234",
+				}
 				So(validate(msg), ShouldBeNil)
 			})
 			Convey("location no repo", func() {
@@ -296,6 +300,7 @@ func TestValidateTestResult(t *testing.T) {
 					Location: &pb.TestLocation{
 						FileName: "//file_name",
 					},
+					BugComponent: "b:1234",
 				}
 				So(validate(msg), ShouldErrLike, "test_metadata: location: repo: required")
 			})

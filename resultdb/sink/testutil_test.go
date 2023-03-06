@@ -118,6 +118,7 @@ func validTestResult() (*sinkpb.TestResult, func()) {
 				FileName: "//artifact_dir/a_test.cc",
 				Line:     54,
 			},
+			BugComponent: "b:1234",
 		},
 		FailureReason: &pb.FailureReason{
 			PrimaryErrorMessage: "This is a failure message.",
