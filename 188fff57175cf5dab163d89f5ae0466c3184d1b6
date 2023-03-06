@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdfceea5_949ab0bd",
+        "filename": "resultdb/proto/v1/test_metadata.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-06T02:37:35Z",
+      "side": 1,
+      "message": "What about a more structured representation, which also allows for monorail issue tracker issues?\n\n```\nmessage TestMetadata {\n   ...\n   // The issue tracker component associated with the test, if any.\n   // Bugs related to the test may be filed here.\n   BugComponent bug_component \u003d 3;\n}\n\n...\n\n// Represents a component in an issue tracker. A component is\n// a container for issues.\nmessage BugComponent {\n   oneof system {\n      // The Google Issue Tracker component.\n      IssueTrackerComponent issue_tracker \u003d 1;\n\n      // The monorail component.\n      MonorailComponent monorail \u003d 2;\n   }\n}\n\n// A component in Google Issue Tracker, sometimes known as Buganizer,\n// available at https://issuetracker.google.com.\nmessage IssueTrackerComponent {\n   // The Google Issue Tracker component ID.\n   int64 component_id \u003d 1;\n}\n\n// A component in monorail issue tracker, available at\n// https://bugs.chromium.org.\nmessage MonorailComponent {\n   // The monorail project name.\n   string project \u003d 1;\n   // The monorail component value. E.g. \"Blink\u003eAccessibility\".\n   string value \u003d 2;\n}\n```",
+      "revId": "188fff57175cf5dab163d89f5ae0466c3184d1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
