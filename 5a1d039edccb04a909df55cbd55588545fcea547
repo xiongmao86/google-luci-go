@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9272baa1_ed67d1df",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-06T17:35:18Z",
+      "side": 1,
+      "message": "It seems that the logic relies on how the existing handlers are implemented.\n\nBased on the current implementation of the existing long-op handlers,\n(a) can happen if the handler timed out while doing LoadRunCLs() with DS API. It should still be marked as EXPIRED, if the handler couldn\u0027t finish its job within the long-op deadline.\n(b) seems to assume the case where there were partial failures or the long-op handler was able to detect the context cancellation and returned a result.\nThis doesn\u0027t sound right.\n(c) 👍\n(d) 👍\n\n---------\nWith the current patchset, I can agree with (a), (c), and (d), but not (b). If the long-op handler returned a non-nil result with whatever appropriate status, then this should honor the status.\n\nWDYT of changing (b) to keep the status as it was given?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 45
+      },
+      "revId": "5a1d039edccb04a909df55cbd55588545fcea547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
