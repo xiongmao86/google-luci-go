@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b4a4f9d_382e31e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-06T22:12:48Z",
+      "side": 1,
+      "message": "The updated cr-buildbucket.cfg is actually [~25.3 MiB](https://chrome-internal.googlesource.com/chromeos/infra/config/+/9cfed48bd957bec6841591eecba9309cc837d066/luci/cr-buildbucket.cfg). I was not aware that we did another layer of base64 encoding. So theoretically, that is already over the 32MiB limit after factoring the increase in size after base64 encoding. I can try locally to see if this fix will work. \n\nBut really, I feel like https://crrev.com/c/4263049 might be a good enough workaround until new LUCI Config service is ready instead of spending more time on the special header solution. WDYT? Also @vadimsh@chromium.org @iannucci@chromium.org",
+      "parentUuid": "49ad744b_04ef2e08",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "efc328fa18ea2960777e0053d14968624b24b0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ead622a_954e2609",
         "filename": "lucicfg/configset.go",
         "patchSetId": 2
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-06T20:29:59Z",
       "side": 1,
       "message": "32MiB is for the entire req, while it only compare req.files[i].content here. So the actually req size is larger than 32MiB. We should lower the `requestSizeLimitBytes`.",
+      "range": {
+        "startLine": 117,
+        "startChar": 23,
+        "endLine": 117,
+        "endChar": 44
+      },
+      "revId": "efc328fa18ea2960777e0053d14968624b24b0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83e60915_67dfee76",
+        "filename": "lucicfg/configset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-06T22:12:48Z",
+      "side": 1,
+      "message": "I believe the overhead is negligible compared to the content. So I\u0027m just being lazy for adding any buffer here. However, factoring in size increase for base64 is another story.",
+      "parentUuid": "0ead622a_954e2609",
       "range": {
         "startLine": 117,
         "startChar": 23,
@@ -60,6 +108,30 @@
       "writtenOn": "2023-03-06T20:36:44Z",
       "side": 1,
       "message": "code here tracks number of raw bytes, but 32MB limit applies to JSON request (which has raw bytes encoded into base64 inside). More appropriate limit considering base64 would probably be around 20MB. I forgot why I chose 8MB.",
+      "range": {
+        "startLine": 161,
+        "startChar": 46,
+        "endLine": 161,
+        "endChar": 52
+      },
+      "revId": "efc328fa18ea2960777e0053d14968624b24b0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9aa7822_adc56719",
+        "filename": "lucicfg/configset.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-06T22:12:48Z",
+      "side": 1,
+      "message": "ah. I was not aware base64 encoding is applied to the request payload as well (I tracked down the code but still don\u0027t see where it is applied. If you happen to know, can you point me where the encoding is done?). Then, chromeos might hit size limit already. The real limit is probably ~24MiB and the chromeos config after the change is now 25.3 MiB. Can you PTAL [my other comment](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4311758/comment/49ad744b_04ef2e08/)",
+      "parentUuid": "e2337433_206d0d34",
       "range": {
         "startLine": 161,
         "startChar": 46,
