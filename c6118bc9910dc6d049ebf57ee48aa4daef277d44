@@ -41,6 +41,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f81a23_19df198a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-03-07T16:52:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90c3d8f9_fb826697",
+      "revId": "c6118bc9910dc6d049ebf57ee48aa4daef277d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d93344d_249cac7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-03-07T16:52:16Z",
+      "side": 1,
+      "message": "In config_test.go, I attempted to add a test case that calls lucicfg fmt for folder \u003cTEMP_DIR\u003e/a/b/\nWith the actual .lucicfgfmtrc file in \u003cTEMP_DIR\u003e/a/b/ but the call site would be from the config_test.go directory. So when filepath.Abs(path) is called on to the file within \u003cTMEP_DIR\u003e/a/b/ the file will not exist in this test.",
+      "parentUuid": "9d723273_41eaed82",
+      "range": {
+        "startLine": 9,
+        "startChar": 285,
+        "endLine": 9,
+        "endChar": 294
+      },
+      "revId": "c6118bc9910dc6d049ebf57ee48aa4daef277d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "522b63a0_7206110c",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-03-06T22:07:40Z",
       "side": 1,
       "message": "Can we write like \n```\nif err !\u003d nil {\n  if (!errors.Is(err, os.ErrNotExist)) {\n    return nil, err\n  }\n  path, err \u003d filepath.Abs(path)\n  if err !\u003d nil {\n    return nil, err\n  }\n} else {\n  path \u003d potentialFixPath\n}\n```\nto reduce depth of nest and utilize early return?",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 3
+      },
+      "revId": "c6118bc9910dc6d049ebf57ee48aa4daef277d44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "413f3214_ae5700db",
+        "filename": "lucicfg/cli/base/config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-03-07T16:52:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "522b63a0_7206110c",
       "range": {
         "startLine": 235,
         "startChar": 0,
