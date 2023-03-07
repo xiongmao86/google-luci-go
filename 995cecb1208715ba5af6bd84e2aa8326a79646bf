@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67376f2b_79c41f40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-07T01:59:47Z",
+      "side": 1,
+      "message": "LGTM, only very minor comments",
+      "revId": "995cecb1208715ba5af6bd84e2aa8326a79646bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a81b04_77e6772e",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-07T01:59:47Z",
+      "side": 1,
+      "message": "tiny nit: we should probably be consistent in how we encode field paths in error messages.\n\nelsewhere we use lower_snake_case (\"test_id\", \"bug_component\", etc.), so this should probably be issue_tracker.component_id.",
+      "range": {
+        "startLine": 190,
+        "startChar": 36,
+        "endLine": 190,
+        "endChar": 47
+      },
+      "revId": "995cecb1208715ba5af6bd84e2aa8326a79646bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24be4311_23237d89",
+        "filename": "resultdb/pbutil/test_result_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-07T01:59:47Z",
+      "side": 1,
+      "message": "replace with strings.Repeat(\"a\", 601) ?\n\nhttps://pkg.go.dev/strings#Repeat",
+      "range": {
+        "startLine": 341,
+        "startChar": 17,
+        "endLine": 341,
+        "endChar": 41
+      },
+      "revId": "995cecb1208715ba5af6bd84e2aa8326a79646bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fb2af69_7ae2a4ec",
+        "filename": "resultdb/pbutil/test_result_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-07T01:59:47Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 368,
+        "startChar": 17,
+        "endLine": 368,
+        "endChar": 41
+      },
+      "revId": "995cecb1208715ba5af6bd84e2aa8326a79646bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3303262_bdcc824e",
+        "filename": "resultdb/pbutil/test_result_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-07T01:59:47Z",
+      "side": 1,
+      "message": "ditto (can be deleted)",
+      "revId": "995cecb1208715ba5af6bd84e2aa8326a79646bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
