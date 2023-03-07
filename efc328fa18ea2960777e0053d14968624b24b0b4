@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7a46eaa_6f62093b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-07T00:04:58Z",
+      "side": 1,
+      "message": "+1. Since we cannot modify `config-gen.go` to make it compress req.body. We can revive the https://crrev.com/c/4263049 which supports users to compress the file content before sending.",
+      "parentUuid": "54cad9cb_49e261ed",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "efc328fa18ea2960777e0053d14968624b24b0b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ead622a_954e2609",
         "filename": "lucicfg/configset.go",
         "patchSetId": 2
