@@ -16,9 +16,12 @@ package lucicfg
 
 import (
 	"bytes"
+	"compress/zlib"
 	"context"
 	"encoding/base64"
+	"encoding/json"
 	"fmt"
+	"net/http"
 	"os"
 	"path/filepath"
 	"sort"
@@ -26,11 +29,14 @@ import (
 	"sync"
 
 	"github.com/dustin/go-humanize"
+	"google.golang.org/api/googleapi"
 
+	"go.chromium.org/luci/auth"
 	config "go.chromium.org/luci/common/api/luci_config/config/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
+	"go.chromium.org/luci/hardcoded/chromeinfra"
 )
 
 // Alias some ridiculously long type names that we round-trip in the public API.
@@ -113,10 +119,15 @@ func (r *remoteValidator) Validate(ctx context.Context, req *ValidationRequest) 
 		curSize = 0
 	}
 	for _, f := range files {
-		curFiles = append(curFiles, f)
-		curSize += int64(len(f.Content))
-		if curSize >= r.requestSizeLimitBytes {
+		switch contentSize := int64(len(f.Content)); {
+		case contentSize > r.requestSizeLimitBytes:
+			return nil, errors.Reason("the size of file %q is %s that is exceeding the limit of %s", f.Path, humanize.Bytes(uint64(contentSize)), humanize.Bytes(uint64(r.requestSizeLimitBytes))).Err()
+		case curSize+contentSize > r.requestSizeLimitBytes:
 			flush()
+			fallthrough
+		default:
+			curFiles = append(curFiles, f)
+			curSize += int64(len(f.Content))
 		}
 	}
 	flush()
@@ -150,10 +161,16 @@ func (r *remoteValidator) Validate(ctx context.Context, req *ValidationRequest) 
 	return messages, err
 }
 
+const validateURL = "https://" + chromeinfra.ConfigServiceHost + "/_ah/api/config/v1/validate-config"
+
 // RemoteValidator returns ConfigSetValidator that makes RPCs to LUCI Config.
 func RemoteValidator(svc *config.Service) ConfigSetValidator {
 	return &remoteValidator{
-		requestSizeLimitBytes: 8 * 1024 * 1024,
+		// 160 MiB is picked because compression is done before sending the final
+		// request and the real request size limit is 32 MiB. Since config is
+		// highly repetitive content, it should easily achieve 5:1 compression
+		// ratio.
+		requestSizeLimitBytes: 160 * 1024 * 1024,
 		validateConfig: func(ctx context.Context, req *ValidationRequest) (*config.LuciConfigValidateConfigResponseMessage, error) {
 			debug := make([]string, len(req.Files))
 			for i, f := range req.Files {
@@ -164,7 +181,45 @@ func RemoteValidator(svc *config.Service) ConfigSetValidator {
 				len(req.Files),
 				strings.Join(debug, ", "),
 			)
-			return svc.ValidateConfig(req).Context(ctx).Do()
+
+			client, err := auth.NewAuthenticator(ctx, auth.OptionalLogin, chromeinfra.DefaultAuthOptions()).Client()
+			if err != nil {
+				return nil, errors.Annotate(err, "failed to create auth client").Err()
+			}
+			var body bytes.Buffer
+			zlibWriter := zlib.NewWriter(&body)
+			if err := json.NewEncoder(zlibWriter).Encode(req); err != nil {
+				return nil, errors.Annotate(err, "failed to encode the request").Err()
+			}
+			if err := zlibWriter.Close(); err != nil {
+				return nil, errors.Annotate(err, "failed to close the zlib stream").Err()
+			}
+			httpReq, err := http.NewRequestWithContext(ctx, http.MethodPost, validateURL, &body)
+			if err != nil {
+				return nil, errors.Annotate(err, "failed to create a new request").Err()
+			}
+			httpReq.Header.Add("Content-Type", `application/json-zlib`)
+
+			logging.Infof(ctx, "sending request with size %s", humanize.Bytes(uint64(len(body.Bytes()))))
+			switch res, err := client.Do(httpReq); {
+			case err != nil:
+				return nil, errors.Annotate(err, "failed to execute HTTP request").Err()
+			case res.StatusCode < 200 || res.StatusCode > 299:
+				defer res.Body.Close()
+				return nil, googleapi.CheckResponse(res)
+			default:
+				defer res.Body.Close()
+				ret := &config.LuciConfigValidateConfigResponseMessage{
+					ServerResponse: googleapi.ServerResponse{
+						Header:         res.Header,
+						HTTPStatusCode: res.StatusCode,
+					},
+				}
+				if err := json.NewDecoder(res.Body).Decode(&ret); err != nil {
+					return nil, err
+				}
+				return ret, nil
+			}
 		},
 	}
 }
