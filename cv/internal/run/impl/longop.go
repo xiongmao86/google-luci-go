@@ -17,6 +17,7 @@ package impl
 import (
 	"context"
 	"fmt"
+	"sync"
 	"sync/atomic"
 	"time"
 
@@ -93,6 +94,7 @@ func (rm *RunManager) doLongOperation(ctx context.Context, task *eventpb.ManageR
 		Run:               r,
 		Op:                op,
 		IsCancelRequested: checker.check,
+		WaitCancelRequest: checker.waitCancelRequest,
 	}
 
 	dctx, cancel := clock.WithDeadline(ctx, d)
@@ -191,6 +193,11 @@ type longOpCancellationChecker struct {
 	//  * cancellationCheckerStarted
 	//  * cancellationCheckerRequested
 	state int32
+
+	// waits is a list of channels that get closed when a cancellation is
+	// detected or the operation context is cancelled.
+	waits    []chan struct{}
+	waitsLck sync.Mutex
 }
 
 const (
@@ -204,6 +211,20 @@ const (
 // Does not block on anything.
 func (l *longOpCancellationChecker) check() bool {
 	return atomic.LoadInt32(&l.state) == cancellationCheckerRequested
+}
+
+// WaitCancelRequest returns a channel that gets closed if a cancellation
+// is requested or the long operation context is expired.
+func (l *longOpCancellationChecker) waitCancelRequest() chan struct{} {
+	ch := make(chan struct{})
+	l.waitsLck.Lock()
+	defer l.waitsLck.Unlock()
+	if l.check() {
+		close(ch)
+		return ch
+	}
+	l.waits = append(l.waits, ch)
+	return ch
 }
 
 // start spawns a goroutine checking if cancellation was requested.
@@ -260,6 +281,11 @@ func (l *longOpCancellationChecker) background(ctx context.Context, opID string,
 		if !l.reevaluate(ctx, opID, &r, err) {
 			break
 		}
+	}
+	l.waitsLck.Lock()
+	defer l.waitsLck.Unlock()
+	for _, w := range l.waits {
+		close(w)
 	}
 }
 
