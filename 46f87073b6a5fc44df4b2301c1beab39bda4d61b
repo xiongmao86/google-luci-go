@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6abd3554_d17f94f8",
+        "filename": "analysis/internal/analysis/clustering_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-07T06:35:33Z",
+      "side": 1,
+      "message": "nit: prefer to avoid using colons in annotations, as annotations are concatenated to the rest of the error with a colon, and use of colons within annotations makes it harder to find where they were attached.\ne.g. \"inserting %d deprecated clustered failure rows\"",
+      "range": {
+        "startLine": 64,
+        "startChar": 31,
+        "endLine": 64,
+        "endChar": 74
+      },
+      "revId": "46f87073b6a5fc44df4b2301c1beab39bda4d61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25eed28b_b21946cd",
+        "filename": "analysis/internal/analysis/clustering_handler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-07T06:35:33Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 67,
+        "startChar": 31,
+        "endLine": 67,
+        "endChar": 63
+      },
+      "revId": "46f87073b6a5fc44df4b2301c1beab39bda4d61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bff895cb_c535f3c6",
+        "filename": "analysis/internal/clustering/reclustering/update.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-07T06:35:33Z",
+      "side": 1,
+      "message": "maybe wrap this in brackets, e.g. \"handle updated clusters (project: %s, chunkID: %s)\" for the same reason as above, otherwise it is hard to parse out the parts of an error when reading it",
+      "range": {
+        "startLine": 153,
+        "startChar": 59,
+        "endLine": 153,
+        "endChar": 82
+      },
+      "revId": "46f87073b6a5fc44df4b2301c1beab39bda4d61b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
