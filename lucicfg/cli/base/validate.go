@@ -17,6 +17,7 @@ package base
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"os"
 	"sync"
 
@@ -41,12 +42,17 @@ type ValidateParams struct {
 	// to the given host.
 	//
 	// This is usually just subcommand.ConfigService.
-	ConfigService ConfigServiceFactory
+	ConfigService       ConfigServiceFactory
+	ConfigServiceClient ConfigServiceClientFactory
 }
 
 // ConfigServiceFactory returns a LUCI Config RPC client that sends requests
 // to the given host.
 type ConfigServiceFactory func(ctx context.Context, host string) (*config.Service, error)
+
+// ConfigServiceFactory returns a LUCI Config RPC client that sends requests
+// to the given host.
+type ConfigServiceClientFactory func(ctx context.Context) (*http.Client, error)
 
 // Validate validates both input source code and generated config files.
 //
@@ -83,7 +89,7 @@ func Validate(ctx context.Context, params ValidateParams, getRewriterForPath fun
 		defer wg.Done()
 		remoteRes, remoteErr = validateOutput(ctx,
 			params.Output,
-			params.ConfigService,
+			params.ConfigServiceClient,
 			params.Meta.ConfigServiceHost,
 			params.Meta.FailOnWarnings,
 		)
@@ -139,7 +145,7 @@ func mergeMerr(merr errors.MultiError, err error) errors.MultiError {
 
 // validateOutput splits the output into 0 or more config sets and sends them
 // for validation to LUCI Config.
-func validateOutput(ctx context.Context, output lucicfg.Output, svc ConfigServiceFactory, host string, failOnWarns bool) ([]*lucicfg.ValidationResult, error) {
+func validateOutput(ctx context.Context, output lucicfg.Output, cscf ConfigServiceClientFactory, host string, failOnWarns bool) ([]*lucicfg.ValidationResult, error) {
 	configSets, err := output.ConfigSets()
 	if len(configSets) == 0 || err != nil {
 		return nil, err // nothing to validate or failed to serialize
@@ -151,11 +157,11 @@ func validateOutput(ctx context.Context, output lucicfg.Output, svc ConfigServic
 		return nil, nil
 	}
 
-	srv, err := svc(ctx, host)
+	configClient, err := cscf(ctx)
 	if err != nil {
 		return nil, err
 	}
-	validator := lucicfg.RemoteValidator(srv)
+	validator := lucicfg.RemoteValidator(configClient, host)
 
 	// Validate all config sets in parallel.
 	results := make([]*lucicfg.ValidationResult, len(configSets))
