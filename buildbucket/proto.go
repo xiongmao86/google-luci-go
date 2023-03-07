@@ -65,6 +65,7 @@ const (
 	ExperimentParentTracking      = "luci.buildbucket.parent_tracking"
 	ExperimentRecipePY3           = "luci.recipes.use_python3"
 	ExperimentWaitForCapacity     = "luci.buildbucket.wait_for_capacity_in_slices"
+	ExperimentStartBuild          = "luci.buildbucket.agent.start_build"
 )
 
 var (
