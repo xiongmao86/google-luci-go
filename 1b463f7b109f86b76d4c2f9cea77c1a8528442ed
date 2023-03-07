@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c57753_60cc8eab",
+        "filename": "milo/ui/src/components/buildbucket_log_link.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-07T04:32:23Z",
+      "side": 1,
+      "message": "it\u0027s sorted/formated automatically.",
+      "parentUuid": "47dcf8d5_64dd6660",
+      "revId": "1b463f7b109f86b76d4c2f9cea77c1a8528442ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dccbeee_bb3d1be1",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-06T02:33:37Z",
       "side": 1,
       "message": "what is the difference between this link and MUI\u0027s \u003cLink\u003e component?",
+      "revId": "1b463f7b109f86b76d4c2f9cea77c1a8528442ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6653c718_2f2c5789",
+        "filename": "milo/ui/src/components/buildbucket_log_link.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-07T04:32:23Z",
+      "side": 1,
+      "message": "changed to use MUI \u003cLink /\u003e",
+      "parentUuid": "4dccbeee_bb3d1be1",
       "revId": "1b463f7b109f86b76d4c2f9cea77c1a8528442ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
