@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc22ee02_9dc0bc2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-07T00:09:08Z",
+      "side": 1,
+      "message": "You can also ditch code generated for Cloud Endpoints library and construct HTTP request manually. It is just one method which is unlikely to change.",
+      "revId": "cad1863c6bc7b9894158427550cde0a609226be9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
