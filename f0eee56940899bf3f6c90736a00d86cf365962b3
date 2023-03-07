@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3da4d27_8c983d26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-03-07T20:09:20Z",
+      "side": 1,
+      "message": "PTAL.\n\nWith this CL alone, bbagent wouldn\u0027t start calling StartBuild for builds on swarming. To enable this, we\u0027ll need to change swarming to start using task-id flag.",
+      "revId": "f0eee56940899bf3f6c90736a00d86cf365962b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
