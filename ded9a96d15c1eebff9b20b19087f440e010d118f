@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6cda72f2_ed8dc7e0",
+        "filename": "milo/ui/src/components/timestamp.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-07T02:32:16Z",
+      "side": 1,
+      "message": "Unless we want to keep 2 implementations of the tooltips, yes.\n\nAre you talking about the test for the tooltip?\nIt has its own unit test.",
+      "parentUuid": "369a8cb5_e982a8cd",
+      "revId": "ded9a96d15c1eebff9b20b19087f440e010d118f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5182b683_2750accc",
         "filename": "milo/ui/src/components/timestamp.tsx",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-06T02:37:20Z",
       "side": 1,
       "message": "can we use MUI\u0027s tooltip component https://mui.com/material-ui/react-tooltip/?",
+      "revId": "ded9a96d15c1eebff9b20b19087f440e010d118f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fede59f8_53752821",
+        "filename": "milo/ui/src/components/timestamp.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-07T02:32:16Z",
+      "side": 1,
+      "message": "There are other lit components of milo still uses the lit tooltip. So we can\u0027t remove the lit tooltip yet.\nHaving multiple implementation may lead to problems (e.g. inconsistent style, not enforcing single tooltip correctly).\n\nI will migrate the tooltip to react after all the components that uses the tooltip are migrated to React.",
+      "parentUuid": "5182b683_2750accc",
       "revId": "ded9a96d15c1eebff9b20b19087f440e010d118f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
