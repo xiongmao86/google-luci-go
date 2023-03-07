@@ -41,6 +41,7 @@ import (
 	_ "net/http/pprof"
 
 	"github.com/golang/protobuf/jsonpb"
+	"github.com/google/uuid"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/durationpb"
@@ -171,6 +172,14 @@ func cancelBuild(ctx context.Context, bbclient BuildsClient, bld *bbpb.Build) (r
 	return 0
 }
 
+func retrieveTaskIDFromContext(ctx context.Context) string {
+	swarmingCtx := lucictx.GetSwarming(ctx)
+	if swarmingCtx == nil || swarmingCtx.GetTask() == nil || swarmingCtx.Task.GetTaskId() == "" {
+		check(ctx, errors.New("incomplete swarming context"))
+	}
+	return swarmingCtx.Task.TaskId
+}
+
 func parseBbAgentArgs(ctx context.Context, arg string) (clientInput, *bbpb.BuildSecrets) {
 	// TODO(crbug/1219018): Remove CLI BBAgentArgs mode in favor of -host + -build-id.
 	logging.Debugf(ctx, "parsing BBAgentArgs")
@@ -181,32 +190,51 @@ func parseBbAgentArgs(ctx context.Context, arg string) (clientInput, *bbpb.Build
 	return clientInput{bbclient, input}, secrets
 }
 
-func parseHostBuildID(ctx context.Context, hostname *string, buildID *int64) (clientInput, *bbpb.BuildSecrets) {
-	logging.Debugf(ctx, "fetching build %d", *buildID)
+func startBuild(ctx context.Context, bbclient BuildsClient, buildID int64, taskID string) (*bbpb.StartBuildResponse, error) {
+	return bbclient.StartBuild(
+		ctx,
+		&bbpb.StartBuildRequest{
+			RequestId: uuid.NewSHA1(uuid.Nil, []byte(taskID)).String(),
+			BuildId:   buildID,
+			TaskId:    taskID,
+		},
+	)
+}
+
+func parseHostBuildID(ctx context.Context, hostname *string, buildID *int64, taskID string) (clientInput, *bbpb.BuildSecrets) {
+	logging.Debugf(ctx, "starting and fetching build %d", *buildID)
 	bbclient, secrets, err := newBuildsClient(ctx, *hostname, defaultRetryStrategy)
 	check(ctx, errors.Annotate(err, "could not connect to Buildbucket").Err())
-	// Get everything from the build.
-	// Here we use UpdateBuild instead of GetBuild, so that
-	// * bbagent can always get the build because of the build token.
-	//   * This was not guaranteed for GetBuild, because it's possible that a
-	//     service account has permission to run a build but doesn't have
-	//     permission to view the build.
-	//   * bbagent could tear down the build earlier if the parent build is canceled.
-	// TODO(crbug.com/1019272):  we should also use this RPC to set the initial
-	// status of the build to STARTED (and also be prepared to quit in the case
-	// that this build got double-scheduled).
-	build, err := bbclient.UpdateBuild(
-		ctx,
-		&bbpb.UpdateBuildRequest{
-			Build: &bbpb.Build{
-				Id: *buildID,
-			},
-			Mask: &bbpb.BuildMask{
-				AllFields: true,
-			},
-		})
 
-	check(ctx, errors.Annotate(err, "failed to fetch build").Err())
+	var build *bbpb.Build
+	if taskID == "" {
+		// Get everything from the build.
+		// Here we use UpdateBuild instead of GetBuild, so that
+		// * bbagent can always get the build because of the build token.
+		//   * This was not guaranteed for GetBuild, because it's possible that a
+		//     service account has permission to run a build but doesn't have
+		//     permission to view the build.
+		//   * bbagent could tear down the build earlier if the parent build is canceled.
+		// TODO(crbug.com/1019272):  we should also use this RPC to set the initial
+		// status of the build to STARTED (and also be prepared to quit in the case
+		// that this build got double-scheduled).
+		build, err = bbclient.UpdateBuild(
+			ctx,
+			&bbpb.UpdateBuildRequest{
+				Build: &bbpb.Build{
+					Id: *buildID,
+				},
+				Mask: &bbpb.BuildMask{
+					AllFields: true,
+				},
+			})
+	} else {
+		var res *bbpb.StartBuildResponse
+		res, err = startBuild(ctx, bbclient, *buildID, taskID)
+		build = res.Build
+		secrets.BuildToken = res.UpdateBuildToken
+	}
+	check(ctx, errors.Annotate(err, "failed to start build").Err())
 	input := &bbpb.BBAgentArgs{
 		Build:                  build,
 		CacheDir:               protoutil.CacheDir(build),
@@ -258,12 +286,8 @@ func backFillTaskInfo(ctx context.Context, ci clientInput) int {
 	return 0
 }
 
-// prepareInputBuild sets status=STARTED and adds log entries
-func prepareInputBuild(ctx context.Context, build, updatedBuild *bbpb.Build) {
-	build.Status = updatedBuild.Status
-	build.StartTime = updatedBuild.StartTime
-	build.UpdateTime = updatedBuild.UpdateTime
-
+// prepareInputBuild adds log entries
+func prepareInputBuild(ctx context.Context, build *bbpb.Build) {
 	// TODO(iannucci): this is sketchy, but we preemptively add the log entries
 	// for the top level user stdout/stderr streams.
 	//
@@ -503,6 +527,7 @@ func mainImpl() int {
 	hostname := flag.String("host", "", "Buildbucket server hostname")
 	buildID := flag.Int64("build-id", 0, "Buildbucket build ID")
 	useGCEAccount := flag.Bool("use-gce-account", false, "Use GCE metadata service account for all calls")
+	taskIDPtr := flag.String("task-id", "", "ID of the task")
 	cacheBase := flag.String("cache-base", "", "Directory where all the named caches are mounted for the build")
 	outputFile := luciexe.AddOutputFlagToSet(flag.CommandLine)
 
@@ -517,13 +542,26 @@ func mainImpl() int {
 	var secrets *bbpb.BuildSecrets
 	var err error
 
+	taskID := *taskIDPtr
+	if taskID == "" {
+		taskID = retrieveTaskIDFromContext(ctx)
+	}
+
 	switch {
 	case len(args) == 1:
 		bbclientInput, secrets = parseBbAgentArgs(ctx, args[0])
+		res, err := startBuild(ctx, bbclientInput.bbclient, bbclientInput.input.Build.Id, taskID)
+		check(ctx, errors.Annotate(err, "failed to start build").Err())
+		secrets.BuildToken = res.UpdateBuildToken
 	case *hostname != "" && *buildID > 0:
-		bbclientInput, secrets = parseHostBuildID(ctx, hostname, buildID)
+		bbclientInput, secrets = parseHostBuildID(ctx, hostname, buildID, taskID)
 	default:
 		check(ctx, errors.Reason("-host and -build-id are required").Err())
+	}
+
+	// The build has been canceled, bail out early.
+	if bbclientInput.input.Build.CancelTime != nil {
+		return cancelBuild(ctx, bbclientInput.bbclient, bbclientInput.input.Build)
 	}
 
 	isChildBuild := len(bbclientInput.input.Build.AncestorIds) > 0
@@ -533,7 +571,6 @@ func mainImpl() int {
 		// we are going to put bbagent to sleep for 10 min.
 		// Manual calls of UpdateBuild will be done via CLI
 		// during this time.
-		secrets, _ := readBuildSecrets(ctx)
 		logging.Infof(ctx, fmt.Sprintf("dumping build token: %s", secrets.BuildToken))
 		logging.Infof(ctx, "going to sleep for 10 minutes")
 		time.Sleep(10 * time.Minute)
@@ -561,26 +598,7 @@ func mainImpl() int {
 	}
 	defer cancel()
 
-	// We send a single status=STARTED here, and will send the final build status
-	// after the user executable completes.
-	updatedBuild, err := bbclientInput.bbclient.UpdateBuild(
-		cctx,
-		&bbpb.UpdateBuildRequest{
-			Build: &bbpb.Build{
-				Id:     bbclientInput.input.Build.Id,
-				Status: bbpb.Status_STARTED,
-			},
-			UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"build.status"}},
-			Mask:       readMask,
-		})
-	check(ctx, errors.Annotate(err, "failed to report status STARTED to Buildbucket").Err())
-
-	// The build has been canceled, bail out early.
-	if updatedBuild.CancelTime != nil {
-		return cancelBuild(ctx, bbclientInput.bbclient, updatedBuild)
-	}
-
-	prepareInputBuild(cctx, bbclientInput.input.Build, updatedBuild)
+	prepareInputBuild(cctx, bbclientInput.input.Build)
 
 	cctx = setResultDBContext(cctx, bbclientInput.input.Build, secrets)
 
