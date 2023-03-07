@@ -15,26 +15,26 @@
 import { getSafeUrlFromTagValue } from '../libs/build_utils';
 
 export interface BuildTagRowProps {
-  readonly key: string;
-  readonly value: string;
+  readonly tagKey: string;
+  readonly tagValue: string;
 }
 
 /**
  * Renders a build tag row, include linkify support for some build tags.
  */
-export function BuildTagRow({ key, value }: BuildTagRowProps) {
-  const url = getSafeUrlFromTagValue(value);
+export function BuildTagRow({ tagKey, tagValue }: BuildTagRowProps) {
+  const url = getSafeUrlFromTagValue(tagValue);
 
   return (
     <tr>
-      <td>{key}:</td>
+      <td>{tagKey}:</td>
       <td css={{ clear: 'both', overflowWrap: 'anywhere' }}>
         {url ? (
           <a href={url} target="_blank">
-            {value}
+            {tagValue}
           </a>
         ) : (
-          <>{value}</>
+          <>{tagValue}</>
         )}
       </td>
     </tr>
