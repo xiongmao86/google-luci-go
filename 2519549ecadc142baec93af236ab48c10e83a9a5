@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d98fc07_0b41e08c",
+        "filename": "lucicfg/configset.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-07T22:39:16Z",
+      "side": 1,
+      "message": "This should be refactored to accept *http.Client, which is initially constructed at https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/lucicfg/cli/base/base.go;l\u003d173.\n\nThere\u0027s a set of piping related to constructing *config.Service, it should be refactored to be used for constructing *http.Client instead.\n\nI can do this myself if you prefer.",
+      "range": {
+        "startLine": 167,
+        "startChar": 21,
+        "endLine": 167,
+        "endChar": 40
+      },
+      "revId": "2519549ecadc142baec93af236ab48c10e83a9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "636787e8_45458b48",
         "filename": "lucicfg/configset.go",
         "patchSetId": 6
