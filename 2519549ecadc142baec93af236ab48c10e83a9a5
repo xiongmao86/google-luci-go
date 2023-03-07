@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "636787e8_45458b48",
+        "filename": "lucicfg/configset.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-07T22:31:43Z",
+      "side": 1,
+      "message": "I suspect it should use `SilentLogin` mode here. Have you tried locally and see if the error msg to ask to run `lucicfg auth-login` pop up when users don\u0027t login?",
+      "range": {
+        "startLine": 185,
+        "startChar": 50,
+        "endLine": 185,
+        "endChar": 63
+      },
+      "revId": "2519549ecadc142baec93af236ab48c10e83a9a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
