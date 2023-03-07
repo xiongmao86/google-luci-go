@@ -19,7 +19,10 @@ import (
 	"context"
 )
 
-var contextKey = "info.ImageVersion"
+var (
+	contextKey = "info.ImageVersion"
+	devModeKey = "info.DevMode"
+)
 
 func SetImageVersion(ctx context.Context, version string) context.Context {
 	return context.WithValue(ctx, &contextKey, version)
