@@ -15,7 +15,7 @@
 import { MobxLitElement } from '@adobe/lit-mobx';
 import createCache, { EmotionCache } from '@emotion/cache';
 import { CacheProvider } from '@emotion/react';
-import { Link } from '@mui/material';
+import styled from '@emotion/styled';
 import { customElement } from 'lit/decorators.js';
 import { makeObservable, observable } from 'mobx';
 import { createRoot, Root } from 'react-dom/client';
@@ -23,6 +23,10 @@ import { createRoot, Root } from 'react-dom/client';
 import { getLogdogRawUrl } from '../libs/build_utils';
 import { Log } from '../services/buildbucket';
 import commonStyle from '../styles/common_style.css';
+
+const Anchor = styled.a`
+  color: var(--default-text-color);
+`;
 
 export interface BuildbucketLogLinkProps {
   readonly log: Log;
@@ -36,16 +40,16 @@ export function BuildbucketLogLink({ log }: BuildbucketLogLinkProps) {
 
   return (
     <>
-      <Link href={log.viewUrl} target="_blank" color="var(--default-text-color)">
+      <Anchor href={log.viewUrl} target="_blank">
         {log.name}
-      </Link>
+      </Anchor>
       {logdogRawUrl && (
         <>
           {' '}
           [
-          <Link href={logdogRawUrl} target="_blank" color="var(--default-text-color)">
+          <Anchor href={logdogRawUrl} target="_blank">
             raw
-          </Link>
+          </Anchor>
           ]
         </>
       )}
