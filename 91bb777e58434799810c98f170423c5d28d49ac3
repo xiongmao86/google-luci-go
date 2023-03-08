@@ -43,6 +43,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1324da76_5b787379",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-08T00:45:10Z",
+      "side": 1,
+      "message": "(To do the batch read, span.Read with a keyset is one option.)",
+      "parentUuid": "445e9864_5067b75d",
+      "revId": "91bb777e58434799810c98f170423c5d28d49ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a9cfef8c_ae9dc579",
         "filename": "analysis/internal/changepoints/test_variant_branch.go",
         "patchSetId": 1
