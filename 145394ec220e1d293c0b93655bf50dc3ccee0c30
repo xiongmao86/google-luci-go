@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04270be0_5d20a015",
+        "filename": "analysis/app/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-08T05:06:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e1a4761_f678dde1",
+      "revId": "145394ec220e1d293c0b93655bf50dc3ccee0c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4495cc5a_7a59d5f1",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-08T05:02:56Z",
       "side": 1,
       "message": "Typo: permanent",
+      "range": {
+        "startLine": 129,
+        "startChar": 15,
+        "endLine": 129,
+        "endChar": 24
+      },
+      "revId": "145394ec220e1d293c0b93655bf50dc3ccee0c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee33b8e8_05de2488",
+        "filename": "analysis/app/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-08T05:06:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4495cc5a_7a59d5f1",
       "range": {
         "startLine": 129,
         "startChar": 15,
