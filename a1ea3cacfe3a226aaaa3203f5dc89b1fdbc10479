@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad486e50_d89c9de0",
+        "filename": "cv/internal/run/impl/longops/execute_post_action.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-08T20:37:35Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t necessarily assume that the timeout for the outgoing Gerrit requests are short. It could be 10 mins.\n\nIn CV, the setReview request is capped at [1 minute](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/gerrit/timeout.go;l\u003d78-82;drc\u003d37c6d23e5c8024b2aecf6024bc34d7019de22d83) so it won\u0027t run like forever.\n\n\u003e this op module has to pass the function or an iterator to the post_action package, which I\u0027d avoid if I can.\n\nWhy not? I\u0027m curious what\u0027s discouraging you to pass a function to executor that checks whether the executor should stop?\n\n\u003e What about wrapping GFactory with a custom create a Gerrit Factory that checks IsCancelRequested() before making a Gerrit API call?\n\nThat\u0027s also okay but I feel like maintaining it is more work than passing `IsCancelRequested`.",
+      "parentUuid": "9cbd7eb7_240bf194",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 4
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7478a38f_897c5516",
         "filename": "cv/internal/run/postaction/executor.go",
         "patchSetId": 5
@@ -219,6 +243,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9251fcbb_04c6b699",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-08T20:37:35Z",
+      "side": 1,
+      "message": "\u003e should be treated as a transient failure?\n\nYes. I don\u0027t think raw Gerrit client will tag transient failure. In reset trigger long op, transient failure is retried because `trigger.Reset` has [code](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/gerrit/trigger/reset.go;l\u003d572-587;drc\u003ddd782b9749a95abe74f75b92f3a48908e2587ed7) to categorize Gerrit failure into transient and non-transient.",
+      "parentUuid": "1e2e0cf1_27c393ca",
+      "range": {
+        "startLine": 121,
+        "startChar": 25,
+        "endLine": 121,
+        "endChar": 39
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3248d128_eb1e91ed",
         "filename": "cv/internal/run/postaction/executor.go",
         "patchSetId": 5
@@ -264,6 +312,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "75c33aa3_336ee063",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-08T20:37:35Z",
+      "side": 1,
+      "message": "I totally buy in concept of \"this self-retries until all permanent failed or succeeded\". I left the comment because I thought (1) and (2) are describing the behavior of this function which clearly is not the case. However, rephrase to following to make the paragraph read more smoothly.\n\n```\n\nThis function will retry transient failure from Gerrit API call for each CL\nuntil the call finally succeeds or the call fails permanently or the context\nis cancelled. The reason we are not relying on long op level (i.e. Cloud Task)\nretry is that\n\n1) PostAction is a *long* op, and long-op is a task with a deadline.\nTherefore, it is ok to consume all the time allocated to the long op, as\nlong as the long-op handler doesn\u0027t perform busy waiting.\n2) Even if this function does return transient failure to instruct Cloud\ntask to retry. In the case there were a mix of transient and permanent\nsuccesses/failures for multi-CL, since long op doesn\u0027t have state that records\nwhether the action has been taken on a CL successfully, the retried long-op will\nhave to retry the post action against all the RunCLs, even though CV may have\nsuccessfully execute the action for some of the CLs in a prior run. Those\nunnecessary Gerrit API calls could be harmful for a large multi CL run,\nwhich may fast burn Gerrit API quotas.\n```\n\nI\u0027d omit the last paragraph as I think it is well covered by 2)\n\n\n\u003e (maybe, I should have picked reset_trigger.go as a template for this long op handler, which kinda does what this CL does. poststartmessage only self-retries on stale gerrit responses. 😞)\n\n\nI\u0027m thinking of the same thing. WDYT of creating a batchGerritCLMutator that is using reset-trigger as a template but allow caller to pass in callback function that perform different kinds of mutation? I\u0027m happy to take this up.",
+      "parentUuid": "5e9b7819_a4b4b61f",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 32
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6e97f56c_21c6ff79",
@@ -295,6 +367,24 @@
       "side": 1,
       "message": "Do you mean that you used Dispatcher instead of WorkPool, because, if a handler nack() a given batch, it will be added back to the end of the channel? That\u0027s an interesting point.",
       "parentUuid": "6e97f56c_21c6ff79",
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24bc4b57_9085a1c8",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-08T20:37:35Z",
+      "side": 1,
+      "message": "Yes, the difference is that here completing label voting (meaning initial attempt + all the subsequent retry) is a unit of work. However, in reset trigger, EACH attempt (initial attempt and every retry) is a unit of work and they are parallelized.",
+      "parentUuid": "8aef7124_1a5f39bf",
       "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
