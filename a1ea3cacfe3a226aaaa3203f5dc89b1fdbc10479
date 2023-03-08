@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60e92688_b3fb6f8e",
+        "filename": "cv/internal/run/impl/longops/execute_post_action.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-08T21:02:46Z",
+      "side": 1,
+      "message": "\u003e In CV, the setReview request is capped at 1 minute so it won\u0027t run like forever.\n👍. Thanks for the link.\n\n\u003e I\u0027m curious what\u0027s discouraging you to pass a function to executor that checks whether the executor should stop?\n\nIsCancelRequested() exists as a property of Op.Base{}, and I didn\u0027t prefer to pass it to postaction, as it feels like adding a direct dependency of Op into postaction. That said, I found your comment is more reasonable than mine. It can be passed and understood as a function that tells if the executor should stop, not whether the Op should stop or not.\n\nIn short, I\u0027m convinced, and an iterator that checks IsCancelRequested() sounds like a better alternative. thanks for a good suggestion.",
+      "parentUuid": "ad486e50_d89c9de0",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 4
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7478a38f_897c5516",
         "filename": "cv/internal/run/postaction/executor.go",
         "patchSetId": 5
