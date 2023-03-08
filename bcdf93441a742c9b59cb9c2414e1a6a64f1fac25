@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c957a233_6be4c9f3",
+        "filename": "analysis/internal/analysis/cluster_history.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-08T03:32:02Z",
+      "side": 1,
+      "message": "nit: The indentation of the sub-query is odd. Prefer to move SELECT onto a new line and make it indented relative to the outer query.",
+      "revId": "bcdf93441a742c9b59cb9c2414e1a6a64f1fac25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

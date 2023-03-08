@@ -16,6 +16,24 @@
       "message": "Looks like this query is only used for chromium. By using internal.clustered_failures, query with other LUCI project, no result will be returned.",
       "revId": "2399b5ff03fa64f6ab66c060c1f8e9a86f11a970",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4604584c_9f8755d1",
+        "filename": "analysis/internal/analysis/cluster_exonerations.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-08T03:32:02Z",
+      "side": 0,
+      "message": "Good spot! 😊",
+      "parentUuid": "41d65a7b_a84860d9",
+      "revId": "2399b5ff03fa64f6ab66c060c1f8e9a86f11a970",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
