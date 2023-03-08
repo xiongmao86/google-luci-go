@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9cbd7eb7_240bf194",
+        "filename": "cv/internal/run/impl/longops/execute_post_action.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-08T19:37:12Z",
+      "side": 1,
+      "message": "I don\u0027t necessarily assume that the timeout for the outgoing Gerrit requests are short. It could be 10 mins. Therefore, checking on each iteration may not work well as expected.\n\n\u003e\u003e we can write a custom retry iterator that check IsCanceRequested everytime before going for retry\n\nSure, it would work if the retry logic is implemented in this operation, like how poststartmessage.go and reset_triggers.go are implemented. If not, this op module has to pass the function or an iterator to the post_action package, which I\u0027d avoid if I can.\n\nWhat about wrapping `GFactory` with a custom create a Gerrit Factory that checks IsCancelRequested() before making a Gerrit API call?",
+      "parentUuid": "75f87bf6_8511ec0f",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 4
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7478a38f_897c5516",
         "filename": "cv/internal/run/postaction/executor.go",
         "patchSetId": 5
@@ -54,6 +78,24 @@
       "writtenOn": "2023-03-08T18:08:46Z",
       "side": 1,
       "message": "I feel like this maybe a broken abstraction because although the VoteGerritLabels post action operates runCL, future post action may not operate on run CL (e.g. the BQ export handler function may have handler `like func(context.Context, *run.Run) error`. Therefore, I suggest let\u0027s not abstract the workflow to `prep` and `run`. the Do function just be something like\n\n```\nfunc (exe *Executor) Do(ctx context.Context) error {\nswitch w :\u003d act.GetAction().(type) {\n  case *cfgpb.ConfigGroup_PostAction_VoteGerritLabels_:\n    exe.voteGerritLabels(ctx, w.VoteGerritLabels.GetVotes()\n  case *cfgpb.BQExport:\n    exe.bqExport(...)\n  default:\n    panic(...)\n  } \n}\n\nfunc (exe *Executor) voteGerritLabels(ctx context.Context, votes []*cfgpb.ConfigGroup_PostAction_VoteGerritLabels_Vote){\n  // implement\n}\n```",
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b8422ac_25b1a9b2",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-08T19:37:12Z",
+      "side": 1,
+      "message": "+1. parallel execution isn\u0027t necessary for all action handlers. For example, BQ doesn\u0027t need it. will refactor this.",
+      "parentUuid": "68a38b85_2b747c3f",
       "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -106,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88d4a446_9234588e",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-08T19:37:12Z",
+      "side": 1,
+      "message": "+1.",
+      "parentUuid": "7c4991aa_0b37b521",
+      "range": {
+        "startLine": 60,
+        "startChar": 35,
+        "endLine": 60,
+        "endChar": 47
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2058a7b4_32aaeda5",
         "filename": "cv/internal/run/postaction/executor.go",
         "patchSetId": 5
@@ -117,6 +183,30 @@
       "writtenOn": "2023-03-08T18:08:46Z",
       "side": 1,
       "message": "Do we know if Gerrit call is correctly tagged with transient tag?",
+      "range": {
+        "startLine": 121,
+        "startChar": 25,
+        "endLine": 121,
+        "endChar": 39
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2e0cf1_27c393ca",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-08T19:37:12Z",
+      "side": 1,
+      "message": "I assume so....should we consider any Gerrit failure\n- could be a stale response and\n- should be treated as a transient failure?",
+      "parentUuid": "2058a7b4_32aaeda5",
       "range": {
         "startLine": 121,
         "startChar": 25,
@@ -150,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e9b7819_a4b4b61f",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-08T19:37:12Z",
+      "side": 1,
+      "message": "The whole section is to back the claim of \"this self-retries until all permanent failed or succeeded\". In other words, it will not stop its own retries for transient failures, and (2) states a problem of retrying an op by CloudTask w/o self-retry.\n\n\u003e `This could return the transient error so that the long-op task would be retried by CloudTask`\n\nPerhaps, this above sentence was not clear enough, let me rephrase.\n\nIf the executor returns the op with the transient error to retry the op by TQ, then it may result in unnecessary Gerrit vote retries, as the next, retry LongOp would not know what failed and succeeded in the prior long OP execution.\n\n\n\u003e So there will never be cloud task level retry right?\nYeah, that\u0027s what I want, but execcute_tryjobs.go and postactionmessage.go returns transient errors to retry by TQ.\n\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/longops/execute_tryjobs.go;l\u003d54\n- https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/longops/poststartmessage.go;l\u003d136-138\n\n \nAs I claimed between L141 and L145, they avoid the unnecessary re-do by tracking the tryjob triggering status in its own DS kind, and util.IsActionTakenOnGerritCL().\n\nIt\u0027s ok for tryjob, as it has to track the triggered tryjobs anyways. As per utiil.IsActionTakenOnGerritCL(), it\u0027s ok, but it\u0027d be best if poststartmessage doesn\u0027t return (nil, transient_error) at all to avoid TQ retry.\n\n(maybe, I should have picked reset_trigger.go as a template for this long op handler, which kinda does what this CL does. poststartmessage only self-retries on stale gerrit responses. 😞)",
+      "parentUuid": "3248d128_eb1e91ed",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 32
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6e97f56c_21c6ff79",
@@ -163,6 +277,24 @@
       "writtenOn": "2023-03-08T18:08:46Z",
       "side": 1,
       "message": "This is okay. The reason I\u0027m not using this approach in the reset trigger long op is that it may cause head of line blocking. Imagine, we have 20 CLs and according to the code 8 workers, if the first 8 CLs all fails transiently, it will occupy all 8 workers and the rest of 12 CLs are essentially blocked. Even though the Gerrit mutation may just work fine on the other 12 CLs. But I agree that is a bit over-engineered since if the first 8 CLs have problems, there is no reason to believe the other 12 CLs will just work fine.",
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aef7124_1a5f39bf",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-08T19:37:12Z",
+      "side": 1,
+      "message": "Do you mean that you used Dispatcher instead of WorkPool, because, if a handler nack() a given batch, it will be added back to the end of the channel? That\u0027s an interesting point.",
+      "parentUuid": "6e97f56c_21c6ff79",
       "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
