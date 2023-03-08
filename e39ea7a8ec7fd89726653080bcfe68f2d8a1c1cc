@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dda7f87b_fe2bb97e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-08T18:47:47Z",
+      "side": 1,
+      "message": "@vadimsh@chromium.org Please let me know if this is refactoring you mentioned [here](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4311758/comment/3d98fc07_0b41e08c/)",
+      "revId": "e39ea7a8ec7fd89726653080bcfe68f2d8a1c1cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
