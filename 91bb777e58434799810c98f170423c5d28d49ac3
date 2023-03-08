@@ -1,0 +1,233 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cdb5f5b_4d87609e",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-08T00:38:38Z",
+      "side": 1,
+      "message": "GitReferenceHash ?",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "91bb777e58434799810c98f170423c5d28d49ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "445e9864_5067b75d",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-08T00:38:38Z",
+      "side": 1,
+      "message": "For performance reasons, I think you will want to turn this into a batch read method. This will avoid the need to make many roundtrips to the database (one for each row).",
+      "revId": "91bb777e58434799810c98f170423c5d28d49ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9cfef8c_ae9dc579",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-08T00:38:38Z",
+      "side": 1,
+      "message": "For distinguishing the reason why we couldn\u0027t fetch a branch, I find it cleaner to use a pattern like this:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/clustering/rules/span.go;l\u003d137-153?q\u003dNotExistsErr\u0026ss\u003dchromium%2Finfra%2Finfra\nRather than returning multiple values. This is closer to the in-built golang libraries as well [1].\n\nIf using a batch method, I prefer this construction (return nil for the keys we couldn\u0027t fetch, error only on exceptional circumstances):\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/clustering/rules/span.go;l\u003d232-265?q\u003dNotExistsErr\u0026ss\u003dchromium%2Finfra%2Finfra\n\n[1] https://pkg.go.dev/os#pkg-variables, https://pkg.go.dev/os#IsNotExist",
+      "range": {
+        "startLine": 51,
+        "startChar": 124,
+        "endLine": 51,
+        "endChar": 155
+      },
+      "revId": "91bb777e58434799810c98f170423c5d28d49ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70e3cc71_89c69ae4",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-08T00:38:38Z",
+      "side": 1,
+      "message": "For many parameters like this, it may be easy to get the parameters mixed up.\n\nIt may be preferable to pass them as a struct, e.g. accept a TestVariantBranchKey, where TestVariantBranchKey \u003d struct {\n  Project string\n  TestID string\n  VariantHash string\n  GitReferenceHash string\n}",
+      "range": {
+        "startLine": 51,
+        "startChar": 49,
+        "endLine": 51,
+        "endChar": 121
+      },
+      "revId": "91bb777e58434799810c98f170423c5d28d49ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c49d7d5_c9bfd7d2",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-08T00:38:38Z",
+      "side": 1,
+      "message": "nit: for consistency with other code in LUCI Analysis, maybe prefer naming this ReadTestVariantBranch.\n\nIf changing to batch method, prefer the naming scheme ReadTestVariantBranches() (unless the package is named after the entity, then the convention has been ReadMany()).",
+      "range": {
+        "startLine": 51,
+        "startChar": 5,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "91bb777e58434799810c98f170423c5d28d49ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b659a5_4d3f12d9",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-08T00:38:38Z",
+      "side": 1,
+      "message": "nit: error strings should not be capitalised\ngo/go-style/decisions#error-strings",
+      "range": {
+        "startLine": 87,
+        "startChar": 42,
+        "endLine": 87,
+        "endChar": 48
+      },
+      "revId": "91bb777e58434799810c98f170423c5d28d49ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6752b7b3_e1364111",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-08T00:38:38Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 91,
+        "startChar": 42,
+        "endLine": 91,
+        "endChar": 48
+      },
+      "revId": "91bb777e58434799810c98f170423c5d28d49ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b1b399b_6a8d23c2",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-08T00:38:38Z",
+      "side": 1,
+      "message": "Heads up: when we profiled the code to populate test results, we found the InsertMap call to be expensive. Using spanner.InsertOrUpdate directly was found to be better.\n\nAs the scale of insert/updates here should be similar to there, we might want to do this here as well. (I don\u0027t recommend it in general though as the code is less readable than using a map.)\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/testresults/span.go;l\u003d404?q\u003dSaveUnverified\u0026type\u003dcs",
+      "revId": "91bb777e58434799810c98f170423c5d28d49ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "858eb85e_038040a6",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-08T00:38:38Z",
+      "side": 1,
+      "message": "If the test variant branch is not new, then Insert will fail as the row already exists.",
+      "revId": "91bb777e58434799810c98f170423c5d28d49ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b36acd05_a1eeede8",
+        "filename": "analysis/internal/changepoints/test_variant_branch_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-08T00:38:38Z",
+      "side": 1,
+      "message": "nit: Insert?\n(This test seems to test the insert, not the update.)",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "91bb777e58434799810c98f170423c5d28d49ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c70286_eff529d5",
+        "filename": "analysis/internal/changepoints/test_variant_branch_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-08T00:38:38Z",
+      "side": 1,
+      "message": "optional: Consider adding a test for the update flow.",
+      "revId": "91bb777e58434799810c98f170423c5d28d49ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
