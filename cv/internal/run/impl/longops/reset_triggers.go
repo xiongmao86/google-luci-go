@@ -293,7 +293,7 @@ func (op *ResetTriggersOp) makeDispatcherChannel(ctx context.Context) dispatcher
 func (op *ResetTriggersOp) makeRetryFactory() retry.Factory {
 	return func() retry.Iterator {
 		return &resetRetryIterator{
-			inner: &retry.ExponentialBackoff{
+			exponential: &retry.ExponentialBackoff{
 				Limited: retry.Limited{
 					Delay:   100 * time.Millisecond,
 					Retries: -1, // unlimited
@@ -301,6 +301,7 @@ func (op *ResetTriggersOp) makeRetryFactory() retry.Factory {
 				Multiplier: 2,
 				MaxDelay:   1 * time.Minute,
 			},
+			lease: &lease.RetryIfLeased{},
 		}
 	}
 }
@@ -309,20 +310,17 @@ func (op *ResetTriggersOp) makeRetryFactory() retry.Factory {
 // fashion. If the error is alreadyInLease, this iterator returns the earliest
 // time of the lease expiry and the inner's iterator next retry.
 type resetRetryIterator struct {
-	inner retry.Iterator
+	exponential retry.Iterator
+	lease       retry.Iterator
 }
 
 // Next implements retry.Iterator
 func (c resetRetryIterator) Next(ctx context.Context, err error) time.Duration {
-	switch leaseErr, isLeaseErr := lease.IsAlreadyInLeaseErr(err); {
-	case isLeaseErr:
-		innerNext := c.inner.Next(ctx, err)
-		if timeToExpire := clock.Until(ctx, leaseErr.ExpireTime); timeToExpire > 0 && timeToExpire < innerNext {
-			return timeToExpire
-		}
-		return innerNext
+	switch leaseDur, expoDur := c.lease.Next(ctx, err), c.exponential.Next(ctx, err); {
+	case leaseDur != retry.Stop && leaseDur < expoDur:
+		return leaseDur
 	case transient.Tag.In(err):
-		return c.inner.Next(ctx, err)
+		return expoDur
 	default:
 		return retry.Stop
 	}

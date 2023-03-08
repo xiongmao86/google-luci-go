@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
 )
@@ -100,6 +101,22 @@ func IsAlreadyInLeaseErr(err error) (*AlreadyInLeaseErr, bool) {
 		return true
 	})
 	return ret, ret != nil
+}
+
+// RetryIfLeased is an iterator that returns the earliest time of the lease
+// expiry if the error is AlreadyInLeaseErr.
+type RetryIfLeased struct{}
+
+// Next implements retry.Iterator
+func (it RetryIfLeased) Next(ctx context.Context, err error) time.Duration {
+	leaseErr, isLeased := IsAlreadyInLeaseErr(err)
+	if !isLeased {
+		return retry.Stop
+	}
+	if timeToExpire := clock.Until(ctx, leaseErr.ExpireTime); timeToExpire > 0 {
+		return timeToExpire
+	}
+	return retry.Stop
 }
 
 const tokenLen = 8
