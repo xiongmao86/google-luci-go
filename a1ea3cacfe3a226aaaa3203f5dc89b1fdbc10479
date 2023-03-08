@@ -1,0 +1,170 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f87bf6_8511ec0f",
+        "filename": "cv/internal/run/impl/longops/execute_post_action.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-08T18:08:46Z",
+      "side": 1,
+      "message": "As discussed yesterday, I think the cancellation for long op is best effort, therefore, it\u0027s not super necessary to implement the context cancellation that will  almost stop the long op immediately if context error is not properly handled in long op. IMO, we can honor the cancellation request more gracefully. For example, in this case, we can write a custom retry iterator that check IsCanceRequested everytime before going for retry. If cancellation is requested, the long op just don\u0027t proceed with retry while letting on-flight Gerrit call finish naturally.\n\nAlso, it\u0027s even okay not to honor cancel at all as long as the documentation explicitly call that out because I don\u0027t think anything is currently cancelling the post action long op.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 4
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7478a38f_897c5516",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-08T18:08:46Z",
+      "side": 1,
+      "message": "I\u0027m afraid rcls may not be enough for future executor. Why not pass Run to the executor and load the RunCL the first thing in `Do` function.",
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a38b85_2b747c3f",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-08T18:08:46Z",
+      "side": 1,
+      "message": "I feel like this maybe a broken abstraction because although the VoteGerritLabels post action operates runCL, future post action may not operate on run CL (e.g. the BQ export handler function may have handler `like func(context.Context, *run.Run) error`. Therefore, I suggest let\u0027s not abstract the workflow to `prep` and `run`. the Do function just be something like\n\n```\nfunc (exe *Executor) Do(ctx context.Context) error {\nswitch w :\u003d act.GetAction().(type) {\n  case *cfgpb.ConfigGroup_PostAction_VoteGerritLabels_:\n    exe.voteGerritLabels(ctx, w.VoteGerritLabels.GetVotes()\n  case *cfgpb.BQExport:\n    exe.bqExport(...)\n  default:\n    panic(...)\n  } \n}\n\nfunc (exe *Executor) voteGerritLabels(ctx context.Context, votes []*cfgpb.ConfigGroup_PostAction_VoteGerritLabels_Vote){\n  // implement\n}\n```",
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f260b1a3_790242f2",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-08T18:08:46Z",
+      "side": 1,
+      "message": "This is not used at this time. Please delete",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4991aa_0b37b521",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-08T18:08:46Z",
+      "side": 1,
+      "message": "To be specific, I\u0027d say `any CL snapshot`. Also, this is an important todo, I think we must implement this TODO before launching.",
+      "range": {
+        "startLine": 60,
+        "startChar": 35,
+        "endLine": 60,
+        "endChar": 47
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2058a7b4_32aaeda5",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-08T18:08:46Z",
+      "side": 1,
+      "message": "Do we know if Gerrit call is correctly tagged with transient tag?",
+      "range": {
+        "startLine": 121,
+        "startChar": 25,
+        "endLine": 121,
+        "endChar": 39
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3248d128_eb1e91ed",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-08T18:08:46Z",
+      "side": 1,
+      "message": "I\u0027m not following this very well. In the case of a mix of transient and permanent failure. I believe worker function (not the long op) will retry the transient failure until context is cancelled. So there will never be cloud task level retry right?",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 32
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e97f56c_21c6ff79",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-08T18:08:46Z",
+      "side": 1,
+      "message": "This is okay. The reason I\u0027m not using this approach in the reset trigger long op is that it may cause head of line blocking. Imagine, we have 20 CLs and according to the code 8 workers, if the first 8 CLs all fails transiently, it will occupy all 8 workers and the rest of 12 CLs are essentially blocked. Even though the Gerrit mutation may just work fine on the other 12 CLs. But I agree that is a bit over-engineered since if the first 8 CLs have problems, there is no reason to believe the other 12 CLs will just work fine.",
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
