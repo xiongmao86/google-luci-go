@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee1ed106_dd7f2b65",
+        "filename": "lucicfg/configset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-08T21:23:30Z",
+      "side": 1,
+      "message": "`UserAgent`\n\nThis https://chromium.googlesource.com/infra/luci/luci-go/+/9629ff43ec4d/lucicfg/version.go#30\n\nIt has version in it, which is important.",
+      "range": {
+        "startLine": 165,
+        "startChar": 19,
+        "endLine": 165,
+        "endChar": 28
+      },
+      "revId": "4600ad70a826b3e9da0520c194a1d1bc92e534e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
