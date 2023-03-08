@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c84a9458_39298ac1",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-03-08T19:40:13Z",
+      "side": 1,
+      "message": "yes but what if the build hasn\u0027t been canceled and CancelTime has not been set? then this would throw a nil pointer error right?",
+      "parentUuid": "39080ab5_a6fe52b2",
+      "range": {
+        "startLine": 560,
+        "startChar": 4,
+        "endLine": 560,
+        "endChar": 40
+      },
+      "revId": "165cfbadfb3a2b1129a7df06c8942db9391ae607",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "432a81f6_d7c8f2a5",
         "filename": "buildbucket/cmd/bbagent/main.go",
         "patchSetId": 4
