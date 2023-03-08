@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ffee59b_5d0a4adc",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-03-08T01:11:15Z",
+      "side": 1,
+      "message": "probably should be a const",
+      "range": {
+        "startLine": 512,
+        "startChar": 11,
+        "endLine": 512,
+        "endChar": 32
+      },
+      "revId": "2bbb779623afa19d46d0c3989bacfea44148087d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9c4412f_81f0dc45",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-03-08T01:11:15Z",
+      "side": 1,
+      "message": "probably a const for this one aswell",
+      "range": {
+        "startLine": 520,
+        "startChar": 27,
+        "endLine": 520,
+        "endChar": 44
+      },
+      "revId": "2bbb779623afa19d46d0c3989bacfea44148087d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
