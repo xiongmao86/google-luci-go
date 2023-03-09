@@ -22,6 +22,30 @@
       },
       "revId": "361cf43712725c081f69b79c6e8dbbdcaa7b48b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c928eb3b_9cebb7d4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-09T23:22:04Z",
+      "side": 1,
+      "message": "Sorry, I probably need to reword this as skip ensureBQTableFields and add log when spec.Schema is empty when updating a existing regular bq table. \nWithout the change in this CL, `ensureBQTableFields` can still succeeds with empty spec.Schema [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/bq/schemaapplyer.go;l\u003d258?q\u003dschemaapply\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Fgo.chromium.org%2Fluci%2F)\n\nUltimately, change in this CL doesn\u0027t really change the behaviour of this function.",
+      "parentUuid": "2fe79dd9_f2962950",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 94
+      },
+      "revId": "361cf43712725c081f69b79c6e8dbbdcaa7b48b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
