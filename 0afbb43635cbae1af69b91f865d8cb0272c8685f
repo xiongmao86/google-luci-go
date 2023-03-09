@@ -22,6 +22,30 @@
       },
       "revId": "0afbb43635cbae1af69b91f865d8cb0272c8685f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e920a1b_36a84aba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-03-09T13:58:52Z",
+      "side": 1,
+      "message": "Sure, I can change it to that.",
+      "parentUuid": "d64726ca_e3188036",
+      "range": {
+        "startLine": 12,
+        "startChar": 67,
+        "endLine": 12,
+        "endChar": 70
+      },
+      "revId": "0afbb43635cbae1af69b91f865d8cb0272c8685f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
