@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36fc8e7_edf5fffc",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-09T03:28:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d60b2b11_11ab5b5f",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 9
+      },
+      "revId": "c040a4fdcfa988e3b2cc42b0fd1054284ed4d329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b173ba13_ad7bc921",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-03-09T02:52:12Z",
       "side": 1,
       "message": "optional: Would it be cleaner to remove this column here, and instead on line 153 update the condition to `tvb.InputBuffer.IsColdBufferDirty || tvb.IsNew`?\n\nThis way we are not assuming the ColdBuffer is empty on insert, but writing whatever is in tvb.InputBuffer. (This avoids the data access layer depending on implementation details of other parts of the code.)",
+      "range": {
+        "startLine": 144,
+        "startChar": 84,
+        "endLine": 144,
+        "endChar": 101
+      },
+      "revId": "c040a4fdcfa988e3b2cc42b0fd1054284ed4d329",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61513c5b_13c20a7d",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-09T03:28:00Z",
+      "side": 1,
+      "message": "Agreed. I\u0027ve updated it.",
+      "parentUuid": "b173ba13_ad7bc921",
       "range": {
         "startLine": 144,
         "startChar": 84,
