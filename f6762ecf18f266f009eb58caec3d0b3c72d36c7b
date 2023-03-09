@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a00262aa_930d8df5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-09T20:28:30Z",
+      "side": 1,
+      "message": "Please remove lucicfg/cmd/lucicfg/main from the CL.",
+      "revId": "f6762ecf18f266f009eb58caec3d0b3c72d36c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
