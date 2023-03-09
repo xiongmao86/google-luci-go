@@ -57,6 +57,32 @@ var luciProjectViewQueries = map[string]makeTableMetadata{
 			WHERE project = "` + luciProject + `"
 		`}
 	},
+	"clustered_failures": func(luciProject string) *bigquery.TableMetadata {
+		if !config.ProjectRe.MatchString(luciProject) {
+			panic("invalid LUCI Project")
+		}
+		return &bigquery.TableMetadata{
+			ViewQuery: `
+			SELECT
+				project,
+				cluster_algorithm,
+				cluster_id,
+				test_result_system,
+				test_result_id,
+				ARRAY_AGG(cf ORDER BY cf.last_updated DESC LIMIT 1)[OFFSET(0)] as r
+			FROM internal.clustered_failures
+			WHERE project = "` + luciProject + `"
+			GROUP BY project, cluster_algorithm, cluster_id, test_result_system, test_result_id
+			HAVING r.is_included
+		`}
+	},
+	"cluster_summaries": func(luciProject string) *bigquery.TableMetadata {
+		if !config.ProjectRe.MatchString(luciProject) {
+			panic("invalid LUCI Project")
+		}
+		return &bigquery.TableMetadata{
+			ViewQuery: `SELECT * FROM internal.cluster_summaries WHERE project = "` + luciProject + `"`}
+	},
 }
 
 // CronHandler is then entry-point for the ensure views cron job.

@@ -158,6 +158,10 @@ func EnsureTable(ctx context.Context, t Table, spec *bigquery.TableMetadata) err
 			return errors.Annotate(err, "ensure bq table view query").Err()
 		}
 	} else {
+		if spec.Schema == nil {
+			logging.Infof(ctx, "update skipped - no schema presented for table %s", t.FullyQualifiedName())
+			return nil
+		}
 		if err = ensureBQTableFields(ctx, t, spec.Schema); err != nil {
 			return errors.Annotate(err, "ensure bq table fields").Err()
 		}
