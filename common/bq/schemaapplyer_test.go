@@ -133,6 +133,13 @@ func TestBqTableCache(t *testing.T) {
 			So(t.updateMD, ShouldBeNil) // we did not try to update it
 		})
 
+		Convey(`Table update invalid view query`, func() {
+			table.ViewQuery = "SELECT * FROM a"
+			err := sa.EnsureTable(ctx, t, table)
+			So(err.Error(), ShouldContainSubstring, "invalid non-empty view query in input for updating bq table")
+			So(t.updateMD, ShouldBeNil)
+		})
+
 		Convey(`View is up to date`, func() {
 			mockTable := &tableMock{
 				fullyQualifiedName: "project.dataset.table",
