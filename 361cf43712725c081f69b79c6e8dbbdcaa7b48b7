@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe79dd9_f2962950",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-09T23:01:47Z",
+      "side": 1,
+      "message": "Why does this happen in the first place? `EnsureTable` call that succeeds, but doesn\u0027t do anything is a potential source of future bugs.",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 94
+      },
+      "revId": "361cf43712725c081f69b79c6e8dbbdcaa7b48b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
