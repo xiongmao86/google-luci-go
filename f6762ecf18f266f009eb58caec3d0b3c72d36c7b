@@ -16,6 +16,24 @@
       "message": "Please remove lucicfg/cmd/lucicfg/main from the CL.",
       "revId": "f6762ecf18f266f009eb58caec3d0b3c72d36c7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "078cb7e9_455401fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-09T22:02:17Z",
+      "side": 1,
+      "message": "oops..deleted",
+      "parentUuid": "a00262aa_930d8df5",
+      "revId": "f6762ecf18f266f009eb58caec3d0b3c72d36c7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
