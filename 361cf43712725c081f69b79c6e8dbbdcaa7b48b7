@@ -46,6 +46,47 @@
       },
       "revId": "361cf43712725c081f69b79c6e8dbbdcaa7b48b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "916e0309_956531e3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-09T23:24:52Z",
+      "side": 1,
+      "message": "We\u0027re replacing some tables to views. I think Beining is trying to make this swallow the error during the migration phase.\n\nHow about we make this return a predictable error if we are trying to create a View where there is a table currently and swallow the error in the caller (at least until the migration is done).",
+      "parentUuid": "2fe79dd9_f2962950",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 94
+      },
+      "revId": "361cf43712725c081f69b79c6e8dbbdcaa7b48b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0d72185_0aab21c3",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-09T23:24:52Z",
+      "side": 1,
+      "message": "Suggest updating to:\n\nif spec.ViewQuery !\u003d \"\" {\n   return errors.New(\"cannot change a regular table into a view table\")\n}\n\nAnd check+swallow this error in the caller for now.",
+      "revId": "361cf43712725c081f69b79c6e8dbbdcaa7b48b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
