@@ -22,6 +22,30 @@
       },
       "revId": "4600ad70a826b3e9da0520c194a1d1bc92e534e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1e025f7_cafc3909",
+        "filename": "lucicfg/configset.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-09T01:08:49Z",
+      "side": 1,
+      "message": "Passing the user agent all the way here will cause import cycle. However, I didn\u0027t realize I can directly refer to user agent here 😞 Good catch!",
+      "parentUuid": "ee1ed106_dd7f2b65",
+      "range": {
+        "startLine": 165,
+        "startChar": 19,
+        "endLine": 165,
+        "endChar": 28
+      },
+      "revId": "4600ad70a826b3e9da0520c194a1d1bc92e534e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
