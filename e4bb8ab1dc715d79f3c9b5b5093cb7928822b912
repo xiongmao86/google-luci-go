@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "e4bb8ab1dc715d79f3c9b5b5093cb7928822b912",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59542b62_8de66bef",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-10T18:00:55Z",
+      "side": 1,
+      "message": "It is not good that this package calls `util`, which is placed under `run/impl`, but this package is under `run`. We can either\n1) move `run/postaction` to `run/impl`, or\n2) move `run/impl/util/gerrit` to `gerrit/something\"\n\nI will do either in a separate CL.",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 31
+      },
+      "revId": "e4bb8ab1dc715d79f3c9b5b5093cb7928822b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
