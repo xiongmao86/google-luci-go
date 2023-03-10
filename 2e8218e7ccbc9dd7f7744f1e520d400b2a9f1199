@@ -81,6 +81,24 @@
       "parentUuid": "d70b1635_0aac6d63",
       "revId": "2e8218e7ccbc9dd7f7744f1e520d400b2a9f1199",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b724f39_0a980956",
+        "filename": "common/data/base128/utils.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-03-10T21:30:17Z",
+      "side": 1,
+      "message": "Actually, I\u0027m adding this back. Without this check, we don\u0027t have a way to confirm the absence of leading ones.",
+      "parentUuid": "9d7b3218_a9e23d36",
+      "revId": "2e8218e7ccbc9dd7f7744f1e520d400b2a9f1199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
