@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5816d0cf_a4fdd973",
+        "filename": "cv/internal/run/impl/longops/execute_post_action.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-10T01:58:32Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "60e92688_b3fb6f8e",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 4
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7478a38f_897c5516",
@@ -109,6 +133,24 @@
       "writtenOn": "2023-03-08T18:08:46Z",
       "side": 1,
       "message": "I\u0027m afraid rcls may not be enough for future executor. Why not pass Run to the executor and load the RunCL the first thing in `Do` function.",
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "316a066f_e483d84b",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-10T01:58:32Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7478a38f_897c5516",
       "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -148,6 +190,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caed0ed2_3bcae44f",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-10T01:58:32Z",
+      "side": 1,
+      "message": "Done. PTAL",
+      "parentUuid": "8b8422ac_25b1a9b2",
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f260b1a3_790242f2",
@@ -161,6 +221,30 @@
       "writtenOn": "2023-03-08T18:08:46Z",
       "side": 1,
       "message": "This is not used at this time. Please delete",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6d655e4_ccca53f1",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-10T01:58:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f260b1a3_790242f2",
       "range": {
         "startLine": 45,
         "startChar": 0,
@@ -208,6 +292,30 @@
       "side": 1,
       "message": "+1.",
       "parentUuid": "7c4991aa_0b37b521",
+      "range": {
+        "startLine": 60,
+        "startChar": 35,
+        "endLine": 60,
+        "endChar": 47
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476f69fe_d9ec664a",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-10T01:58:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88d4a446_9234588e",
       "range": {
         "startLine": 60,
         "startChar": 35,
@@ -289,6 +397,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ee7751e_efdc0942",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-10T01:58:32Z",
+      "side": 1,
+      "message": "Realized that MutateGerritCL() also categorizes Gerrit failures. 😄\n\n1) It retries on codes.NotFounds by the mirror iterator by itself.\n2) It uses UnhandledError() on certain errors, which tags ErrOutOfQuota, ErrDeadlineExceeded, and any other unknown codes as transient.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/util/gerrit.go;l\u003d130-144",
+      "parentUuid": "9251fcbb_04c6b699",
+      "range": {
+        "startLine": 121,
+        "startChar": 25,
+        "endLine": 121,
+        "endChar": 39
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3248d128_eb1e91ed",
@@ -350,6 +482,30 @@
       "side": 1,
       "message": "I totally buy in concept of \"this self-retries until all permanent failed or succeeded\". I left the comment because I thought (1) and (2) are describing the behavior of this function which clearly is not the case. However, rephrase to following to make the paragraph read more smoothly.\n\n```\n\nThis function will retry transient failure from Gerrit API call for each CL\nuntil the call finally succeeds or the call fails permanently or the context\nis cancelled. The reason we are not relying on long op level (i.e. Cloud Task)\nretry is that\n\n1) PostAction is a *long* op, and long-op is a task with a deadline.\nTherefore, it is ok to consume all the time allocated to the long op, as\nlong as the long-op handler doesn\u0027t perform busy waiting.\n2) Even if this function does return transient failure to instruct Cloud\ntask to retry. In the case there were a mix of transient and permanent\nsuccesses/failures for multi-CL, since long op doesn\u0027t have state that records\nwhether the action has been taken on a CL successfully, the retried long-op will\nhave to retry the post action against all the RunCLs, even though CV may have\nsuccessfully execute the action for some of the CLs in a prior run. Those\nunnecessary Gerrit API calls could be harmful for a large multi CL run,\nwhich may fast burn Gerrit API quotas.\n```\n\nI\u0027d omit the last paragraph as I think it is well covered by 2)\n\n\n\u003e (maybe, I should have picked reset_trigger.go as a template for this long op handler, which kinda does what this CL does. poststartmessage only self-retries on stale gerrit responses. 😞)\n\n\nI\u0027m thinking of the same thing. WDYT of creating a batchGerritCLMutator that is using reset-trigger as a template but allow caller to pass in callback function that perform different kinds of mutation? I\u0027m happy to take this up.",
       "parentUuid": "5e9b7819_a4b4b61f",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 32
+      },
+      "revId": "a1ea3cacfe3a226aaaa3203f5dc89b1fdbc10479",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ade1af5e_6e27747a",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-10T01:58:32Z",
+      "side": 1,
+      "message": "Removed (1) and (2).\n\nWhen I wrote this I didn\u0027t know reset_triggers also uses the same strategy. I think we are also gonna change poststartmessage to use the same strategy. Hence, this doesn\u0027t need to describe details much.",
+      "parentUuid": "75c33aa3_336ee063",
       "range": {
         "startLine": 133,
         "startChar": 0,
