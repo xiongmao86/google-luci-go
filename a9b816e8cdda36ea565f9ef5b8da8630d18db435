@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16a0cabb_d028030d",
+        "filename": "common/bq/schemaapplyer_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-10T02:07:11Z",
+      "side": 1,
+      "message": "optional: `Invalid attempt to convert regular table into view` makes more sense to me",
+      "range": {
+        "startLine": 136,
+        "startChar": 10,
+        "endLine": 136,
+        "endChar": 41
+      },
+      "revId": "a9b816e8cdda36ea565f9ef5b8da8630d18db435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4494faa8_34b609e3",
+        "filename": "common/bq/schemaapplyer_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-10T02:07:11Z",
+      "side": 1,
+      "message": "prefer: So(err, ShouldErrLike, \"cannot change a regular table into a view table\")\nor better yet, compare with the exported ErrWrongTableKind.",
+      "range": {
+        "startLine": 139,
+        "startChar": 19,
+        "endLine": 139,
+        "endChar": 41
+      },
+      "revId": "a9b816e8cdda36ea565f9ef5b8da8630d18db435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
