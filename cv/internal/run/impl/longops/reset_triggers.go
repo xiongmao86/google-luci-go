@@ -23,12 +23,9 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
-	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
-	"go.chromium.org/luci/common/sync/dispatcher"
-	"go.chromium.org/luci/common/sync/dispatcher/buffer"
 
 	"go.chromium.org/luci/cv/internal/changelist"
 	"go.chromium.org/luci/cv/internal/common"
@@ -60,11 +57,6 @@ type ResetTriggersOp struct {
 	// Default is 8.
 	Concurrency int
 
-	// Private fields that will be populated internally during long op execution.
-
-	inputs  []trigger.ResetInput
-	results []resetResult
-
 	// testAfterTryResetFn is always called after each try to reset the trigger
 	// of a CL.
 	//
@@ -78,28 +70,43 @@ const defaultConcurrency = 8
 func (op *ResetTriggersOp) Do(ctx context.Context) (*eventpb.LongOpCompleted, error) {
 	op.assertCalledOnce()
 
-	if err := op.loadInputs(ctx); err != nil {
+	inputs, err := op.loadInputs(ctx)
+	if err != nil {
 		return nil, err
 	}
 
-	op.executeInParallel(ctx)
+	wp := RetryAwareWorkPool[trigger.ResetInput]{
+		NumWorker: min(op.Concurrency, len(inputs)),
+		WorkFn: func(ri trigger.ResetInput) error {
+			return trigger.Reset(ctx, ri)
+		},
+		ShouldRetry: func(err error) bool {
+			_, isLeaseErr := lease.IsAlreadyInLeaseErr(err)
+			return isLeaseErr || transient.Tag.In(err)
+		},
+		RetryFactory: makeRetryFactory(),
+	}
 
+	results, err := wp.Do(ctx, inputs)
+	if err != nil {
+		return nil, err
+	}
 	longOpStatus := eventpb.LongOpCompleted_SUCCEEDED // be optimistic
 	rt := &eventpb.LongOpCompleted_ResetTriggers{
-		Results: make([]*eventpb.LongOpCompleted_ResetTriggers_Result, len(op.results)),
+		Results: make([]*eventpb.LongOpCompleted_ResetTriggers_Result, len(results)),
 	}
 	var lastTransErr, lastPermErr error
-	for i, result := range op.results {
-		cl := op.inputs[i].CL
+	for i, result := range results {
+		cl := results[i].WorkItem.CL
 		rt.Results[i] = &eventpb.LongOpCompleted_ResetTriggers_Result{
 			Id:         int64(cl.ID),
 			ExternalId: string(cl.ExternalID),
 		}
-		switch err := result.err; {
+		switch err := result.Err; {
 		case err == nil:
 			rt.Results[i].Detail = &eventpb.LongOpCompleted_ResetTriggers_Result_SuccessInfo{
 				SuccessInfo: &eventpb.LongOpCompleted_ResetTriggers_Result_Success{
-					ResetAt: timestamppb.New(result.resetAt),
+					ResetAt: timestamppb.New(result.SucceededAt),
 				},
 			}
 		default:
@@ -145,7 +152,7 @@ func (op *ResetTriggersOp) Do(ctx context.Context) (*eventpb.LongOpCompleted, er
 	}
 }
 
-func (op *ResetTriggersOp) loadInputs(ctx context.Context) error {
+func (op *ResetTriggersOp) loadInputs(ctx context.Context) ([]trigger.ResetInput, error) {
 	var (
 		clsToReset []*changelist.CL
 		triggers   map[common.CLID]*run.Triggers
@@ -177,15 +184,14 @@ func (op *ResetTriggersOp) loadInputs(ctx context.Context) error {
 		return err
 	})
 	if err := eg.Wait(); err != nil {
-		return err
+		return nil, err
 	}
 
-	op.inputs = make([]trigger.ResetInput, len(requests))
-	op.results = make([]resetResult, len(requests))
+	inputs := make([]trigger.ResetInput, len(requests))
 	luciProject := op.Run.ID.LUCIProject()
 	for i := range requests {
 		cl, req := clsToReset[i], requests[i]
-		op.inputs[i] = trigger.ResetInput{
+		inputs[i] = trigger.ResetInput{
 			CL:                cl,
 			Triggers:          triggers[cl.ID],
 			LUCIProject:       luciProject,
@@ -199,11 +205,8 @@ func (op *ResetTriggersOp) loadInputs(ctx context.Context) error {
 			GFactory:          op.GFactory,
 			CLMutator:         op.CLMutator,
 		}
-		op.results[i] = resetResult{
-			err: errNotAttemptedYet,
-		}
 	}
-	return nil
+	return inputs, nil
 }
 
 func convertToGerritWhoms(whoms []run.OngoingLongOps_Op_ResetTriggers_Whom) gerrit.Whoms {
@@ -225,72 +228,7 @@ func convertToGerritWhoms(whoms []run.OngoingLongOps_Op_ResetTriggers_Whom) gerr
 	return ret
 }
 
-type resetItem struct {
-	index int
-	input trigger.ResetInput
-}
-type resetResult struct {
-	resetAt time.Time
-	err     error
-}
-
-// errNotAttemptedYet is the initial error set in resetResult.
-var errNotAttemptedYet = errors.New("not attempted reset yet")
-
-// executeInParallel resets the triggers of the provided CLs in parallel
-// and keeps retrying on transient or alreadyInLease failure until the context
-// is done.
-func (op *ResetTriggersOp) executeInParallel(ctx context.Context) {
-	dc := op.makeDispatcherChannel(ctx)
-	for i, input := range op.inputs {
-		dc.C <- resetItem{index: i, input: input}
-	}
-	dc.Close()
-	<-dc.DrainC
-}
-
-func (op *ResetTriggersOp) makeDispatcherChannel(ctx context.Context) dispatcher.Channel {
-	concurrency := op.Concurrency
-	if concurrency == 0 {
-		concurrency = defaultConcurrency
-	}
-	concurrency = min(concurrency, len(op.inputs))
-	dc, err := dispatcher.NewChannel(ctx, &dispatcher.Options{
-		ErrorFn: func(failedBatch *buffer.Batch, err error) (retry bool) {
-			_, isLeaseErr := lease.IsAlreadyInLeaseErr(err)
-			return isLeaseErr || transient.Tag.In(err)
-		},
-		DropFn: dispatcher.DropFnQuiet,
-		Buffer: buffer.Options{
-			MaxLeases:     concurrency,
-			BatchItemsMax: 1,
-			FullBehavior: &buffer.BlockNewItems{
-				MaxItems: len(op.results),
-			},
-			Retry: op.makeRetryFactory(),
-		},
-	}, func(data *buffer.Batch) error {
-		ci, ok := data.Data[0].Item.(resetItem)
-		if !ok {
-			panic(fmt.Errorf("unexpected batch data item %s", data.Data[0].Item))
-		}
-		result := &op.results[ci.index]
-		result.err = trigger.Reset(ctx, ci.input)
-		if result.err == nil {
-			result.resetAt = clock.Now(ctx)
-		}
-		if op.testAfterTryResetFn != nil {
-			op.testAfterTryResetFn()
-		}
-		return result.err
-	})
-	if err != nil {
-		panic(fmt.Errorf("unexpected failure when creating dispatcher channel: %s", err))
-	}
-	return dc
-}
-
-func (op *ResetTriggersOp) makeRetryFactory() retry.Factory {
+func makeRetryFactory() retry.Factory {
 	return func() retry.Iterator {
 		return &resetRetryIterator{
 			inner: &retry.ExponentialBackoff{
