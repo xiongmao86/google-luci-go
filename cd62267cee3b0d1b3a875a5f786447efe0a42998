@@ -22,6 +22,30 @@
       },
       "revId": "cd62267cee3b0d1b3a875a5f786447efe0a42998",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c931fc1_edc219cf",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-10T01:18:10Z",
+      "side": 1,
+      "message": "Thanks Vadim. I appreciate the suggestion!",
+      "parentUuid": "4916cf3d_ecf4a0eb",
+      "range": {
+        "startLine": 162,
+        "startChar": 10,
+        "endLine": 162,
+        "endChar": 71
+      },
+      "revId": "cd62267cee3b0d1b3a875a5f786447efe0a42998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
