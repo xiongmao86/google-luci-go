@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "329f73ae_037dc363",
+        "filename": "common/data/base128/utils.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-03-10T19:58:15Z",
+      "side": 1,
+      "message": "Yes it would, but this test is cheap enough that I think we can reject it here without causing problems.",
+      "parentUuid": "9c3335e8_bdde7fd3",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 62
+      },
+      "revId": "2e8218e7ccbc9dd7f7744f1e520d400b2a9f1199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d70b1635_0aac6d63",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-01-31T23:46:26Z",
       "side": 1,
       "message": "this one is definitely a better question, if Validate iterates the whole input, and then we iterate it again, might as well validate as we decode.",
+      "revId": "2e8218e7ccbc9dd7f7744f1e520d400b2a9f1199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7b3218_a9e23d36",
+        "filename": "common/data/base128/utils.go",
+        "patchSetId": 25
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2023-03-10T19:58:15Z",
+      "side": 1,
+      "message": "Done. Removed check.",
+      "parentUuid": "d70b1635_0aac6d63",
       "revId": "2e8218e7ccbc9dd7f7744f1e520d400b2a9f1199",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
