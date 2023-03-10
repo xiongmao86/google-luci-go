@@ -22,6 +22,30 @@
       },
       "revId": "ff555533a29b0fd1cad3dc7f26e1cb7b4d133c51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec5f1d7d_0ec38b73",
+        "filename": "cv/internal/common/lease/lease.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-10T02:38:42Z",
+      "side": 1,
+      "message": "This was a stupid code. Please forget about this, I will abandon it. 😂",
+      "parentUuid": "1337478f_06f228c6",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "ff555533a29b0fd1cad3dc7f26e1cb7b4d133c51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
