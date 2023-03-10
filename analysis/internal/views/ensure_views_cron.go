@@ -17,6 +17,7 @@ package views
 
 import (
 	"context"
+	"strings"
 
 	"cloud.google.com/go/bigquery"
 	"go.chromium.org/luci/analysis/internal/bqutil"
@@ -56,6 +57,21 @@ var luciProjectViewQueries = map[string]makeTableMetadata{
 			FROM internal.failure_association_rules
 			WHERE project = "` + luciProject + `"
 		`}
+	},
+	"clustered_failures": func(luciProject string) *bigquery.TableMetadata {
+		if !config.ProjectRe.MatchString(luciProject) {
+			panic("invalid LUCI Project")
+		}
+		return &bigquery.TableMetadata{
+			ViewQuery: `SELECT * FROM internal.clustered_failures WHERE project = "` + luciProject + `"
+		`}
+	},
+	"cluster_summaries": func(luciProject string) *bigquery.TableMetadata {
+		if !config.ProjectRe.MatchString(luciProject) {
+			panic("invalid LUCI Project")
+		}
+		return &bigquery.TableMetadata{
+			ViewQuery: `SELECT * FROM internal.cluster_summaries WHERE project = "` + luciProject + `"`}
 	},
 }
 
@@ -111,6 +127,10 @@ func createViewsForLUCIDataset(ctx context.Context, bqClient *bigquery.Client, d
 		table := bqClient.Dataset(datasetID).Table(tableName)
 		spec := specFunc(luciProject)
 		if err := schemaApplyer.EnsureTable(ctx, table, spec); err != nil {
+			// TODO: Stop skipping this error when migration to centralised cluster table is done.
+			if strings.Contains(err.Error(), "cannot change a regular table into a view table") {
+				continue
+			}
 			return errors.Annotate(err, "ensure view %s", tableName).Err()
 		}
 	}

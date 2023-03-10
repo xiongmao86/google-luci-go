@@ -158,6 +158,9 @@ func EnsureTable(ctx context.Context, t Table, spec *bigquery.TableMetadata) err
 			return errors.Annotate(err, "ensure bq table view query").Err()
 		}
 	} else {
+		if spec.ViewQuery != "" {
+			return errors.New("cannot change a regular table into a view table")
+		}
 		if err = ensureBQTableFields(ctx, t, spec.Schema); err != nil {
 			return errors.Annotate(err, "ensure bq table fields").Err()
 		}
