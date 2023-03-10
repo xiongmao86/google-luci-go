@@ -25,7 +25,6 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/sync/dispatcher"
 	"go.chromium.org/luci/common/sync/dispatcher/buffer"
@@ -267,7 +266,7 @@ func (op *ResetTriggersOp) makeDispatcherChannel(ctx context.Context) dispatcher
 			FullBehavior: &buffer.BlockNewItems{
 				MaxItems: len(op.results),
 			},
-			Retry: op.makeRetryFactory(),
+			Retry: lease.RetryIfLeased(),
 		},
 	}, func(data *buffer.Batch) error {
 		ci, ok := data.Data[0].Item.(resetItem)
@@ -288,42 +287,4 @@ func (op *ResetTriggersOp) makeDispatcherChannel(ctx context.Context) dispatcher
 		panic(fmt.Errorf("unexpected failure when creating dispatcher channel: %s", err))
 	}
 	return dc
-}
-
-func (op *ResetTriggersOp) makeRetryFactory() retry.Factory {
-	return func() retry.Iterator {
-		return &resetRetryIterator{
-			inner: &retry.ExponentialBackoff{
-				Limited: retry.Limited{
-					Delay:   100 * time.Millisecond,
-					Retries: -1, // unlimited
-				},
-				Multiplier: 2,
-				MaxDelay:   1 * time.Minute,
-			},
-		}
-	}
-}
-
-// resetRetryIterator retries on transient failure in an exponential
-// fashion. If the error is alreadyInLease, this iterator returns the earliest
-// time of the lease expiry and the inner's iterator next retry.
-type resetRetryIterator struct {
-	inner retry.Iterator
-}
-
-// Next implements retry.Iterator
-func (c resetRetryIterator) Next(ctx context.Context, err error) time.Duration {
-	switch leaseErr, isLeaseErr := lease.IsAlreadyInLeaseErr(err); {
-	case isLeaseErr:
-		innerNext := c.inner.Next(ctx, err)
-		if timeToExpire := clock.Until(ctx, leaseErr.ExpireTime); timeToExpire > 0 && timeToExpire < innerNext {
-			return timeToExpire
-		}
-		return innerNext
-	case transient.Tag.In(err):
-		return c.inner.Next(ctx, err)
-	default:
-		return retry.Stop
-	}
 }
