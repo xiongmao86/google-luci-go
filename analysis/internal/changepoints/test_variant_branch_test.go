@@ -19,9 +19,11 @@ import (
 	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/analysis/internal/testutil"
 	analysispb "go.chromium.org/luci/analysis/proto/v1"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server/span"
 )
 
@@ -200,6 +202,103 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 		tvb.IsNew = false
 		tvb.InputBuffer.IsColdBufferDirty = false
 		So(tvbs[0], ShouldResemble, tvb)
+	})
+}
+
+func TestInsertToInputBuffer(t *testing.T) {
+	Convey("Insert simple test variant", t, func() {
+		tvb := &TestVariantBranch{
+			InputBuffer: &InputBuffer{
+				HotBufferCapacity:  10,
+				ColdBufferCapacity: 100,
+			},
+		}
+		payload := samplePayload(12)
+		tv := &rdbpb.TestVariant{
+			Status: rdbpb.TestVariantStatus_EXPECTED,
+			Results: []*rdbpb.TestResultBundle{
+				{
+					Result: &rdbpb.TestResult{
+						Expected:  true,
+						StartTime: timestamppb.New(time.Unix(3600*10, 0)),
+					},
+				},
+			},
+		}
+		err := tvb.InsertToInputBuffer(tv, payload)
+		So(err, ShouldBeNil)
+		So(len(tvb.InputBuffer.HotBuffer.Verdicts), ShouldEqual, 1)
+
+		So(tvb.InputBuffer.HotBuffer.Verdicts[0], ShouldResemble, PositionVerdict{
+			CommitPosition:   12,
+			IsSimpleExpected: true,
+			Hour:             tv.Results[0].Result.StartTime.AsTime(),
+		})
+	})
+
+	Convey("Insert non-simple test variant", t, func() {
+		tvb := &TestVariantBranch{
+			InputBuffer: &InputBuffer{
+				HotBufferCapacity:  10,
+				ColdBufferCapacity: 100,
+			},
+		}
+		payload := samplePayload(12)
+		tv := &rdbpb.TestVariant{
+			Status: rdbpb.TestVariantStatus_FLAKY,
+			Results: []*rdbpb.TestResultBundle{
+				{
+					Result: &rdbpb.TestResult{
+						Name:      "invocations/run-1/tests/abc",
+						Expected:  false,
+						StartTime: timestamppb.New(time.Unix(3600*10, 0)),
+					},
+				},
+				{
+					Result: &rdbpb.TestResult{
+						Name:      "invocations/run-1/tests/abc",
+						Expected:  false,
+						StartTime: timestamppb.New(time.Unix(3600*11, 0)),
+					},
+				},
+				{
+					Result: &rdbpb.TestResult{
+						Name:      "invocations/run-1/tests/abc",
+						Expected:  true,
+						StartTime: timestamppb.New(time.Unix(3600*11, 0)),
+					},
+				},
+				{
+					Result: &rdbpb.TestResult{
+						Name:      "invocations/run-2/tests/abc",
+						Expected:  false,
+						StartTime: timestamppb.New(time.Unix(3600*11, 0)),
+					},
+				},
+			},
+		}
+		err := tvb.InsertToInputBuffer(tv, payload)
+		So(err, ShouldBeNil)
+		So(len(tvb.InputBuffer.HotBuffer.Verdicts), ShouldEqual, 1)
+
+		So(tvb.InputBuffer.HotBuffer.Verdicts[0], ShouldResemble, PositionVerdict{
+			CommitPosition:   12,
+			IsSimpleExpected: false,
+			Hour:             tv.Results[0].Result.StartTime.AsTime(),
+			Details: VerdictDetails{
+				IsExonerated: false,
+				Runs: []Run{
+					{
+						ExpectedResultCount:   1,
+						UnexpectedResultCount: 2,
+					},
+					{
+						ExpectedResultCount:   0,
+						UnexpectedResultCount: 1,
+					},
+				},
+			},
+		})
 	})
 }
 
