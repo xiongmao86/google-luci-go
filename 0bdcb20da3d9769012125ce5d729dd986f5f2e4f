@@ -34,6 +34,24 @@
       "parentUuid": "152cee2c_299f1ecb",
       "revId": "0bdcb20da3d9769012125ce5d729dd986f5f2e4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe4156ef_d9467a1d",
+        "filename": "analysis/internal/bugs/updater/clustering_test_utils.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-10T00:38:15Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "dd4e2b0e_925290bf",
+      "revId": "0bdcb20da3d9769012125ce5d729dd986f5f2e4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
