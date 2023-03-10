@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c987be8b_a0634287",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-10T18:55:57Z",
+      "side": 1,
+      "message": "This is the refactoring I\u0027m thinking in my head. it saves around 60LoC in reset trigger. But reusing it in vote gerrit label, post start message may save ~180LoC which I think it\u0027s worth the effort. Let me know what do you think of this refactoring.",
+      "revId": "cecbb2ce78198a50dd2bae88e754c525ef359828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
