@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4916cf3d_ecf4a0eb",
+        "filename": "common/bq/schemaapplyer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-10T01:05:24Z",
+      "side": 1,
+      "message": "Reliance on string checks for errors is fragile.\n\n```\n// At the file level.\nvar ErrWrongTableKind \u003d errors.New(\"cannot ...\")\n\n...\nreturn ErrWrongTableKind\n\n...\n\nif errors.Is(err, bq.ErrWrongTableKind) {\n   ...\n}\n```",
+      "range": {
+        "startLine": 162,
+        "startChar": 10,
+        "endLine": 162,
+        "endChar": 71
+      },
+      "revId": "cd62267cee3b0d1b3a875a5f786447efe0a42998",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
