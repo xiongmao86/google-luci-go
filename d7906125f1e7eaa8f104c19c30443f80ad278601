@@ -33,6 +33,24 @@
       "message": "nit: reorder imports",
       "revId": "d7906125f1e7eaa8f104c19c30443f80ad278601",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c8313f_e79232a8",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-10T03:57:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47a7a042_d69507b6",
+      "revId": "d7906125f1e7eaa8f104c19c30443f80ad278601",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
