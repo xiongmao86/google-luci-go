@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1892b131_4393de31",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 512,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-03-10T18:13:38Z",
+      "side": 1,
+      "message": "I\u0027ll change this in future code-health cl since it\u0027s done this way in other functions I don\u0027t want to affect the consistency.",
+      "parentUuid": "7ffee59b_5d0a4adc",
+      "range": {
+        "startLine": 512,
+        "startChar": 11,
+        "endLine": 512,
+        "endChar": 32
+      },
+      "revId": "2bbb779623afa19d46d0c3989bacfea44148087d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9c4412f_81f0dc45",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-08T01:11:15Z",
       "side": 1,
       "message": "probably a const for this one aswell",
+      "range": {
+        "startLine": 520,
+        "startChar": 27,
+        "endLine": 520,
+        "endChar": 44
+      },
+      "revId": "2bbb779623afa19d46d0c3989bacfea44148087d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0110e3ab_080ca9eb",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-03-10T18:13:38Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "c9c4412f_81f0dc45",
       "range": {
         "startLine": 520,
         "startChar": 27,
