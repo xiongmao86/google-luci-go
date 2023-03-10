@@ -16,6 +16,29 @@
       "message": "This is the refactoring I\u0027m thinking in my head. it saves around 60LoC in reset trigger. But reusing it in vote gerrit label, post start message may save ~180LoC which I think it\u0027s worth the effort. Let me know what do you think of this refactoring.",
       "revId": "cecbb2ce78198a50dd2bae88e754c525ef359828",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cb84319_61ba7bfe",
+        "filename": "cv/internal/run/impl/longops/modifer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-10T19:29:36Z",
+      "side": 1,
+      "message": "Thanks for this work! This is the point that I was questioning yesterday.\n\n- NumWorkers is dispatcher.Options.MaxLeases\n- ShouldRetry is dispatcher.Options.ErrorFn.\n- RetryFactory is dispatcher.Options.Buffer.Retry\n\nThe differences that I can find between WorkResultPool and dispatcher are WorkFn() and WorkResult[]. i.e., from L73 to L76.\n\nI don\u0027t know if it\u0027s worth creating this module. The logic with SuceededAt is just (any, err) + SuceededAt,\n\n1) I don\u0027t see much value of using WorkResult[] when it has to implement WorkFn() anyways.\n2) This module provides result assignments with WorkResult[i], by iterating the inputs to find the index \u0027i\u0027, but it\u0027s already available info to the callsite when it construcvted []WorkItem.\n\nHence, I believe that this is effectively the same as the following.\n\n```\nfunc NewDispatcher(errFn func(...), items []any, sendFn) error {\n    ds, err :\u003d NewDispatcher(...)\n    for i, item :\u003d range items {\n      ds.C \u003c- item\n    }\n    \u003c-ds.Close()\n    return nil\n}\n\n...\nNewDispatcher(errFn, items, func() { .... })\n```\n\nIt\u0027s still true that it saves the code from L73 to L77 and the definition of WorkResult[] struct, but I feel that it\u0027s still a flavoured one. Sure, it\u0027s probably generally applicable enough within LongOps. Well, maybe, I should move postaction into run/impl/longops? We could consider moving this out of run/impl, but then hm...I am not sure if the gain is large enough to maintain this as a general package.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "cecbb2ce78198a50dd2bae88e754c525ef359828",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
