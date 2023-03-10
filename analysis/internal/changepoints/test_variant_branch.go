@@ -16,12 +16,17 @@ package changepoints
 
 import (
 	"context"
+	"fmt"
+	"time"
 
 	"cloud.google.com/go/spanner"
 	"go.chromium.org/luci/common/errors"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server/span"
 
+	"go.chromium.org/luci/analysis/internal/ingestion/resultdb"
 	spanutil "go.chromium.org/luci/analysis/internal/span"
+	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 	pb "go.chromium.org/luci/analysis/proto/v1"
 )
 
@@ -164,4 +169,80 @@ func (tvb *TestVariantBranch) ToMutation() *spanner.Mutation {
 		return spanner.Insert("TestVariantBranch", cols, values)
 	}
 	return spanner.Update("TestVariantBranch", cols, values)
+}
+
+// InsertToInputBuffer inserts data of a new test variant into the input
+// buffer.
+func (tvb *TestVariantBranch) InsertToInputBuffer(tv *rdbpb.TestVariant, payload *taskspb.IngestTestResults) error {
+	// It may be enough to check the condition status == expected, given that
+	// an expected verdict should have only one expected run.
+	// However, we also check the length of the result just to be certain.
+	isSimpleExpected := (tv.Status == rdbpb.TestVariantStatus_EXPECTED && len(tv.Results) == 1)
+
+	// Create a Position verdict from TestVariant.
+	hour, err := hourForTestVariant(tv)
+	if err != nil {
+		return errors.Annotate(err, "hour for test variant").Err()
+	}
+	verdict := PositionVerdict{
+		CommitPosition:   int(getCommit(payload).GetPosition()),
+		IsSimpleExpected: isSimpleExpected,
+		Hour:             hour,
+	}
+
+	// Add verdict details, only if verdict is not simple.
+	if !isSimpleExpected {
+		vd, err := toVerdictDetails(tv)
+		if err != nil {
+			return errors.Annotate(err, "to verdict details").Err()
+		}
+		verdict.Details = vd
+	}
+
+	tvb.InputBuffer.InsertVerdict(verdict)
+	return nil
+}
+
+func toVerdictDetails(tv *rdbpb.TestVariant) (VerdictDetails, error) {
+	isExonerated := (tv.Status == rdbpb.TestVariantStatus_EXONERATED)
+	vd := VerdictDetails{
+		IsExonerated: isExonerated,
+	}
+	// runData maps invocation name to run data.
+	runData := map[string]*Run{}
+	for _, r := range tv.Results {
+		tr := r.GetResult()
+		invocationName, err := resultdb.InvocationFromTestResultName(tr.Name)
+		if err != nil {
+			return vd, errors.Annotate(err, "invocation from test result name").Err()
+		}
+		if _, ok := runData[invocationName]; !ok {
+			runData[invocationName] = &Run{
+				// TODO (nqmtuan): Set correct value for isDuplicate field
+			}
+		}
+		if tr.Expected {
+			runData[invocationName].ExpectedResultCount++
+		} else {
+			runData[invocationName].UnexpectedResultCount++
+		}
+	}
+
+	vd.Runs = make([]Run, len(runData))
+	i := 0
+	for _, run := range runData {
+		vd.Runs[i] = *run
+		i++
+	}
+	return vd, nil
+}
+
+// hourForTestVariant approximates the time when the test variant was produced.
+// We just take the start time of the first result.
+func hourForTestVariant(tv *rdbpb.TestVariant) (time.Time, error) {
+	// This should not happen, as we already filter TestVariant.
+	if len(tv.Results) == 0 {
+		return time.Unix(0, 0), fmt.Errorf("no result in test variant")
+	}
+	return tv.Results[0].GetResult().StartTime.AsTime(), nil
 }
