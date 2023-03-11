@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/gae/service/datastore"
 )
@@ -303,4 +304,46 @@ func Apply(ctx context.Context, app Application) (*Lease, error) {
 		return nil, errors.Annotate(finalErr, "failed to create lease for resource %s", rid).Tag(transient.Tag).Err()
 	}
 	return ret, nil
+}
+
+// RetryIfLeased returns a retry.Factory that generates an iterator that
+// retries on AlreadyInLeaseErr.
+//
+// Returns nil if `next` is nil.
+func RetryIfLeased(next retry.Factory) retry.Factory {
+	if next == nil {
+		return nil
+	}
+	return func() retry.Iterator {
+		if it := next(); it != nil {
+			return &retryIfLeasedIterator{inner: it}
+		}
+		return nil
+	}
+}
+
+// retryIfLeasedIterator retries on AlreadyInLeaseErr with a shorter duration
+// between the lease expiry and what the inner iterator would generate.
+//
+// If the error is not AlreadyInLeaseErr, it uses the inner iterator to
+// determine if it should continue the iteration and how long the delay should
+// be, if so.
+type retryIfLeasedIterator struct {
+	inner retry.Iterator
+}
+
+// Next implements retry.Iterator
+func (c retryIfLeasedIterator) Next(ctx context.Context, err error) time.Duration {
+	if info, isLeasedErr := IsAlreadyInLeaseErr(err); isLeasedErr {
+		timeToExpire := clock.Until(ctx, info.ExpireTime)
+		switch innerNext := c.inner.Next(ctx, err); {
+		case innerNext == retry.Stop:
+			return timeToExpire
+		case timeToExpire < innerNext:
+			return timeToExpire
+		default:
+			return innerNext
+		}
+	}
+	return c.inner.Next(ctx, err)
 }
