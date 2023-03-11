@@ -20,6 +20,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5744eb63_5e2f1f0d",
+        "filename": "cv/internal/common/lease/lease.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-11T01:55:48Z",
+      "side": 1,
+      "message": "as discussed, this should be passed from the input instead.",
+      "range": {
+        "startLine": 314,
+        "startChar": 10,
+        "endLine": 322,
+        "endChar": 3
+      },
+      "revId": "e4bb8ab1dc715d79f3c9b5b5093cb7928822b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ac59ee_c8bc6de1",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-11T01:55:48Z",
+      "side": 1,
+      "message": "I believe the act name already contains voteGerrit Label. In fact, we could just annotate L63 in `execute_post_action.go` to add the post action name rather than constructing it in the executor. WDYT?",
+      "range": {
+        "startLine": 54,
+        "startChar": 19,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "e4bb8ab1dc715d79f3c9b5b5093cb7928822b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "591fcfb8_f2e8bfbe",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-11T01:55:48Z",
+      "side": 1,
+      "message": "hmm.. I don\u0027t see this code does anything special to NotFound error. Are you trying to describe what happens internally in MutateGerrit CL?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 65
+      },
+      "revId": "e4bb8ab1dc715d79f3c9b5b5093cb7928822b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "59542b62_8de66bef",
         "filename": "cv/internal/run/postaction/executor.go",
         "patchSetId": 9
@@ -31,6 +100,30 @@
       "writtenOn": "2023-03-10T18:00:55Z",
       "side": 1,
       "message": "It is not good that this package calls `util`, which is placed under `run/impl`, but this package is under `run`. We can either\n1) move `run/postaction` to `run/impl`, or\n2) move `run/impl/util/gerrit` to `gerrit/something\"\n\nI will do either in a separate CL.",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 31
+      },
+      "revId": "e4bb8ab1dc715d79f3c9b5b5093cb7928822b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb42f4c0_fce76be9",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-11T01:55:48Z",
+      "side": 1,
+      "message": "+1 for doing it in separate CL. And as discussed, it would be great if MutateGerritCL is moved to some Gerrit related pacakges.",
+      "parentUuid": "59542b62_8de66bef",
       "range": {
         "startLine": 101,
         "startChar": 12,
