@@ -22,6 +22,30 @@
       },
       "revId": "5b95eeb600868da6614a66c4fa064bd36d346228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3142d98b_f1a29d14",
+        "filename": "starlark/starlarkproto/functions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2023-03-11T00:25:17Z",
+      "side": 1,
+      "message": "Ah I didn\u0027t notice the caching, thanks for pointing that out. Fixed.",
+      "parentUuid": "b0aa9dfa_0ee7a6fa",
+      "range": {
+        "startLine": 434,
+        "startChar": 18,
+        "endLine": 434,
+        "endChar": 50
+      },
+      "revId": "5b95eeb600868da6614a66c4fa064bd36d346228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
