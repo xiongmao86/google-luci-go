@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36116004_4a8852b7",
+        "filename": "cv/internal/common/lease/lease.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-11T04:26:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5744eb63_5e2f1f0d",
+      "range": {
+        "startLine": 314,
+        "startChar": 10,
+        "endLine": 322,
+        "endChar": 3
+      },
+      "revId": "e4bb8ab1dc715d79f3c9b5b5093cb7928822b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61ac59ee_c8bc6de1",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db9d2b5_412cb836",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-11T04:26:33Z",
+      "side": 1,
+      "message": "good idea; done.",
+      "parentUuid": "61ac59ee_c8bc6de1",
+      "range": {
+        "startLine": 54,
+        "startChar": 19,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "e4bb8ab1dc715d79f3c9b5b5093cb7928822b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "591fcfb8_f2e8bfbe",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-03-11T01:55:48Z",
       "side": 1,
       "message": "hmm.. I don\u0027t see this code does anything special to NotFound error. Are you trying to describe what happens internally in MutateGerrit CL?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 65
+      },
+      "revId": "e4bb8ab1dc715d79f3c9b5b5093cb7928822b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a09c59aa_2c5f5882",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-11T04:26:33Z",
+      "side": 1,
+      "message": "Yes, and removed. It doesn\u0027t seem necessary to have this comment.",
+      "parentUuid": "591fcfb8_f2e8bfbe",
       "range": {
         "startLine": 96,
         "startChar": 0,
@@ -124,6 +196,30 @@
       "side": 1,
       "message": "+1 for doing it in separate CL. And as discussed, it would be great if MutateGerritCL is moved to some Gerrit related pacakges.",
       "parentUuid": "59542b62_8de66bef",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 31
+      },
+      "revId": "e4bb8ab1dc715d79f3c9b5b5093cb7928822b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b530b2_0f5ac457",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-11T04:26:33Z",
+      "side": 1,
+      "message": "marking as resolved.",
+      "parentUuid": "eb42f4c0_fce76be9",
       "range": {
         "startLine": 101,
         "startChar": 12,
