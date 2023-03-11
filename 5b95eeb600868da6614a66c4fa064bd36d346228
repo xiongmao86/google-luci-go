@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0aa9dfa_0ee7a6fa",
+        "filename": "starlark/starlarkproto/functions.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-11T00:20:59Z",
+      "side": 1,
+      "message": "this now needs to accept `discardUnknown` as part of the cache key, since the outcome of the operation is different depending on its value.\n\nSomething like \n\n```\ncacheName :\u003d fmt.Sprintf(\"%s:%v\", name, discardUnknown)\ncache.Fetch(th, cacheName, body, typ)\n...\ncache.Store(th, cacheName, body, msg)\n...\n```\n\nThe cache name is local to the process and its string value doesn\u0027t matter, its just a label.",
+      "range": {
+        "startLine": 434,
+        "startChar": 18,
+        "endLine": 434,
+        "endChar": 50
+      },
+      "revId": "5b95eeb600868da6614a66c4fa064bd36d346228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
