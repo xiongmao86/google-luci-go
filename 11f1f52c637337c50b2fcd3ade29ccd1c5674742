@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "120dfa7a_0251190f",
+        "filename": "client/casclient/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-11T01:08:23Z",
+      "side": 1,
+      "message": "Ah, this is actually \"write one chunk\", not \"write all 5GB at once\". Seems relatively safe then.",
+      "range": {
+        "startLine": 177,
+        "startChar": 13,
+        "endLine": 177,
+        "endChar": 20
+      },
+      "revId": "11f1f52c637337c50b2fcd3ade29ccd1c5674742",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
