@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fecb8df_2e0afc89",
+        "filename": "cv/internal/gerrit/updater/fetcher.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-13T19:01:49Z",
+      "side": 1,
+      "message": "missing params for %s/%d on L392?\n\nAlso, it would be cleaner to use fmt.Print(), fmt.Sprintf(), or fmt.Fprintf().\n\n```\nvar log strings.Builder\nfmt.Fprintf(log,\n   fmt.Sprintf(\"b/1234: This change %s/%d ...\", foo, bar),\n   fmt.Sprintf(\" depended on changes [%s]\", strings.Join(...)),\n   \"However, this change no longer depends on any changes ...\",\n)\n\nfor _, r :\u003d range related {\n  fmt.Fprintf(log, \"\\n   change: %s/%d/%d revID: %d parent revIDs: [%s]\", ...)\n}\n...\n```",
+      "range": {
+        "startLine": 392,
+        "startChar": 3,
+        "endLine": 412,
+        "endChar": 25
+      },
+      "revId": "6101621b9e4da410649f359e60b64774a944cbd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
