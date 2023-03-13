@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3b3f4a_16d618a1",
+        "filename": "cv/internal/common/lease/lease.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-13T22:50:23Z",
+      "side": 1,
+      "message": "Del",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 312,
+        "endChar": 32
+      },
+      "revId": "e8329fd5b1a3e7cde8ad3fc4ec364d83b5ebed20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c96be4_ff8117fa",
+        "filename": "cv/internal/common/lease/lease.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-13T22:50:23Z",
+      "side": 1,
+      "message": "I think this behavior needs to be explicitly called out in the documentation as it won\u0027t by expected by the user of this retry iterator. And it\u0027d be the best a test can be added to assert that error passed to inner is tagged with transient.",
+      "range": {
+        "startLine": 341,
+        "startChar": 39,
+        "endLine": 341,
+        "endChar": 64
+      },
+      "revId": "e8329fd5b1a3e7cde8ad3fc4ec364d83b5ebed20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
