@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c95148_53d89566",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T00:09:44Z",
+      "side": 1,
+      "message": "maybe: \"skipping changepoint analysis\"\notherwise the logs might read like it is skipping all of ingestion",
+      "range": {
+        "startLine": 46,
+        "startChar": 52,
+        "endLine": 46,
+        "endChar": 60
+      },
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efc9dd1a_b10c9df0",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T00:09:44Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 52,
+        "startChar": 55,
+        "endLine": 52,
+        "endChar": 63
+      },
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098bc40b_5b31e417",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T00:09:44Z",
+      "side": 1,
+      "message": "The transaction here may be retried multiple times. If this happens, we will get:\ntvs \u003d filterTestVariants(filterTestVariants(tvs))\n\nThis is technically safe as filterTestVariants is idempotent but it seems like a non-obvious behaviour that could lead to suble bugs if the method is refactored. (For example, consider a refactoring that moved lines 89-94 into the Read/Write transaction)\n\nSuggestion:\n- Move up to line ~95 (outside the R/W transaction), or\n- Assign result to a new variable.",
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982c0ec1_88e136b8",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T00:09:44Z",
+      "side": 1,
+      "message": "nit: In this context, I would prefer to be more assertive about the presence of this field. (I would prefer to panic than insert bad data into the database.)\n\n(Also, FYI - we check if payload or payload.Build is non-nil earlier in the ingestion, so this should not panic unless someone breaks the validation in future.)",
+      "range": {
+        "startLine": 181,
+        "startChar": 21,
+        "endLine": 181,
+        "endChar": 52
+      },
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57d1f06c_c7038ebd",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T00:09:44Z",
+      "side": 1,
+      "message": "maybe: hasCommitData ?",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 20
+      },
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c419ef2d_43686aa0",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T00:09:44Z",
+      "side": 1,
+      "message": "nit: starting methods with get... is not idiomatic go unless the concept relates to get (e.g. HTTP GET)\ngo/go-style/decisions#getters",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 208,
+        "endChar": 8
+      },
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75face38_92229849",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T00:09:44Z",
+      "side": 1,
+      "message": "nit: As above, I would prefer to be assertive about getting these fields as panicing is better than inserting bad data into the database.",
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "364557c9_9ae2f414",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T00:09:44Z",
+      "side": 1,
+      "message": "In the comment here, maybe make clear that this is a sequence of bytes not a sequence of characters.\n\nvery optional: Alternatively, would it be cleaner to use a hex-encoded string throughout the code?",
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6233e35d_35617d02",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T00:09:44Z",
+      "side": 1,
+      "message": "General suggestion: For readability, I think it would be good to separate the following code into different units / files:\n1. Spanner data access layer (methods to read/write them to/from Spanner)\n2. Test variant branch insertion/state machine\n3. Conversion from ResultDB types to the types defined here.\n4. Top-level orchestration, including transaction management/checkpointing.\n\nThis method defined in a file currently dedicated for (1) and does tasks spanning (2) and (3).\n\nConsequently, I think it would be somewhat cleaner to break this into two methods:\n\npv :\u003d toPositionVerdict(tv, payload) // Belongs in (3) (datatype conversion from ResultDB).\ntvb.InsertIntoInputBuffer(pv)        // Belongs in (2) (state machine).\n\nAnd rearrange the files so that methods from 1, 2, 3 and 4 are in different files.",
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
