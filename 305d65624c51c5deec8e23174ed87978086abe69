@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed5241c_0b1bee47",
+        "filename": "swarming/server/cmd/service-default-go.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-13T17:28:07Z",
+      "side": 1,
+      "message": "I don\u0027t suppose we can see how many channels are on a given connection, can we? or is 4 \"good enough forever\"?",
+      "revId": "305d65624c51c5deec8e23174ed87978086abe69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
