@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f1f1f529_cd0234c8",
+        "filename": "cv/internal/common/lease/lease.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-13T20:18:23Z",
+      "side": 1,
+      "message": "Good catch. done with tests. ptal",
+      "parentUuid": "443a9d9d_fd1923b5",
+      "range": {
+        "startLine": 312,
+        "startChar": 3,
+        "endLine": 312,
+        "endChar": 32
+      },
+      "revId": "d9cc91da3d1793ae582f5f44107405af4333ddbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3a0f0fb7_b097ee35",
         "filename": "cv/internal/common/lease/lease.go",
         "patchSetId": 11
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-13T17:00:21Z",
       "side": 1,
       "message": "Note that this has changed from the existing implementation that it honors the retry.Stop from the inner iterator even though it is a lease error. But I feel like this strategy would also be fine.",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 22
+      },
+      "revId": "d9cc91da3d1793ae582f5f44107405af4333ddbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d800013_7048173f",
+        "filename": "cv/internal/common/lease/lease.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-13T20:18:23Z",
+      "side": 1,
+      "message": "\u003e\u003e hat it honors the retry.Stop from the inner iterator even though it is a lease error.\n\nThanks for catching this! I made this change on purpose. If I didn\u0027t change it, the following policy would stop at AlreadyInLeaseErr, as it\u0027s not a transient error.\n\n```\nRetryIfLeased(retry.Transient(retry.Exponential))\n```\n\nI found that I can just tag AlreadyInLease as a transient, before passing it to inner. Fixed. I left a case with innerNext \u003d\u003d retry.Stop for clarity. It doesn\u0027t have to assume that retry.Stop \u003d\u003d -1.",
+      "parentUuid": "3a0f0fb7_b097ee35",
       "range": {
         "startLine": 340,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e9982c8_8ba8f33f",
+        "filename": "cv/internal/run/impl/longops/execute_post_action_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-13T20:18:23Z",
+      "side": 1,
+      "message": "\u003e\u003e This test is mostly a copy of postaction/executor_test.go and I believe this is considered as anti-pattern for unit test because if something has changed in executor (for example, requiring run entity populate some data)\n\nExcellent point! I did it purposely to mark this as kinda integration test. If executor doesn\u0027t do what it promised, execute_post_action_test.go should fail. That said, cvtesting/e2e should cover the cases.\n\nI added report() instead of the interface, because there will be other logic to produce anyways. For example, executor will have run log entities to be included in the response, and report() will have a logic to manipulate and produce a message from the logs.",
+      "parentUuid": "34593553_840dde4e",
+      "revId": "d9cc91da3d1793ae582f5f44107405af4333ddbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dea6370f_49b7768f",
@@ -77,6 +143,24 @@
       "writtenOn": "2023-03-13T17:00:21Z",
       "side": 1,
       "message": "should we have another test to cover the case where this return true?",
+      "revId": "d9cc91da3d1793ae582f5f44107405af4333ddbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "643b9eaf_a0cb4acb",
+        "filename": "cv/internal/run/postaction/executor_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-13T20:18:23Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "dea6370f_49b7768f",
       "revId": "d9cc91da3d1793ae582f5f44107405af4333ddbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
