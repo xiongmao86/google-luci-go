@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cdbb69_0a93d473",
+        "filename": "common/bq/schemaapplyer_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-13T22:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16a0cabb_d028030d",
+      "range": {
+        "startLine": 136,
+        "startChar": 10,
+        "endLine": 136,
+        "endChar": 41
+      },
+      "revId": "a9b816e8cdda36ea565f9ef5b8da8630d18db435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4494faa8_34b609e3",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-10T02:07:11Z",
       "side": 1,
       "message": "prefer: So(err, ShouldErrLike, \"cannot change a regular table into a view table\")\nor better yet, compare with the exported ErrWrongTableKind.",
+      "range": {
+        "startLine": 139,
+        "startChar": 19,
+        "endLine": 139,
+        "endChar": 41
+      },
+      "revId": "a9b816e8cdda36ea565f9ef5b8da8630d18db435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006cb3a9_260077a2",
+        "filename": "common/bq/schemaapplyer_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-13T22:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4494faa8_34b609e3",
       "range": {
         "startLine": 139,
         "startChar": 19,
