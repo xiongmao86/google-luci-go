@@ -18,6 +18,7 @@ import (
 	"context"
 	"fmt"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -360,6 +361,9 @@ func (f *fetcher) setGitDeps(ctx context.Context, related []*gerritpb.GetRelated
 	//   (3) changes which depend on this change transitively
 	// We need (1).
 	if len(related) == 0 {
+		if priorGitDeps := f.priorGitDeps(); len(priorGitDeps) > 0 {
+			logging.Infof(ctx, "b/272828859: This change %s/%d depended on changes [%s] before. However, GetRelatedChange returns 0 related change this time.", f.host, f.change, strings.Join(priorGitDeps, ", "))
+		}
 		// Gerrit may not bother to return the CL itself if there are no related
 		// changes.
 		return
@@ -384,6 +388,30 @@ func (f *fetcher) setGitDeps(ctx context.Context, related []*gerritpb.GetRelated
 
 	thisParentsCount := f.countRelatedWhichAreParents(this, byRevision)
 	if thisParentsCount == 0 {
+		if priorGitDeps := f.priorGitDeps(); len(priorGitDeps) > 0 {
+			relatedRes := make([]string, len(related))
+			for i, r := range related {
+				var sb strings.Builder
+				sb.WriteString("change: ")
+				sb.WriteString(f.host)
+				sb.WriteString("/")
+				sb.WriteString(strconv.Itoa(int(r.GetNumber())))
+				sb.WriteString("/")
+				sb.WriteString(strconv.Itoa(int(r.GetPatchset())))
+				sb.WriteString(" revID: ")
+				sb.WriteString(r.GetCommit().GetId())
+				sb.WriteString(" parent revIDs: [")
+				for j, p := range r.GetCommit().GetParents() {
+					if j != 0 {
+						sb.WriteString(", ")
+					}
+					sb.WriteString(p.GetId())
+				}
+				sb.WriteString("]")
+				relatedRes[i] = sb.String()
+			}
+			logging.Infof(ctx, "b/272828859: This change %s/%d depended on changes [%s] before. However, this change no longer depends on any change any more. The get related response is \n[\n  %s\n]", f.host, f.change, strings.Join(priorGitDeps, ", "), strings.Join(relatedRes, "\n  "))
+		}
 		// Quick exit if there are no dependencies of this change (1), only changes
 		// depending on this change (3).
 		return
@@ -692,6 +720,24 @@ func (f *fetcher) priorNoAccessTime() time.Time {
 		return time.Time{}
 	}
 	return t.AsTime()
+}
+
+func (f *fetcher) priorHasGitDeps() bool {
+	if f.priorCL != nil {
+		return len(f.priorCL.Snapshot.GetGerrit().GetGitDeps()) > 0
+	}
+	return false
+}
+
+func (f *fetcher) priorGitDeps() []string {
+	if priorGitDeps := f.priorSnapshot().GetGerrit().GetGitDeps(); f.priorCL != nil && len(priorGitDeps) > 0 {
+		ret := make([]string, len(priorGitDeps))
+		for i, dep := range priorGitDeps {
+			ret[i] = fmt.Sprintf("%s/%d", f.host, dep.GetChange())
+		}
+		return ret
+	}
+	return nil
 }
 
 func (f *fetcher) mustHaveCurrentRevision() string {
