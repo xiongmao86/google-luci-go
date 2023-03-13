@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "443a9d9d_fd1923b5",
+        "filename": "cv/internal/common/lease/lease.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-13T17:00:21Z",
+      "side": 1,
+      "message": "This is a surprising behavior. I would expect `lease.RetryIfLeased(nil)` to retry on lease error only but not everything else. However, if you return nil here, then nothing will be retried.",
+      "range": {
+        "startLine": 312,
+        "startChar": 3,
+        "endLine": 312,
+        "endChar": 32
+      },
+      "revId": "d9cc91da3d1793ae582f5f44107405af4333ddbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a0f0fb7_b097ee35",
+        "filename": "cv/internal/common/lease/lease.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-13T17:00:21Z",
+      "side": 1,
+      "message": "Note that this has changed from the existing implementation that it honors the retry.Stop from the inner iterator even though it is a lease error. But I feel like this strategy would also be fine.",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 341,
+        "endChar": 22
+      },
+      "revId": "d9cc91da3d1793ae582f5f44107405af4333ddbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34593553_840dde4e",
+        "filename": "cv/internal/run/impl/longops/execute_post_action_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-13T17:00:21Z",
+      "side": 1,
+      "message": "This test is mostly a copy of `postaction/executor_test.go` and I believe this is considered as anti-pattern for unit test because if something has changed in executor (for example, requiring run entity populate some data), I don\u0027t think it would be ideal to make a change in this unit test. The test should be focusing on testing the logic in `execute_post_action.go` and trying to be independent from the executor as much as possible. I think a better way to write this unit test is to refactor the source code to make it more testable. I.e.\n\n\n\n```\n// cv/internal/run/impl/longops/execute_post_action.go\n\ntype postActionExecutor interface {\n  Do(context.Context) error\n}\n\nfunc (op *ExecutePostActionOp) Do(ctx context.Context) (*eventpb.LongOpCompleted, error) {\n\tif op.IsCancelRequested() {\n\t\treturn \u0026eventpb.LongOpCompleted{Status: eventpb.LongOpCompleted_CANCELLED}, nil\n\t}\n\texe :\u003d postaction.Executor{\n\t\tGFactory:          op.GFactory,\n\t\tRun:               op.Run,\n\t\tPayload:           op.Op.GetExecutePostAction(),\n\t\tIsCancelRequested: op.IsCancelRequested,\n\t}\n\t\n\treturn op.do(ctx, exe)\n}\n\n\nfunc (op *ExecutePostActionOp) do(ctx context.Context, exe postActionExecutor) (*eventpb.LongOpCompleted, error) {\n\tvar err error\n\tvar status eventpb.LongOpCompleted_Status\n\tswitch err \u003d exe.Do(ctx); {\n\tcase err \u003d\u003d nil:\n\t\tstatus \u003d eventpb.LongOpCompleted_SUCCEEDED\n\tcase op.IsCancelRequested():\n\t\t// It\u0027s possible that the cancellation was detected after Do() failed\n\t\t// by permanent failures. It\u0027s still ok to mark the op as cancelled.\n\t\t// Cancallation can happen after partial successes and failures anyways.\n\t\tstatus \u003d eventpb.LongOpCompleted_CANCELLED\n\tcase ctx.Err() !\u003d nil:\n\t\t// Same as CANCELLED. It\u0027s ok to mark the op as expired, regardless\n\t\t// of the error that Do returned.\n\t\tstatus \u003d eventpb.LongOpCompleted_EXPIRED\n\tdefault:\n\t\tstatus \u003d eventpb.LongOpCompleted_FAILED\n\t}\n\n\treturn \u0026eventpb.LongOpCompleted{\n\t\tStatus: status,\n\t\tResult: \u0026eventpb.LongOpCompleted_ExecutePostAction{},\n\t}, errors.Annotate(err, \"post-action-%s\", exe.Payload.GetAction().GetName()).Err()\n}\n\n// cv/internal/run/impl/longops/execute_post_action_test.go\n\nConvey(\"Do\", t, func() {\n  Convey(\"Executor succeeds\", t, func() { //...op.do(ctx, mockPostActionExecutor{})})\n  Convey(\"Executor fails\", t, func() { //...})\n  Convey(\"Cancel requested\", t, func() { //...})\n  Convey(\"Deadline exceeded\", t, func() { //...})\n})\n\n\ntype mockPostActionExecutor struct {\n  err error\n}\n\nfunc (e mockPostActionExecutor) Do(ctx context.Context) error {\n  // mock the behavior you want\n  return e.err \n}\n\n\n```",
+      "revId": "d9cc91da3d1793ae582f5f44107405af4333ddbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dea6370f_49b7768f",
+        "filename": "cv/internal/run/postaction/executor_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-13T17:00:21Z",
+      "side": 1,
+      "message": "should we have another test to cover the case where this return true?",
+      "revId": "d9cc91da3d1793ae582f5f44107405af4333ddbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
