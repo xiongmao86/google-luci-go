@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20463451_f5dd79fa",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-13T05:01:41Z",
+      "side": 1,
+      "message": "Again, not sure how/why my VSCode setup isn\u0027t complaining about this, but have updated this manually.",
+      "parentUuid": "e13e9c9b_e5508f3f",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0d5b5b89_c06bf373",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-03-02T02:38:16Z",
       "side": 1,
       "message": "We need a new test cases to verify the time interval change effects.",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8df21825_b80eb6a9",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-13T05:01:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d5b5b89_c06bf373",
       "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "369a12bc_63797ec6",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_content/clusters_table_content.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-13T05:01:41Z",
+      "side": 1,
+      "message": "I have reset my VS Code settings and installed as per that page, but nothing seems to be highlighted as incorrectly linted - I\u0027ve manually tweaked this import statement instead.",
+      "parentUuid": "3af5732f_7e3636af",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9520c622_c0cb3d51",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_content/clusters_table_content.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-13T05:01:41Z",
+      "side": 1,
+      "message": "I\u0027ve installed it following that page but I didn\u0027t get any highlights with the line. I\u0027ve manually styled this one in this case. Not sure why it\u0027s not auto-formatting.",
+      "parentUuid": "3af5732f_7e3636af",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4309404a_43fa6de9",
@@ -103,6 +175,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30bea477_a2ecdb42",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_content/clusters_table_content.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-13T05:01:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4309404a_43fa6de9",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89977dae_6e756709",
@@ -116,6 +206,30 @@
       "writtenOn": "2023-03-01T07:07:23Z",
       "side": 1,
       "message": "last 24 hours?",
+      "range": {
+        "startLine": 44,
+        "startChar": 12,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b81ea291_dfa9372f",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_interval_selection/clusters_table_interval_selection.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-13T05:01:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89977dae_6e756709",
       "range": {
         "startLine": 44,
         "startChar": 12,
@@ -149,6 +263,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2924ce7_9eaf3fd4",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_interval_selection/clusters_table_interval_selection.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-13T05:01:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9057f3a6_eb37b9e7",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b902eeb_52213d1b",
@@ -162,6 +300,30 @@
       "writtenOn": "2023-03-01T07:07:23Z",
       "side": 1,
       "message": "last 7 days?",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02850458_8480a3b1",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_interval_selection/clusters_table_interval_selection.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-13T05:01:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b902eeb_52213d1b",
       "range": {
         "startLine": 54,
         "startChar": 11,
@@ -189,6 +351,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63914204_12e49621",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/hooks.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-13T05:01:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6700d16_15b7b1ab",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36813e8c_4728ef5c",
@@ -206,6 +386,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "935824f1_669a4d5e",
+        "filename": "analysis/frontend/ui/src/hooks/use_fetch_clusters.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-13T05:01:41Z",
+      "side": 1,
+      "message": "Not usefully - I\u0027ve added a check for that now.",
+      "parentUuid": "36813e8c_4728ef5c",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "581ba1d9_779c0d57",
@@ -219,6 +417,24 @@
       "writtenOn": "2023-03-02T02:38:16Z",
       "side": 1,
       "message": "Please add an example of the RFC encoding",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a345f188_8476fb43",
+        "filename": "analysis/frontend/ui/src/services/cluster.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-13T05:01:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "581ba1d9_779c0d57",
       "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -276,6 +492,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b24eea5c_f810687f",
+        "filename": "analysis/internal/analysis/cluster_summaries.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-13T05:01:41Z",
+      "side": 1,
+      "message": "Done. I have simplified `ValidateTimeRange` to check both times are specified and `Earliest` is before `Latest`.\n\nI have also added a note to the TimeRange field in the `QueryClusterSummariesRequest` message about the data retention period o 90 days.",
+      "parentUuid": "98caa49d_5098871e",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e7c5a5d_5ef6e6d2",
@@ -316,6 +550,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e77ce7fd_7deab439",
+        "filename": "analysis/pbutil/predicate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-13T05:01:41Z",
+      "side": 1,
+      "message": "Resolved in that the future check is not part of the definition of valid time range.",
+      "parentUuid": "4e7c5a5d_5ef6e6d2",
+      "range": {
+        "startLine": 188,
+        "startChar": 19,
+        "endLine": 188,
+        "endChar": 33
+      },
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "838c158d_10e5ea39",
+        "filename": "analysis/pbutil/predicate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-13T05:01:41Z",
+      "side": 1,
+      "message": "Agreed, so this part of the validity check has been removed.\n\nTo maintain existing functionality that is unrelated to this feature addition, I have restored the future time check in `validateExportTestVariantRequest`. I also added a note to the `TimeRange` field in `ExportTestVariantsRequest` that future times are not valid.",
+      "parentUuid": "692395cc_730a2ee7",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "240d2319_6479ddb6",
@@ -333,6 +609,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5814f6d_e6ea8fbd",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 394,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-13T05:01:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "240d2319_6479ddb6",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "037eb8d7_b9eb9a9e",
@@ -346,6 +640,24 @@
       "writtenOn": "2023-03-02T02:38:16Z",
       "side": 1,
       "message": "would this be different if we used days? I mean this should map to what the user sees in the UI.",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "483d3a1b_f24196f7",
+        "filename": "analysis/rpc/clusters_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-13T05:01:41Z",
+      "side": 1,
+      "message": "I\u0027ve updated this to use a similar time range to what we expect from the frontend, namely the `last 24 hours` up to `now`; `time.Hour` is the longest duration available in the `time` package.",
+      "parentUuid": "037eb8d7_b9eb9a9e",
       "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
