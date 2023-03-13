@@ -16,6 +16,184 @@
       "message": "Ready for re-review. Demo at https://aredulla-dot-luci-analysis-dev.appspot.com/",
       "revId": "b6af855599ac5b7887e0d7e732d24070664e9bfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43492cc_7fe234a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T05:42:05Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "b6af855599ac5b7887e0d7e732d24070664e9bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3952bb80_36b0cfb9",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T05:42:05Z",
+      "side": 1,
+      "message": "nit: maybe rename to: last24Hours (speaks better to the contents of the variable)",
+      "range": {
+        "startLine": 61,
+        "startChar": 8,
+        "endLine": 61,
+        "endChar": 17
+      },
+      "revId": "b6af855599ac5b7887e0d7e732d24070664e9bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "785c9af5_986f7e6c",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_form/clusters_table_interval_selection/clusters_table_interval_selection.test.tsx",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T05:42:05Z",
+      "side": 1,
+      "message": "nit: 2023?",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "b6af855599ac5b7887e0d7e732d24070664e9bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b1a216_4c3f524b",
+        "filename": "analysis/internal/admin/server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T05:42:05Z",
+      "side": 1,
+      "message": "small nit: the convention adopted elsewhere in the codebase has been to use lower_snake_case for proto field names in errors.",
+      "range": {
+        "startLine": 105,
+        "startChar": 21,
+        "endLine": 105,
+        "endChar": 30
+      },
+      "revId": "b6af855599ac5b7887e0d7e732d24070664e9bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62563dd4_5d1d0aa0",
+        "filename": "analysis/pbutil/predicate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T05:42:05Z",
+      "side": 1,
+      "message": "nit: For proto validation errors, the convention has been to annotate the error with the path to the proto field that caused the error (as lower_snake_case). For example, if the field a.b.f is negative but should be positive, we might expect:\n\n`a: b: f: must be positive`.\n\nThis works so long as each method appends only the name of the immediate field it is validating, and leaves the caller to append the path to the struct in which that field is.\n\nIn this case, prefer annotating the error with just \u0027earliest\u0027.",
+      "range": {
+        "startLine": 177,
+        "startChar": 31,
+        "endLine": 177,
+        "endChar": 49
+      },
+      "revId": "b6af855599ac5b7887e0d7e732d24070664e9bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cdfae8b_04628944",
+        "filename": "analysis/pbutil/predicate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T05:42:05Z",
+      "side": 1,
+      "message": "ditto, prefer just \u0027latest\u0027",
+      "range": {
+        "startLine": 182,
+        "startChar": 31,
+        "endLine": 182,
+        "endChar": 48
+      },
+      "revId": "b6af855599ac5b7887e0d7e732d24070664e9bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f37e70c9_b7cf3e0d",
+        "filename": "analysis/pbutil/predicate.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T05:42:05Z",
+      "side": 1,
+      "message": "nit: for consistency with other validation, prefer to drop this, leave just \u0027earliest must be before latest\u0027",
+      "range": {
+        "startLine": 186,
+        "startChar": 21,
+        "endLine": 186,
+        "endChar": 31
+      },
+      "revId": "b6af855599ac5b7887e0d7e732d24070664e9bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e4d947b_a960b0ba",
+        "filename": "analysis/rpc/clusters.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-13T05:42:05Z",
+      "side": 1,
+      "message": "nit: annotate the error with \"time_range\" to indicate the proto path that was invalid.",
+      "range": {
+        "startLine": 384,
+        "startChar": 35,
+        "endLine": 384,
+        "endChar": 38
+      },
+      "revId": "b6af855599ac5b7887e0d7e732d24070664e9bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
