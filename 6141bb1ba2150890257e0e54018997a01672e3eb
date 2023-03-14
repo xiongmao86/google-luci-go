@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "023e56a1_bcc8ad37",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-03-14T22:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db14e544_ce27b4da",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 196,
+        "endChar": 30
+      },
+      "revId": "6141bb1ba2150890257e0e54018997a01672e3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9327f8ac_677d927e",
@@ -48,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63ebdc87_dbfcd10a",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-03-14T22:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9327f8ac_677d927e",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 0
+      },
+      "revId": "6141bb1ba2150890257e0e54018997a01672e3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "884f0af3_bb181047",
@@ -61,6 +109,30 @@
       "writtenOn": "2023-03-14T21:26:26Z",
       "side": 1,
       "message": "Add a function comment and also mention it will alter the taskID value which will affect the caller site.",
+      "range": {
+        "startLine": 204,
+        "startChar": 5,
+        "endLine": 204,
+        "endChar": 21
+      },
+      "revId": "6141bb1ba2150890257e0e54018997a01672e3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8d419b4_470bd509",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-03-14T22:31:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "884f0af3_bb181047",
       "range": {
         "startLine": 204,
         "startChar": 5,
