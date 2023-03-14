@@ -1,0 +1,97 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b7cbf9_1b6442cc",
+        "filename": "buildbucket/cmd/bbagent/build_client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-14T20:20:13Z",
+      "side": 1,
+      "message": "This func can be replaced by `grpcutil.WrapIfTransientOr(err, codes.DeadlineExceeded, codes.NotFound)`",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 1
+      },
+      "revId": "0fc68b4f7528494028fb301c314e2182c686f144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8eab40b_da34c492",
+        "filename": "buildbucket/cmd/bbagent/build_client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-14T20:20:13Z",
+      "side": 1,
+      "message": "checking `if bb.startBuildToken \u003d\u003d \"\"` as well ? like what it does in UpdateBuild.",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 4
+      },
+      "revId": "0fc68b4f7528494028fb301c314e2182c686f144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f67b617_ea7bb81e",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-14T20:20:13Z",
+      "side": 1,
+      "message": "\u003e SA1019: \"github.com/golang/protobuf/jsonpb\" is deprecated: Use the \"google.golang.org/protobuf/encoding/protojson\" package instead. \n\nPlease fix. Should be fine to use protojson.",
+      "parentUuid": "df9711a2_3df28902",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "0fc68b4f7528494028fb301c314e2182c686f144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cd68583_0669a052",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-14T20:20:13Z",
+      "side": 1,
+      "message": "It seems like a potential bug by comparing L210-214.  In `parseHostBuildID`, it only starts build if `task-id` flag has value or task_id can retrieve from swarming context, while here it only check `task-id`. \nThis logic is abit confusing. How about let `parseHostBuildID` to return something like `hasBuildStarted`?",
+      "range": {
+        "startLine": 613,
+        "startChar": 0,
+        "endLine": 613,
+        "endChar": 19
+      },
+      "revId": "0fc68b4f7528494028fb301c314e2182c686f144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
