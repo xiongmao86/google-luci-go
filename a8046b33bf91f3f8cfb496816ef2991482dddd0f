@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb31e07f_fa5cdff3",
+        "filename": "analysis/frontend/ui/package.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-14T06:02:10Z",
+      "side": 1,
+      "message": "I\u0027ve tried it, but can\u0027t seem to get it working. Happy to change this but not sure how. `MockDate` is what `dayjs` uses for its testing (https://github.com/iamkun/dayjs/blob/dev/test/parse.test.js#L6).",
+      "parentUuid": "b0e42364_f626d693",
+      "revId": "a8046b33bf91f3f8cfb496816ef2991482dddd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4459f041_e5c9f63b",
         "filename": "analysis/internal/admin/server.go",
         "patchSetId": 6
@@ -66,6 +84,24 @@
       "writtenOn": "2023-03-14T01:50:50Z",
       "side": 1,
       "message": "nit: use `errors.New()`",
+      "revId": "a8046b33bf91f3f8cfb496816ef2991482dddd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e818ba3_c947d656",
+        "filename": "analysis/internal/admin/server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-14T06:02:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4459f041_e5c9f63b",
       "revId": "a8046b33bf91f3f8cfb496816ef2991482dddd0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -176,6 +176,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3cb4356_8abd9941",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_content/clusters_table_content.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-14T06:02:10Z",
+      "side": 1,
+      "message": "Ohhhh, thanks! I\u0027ve now run this on all the frontend files in this CL.",
+      "parentUuid": "f1c5ce5e_d025845a",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4309404a_43fa6de9",
