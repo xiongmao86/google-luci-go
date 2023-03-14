@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e6938e0_82f0a0a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-14T07:02:30Z",
+      "side": 1,
+      "message": "Sorry I made a mistake with rebasing. Your +1 was obsolete. Would you mind +1 again?",
+      "revId": "44f8e03ba1846f854bc38205383e49833128398c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -201,6 +201,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6aff7e1_f9192138",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-14T07:02:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4e1c287_37f0ab91",
+      "range": {
+        "startLine": 181,
+        "startChar": 21,
+        "endLine": 181,
+        "endChar": 52
+      },
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57d1f06c_c7038ebd",
@@ -344,6 +368,24 @@
       "side": 1,
       "message": "As above, I really meant to change this to:\npayload.Build.Commit.Host, commit.Build.Commit.Project, commit.Build.Commit.Ref\n\ninstead of the Get...() methods which may hide a bug by returning a default value instead of panicking on a nil receiver.\n\nSorry for the confusion 😊",
       "parentUuid": "691c01b1_bdf83723",
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb308547_279d36fd",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-14T07:02:30Z",
+      "side": 1,
+      "message": "Sorry for the misunderstanding. Done",
+      "parentUuid": "625a4d4d_af667b46",
       "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
