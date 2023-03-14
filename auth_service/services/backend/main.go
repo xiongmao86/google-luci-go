@@ -22,6 +22,8 @@ import (
 	// NOTE: this must go before anything that depends on validation globals,
 	// e.g. cfgcache.Register in srvcfg files in allowlistcfg/ or oauthcfg/.
 	"go.chromium.org/luci/auth_service/internal/configs/validation"
+	"go.chromium.org/luci/auth_service/internal/realmsinternals"
+	"go.chromium.org/luci/common/logging"
 
 	"context"
 
@@ -85,6 +87,11 @@ func main() {
 		})
 
 		cron.RegisterHandler("update-realms", func(ctx context.Context) error {
+			latest, stored, err := realmsinternals.GetConfigs(ctx)
+			if err != nil {
+				return err
+			}
+			logging.Infof(ctx, "latest:%v\nstored:%v", latest, stored)
 			// permissions.cfg handling.
 			if err := permissionscfg.Update(ctx); err != nil {
 				return err
