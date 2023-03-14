@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db14e544_ce27b4da",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-14T21:26:26Z",
+      "side": 1,
+      "message": "It\u0027s better to have `retrieveTaskIDFromContext` return the taskId and assign to taskID in `parseHostBuildID` .",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 196,
+        "endChar": 30
+      },
+      "revId": "6141bb1ba2150890257e0e54018997a01672e3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9327f8ac_677d927e",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-14T21:26:26Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to taskID\n\nshould be`*taskID \u003d xxx`",
+      "parentUuid": "2175106e_905ab46d",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 0
+      },
+      "revId": "6141bb1ba2150890257e0e54018997a01672e3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "884f0af3_bb181047",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-14T21:26:26Z",
+      "side": 1,
+      "message": "Add a function comment and also mention it will alter the taskID value which will affect the caller site.",
+      "range": {
+        "startLine": 204,
+        "startChar": 5,
+        "endLine": 204,
+        "endChar": 21
+      },
+      "revId": "6141bb1ba2150890257e0e54018997a01672e3eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
