@@ -16,6 +16,40 @@
       "message": "@mdraz@google.com I\u0027ll wait until you have another look at this before merging :)",
       "revId": "a8046b33bf91f3f8cfb496816ef2991482dddd0f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59237bff_838b9b75",
+        "filename": "analysis/frontend/ui/package.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-14T01:50:50Z",
+      "side": 1,
+      "message": "That library is not well maintained, have you tries using this https://jestjs.io/docs/jest-object#jestsetsystemtimenow-number--date",
+      "revId": "a8046b33bf91f3f8cfb496816ef2991482dddd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4459f041_e5c9f63b",
+        "filename": "analysis/internal/admin/server.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-14T01:50:50Z",
+      "side": 1,
+      "message": "nit: use `errors.New()`",
+      "revId": "a8046b33bf91f3f8cfb496816ef2991482dddd0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

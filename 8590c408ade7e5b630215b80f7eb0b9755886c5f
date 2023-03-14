@@ -160,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1c5ce5e_d025845a",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_content/clusters_table_content.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-14T01:50:50Z",
+      "side": 1,
+      "message": "so that tool requires you to run it manually, you would click `CTRL+SHIFT+P` or `CMD+SHIFT+P` and then run `TSI: sort imports`",
+      "parentUuid": "9520c622_c0cb3d51",
+      "revId": "8590c408ade7e5b630215b80f7eb0b9755886c5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4309404a_43fa6de9",
         "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_content/clusters_table_content.tsx",
         "patchSetId": 3
