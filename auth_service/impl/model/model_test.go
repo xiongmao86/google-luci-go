@@ -12,14 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package model
+package model_test
 
 import (
 	"context"
-	"crypto/sha256"
 	"fmt"
 	"testing"
-	"time"
 
 	"go.chromium.org/luci/auth_service/api/configspb"
 	"go.chromium.org/luci/auth_service/api/taskspb"
@@ -33,260 +31,21 @@ import (
 	"go.chromium.org/luci/server/tq"
 	"go.chromium.org/luci/server/tq/tqtesting"
 	"google.golang.org/protobuf/proto"
-	"google.golang.org/protobuf/types/known/fieldmaskpb"
 
 	. "github.com/smartystreets/goconvey/convey"
+	ts "go.chromium.org/luci/auth_service/testsupport"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
-var (
-	testCreatedTS  = time.Date(2020, time.August, 16, 15, 20, 0, 0, time.UTC)
-	testModifiedTS = time.Date(2021, time.August, 16, 12, 20, 0, 0, time.UTC)
-)
-
-func testAuthVersionedEntityMixin() AuthVersionedEntityMixin {
-	return AuthVersionedEntityMixin{
-		ModifiedTS:    testModifiedTS,
-		ModifiedBy:    "user:test-modifier@example.com",
-		AuthDBRev:     1337,
-		AuthDBPrevRev: 1336,
-	}
-}
-
-func testSecurityConfig() *protocol.SecurityConfig {
-	return &protocol.SecurityConfig{
-		InternalServiceRegexp: []string{`.*\.example.com`},
-	}
-}
-
-func testSecurityConfigBlob() []byte {
-	blob, err := proto.Marshal(testSecurityConfig())
-	if err != nil {
-		panic(err)
-	}
-	return blob
-}
-
-func testAuthGlobalConfig(ctx context.Context) *AuthGlobalConfig {
-	return &AuthGlobalConfig{
-		Kind:                     "AuthGlobalConfig",
-		ID:                       "root",
-		AuthVersionedEntityMixin: testAuthVersionedEntityMixin(),
-		OAuthClientID:            "test-client-id",
-		OAuthAdditionalClientIDs: []string{
-			"additional-client-id-0",
-			"additional-client-id-1",
-		},
-		OAuthClientSecret: "test-client-secret",
-		TokenServerURL:    "https://token-server.example.com",
-		SecurityConfig:    testSecurityConfigBlob(),
-	}
-}
-
-func testAuthReplicationState(ctx context.Context, rev int64) *AuthReplicationState {
-	return &AuthReplicationState{
-		Kind:       "AuthReplicationState",
-		ID:         "self",
-		Parent:     RootKey(ctx),
-		AuthDBRev:  rev,
-		ModifiedTS: testModifiedTS,
-		PrimaryID:  "test-primary-id",
-	}
-}
-
-func testAuthGroup(ctx context.Context, name string) *AuthGroup {
-	members := []string{
-		fmt.Sprintf("user:%s-m1@example.com", name),
-		fmt.Sprintf("user:%s-m2@example.com", name),
-	}
-	return &AuthGroup{
-		Kind:                     "AuthGroup",
-		ID:                       name,
-		Parent:                   RootKey(ctx),
-		AuthVersionedEntityMixin: testAuthVersionedEntityMixin(),
-		Members:                  members,
-		Globs:                    []string{"user:*@example.com"},
-		Nested:                   []string{"nested-" + name},
-		Description:              fmt.Sprintf("This is a test auth group %q.", name),
-		Owners:                   "owners-" + name,
-		CreatedTS:                testCreatedTS,
-		CreatedBy:                "user:test-creator@example.com",
-	}
-}
-
-// emptyAuthGroup creates a new AuthGroup, that owns itself, with no members.
-func emptyAuthGroup(ctx context.Context, name string) *AuthGroup {
-	return &AuthGroup{
-		Kind:   "AuthGroup",
-		ID:     name,
-		Parent: RootKey(ctx),
-		AuthVersionedEntityMixin: AuthVersionedEntityMixin{
-			ModifiedTS:    testModifiedTS,
-			ModifiedBy:    "user:test-modifier@example.com",
-			AuthDBRev:     1,
-			AuthDBPrevRev: 0,
-		},
-		Description: fmt.Sprintf("This is a test auth group %q.", name),
-		Owners:      name,
-		CreatedTS:   testCreatedTS,
-		CreatedBy:   "user:test-creator@example.com",
-	}
-}
-
-func testIPAllowlist(ctx context.Context, name string, subnets []string) *AuthIPAllowlist {
-	if subnets == nil {
-		subnets = []string{
-			"127.0.0.1/10",
-			"127.0.0.1/20",
-		}
-	}
-	return &AuthIPAllowlist{
-		Kind:                     "AuthIPWhitelist",
-		ID:                       name,
-		Parent:                   RootKey(ctx),
-		AuthVersionedEntityMixin: testAuthVersionedEntityMixin(),
-		Subnets:                  subnets,
-		Description:              fmt.Sprintf("This is a test AuthIPAllowlist %q.", name),
-		CreatedTS:                testCreatedTS,
-		CreatedBy:                "user:test-creator@example.com",
-	}
-}
-
-func testAuthDBSnapshot(ctx context.Context, rev int64) *AuthDBSnapshot {
-	return &AuthDBSnapshot{
-		Kind:           "AuthDBSnapshot",
-		ID:             rev,
-		AuthDBDeflated: []byte("test-db-deflated"),
-		AuthDBSha256:   "test-sha-256",
-		CreatedTS:      testCreatedTS,
-	}
-}
-
-func testAuthRealmsGlobals(ctx context.Context) *AuthRealmsGlobals {
-	return &AuthRealmsGlobals{
-		AuthVersionedEntityMixin: testAuthVersionedEntityMixin(),
-		Kind:                     "AuthRealmsGlobals",
-		ID:                       "globals",
-		Parent:                   RootKey(ctx),
-	}
-}
-
-func testAuthProjectRealms(ctx context.Context, projectName string) *AuthProjectRealms {
-	return &AuthProjectRealms{
-		AuthVersionedEntityMixin: testAuthVersionedEntityMixin(),
-		Kind:                     "AuthProjectRealms",
-		ID:                       projectName,
-		Parent:                   RootKey(ctx),
-	}
-}
-
-func testAuthDBSnapshotSharded(ctx context.Context, rev int64, shardCount int) (*AuthDBSnapshot, []byte, error) {
-	snapshot := &AuthDBSnapshot{
-		Kind:         "AuthDBSnapshot",
-		ID:           rev,
-		ShardIDs:     make([]string, 0, shardCount),
-		AuthDBSha256: "test-sha-256",
-		CreatedTS:    testCreatedTS,
-	}
-
-	var expectedBlob []byte
-
-	for i := 0; i < shardCount; i++ {
-		blobShard := []byte(fmt.Sprintf("test-authdb-shard-%v", i))
-		expectedBlob = append(expectedBlob, blobShard...)
-		hash := sha256.Sum256(blobShard)
-		shardID := fmt.Sprintf("%v:%s", rev, hash)
-		shard := &AuthDBShard{
-			Kind: "AuthDBShard",
-			ID:   shardID,
-			Blob: blobShard,
-		}
-		if err := datastore.Put(ctx, shard); err != nil {
-			return nil, nil, err
-		}
-		snapshot.ShardIDs = append(snapshot.ShardIDs, shardID)
-	}
-	return snapshot, expectedBlob, nil
-}
-
-func getAllDatastoreEntities(ctx context.Context, entityKind string, parent *datastore.Key) ([]datastore.PropertyMap, error) {
-	query := datastore.NewQuery(entityKind).Ancestor(parent)
-	var entities []datastore.PropertyMap
-	err := datastore.GetAll(ctx, query, &entities)
-	return entities, err
-}
-
-func getProp(pm datastore.PropertyMap, key string) any {
-	pd := pm[key]
-	if pd == nil {
-		return nil
-	}
-	switch v := pd.(type) {
-	case datastore.Property:
-		return v.Value()
-	default:
-		panic("getProp only supports single property values. Try getStringSliceProp() instead")
-	}
-}
-
-// isPropIndexed returns true if any property with the given key is indexed.
-func isPropIndexed(pm datastore.PropertyMap, key string) bool {
-	ps := pm.Slice(key)
-	for _, p := range ps {
-		if p.IndexSetting() != datastore.NoIndex {
-			return true
-		}
-	}
-	return false
-}
-
-func getDatastoreKey(pm datastore.PropertyMap) *datastore.Key {
-	return getProp(pm, "$key").(*datastore.Key)
-}
-
-func getStringProp(pm datastore.PropertyMap, key string) string {
-	return getProp(pm, key).(string)
-}
-
-func getBoolProp(pm datastore.PropertyMap, key string) bool {
-	return getProp(pm, key).(bool)
-}
-
-func getInt64Prop(pm datastore.PropertyMap, key string) int64 {
-	return getProp(pm, key).(int64)
-}
-
-func getTimeProp(pm datastore.PropertyMap, key string) time.Time {
-	return getProp(pm, key).(time.Time)
-}
-
-func getStringSliceProp(pm datastore.PropertyMap, key string) []string {
-	vals := []string{}
-	ps := pm.Slice(key)
-	if ps == nil {
-		return nil
-	}
-	for _, p := range ps {
-		vals = append(vals, p.Value().(string))
-	}
-	return vals
-}
-
-func getByteSliceProp(pm datastore.PropertyMap, key string) []byte {
-	return getProp(pm, key).([]byte)
-}
-
-////////////////////////////////////////////////////////////////////////////////
-
-func TestGetReplicationState(t *testing.T) {
+func TestingGetReplicationState(t *testing.T) {
 	t.Parallel()
 
 	Convey("Testing GetReplicationState", t, func() {
 		ctx := memory.Use(context.Background())
 
-		state := testAuthReplicationState(ctx, 12345)
+		state := ts.TestAuthReplicationState(ctx, 12345)
 
 		_, err := GetReplicationState(ctx)
 		So(err, ShouldEqual, datastore.ErrNoSuchEntity)
@@ -299,796 +58,13 @@ func TestGetReplicationState(t *testing.T) {
 	})
 }
 
-func TestGetAuthGroup(t *testing.T) {
-	t.Parallel()
-
-	Convey("Testing GetAuthGroup", t, func() {
-		ctx := memory.Use(context.Background())
-
-		authGroup := testAuthGroup(ctx, "test-auth-group-1")
-
-		_, err := GetAuthGroup(ctx, "test-auth-group-1")
-		So(err, ShouldEqual, datastore.ErrNoSuchEntity)
-
-		So(datastore.Put(ctx, authGroup), ShouldBeNil)
-
-		actual, err := GetAuthGroup(ctx, "test-auth-group-1")
-		So(err, ShouldBeNil)
-		So(actual, ShouldResemble, authGroup)
-	})
-}
-
-func TestGetAllAuthGroups(t *testing.T) {
-	t.Parallel()
-
-	Convey("Testing GetAllAuthGroups", t, func() {
-		ctx := memory.Use(context.Background())
-
-		// Out of order alphabetically by ID.
-		So(datastore.Put(ctx,
-			testAuthGroup(ctx, "test-auth-group-3"),
-			testAuthGroup(ctx, "test-auth-group-1"),
-			testAuthGroup(ctx, "test-auth-group-2"),
-		), ShouldBeNil)
-
-		actualAuthGroups, err := GetAllAuthGroups(ctx)
-		So(err, ShouldBeNil)
-
-		// Returned in alphabetical order.
-		So(actualAuthGroups, ShouldResemble, []*AuthGroup{
-			testAuthGroup(ctx, "test-auth-group-1"),
-			testAuthGroup(ctx, "test-auth-group-2"),
-			testAuthGroup(ctx, "test-auth-group-3"),
-		})
-	})
-}
-
-func TestCreateAuthGroup(t *testing.T) {
-	t.Parallel()
-
-	Convey("CreateAuthGroup", t, func() {
-		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
-			Identity: "user:someone@example.com",
-		})
-		ctx = clock.Set(ctx, testclock.New(testCreatedTS))
-		ctx = info.SetImageVersion(ctx, "test-version")
-		ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
-
-		Convey("empty group name", func() {
-			group := testAuthGroup(ctx, "")
-
-			_, err := CreateAuthGroup(ctx, group)
-			So(err, ShouldEqual, ErrInvalidName)
-		})
-
-		Convey("invalid group name", func() {
-			group := testAuthGroup(ctx, "foo^")
-
-			_, err := CreateAuthGroup(ctx, group)
-			So(err, ShouldEqual, ErrInvalidName)
-		})
-
-		Convey("external group name", func() {
-			group := testAuthGroup(ctx, "mdb/foo")
-
-			_, err := CreateAuthGroup(ctx, group)
-			So(err, ShouldEqual, ErrInvalidName)
-		})
-
-		Convey("group name that already exists", func() {
-			So(datastore.Put(ctx,
-				testAuthGroup(ctx, "foo"),
-			), ShouldBeNil)
-
-			group := testAuthGroup(ctx, "foo")
-
-			_, err := CreateAuthGroup(ctx, group)
-			So(err, ShouldEqual, ErrAlreadyExists)
-		})
-
-		Convey("invalid member identities", func() {
-			group := testAuthGroup(ctx, "foo")
-			group.Members = []string{"no-prefix@google.com"}
-
-			_, err := CreateAuthGroup(ctx, group)
-			So(err, ShouldUnwrapTo, ErrInvalidIdentity)
-			So(err, ShouldErrLike, "bad identity string \"no-prefix@google.com\"")
-		})
-
-		Convey("project member identities", func() {
-			group := testAuthGroup(ctx, "foo")
-			group.Members = []string{"project:abc"}
-
-			_, err := CreateAuthGroup(ctx, group)
-			So(err, ShouldUnwrapTo, ErrInvalidIdentity)
-			So(err, ShouldErrLike, `"project:..." identities aren't allowed in groups`)
-		})
-
-		Convey("invalid identity globs", func() {
-			group := testAuthGroup(ctx, "foo")
-			group.Globs = []string{"*@no-prefix.com"}
-
-			_, err := CreateAuthGroup(ctx, group)
-			So(err, ShouldUnwrapTo, ErrInvalidIdentity)
-			So(err, ShouldErrLike, "bad identity glob string \"*@no-prefix.com\"")
-		})
-
-		Convey("project identity globs", func() {
-			group := testAuthGroup(ctx, "foo")
-			group.Globs = []string{"project:*"}
-
-			_, err := CreateAuthGroup(ctx, group)
-			So(err, ShouldUnwrapTo, ErrInvalidIdentity)
-			So(err, ShouldErrLike, `"project:..." globs aren't allowed in groups`)
-		})
-
-		Convey("all referenced groups must exist", func() {
-			group := testAuthGroup(ctx, "foo")
-			group.Owners = "bar"
-			group.Nested = []string{"baz", "qux"}
-
-			_, err := CreateAuthGroup(ctx, group)
-			So(err, ShouldUnwrapTo, ErrInvalidReference)
-			So(err, ShouldErrLike, "some referenced groups don't exist: baz, qux, bar")
-		})
-
-		Convey("owner must exist", func() {
-			group := testAuthGroup(ctx, "foo")
-			group.Owners = "bar"
-
-			_, err := CreateAuthGroup(ctx, group)
-			So(err, ShouldErrLike, "bar")
-		})
-
-		Convey("with empty owners uses 'administrators' group", func() {
-			So(datastore.Put(ctx,
-				testAuthGroup(ctx, AdminGroup),
-			), ShouldBeNil)
-
-			group := emptyAuthGroup(ctx, "foo")
-			group.Owners = ""
-
-			createdGroup, err := CreateAuthGroup(ctx, group)
-			So(err, ShouldBeNil)
-			So(createdGroup.Owners, ShouldEqual, AdminGroup)
-		})
-
-		Convey("group can own itself", func() {
-			group := emptyAuthGroup(ctx, "foo")
-			group.Owners = "foo"
-
-			createdGroup, err := CreateAuthGroup(ctx, group)
-			So(err, ShouldBeNil)
-			So(createdGroup.Owners, ShouldEqual, createdGroup.ID)
-		})
-
-		Convey("successfully writes to datastore", func() {
-			group := emptyAuthGroup(ctx, "foo")
-
-			createdGroup, err := CreateAuthGroup(ctx, group)
-			So(err, ShouldBeNil)
-			So(createdGroup.ID, ShouldEqual, group.ID)
-			So(createdGroup.Description, ShouldEqual, group.Description)
-			So(createdGroup.Owners, ShouldEqual, group.Owners)
-			So(createdGroup.Members, ShouldResemble, group.Members)
-			So(createdGroup.Globs, ShouldResemble, group.Globs)
-			So(createdGroup.Nested, ShouldResemble, group.Nested)
-			So(createdGroup.CreatedBy, ShouldEqual, "user:someone@example.com")
-			So(createdGroup.CreatedTS.Unix(), ShouldEqual, testCreatedTS.Unix())
-			So(createdGroup.ModifiedBy, ShouldEqual, "user:someone@example.com")
-			So(createdGroup.ModifiedTS.Unix(), ShouldEqual, testCreatedTS.Unix())
-			So(createdGroup.AuthDBRev, ShouldEqual, 1)
-			So(createdGroup.AuthDBPrevRev, ShouldEqual, 0)
-
-			fetchedGroup, err := GetAuthGroup(ctx, "foo")
-			So(err, ShouldBeNil)
-			So(fetchedGroup.ID, ShouldEqual, group.ID)
-			So(fetchedGroup.Description, ShouldEqual, group.Description)
-			So(fetchedGroup.Owners, ShouldEqual, group.Owners)
-			So(fetchedGroup.Members, ShouldResemble, group.Members)
-			So(fetchedGroup.Globs, ShouldResemble, group.Globs)
-			So(fetchedGroup.Nested, ShouldResemble, group.Nested)
-			So(fetchedGroup.CreatedBy, ShouldEqual, "user:someone@example.com")
-			So(fetchedGroup.CreatedTS.Unix(), ShouldEqual, testCreatedTS.Unix())
-			So(fetchedGroup.ModifiedBy, ShouldEqual, "user:someone@example.com")
-			So(fetchedGroup.ModifiedTS.Unix(), ShouldEqual, testCreatedTS.Unix())
-			So(fetchedGroup.AuthDBRev, ShouldEqual, 1)
-			So(fetchedGroup.AuthDBPrevRev, ShouldEqual, 0)
-		})
-
-		Convey("updates AuthDB revision only on successful write", func() {
-			// Create a group.
-			{
-				group1 := emptyAuthGroup(ctx, "foo")
-
-				createdGroup1, err := CreateAuthGroup(ctx, group1)
-				So(err, ShouldBeNil)
-				So(createdGroup1.AuthDBRev, ShouldEqual, 1)
-				So(createdGroup1.AuthDBPrevRev, ShouldEqual, 0)
-
-				state1, err := GetReplicationState(ctx)
-				So(err, ShouldBeNil)
-				So(state1.AuthDBRev, ShouldEqual, 1)
-				tasks := taskScheduler.Tasks()
-				So(tasks, ShouldHaveLength, 2)
-				processChangeTask := tasks[0]
-				So(processChangeTask.Class, ShouldEqual, "process-change-task")
-				So(processChangeTask.Payload, ShouldResembleProto, &taskspb.ProcessChangeTask{AuthDbRev: 1})
-				replicationTask := tasks[1]
-				So(replicationTask.Class, ShouldEqual, "replication-task")
-				So(replicationTask.Payload, ShouldResembleProto, &taskspb.ReplicationTask{AuthDbRev: 1})
-			}
-
-			// Create a second group.
-			{
-				group2 := emptyAuthGroup(ctx, "foo2")
-
-				createdGroup2, err := CreateAuthGroup(ctx, group2)
-				So(err, ShouldBeNil)
-				So(createdGroup2.AuthDBRev, ShouldEqual, 2)
-				So(createdGroup2.AuthDBPrevRev, ShouldEqual, 0)
-
-				state2, err := GetReplicationState(ctx)
-				So(err, ShouldBeNil)
-				So(state2.AuthDBRev, ShouldEqual, 2)
-				tasks := taskScheduler.Tasks()
-				So(tasks, ShouldHaveLength, 4)
-			}
-
-			// Try to create another group the same as the second, which should fail.
-			{
-				_, err := CreateAuthGroup(ctx, emptyAuthGroup(ctx, "foo2"))
-				So(err, ShouldBeError)
-
-				state3, err := GetReplicationState(ctx)
-				So(err, ShouldBeNil)
-				So(state3.AuthDBRev, ShouldEqual, 2)
-				tasks := taskScheduler.Tasks()
-				So(tasks, ShouldHaveLength, 4)
-			}
-		})
-
-		Convey("creates historical group entities", func() {
-			// Create a group.
-			{
-				group := emptyAuthGroup(ctx, "foo")
-
-				_, err := CreateAuthGroup(ctx, group)
-				So(err, ShouldBeNil)
-
-				entities, err := getAllDatastoreEntities(ctx, "AuthGroupHistory", HistoricalRevisionKey(ctx, 1))
-				So(err, ShouldBeNil)
-				So(entities, ShouldHaveLength, 1)
-				historicalEntity := entities[0]
-				So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthGroupHistory,\"foo\"")
-				So(getStringProp(historicalEntity, "description"), ShouldEqual, group.Description)
-				So(getStringProp(historicalEntity, "owners"), ShouldEqual, group.Owners)
-				So(getStringSliceProp(historicalEntity, "members"), ShouldResemble, group.Members)
-				So(getStringSliceProp(historicalEntity, "globs"), ShouldResemble, group.Globs)
-				So(getStringSliceProp(historicalEntity, "nested"), ShouldResemble, group.Nested)
-				So(getStringProp(historicalEntity, "created_by"), ShouldEqual, "user:someone@example.com")
-				So(getTimeProp(historicalEntity, "created_ts").Unix(), ShouldEqual, testCreatedTS.Unix())
-				So(getStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
-				So(getTimeProp(historicalEntity, "modified_ts").Unix(), ShouldEqual, testCreatedTS.Unix())
-				So(getInt64Prop(historicalEntity, "auth_db_rev"), ShouldEqual, 1)
-				So(getProp(historicalEntity, "auth_db_prev_rev"), ShouldBeNil)
-				So(getBoolProp(historicalEntity, "auth_db_deleted"), ShouldBeFalse)
-				So(getStringProp(historicalEntity, "auth_db_change_comment"), ShouldEqual, "Go pRPC API")
-				So(getStringProp(historicalEntity, "auth_db_app_version"), ShouldEqual, "test-version")
-
-				// Check no properties are indexed.
-				for k := range historicalEntity {
-					So(isPropIndexed(historicalEntity, k), ShouldBeFalse)
-				}
-			}
-
-			// Create a second group.
-			{
-				group := emptyAuthGroup(ctx, "foo2")
-
-				_, err := CreateAuthGroup(ctx, group)
-				So(err, ShouldBeNil)
-
-				entities, err := getAllDatastoreEntities(ctx, "AuthGroupHistory", HistoricalRevisionKey(ctx, 2))
-				So(err, ShouldBeNil)
-				So(entities, ShouldHaveLength, 1)
-				historicalEntity := entities[0]
-				So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,2/AuthGroupHistory,\"foo2\"")
-				So(getStringProp(historicalEntity, "description"), ShouldEqual, group.Description)
-				So(getStringProp(historicalEntity, "owners"), ShouldEqual, group.Owners)
-				So(getStringSliceProp(historicalEntity, "members"), ShouldResemble, group.Members)
-				So(getStringSliceProp(historicalEntity, "globs"), ShouldResemble, group.Globs)
-				So(getStringSliceProp(historicalEntity, "nested"), ShouldResemble, group.Nested)
-				So(getStringProp(historicalEntity, "created_by"), ShouldEqual, "user:someone@example.com")
-				So(getTimeProp(historicalEntity, "created_ts").Unix(), ShouldEqual, testCreatedTS.Unix())
-				So(getStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
-				So(getTimeProp(historicalEntity, "modified_ts").Unix(), ShouldEqual, testCreatedTS.Unix())
-				So(getInt64Prop(historicalEntity, "auth_db_rev"), ShouldEqual, 2)
-				So(getProp(historicalEntity, "auth_db_prev_rev"), ShouldBeNil)
-				So(getBoolProp(historicalEntity, "auth_db_deleted"), ShouldBeFalse)
-				So(getStringProp(historicalEntity, "auth_db_change_comment"), ShouldEqual, "Go pRPC API")
-				So(getStringProp(historicalEntity, "auth_db_app_version"), ShouldEqual, "test-version")
-
-				// Check no properties are indexed.
-				for k := range historicalEntity {
-					So(isPropIndexed(historicalEntity, k), ShouldBeFalse)
-				}
-			}
-		})
-	})
-}
-
-func TestUpdateAuthGroup(t *testing.T) {
-	t.Parallel()
-
-	Convey("UpdateAuthGroup", t, func() {
-		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
-			Identity:       "user:someone@example.com",
-			IdentityGroups: []string{"owners-foo"},
-		})
-		ctx = clock.Set(ctx, testclock.New(testCreatedTS))
-		ctx = info.SetImageVersion(ctx, "test-version")
-		ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
-
-		// A test group to be put in Datastore for updating.
-		group := emptyAuthGroup(ctx, "foo")
-		group.Owners = "owners-foo"
-
-		// Etag to use for the group, derived from the last-modified time.
-		etag := `W/"MjAyMS0wOC0xNlQxMjoyMDowMFo="`
-
-		// Set current auth DB revision to 10.
-		So(datastore.Put(ctx, testAuthReplicationState(ctx, 10)), ShouldBeNil)
-
-		Convey("can't update external group", func() {
-			group.ID = "mdb/foo"
-			So(datastore.Put(ctx, group), ShouldBeNil)
-			_, err := UpdateAuthGroup(ctx, group, nil, etag)
-			So(err, ShouldErrLike, "cannot update external group")
-		})
-
-		Convey("can't update if not an owner", func() {
-			ctx := auth.WithState(ctx, &authtest.FakeState{
-				Identity: "user:someone@example.com",
-			})
-			So(datastore.Put(ctx, group), ShouldBeNil)
-			_, err := UpdateAuthGroup(ctx, group, nil, etag)
-			So(err, ShouldEqual, ErrPermissionDenied)
-		})
-
-		Convey("can update if admin", func() {
-			ctx := auth.WithState(ctx, &authtest.FakeState{
-				Identity:       "user:someone@example.com",
-				IdentityGroups: []string{AdminGroup},
-			})
-			So(datastore.Put(ctx, group), ShouldBeNil)
-			_, err := UpdateAuthGroup(ctx, group, nil, etag)
-			So(err, ShouldBeNil)
-		})
-
-		Convey("can't delete if etag doesn't match", func() {
-			So(datastore.Put(ctx, group), ShouldBeNil)
-			_, err := UpdateAuthGroup(ctx, group, nil, "bad-etag")
-			So(err, ShouldErrLike, ErrConcurrentModification)
-		})
-
-		Convey("group name that doesn't exist", func() {
-			group.ID = "non-existent-group"
-			_, err := UpdateAuthGroup(ctx, group, nil, etag)
-			So(err, ShouldEqual, datastore.ErrNoSuchEntity)
-		})
-
-		Convey("invalid member identities", func() {
-			So(datastore.Put(ctx, group), ShouldBeNil)
-
-			group.Members = []string{"no-prefix@google.com"}
-
-			_, err := UpdateAuthGroup(ctx, group, &fieldmaskpb.FieldMask{Paths: []string{"members"}}, etag)
-			So(err, ShouldUnwrapTo, ErrInvalidIdentity)
-			So(err, ShouldErrLike, "bad identity string \"no-prefix@google.com\"")
-		})
-
-		Convey("project member identities", func() {
-			So(datastore.Put(ctx, group), ShouldBeNil)
-
-			group.Members = []string{"project:abc"}
-
-			_, err := UpdateAuthGroup(ctx, group, &fieldmaskpb.FieldMask{Paths: []string{"members"}}, etag)
-			So(err, ShouldUnwrapTo, ErrInvalidIdentity)
-			So(err, ShouldErrLike, `"project:..." identities aren't allowed in groups`)
-		})
-
-		Convey("invalid identity globs", func() {
-			So(datastore.Put(ctx, group), ShouldBeNil)
-
-			group.Globs = []string{"*@no-prefix.com"}
-
-			_, err := UpdateAuthGroup(ctx, group, &fieldmaskpb.FieldMask{Paths: []string{"globs"}}, etag)
-			So(err, ShouldUnwrapTo, ErrInvalidIdentity)
-			So(err, ShouldErrLike, "bad identity glob string \"*@no-prefix.com\"")
-		})
-
-		Convey("project identity globs", func() {
-			So(datastore.Put(ctx, group), ShouldBeNil)
-
-			group.Globs = []string{"project:*"}
-
-			_, err := UpdateAuthGroup(ctx, group, &fieldmaskpb.FieldMask{Paths: []string{"globs"}}, etag)
-			So(err, ShouldUnwrapTo, ErrInvalidIdentity)
-			So(err, ShouldErrLike, `"project:..." globs aren't allowed in groups`)
-		})
-
-		Convey("all nested groups must exist", func() {
-			So(datastore.Put(ctx, group), ShouldBeNil)
-
-			group.Nested = []string{"baz", "qux"}
-
-			_, err := UpdateAuthGroup(ctx, group, &fieldmaskpb.FieldMask{Paths: []string{"nested"}}, etag)
-			So(err, ShouldUnwrapTo, ErrInvalidReference)
-			So(err, ShouldErrLike, "some referenced groups don't exist")
-		})
-
-		Convey("owner must exist", func() {
-			So(datastore.Put(ctx, group), ShouldBeNil)
-
-			group.Owners = "bar"
-
-			_, err := UpdateAuthGroup(ctx, group, &fieldmaskpb.FieldMask{Paths: []string{"owners"}}, etag)
-			So(err, ShouldErrLike, "bar")
-		})
-
-		Convey("with empty owners uses 'administrators' group", func() {
-			So(datastore.Put(ctx, testAuthGroup(ctx, AdminGroup)), ShouldBeNil)
-			So(datastore.Put(ctx, group), ShouldBeNil)
-
-			group.Owners = ""
-
-			updatedGroup, err := UpdateAuthGroup(ctx, group, &fieldmaskpb.FieldMask{Paths: []string{"owners"}}, etag)
-			So(err, ShouldBeNil)
-			So(updatedGroup.Owners, ShouldEqual, AdminGroup)
-		})
-
-		Convey("successfully writes to datastore", func() {
-			So(datastore.Put(ctx, group), ShouldBeNil)
-			So(datastore.Put(ctx, emptyAuthGroup(ctx, "new-owner-group")), ShouldBeNil)
-			So(datastore.Put(ctx, emptyAuthGroup(ctx, "new-nested-group")), ShouldBeNil)
-
-			group.Description = "updated description"
-			group.Owners = "new-owner-group"
-			group.Members = []string{"user:updated@example.com"}
-			group.Globs = []string{"user:*@updated.com"}
-			group.Nested = []string{"new-nested-group"}
-
-			updatedGroup, err := UpdateAuthGroup(ctx, group, nil, etag)
-			So(err, ShouldBeNil)
-			So(updatedGroup.ID, ShouldEqual, group.ID)
-			So(updatedGroup.Description, ShouldEqual, group.Description)
-			So(updatedGroup.Owners, ShouldEqual, group.Owners)
-			So(updatedGroup.Members, ShouldResemble, group.Members)
-			So(updatedGroup.Globs, ShouldResemble, group.Globs)
-			So(updatedGroup.Nested, ShouldResemble, group.Nested)
-			So(updatedGroup.CreatedBy, ShouldEqual, "user:test-creator@example.com")
-			So(updatedGroup.CreatedTS.Unix(), ShouldEqual, testCreatedTS.Unix())
-			So(updatedGroup.ModifiedBy, ShouldEqual, "user:someone@example.com")
-			So(updatedGroup.ModifiedTS.Unix(), ShouldEqual, testCreatedTS.Unix())
-			So(updatedGroup.AuthDBRev, ShouldEqual, 11)
-			So(updatedGroup.AuthDBPrevRev, ShouldEqual, 1)
-
-			fetchedGroup, err := GetAuthGroup(ctx, "foo")
-			So(err, ShouldBeNil)
-			So(fetchedGroup.ID, ShouldEqual, group.ID)
-			So(fetchedGroup.Description, ShouldEqual, group.Description)
-			So(fetchedGroup.Owners, ShouldEqual, group.Owners)
-			So(fetchedGroup.Members, ShouldResemble, group.Members)
-			So(fetchedGroup.Globs, ShouldResemble, group.Globs)
-			So(fetchedGroup.Nested, ShouldResemble, group.Nested)
-			So(fetchedGroup.CreatedBy, ShouldEqual, "user:test-creator@example.com")
-			So(fetchedGroup.CreatedTS.Unix(), ShouldEqual, testCreatedTS.Unix())
-			So(fetchedGroup.ModifiedBy, ShouldEqual, "user:someone@example.com")
-			So(fetchedGroup.ModifiedTS.Unix(), ShouldEqual, testCreatedTS.Unix())
-			So(fetchedGroup.AuthDBRev, ShouldEqual, 11)
-			So(fetchedGroup.AuthDBPrevRev, ShouldEqual, 1)
-		})
-
-		Convey("updates AuthDB revision only on successful write", func() {
-			So(datastore.Put(ctx, group), ShouldBeNil)
-			So(datastore.Put(ctx, emptyAuthGroup(ctx, "new-owner-group")), ShouldBeNil)
-			So(datastore.Put(ctx, emptyAuthGroup(ctx, "new-nested-group")), ShouldBeNil)
-
-			// Update a group, should succeed and bump AuthDB revision.
-			group.Description = "updated description"
-			group.Owners = "new-owner-group"
-			group.Members = []string{"user:updated@example.com"}
-			group.Globs = []string{"user:*@updated.com"}
-			group.Nested = []string{"new-nested-group"}
-
-			updatedGroup, err := UpdateAuthGroup(ctx, group, nil, etag)
-			So(err, ShouldBeNil)
-			So(updatedGroup.AuthDBRev, ShouldEqual, 11)
-			So(updatedGroup.AuthDBPrevRev, ShouldEqual, 1)
-
-			state, err := GetReplicationState(ctx)
-			So(err, ShouldBeNil)
-			So(state.AuthDBRev, ShouldEqual, 11)
-			tasks := taskScheduler.Tasks()
-			So(tasks, ShouldHaveLength, 2)
-			processChangeTask := tasks[0]
-			So(processChangeTask.Class, ShouldEqual, "process-change-task")
-			So(processChangeTask.Payload, ShouldResembleProto, &taskspb.ProcessChangeTask{AuthDbRev: 11})
-			replicationTask := tasks[1]
-			So(replicationTask.Class, ShouldEqual, "replication-task")
-			So(replicationTask.Payload, ShouldResembleProto, &taskspb.ReplicationTask{AuthDbRev: 11})
-
-			// Update a group, should fail (due to bad etag) and *not* bump AuthDB revision.
-			_, err = UpdateAuthGroup(ctx, group, nil, "bad-etag")
-			So(err, ShouldBeError)
-
-			state, err = GetReplicationState(ctx)
-			So(err, ShouldBeNil)
-			So(state.AuthDBRev, ShouldEqual, 11)
-			So(taskScheduler.Tasks(), ShouldHaveLength, 2)
-		})
-
-		Convey("creates historical group entities", func() {
-			So(datastore.Put(ctx, group), ShouldBeNil)
-			So(datastore.Put(ctx, emptyAuthGroup(ctx, "new-owner-group")), ShouldBeNil)
-			So(datastore.Put(ctx, emptyAuthGroup(ctx, "new-nested-group")), ShouldBeNil)
-
-			// Update a group, should succeed and bump AuthDB revision.
-			group.Description = "updated description"
-			group.Owners = "new-owner-group"
-			group.Members = []string{"user:updated@example.com"}
-			group.Globs = []string{"user:*@updated.com"}
-			group.Nested = []string{"new-nested-group"}
-
-			_, err := UpdateAuthGroup(ctx, group, nil, etag)
-			So(err, ShouldBeNil)
-
-			entities, err := getAllDatastoreEntities(ctx, "AuthGroupHistory", HistoricalRevisionKey(ctx, 11))
-			So(err, ShouldBeNil)
-			So(entities, ShouldHaveLength, 1)
-			historicalEntity := entities[0]
-			So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,11/AuthGroupHistory,\"foo\"")
-			So(getStringProp(historicalEntity, "description"), ShouldEqual, group.Description)
-			So(getStringProp(historicalEntity, "owners"), ShouldEqual, group.Owners)
-			So(getStringSliceProp(historicalEntity, "members"), ShouldResemble, group.Members)
-			So(getStringSliceProp(historicalEntity, "globs"), ShouldResemble, group.Globs)
-			So(getStringSliceProp(historicalEntity, "nested"), ShouldResemble, group.Nested)
-			So(getStringProp(historicalEntity, "created_by"), ShouldEqual, "user:test-creator@example.com")
-			So(getTimeProp(historicalEntity, "created_ts").Unix(), ShouldEqual, testCreatedTS.Unix())
-			So(getStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
-			So(getTimeProp(historicalEntity, "modified_ts").Unix(), ShouldEqual, testCreatedTS.Unix())
-			So(getInt64Prop(historicalEntity, "auth_db_rev"), ShouldEqual, 11)
-			So(getProp(historicalEntity, "auth_db_prev_rev"), ShouldEqual, 1)
-			So(getBoolProp(historicalEntity, "auth_db_deleted"), ShouldBeFalse)
-			So(getStringProp(historicalEntity, "auth_db_change_comment"), ShouldEqual, "Go pRPC API")
-			So(getStringProp(historicalEntity, "auth_db_app_version"), ShouldEqual, "test-version")
-
-			// Check no properties are indexed.
-			for k := range historicalEntity {
-				So(isPropIndexed(historicalEntity, k), ShouldBeFalse)
-			}
-		})
-
-		Convey("cyclic dependencies", func() {
-			// Use admin creds for simplicity.
-			ctx := auth.WithState(ctx, &authtest.FakeState{
-				Identity:       "user:someone@example.com",
-				IdentityGroups: []string{AdminGroup},
-			})
-
-			// Initial state is a tree with 4 groups like this:
-			//
-			//      A
-			//     / \
-			//    B1 B2
-			//   /
-			//  C
-			//
-			a := emptyAuthGroup(ctx, "A")
-			a.Nested = []string{"B1", "B2"}
-			b1 := emptyAuthGroup(ctx, "B1")
-			b1.Nested = []string{"C"}
-			b2 := emptyAuthGroup(ctx, "B2")
-			c := emptyAuthGroup(ctx, "C")
-			So(datastore.Put(ctx, []*AuthGroup{a, b1, b2, c}), ShouldBeNil)
-
-			Convey("self-reference", func() {
-				//   A
-				//  /
-				// A
-				a.Nested = []string{"A"}
-
-				_, err := UpdateAuthGroup(ctx, a, &fieldmaskpb.FieldMask{Paths: []string{"nested"}}, "")
-				So(err, ShouldErrLike, "groups can not have cyclic dependencies: A -> A.")
-			})
-
-			Convey("cycle of length 2", func() {
-				//   A
-				//  /
-				// B2
-				//  \
-				//   A
-				b2.Nested = []string{"A"}
-
-				_, err := UpdateAuthGroup(ctx, b2, &fieldmaskpb.FieldMask{Paths: []string{"nested"}}, "")
-				So(err, ShouldErrLike, "groups can not have cyclic dependencies: B2 -> A -> B2.")
-			})
-
-			Convey("cycle of length 3", func() {
-				//   A
-				//  /
-				// B1
-				//  \
-				//   C
-				//  /
-				// A
-				c.Nested = []string{"A"}
-
-				_, err := UpdateAuthGroup(ctx, c, &fieldmaskpb.FieldMask{Paths: []string{"nested"}}, "")
-				So(err, ShouldErrLike, "groups can not have cyclic dependencies: C -> A -> B1 -> C.")
-			})
-
-			Convey("cycle not at root", func() {
-				//   B1
-				//  /
-				// C
-				//  \
-				//   B1
-				c.Nested = []string{"B1"}
-
-				_, err := UpdateAuthGroup(ctx, c, &fieldmaskpb.FieldMask{Paths: []string{"nested"}}, "")
-				So(err, ShouldErrLike, "groups can not have cyclic dependencies: C -> B1 -> C.")
-			})
-
-			Convey("diamond shape", func() {
-				//      A
-				//     / \
-				//    B1 B2
-				//     \ /
-				//      C
-				b2.Nested = []string{"C"}
-
-				_, err := UpdateAuthGroup(ctx, b2, &fieldmaskpb.FieldMask{Paths: []string{"nested"}}, "")
-				So(err, ShouldBeNil)
-			})
-		})
-	})
-}
-
-func TestDeleteAuthGroup(t *testing.T) {
-	t.Parallel()
-
-	Convey("DeleteAuthGroup", t, func() {
-		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
-			Identity:       "user:someone@example.com",
-			IdentityGroups: []string{AdminGroup},
-		})
-		ctx = clock.Set(ctx, testclock.New(testCreatedTS))
-		ctx = info.SetImageVersion(ctx, "test-version")
-		ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
-
-		// A test group to be put in Datastore for deletion.
-		group := testAuthGroup(ctx, "foo")
-		group.Owners = "foo"
-		group.AuthDBRev = 0
-		group.AuthDBPrevRev = 0
-
-		// Etag to use for the group, derived from the last-modified time.
-		etag := `W/"MjAyMS0wOC0xNlQxMjoyMDowMFo="`
-
-		Convey("can't delete the admin group", func() {
-			err := DeleteAuthGroup(ctx, AdminGroup, "")
-			So(err, ShouldEqual, ErrPermissionDenied)
-		})
-
-		Convey("can't delete external group", func() {
-			group.ID = "mdb/foo"
-			So(datastore.Put(ctx, group), ShouldBeNil)
-			err := DeleteAuthGroup(ctx, group.ID, "")
-			So(err, ShouldErrLike, "cannot delete external group")
-		})
-
-		Convey("can't delete if not an owner or admin", func() {
-			ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
-				Identity: "user:someone@example.com",
-			})
-			So(datastore.Put(ctx, group), ShouldBeNil)
-			err := DeleteAuthGroup(ctx, group.ID, "")
-			So(err, ShouldEqual, ErrPermissionDenied)
-		})
-
-		Convey("can't delete if etag doesn't match", func() {
-			So(datastore.Put(ctx, group), ShouldBeNil)
-			err := DeleteAuthGroup(ctx, group.ID, "bad-etag")
-			So(err, ShouldErrLike, ErrConcurrentModification)
-		})
-
-		Convey("group name that doesn't exist", func() {
-			err := DeleteAuthGroup(ctx, "non-existent-group", "")
-			So(err, ShouldEqual, datastore.ErrNoSuchEntity)
-		})
-
-		Convey("can't delete if group owns another group", func() {
-			So(datastore.Put(ctx, group), ShouldBeNil)
-
-			ownedGroup := testAuthGroup(ctx, "owned")
-			ownedGroup.Owners = group.ID
-			So(datastore.Put(ctx, ownedGroup), ShouldBeNil)
-
-			err := DeleteAuthGroup(ctx, group.ID, "")
-			So(err, ShouldErrLike, ErrReferencedEntity)
-			So(err, ShouldErrLike, "this group is referenced by other groups: [owned]")
-		})
-
-		Convey("can't delete if group is nested by group", func() {
-			So(datastore.Put(ctx, group), ShouldBeNil)
-
-			nestingGroup := testAuthGroup(ctx, "nester")
-			nestingGroup.Nested = []string{group.ID}
-			So(datastore.Put(ctx, nestingGroup), ShouldBeNil)
-
-			err := DeleteAuthGroup(ctx, group.ID, "")
-			So(err, ShouldErrLike, ErrReferencedEntity)
-			So(err, ShouldErrLike, "this group is referenced by other groups: [nester]")
-		})
-
-		Convey("successfully deletes from datastore and updates AuthDB", func() {
-			So(datastore.Put(ctx, group), ShouldBeNil)
-			err := DeleteAuthGroup(ctx, group.ID, etag)
-			So(err, ShouldBeNil)
-
-			state1, err := GetReplicationState(ctx)
-			So(err, ShouldBeNil)
-			So(state1.AuthDBRev, ShouldEqual, 1)
-			tasks := taskScheduler.Tasks()
-			So(tasks, ShouldHaveLength, 2)
-			processChangeTask := tasks[0]
-			So(processChangeTask.Class, ShouldEqual, "process-change-task")
-			So(processChangeTask.Payload, ShouldResembleProto, &taskspb.ProcessChangeTask{AuthDbRev: 1})
-			replicationTask := tasks[1]
-			So(replicationTask.Class, ShouldEqual, "replication-task")
-			So(replicationTask.Payload, ShouldResembleProto, &taskspb.ReplicationTask{AuthDbRev: 1})
-		})
-
-		Convey("creates historical group entities", func() {
-			So(datastore.Put(ctx, group), ShouldBeNil)
-			err := DeleteAuthGroup(ctx, group.ID, "")
-			So(err, ShouldBeNil)
-
-			entities, err := getAllDatastoreEntities(ctx, "AuthGroupHistory", HistoricalRevisionKey(ctx, 1))
-			So(err, ShouldBeNil)
-			So(entities, ShouldHaveLength, 1)
-			historicalEntity := entities[0]
-			So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthGroupHistory,\"foo\"")
-			So(getStringProp(historicalEntity, "description"), ShouldEqual, group.Description)
-			So(getStringProp(historicalEntity, "owners"), ShouldEqual, group.Owners)
-			So(getStringSliceProp(historicalEntity, "members"), ShouldResemble, group.Members)
-			So(getStringSliceProp(historicalEntity, "globs"), ShouldResemble, group.Globs)
-			So(getStringSliceProp(historicalEntity, "nested"), ShouldResemble, group.Nested)
-			So(getStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
-			So(getTimeProp(historicalEntity, "modified_ts").Unix(), ShouldEqual, testCreatedTS.Unix())
-			So(getInt64Prop(historicalEntity, "auth_db_rev"), ShouldEqual, 1)
-			So(getProp(historicalEntity, "auth_db_prev_rev"), ShouldBeNil)
-			So(getBoolProp(historicalEntity, "auth_db_deleted"), ShouldBeTrue)
-			So(getStringProp(historicalEntity, "auth_db_change_comment"), ShouldEqual, "Go pRPC API")
-			So(getStringProp(historicalEntity, "auth_db_app_version"), ShouldEqual, "test-version")
-
-			// Check no properties are indexed.
-			for k := range historicalEntity {
-				So(isPropIndexed(historicalEntity, k), ShouldBeFalse)
-			}
-		})
-	})
-}
-
-func TestGetAuthIPAllowlist(t *testing.T) {
+func TestingGetAuthIPAllowlist(t *testing.T) {
 	t.Parallel()
 
 	Convey("Testing GetAuthIPAllowlist", t, func() {
 		ctx := memory.Use(context.Background())
 
-		authIPAllowlist := testIPAllowlist(ctx, "test-auth-ip-allowlist-1", []string{
+		authIPAllowlist := ts.TestIPAllowlist(ctx, "test-auth-ip-allowlist-1", []string{
 			"123.456.789.101/24",
 			"123.456.789.112/24",
 		})
@@ -1104,7 +80,7 @@ func TestGetAuthIPAllowlist(t *testing.T) {
 	})
 }
 
-func TestGetAllAuthIPAllowlists(t *testing.T) {
+func TestingGetAllAuthIPAllowlists(t *testing.T) {
 	t.Parallel()
 
 	Convey("Testing GetAllAuthIPAllowlists", t, func() {
@@ -1112,9 +88,9 @@ func TestGetAllAuthIPAllowlists(t *testing.T) {
 
 		// Out of order alphabetically by ID.
 		So(datastore.Put(ctx,
-			testIPAllowlist(ctx, "test-allowlist-3", nil),
-			testIPAllowlist(ctx, "test-allowlist-1", nil),
-			testIPAllowlist(ctx, "test-allowlist-2", nil),
+			ts.TestIPAllowlist(ctx, "test-allowlist-3", nil),
+			ts.TestIPAllowlist(ctx, "test-allowlist-1", nil),
+			ts.TestIPAllowlist(ctx, "test-allowlist-2", nil),
 		), ShouldBeNil)
 
 		actualAuthIPAllowlists, err := GetAllAuthIPAllowlists(ctx)
@@ -1122,14 +98,14 @@ func TestGetAllAuthIPAllowlists(t *testing.T) {
 
 		// Returned in alphabetical order.
 		So(actualAuthIPAllowlists, ShouldResemble, []*AuthIPAllowlist{
-			testIPAllowlist(ctx, "test-allowlist-1", nil),
-			testIPAllowlist(ctx, "test-allowlist-2", nil),
-			testIPAllowlist(ctx, "test-allowlist-3", nil),
+			ts.TestIPAllowlist(ctx, "test-allowlist-1", nil),
+			ts.TestIPAllowlist(ctx, "test-allowlist-2", nil),
+			ts.TestIPAllowlist(ctx, "test-allowlist-3", nil),
 		})
 	})
 }
 
-func TestUpdateAllowlistEntities(t *testing.T) {
+func TestingUpdateAllowlistEntities(t *testing.T) {
 	t.Parallel()
 
 	Convey("Testing UpdateAllowlistEntities", t, func() {
@@ -1137,13 +113,13 @@ func TestUpdateAllowlistEntities(t *testing.T) {
 			Identity:       "user:someone@example.com",
 			IdentityGroups: []string{AdminGroup},
 		})
-		ctx = clock.Set(ctx, testclock.New(testCreatedTS))
+		ctx = clock.Set(ctx, testclock.New(ts.TestCreatedTS))
 		ctx = info.SetImageVersion(ctx, "test-version")
 		ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
 
 		So(datastore.Put(ctx,
-			testIPAllowlist(ctx, "test-allowlist-1", nil),
-			testIPAllowlist(ctx, "test-allowlist-2", []string{"0.0.0.0/24", "127.0.0.1/20"}),
+			ts.TestIPAllowlist(ctx, "test-allowlist-1", nil),
+			ts.TestIPAllowlist(ctx, "test-allowlist-2", []string{"0.0.0.0/24", "127.0.0.1/20"}),
 		), ShouldBeNil)
 
 		baseSubnetMap := map[string][]string{
@@ -1153,7 +129,7 @@ func TestUpdateAllowlistEntities(t *testing.T) {
 		baseAllowlistSlice := []*AuthIPAllowlist{
 			{
 				AuthVersionedEntityMixin: AuthVersionedEntityMixin{
-					ModifiedTS:    testCreatedTS,
+					ModifiedTS:    ts.TestCreatedTS,
 					ModifiedBy:    "user:someone@example.com",
 					AuthDBRev:     1,
 					AuthDBPrevRev: 1337,
@@ -1163,12 +139,12 @@ func TestUpdateAllowlistEntities(t *testing.T) {
 				Parent:      RootKey(ctx),
 				Subnets:     []string{"127.0.0.1/10", "127.0.0.1/20"},
 				Description: fmt.Sprintf("This is a test AuthIPAllowlist %q.", "test-allowlist-1"),
-				CreatedTS:   testCreatedTS,
+				CreatedTS:   ts.TestCreatedTS,
 				CreatedBy:   "user:test-creator@example.com",
 			},
 			{
 				AuthVersionedEntityMixin: AuthVersionedEntityMixin{
-					ModifiedTS:    testCreatedTS,
+					ModifiedTS:    ts.TestCreatedTS,
 					ModifiedBy:    "user:someone@example.com",
 					AuthDBRev:     1,
 					AuthDBPrevRev: 1337,
@@ -1178,14 +154,14 @@ func TestUpdateAllowlistEntities(t *testing.T) {
 				Parent:      RootKey(ctx),
 				Subnets:     []string{"0.0.0.0/24", "127.0.0.1/20"},
 				Description: fmt.Sprintf("This is a test AuthIPAllowlist %q.", "test-allowlist-2"),
-				CreatedTS:   testCreatedTS,
+				CreatedTS:   ts.TestCreatedTS,
 				CreatedBy:   "user:test-creator@example.com",
 			},
 		}
 
 		allowlistToCreate := &AuthIPAllowlist{
 			AuthVersionedEntityMixin: AuthVersionedEntityMixin{
-				ModifiedTS:    testCreatedTS,
+				ModifiedTS:    ts.TestCreatedTS,
 				ModifiedBy:    "user:someone@example.com",
 				AuthDBRev:     1,
 				AuthDBPrevRev: 0,
@@ -1195,7 +171,7 @@ func TestUpdateAllowlistEntities(t *testing.T) {
 			Parent:      RootKey(ctx),
 			Subnets:     []string{"123.4.5.6"},
 			Description: "Imported from ip_allowlist.cfg",
-			CreatedTS:   testCreatedTS,
+			CreatedTS:   ts.TestCreatedTS,
 			CreatedBy:   "user:someone@example.com",
 		}
 
@@ -1250,52 +226,52 @@ func TestUpdateAllowlistEntities(t *testing.T) {
 			So(replicationTask.Class, ShouldEqual, "replication-task")
 			So(replicationTask.Payload, ShouldResembleProto, &taskspb.ReplicationTask{AuthDbRev: 1})
 
-			entities, err := getAllDatastoreEntities(ctx, "AuthIPWhitelistHistory", HistoricalRevisionKey(ctx, 1))
+			entities, err := ts.GetAllDatastoreEntities(ctx, "AuthIPWhitelistHistory", HistoricalRevisionKey(ctx, 1))
 			So(err, ShouldBeNil)
 			So(entities, ShouldHaveLength, 3)
 			historicalEntity := entities[0]
-			So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthIPWhitelistHistory,\"test-allowlist-1\"")
-			So(getStringProp(historicalEntity, "description"), ShouldEqual, baseAllowlistSlice[0].Description)
-			So(getStringSliceProp(historicalEntity, "subnets"), ShouldResemble, allowlist0Copy.Subnets)
-			So(getStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
-			So(getTimeProp(historicalEntity, "modified_ts").Unix(), ShouldEqual, testCreatedTS.Unix())
-			So(getInt64Prop(historicalEntity, "auth_db_rev"), ShouldEqual, 1)
-			So(getInt64Prop(historicalEntity, "auth_db_prev_rev"), ShouldEqual, 1337)
-			So(getStringProp(historicalEntity, "auth_db_change_comment"), ShouldEqual, "Go pRPC API")
-			So(getStringProp(historicalEntity, "auth_db_app_version"), ShouldEqual, "test-version")
+			So(ts.GetDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthIPWhitelistHistory,\"test-allowlist-1\"")
+			So(ts.GetStringProp(historicalEntity, "description"), ShouldEqual, baseAllowlistSlice[0].Description)
+			So(ts.GetStringSliceProp(historicalEntity, "subnets"), ShouldResemble, allowlist0Copy.Subnets)
+			So(ts.GetStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
+			So(ts.GetTimeProp(historicalEntity, "modified_ts").Unix(), ShouldEqual, ts.TestCreatedTS.Unix())
+			So(ts.GetInt64Prop(historicalEntity, "auth_db_rev"), ShouldEqual, 1)
+			So(ts.GetInt64Prop(historicalEntity, "auth_db_prev_rev"), ShouldEqual, 1337)
+			So(ts.GetStringProp(historicalEntity, "auth_db_change_comment"), ShouldEqual, "Go pRPC API")
+			So(ts.GetStringProp(historicalEntity, "auth_db_app_version"), ShouldEqual, "test-version")
 
 			historicalEntity = entities[1]
-			So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthIPWhitelistHistory,\"test-allowlist-2\"")
-			So(getStringProp(historicalEntity, "description"), ShouldEqual, baseAllowlistSlice[1].Description)
-			So(getStringSliceProp(historicalEntity, "subnets"), ShouldResemble, baseAllowlistSlice[1].Subnets)
-			So(getStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
-			So(getTimeProp(historicalEntity, "modified_ts").Unix(), ShouldEqual, testCreatedTS.Unix())
-			So(getInt64Prop(historicalEntity, "auth_db_rev"), ShouldEqual, 1)
-			So(getInt64Prop(historicalEntity, "auth_db_prev_rev"), ShouldEqual, 1337)
-			So(getStringProp(historicalEntity, "auth_db_change_comment"), ShouldEqual, "Go pRPC API")
-			So(getStringProp(historicalEntity, "auth_db_app_version"), ShouldEqual, "test-version")
-			So(getBoolProp(historicalEntity, "auth_db_deleted"), ShouldBeTrue)
+			So(ts.GetDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthIPWhitelistHistory,\"test-allowlist-2\"")
+			So(ts.GetStringProp(historicalEntity, "description"), ShouldEqual, baseAllowlistSlice[1].Description)
+			So(ts.GetStringSliceProp(historicalEntity, "subnets"), ShouldResemble, baseAllowlistSlice[1].Subnets)
+			So(ts.GetStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
+			So(ts.GetTimeProp(historicalEntity, "modified_ts").Unix(), ShouldEqual, ts.TestCreatedTS.Unix())
+			So(ts.GetInt64Prop(historicalEntity, "auth_db_rev"), ShouldEqual, 1)
+			So(ts.GetInt64Prop(historicalEntity, "auth_db_prev_rev"), ShouldEqual, 1337)
+			So(ts.GetStringProp(historicalEntity, "auth_db_change_comment"), ShouldEqual, "Go pRPC API")
+			So(ts.GetStringProp(historicalEntity, "auth_db_app_version"), ShouldEqual, "test-version")
+			So(ts.GetBoolProp(historicalEntity, "auth_db_deleted"), ShouldBeTrue)
 
 			historicalEntity = entities[2]
-			So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthIPWhitelistHistory,\"test-allowlist-3\"")
-			So(getStringProp(historicalEntity, "description"), ShouldEqual, allowlistToCreate.Description)
-			So(getStringSliceProp(historicalEntity, "subnets"), ShouldResemble, allowlistToCreate.Subnets)
-			So(getStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
-			So(getTimeProp(historicalEntity, "modified_ts").Unix(), ShouldEqual, testCreatedTS.Unix())
-			So(getInt64Prop(historicalEntity, "auth_db_rev"), ShouldEqual, 1)
-			So(getProp(historicalEntity, "auth_db_prev_rev"), ShouldBeNil)
-			So(getStringProp(historicalEntity, "auth_db_change_comment"), ShouldEqual, "Go pRPC API")
-			So(getStringProp(historicalEntity, "auth_db_app_version"), ShouldEqual, "test-version")
+			So(ts.GetDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthIPWhitelistHistory,\"test-allowlist-3\"")
+			So(ts.GetStringProp(historicalEntity, "description"), ShouldEqual, allowlistToCreate.Description)
+			So(ts.GetStringSliceProp(historicalEntity, "subnets"), ShouldResemble, allowlistToCreate.Subnets)
+			So(ts.GetStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
+			So(ts.GetTimeProp(historicalEntity, "modified_ts").Unix(), ShouldEqual, ts.TestCreatedTS.Unix())
+			So(ts.GetInt64Prop(historicalEntity, "auth_db_rev"), ShouldEqual, 1)
+			So(ts.GetProp(historicalEntity, "auth_db_prev_rev"), ShouldBeNil)
+			So(ts.GetStringProp(historicalEntity, "auth_db_change_comment"), ShouldEqual, "Go pRPC API")
+			So(ts.GetStringProp(historicalEntity, "auth_db_app_version"), ShouldEqual, "test-version")
 
 			// Check no properties are indexed.
 			for k := range historicalEntity {
-				So(isPropIndexed(historicalEntity, k), ShouldBeFalse)
+				So(ts.IsPropIndexed(historicalEntity, k), ShouldBeFalse)
 			}
 		})
 	})
 }
 
-func TestAuthGlobalConfig(t *testing.T) {
+func TestingAuthGlobalConfig(t *testing.T) {
 	t.Parallel()
 
 	Convey("Testing GetAuthGlobalConfig", t, func() {
@@ -1304,7 +280,7 @@ func TestAuthGlobalConfig(t *testing.T) {
 		_, err := GetAuthGlobalConfig(ctx)
 		So(err, ShouldEqual, datastore.ErrNoSuchEntity)
 
-		cfg := testAuthGlobalConfig(ctx)
+		cfg := ts.TestAuthGlobalConfig(ctx)
 		err = datastore.Put(ctx, cfg)
 		So(err, ShouldBeNil)
 
@@ -1318,7 +294,7 @@ func TestAuthGlobalConfig(t *testing.T) {
 			Identity:       "user:someone@example.com",
 			IdentityGroups: []string{AdminGroup},
 		})
-		ctx = clock.Set(ctx, testclock.New(testCreatedTS))
+		ctx = clock.Set(ctx, testclock.New(ts.TestCreatedTS))
 		ctx = info.SetImageVersion(ctx, "test-version")
 		ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
 		oauthcfgpb := &configspb.OAuthConfig{
@@ -1330,7 +306,7 @@ func TestAuthGlobalConfig(t *testing.T) {
 			},
 			TokenServerUrl: "https://new-token-server-url.example.com",
 		}
-		seccfgpb := testSecurityConfig()
+		seccfgpb := TestSecurityConfig()
 
 		Convey("Creating new AuthGlobalConfig", func() {
 			So(UpdateAuthGlobalConfig(ctx, oauthcfgpb, seccfgpb, false), ShouldBeNil)
@@ -1338,7 +314,7 @@ func TestAuthGlobalConfig(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(updatedCfg, ShouldResemble, &AuthGlobalConfig{
 				AuthVersionedEntityMixin: AuthVersionedEntityMixin{
-					ModifiedTS:    testCreatedTS,
+					ModifiedTS:    ts.TestCreatedTS,
 					ModifiedBy:    "user:someone@example.com",
 					AuthDBRev:     1,
 					AuthDBPrevRev: 0,
@@ -1349,7 +325,7 @@ func TestAuthGlobalConfig(t *testing.T) {
 				OAuthAdditionalClientIDs: []string{"new-test-client-id-1", "new-test-client-id-2"},
 				OAuthClientSecret:        "new-test-client-secret",
 				TokenServerURL:           "https://new-token-server-url.example.com",
-				SecurityConfig:           testSecurityConfigBlob(),
+				SecurityConfig:           TestSecurityConfigBlob(),
 			})
 			state1, err := GetReplicationState(ctx)
 			So(err, ShouldBeNil)
@@ -1363,32 +339,32 @@ func TestAuthGlobalConfig(t *testing.T) {
 			So(replicationTask.Class, ShouldEqual, "replication-task")
 			So(replicationTask.Payload, ShouldResembleProto, &taskspb.ReplicationTask{AuthDbRev: 1})
 
-			entities, err := getAllDatastoreEntities(ctx, "AuthGlobalConfigHistory", HistoricalRevisionKey(ctx, 1))
+			entities, err := ts.GetAllDatastoreEntities(ctx, "AuthGlobalConfigHistory", HistoricalRevisionKey(ctx, 1))
 			So(err, ShouldBeNil)
 			So(entities, ShouldHaveLength, 1)
 			historicalEntity := entities[0]
-			So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthGlobalConfigHistory,\"root\"")
-			So(getStringProp(historicalEntity, "oauth_client_id"), ShouldEqual, "new-test-client-id")
-			So(getStringProp(historicalEntity, "oauth_client_secret"), ShouldEqual, "new-test-client-secret")
-			So(getStringProp(historicalEntity, "token_server_url"), ShouldEqual, "https://new-token-server-url.example.com")
-			So(getStringSliceProp(historicalEntity, "oauth_additional_client_ids"), ShouldResemble, []string{"new-test-client-id-1", "new-test-client-id-2"})
-			So(getStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
-			So(getTimeProp(historicalEntity, "modified_ts").Unix(), ShouldEqual, testCreatedTS.Unix())
-			So(getInt64Prop(historicalEntity, "auth_db_rev"), ShouldEqual, 1)
-			So(getProp(historicalEntity, "auth_db_prev_rev"), ShouldBeNil)
-			So(getStringProp(historicalEntity, "auth_db_change_comment"), ShouldEqual, "Go pRPC API")
-			So(getStringProp(historicalEntity, "auth_db_app_version"), ShouldEqual, "test-version")
-			So(getBoolProp(historicalEntity, "auth_db_deleted"), ShouldBeFalse)
+			So(ts.GetDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthGlobalConfigHistory,\"root\"")
+			So(ts.GetStringProp(historicalEntity, "oauth_client_id"), ShouldEqual, "new-test-client-id")
+			So(ts.GetStringProp(historicalEntity, "oauth_client_secret"), ShouldEqual, "new-test-client-secret")
+			So(ts.GetStringProp(historicalEntity, "token_server_url"), ShouldEqual, "https://new-token-server-url.example.com")
+			So(ts.GetStringSliceProp(historicalEntity, "oauth_additional_client_ids"), ShouldResemble, []string{"new-test-client-id-1", "new-test-client-id-2"})
+			So(ts.GetStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
+			So(ts.GetTimeProp(historicalEntity, "modified_ts").Unix(), ShouldEqual, ts.TestCreatedTS.Unix())
+			So(ts.GetInt64Prop(historicalEntity, "auth_db_rev"), ShouldEqual, 1)
+			So(ts.GetProp(historicalEntity, "auth_db_prev_rev"), ShouldBeNil)
+			So(ts.GetStringProp(historicalEntity, "auth_db_change_comment"), ShouldEqual, "Go pRPC API")
+			So(ts.GetStringProp(historicalEntity, "auth_db_app_version"), ShouldEqual, "test-version")
+			So(ts.GetBoolProp(historicalEntity, "auth_db_deleted"), ShouldBeFalse)
 		})
 
 		Convey("Updating AuthGlobalConfig", func() {
-			So(datastore.Put(ctx, testAuthGlobalConfig(ctx)), ShouldBeNil)
+			So(datastore.Put(ctx, ts.TestAuthGlobalConfig(ctx)), ShouldBeNil)
 			So(UpdateAuthGlobalConfig(ctx, oauthcfgpb, seccfgpb, false), ShouldBeNil)
 			updatedCfg, err := GetAuthGlobalConfig(ctx)
 			So(err, ShouldBeNil)
 			So(updatedCfg, ShouldResemble, &AuthGlobalConfig{
 				AuthVersionedEntityMixin: AuthVersionedEntityMixin{
-					ModifiedTS:    testCreatedTS,
+					ModifiedTS:    ts.TestCreatedTS,
 					ModifiedBy:    "user:someone@example.com",
 					AuthDBRev:     1,
 					AuthDBPrevRev: 1337,
@@ -1399,7 +375,7 @@ func TestAuthGlobalConfig(t *testing.T) {
 				OAuthAdditionalClientIDs: []string{"new-test-client-id-1", "new-test-client-id-2"},
 				OAuthClientSecret:        "new-test-client-secret",
 				TokenServerURL:           "https://new-token-server-url.example.com",
-				SecurityConfig:           testSecurityConfigBlob(),
+				SecurityConfig:           TestSecurityConfigBlob(),
 			})
 			state1, err := GetReplicationState(ctx)
 			So(err, ShouldBeNil)
@@ -1413,35 +389,35 @@ func TestAuthGlobalConfig(t *testing.T) {
 			So(replicationTask.Class, ShouldEqual, "replication-task")
 			So(replicationTask.Payload, ShouldResembleProto, &taskspb.ReplicationTask{AuthDbRev: 1})
 
-			entities, err := getAllDatastoreEntities(ctx, "AuthGlobalConfigHistory", HistoricalRevisionKey(ctx, 1))
+			entities, err := ts.GetAllDatastoreEntities(ctx, "AuthGlobalConfigHistory", HistoricalRevisionKey(ctx, 1))
 			So(err, ShouldBeNil)
 			So(entities, ShouldHaveLength, 1)
 			historicalEntity := entities[0]
-			So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthGlobalConfigHistory,\"root\"")
-			So(getStringProp(historicalEntity, "oauth_client_id"), ShouldEqual, "new-test-client-id")
-			So(getStringProp(historicalEntity, "oauth_client_secret"), ShouldEqual, "new-test-client-secret")
-			So(getStringProp(historicalEntity, "token_server_url"), ShouldEqual, "https://new-token-server-url.example.com")
-			So(getByteSliceProp(historicalEntity, "security_config"), ShouldResemble, testSecurityConfigBlob())
-			So(getStringSliceProp(historicalEntity, "oauth_additional_client_ids"), ShouldResemble, []string{"new-test-client-id-1", "new-test-client-id-2"})
-			So(getStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
-			So(getTimeProp(historicalEntity, "modified_ts").Unix(), ShouldEqual, testCreatedTS.Unix())
-			So(getInt64Prop(historicalEntity, "auth_db_rev"), ShouldEqual, 1)
-			So(getInt64Prop(historicalEntity, "auth_db_prev_rev"), ShouldEqual, 1337)
-			So(getStringProp(historicalEntity, "auth_db_change_comment"), ShouldEqual, "Go pRPC API")
-			So(getStringProp(historicalEntity, "auth_db_app_version"), ShouldEqual, "test-version")
-			So(getBoolProp(historicalEntity, "auth_db_deleted"), ShouldBeFalse)
+			So(ts.GetDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthGlobalConfigHistory,\"root\"")
+			So(ts.GetStringProp(historicalEntity, "oauth_client_id"), ShouldEqual, "new-test-client-id")
+			So(ts.GetStringProp(historicalEntity, "oauth_client_secret"), ShouldEqual, "new-test-client-secret")
+			So(ts.GetStringProp(historicalEntity, "token_server_url"), ShouldEqual, "https://new-token-server-url.example.com")
+			So(GetByteSliceProp(historicalEntity, "security_config"), ShouldResemble, TestSecurityConfigBlob())
+			So(ts.GetStringSliceProp(historicalEntity, "oauth_additional_client_ids"), ShouldResemble, []string{"new-test-client-id-1", "new-test-client-id-2"})
+			So(ts.GetStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
+			So(ts.GetTimeProp(historicalEntity, "modified_ts").Unix(), ShouldEqual, ts.TestCreatedTS.Unix())
+			So(ts.GetInt64Prop(historicalEntity, "auth_db_rev"), ShouldEqual, 1)
+			So(ts.GetInt64Prop(historicalEntity, "auth_db_prev_rev"), ShouldEqual, 1337)
+			So(ts.GetStringProp(historicalEntity, "auth_db_change_comment"), ShouldEqual, "Go pRPC API")
+			So(ts.GetStringProp(historicalEntity, "auth_db_app_version"), ShouldEqual, "test-version")
+			So(ts.GetBoolProp(historicalEntity, "auth_db_deleted"), ShouldBeFalse)
 		})
 	})
 }
 
-func TestAuthRealmsConfig(t *testing.T) {
+func TestingAuthRealmsConfig(t *testing.T) {
 	t.Parallel()
 
 	getCtx := func() (context.Context, *tqtesting.Scheduler) {
 		ctx := auth.WithState(memory.Use(context.Background()), &authtest.FakeState{
 			Identity: "user:someone@example.com",
 		})
-		ctx = clock.Set(ctx, testclock.New(testCreatedTS))
+		ctx = clock.Set(ctx, testclock.New(ts.TestCreatedTS))
 		ctx = info.SetImageVersion(ctx, "test-version")
 		return tq.TestingContext(txndefer.FilterRDS(ctx), nil)
 	}
@@ -1452,7 +428,7 @@ func TestAuthRealmsConfig(t *testing.T) {
 		_, err := GetAuthRealmsGlobals(ctx)
 		So(err, ShouldEqual, datastore.ErrNoSuchEntity)
 
-		realmGlobals := testAuthRealmsGlobals(ctx)
+		realmGlobals := TestAuthRealmsGlobals(ctx)
 		err = datastore.Put(ctx, realmGlobals)
 		So(err, ShouldBeNil)
 
@@ -1468,7 +444,7 @@ func TestAuthRealmsConfig(t *testing.T) {
 		_, err := GetAuthProjectRealms(ctx, testProject)
 		So(err, ShouldEqual, datastore.ErrNoSuchEntity)
 
-		projectRealms := testAuthProjectRealms(ctx, testProject)
+		projectRealms := TestAuthProjectRealms(ctx, testProject)
 		err = datastore.Put(ctx, projectRealms)
 		So(err, ShouldBeNil)
 
@@ -1484,7 +460,7 @@ func TestAuthRealmsConfig(t *testing.T) {
 		_, err := GetAuthProjectRealmsMeta(ctx, testProject)
 		So(err, ShouldEqual, datastore.ErrNoSuchEntity)
 
-		projectRealms := testAuthProjectRealms(ctx, testProject)
+		projectRealms := TestAuthProjectRealms(ctx, testProject)
 		projectRealmsMeta := makeAuthProjectRealmsMeta(ctx, testProject)
 
 		So(datastore.Put(ctx, projectRealms), ShouldBeNil)
@@ -1505,7 +481,7 @@ func TestAuthRealmsConfig(t *testing.T) {
 		projectRealms := make([]*AuthProjectRealms, len(testProjects))
 		projectRealmsMeta := make([]*AuthProjectRealmsMeta, len(testProjects))
 		for i, project := range testProjects {
-			projectRealms[i] = testAuthProjectRealms(ctx, project)
+			projectRealms[i] = TestAuthProjectRealms(ctx, project)
 			projectRealmsMeta[i] = makeAuthProjectRealmsMeta(ctx, project)
 		}
 
@@ -1563,7 +539,7 @@ func TestAuthRealmsConfig(t *testing.T) {
 				Internal: true,
 			})
 
-			authRealmGlobals := testAuthRealmsGlobals(ctx)
+			authRealmGlobals := TestAuthRealmsGlobals(ctx)
 			// this is a little incosistent with how exactly it'll be in datastore but
 			// sinc we can't get the exact format that the python version got, this is
 			// the closest we can get which is what it looks like after it's been unmarshalled
@@ -1606,7 +582,7 @@ func TestAuthRealmsConfig(t *testing.T) {
 	})
 }
 
-func TestGetAuthDBSnapshot(t *testing.T) {
+func TestingGetAuthDBSnapshot(t *testing.T) {
 	t.Parallel()
 	ctx := memory.Use(context.Background())
 
@@ -1614,7 +590,7 @@ func TestGetAuthDBSnapshot(t *testing.T) {
 		_, err := GetAuthDBSnapshot(ctx, 42, false)
 		So(err, ShouldEqual, datastore.ErrNoSuchEntity)
 
-		snapshot := testAuthDBSnapshot(ctx, 42)
+		snapshot := ts.TestAuthDBSnapshot(ctx, 42)
 
 		err = datastore.Put(ctx, snapshot)
 		So(err, ShouldBeNil)
@@ -1635,14 +611,14 @@ func TestGetAuthDBSnapshot(t *testing.T) {
 		_, err := GetAuthDBSnapshotLatest(ctx)
 		So(err, ShouldEqual, datastore.ErrNoSuchEntity)
 
-		snapshot := testAuthDBSnapshot(ctx, 42)
+		snapshot := ts.TestAuthDBSnapshot(ctx, 42)
 
 		authDBSnapshotLatest := &AuthDBSnapshotLatest{
 			Kind:         "AuthDBSnapshotLatest",
 			ID:           "latest",
 			AuthDBRev:    snapshot.ID,
 			AuthDBSha256: snapshot.AuthDBSha256,
-			ModifiedTS:   testModifiedTS,
+			ModifiedTS:   TestModifiedTS,
 		}
 		err = datastore.Put(ctx, authDBSnapshotLatest)
 
@@ -1676,7 +652,7 @@ func TestGetAuthDBSnapshot(t *testing.T) {
 	})
 
 	Convey("Testing GetAuthDBSnapshot with sharded DB", t, func() {
-		snapshot, expectedAuthDB, err := testAuthDBSnapshotSharded(ctx, 42, 3)
+		snapshot, expectedAuthDB, err := ts.TestAuthDBSnapshotSharded(ctx, 42, 3)
 		So(err, ShouldBeNil)
 		So(datastore.Put(ctx, snapshot), ShouldBeNil)
 
@@ -1690,7 +666,7 @@ func TestGetAuthDBSnapshot(t *testing.T) {
 	})
 }
 
-func TestProtoConversion(t *testing.T) {
+func TestingProtoConversion(t *testing.T) {
 	t.Parallel()
 
 	Convey("AuthGroup FromProto and ToProto round trip equivalence", t, func() {
@@ -1703,7 +679,7 @@ func TestProtoConversion(t *testing.T) {
 
 		So(AuthGroupFromProto(ctx, empty.ToProto(true)), ShouldResemble, empty)
 
-		g := testAuthGroup(ctx, "foo-group")
+		g := ts.TestAuthGroup(ctx, "foo-group")
 		// Ignore the versioned entity mixin since this doesn't survive the proto conversion round trip.
 		g.AuthVersionedEntityMixin = AuthVersionedEntityMixin{}
 
