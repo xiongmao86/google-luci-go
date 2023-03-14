@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ef42661_218dcc5e",
+        "filename": "buildbucket/cmd/bbagent/build_client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-03-14T21:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2b7cbf9_1b6442cc",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 1
+      },
+      "revId": "0fc68b4f7528494028fb301c314e2182c686f144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8eab40b_da34c492",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-14T20:20:13Z",
       "side": 1,
       "message": "checking `if bb.startBuildToken \u003d\u003d \"\"` as well ? like what it does in UpdateBuild.",
+      "range": {
+        "startLine": 123,
+        "startChar": 1,
+        "endLine": 123,
+        "endChar": 4
+      },
+      "revId": "0fc68b4f7528494028fb301c314e2182c686f144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d044a0a_dd934ef8",
+        "filename": "buildbucket/cmd/bbagent/build_client.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-03-14T21:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8eab40b_da34c492",
       "range": {
         "startLine": 123,
         "startChar": 1,
@@ -71,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1be77da_445c1ae7",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-03-14T21:09:10Z",
+      "side": 1,
+      "message": "That\u0027s unrelated to this change, so I\u0027d prefer to fix it separately.",
+      "parentUuid": "7f67b617_ea7bb81e",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 0
+      },
+      "revId": "0fc68b4f7528494028fb301c314e2182c686f144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cd68583_0669a052",
@@ -84,6 +156,30 @@
       "writtenOn": "2023-03-14T20:20:13Z",
       "side": 1,
       "message": "It seems like a potential bug by comparing L210-214.  In `parseHostBuildID`, it only starts build if `task-id` flag has value or task_id can retrieve from swarming context, while here it only check `task-id`. \nThis logic is abit confusing. How about let `parseHostBuildID` to return something like `hasBuildStarted`?",
+      "range": {
+        "startLine": 613,
+        "startChar": 0,
+        "endLine": 613,
+        "endChar": 19
+      },
+      "revId": "0fc68b4f7528494028fb301c314e2182c686f144",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "108201ae_c4c12ad7",
+        "filename": "buildbucket/cmd/bbagent/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 613,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-03-14T21:09:10Z",
+      "side": 1,
+      "message": "good catch! My intention was to update taskID in the case of `startBuildFirst` - since taskID here is a pointer.",
+      "parentUuid": "9cd68583_0669a052",
       "range": {
         "startLine": 613,
         "startChar": 0,
