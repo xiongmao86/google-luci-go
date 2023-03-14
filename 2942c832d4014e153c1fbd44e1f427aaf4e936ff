@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef67a5d_2070daa4",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-14T06:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22c95148_53d89566",
+      "range": {
+        "startLine": 46,
+        "startChar": 52,
+        "endLine": 46,
+        "endChar": 60
+      },
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efc9dd1a_b10c9df0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-13T00:09:44Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 52,
+        "startChar": 55,
+        "endLine": 52,
+        "endChar": 63
+      },
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe2ca1a_a4cccc4c",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-14T06:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efc9dd1a_b10c9df0",
       "range": {
         "startLine": 52,
         "startChar": 55,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ef0c53_c47fa4b6",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-14T06:17:15Z",
+      "side": 1,
+      "message": "Thanks. I assigned it to a new variable instead of moving to line 95, because the filter may require batch reading from the spanner Invocation table, and we don\u0027t want to do it unnecessarily (checkpoint present).",
+      "parentUuid": "098bc40b_5b31e417",
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "982c0ec1_88e136b8",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-03-13T00:09:44Z",
       "side": 1,
       "message": "nit: In this context, I would prefer to be more assertive about the presence of this field. (I would prefer to panic than insert bad data into the database.)\n\n(Also, FYI - we check if payload or payload.Build is non-nil earlier in the ingestion, so this should not panic unless someone breaks the validation in future.)",
+      "range": {
+        "startLine": 181,
+        "startChar": 21,
+        "endLine": 181,
+        "endChar": 52
+      },
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d17f31f1_e1bbd986",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-14T06:17:15Z",
+      "side": 1,
+      "message": "Thanks. Checked for panic in Analyze() function",
+      "parentUuid": "982c0ec1_88e136b8",
       "range": {
         "startLine": 181,
         "startChar": 21,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b793677_43b05f48",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-14T06:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57d1f06c_c7038ebd",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 20
+      },
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c419ef2d_43686aa0",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-03-13T00:09:44Z",
       "side": 1,
       "message": "nit: starting methods with get... is not idiomatic go unless the concept relates to get (e.g. HTTP GET)\ngo/go-style/decisions#getters",
+      "range": {
+        "startLine": 208,
+        "startChar": 5,
+        "endLine": 208,
+        "endChar": 8
+      },
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bd83172_65ad7a95",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-14T06:17:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c419ef2d_43686aa0",
       "range": {
         "startLine": 208,
         "startChar": 5,
@@ -150,6 +288,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "691c01b1_bdf83723",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-14T06:17:15Z",
+      "side": 1,
+      "message": "I think as we already filtered out those without commit data in hasCommitData(), this should not happen, but I\u0027ll add a check just in case.",
+      "parentUuid": "75face38_92229849",
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "364557c9_9ae2f414",
@@ -163,6 +319,24 @@
       "writtenOn": "2023-03-13T00:09:44Z",
       "side": 1,
       "message": "In the comment here, maybe make clear that this is a sequence of bytes not a sequence of characters.\n\nvery optional: Alternatively, would it be cleaner to use a hex-encoded string throughout the code?",
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1bd80a1_424312c6",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-14T06:17:15Z",
+      "side": 1,
+      "message": "Added a comment that it is a sequence of bytes.\n\nI am open to changing it to hex-encoded string, but perhaps it is not very high priority. So I am leaving it as-is for now.",
+      "parentUuid": "364557c9_9ae2f414",
       "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -198,6 +372,24 @@
       "side": 1,
       "message": "Sorry, by \"methods to read/write them to/from Spanner\", I meant \"methods to read/write entities from/to Spanner\".",
       "parentUuid": "6233e35d_35617d02",
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047edf23_968733ed",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-14T06:17:15Z",
+      "side": 1,
+      "message": "SGTM. I have\n- Moved the spanner-related code to span.go\n- Used the test_variant_branch.go as the state machine\n- Create a test_variant_branch_conversion.go file as the conversion.\n\nPTAL",
+      "parentUuid": "ba00f02e_28dc1f6d",
       "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
