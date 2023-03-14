@@ -179,6 +179,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4e1c287_37f0ab91",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-14T06:35:25Z",
+      "side": 1,
+      "message": "Oh, I really just meant to change this to `payload.Build.Project` 😊\n(rather than use the Get...() methods which silently return a default value if the receiver is nil)",
+      "parentUuid": "d17f31f1_e1bbd986",
+      "range": {
+        "startLine": 181,
+        "startChar": 21,
+        "endLine": 181,
+        "endChar": 52
+      },
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57d1f06c_c7038ebd",
         "filename": "analysis/internal/changepoints/analyze_changepoints.go",
         "patchSetId": 4
@@ -308,6 +332,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "625a4d4d_af667b46",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-14T06:35:25Z",
+      "side": 1,
+      "message": "As above, I really meant to change this to:\npayload.Build.Commit.Host, commit.Build.Commit.Project, commit.Build.Commit.Ref\n\ninstead of the Get...() methods which may hide a bug by returning a default value instead of panicking on a nil receiver.\n\nSorry for the confusion 😊",
+      "parentUuid": "691c01b1_bdf83723",
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "364557c9_9ae2f414",
         "filename": "analysis/internal/changepoints/test_variant_branch.go",
         "patchSetId": 4
@@ -390,6 +432,24 @@
       "side": 1,
       "message": "SGTM. I have\n- Moved the spanner-related code to span.go\n- Used the test_variant_branch.go as the state machine\n- Create a test_variant_branch_conversion.go file as the conversion.\n\nPTAL",
       "parentUuid": "ba00f02e_28dc1f6d",
+      "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1558e194_791710d2",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-14T06:35:25Z",
+      "side": 1,
+      "message": "LGTM",
+      "parentUuid": "047edf23_968733ed",
       "revId": "2942c832d4014e153c1fbd44e1f427aaf4e936ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
