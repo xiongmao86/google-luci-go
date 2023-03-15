@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39853a90_d6533c9e",
+        "filename": "analysis/internal/changepoints/test_variant_branch_conversion.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-15T03:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68535daf_b871f2fa",
+      "range": {
+        "startLine": 58,
+        "startChar": 35,
+        "endLine": 58,
+        "endChar": 40
+      },
+      "revId": "7d641d0bac89b7e062a6d580accadec5dff3af87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3366ba78_241b57d5",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bf4558d_094af0c5",
+        "filename": "analysis/internal/changepoints/test_variant_branch_conversion.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-15T03:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3366ba78_241b57d5",
+      "range": {
+        "startLine": 59,
+        "startChar": 31,
+        "endLine": 59,
+        "endChar": 39
+      },
+      "revId": "7d641d0bac89b7e062a6d580accadec5dff3af87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbe15cba_f492c16e",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-03-15T03:22:58Z",
       "side": 1,
       "message": ", descending. ?",
+      "range": {
+        "startLine": 61,
+        "startChar": 18,
+        "endLine": 61,
+        "endChar": 19
+      },
+      "revId": "7d641d0bac89b7e062a6d580accadec5dff3af87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe0c835f_860a3292",
+        "filename": "analysis/internal/changepoints/test_variant_branch_conversion.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-15T03:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbe15cba_f492c16e",
       "range": {
         "startLine": 61,
         "startChar": 18,
