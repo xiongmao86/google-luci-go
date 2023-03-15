@@ -157,7 +157,7 @@ message PermissionsConfig {
     // List of permissions associated with this role, same permission may not be
     // declared more than once per role.
     // Permissions should be of the form: <service>.<subject>.<verb>
-    repeated string permissions = 2;
+    repeated Permission permissions = 2;
 
     // List of other roles to include in this role, includes all the permissions
     // that the included role contains. The referenced role should be defined already.
@@ -169,4 +169,13 @@ message PermissionsConfig {
 
   // Defines attributes that can be referenced in certain conditions.
   repeated string attribute = 2;
+}
+
+// Permission is used to define a permission for a role.
+message Permission {
+  // Name of this permission should be of the form: <service>.<subject>.<verb>
+  string name = 1;
+
+  // Whether or not permission is used only internally.
+  bool internal = 2;
 }
