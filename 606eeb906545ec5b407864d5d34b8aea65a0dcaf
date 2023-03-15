@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c57f4f_7628dca3",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-15T07:31:31Z",
+      "side": 1,
+      "message": "Noted.",
+      "parentUuid": "3f22faa9_dbf69fcf",
+      "revId": "606eeb906545ec5b407864d5d34b8aea65a0dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "568318d1_9dba1461",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-03-15T06:49:49Z",
       "side": 1,
       "message": "Optional/for discussion:\nI was thinking of removing the requirement to completely filter out verdicts with only duplicate runs. It is not needed to achieve the functional requirements of the design and means the verdict counts on segments will differ from those in test history view.\n\nIf you care about de-duplicated results for statistical reasons, counting verdicts is a bad idea anyway (they may be partially duplicated?); instead, it would be better to focus on de-duplicated test runs. This is what we do already in the changepoint detection, and it is also exposed on the segment statistics. Neither of these are affected by filtering out duplicate verdicts completely, as they look at run-level duplicate status and this would continue to be set.\n\nThoughts?",
+      "revId": "606eeb906545ec5b407864d5d34b8aea65a0dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e633f6_45a91e6d",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-15T07:31:31Z",
+      "side": 1,
+      "message": "I agree that filtering or not filtering the verdicts with all duplicate runs do not really make any difference in changepoint analysis, as we only care about duplicated run, not duplicated verdict. So I am leaning toward removing it, as it makes the code a little bit simpler.\n\nThat said, even when we removing this requirement, I think the verdict count in segments and test history view can be different as well, because we already filtered out verdicts with skip status (but this may be easier to track than verdicts with all duplicate runs)",
+      "parentUuid": "568318d1_9dba1461",
       "revId": "606eeb906545ec5b407864d5d34b8aea65a0dcaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
