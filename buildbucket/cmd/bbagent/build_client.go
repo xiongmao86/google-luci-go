@@ -158,13 +158,17 @@ func newBuildsClient(ctx context.Context, hostname string, retryF retry.Factory)
 	if err != nil {
 		return nil, nil, err
 	}
+	startBuildToken := secrets.StartBuildToken
+	if startBuildToken == "" {
+		startBuildToken = secrets.BuildToken
+	}
 	return &liveBBClient{
 		// Currently for builds on Swarming, buildToken and startBuildToken are the
 		// same.
 		// TODO(crbug.com/1416971): Stop setting buildToken here after bbagent
 		// always calls StartBuild.
 		buildToken:      secrets.BuildToken,
-		startBuildToken: secrets.BuildToken,
+		startBuildToken: startBuildToken,
 		c:               bbpb.NewBuildsPRPCClient(prpcClient),
 		retryF:          retryF,
 	}, secrets, nil
