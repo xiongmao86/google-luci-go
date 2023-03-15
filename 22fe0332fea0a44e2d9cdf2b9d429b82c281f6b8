@@ -39,6 +39,30 @@
       },
       "revId": "22fe0332fea0a44e2d9cdf2b9d429b82c281f6b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029b6d76_1ace9ecf",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-03-15T18:06:09Z",
+      "side": 1,
+      "message": "True. It would be slightly easier for users to already assume they have it in the args though, so I think this will make their lives slightly easier. That way they only have to add `-task_id` to the args.",
+      "parentUuid": "d7cb9770_811d8d85",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 53
+      },
+      "revId": "22fe0332fea0a44e2d9cdf2b9d429b82c281f6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
