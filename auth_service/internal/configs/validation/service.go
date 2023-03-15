@@ -288,7 +288,7 @@ func validatePermissionsCfg(ctx *validation.Context, configSet, path string, con
 	ctx.Enter("checking permissions and includes")
 	for _, roleObj := range roleMap {
 		for _, perm := range roleObj.GetPermissions() {
-			if strings.Count(perm, ".") != 2 {
+			if strings.Count(perm.GetName(), ".") != 2 {
 				ctx.Errorf("invalid format: Permissions must have the form <service>.<subject>.<verb>")
 			}
 		}
