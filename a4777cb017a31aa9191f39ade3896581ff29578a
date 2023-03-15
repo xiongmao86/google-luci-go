@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33e674ab_4e53d1b5",
+        "filename": "milo/ui/src/components/result_entry/link_artifact.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1128994
+      },
+      "writtenOn": "2023-03-15T01:17:29Z",
+      "side": 1,
+      "message": "Is this still needed? Can it be removed?",
+      "revId": "a4777cb017a31aa9191f39ade3896581ff29578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
