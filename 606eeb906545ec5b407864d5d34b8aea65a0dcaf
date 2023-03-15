@@ -86,6 +86,24 @@
       "parentUuid": "568318d1_9dba1461",
       "revId": "606eeb906545ec5b407864d5d34b8aea65a0dcaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab3f319a_a73ace42",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-15T07:43:50Z",
+      "side": 1,
+      "message": "I went ahead and remove the filter of all duplicate verdicts (i.e. we still keep track of them, but will not consider such runs in analysis). PTAL.",
+      "parentUuid": "a9e633f6_45a91e6d",
+      "revId": "606eeb906545ec5b407864d5d34b8aea65a0dcaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
