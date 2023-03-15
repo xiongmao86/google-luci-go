@@ -17,6 +17,7 @@ package postaction
 import (
 	"context"
 	"fmt"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -224,6 +225,53 @@ func TestExecutePostActionOp(t *testing.T) {
 				case <-ctx.Done():
 					panic("mutation didn't start within 10 secs")
 				}
+			})
+		})
+
+		Convey("a new patchset is uploaded", func() {
+			var v int32
+			markVoted := func(_ context.Context, _ *run.RunCL, _ *gerritpb.SetReviewRequest) {
+				atomic.StoreInt32(&v, 1)
+			}
+			wasVoted := func() bool {
+				return atomic.LoadInt32(&v) == 1
+			}
+
+			configPostVote("label-1", 2)
+			r := makeRunWithCLs(gf.CI(gChange1))
+			r.Mode = run.DryRun
+			exe := newExecutor(ctx, r)
+			exe.testBeforeCLMutation = markVoted
+
+			// Mock a new ps.
+			cl := &changelist.CL{ID: r.CLs[0]}
+			So(datastore.Get(ctx, cl), ShouldBeNil)
+			cl.Snapshot.Patchset++
+			So(datastore.Put(ctx, cl), ShouldBeNil)
+
+			Convey("perform the votes if status == CANCELLED", func() {
+				r.Status = run.Status_CANCELLED
+				So(exe.Do(ctx), ShouldBeNil)
+				So(wasVoted(), ShouldBeTrue)
+			})
+			Convey("cancel the votes if status == FAILED", func() {
+				r.Status = run.Status_FAILED
+				So(exe.Do(ctx), ShouldBeNil)
+				So(wasVoted(), ShouldBeFalse)
+			})
+
+			Convey("status == SUCCEEDED", func() {
+				r.Status = run.Status_SUCCEEDED
+				Convey("cancel the votes if mode != FullRun", func() {
+					So(exe.Do(ctx), ShouldBeNil)
+					So(wasVoted(), ShouldBeFalse)
+				})
+
+				Convey("perform the votes if mode == FullRun", func() {
+					r.Mode = run.FullRun
+					So(exe.Do(ctx), ShouldBeNil)
+					So(wasVoted(), ShouldBeTrue)
+				})
 			})
 		})
 	})
