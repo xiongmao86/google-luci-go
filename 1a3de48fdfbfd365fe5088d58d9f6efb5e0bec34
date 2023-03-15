@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "835b38a2_7bae93c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-03-15T23:01:07Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "1a3de48fdfbfd365fe5088d58d9f6efb5e0bec34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f67721b_aaebf47e",
+        "filename": "buildbucket/cmd/bbagent/build_client.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-03-15T23:01:07Z",
+      "side": 1,
+      "message": "This block is here only to make sure things are working during releases. I\u0027ll remove it afterwards.",
+      "revId": "1a3de48fdfbfd365fe5088d58d9f6efb5e0bec34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
