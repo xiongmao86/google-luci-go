@@ -20,6 +20,7 @@ import (
 	"context"
 
 	"go.chromium.org/luci/analysis/internal/ingestion/control"
+	"go.chromium.org/luci/analysis/internal/ingestion/resultdb"
 	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 	"go.chromium.org/luci/analysis/internal/testresults/gitreferences"
 	"go.chromium.org/luci/analysis/pbutil"
@@ -105,8 +106,16 @@ func analyzeSingleBatch(ctx context.Context, tvs []*rdbpb.TestVariant, payload *
 			return nil
 		}
 
+		duplicateMap, err := duplicateMap(ctx, tvs, payload)
+		if err != nil {
+			return errors.Annotate(err, "duplicate map").Err()
+		}
+
 		// Only keep "relevant" test variants.
-		filteredTVs := filterTestVariants(tvs)
+		filteredTVs, err := filterTestVariants(tvs, duplicateMap)
+		if err != nil {
+			return errors.Annotate(err, "filter test variants").Err()
+		}
 
 		// Query TestVariantBranch from spanner.
 		tvbks := testVariantBranchKeys(filteredTVs, payload)
@@ -117,13 +126,15 @@ func analyzeSingleBatch(ctx context.Context, tvs []*rdbpb.TestVariant, payload *
 
 		for i, tv := range filteredTVs {
 			// "Insert" the new test variant to input buffer.
-			_, err := insertIntoInputBuffer(tvbs[i], tv, payload)
+			_, err := insertIntoInputBuffer(tvbs[i], tv, payload, duplicateMap)
 			if err != nil {
 				return errors.Annotate(err, "insert into input buffer").Err()
 			}
 			// TODO(nqmtuan): Run changepoint analysis on test variant branch.
 			// TODO(nqmtuan): Store test variant branch in spanner.
 		}
+
+		// TODO (nqmtuan): Store non-duplicate runs to Invocations table.
 
 		// Store checkpoint in TestVariantBranchCheckpoint table.
 		m := checkPoint.ToMutation()
@@ -138,7 +149,7 @@ func analyzeSingleBatch(ctx context.Context, tvs []*rdbpb.TestVariant, payload *
 // of TestVariantBranch tvb.
 // If tvb is nil, it means it is not in spanner. In this case, return a new
 // TestVariantBranch object with a single element in the input buffer.
-func insertIntoInputBuffer(tvb *TestVariantBranch, tv *rdbpb.TestVariant, payload *taskspb.IngestTestResults) (*TestVariantBranch, error) {
+func insertIntoInputBuffer(tvb *TestVariantBranch, tv *rdbpb.TestVariant, payload *taskspb.IngestTestResults, duplicateMap map[string]bool) (*TestVariantBranch, error) {
 	if tvb == nil {
 		tvb = &TestVariantBranch{
 			IsNew:            true,
@@ -159,20 +170,24 @@ func insertIntoInputBuffer(tvb *TestVariantBranch, tv *rdbpb.TestVariant, payloa
 	return tvb, nil
 }
 
-// filterTestVariants only keeps test variants that have at least 1 non-recycled
-// and non-skipped test result (the test result needs to be both non-recycled
+// filterTestVariants only keeps test variants that have at least 1 non-duplicate
+// and non-skipped test result (the test result needs to be both non-duplicate
 // and non-skipped).
-func filterTestVariants(tvs []*rdbpb.TestVariant) []*rdbpb.TestVariant {
+func filterTestVariants(tvs []*rdbpb.TestVariant, duplicateMap map[string]bool) ([]*rdbpb.TestVariant, error) {
 	results := []*rdbpb.TestVariant{}
 	for _, tv := range tvs {
 		for _, r := range tv.Results {
-			// TODO (nqmtuan): Also check that this is non-recycled.
-			if r.Result.Status != rdbpb.TestStatus_SKIP {
+			invID, err := resultdb.InvocationFromTestResultName(r.Result.Name)
+			if err != nil {
+				return nil, errors.Annotate(err, "invocation from test result name").Err()
+			}
+			_, isDuplicate := duplicateMap[invID]
+			if r.Result.Status != rdbpb.TestStatus_SKIP && !isDuplicate {
 				results = append(results, tv)
 			}
 		}
 	}
-	return results
+	return results, nil
 }
 
 func testVariantBranchKeys(tvs []*rdbpb.TestVariant, payload *taskspb.IngestTestResults) []TestVariantBranchKey {
