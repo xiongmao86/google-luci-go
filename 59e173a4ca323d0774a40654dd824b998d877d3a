@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ab8cc1_2bf7f07f",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-15T01:34:01Z",
+      "side": 1,
+      "message": "removeRunFromCL(), which is called by endRun(), marks all the snapshots outdated and schedules a batch CL update. Therefore, when this PostAction is executed, it\u0027s either\n1) if !snapshot.outdated, the snapshot was refreshed after the Run termination.\n2) if snapshot.outdated, the batch CL update request hasn\u0027t been processed yet.\n\nHere are the choices considered.\na) return a transient error so that the long-op will be retried by TQ, if cl.Snapshot.Outdated \u003d\u003d true.\nb) just compare the associated patchset with the patchset of the latest cached snapshot, even if Outdated \u003d\u003d true.\n\nIn this CL, I chose (b).\n- Once a Run is triggered, the CL is refreshed by Poke() every once in a while.\n- Therefore, the cached snapshot should be reasonably fresh enough.\n\nWDYT?",
+      "range": {
+        "startLine": 160,
+        "startChar": 2,
+        "endLine": 160,
+        "endChar": 61
+      },
+      "revId": "59e173a4ca323d0774a40654dd824b998d877d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
