@@ -38,6 +38,23 @@ PB.E = {
     ["POLICY_REQUIRED"] = 5,
     [5] = "POLICY_REQUIRED",
   },
+
+  ["go.chromium.org.luci.server.quota.quotapb.OpResult.Status"] = {
+    ["UNKNOWN"] = 0,
+    [0] = "UNKNOWN",
+    ["SUCCESS"] = 1,
+    [1] = "SUCCESS",
+    ["ERR_OVERFLOW"] = 2,
+    [2] = "ERR_OVERFLOW",
+    ["ERR_UNDERFLOW"] = 3,
+    [3] = "ERR_UNDERFLOW",
+    ["ERR_UNKNOWN_POLICY"] = 4,
+    [4] = "ERR_UNKNOWN_POLICY",
+    ["ERR_MISSING_ACCOUNT"] = 5,
+    [5] = "ERR_MISSING_ACCOUNT",
+    ["ERR_POLICY_REQUIRED"] = 6,
+    [6] = "ERR_POLICY_REQUIRED",
+  },
 }
 
 PB.M = {
@@ -198,39 +215,373 @@ PB.M = {
     },
   },
 
-  ["go.chromium.org.luci.server.quota.quotapb.ApplyOpsResponse"] = {
+  ["go.chromium.org.luci.server.quota.quotapb.AccountID"] = {
     marshal = function(obj)
       local acc, val, T = {}, nil, nil, nil
 
-      val = obj["balances"] -- 1: repeated int64
+      val = obj["app_id"] -- 1: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field app_id: expected string, but got "..T)
+        end
+        acc[1] = val
+      end
+
+      val = obj["realm"] -- 2: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field realm: expected string, but got "..T)
+        end
+        acc[2] = val
+      end
+
+      val = obj["namespace"] -- 3: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field namespace: expected string, but got "..T)
+        end
+        acc[3] = val
+      end
+
+      val = obj["name"] -- 4: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field name: expected string, but got "..T)
+        end
+        acc[4] = val
+      end
+
+      val = obj["resource_type"] -- 5: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field resource_type: expected string, but got "..T)
+        end
+        acc[5] = val
+      end
+
+      local unknown = obj["$unknown"]
+      if unknown ~= nil then
+        for k, v in next, unknown do acc[k] = v end
+      end
+      return acc
+    end,
+
+    unmarshal = function(raw)
+      local defaults = {}
+      local ret =  {
+        ["$unknown"] = {},
+        ["$type"] = "go.chromium.org.luci.server.quota.quotapb.AccountID",
+        ["app_id"] = "",
+        ["realm"] = "",
+        ["namespace"] = "",
+        ["name"] = "",
+        ["resource_type"] = "",
+      }
+      local dec = {
+        [1] = function(val) -- app_id: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field app_id: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field app_id: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field app_id: expected string, but got "..T)
+          end
+          ret["app_id"] = val
+        end,
+        [2] = function(val) -- realm: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field realm: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field realm: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field realm: expected string, but got "..T)
+          end
+          ret["realm"] = val
+        end,
+        [3] = function(val) -- namespace: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field namespace: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field namespace: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field namespace: expected string, but got "..T)
+          end
+          ret["namespace"] = val
+        end,
+        [4] = function(val) -- name: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field name: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field name: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field name: expected string, but got "..T)
+          end
+          ret["name"] = val
+        end,
+        [5] = function(val) -- resource_type: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field resource_type: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field resource_type: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field resource_type: expected string, but got "..T)
+          end
+          ret["resource_type"] = val
+        end,
+      }
+      for k, v in next, raw do
+        local fn = dec[k]
+        if fn ~= nil then
+          fn(v)
+        else
+          ret["$unknown"][k] = v
+        end
+      end
+      return ret
+    end,
+    keys = {
+      ["app_id"] = true,
+      ["realm"] = true,
+      ["namespace"] = true,
+      ["name"] = true,
+      ["resource_type"] = true,
+    },
+  },
+
+  ["go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequest"] = {
+    marshal = function(obj)
+      local acc, val, T = {}, nil, nil, nil
+
+      val = obj["request_id"] -- 1: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field request_id: expected string, but got "..T)
+        end
+        acc[1] = val
+      end
+
+      val = obj["request_id_ttl"] -- 2: google.protobuf.Duration
+      if val ~= nil then
+        local T = type(val)
+        if T ~= "table" then
+          error("field request_id_ttl: expected table, but got "..T)
+        end
+        if not val["$type"] then
+          error("field request_id_ttl: missing type")
+        end
+        if val["$type"] ~= "google.protobuf.Duration" then
+          error("field request_id_ttl: expected message type 'google.protobuf.Duration', but got "..val["$type"])
+        end
+        val = PB.M["google.protobuf.Duration"].marshal(val)
+        acc[2] = val
+      end
+
+      val = obj["ops"] -- 3: repeated go.chromium.org.luci.server.quota.quotapb.Op
       if next(val) ~= nil then
         local T = type(val)
         if T ~= "table" then
-          error("field balances: expected list[int64], but got "..T)
+          error("field ops: expected list[message], but got "..T)
         end
         local maxIdx = 0
         local length = 0
         for k, v in next, val do
           if type(k) ~= "number" then
-            error("field balances: expected list[int64], but got table")
+            error("field ops: expected list[message], but got table")
           end
           local T = type(v)
-          if T ~= "number" then
-            error("field balances["..(i-1).."]: expected number, but got "..T)
+          if T ~= "table" then
+            error("field ops["..(i-1).."]: expected table, but got "..T)
           end
-          if v > 9007199254740991 then
-            error("field balances["..(i-1).."]: overflows lua max integer")
+          if not v["$type"] then
+            error("field ops["..(i-1).."]: missing type")
           end
-          if v < -9007199254740991 then
-            error("field balances["..(i-1).."]: underflows lua min integer")
+          if v["$type"] ~= "go.chromium.org.luci.server.quota.quotapb.Op" then
+            error("field ops["..(i-1).."]: expected message type 'go.chromium.org.luci.server.quota.quotapb.Op', but got "..v["$type"])
           end
+          val[i] = PB.M["go.chromium.org.luci.server.quota.quotapb.Op"].marshal(v)
           if k > maxIdx then
             maxIdx = k
           end
           length = length + 1
         end
         if length ~= maxIdx then
-          error("field balances: expected list[int64], but got table")
+          error("field ops: expected list[message], but got table")
+        end
+        acc[3] = val
+      end
+
+      local unknown = obj["$unknown"]
+      if unknown ~= nil then
+        for k, v in next, unknown do acc[k] = v end
+      end
+      return acc
+    end,
+
+    unmarshal = function(raw)
+      local defaults = {}
+      local ret =  {
+        ["$unknown"] = {},
+        ["$type"] = "go.chromium.org.luci.server.quota.quotapb.ApplyOpsRequest",
+        ["request_id"] = "",
+        ["request_id_ttl"] = nil,
+        ["ops"] = {},
+      }
+      local dec = {
+        [1] = function(val) -- request_id: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field request_id: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field request_id: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field request_id: expected string, but got "..T)
+          end
+          ret["request_id"] = val
+        end,
+        [2] = function(val) -- request_id_ttl: google.protobuf.Duration
+          local T = type(val)
+          if T ~= "table" then
+            error("field request_id_ttl: expected table, but got "..T)
+          end
+          ret["request_id_ttl"] = PB.M["google.protobuf.Duration"].unmarshal(val)
+        end,
+        [3] = function(val) -- ops: repeated go.chromium.org.luci.server.quota.quotapb.Op
+          local T = type(val)
+          if T ~= "table" then
+            error("field ops: expected list[message], but got "..T)
+          end
+          local max = 0
+          local count = 0
+          for i, v in next, val do
+            if type(i) ~= "number" then
+              error("field ops: expected list[message], but got table")
+            end
+            if i > max then
+              max = i
+            end
+            count = count + 1
+            local T = type(v)
+            if T ~= "table" then
+              error("field ops["..(i-1).."]: expected table, but got "..T)
+            end
+            val[i] = PB.M["go.chromium.org.luci.server.quota.quotapb.Op"].unmarshal(v)
+          end
+          if max ~= count then
+            error("field ops: expected list[message], but got table")
+          end
+          ret["ops"] = val
+        end,
+      }
+      for k, v in next, raw do
+        local fn = dec[k]
+        if fn ~= nil then
+          fn(v)
+        else
+          ret["$unknown"][k] = v
+        end
+      end
+      return ret
+    end,
+    keys = {
+      ["request_id"] = true,
+      ["request_id_ttl"] = true,
+      ["ops"] = true,
+    },
+  },
+
+  ["go.chromium.org.luci.server.quota.quotapb.ApplyOpsResponse"] = {
+    marshal = function(obj)
+      local acc, val, T = {}, nil, nil, nil
+
+      val = obj["results"] -- 1: repeated go.chromium.org.luci.server.quota.quotapb.OpResult
+      if next(val) ~= nil then
+        local T = type(val)
+        if T ~= "table" then
+          error("field results: expected list[message], but got "..T)
+        end
+        local maxIdx = 0
+        local length = 0
+        for k, v in next, val do
+          if type(k) ~= "number" then
+            error("field results: expected list[message], but got table")
+          end
+          local T = type(v)
+          if T ~= "table" then
+            error("field results["..(i-1).."]: expected table, but got "..T)
+          end
+          if not v["$type"] then
+            error("field results["..(i-1).."]: missing type")
+          end
+          if v["$type"] ~= "go.chromium.org.luci.server.quota.quotapb.OpResult" then
+            error("field results["..(i-1).."]: expected message type 'go.chromium.org.luci.server.quota.quotapb.OpResult', but got "..v["$type"])
+          end
+          val[i] = PB.M["go.chromium.org.luci.server.quota.quotapb.OpResult"].marshal(v)
+          if k > maxIdx then
+            maxIdx = k
+          end
+          length = length + 1
+        end
+        if length ~= maxIdx then
+          error("field results: expected list[message], but got table")
         end
         acc[1] = val
       end
@@ -251,40 +602,6 @@ PB.M = {
         acc[2] = val
       end
 
-      val = obj["errors"] -- 3: map<uint32, go.chromium.org.luci.server.quota.quotapb.OpError>
-      if next(val) ~= nil then
-        local T = type(val)
-        if T ~= "table" then
-          error("field errors: expected map<uint32, message>, but got "..T)
-        end
-        local i = 0
-        for k, v in next, val do
-          local T = type(k)
-          if T ~= "number" then
-            error("field errors["..i.."th entry]: expected number, but got "..T)
-          end
-          if k < 0 then
-            error("field errors["..i.."th entry]: negative")
-          end
-          if k > 4294967295 then
-            error("field errors["..i.."th entry]: overflows max uint32")
-          end
-          local T = type(v)
-          if T ~= "table" then
-            error("field errors["..k.."]: expected table, but got "..T)
-          end
-          if not v["$type"] then
-            error("field errors["..k.."]: missing type")
-          end
-          if v["$type"] ~= "go.chromium.org.luci.server.quota.quotapb.OpError" then
-            error("field errors["..k.."]: expected message type 'go.chromium.org.luci.server.quota.quotapb.OpError', but got "..v["$type"])
-          end
-          val[k] = PB.M["go.chromium.org.luci.server.quota.quotapb.OpError"].marshal(v)
-          i = i + 1
-        end
-        acc[3] = val
-      end
-
       local unknown = obj["$unknown"]
       if unknown ~= nil then
         for k, v in next, unknown do acc[k] = v end
@@ -297,36 +614,35 @@ PB.M = {
       local ret =  {
         ["$unknown"] = {},
         ["$type"] = "go.chromium.org.luci.server.quota.quotapb.ApplyOpsResponse",
-        ["balances"] = {},
+        ["results"] = {},
         ["originally_set"] = nil,
-        ["errors"] = {},
       }
       local dec = {
-        [1] = function(val) -- balances: repeated int64
+        [1] = function(val) -- results: repeated go.chromium.org.luci.server.quota.quotapb.OpResult
           local T = type(val)
           if T ~= "table" then
-            error("field balances: expected list[int64], but got "..T)
+            error("field results: expected list[message], but got "..T)
           end
           local max = 0
           local count = 0
           for i, v in next, val do
             if type(i) ~= "number" then
-              error("field balances: expected list[int64], but got table")
+              error("field results: expected list[message], but got table")
             end
             if i > max then
               max = i
             end
             count = count + 1
             local T = type(v)
-            if T ~= "number" then
-              error("field balances["..(i-1).."]: expected number, but got "..T)
+            if T ~= "table" then
+              error("field results["..(i-1).."]: expected table, but got "..T)
             end
-            val[i] = val
+            val[i] = PB.M["go.chromium.org.luci.server.quota.quotapb.OpResult"].unmarshal(v)
           end
           if max ~= count then
-            error("field balances: expected list[int64], but got table")
+            error("field results: expected list[message], but got table")
           end
-          ret["balances"] = val
+          ret["results"] = val
         end,
         [2] = function(val) -- originally_set: google.protobuf.Timestamp
           local T = type(val)
@@ -334,27 +650,6 @@ PB.M = {
             error("field originally_set: expected table, but got "..T)
           end
           ret["originally_set"] = PB.M["google.protobuf.Timestamp"].unmarshal(val)
-        end,
-        [3] = function(val) -- errors: map<uint32, go.chromium.org.luci.server.quota.quotapb.OpError>
-          local T = type(val)
-          if T ~= "table" then
-            error("field errors: expected map<uint32, message>, but got "..T)
-          end
-          local i = 0
-          for k, v in next, val do
-            local T = type(k)
-            if T ~= "number" then
-              error("field errors["..i.."th entry]: expected number, but got "..T)
-            end
-            k = val
-            local T = type(v)
-            if T ~= "table" then
-              error("field errors["..k.."]: expected table, but got "..T)
-            end
-            val[k] = PB.M["go.chromium.org.luci.server.quota.quotapb.OpError"].unmarshal(v)
-            i = i + 1
-          end
-          ret["errors"] = val
         end,
       }
       for k, v in next, raw do
@@ -368,9 +663,172 @@ PB.M = {
       return ret
     end,
     keys = {
-      ["balances"] = true,
+      ["results"] = true,
       ["originally_set"] = true,
-      ["errors"] = true,
+    },
+  },
+
+  ["go.chromium.org.luci.server.quota.quotapb.Op"] = {
+    marshal = function(obj)
+      local acc, val, T = {}, nil, nil, nil
+
+      val = obj["account_id"] -- 1: go.chromium.org.luci.server.quota.quotapb.AccountID
+      if val ~= nil then
+        local T = type(val)
+        if T ~= "table" then
+          error("field account_id: expected table, but got "..T)
+        end
+        if not val["$type"] then
+          error("field account_id: missing type")
+        end
+        if val["$type"] ~= "go.chromium.org.luci.server.quota.quotapb.AccountID" then
+          error("field account_id: expected message type 'go.chromium.org.luci.server.quota.quotapb.AccountID', but got "..val["$type"])
+        end
+        val = PB.M["go.chromium.org.luci.server.quota.quotapb.AccountID"].marshal(val)
+        acc[1] = val
+      end
+
+      val = obj["policy_id"] -- 2: go.chromium.org.luci.server.quota.quotapb.PolicyID
+      if val ~= nil then
+        local T = type(val)
+        if T ~= "table" then
+          error("field policy_id: expected table, but got "..T)
+        end
+        if not val["$type"] then
+          error("field policy_id: missing type")
+        end
+        if val["$type"] ~= "go.chromium.org.luci.server.quota.quotapb.PolicyID" then
+          error("field policy_id: expected message type 'go.chromium.org.luci.server.quota.quotapb.PolicyID', but got "..val["$type"])
+        end
+        val = PB.M["go.chromium.org.luci.server.quota.quotapb.PolicyID"].marshal(val)
+        acc[2] = val
+      end
+
+      val = obj["relative_to"] -- 3: enum go.chromium.org.luci.server.quota.quotapb.Op.RelativeTo
+      if val ~= 0 and val ~= "CURRENT_BALANCE" then
+        local T = type(val)
+        local origval = val
+        if T == "string" then
+          val = PB.E["go.chromium.org.luci.server.quota.quotapb.Op.RelativeTo"][val]
+          if val == nil then
+            error("field relative_to: bad string enum value "..origval)
+          end
+        elseif T == "number" then
+          if PB.E["go.chromium.org.luci.server.quota.quotapb.Op.RelativeTo"][val] == nil then
+            error("field relative_to: bad numeric enum value "..origval)
+          end
+        else
+          error("field relative_to: expected number or string, but got "..T)
+        end
+        acc[3] = val
+      end
+
+      val = obj["delta"] -- 4: int64
+      if val ~= 0 then
+        local T = type(val)
+        if T ~= "number" then
+          error("field delta: expected number, but got "..T)
+        end
+        if val > 9007199254740991 then
+          error("field delta: overflows lua max integer")
+        end
+        if val < -9007199254740991 then
+          error("field delta: underflows lua min integer")
+        end
+        acc[4] = val
+      end
+
+      val = obj["options"] -- 5: uint32
+      if val ~= 0 then
+        local T = type(val)
+        if T ~= "number" then
+          error("field options: expected number, but got "..T)
+        end
+        if val < 0 then
+          error("field options: negative")
+        end
+        if val > 4294967295 then
+          error("field options: overflows max uint32")
+        end
+        acc[5] = val
+      end
+
+      local unknown = obj["$unknown"]
+      if unknown ~= nil then
+        for k, v in next, unknown do acc[k] = v end
+      end
+      return acc
+    end,
+
+    unmarshal = function(raw)
+      local defaults = {}
+      local ret =  {
+        ["$unknown"] = {},
+        ["$type"] = "go.chromium.org.luci.server.quota.quotapb.Op",
+        ["account_id"] = nil,
+        ["policy_id"] = nil,
+        ["relative_to"] = "CURRENT_BALANCE",
+        ["delta"] = 0,
+        ["options"] = 0,
+      }
+      local dec = {
+        [1] = function(val) -- account_id: go.chromium.org.luci.server.quota.quotapb.AccountID
+          local T = type(val)
+          if T ~= "table" then
+            error("field account_id: expected table, but got "..T)
+          end
+          ret["account_id"] = PB.M["go.chromium.org.luci.server.quota.quotapb.AccountID"].unmarshal(val)
+        end,
+        [2] = function(val) -- policy_id: go.chromium.org.luci.server.quota.quotapb.PolicyID
+          local T = type(val)
+          if T ~= "table" then
+            error("field policy_id: expected table, but got "..T)
+          end
+          ret["policy_id"] = PB.M["go.chromium.org.luci.server.quota.quotapb.PolicyID"].unmarshal(val)
+        end,
+        [3] = function(val) -- relative_to: enum go.chromium.org.luci.server.quota.quotapb.Op.RelativeTo
+          local T = type(val)
+          if T ~= "number" then
+            error("field relative_to: expected numeric enum, but got "..T)
+          end
+          local origval = val
+          local newval = PB.E["go.chromium.org.luci.server.quota.quotapb.Op.RelativeTo"][val]
+          if newval == nil then
+            error("field relative_to: bad enum value "..origval)
+          end
+          ret["relative_to"] = newval
+        end,
+        [4] = function(val) -- delta: int64
+          local T = type(val)
+          if T ~= "number" then
+            error("field delta: expected number, but got "..T)
+          end
+          ret["delta"] = val
+        end,
+        [5] = function(val) -- options: uint32
+          local T = type(val)
+          if T ~= "number" then
+            error("field options: expected number, but got "..T)
+          end
+          ret["options"] = val
+        end,
+      }
+      for k, v in next, raw do
+        local fn = dec[k]
+        if fn ~= nil then
+          fn(v)
+        else
+          ret["$unknown"][k] = v
+        end
+      end
+      return ret
+    end,
+    keys = {
+      ["account_id"] = true,
+      ["policy_id"] = true,
+      ["relative_to"] = true,
+      ["delta"] = true,
+      ["options"] = true,
     },
   },
 
@@ -491,6 +949,150 @@ PB.M = {
       ["status"] = true,
       ["balance"] = true,
       ["info"] = true,
+    },
+  },
+
+  ["go.chromium.org.luci.server.quota.quotapb.OpResult"] = {
+    marshal = function(obj)
+      local acc, val, T = {}, nil, nil, nil
+
+      val = obj["status"] -- 2: enum go.chromium.org.luci.server.quota.quotapb.OpResult.Status
+      if val ~= 0 and val ~= "UNKNOWN" then
+        local T = type(val)
+        local origval = val
+        if T == "string" then
+          val = PB.E["go.chromium.org.luci.server.quota.quotapb.OpResult.Status"][val]
+          if val == nil then
+            error("field status: bad string enum value "..origval)
+          end
+        elseif T == "number" then
+          if PB.E["go.chromium.org.luci.server.quota.quotapb.OpResult.Status"][val] == nil then
+            error("field status: bad numeric enum value "..origval)
+          end
+        else
+          error("field status: expected number or string, but got "..T)
+        end
+        acc[2] = val
+      end
+
+      val = obj["status_msg"] -- 3: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field status_msg: expected string, but got "..T)
+        end
+        acc[3] = val
+      end
+
+      val = obj["previous_balance"] -- 4: int64
+      if val ~= 0 then
+        local T = type(val)
+        if T ~= "number" then
+          error("field previous_balance: expected number, but got "..T)
+        end
+        if val > 9007199254740991 then
+          error("field previous_balance: overflows lua max integer")
+        end
+        if val < -9007199254740991 then
+          error("field previous_balance: underflows lua min integer")
+        end
+        acc[4] = val
+      end
+
+      val = obj["balance"] -- 5: int64
+      if val ~= 0 then
+        local T = type(val)
+        if T ~= "number" then
+          error("field balance: expected number, but got "..T)
+        end
+        if val > 9007199254740991 then
+          error("field balance: overflows lua max integer")
+        end
+        if val < -9007199254740991 then
+          error("field balance: underflows lua min integer")
+        end
+        acc[5] = val
+      end
+
+      local unknown = obj["$unknown"]
+      if unknown ~= nil then
+        for k, v in next, unknown do acc[k] = v end
+      end
+      return acc
+    end,
+
+    unmarshal = function(raw)
+      local defaults = {}
+      local ret =  {
+        ["$unknown"] = {},
+        ["$type"] = "go.chromium.org.luci.server.quota.quotapb.OpResult",
+        ["status"] = "UNKNOWN",
+        ["status_msg"] = "",
+        ["previous_balance"] = 0,
+        ["balance"] = 0,
+      }
+      local dec = {
+        [2] = function(val) -- status: enum go.chromium.org.luci.server.quota.quotapb.OpResult.Status
+          local T = type(val)
+          if T ~= "number" then
+            error("field status: expected numeric enum, but got "..T)
+          end
+          local origval = val
+          local newval = PB.E["go.chromium.org.luci.server.quota.quotapb.OpResult.Status"][val]
+          if newval == nil then
+            error("field status: bad enum value "..origval)
+          end
+          ret["status"] = newval
+        end,
+        [3] = function(val) -- status_msg: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field status_msg: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field status_msg: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field status_msg: expected string, but got "..T)
+          end
+          ret["status_msg"] = val
+        end,
+        [4] = function(val) -- previous_balance: int64
+          local T = type(val)
+          if T ~= "number" then
+            error("field previous_balance: expected number, but got "..T)
+          end
+          ret["previous_balance"] = val
+        end,
+        [5] = function(val) -- balance: int64
+          local T = type(val)
+          if T ~= "number" then
+            error("field balance: expected number, but got "..T)
+          end
+          ret["balance"] = val
+        end,
+      }
+      for k, v in next, raw do
+        local fn = dec[k]
+        if fn ~= nil then
+          fn(v)
+        else
+          ret["$unknown"][k] = v
+        end
+      end
+      return ret
+    end,
+    keys = {
+      ["status"] = true,
+      ["status_msg"] = true,
+      ["previous_balance"] = true,
+      ["balance"] = true,
     },
   },
 
@@ -751,6 +1353,359 @@ PB.M = {
       ["units"] = true,
       ["interval"] = true,
       ["offset"] = true,
+    },
+  },
+
+  ["go.chromium.org.luci.server.quota.quotapb.PolicyConfigID"] = {
+    marshal = function(obj)
+      local acc, val, T = {}, nil, nil, nil
+
+      val = obj["app_id"] -- 1: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field app_id: expected string, but got "..T)
+        end
+        acc[1] = val
+      end
+
+      val = obj["realm"] -- 2: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field realm: expected string, but got "..T)
+        end
+        acc[2] = val
+      end
+
+      val = obj["version_scheme"] -- 3: uint32
+      if val ~= 0 then
+        local T = type(val)
+        if T ~= "number" then
+          error("field version_scheme: expected number, but got "..T)
+        end
+        if val < 0 then
+          error("field version_scheme: negative")
+        end
+        if val > 4294967295 then
+          error("field version_scheme: overflows max uint32")
+        end
+        acc[3] = val
+      end
+
+      val = obj["version"] -- 4: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field version: expected string, but got "..T)
+        end
+        acc[4] = val
+      end
+
+      local unknown = obj["$unknown"]
+      if unknown ~= nil then
+        for k, v in next, unknown do acc[k] = v end
+      end
+      return acc
+    end,
+
+    unmarshal = function(raw)
+      local defaults = {}
+      local ret =  {
+        ["$unknown"] = {},
+        ["$type"] = "go.chromium.org.luci.server.quota.quotapb.PolicyConfigID",
+        ["app_id"] = "",
+        ["realm"] = "",
+        ["version_scheme"] = 0,
+        ["version"] = "",
+      }
+      local dec = {
+        [1] = function(val) -- app_id: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field app_id: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field app_id: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field app_id: expected string, but got "..T)
+          end
+          ret["app_id"] = val
+        end,
+        [2] = function(val) -- realm: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field realm: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field realm: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field realm: expected string, but got "..T)
+          end
+          ret["realm"] = val
+        end,
+        [3] = function(val) -- version_scheme: uint32
+          local T = type(val)
+          if T ~= "number" then
+            error("field version_scheme: expected number, but got "..T)
+          end
+          ret["version_scheme"] = val
+        end,
+        [4] = function(val) -- version: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field version: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field version: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field version: expected string, but got "..T)
+          end
+          ret["version"] = val
+        end,
+      }
+      for k, v in next, raw do
+        local fn = dec[k]
+        if fn ~= nil then
+          fn(v)
+        else
+          ret["$unknown"][k] = v
+        end
+      end
+      return ret
+    end,
+    keys = {
+      ["app_id"] = true,
+      ["realm"] = true,
+      ["version_scheme"] = true,
+      ["version"] = true,
+    },
+  },
+
+  ["go.chromium.org.luci.server.quota.quotapb.PolicyID"] = {
+    marshal = function(obj)
+      local acc, val, T = {}, nil, nil, nil
+
+      val = obj["config"] -- 1: go.chromium.org.luci.server.quota.quotapb.PolicyConfigID
+      if val ~= nil then
+        local T = type(val)
+        if T ~= "table" then
+          error("field config: expected table, but got "..T)
+        end
+        if not val["$type"] then
+          error("field config: missing type")
+        end
+        if val["$type"] ~= "go.chromium.org.luci.server.quota.quotapb.PolicyConfigID" then
+          error("field config: expected message type 'go.chromium.org.luci.server.quota.quotapb.PolicyConfigID', but got "..val["$type"])
+        end
+        val = PB.M["go.chromium.org.luci.server.quota.quotapb.PolicyConfigID"].marshal(val)
+        acc[1] = val
+      end
+
+      val = obj["key"] -- 2: go.chromium.org.luci.server.quota.quotapb.PolicyKey
+      if val ~= nil then
+        local T = type(val)
+        if T ~= "table" then
+          error("field key: expected table, but got "..T)
+        end
+        if not val["$type"] then
+          error("field key: missing type")
+        end
+        if val["$type"] ~= "go.chromium.org.luci.server.quota.quotapb.PolicyKey" then
+          error("field key: expected message type 'go.chromium.org.luci.server.quota.quotapb.PolicyKey', but got "..val["$type"])
+        end
+        val = PB.M["go.chromium.org.luci.server.quota.quotapb.PolicyKey"].marshal(val)
+        acc[2] = val
+      end
+
+      local unknown = obj["$unknown"]
+      if unknown ~= nil then
+        for k, v in next, unknown do acc[k] = v end
+      end
+      return acc
+    end,
+
+    unmarshal = function(raw)
+      local defaults = {}
+      local ret =  {
+        ["$unknown"] = {},
+        ["$type"] = "go.chromium.org.luci.server.quota.quotapb.PolicyID",
+        ["config"] = nil,
+        ["key"] = nil,
+      }
+      local dec = {
+        [1] = function(val) -- config: go.chromium.org.luci.server.quota.quotapb.PolicyConfigID
+          local T = type(val)
+          if T ~= "table" then
+            error("field config: expected table, but got "..T)
+          end
+          ret["config"] = PB.M["go.chromium.org.luci.server.quota.quotapb.PolicyConfigID"].unmarshal(val)
+        end,
+        [2] = function(val) -- key: go.chromium.org.luci.server.quota.quotapb.PolicyKey
+          local T = type(val)
+          if T ~= "table" then
+            error("field key: expected table, but got "..T)
+          end
+          ret["key"] = PB.M["go.chromium.org.luci.server.quota.quotapb.PolicyKey"].unmarshal(val)
+        end,
+      }
+      for k, v in next, raw do
+        local fn = dec[k]
+        if fn ~= nil then
+          fn(v)
+        else
+          ret["$unknown"][k] = v
+        end
+      end
+      return ret
+    end,
+    keys = {
+      ["config"] = true,
+      ["key"] = true,
+    },
+  },
+
+  ["go.chromium.org.luci.server.quota.quotapb.PolicyKey"] = {
+    marshal = function(obj)
+      local acc, val, T = {}, nil, nil, nil
+
+      val = obj["namespace"] -- 1: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field namespace: expected string, but got "..T)
+        end
+        acc[1] = val
+      end
+
+      val = obj["name"] -- 2: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field name: expected string, but got "..T)
+        end
+        acc[2] = val
+      end
+
+      val = obj["resource_type"] -- 3: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field resource_type: expected string, but got "..T)
+        end
+        acc[3] = val
+      end
+
+      local unknown = obj["$unknown"]
+      if unknown ~= nil then
+        for k, v in next, unknown do acc[k] = v end
+      end
+      return acc
+    end,
+
+    unmarshal = function(raw)
+      local defaults = {}
+      local ret =  {
+        ["$unknown"] = {},
+        ["$type"] = "go.chromium.org.luci.server.quota.quotapb.PolicyKey",
+        ["namespace"] = "",
+        ["name"] = "",
+        ["resource_type"] = "",
+      }
+      local dec = {
+        [1] = function(val) -- namespace: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field namespace: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field namespace: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field namespace: expected string, but got "..T)
+          end
+          ret["namespace"] = val
+        end,
+        [2] = function(val) -- name: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field name: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field name: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field name: expected string, but got "..T)
+          end
+          ret["name"] = val
+        end,
+        [3] = function(val) -- resource_type: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field resource_type: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field resource_type: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field resource_type: expected string, but got "..T)
+          end
+          ret["resource_type"] = val
+        end,
+      }
+      for k, v in next, raw do
+        local fn = dec[k]
+        if fn ~= nil then
+          fn(v)
+        else
+          ret["$unknown"][k] = v
+        end
+      end
+      return ret
+    end,
+    keys = {
+      ["namespace"] = true,
+      ["name"] = true,
+      ["resource_type"] = true,
     },
   },
 
