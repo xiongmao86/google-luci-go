@@ -758,6 +758,12 @@ func (c *GetConfigCall) HashOnly(hashOnly bool) *GetConfigCall {
 	return c
 }
 
+// Compressed sets the optional parameter "compressed":
+func (c *GetConfigCall) Compressed(compressed bool) *GetConfigCall {
+	c.urlParams_.Set("compressed", fmt.Sprint(compressed))
+	return c
+}
+
 // Revision sets the optional parameter "revision":
 func (c *GetConfigCall) Revision(revision string) *GetConfigCall {
 	c.urlParams_.Set("revision", revision)

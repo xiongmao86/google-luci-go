@@ -15,8 +15,11 @@
 package remote
 
 import (
+	"bytes"
+	"compress/zlib"
 	"context"
 	"encoding/base64"
+	"io"
 	"net/http"
 	"net/url"
 	"sort"
@@ -94,15 +97,21 @@ func (r *remoteImpl) GetConfig(ctx context.Context, configSet config.Set, path s
 		return nil, err
 	}
 
-	resp, err := srv.GetConfig(string(configSet), path).HashOnly(metaOnly).Context(ctx).Do()
+	resp, err := srv.GetConfig(string(configSet), path).HashOnly(metaOnly).Compressed(true).Context(ctx).Do()
 	if err != nil {
 		return nil, apiErr(err)
 	}
 
 	var decoded []byte
 	if !metaOnly {
-		decoded, err = base64.StdEncoding.DecodeString(resp.Content)
+		if decoded, err = base64.StdEncoding.DecodeString(resp.Content); err != nil {
+			return nil, err
+		}
+		reader, err := zlib.NewReader(bytes.NewReader(decoded))
 		if err != nil {
+			return nil, err
+		}
+		if decoded, err = io.ReadAll(reader); err != nil {
 			return nil, err
 		}
 	}
