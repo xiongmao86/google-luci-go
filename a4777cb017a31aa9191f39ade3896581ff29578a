@@ -16,6 +16,24 @@
       "message": "Is this still needed? Can it be removed?",
       "revId": "a4777cb017a31aa9191f39ade3896581ff29578a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "792616c7_d1826daf",
+        "filename": "milo/ui/src/components/result_entry/link_artifact.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-03-16T00:24:17Z",
+      "side": 1,
+      "message": "Addressed the questions in another CL: https://chromium-review.googlesource.com/c/infra/gerrit-plugins/buildbucket/+/4333145/comment/5663606e_e73a252b/",
+      "parentUuid": "33e674ab_4e53d1b5",
+      "revId": "a4777cb017a31aa9191f39ade3896581ff29578a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
