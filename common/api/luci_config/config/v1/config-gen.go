@@ -758,6 +758,12 @@ func (c *GetConfigCall) HashOnly(hashOnly bool) *GetConfigCall {
 	return c
 }
 
+// IsZlibCompressed sets the optional parameter "is_zlib_compressed":
+func (c *GetConfigCall) IsZlibCompressed(isZlibCompressed bool) *GetConfigCall {
+	c.urlParams_.Set("is_zlib_compressed", fmt.Sprint(isZlibCompressed))
+	return c
+}
+
 // Revision sets the optional parameter "revision":
 func (c *GetConfigCall) Revision(revision string) *GetConfigCall {
 	c.urlParams_.Set("revision", revision)
