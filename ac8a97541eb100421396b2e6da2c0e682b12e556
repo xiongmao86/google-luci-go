@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dafef02_a3a23386",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-16T21:37:11Z",
+      "side": 1,
+      "message": "Note: the generated file change is done by hand; will need to wait for luci-config re-deployment and regenerate.",
+      "revId": "ac8a97541eb100421396b2e6da2c0e682b12e556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
