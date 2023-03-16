@@ -16,11 +16,14 @@ package handler
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/logging"
+
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
@@ -28,13 +31,45 @@ import (
 	"go.chromium.org/luci/cv/internal/run/postaction"
 )
 
-const maxPostActionExecutionDuration = 8 * time.Minute
+const (
+	maxPostActionExecutionDuration = 8 * time.Minute
+)
 
-func (impl *Impl) onCompletedPostAction(ctx context.Context, rs *state.RunState, op *run.OngoingLongOps_Op, opCompleted *eventpb.LongOpCompleted) (*Result, error) {
-	opID := opCompleted.GetOperationId()
+func (impl *Impl) onCompletedPostAction(ctx context.Context, rs *state.RunState, op *run.OngoingLongOps_Op, opResult *eventpb.LongOpCompleted) (*Result, error) {
+	opID := opResult.GetOperationId()
 	rs = rs.ShallowCopy()
 	rs.RemoveCompletedLongOp(opID)
-	// TODO(ddoman): handle errors
+	summary := opResult.GetExecutePostAction().GetSummary()
+	label := fmt.Sprintf("PostAction[%s]", op.GetExecutePostAction().GetAction().GetName())
+
+	switch st := opResult.GetStatus(); {
+	// If there is a summary reported by the executor, add it to the run log,
+	// regardless of the stauts. For example, the op could be EXPIRED after
+	// a number of votes succeeded.
+	case len(summary) > 0:
+		rs.LogInfo(ctx, label, summary)
+
+	// If len(summary) == 0, it implies that the long op was completed before
+	// the PostAction execution handler was able to complete the action for at
+	// least one CL.
+	// e.g., the op expired before dispatched.
+	//
+	// The PostAction handler should set Summary if postaction.Executor.Do()
+	// was called.
+	case st == eventpb.LongOpCompleted_EXPIRED:
+		rs.LogInfo(ctx, label, "the execution deadline exceeded")
+	case st == eventpb.LongOpCompleted_FAILED:
+		rs.LogInfo(ctx, label, "the execution failed")
+	case st == eventpb.LongOpCompleted_CANCELLED:
+		rs.LogInfo(ctx, label, "the execution was cancelled")
+	case st == eventpb.LongOpCompleted_SUCCEEDED:
+		// This MUST be a bug.
+		// If the op succeeded, there should have been a summary.
+		logging.Errorf(ctx, "There is no summary, but executing %s succeeded", label)
+		rs.LogInfo(ctx, label, "the execution succeeded")
+	default:
+		panic(fmt.Errorf("unexpected LongOpCompleted status: %s", st))
+	}
 	return &Result{State: rs}, nil
 }
 
