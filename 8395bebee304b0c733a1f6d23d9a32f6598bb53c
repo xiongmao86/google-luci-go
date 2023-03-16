@@ -110,6 +110,30 @@
       },
       "revId": "8395bebee304b0c733a1f6d23d9a32f6598bb53c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d44fea9_5d0ada16",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-16T18:39:58Z",
+      "side": 1,
+      "message": "ok, I see. BBagent StartBuild reqs will be the only source of truth for the STARTED statue.",
+      "parentUuid": "7d00eb43_c2fe188d",
+      "range": {
+        "startLine": 135,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 59
+      },
+      "revId": "8395bebee304b0c733a1f6d23d9a32f6598bb53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
