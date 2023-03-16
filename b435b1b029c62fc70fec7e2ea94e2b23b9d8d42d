@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "780fd540_9d9d5226",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-16T23:40:39Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of passing the result for a method back via a property in the struct. This makes the executor no longer idempotent (even though it doesn\u0027t have to be). I would consider by returning the summary as part of the return of the `Do` method. I.e. `Do(ctx context.Context) (summary string, err error)`",
+      "revId": "b435b1b029c62fc70fec7e2ea94e2b23b9d8d42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1231ea28_6bc8ed08",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-16T23:40:39Z",
+      "side": 1,
+      "message": "I\u0027d make it more readable. For example, `cancellation has been requested before the post action even starts`.",
+      "range": {
+        "startLine": 56,
+        "startChar": 45,
+        "endLine": 56,
+        "endChar": 70
+      },
+      "revId": "b435b1b029c62fc70fec7e2ea94e2b23b9d8d42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "412c4407_81c60d55",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-16T23:40:39Z",
+      "side": 1,
+      "message": "At this point, it is very clear this is for Vote Gerrit Label, I think we can just say `fmt.Fprintf(\u0026s, \"Result for voting Gerrit labels post Run: \")` for better human readability.",
+      "revId": "b435b1b029c62fc70fec7e2ea94e2b23b9d8d42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "918b5bd5_e8a9b480",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-16T23:40:39Z",
+      "side": 1,
+      "message": "nit: all votes; ditto on L166 \u0026 L172",
+      "range": {
+        "startLine": 155,
+        "startChar": 18,
+        "endLine": 155,
+        "endChar": 23
+      },
+      "revId": "b435b1b029c62fc70fec7e2ea94e2b23b9d8d42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41a19f67_ce6a1f42",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-16T23:40:39Z",
+      "side": 1,
+      "message": "I would expect the logic is consistent with partial success case that it prints out all failed and cancelled CLs.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 41
+      },
+      "revId": "b435b1b029c62fc70fec7e2ea94e2b23b9d8d42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa70291_4f893af7",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-16T23:40:39Z",
+      "side": 1,
+      "message": "Why are we doing truncated join here? I feel like it will be better (and simpler!) to just show all failed or cancelled CL in the Run log.",
+      "range": {
+        "startLine": 177,
+        "startChar": 5,
+        "endLine": 177,
+        "endChar": 18
+      },
+      "revId": "b435b1b029c62fc70fec7e2ea94e2b23b9d8d42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
