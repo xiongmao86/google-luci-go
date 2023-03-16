@@ -62,6 +62,30 @@
       },
       "revId": "8395bebee304b0c733a1f6d23d9a32f6598bb53c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d00eb43_c2fe188d",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-03-16T03:28:40Z",
+      "side": 1,
+      "message": "The conclusion of that chat is still UpdateBuildTask will not touch the build status to make the API simple.\n\nThe change I agreed to make is to check the end status.",
+      "parentUuid": "661db846_6c55f41d",
+      "range": {
+        "startLine": 135,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 59
+      },
+      "revId": "8395bebee304b0c733a1f6d23d9a32f6598bb53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
