@@ -374,6 +374,8 @@ type LuciConfigGetConfigResponseMessage struct {
 
 	Url string `json:"url,omitempty"`
 
+	IsZlibCompressed bool `json:"is_zlib_compressed,omitempty"`
+
 	// ServerResponse contains the HTTP response code and headers from the
 	// server.
 	googleapi.ServerResponse `json:"-"`
@@ -755,6 +757,12 @@ func (s *Service) GetConfig(configSet string, path string) *GetConfigCall {
 // HashOnly sets the optional parameter "hash_only":
 func (c *GetConfigCall) HashOnly(hashOnly bool) *GetConfigCall {
 	c.urlParams_.Set("hash_only", fmt.Sprint(hashOnly))
+	return c
+}
+
+// AllowZlib sets the optional parameter "allow_zlib":
+func (c *GetConfigCall) AllowZlib(allowZlib bool) *GetConfigCall {
+	c.urlParams_.Set("allow_zlib", fmt.Sprint(allowZlib))
 	return c
 }
 
