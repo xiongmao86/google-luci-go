@@ -27,6 +27,7 @@ import (
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/client"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/credentials"
+	"google.golang.org/grpc/credentials/oauth"
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/errors"
@@ -142,7 +143,7 @@ func NewLegacy(ctx context.Context, addr string, instance string, opts auth.Opti
 		return cl, nil
 	}
 
-	creds, err := perRPCCreds(ctx, instance, opts, readOnly)
+	creds, err := oauth.NewApplicationDefault(ctx)
 	if err != nil {
 		return nil, err
 	}
