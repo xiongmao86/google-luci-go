@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d22d5932_20da0f42",
+        "filename": "common/api/luci_config/config/v1/config-gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-16T23:10:00Z",
+      "side": 1,
+      "message": "Got it. I thought the JSON is hand-crafted.",
+      "parentUuid": "c5ecab27_7c0c41b0",
+      "revId": "0564022699fbb543f2ce7286cf64225766df96ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f68bf017_e9fe7fca",
