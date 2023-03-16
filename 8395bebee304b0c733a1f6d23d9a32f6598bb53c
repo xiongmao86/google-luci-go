@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "8395bebee304b0c733a1f6d23d9a32f6598bb53c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea2b85eb_34000ebe",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-16T01:18:18Z",
+      "side": 1,
+      "message": "typo? \"ended\" -\u003e \"started\"",
+      "range": {
+        "startLine": 134,
+        "startChar": 4,
+        "endLine": 134,
+        "endChar": 25
+      },
+      "revId": "8395bebee304b0c733a1f6d23d9a32f6598bb53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "661db846_6c55f41d",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-03-16T01:18:18Z",
+      "side": 1,
+      "message": "It could happen, right? To double check, I remember we chatted last time [1]. `updateBuildTask` will trigger an async task flow to synthesis task status to build status. It means, it could be \"started\". So at here, it shouldn\u0027t be treated as an error. \n\n\n[1]https://chat.google.com/dm/5ahaagAAAAE/H3qretsNF20",
+      "range": {
+        "startLine": 135,
+        "startChar": 5,
+        "endLine": 135,
+        "endChar": 59
+      },
+      "revId": "8395bebee304b0c733a1f6d23d9a32f6598bb53c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
