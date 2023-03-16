@@ -149,6 +149,30 @@
       },
       "revId": "b435b1b029c62fc70fec7e2ea94e2b23b9d8d42d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db48d70_a97d3cbd",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-16T23:50:44Z",
+      "side": 1,
+      "message": "imo, this message will only be checked by the user or us if something goes wrong. In that case, it\u0027s probably better to show whatever information we have in hand rather than hiding the information for usability concern. Sure, we can make the message easier to digest by implementing something like \"click here to view all CLs\" but I don\u0027t think we should start with truncating inforation.",
+      "parentUuid": "75df5c39_c6fc3680",
+      "range": {
+        "startLine": 177,
+        "startChar": 5,
+        "endLine": 177,
+        "endChar": 18
+      },
+      "revId": "b435b1b029c62fc70fec7e2ea94e2b23b9d8d42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
