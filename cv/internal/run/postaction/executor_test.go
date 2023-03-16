@@ -17,9 +17,11 @@ package postaction
 import (
 	"context"
 	"fmt"
+	"strings"
 	"testing"
 	"time"
 
+	"go.chromium.org/luci/common/errors"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
 	"go.chromium.org/luci/gae/service/datastore"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -109,7 +111,7 @@ func TestExecutePostActionOp(t *testing.T) {
 		}
 
 		postActionCfg := &cfgpb.ConfigGroup_PostAction{
-			Name: "vote verification labels",
+			Name: "label-vote",
 			Action: &cfgpb.ConfigGroup_PostAction_VoteGerritLabels_{
 				VoteGerritLabels: &cfgpb.ConfigGroup_PostAction_VoteGerritLabels{},
 			},
@@ -139,11 +141,12 @@ func TestExecutePostActionOp(t *testing.T) {
 		}
 
 		Convey("votes labels", func() {
+			var exe *Executor
 			configPostVote("label-1", 2)
 			configPostVote("label-2", 0)
 
 			Convey("adds new labels", func() {
-				exe := newExecutor(ctx, makeRunWithCLs(gf.CI(gChange1)))
+				exe = newExecutor(ctx, makeRunWithCLs(gf.CI(gChange1)))
 				err := exe.Do(ctx)
 				So(err, ShouldBeNil)
 				So(listLabels(gChange1), ShouldResemble, map[string]int32{
@@ -153,7 +156,7 @@ func TestExecutePostActionOp(t *testing.T) {
 			})
 
 			Convey("leaves other labels as they are", func() {
-				exe := newExecutor(ctx, makeRunWithCLs(gf.CI(gChange1, gf.Vote("label-3", 1))))
+				exe = newExecutor(ctx, makeRunWithCLs(gf.CI(gChange1, gf.Vote("label-3", 1))))
 				err := exe.Do(ctx)
 				So(err, ShouldBeNil)
 				So(listLabels(gChange1), ShouldResemble, map[string]int32{
@@ -164,7 +167,7 @@ func TestExecutePostActionOp(t *testing.T) {
 			})
 
 			Convey("overrides the values if a given label already exists", func() {
-				exe := newExecutor(ctx, makeRunWithCLs(gf.CI(gChange1, gf.Vote("label-1", -1))))
+				exe = newExecutor(ctx, makeRunWithCLs(gf.CI(gChange1, gf.Vote("label-1", -1))))
 				err := exe.Do(ctx)
 				So(err, ShouldBeNil)
 				So(listLabels(gChange1), ShouldResemble, map[string]int32{
@@ -174,7 +177,7 @@ func TestExecutePostActionOp(t *testing.T) {
 			})
 
 			Convey("multi CL run", func() {
-				exe := newExecutor(ctx, makeRunWithCLs(gf.CI(gChange1), gf.CI(gChange2)))
+				exe = newExecutor(ctx, makeRunWithCLs(gf.CI(gChange1), gf.CI(gChange2)))
 				err := exe.Do(ctx)
 				So(err, ShouldBeNil)
 				So(listLabels(gChange1), ShouldResemble, map[string]int32{
@@ -186,6 +189,7 @@ func TestExecutePostActionOp(t *testing.T) {
 					"label-2": 0,
 				})
 			})
+			So(exe.Summary, ShouldEqual, "PostAction[label-vote]: votes succeeded")
 		})
 
 		Convey("cancel if requested", func() {
@@ -197,6 +201,7 @@ func TestExecutePostActionOp(t *testing.T) {
 			Convey("before the execution started", func() {
 				exe.IsCancelRequested = func() bool { return true }
 				So(exe.Do(ctx), ShouldErrLike, "CancelRequested")
+				So(exe.Summary, ShouldEqual, "PostAction[label-vote]: op-cancellation requested")
 			})
 			Convey("after the execution started", func() {
 				doErr := make(chan error)
@@ -224,6 +229,86 @@ func TestExecutePostActionOp(t *testing.T) {
 				case <-ctx.Done():
 					panic("mutation didn't start within 10 secs")
 				}
+			})
+		})
+
+		Convey("setVoteSummary", func() {
+			exe := newExecutor(ctx, makeRunWithCLs(gf.CI(gChange1)))
+			newRCLs := func(n int) []*run.RunCL {
+				var ret []*run.RunCL
+				for i := 0; i < n; i++ {
+					ret = append(ret, &run.RunCL{
+						ExternalID: changelist.MustGobID("example.com", int64(i+1)),
+					})
+				}
+				return ret
+			}
+			newErrs := func(n int, err error) errors.MultiError {
+				var ret errors.MultiError
+				for i := 0; i < n; i++ {
+					ret = append(ret, err)
+				}
+				return ret
+			}
+			var rcls []*run.RunCL
+			var errs errors.MultiError
+			permErr := errors.New("permanently succeeded")
+			summary := func() string {
+				exe.setVoteSummary(rcls, errs)
+				return exe.Summary
+			}
+
+			Convey("len(rcls) <= 4", func() {
+				rcls = newRCLs(4)
+				errs = newErrs(4, nil)
+
+				Convey("all succeeded/failed/cancelled", func() {
+					So(summary(), ShouldEqual, "PostAction[label-vote]: votes succeeded")
+					errs = newErrs(4, permErr)
+					So(summary(), ShouldEqual, "PostAction[label-vote]: votes failed")
+					errs = newErrs(4, cancelTag.Apply(permErr))
+					So(summary(), ShouldEqual, "PostAction[label-vote]: votes cancelled")
+				})
+				Convey("a mix of succeeded/failed/cancelled", func() {
+					// mix of all
+					errs[1], errs[2] = permErr, cancelTag.Apply(permErr)
+					So(summary(), ShouldEqual,
+						strings.Join([]string{
+							"PostAction[label-vote]: votes partially succeeded",
+							"- succeeded: https://example.com/c/1, https://example.com/c/4",
+							"- failed: https://example.com/c/2",
+							"- cancelled: https://example.com/c/3",
+						}, "\n"),
+					)
+				})
+			})
+
+			Convey("len(rcls) > 4", func() {
+				rcls = newRCLs(32)
+				errs = newErrs(32, nil)
+
+				Convey("all succeeded/failed/cancelled", func() {
+					So(summary(), ShouldEqual, "PostAction[label-vote]: votes succeeded")
+					errs = newErrs(32, permErr)
+					So(summary(), ShouldEqual, "PostAction[label-vote]: votes failed")
+					errs = newErrs(32, cancelTag.Apply(permErr))
+					So(summary(), ShouldEqual, "PostAction[label-vote]: votes cancelled")
+				})
+				Convey("a mix of succeeded/failed/cancelled", func() {
+					// mix of all
+					for i := 0; i < 8; i++ {
+						errs[2+i] = permErr
+						errs[20+i] = cancelTag.Apply(permErr)
+					}
+					So(summary(), ShouldEqual,
+						strings.Join([]string{
+							"PostAction[label-vote]: votes partially succeeded",
+							"- succeeded: https://example.com/c/1, https://example.com/c/2, https://example.com/c/11, https://example.com/c/12, ...(and 12 more CLs)",
+							"- failed: https://example.com/c/3, https://example.com/c/4, https://example.com/c/5, https://example.com/c/6, ...(and 4 more CLs)",
+							"- cancelled: https://example.com/c/21, https://example.com/c/22, https://example.com/c/23, https://example.com/c/24, ...(and 4 more CLs)",
+						}, "\n"),
+					)
+				})
 			})
 		})
 	})
