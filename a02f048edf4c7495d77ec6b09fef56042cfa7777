@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90475ac1_2b1fda11",
+        "filename": "milo/ui/src/pages/build_page/index.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "The only change in this CL is to add an InvocationProvider and add extra tabs in the wrapper rows.\n\nLet\u0027s address the comments in a separate CL.",
+      "parentUuid": "1e4f0d1e_7956309c",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5c47904_1ea2add4",
@@ -66,6 +84,24 @@
       "writtenOn": "2023-03-10T04:00:44Z",
       "side": 1,
       "message": "nit: extract component",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cadeee60_c37844da",
+        "filename": "milo/ui/src/pages/build_page/index.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a5c47904_1ea2add4",
       "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -87,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc630b5_841b964b",
+        "filename": "milo/ui/src/pages/build_page/index.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "59f81a0b_c84df65f",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f65eb527_b1e2eee1",
@@ -100,6 +154,24 @@
       "writtenOn": "2023-03-10T04:00:44Z",
       "side": 1,
       "message": "nit: extract component from fragment",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "312d6651_74b67e26",
+        "filename": "milo/ui/src/pages/build_page/index.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f65eb527_b1e2eee1",
       "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9669da6f_10f78d8d",
+        "filename": "milo/ui/src/pages/build_page/index.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a503ce32_6e378f3e",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2e95831_9d84ca7a",
@@ -134,6 +224,24 @@
       "writtenOn": "2023-03-10T04:00:44Z",
       "side": 1,
       "message": "move switch statement to a component",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9812510f_ee118bcc",
+        "filename": "milo/ui/src/pages/build_page/index.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c2e95831_9d84ca7a",
       "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d478f331_db3d6230",
+        "filename": "milo/ui/src/pages/build_page/index.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "506c1872_86f07a6d",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9789e256_c4e56789",
@@ -168,6 +294,24 @@
       "writtenOn": "2023-03-10T04:00:44Z",
       "side": 1,
       "message": "nit: Move this dialog closer to the openDialog definition.",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f513f06d_f4e31a3e",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/actions_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "I think it\u0027s better to keep it here. Otherwise we will create a dependency cycle between the overview_tab component and the actions_section component.\n\nI think it as the ActionsSection defines which dialog can be opened via user action, and the overview tab acts accordingly.\n\nMaybe a semantically more correct way of doing this is moving it to a separate file entirely (e.g. ./overview/contants.ts). But I think that\u0027s a bit too much since we don\u0027t have much other shared definitions.",
+      "parentUuid": "9789e256_c4e56789",
       "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -206,6 +350,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20128b95_8554cb66",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/build_log_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "Hmm. this is be behaviour inherited from the legacy milo build page (and lit version of it). And we don\u0027t have any user complains for this.\n\nI think it\u0027s better to keep the current design to keep the changes minimal.\nThe main purpose of this CL is to migrate the component to React.",
+      "parentUuid": "a1adfce4_4ab280b4",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc9e502e_0d952455",
@@ -219,6 +381,24 @@
       "writtenOn": "2023-03-10T04:00:44Z",
       "side": 1,
       "message": "ditto for the meaningful message",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b945da3_2bb9eb26",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/experiments_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "Likewise.",
+      "parentUuid": "bc9e502e_0d952455",
       "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -240,6 +420,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e076da_278f1b32",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/failed_tests_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15eeab00_8dcd152a",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ac89ac3_8b933b36",
@@ -253,6 +451,24 @@
       "writtenOn": "2023-03-10T04:00:44Z",
       "side": 1,
       "message": "minor nit: use labeled loops to break out of the outer one.",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec085ae6_7b3aca12",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/failed_tests_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ac89ac3_8b933b36",
       "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -276,6 +492,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74f5d1b0_952019a5",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/infra_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure if MUI Grid is a better fit here.\nWe don\u0027t want the automatic spacing feature.\nMUI Grid doesn\u0027t let us specify which should go into the first column and which should go into the second column. It\u0027s a flex box after all.\n\nAnd I think this is tabular data. In the sense that rearranging the cells will break the component.\nAnd MUI table isn\u0027t a good fit since it\u0027s too heavy.",
+      "parentUuid": "aea198be_b34cbafb",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1696af3_754d6504",
         "filename": "milo/ui/src/pages/build_page/overview_tab/infra_section.tsx",
         "patchSetId": 13
@@ -287,6 +521,24 @@
       "writtenOn": "2023-03-10T04:00:44Z",
       "side": 1,
       "message": "this should be a separate component, try to avoid adding large fragments in the component template.",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fe9cd03_2426e30c",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/infra_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "Hmm. Those are just individual, unreusable rows though.\nI\u0027m not sure breaking this into \u003cSwarmingTaskRow /\u003e, \u003cBotRow /\u003e, etc is a good idea.\nConsidering that they will be highly coupled with the parent component and not reusable anyway.",
+      "parentUuid": "b1696af3_754d6504",
       "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -308,6 +560,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7bf9b74_917e420e",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/input_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "It\u0027s not really a table. It\u0027s more of a key-value display.\nTypically there are only 2~3 rows for this section.\n\nMUI table will be too heavy for this component.",
+      "parentUuid": "f6d8a39d_f295a740",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e0e94ef_6182ab81",
@@ -325,6 +595,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1dc051b_6e0b9ad2",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/output_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "Yes. This is just for consistency with the other key-value display sections.",
+      "parentUuid": "4e0e94ef_6182ab81",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa8995bf_02e56c80",
@@ -338,6 +626,24 @@
       "writtenOn": "2023-03-10T04:00:44Z",
       "side": 1,
       "message": "can we move the css to classes? I see that the we use a mixture of both, the problem with that is that it might create a harder to control styling and harder to make a style that overrides other styles.",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2e6d388_891488d7",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/summary_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-16T23:39:08Z",
+      "side": 1,
+      "message": "I agree. But let\u0027s address this after we replace webpack and starts supporting namespaced css classes.",
+      "parentUuid": "fa8995bf_02e56c80",
       "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
