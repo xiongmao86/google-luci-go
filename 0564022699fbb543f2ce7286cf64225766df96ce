@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7042ba07_6b427c14",
+        "filename": "common/api/luci_config/config/v1/config-gen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-16T22:05:26Z",
+      "side": 1,
+      "message": "I think this file is generated so we should make the change [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/api/luci_config/config/v1/config-api.json;l\u003d31-50;drc\u003d7c1b5d273d3531aa08c863014d32f7da117ac807) and regenerate the client.",
+      "revId": "0564022699fbb543f2ce7286cf64225766df96ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68bf017_e9fe7fca",
+        "filename": "config/impl/remote/remote.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-16T22:05:26Z",
+      "side": 1,
+      "message": "nit-nit: `base64.NewDecoder(base64.StdEncoding, strings.NewReader(resp.Content))` feels more efficient here",
+      "range": {
+        "startLine": 110,
+        "startChar": 32,
+        "endLine": 110,
+        "endChar": 56
+      },
+      "revId": "0564022699fbb543f2ce7286cf64225766df96ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
