@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c8c8f10_8d79b138",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-03-16T22:07:42Z",
+      "side": 1,
+      "message": "Switched to regular mutex and fixed race.",
+      "revId": "f3ca6d54a2d23a1d51daeb71bb5eeca7c0e47ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
