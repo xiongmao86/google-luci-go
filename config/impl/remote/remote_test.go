@@ -15,10 +15,13 @@
 package remote
 
 import (
+	"bytes"
+	"compress/zlib"
 	"context"
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -29,8 +32,22 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 )
 
-func encodeToB(s string) string {
-	return base64.StdEncoding.EncodeToString([]byte(s))
+func encodeToB(s string, compress bool) string {
+	var b []byte
+	if compress {
+		buf := &bytes.Buffer{}
+		w := zlib.NewWriter(buf)
+		if _, err := io.WriteString(w, s); err != nil {
+			panic(err)
+		}
+		if err := w.Close(); err != nil {
+			panic(err)
+		}
+		b = buf.Bytes()
+	} else {
+		b = []byte(s)
+	}
+	return base64.StdEncoding.EncodeToString(b)
 }
 
 func testTools(code int, resp any) (*httptest.Server, config.Interface) {
@@ -56,7 +73,7 @@ func TestRemoteCalls(t *testing.T) {
 	Convey("Should pass through calls to the generated API", t, func() {
 		Convey("GetConfig", func() {
 			server, remoteImpl := testTools(200, map[string]string{
-				"content":      encodeToB("hi"),
+				"content":      encodeToB("hi", true),
 				"content_hash": "bar",
 				"revision":     "3",
 				"url":          "config_url",
@@ -107,7 +124,7 @@ func TestRemoteCalls(t *testing.T) {
 			server, remoteImpl := testTools(200, map[string]any{
 				"configs": [...]any{map[string]string{
 					"config_set":   "a",
-					"content":      encodeToB("hi"),
+					"content":      encodeToB("hi", false),
 					"content_hash": "bar",
 					"revision":     "3",
 				}},
