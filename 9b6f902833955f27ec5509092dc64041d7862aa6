@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cc65ac8_9a5bab64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-03-16T20:22:52Z",
+      "side": 1,
+      "message": "Switched to using permissions type from other proto to not have to do conversions everywhere.",
+      "revId": "9b6f902833955f27ec5509092dc64041d7862aa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
