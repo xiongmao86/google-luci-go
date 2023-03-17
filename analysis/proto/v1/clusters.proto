@@ -419,9 +419,20 @@ message ClusterSummary {
         // calculated using all of the failures in the cluster.
         // For suggested clusters, the residual metric value is calculated
         // using the failures in the cluster which are not also part of a
-        // bug cluster. In this way, measures attributed the bug clusters
+        // bug cluster. In this way, measures attributed to bug clusters
         // are not counted again against suggested clusters.
         int64 value = 1;
+
+        // The value of the cluster metric for every 24-hour period in the
+        // queried time range, in reverse chronological order
+        // i.e. the first entry is the metric value for the 24-hour period
+        // immediately preceding the time range's latest time.
+        //
+        // Note that even if the queried time range is not a multiple of
+        // 24-hour periods, every entry in this field will still be the metric
+        // value for a 24-hour period. The start time for the earliest period
+        // will be pushed back such that it spans exactly 24 hours.
+        repeated int64 daily_breakdown = 2;
     }
 
     // The values of cluster metrics. The key of the map is the identifier

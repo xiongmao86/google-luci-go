@@ -17,6 +17,7 @@ package analysis
 import (
 	"context"
 	"fmt"
+	"math"
 	"sort"
 	"strings"
 
@@ -58,6 +59,7 @@ func resolveAlgorithm(algorithm string) string {
 }
 
 const MetricValueColumnSuffix = "value"
+const metricByDayColumnSuffix = "_by_day"
 
 type QueryClusterSummariesOptions struct {
 	// A filter on the underlying failures to include in the clusters.
@@ -70,6 +72,11 @@ type QueryClusterSummariesOptions struct {
 	TimeRange *pb.TimeRange
 }
 
+type MetricValue struct {
+	Value          int64
+	DailyBreakdown []int64
+}
+
 // ClusterSummary represents a summary of the cluster's failures
 // and their impact.
 type ClusterSummary struct {
@@ -77,7 +84,7 @@ type ClusterSummary struct {
 	ExampleFailureReason bigquery.NullString
 	ExampleTestID        string
 	UniqueTestIDs        int64
-	MetricValues         map[metrics.ID]int64
+	MetricValues         map[metrics.ID]*MetricValue
 }
 
 func defaultOrder(ms []metrics.Definition) []aip.OrderBy {
@@ -130,6 +137,9 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 		return nil, errors.Annotate(err, "time_range").Tag(InvalidArgumentTag).Err()
 	}
 
+	duration := options.TimeRange.Latest.AsTime().Sub(options.TimeRange.Earliest.AsTime())
+	maxDayIndex := int64(math.Ceil(duration.Hours()/24)) - 1
+
 	// Note that the content of the filter and order_by clause is untrusted
 	// user input and is validated as part of the Where/OrderBy clause
 	// generation here.
@@ -155,6 +165,10 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 	// number of distinct failures / other items in the cluster.
 	var precomputeList []string
 	var metricSelectList []string
+	var metricValueColumnList []string
+	var dailyClustersNoGapsList []string
+	var metricByDayAggList []string
+	var metricByDayColumnList []string
 	for _, metric := range options.Metrics {
 		itemIdentifier := "unique_test_result_id"
 		if metric.CountSQL != "" {
@@ -169,6 +183,14 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 		metricColumnName := metric.ColumnName(MetricValueColumnSuffix)
 		metricSelect := fmt.Sprintf("APPROX_COUNT_DISTINCT(IF(%s,%s,NULL)) AS %s,", filterIdentifier, itemIdentifier, metricColumnName)
 		metricSelectList = append(metricSelectList, metricSelect)
+		metricValueColumnList = append(metricValueColumnList, fmt.Sprintf("%s,", metricColumnName))
+
+		metricByDayColumnName := metricColumnName + metricByDayColumnSuffix
+		dailyClustersNoGapsSelect := fmt.Sprintf("COALESCE(c.%s, 0) AS %s,", metricColumnName, metricColumnName)
+		dailyClustersNoGapsList = append(dailyClustersNoGapsList, dailyClustersNoGapsSelect)
+		metricByDayAggSelect := fmt.Sprintf("ARRAY_AGG(%s ORDER BY day_index) AS %s,", metricColumnName, metricByDayColumnName)
+		metricByDayAggList = append(metricByDayAggList, metricByDayAggSelect)
+		metricByDayColumnList = append(metricByDayColumnList, fmt.Sprintf("%s,", metricByDayColumnName))
 	}
 
 	sql := `
@@ -177,6 +199,7 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 				project,
 				cluster_algorithm,
 				cluster_id,
+				DIV(EXTRACT(HOUR from @latest - partition_time), 24) as day_index,
 				test_id,
 				failure_reason,
 				CONCAT(chunk_id, '/', COALESCE(chunk_index, 0)) as unique_test_result_id,
@@ -189,18 +212,88 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 				AND project = @project
 				AND (` + whereClause + `)
 				AND realm IN UNNEST(@realms)
+		),
+
+		clusters AS (
+			SELECT
+				cluster_algorithm,
+				cluster_id,
+				ANY_VALUE(failure_reason.primary_error_message) AS example_failure_reason,
+				MIN(test_id) AS example_test_id,
+				APPROX_COUNT_DISTINCT(test_id) AS unique_test_ids,
+				` + strings.Join(metricSelectList, "\n") + `
+			FROM clustered_failure_precompute
+			GROUP BY
+				cluster_algorithm,
+				cluster_id
+		),
+
+		daily_clusters AS (
+			SELECT
+				cluster_algorithm,
+				cluster_id,
+				day_index,
+				ANY_VALUE(failure_reason.primary_error_message) AS example_failure_reason,
+				MIN(test_id) AS example_test_id,
+				` + strings.Join(metricSelectList, "\n") + `
+			FROM clustered_failure_precompute
+			GROUP BY
+				cluster_algorithm,
+				cluster_id,
+				day_index
+		),
+
+		cluster_days AS (
+			SELECT
+				cluster_algorithm,
+				cluster_id,
+				day_index,
+			FROM clusters
+			CROSS JOIN
+				UNNEST(GENERATE_ARRAY(0, @maxDayIndex)) AS day_index
+		),
+
+		daily_clusters_no_gaps AS (
+			SELECT
+				d.cluster_algorithm,
+				d.cluster_id,
+				d.day_index,
+				` + strings.Join(dailyClustersNoGapsList, "\n") + `
+			FROM cluster_days d
+			LEFT OUTER JOIN
+				daily_clusters c
+			ON
+				d.cluster_algorithm = c.cluster_algorithm
+				AND d.cluster_id = c.cluster_id
+				AND d.day_index = c.day_index
+		),
+
+		daily_clusters_agg AS (
+			SELECT
+				cluster_algorithm,
+				cluster_id,
+				` + strings.Join(metricByDayAggList, "\n") + `
+			FROM daily_clusters_no_gaps
+			GROUP BY
+				cluster_algorithm,
+				cluster_id
 		)
+
 		SELECT
-			cluster_algorithm,
-			cluster_id,
-			ANY_VALUE(failure_reason.primary_error_message) AS example_failure_reason,
-			MIN(test_id) AS example_test_id,
-			APPROX_COUNT_DISTINCT(test_id) AS unique_test_ids,
-		    ` + strings.Join(metricSelectList, "\n") + `
-		FROM clustered_failure_precompute
-		GROUP BY
-			cluster_algorithm,
-			cluster_id
+			c.cluster_algorithm,
+			c.cluster_id,
+			example_failure_reason,
+			example_test_id,
+			unique_test_ids,
+			` + strings.Join(metricValueColumnList, "\n") + `
+			` + strings.Join(metricByDayColumnList, "\n") + `
+		FROM
+			clusters c
+		JOIN
+			daily_clusters_agg d
+		ON
+			c.cluster_algorithm = d.cluster_algorithm
+			AND c.cluster_id = d.cluster_id
 		` + orderByClause + `
 		LIMIT 1000
 	`
@@ -212,7 +305,8 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 		bigquery.QueryParameter{Name: "realms", Value: options.Realms},
 		bigquery.QueryParameter{Name: "project", Value: luciProject},
 		bigquery.QueryParameter{Name: "earliest", Value: options.TimeRange.Earliest.AsTime()},
-		bigquery.QueryParameter{Name: "latest", Value: options.TimeRange.Latest.AsTime()})
+		bigquery.QueryParameter{Name: "latest", Value: options.TimeRange.Latest.AsTime()},
+		bigquery.QueryParameter{Name: "maxDayIndex", Value: maxDayIndex})
 
 	job, err := q.Run(ctx)
 	if err != nil {
@@ -241,9 +335,14 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 		row.ExampleFailureReason = rowVals.NullString("example_failure_reason")
 		row.ExampleTestID = rowVals.String("example_test_id")
 		row.UniqueTestIDs = rowVals.Int64("unique_test_ids")
-		row.MetricValues = make(map[metrics.ID]int64, len(options.Metrics))
+		row.MetricValues = make(map[metrics.ID]*MetricValue, len(options.Metrics))
 		for _, metric := range options.Metrics {
-			row.MetricValues[metric.ID] = rowVals.Int64(metric.ColumnName(MetricValueColumnSuffix))
+			metricColumnName := metric.ColumnName(MetricValueColumnSuffix)
+			metricByDayColumnName := metricColumnName + metricByDayColumnSuffix
+			row.MetricValues[metric.ID] = &MetricValue{
+				Value:          rowVals.Int64(metricColumnName),
+				DailyBreakdown: rowVals.Int64s(metricByDayColumnName),
+			}
 		}
 		if err := rowVals.Error(); err != nil {
 			return nil, errors.Annotate(err, "marshal cluster summary row").Err()

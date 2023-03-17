@@ -654,10 +654,19 @@ func TestClusters(t *testing.T) {
 						Algorithm: rulesalgorithm.AlgorithmName,
 						ID:        rs[0].RuleID,
 					},
-					MetricValues: map[metrics.ID]int64{
-						metrics.HumanClsFailedPresubmit.ID:    1,
-						metrics.CriticalFailuresExonerated.ID: 2,
-						metrics.Failures.ID:                   3,
+					MetricValues: map[metrics.ID]*analysis.MetricValue{
+						metrics.HumanClsFailedPresubmit.ID: {
+							Value:          1,
+							DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+						},
+						metrics.CriticalFailuresExonerated.ID: {
+							Value:          2,
+							DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+						},
+						metrics.Failures.ID: {
+							Value:          3,
+							DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+						},
 					},
 					ExampleFailureReason: bigquery.NullString{Valid: true, StringVal: "Example failure reason."},
 					ExampleTestID:        "TestID 1",
@@ -667,10 +676,19 @@ func TestClusters(t *testing.T) {
 						Algorithm: "reason-v3",
 						ID:        "cccccc00000000000000000000000001",
 					},
-					MetricValues: map[metrics.ID]int64{
-						metrics.HumanClsFailedPresubmit.ID:    4,
-						metrics.CriticalFailuresExonerated.ID: 5,
-						metrics.Failures.ID:                   6,
+					MetricValues: map[metrics.ID]*analysis.MetricValue{
+						metrics.HumanClsFailedPresubmit.ID: {
+							Value:          4,
+							DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+						},
+						metrics.CriticalFailuresExonerated.ID: {
+							Value:          5,
+							DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+						},
+						metrics.Failures.ID: {
+							Value:          6,
+							DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+						},
 					},
 					ExampleFailureReason: bigquery.NullString{Valid: true, StringVal: "Example failure reason 2."},
 					ExampleTestID:        "TestID 3",
@@ -681,10 +699,19 @@ func TestClusters(t *testing.T) {
 						Algorithm: rulesalgorithm.AlgorithmName,
 						ID:        "01234567890abcdef01234567890abcdef",
 					},
-					MetricValues: map[metrics.ID]int64{
-						metrics.HumanClsFailedPresubmit.ID:    7,
-						metrics.CriticalFailuresExonerated.ID: 8,
-						metrics.Failures.ID:                   9,
+					MetricValues: map[metrics.ID]*analysis.MetricValue{
+						metrics.HumanClsFailedPresubmit.ID: {
+							Value:          7,
+							DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+						},
+						metrics.CriticalFailuresExonerated.ID: {
+							Value:          8,
+							DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+						},
+						metrics.Failures.ID: {
+							Value:          9,
+							DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+						},
 					},
 					ExampleFailureReason: bigquery.NullString{Valid: true, StringVal: "Example failure reason."},
 					ExampleTestID:        "TestID 1",
@@ -768,9 +795,18 @@ func TestClusters(t *testing.T) {
 								Url:      "https://bugs.chromium.org/p/chromium/issues/detail?id=7654321",
 							},
 							Metrics: map[string]*pb.ClusterSummary_MetricValue{
-								metrics.HumanClsFailedPresubmit.ID.String():    {Value: 1},
-								metrics.CriticalFailuresExonerated.ID.String(): {Value: 2},
-								metrics.Failures.ID.String():                   {Value: 3},
+								metrics.HumanClsFailedPresubmit.ID.String(): {
+									Value:          1,
+									DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+								},
+								metrics.CriticalFailuresExonerated.ID.String(): {
+									Value:          2,
+									DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+								},
+								metrics.Failures.ID.String(): {
+									Value:          3,
+									DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+								},
 							},
 						},
 						{
@@ -780,9 +816,18 @@ func TestClusters(t *testing.T) {
 							},
 							Title: `Example failure reason 2.`,
 							Metrics: map[string]*pb.ClusterSummary_MetricValue{
-								metrics.HumanClsFailedPresubmit.ID.String():    {Value: 4},
-								metrics.CriticalFailuresExonerated.ID.String(): {Value: 5},
-								metrics.Failures.ID.String():                   {Value: 6},
+								metrics.HumanClsFailedPresubmit.ID.String(): {
+									Value:          4,
+									DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+								},
+								metrics.CriticalFailuresExonerated.ID.String(): {
+									Value:          5,
+									DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+								},
+								metrics.Failures.ID.String(): {
+									Value:          6,
+									DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+								},
 							},
 						},
 						{
@@ -792,9 +837,18 @@ func TestClusters(t *testing.T) {
 							},
 							Title: `(rule archived)`,
 							Metrics: map[string]*pb.ClusterSummary_MetricValue{
-								metrics.HumanClsFailedPresubmit.ID.String():    {Value: 7},
-								metrics.CriticalFailuresExonerated.ID.String(): {Value: 8},
-								metrics.Failures.ID.String():                   {Value: 9},
+								metrics.HumanClsFailedPresubmit.ID.String(): {
+									Value:          7,
+									DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+								},
+								metrics.CriticalFailuresExonerated.ID.String(): {
+									Value:          8,
+									DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+								},
+								metrics.Failures.ID.String(): {
+									Value:          9,
+									DailyBreakdown: []int64{0, 2, 0, 7, 3, 6, 3},
+								},
 							},
 						},
 					},
@@ -1528,7 +1582,7 @@ func copyClusterSummary(cs *analysis.ClusterSummary, queriedMetrics []metrics.De
 		ExampleFailureReason: cs.ExampleFailureReason,
 		ExampleTestID:        cs.ExampleTestID,
 		UniqueTestIDs:        cs.UniqueTestIDs,
-		MetricValues:         make(map[metrics.ID]int64),
+		MetricValues:         make(map[metrics.ID]*analysis.MetricValue),
 	}
 	for _, m := range queriedMetrics {
 		result.MetricValues[m.ID] = cs.MetricValues[m.ID]
