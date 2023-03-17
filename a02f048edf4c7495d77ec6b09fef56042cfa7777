@@ -580,6 +580,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ccaa85a_46f66586",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/infra_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-17T05:53:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0b020d4_493583c1",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1696af3_754d6504",
@@ -629,6 +647,24 @@
       "side": 1,
       "message": "being coupled is fine, at the end of the day all components are coupled. it doesn\u0027t have to be called `\u003cSwarmingTaskRow /\u003e` it can be `\u003cSwarmingTaskData /\u003e` We do this all the time in our components in LUCI analysis.\nIt hase several benifits: first it makes the component far easier to maintain and extend as it is a composition of smaller pieces. Second it localises the state to smaller components, so unerelated components don\u0027t re-render if a sibling updates.",
       "parentUuid": "4fe9cd03_2426e30c",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "558032da_5dc41418",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/infra_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-17T05:53:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70cb3a1d_c69ebc8e",
       "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
