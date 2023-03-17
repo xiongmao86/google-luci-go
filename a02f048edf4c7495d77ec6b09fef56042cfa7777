@@ -333,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a6cdbd_6942cbff",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/actions_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-17T01:14:30Z",
+      "side": 1,
+      "message": "Currently we already have 2 tooltip implementations.\nThe built-in title and the lit-element tooltip.\nAdding a 3rd one will make the style highly inconsistent.\nLet\u0027s converge all of this in a later CL.",
+      "parentUuid": "dee0cb4f_56fd473c",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1adfce4_4ab280b4",
