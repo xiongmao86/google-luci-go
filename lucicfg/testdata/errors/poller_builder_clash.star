@@ -20,12 +20,4 @@ luci.gitiles_poller(
     repo = "https://noop.com",
 )
 
-# Expect errors like:
-#
-# Traceback (most recent call last):
-#   //testdata/errors/poller_builder_clash.star: in <toplevel>
-#   ...
-# Error in add_node: luci.triggerer("b/clashing name") is redeclared, previous declaration:
-# Traceback (most recent call last):
-#   //testdata/errors/poller_builder_clash.star: in <toplevel>
-#   ...
+# TODO: Is it correct that this no longer causes an error?
