@@ -22,6 +22,30 @@
       },
       "revId": "c0fd77168aee387e9c36b8acc15080de9018c14a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f25af45_bc274cf1",
+        "filename": "cv/internal/run/postaction/executor_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-17T16:29:09Z",
+      "side": 1,
+      "message": "that\u0027s a good idea. done.",
+      "parentUuid": "5908f39c_cac23b15",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 14
+      },
+      "revId": "c0fd77168aee387e9c36b8acc15080de9018c14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
