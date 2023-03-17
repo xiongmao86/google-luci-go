@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aaeadf4_395d1a19",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-17T00:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "780fd540_9d9d5226",
+      "revId": "b435b1b029c62fc70fec7e2ea94e2b23b9d8d42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1231ea28_6bc8ed08",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-16T23:40:39Z",
       "side": 1,
       "message": "I\u0027d make it more readable. For example, `cancellation has been requested before the post action even starts`.",
+      "range": {
+        "startLine": 56,
+        "startChar": 45,
+        "endLine": 56,
+        "endChar": 70
+      },
+      "revId": "b435b1b029c62fc70fec7e2ea94e2b23b9d8d42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "230e8702_be9c970e",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-17T00:56:21Z",
+      "side": 1,
+      "message": "Done. I removed \"PostAction[%s]\" because the next CL sets the Run LogEntry label with it. Explained further in another comment.",
+      "parentUuid": "1231ea28_6bc8ed08",
       "range": {
         "startLine": 56,
         "startChar": 45,
@@ -58,6 +100,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ca6477_3cb9fc3b",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-17T00:56:21Z",
+      "side": 1,
+      "message": "I removed L152, because the next CL actually sets the label of the LogEntry with the action name.\n\n```\nfunc (impl *Impl) onCompletedPostAction(...) {\n    label :\u003d fmt.Sprintf(\"PostAction[%s]\", foo.GetAction().GetName())\n\n    switch ...; {\n        case len(summary) \u003e 0:\n            rs.LogInfo(ctx, label, summary)\n    }\n```\n\nI added the suggested message to L159.",
+      "parentUuid": "412c4407_81c60d55",
+      "revId": "b435b1b029c62fc70fec7e2ea94e2b23b9d8d42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "918b5bd5_e8a9b480",
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "620a8c04_4106d7ed",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-17T00:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "918b5bd5_e8a9b480",
+      "range": {
+        "startLine": 155,
+        "startChar": 18,
+        "endLine": 155,
+        "endChar": 23
+      },
+      "revId": "b435b1b029c62fc70fec7e2ea94e2b23b9d8d42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41a19f67_ce6a1f42",
@@ -94,6 +178,30 @@
       "writtenOn": "2023-03-16T23:40:39Z",
       "side": 1,
       "message": "I would expect the logic is consistent with partial success case that it prints out all failed and cancelled CLs.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 41
+      },
+      "revId": "b435b1b029c62fc70fec7e2ea94e2b23b9d8d42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecfcdb3e_c1502956",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-17T00:56:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41a19f67_ce6a1f42",
       "range": {
         "startLine": 168,
         "startChar": 0,
@@ -165,6 +273,30 @@
       "side": 1,
       "message": "imo, this message will only be checked by the user or us if something goes wrong. In that case, it\u0027s probably better to show whatever information we have in hand rather than hiding the information for usability concern. Sure, we can make the message easier to digest by implementing something like \"click here to view all CLs\" but I don\u0027t think we should start with truncating inforation.",
       "parentUuid": "75df5c39_c6fc3680",
+      "range": {
+        "startLine": 177,
+        "startChar": 5,
+        "endLine": 177,
+        "endChar": 18
+      },
+      "revId": "b435b1b029c62fc70fec7e2ea94e2b23b9d8d42d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d79ffc4_d7ce6f3e",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-17T00:56:21Z",
+      "side": 1,
+      "message": "acked. done",
+      "parentUuid": "3db48d70_a97d3cbd",
       "range": {
         "startLine": 177,
         "startChar": 5,
