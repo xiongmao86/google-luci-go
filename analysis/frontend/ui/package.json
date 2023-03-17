@@ -73,6 +73,7 @@
     "@vaadin/router": "^1.7.4",
     "dayjs": "^1.10.8",
     "esbuild-sass-plugin": "^2.2.3",
+    "imurmurhash": "^0.1.4",
     "nanoid": "^3.3.3",
     "react": "^17.0.2",
     "react-chartjs-2": "^4.0.1",

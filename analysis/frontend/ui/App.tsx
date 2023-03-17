@@ -35,6 +35,7 @@ import HomePage from './src/views/home/home_page';
 import NewRulePage from './src/views/new_rule/new_rule';
 import Rule from './src/views/rule/rule';
 import RulesPage from './src/views/rules/rules_page';
+import LogPage from './src/views/log/log_page';
 import BugPage from './src/views/bug/bug_page/bug_page';
 
 const queryClient = new QueryClient(
@@ -66,6 +67,9 @@ const App = () => {
                 <Route index element={<ClustersPage />} />
                 <Route path=':algorithm/:id' element={<ClusterPage />} />
               </Route>
+              <Route path='logs'>
+                <Route path=':invocationId/:testId/:resultId' element={<LogPage />} />
+              </Route>
             </Route>
             <Route path='*' element={<NotFoundPage />} />
           </Route>
@@ -75,5 +79,6 @@ const App = () => {
     </SnackbarContextWrapper>
   );
 };
+// http://127.0.0.1:8800/p/chromium/logs/task-chromium-swarm.appspot.com-60ee975734287011/ninja:%2F%2F:blink_web_tests%2Fvirtual%2Fmedia-foundation-for-clear-dcomp%2Fmedia%2Fvideo-move-to-document-pip.html/62100ee7-00594/stderr
 
 export default App;
