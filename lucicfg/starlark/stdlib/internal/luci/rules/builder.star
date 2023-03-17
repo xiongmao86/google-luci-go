@@ -339,7 +339,7 @@ def _builder(
 
     # Add a node that carries the full definition of the builder.
     builder_key = keys.builder(bucket_key.id, name)
-    graph.add_node(builder_key, props = props)
+    graph.add_node(builder_key, props = props, idempotent = True)
     graph.add_edge(bucket_key, builder_key)
     graph.add_edge(builder_key, executable_key)
     if props["task_backend"]:
@@ -353,7 +353,7 @@ def _builder(
 
     # Setup nodes that indicate this builder can be referenced in 'triggered_by'
     # relations (either via its bucket-scoped name or via its global name).
-    triggerer_key = triggerer.add(builder_key)
+    triggerer_key = triggerer.add(builder_key, idempotent = True)
 
     # Link to builders triggered by this builder.
     for t in validate.list("triggers", triggers):

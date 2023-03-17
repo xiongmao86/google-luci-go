@@ -269,7 +269,7 @@ def _builder_ref_add(target):
     graph.add_edge(short, target)
 
     full = keys.builder_ref("%s/%s" % (bucket, builder))
-    graph.add_node(full)
+    graph.add_node(full, idempotent = True)
     graph.add_edge(full, target)
 
     return full
