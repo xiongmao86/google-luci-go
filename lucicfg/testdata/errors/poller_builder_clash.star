@@ -1,3 +1,4 @@
+#!/usr/bin/env lucicfg
 luci.project(
     name = "proj",
     buildbucket = "cr-buildbucket.appspot.com",
@@ -19,13 +20,3 @@ luci.gitiles_poller(
     bucket = "b",
     repo = "https://noop.com",
 )
-
-# Expect errors like:
-#
-# Traceback (most recent call last):
-#   //testdata/errors/poller_builder_clash.star: in <toplevel>
-#   ...
-# Error in add_node: luci.triggerer("b/clashing name") is redeclared, previous declaration:
-# Traceback (most recent call last):
-#   //testdata/errors/poller_builder_clash.star: in <toplevel>
-#   ...
