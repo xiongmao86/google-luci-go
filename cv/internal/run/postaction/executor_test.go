@@ -200,17 +200,17 @@ func TestExecutePostActionOp(t *testing.T) {
 			})
 			Convey("after the execution started", func() {
 				doErr := make(chan error)
-				go func() {
-					doErr <- exe.Do(ctx)
-					close(doErr)
-				}()
-
 				mutStarted := make(chan struct{})
 				mutDone := make(chan struct{})
 				exe.testBeforeCLMutation = func(ctx context.Context, rcl *run.RunCL, req *gerritpb.SetReviewRequest) {
 					close(mutStarted)
 					<-mutDone
 				}
+				go func() {
+					doErr <- exe.Do(ctx)
+					close(doErr)
+				}()
+
 				select {
 				case <-mutStarted:
 					exe.IsCancelRequested = func() bool { return true }
