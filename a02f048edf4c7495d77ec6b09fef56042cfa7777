@@ -334,6 +334,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee8496ba_de9ef35a",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/actions_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-17T03:49:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f513f06d_f4e31a3e",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dee0cb4f_56fd473c",
@@ -546,6 +564,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0b020d4_493583c1",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/infra_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-17T03:49:57Z",
+      "side": 1,
+      "message": "A grid can have rows and you can specify what goes on the first row and what goes on the second row.\nAlso the MUI table is not that heavy for that small table.",
+      "parentUuid": "74f5d1b0_952019a5",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1696af3_754d6504",
         "filename": "milo/ui/src/pages/build_page/overview_tab/infra_section.tsx",
         "patchSetId": 13
@@ -581,6 +617,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70cb3a1d_c69ebc8e",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/infra_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-17T03:49:57Z",
+      "side": 1,
+      "message": "being coupled is fine, at the end of the day all components are coupled. it doesn\u0027t have to be called `\u003cSwarmingTaskRow /\u003e` it can be `\u003cSwarmingTaskData /\u003e` We do this all the time in our components in LUCI analysis.\nIt hase several benifits: first it makes the component far easier to maintain and extend as it is a composition of smaller pieces. Second it localises the state to smaller components, so unerelated components don\u0027t re-render if a sibling updates.",
+      "parentUuid": "4fe9cd03_2426e30c",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f6d8a39d_f295a740",
         "filename": "milo/ui/src/pages/build_page/overview_tab/input_section.tsx",
         "patchSetId": 13
@@ -610,6 +664,24 @@
       "side": 1,
       "message": "It\u0027s not really a table. It\u0027s more of a key-value display.\nTypically there are only 2~3 rows for this section.\n\nMUI table will be too heavy for this component.",
       "parentUuid": "f6d8a39d_f295a740",
+      "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d762ab_245a9d6a",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/input_section.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-17T03:49:57Z",
+      "side": 1,
+      "message": "might be a good fit for MUI table.",
+      "parentUuid": "a7bf9b74_917e420e",
       "revId": "a02f048edf4c7495d77ec6b09fef56042cfa7777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
