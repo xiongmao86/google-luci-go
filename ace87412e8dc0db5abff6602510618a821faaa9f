@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd8031b2_6a211fc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2023-03-18T00:24:06Z",
+      "side": 1,
+      "message": "This was the simplest way to do what I\u0027m trying to do, but I\u0027m not sure if it\u0027s a good idea. Feel free to reject it if this isn\u0027t a good idea :)",
+      "revId": "ace87412e8dc0db5abff6602510618a821faaa9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
