@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "687d16f2_1493ca4f",
+        "filename": "auth_service/internal/realmsinternals/config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-03-18T22:57:17Z",
+      "side": 1,
+      "message": "Done, in struct.",
+      "parentUuid": "010b33bb_cd0c6c69",
+      "revId": "f3ca6d54a2d23a1d51daeb71bb5eeca7c0e47ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3aaad0e_269d56b7",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-03-17T03:28:00Z",
       "side": 1,
       "message": "I know errgroup is helping you here but its generally a good idea to always defer unlock locks to prevent a panic. It\u0027s a lot of work to pass the lock around to different functions but I suggest having a separate function to get the config set .\n\nfunc getConfigSet(project, config, configs, lock) (string, configset, error) {\nif !(project\u003d\u003dcria || project \u003d\u003dcriadev) {\n  lock.Lock()\n  defer lock.Unlock() \n  if _, ok :\u003d configs[realms.Interna...]; ok {\n   return err..\n  }\n  return realms.InternalPrj, config.Set(project), err \n}\nreturn project, config.ProjectSet(project), nil\n}\n\nideally you\u0027re able to add a struct somewhere so you don\u0027t have to keep passing the locks around.",
+      "range": {
+        "startLine": 153,
+        "startChar": 5,
+        "endLine": 153,
+        "endChar": 20
+      },
+      "revId": "f3ca6d54a2d23a1d51daeb71bb5eeca7c0e47ec6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0f3fdd_2bd13da4",
+        "filename": "auth_service/internal/realmsinternals/config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-03-18T22:57:17Z",
+      "side": 1,
+      "message": "Good advice, thank you! Done, looks much cleaner now.",
+      "parentUuid": "a3aaad0e_269d56b7",
       "range": {
         "startLine": 153,
         "startChar": 5,
