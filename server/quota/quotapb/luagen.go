@@ -24,8 +24,8 @@ import (
 func main() {
 	luagen.Main(
 		&quotapb.Account{},
+		&quotapb.ApplyOpsRequest{},
 		&quotapb.ApplyOpsResponse{},
-		&quotapb.OpError{},
 		&quotapb.Policy{},
 		&quotapb.UpdateAccountsInput{},
 		quotapb.Op_NO_OPTIONS,
