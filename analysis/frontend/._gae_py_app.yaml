@@ -1,0 +1,30 @@
+{
+  "automatic_scaling": {
+    "max_concurrent_requests": 20,
+    "target_cpu_utilization": 0.9,
+    "target_throughput_utilization": 0.9
+  },
+  "entrypoint": "main -auth-service-host chrome-infra-auth-dev.appspot.com -config-service-host luci-config.appspot.com -ts-mon-account app-engine-metric-publishers@prodx-mon-chrome-infra.google.com.iam.gserviceaccount.com -encrypted-cookies-client-id 171536942974-su83vlacqnbccpm2h32ki6gs5a2hi7eo.apps.googleusercontent.com -frontend-client-id 171536942974-su83vlacqnbccpm2h32ki6gs5a2hi7eo.apps.googleusercontent.com -encrypted-cookies-client-secret sm://oauth-client-secret -encrypted-cookies-redirect-url https://luci-analysis-dev.appspot.com/auth/openid/callback -encrypted-cookies-tink-aead-key sm://tink-aead-primary -root-secret sm://root-secret -spanner-database projects/luci-analysis-dev/instances/dev/databases/luci-analysis-dev -disable-project-scoped-auth=True -buganizer-mode=disable -buganizer-endpoint-base=placeholder-issuetracker-c2p -buganizer-endpoint-oauth-scope=https://www.googleapis.com/auth/placeholder\n",
+  "handlers": [
+    {
+      "secure": "always",
+      "static_dir": "ui/dist",
+      "url": "/static"
+    },
+    {
+      "login": "admin",
+      "script": "auto",
+      "secure": "always",
+      "url": "/_ah/push-handlers/.*"
+    },
+    {
+      "script": "auto",
+      "secure": "always",
+      "url": "/.*"
+    }
+  ],
+  "instance_class": "F4",
+  "runtime": "go120",
+  "service": "default",
+  "service_account": "luci-analysis-dev@appspot.gserviceaccount.com"
+}

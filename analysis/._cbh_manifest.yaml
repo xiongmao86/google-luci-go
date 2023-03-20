@@ -1,0 +1,1 @@
+{"name": "gae_app", "inputsdir": "..", "build": [{"go_gae_bundle": "${inputsdir}/analysis/frontend/._gae_py_app.yaml", "dest": "${contextdir}/analysis/frontend"}, {"go_gae_bundle": "${inputsdir}/analysis/result-ingestion/._gae_py_service-result-ingestion.yaml", "dest": "${contextdir}/analysis/result-ingestion"}]}
