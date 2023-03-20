@@ -117,14 +117,9 @@ func orchestrate(ctx context.Context) error {
 		statusGauge.Set(ctx, status)
 	}()
 
-	projectCfg, err := config.Projects(ctx)
+	projects, err := state.ReadProjects(span.Single(ctx))
 	if err != nil {
-		status = "failure"
-		return errors.Annotate(err, "get projects config").Err()
-	}
-	var projects []string
-	for project := range projectCfg {
-		projects = append(projects, project)
+		return errors.Annotate(err, "get projects").Err()
 	}
 	// The order of projects affects worker allocations if projects
 	// are entitled to fractional workers. Ensure the project order
@@ -388,11 +383,14 @@ func condenseShardProgressIntoRunProgress(ctx context.Context, projects []string
 // results of the last run and the current configuration, algorithms and rules
 // versions.
 func nextProjectRun(ctx context.Context, project string, runEnd time.Time, workers workerAllocation, lastRun *runs.ReclusteringRun) (*runs.ReclusteringRun, error) {
+	latestConfigVersion := config.StartingEpoch
 	projectCfg, err := config.Project(ctx, project)
-	if err != nil {
+	if err != nil && !errors.Is(err, config.NotExistsErr) {
 		return nil, errors.Annotate(err, "get project config").Err()
 	}
-	latestConfigVersion := projectCfg.LastUpdated.AsTime()
+	if projectCfg != nil {
+		latestConfigVersion = projectCfg.LastUpdated.AsTime()
+	}
 
 	// run.Progress is a value between 0 and 1000 * lastRun.ShardCount.
 	progress := int(lastRun.Progress / lastRun.ShardCount)
