@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84293f36_eafb3770",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-03-20T00:38:04Z",
+      "side": 1,
+      "message": "nice work",
+      "revId": "b2a53db7e87110d13d4463edb7b7d51ccaf7fa2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19ca380a_ed8810c1",
+        "filename": "auth_service/internal/realmsinternals/config.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-03-20T00:38:04Z",
+      "side": 1,
+      "message": "you can probably just have this without the defer below the map assignment in simple cases like this where theres no way the lock won\u0027t be unlocked. upto you !",
+      "range": {
+        "startLine": 170,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 20
+      },
+      "revId": "b2a53db7e87110d13d4463edb7b7d51ccaf7fa2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
