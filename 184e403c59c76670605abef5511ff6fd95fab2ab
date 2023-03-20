@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62da8a19_4c10fdbf",
+        "filename": "analysis/internal/clustering/ingestion/ingest.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-20T05:36:18Z",
+      "side": 1,
+      "message": "WDYT about:\n\n1. Moving this defaulting into config.Project(...)?\n\nWith the present defaulting outside, if a project has configuration and then deletes it, the LastUpdatedTime of the configuration rolls backwards to StartEpoch, contrary to the assumptions made everywhere else in the system. Moving the defaulting inside config.Project(...) does not fix this in and of itself, but does motivate\n\n2. modifying the project config backend (project_config.go) to keep an entry in datastore recording the time of deletion, to avoid a timestamp rollback situation.\n\nThe defaulting + entry in datastore to prevent time rollbacks on deletion is part of the same logical abstraction, hence proposing to do (1) and (2) together.\n\n3. Updating the existing project validation (config.ValidateProjectConfig) to make all top-level configuration elements optional?\n\nThen we can continue to have the invariant that config.Project(...) will only return valid configurations.\n\n4. Making sure we check top-level configuration elements are configured before we use them?\n\nI am particularly concerned bug filing might break after (3) if a project checks in an empty config.",
+      "revId": "184e403c59c76670605abef5511ff6fd95fab2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
