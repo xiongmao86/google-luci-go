@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2468d67_f6457577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-20T18:57:25Z",
+      "side": 1,
+      "message": "lgtm as an initial experiment, but this shouldn\u0027t be hard-coded like this, I think.",
+      "revId": "b0c74ef709941304fc4b5aa4c12db1f7d8a598e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0cd29a_70ff7fe3",
+        "filename": "logdog/server/archivist/archivist.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-20T18:57:25Z",
+      "side": 1,
+      "message": "why 18 and not like 10? If this is calculated to the current scaling parameters of the archivist... I would honestly like to see this be passed in via CLI, and have the deployment set it.",
+      "range": {
+        "startLine": 54,
+        "startChar": 47,
+        "endLine": 54,
+        "endChar": 52
+      },
+      "revId": "b0c74ef709941304fc4b5aa4c12db1f7d8a598e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
