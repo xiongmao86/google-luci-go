@@ -48,6 +48,10 @@ import (
 const (
 	tsEntriesField = "entries"
 	tsIndexField   = "index"
+	// The maximum number of bytes that the Cloud Logger will keep in memory
+	// before triggering a flush op. Before changing this value, ensure that
+	// the archivst VMs are configured with enough RAMs to handle the buffers.
+	cloudLoggingBufferLimit = 18 * 1024 * 1024 // 18MiB
 )
 
 var logIDRe = regexp.MustCompile(`^[[:alnum:]._\-][[:alnum:]./_\-]{0,510}`)
@@ -702,6 +706,7 @@ func (sa *stagedArchival) stage() (err error) {
 					"namespace":  sa.desc.GetPrefix(),
 					"job":        "cloud-logging-export",
 				},
+				cl.BufferedByteLimit(cloudLoggingBufferLimit),
 			}),
 		)
 	}
