@@ -142,18 +142,21 @@ func NewLegacy(ctx context.Context, addr string, instance string, opts auth.Opti
 		return cl, nil
 	}
 
-	creds, err := perRPCCreds(ctx, instance, opts, readOnly)
-	if err != nil {
-		return nil, err
-	}
+	// creds, err := oauth.NewApplicationDefault(ctx)
+	// if err != nil {
+	// 	return nil, err
+	// }
 	dialParams := client.DialParams{
-		Service:            "remotebuildexecution.googleapis.com:443",
-		TransportCredsOnly: true,
+		Service: "remotebuildexecution.googleapis.com:443",
+		// TransportCredsOnly:    true,
+		CredFile:              "${HOME}/.config/gcloud/application_default_credentials.json",
+		UseApplicationDefault: true,
 	}
 
-	cl, err := client.NewClient(ctx, instance, dialParams, Options(creds)...)
+	cl, err := client.NewClient(ctx, instance, dialParams, Options(nil)...)
 	if err != nil {
 		logging.Errorf(ctx, "failed to create casclient: %+v", err)
+		errors.Log(ctx, err)
 		return nil, errors.Annotate(err, "failed to create client").Err()
 	}
 	return cl, nil
@@ -177,9 +180,11 @@ func Options(creds credentials.PerRPCCredentials) []client.Opt {
 	// file chunk, so there isn't a risk of setting a timeout that's to low for
 	// large files.
 	rpcTimeouts["Write"] = 2 * time.Minute
-
-	return []client.Opt{
-		&client.PerRPCCreds{Creds: creds},
+	var ret []client.Opt
+	if creds != nil {
+		ret = append(ret, &client.PerRPCCreds{Creds: creds})
+	}
+	ret = append(ret,
 		client.CASConcurrency(casConcurrency),
 		client.UtilizeLocality(true),
 		&client.TreeSymlinkOpts{
@@ -198,7 +203,9 @@ func Options(creds credentials.PerRPCCredentials) []client.Opt {
 		client.ExecutableMode(0700),
 		client.RegularMode(0600),
 		client.CompressedBytestreamThreshold(0),
-	}
+		client.StartupCapabilities(false),
+	)
+	return ret
 }
 
 // ContextWithMetadata attaches RBE related metadata with tool name to the
