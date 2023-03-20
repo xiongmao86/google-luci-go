@@ -16,6 +16,98 @@
       "message": "ping (: it\u0027d be great if I can land this today.",
       "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7013cb64_749540bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-20T15:41:03Z",
+      "side": 1,
+      "message": "I\u0027m so sorry I didn\u0027t get to this CL last Friday as I have to leave early. I\u0027ll make sure this CL lands today.",
+      "parentUuid": "7cdcc89a_1a8a535c",
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "826d3a80_24e10466",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-20T15:41:03Z",
+      "side": 1,
+      "message": "nit: I would first move this to L82 which is closer to where it is used rather than top of file because it is only used for `voteGerritLabels` to tell subsequent code that a CL mutation has been cancelled. Also, I\u0027d suggest to use create an error variable rather than tagging the error because the message in original error has never been used. For example, we can just return `var errOpCancel \u003d errors.New(\"CL mutation aborted because of operation is cancelled\")`",
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91264384_79802fe3",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-20T15:41:03Z",
+      "side": 1,
+      "message": "nit: consider adding some documentation for return value as the return argument is not named.",
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae4f19ab_8bba42d4",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-20T15:41:03Z",
+      "side": 1,
+      "message": "Apart from the summary, I think it\u0027d be better to record the error (at least internally) so that we can answer the question from our customer that why does the gerrit vote fail. Follow up CL is fine.",
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68d7f21_4b10646d",
+        "filename": "cv/internal/run/postaction/executor_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-20T15:41:03Z",
+      "side": 1,
+      "message": "This doesn\u0027t read right :)",
+      "range": {
+        "startLine": 249,
+        "startChar": 26,
+        "endLine": 249,
+        "endChar": 47
+      },
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
