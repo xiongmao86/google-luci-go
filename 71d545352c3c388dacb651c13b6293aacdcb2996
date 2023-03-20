@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93bbe366_1f7cd965",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-20T16:21:43Z",
+      "side": 1,
+      "message": "If I read the [documentation of Flatten](https://pkg.go.dev/go.chromium.org/luci/common/errors#Flatten) correctly, it is trying to flatten a nested Multi-Error to a flat Multi-Error instead of flatten the multi error to a single error. Also, I believe the String method of multi error will [truncate the error](https://chromium.googlesource.com/infra/luci/luci-go/+/4c45cf00904c/common/errors/multierror.go#41) if there are more than 1 error in multi error. So there are chances that upper level logging doesn\u0027t really log everything, this kinda reconcile with my other comment which is to log error inside the executor.\n\n\u003e Is there any reason why you prefer the error? That \"we can just return it\" doesn\u0027t tell me why it\u0027s better\n\nThe reason is that it will be more efficient (though marginally) to compare the equality of two error rather than walking the error tree (though here, it will be one single node only), extracting the tag information and then comparing. Since I don\u0027t see the text in the original error being very important, I prefer err variable to tag.",
+      "parentUuid": "f49ad939_5bc00b35",
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91264384_79802fe3",
         "filename": "cv/internal/run/postaction/executor.go",
         "patchSetId": 8
@@ -143,6 +161,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7138ffea_eb648099",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-20T16:21:43Z",
+      "side": 1,
+      "message": "PTAL the [other comment](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4343615/comment/826d3a80_24e10466/). tl;dr is\n\n1. I think relying on logging at the upper level is somewhat fragile\n1. multi-error will be truncated for more than 1 error causing loss of information.",
+      "parentUuid": "9f1c66ce_4dbc19a8",
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f68d7f21_4b10646d",
         "filename": "cv/internal/run/postaction/executor_test.go",
         "patchSetId": 8
@@ -178,6 +214,30 @@
       "side": 1,
       "message": "you didn\u0027t get the joke 😊",
       "parentUuid": "f68d7f21_4b10646d",
+      "range": {
+        "startLine": 249,
+        "startChar": 26,
+        "endLine": 249,
+        "endChar": 47
+      },
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e19eaca3_a7aadf58",
+        "filename": "cv/internal/run/postaction/executor_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-20T16:21:43Z",
+      "side": 1,
+      "message": ":P",
+      "parentUuid": "0332e898_148cf955",
       "range": {
         "startLine": 249,
         "startChar": 26,
