@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f60c5da3_3affe88c",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-20T16:33:41Z",
+      "side": 1,
+      "message": "Even though the string method of MultiError truncates, the caller can iterate and manipulate each error, if necessary. That said, you are right that relying on logging at the upper level is somewhat fragile, (and Flatten returns the MultiError as error)\n\nI will make the following changes.\n- Executor.Do() returns MultiError\n- ExecutePostActionOp.Do() will iterate and print error logs as necessary.\n(I would still truncate errors so that it\u0027d print at most 5 perm errors, though)\n- replace tag w/ err",
+      "parentUuid": "93bbe366_1f7cd965",
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91264384_79802fe3",
         "filename": "cv/internal/run/postaction/executor.go",
         "patchSetId": 8
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "PTAL the [other comment](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4343615/comment/826d3a80_24e10466/). tl;dr is\n\n1. I think relying on logging at the upper level is somewhat fragile\n1. multi-error will be truncated for more than 1 error causing loss of information.",
       "parentUuid": "9f1c66ce_4dbc19a8",
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77c9ca3_85b4cf05",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-20T16:33:41Z",
+      "side": 1,
+      "message": "responded in another comment.",
+      "parentUuid": "7138ffea_eb648099",
       "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
