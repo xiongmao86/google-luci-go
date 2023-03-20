@@ -109,6 +109,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fc5cbce_91e1cac9",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-20T16:37:22Z",
+      "side": 1,
+      "message": "hm..I found that it\u0027s much easier to print the error logs inside Executor.Do(). It\u0027s because Executor.Do() may return a transient single error, like one from LoadRunCLs(), or errors.New(\"cancellation requested\").\n\nIt\u0027d be harder for the ExecutorPostActionOp to parse those if the returned error can be either of them.",
+      "parentUuid": "f60c5da3_3affe88c",
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91264384_79802fe3",
         "filename": "cv/internal/run/postaction/executor.go",
         "patchSetId": 8
