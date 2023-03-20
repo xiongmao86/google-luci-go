@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f49ad939_5bc00b35",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-20T15:46:34Z",
+      "side": 1,
+      "message": "\u003e\u003e Also, I\u0027d suggest to use create an error variable rather than tagging the error because the message in original error has never been used. For example, we can just return\n\nIt\u0027s not necessarily true. The MultiErrors are flattened into a single error, and the parent call will log the error. yeah, it doesn\u0027t log the error into the user-visible run-logs, though. Is there any reason why you prefer the error? That \"we can just return it\" doesn\u0027t tell me why it\u0027s better",
+      "parentUuid": "826d3a80_24e10466",
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91264384_79802fe3",
         "filename": "cv/internal/run/postaction/executor.go",
         "patchSetId": 8
@@ -100,6 +118,30 @@
       "writtenOn": "2023-03-20T15:41:03Z",
       "side": 1,
       "message": "This doesn\u0027t read right :)",
+      "range": {
+        "startLine": 249,
+        "startChar": 26,
+        "endLine": 249,
+        "endChar": 47
+      },
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0332e898_148cf955",
+        "filename": "cv/internal/run/postaction/executor_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-20T15:46:34Z",
+      "side": 1,
+      "message": "you didn\u0027t get the joke 😊",
+      "parentUuid": "f68d7f21_4b10646d",
       "range": {
         "startLine": 249,
         "startChar": 26,
