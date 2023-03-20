@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d764dcf6_ea7764d4",
+        "filename": "cv/internal/run/impl/handler/post_action.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-20T16:31:19Z",
+      "side": 1,
+      "message": "nit: was exceeded",
+      "range": {
+        "startLine": 56,
+        "startChar": 49,
+        "endLine": 56,
+        "endChar": 57
+      },
+      "revId": "963602f63a521d63e264f32f3e6ccacdf4158f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142d8038_598f0e75",
+        "filename": "cv/internal/run/impl/handler/post_action.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-20T16:31:19Z",
+      "side": 1,
+      "message": "There\u0027s no documentation to suggest this restriction or code to mandate this restriction (for example, return error in execute_post_action.go if summary is empty). Also, I feel like it is okay for summary to be empty when the operation  succeeds (i.e. nothing special needs to be reported). WDYT of just remove this restriction?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 79
+      },
+      "revId": "963602f63a521d63e264f32f3e6ccacdf4158f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
