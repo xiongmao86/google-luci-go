@@ -146,6 +146,9 @@ type Settings struct {
 	//
 	// May be empty, if no export is configured.
 	CloudLoggingProjectID string
+	// CloudLoggingBufferLimit is the maximum number of bytes that the Cloud
+	// Logger will keep in memory before flushing them out.
+	CloudLoggingBufferLimit int
 }
 
 // SettingsLoader returns archival Settings for a given project.
@@ -703,6 +706,7 @@ func (sa *stagedArchival) stage() (err error) {
 					"job":        "cloud-logging-export",
 				},
 			}),
+			cl.BufferedByteLimit(sa.CloudLoggingBufferLimit),
 		)
 	}
 
