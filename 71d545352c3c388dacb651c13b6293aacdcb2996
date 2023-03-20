@@ -145,6 +145,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2df74249_8249eb7a",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-20T17:32:13Z",
+      "side": 1,
+      "message": "The native way just lgtm enough. I think we may want to lower the log level to warning because if it is some transient Gerrit error, our error reporting may become super noisy. But it\u0027s okay to do it later on so that we get early signal on what has failed when this feature just launched.\n\nAlso, I\u0027d like to point out something in your earlier response.\n\u003eFlatten returns the MultiError as error\n\nFlatten error is not supposed to be used to convert MultiError to error. Flatten error is used for cases like converting nest MultiError like `[[err1, err2], [err3, [err4, err5]], err6]` (len(errs) \u003d\u003d 3) to single dimension multi error`[err1, err2, err3, err4, err5, err6]` (len(errs) \u003d\u003d 6) where `[]` stands for a multi error. \n\nIn fact, MultiError itself is an error already because it has [implemented](https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/common/errors/multierror.go#33) the [error interface](https://go.dev/blog/error-handling-and-go#the-error-type). Therefore, errors.Flatten here is pretty much a no-op and I bet the complier would be happy even if you just return errs on L133",
+      "parentUuid": "241f7cf0_6647bb74",
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91264384_79802fe3",
         "filename": "cv/internal/run/postaction/executor.go",
         "patchSetId": 8

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f06f208_606850a6",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-20T17:32:13Z",
+      "side": 1,
+      "message": "nit: Del",
+      "revId": "8d055b1e58b237fa3c8eaba2322ba64462b57ca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
