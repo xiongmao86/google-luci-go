@@ -129,3 +129,11 @@ func Project(ctx context.Context, project string, minimumVersion time.Time) (*Pr
 		return val, nil
 	}
 }
+
+// NewEmptyProject returnes an empty project config.
+func NewEmptyProject() *ProjectConfig {
+	return &ProjectConfig{
+		Config:      &configpb.ProjectConfig{},
+		LastUpdated: config.StartingEpoch,
+	}
+}

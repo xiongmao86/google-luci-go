@@ -209,8 +209,11 @@ func (i *Ingester) writeChunk(ctx context.Context, opts Options, chunkSeq int, c
 	}
 
 	cfg, err := compiledcfg.Project(ctx, opts.Project, config.StartingEpoch)
-	if err != nil {
+	if err != nil && !errors.Is(err, compiledcfg.NotExistsErr) {
 		return errors.Annotate(err, "obtain config").Err()
+	}
+	if cfg == nil {
+		cfg = compiledcfg.NewEmptyProject()
 	}
 
 	update, err := reclustering.PrepareUpdate(ctx, ruleset, cfg, chunk, clusterState)
