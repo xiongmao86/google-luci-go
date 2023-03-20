@@ -489,7 +489,10 @@ func (c *clustersServer) QueryClusterSummaries(ctx context.Context, req *pb.Quer
 			Metrics:   make(map[string]*pb.ClusterSummary_MetricValue),
 		}
 		for id, metricValue := range c.MetricValues {
-			cs.Metrics[string(id)] = &pb.ClusterSummary_MetricValue{Value: metricValue}
+			cs.Metrics[string(id)] = &pb.ClusterSummary_MetricValue{
+				Value:          metricValue.Value,
+				DailyBreakdown: metricValue.DailyBreakdown,
+			}
 		}
 
 		if c.ClusterID.IsBugCluster() {
