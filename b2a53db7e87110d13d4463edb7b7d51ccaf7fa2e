@@ -39,6 +39,30 @@
       },
       "revId": "b2a53db7e87110d13d4463edb7b7d51ccaf7fa2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53c7a43c_147f3e49",
+        "filename": "auth_service/internal/realmsinternals/config.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-03-20T17:12:20Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "19ca380a_ed8810c1",
+      "range": {
+        "startLine": 170,
+        "startChar": 1,
+        "endLine": 170,
+        "endChar": 20
+      },
+      "revId": "b2a53db7e87110d13d4463edb7b7d51ccaf7fa2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
