@@ -182,6 +182,10 @@ export interface ClusterSummary {
 export interface MetricValue {
   // 64-bit integer serialized as a string.
   value?: string;
+
+  // Metric values for each 24-hour period within the queried time range,
+  // in reverse chronological order, as 64-bit integers serialized as strings.
+  dailyBreakdown?: string[];
 }
 
 export interface QueryClusterFailuresRequest {
