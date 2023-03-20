@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "241f7cf0_6647bb74",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-20T16:57:09Z",
+      "side": 1,
+      "message": "ok. I did it in a naive way. PTAL. ;)\n- didn\u0027t log the cancelled CL lists, as it will show up in the Run Logs, anyways.\n- logged the failures via logging.Errorf() for each separately. It could produce hundreds of error logs. However, I think it wouldn\u0027t be terribly bad, and seeing all the errors would be useful in many cases, which are typically with a small number of CLs.",
+      "parentUuid": "3fc5cbce_91e1cac9",
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91264384_79802fe3",
         "filename": "cv/internal/run/postaction/executor.go",
         "patchSetId": 8
