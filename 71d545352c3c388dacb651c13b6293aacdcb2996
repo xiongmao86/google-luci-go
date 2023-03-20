@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54f2b57f_2264e3d5",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-20T16:06:59Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "91264384_79802fe3",
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae4f19ab_8bba42d4",
@@ -101,6 +119,24 @@
       "writtenOn": "2023-03-20T15:41:03Z",
       "side": 1,
       "message": "Apart from the summary, I think it\u0027d be better to record the error (at least internally) so that we can answer the question from our customer that why does the gerrit vote fail. Follow up CL is fine.",
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f1c66ce_4dbc19a8",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-20T16:06:59Z",
+      "side": 1,
+      "message": "- At L129, this returns the error.\n- the longop handler returns it to the runProcessor{}\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/longops/execute_post_action.go;l\u003d45-46\n- the runProcessor{} returns it to TQ, and I expect that TQ would log the error.\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/manager.go;l\u003d138\n\nPlease let me know if I missed something.",
+      "parentUuid": "ae4f19ab_8bba42d4",
       "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
