@@ -163,6 +163,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7ebc1a3_784df5b7",
+        "filename": "cv/internal/run/postaction/executor.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-20T17:46:42Z",
+      "side": 1,
+      "message": "\u003e\u003e errors.Flatten here is pretty much a no-op and I bet the complier would be happy even if you just return errs on L133\n\nThat\u0027s a good point. However, I believe that there is also another (popular) use case for Flatten(). Let\u0027s say that a MultiError contains only nil errors. The multi error itself is not nil, and the receiver of the error has to cast it to MultiError and iterate the included errors to count how many non-nil errors were included.\n\nFlatten() is used to iterate them and return nil if all errors are nil, and that\u0027s why I used Flatten() here.",
+      "parentUuid": "2df74249_8249eb7a",
+      "revId": "71d545352c3c388dacb651c13b6293aacdcb2996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91264384_79802fe3",
         "filename": "cv/internal/run/postaction/executor.go",
         "patchSetId": 8
