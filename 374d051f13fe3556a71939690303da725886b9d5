@@ -16,6 +16,24 @@
       "message": "can you use `reserved` for this?\n\n```\nreserved \"history_options\";\nreserved 3;\n```\n\nOtherwise code may still set or read this field.",
       "revId": "374d051f13fe3556a71939690303da725886b9d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c088694b_0fdd85b4",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-21T22:50:30Z",
+      "side": 1,
+      "message": "If I use reserved, will the existing config still be accepted?\nIIRC the textproto files are particularly finicky about compatibility and will fail validation if there are \"extra\" fields.",
+      "parentUuid": "61290f71_2d508878",
+      "revId": "374d051f13fe3556a71939690303da725886b9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
