@@ -16,6 +16,41 @@
       "message": "Note: This is different from https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4289807. In that CL, we check for the difference between history[i-1] and the one before it. Here we check for the difference between history[i] and the one before it. It means we only consider a position as change point if is is different from the commit before it.\n\nWhen I keep the logic from https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4289807, the unit tests failed.",
       "revId": "fb373c030a704d2c64533093b2df64102c68273e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6aa2c51_d0226911",
+        "filename": "analysis/internal/changepoints/bayesian/bayesian.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-21T00:26:50Z",
+      "side": 1,
+      "message": "There is some refactoring that I wanted to do on this but didn\u0027t because the code was still experimental / a hack. Without this I think the method is too complicated to be understood, let alone allow resolution of such (possible) correctness issues.\n\nI propose we review and land this CL instead (taken from this CL, with cleanup):\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4354815",
+      "parentUuid": "f59496e4_d2b36cb6",
+      "revId": "fb373c030a704d2c64533093b2df64102c68273e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f16ab185_d65e3735",
+        "filename": "analysis/internal/changepoints/bayesian/commit_position.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-21T00:26:50Z",
+      "side": 1,
+      "message": "In the experiment, I only had verdict-level data at my disposal. The correct thing to use however is run-level data.",
+      "revId": "fb373c030a704d2c64533093b2df64102c68273e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
