@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8918ec20_90b2a151",
+        "filename": "lucicfg/starlark/stdlib/proto_doc.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-21T17:30:04Z",
+      "side": 1,
+      "message": "this now gives the following lint warning. Shouldn\u0027t this be `blob`?\n```\n$ ./fmt-lint.sh\nstarlark/stdlib/proto_doc.star:84: unused-variable: Variable \"blob\" is unused. Please remove it.\nError: some *.star files have linter warnings, please fix them\n```",
+      "range": {
+        "startLine": 100,
+        "startChar": 18,
+        "endLine": 100,
+        "endChar": 22
+      },
+      "revId": "778457196b3aa1b3daa5f62837d7b605d55b24fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
