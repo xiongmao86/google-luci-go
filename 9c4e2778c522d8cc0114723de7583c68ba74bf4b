@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd9a2c7_ba1d8228",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-03-21T03:09:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8780ef93_2d861b69",
+      "revId": "9c4e2778c522d8cc0114723de7583c68ba74bf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f6031cb_d683e882",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-17T22:15:57Z",
       "side": 1,
       "message": "I\u0027m not sure I follow this?",
+      "revId": "9c4e2778c522d8cc0114723de7583c68ba74bf4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47f265e4_d8505c21",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1545642
+      },
+      "writtenOn": "2023-03-21T03:09:16Z",
+      "side": 1,
+      "message": "To recreate this error, we have to call fmt on a directory that doesn\u0027t have the lucicfgfmt config file in the same directory it\u0027s being called from. Our program uses the call site as the config path in this case.\nFor our testing, we are creating a temp directory. The call site in this case is where our testing file is and the temp directory is in another completely different path.\n// Initialize test Folders/Files\n\t\tlayout :\u003d map[string]string{\n\t\t\t\"test.star\":               \"\",\n\t\t\t\"a/test.star\":             \"\",\n\t\t\t\"a/b/test.star\":           \"\",\n\t\t\t\"a/b/c/test.star\":         \"\",\n\t\t\t\"no_rule_match/test.star\": \"\",\n\t\t}\n\n\t\tif err :\u003d testfs.Build(root, layout); err !\u003d nil {\n\t\t\tt.Errorf(err.Error())\n\t\t}\nLet me know if it\u0027s still confusing, I can hop on a quick call and show you too :)!",
+      "parentUuid": "9f6031cb_d683e882",
       "revId": "9c4e2778c522d8cc0114723de7583c68ba74bf4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
