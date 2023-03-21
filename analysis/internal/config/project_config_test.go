@@ -107,6 +107,7 @@ func TestProjectConfig(t *testing.T) {
 			configs["projects/c"] = cfgmem.Files{
 				"${appid}.cfg": textPBMultiline.Format(projectC),
 			}
+			newProjectA := &configpb.ProjectConfig{}
 			updateTime := clock.Now(ctx)
 			err = updateProjects(ctx)
 			So(err, ShouldBeNil)
@@ -115,7 +116,8 @@ func TestProjectConfig(t *testing.T) {
 			// Fetch returns the new value right away.
 			projects, err = fetchProjects(ctx)
 			So(err, ShouldBeNil)
-			So(len(projects), ShouldEqual, 2)
+			So(len(projects), ShouldEqual, 3)
+			So(projects["a"], ShouldResembleProto, withLastUpdated(newProjectA, updateTime))
 			So(projects["b"], ShouldResembleProto, withLastUpdated(newProjectB, updateTime))
 			So(projects["c"], ShouldResembleProto, withLastUpdated(projectC, updateTime))
 
@@ -138,7 +140,8 @@ func TestProjectConfig(t *testing.T) {
 				// Get returns the new value now too.
 				projects, err = Projects(ctx)
 				So(err, ShouldBeNil)
-				So(len(projects), ShouldEqual, 2)
+				So(len(projects), ShouldEqual, 3)
+				So(projects["a"], ShouldResembleProto, withLastUpdated(newProjectA, updateTime))
 				So(projects["b"], ShouldResembleProto, withLastUpdated(newProjectB, updateTime))
 				So(projects["c"], ShouldResembleProto, withLastUpdated(projectC, updateTime))
 
@@ -148,9 +151,30 @@ func TestProjectConfig(t *testing.T) {
 				// Get returns the same value.
 				projects, err = Projects(ctx)
 				So(err, ShouldBeNil)
-				So(len(projects), ShouldEqual, 2)
+				So(len(projects), ShouldEqual, 3)
+				So(projects["a"], ShouldResembleProto, withLastUpdated(newProjectA, updateTime))
 				So(projects["b"], ShouldResembleProto, withLastUpdated(newProjectB, updateTime))
 				So(projects["c"], ShouldResembleProto, withLastUpdated(projectC, updateTime))
+			})
+
+			Convey("Add config for previously deleted project", func() {
+				tc.Add(2 * time.Second)
+				configs["projects/a"] = cfgmem.Files{
+					"${appid}.cfg": textPBMultiline.Format(projectA),
+				}
+				newUpdateTime := clock.Now(ctx)
+				err = updateProjects(ctx)
+				So(err, ShouldBeNil)
+				datastore.GetTestable(ctx).CatchupIndexes()
+
+				// Fetch returns the new value right away.
+				projects, err = fetchProjects(ctx)
+				So(err, ShouldBeNil)
+				So(len(projects), ShouldEqual, 3)
+				So(projects["a"], ShouldResembleProto, withLastUpdated(projectA, newUpdateTime))
+				So(projects["b"], ShouldResembleProto, withLastUpdated(newProjectB, updateTime))
+				So(projects["c"], ShouldResembleProto, withLastUpdated(projectC, updateTime))
+
 			})
 		})
 
@@ -241,8 +265,8 @@ func TestProject(t *testing.T) {
 
 		Convey(fmt.Sprintf("%s - not found", name), func() {
 			pj, err := Project(ctx, "random")
-			So(err, ShouldEqual, NotExistsErr)
-			So(pj, ShouldBeNil)
+			So(err, ShouldBeNil)
+			So(pj, ShouldResembleProto, &configpb.ProjectConfig{LastUpdated: timestamppb.New(StartingEpoch)})
 		})
 	}))
 }
