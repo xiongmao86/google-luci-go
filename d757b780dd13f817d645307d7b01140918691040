@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf12ea0a_87b75f27",
+        "filename": "analysis/internal/changepoints/bayesian/counts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-21T01:10:42Z",
+      "side": 1,
+      "message": "Nits: stickiness",
+      "range": {
+        "startLine": 48,
+        "startChar": 18,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "d757b780dd13f817d645307d7b01140918691040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a57168_4dd45fa9",
+        "filename": "analysis/internal/changepoints/bayesian/counts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-21T01:10:42Z",
+      "side": 1,
+      "message": "Should we assert the values are \u003e 0 here after subtraction",
+      "revId": "d757b780dd13f817d645307d7b01140918691040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
