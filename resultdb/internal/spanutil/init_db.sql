@@ -120,16 +120,6 @@ CREATE TABLE Invocations (
 -- TestResultCounts).
   ROW DELETION POLICY (OLDER_THAN(CreateTime, INTERVAL 540 DAY));
 
--- Used by test results history to find a history of test results ordered by
--- invocation timestamp.
-CREATE NULL_FILTERED INDEX InvocationsByTimestamp
-  ON Invocations (Realm, HistoryTime DESC);
-
--- Used by test results history, to find test results ordered by e.g. commit
--- position.
-CREATE NULL_FILTERED INDEX InvocationsByOrdinal
-  ON Invocations (Realm, OrdinalDomain, Ordinal DESC);
-
 -- Index of invocations by expiration time.
 -- Used by a cron job that periodically removes expired invocations.
 CREATE INDEX InvocationsByInvocationExpiration
