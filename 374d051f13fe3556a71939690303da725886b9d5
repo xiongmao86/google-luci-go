@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61290f71_2d508878",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-21T17:45:10Z",
+      "side": 1,
+      "message": "can you use `reserved` for this?\n\n```\nreserved \"history_options\";\nreserved 3;\n```\n\nOtherwise code may still set or read this field.",
+      "revId": "374d051f13fe3556a71939690303da725886b9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
