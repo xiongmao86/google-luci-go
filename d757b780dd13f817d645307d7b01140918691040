@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b32f03_3e8905ab",
+        "filename": "analysis/internal/changepoints/bayesian/counts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-21T02:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf12ea0a_87b75f27",
+      "range": {
+        "startLine": 48,
+        "startChar": 18,
+        "endLine": 48,
+        "endChar": 28
+      },
+      "revId": "d757b780dd13f817d645307d7b01140918691040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1a57168_4dd45fa9",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-03-21T01:10:42Z",
       "side": 1,
       "message": "Should we assert the values are \u003e 0 here after subtraction",
+      "revId": "d757b780dd13f817d645307d7b01140918691040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70389856_bff6fb81",
+        "filename": "analysis/internal/changepoints/bayesian/counts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-21T02:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1a57168_4dd45fa9",
       "revId": "d757b780dd13f817d645307d7b01140918691040",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
