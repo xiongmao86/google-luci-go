@@ -16,6 +16,24 @@
       "message": "I don\u0027t think this requires bumping the lucicfg version, but let me know if I should bump it.",
       "revId": "a6c06b7edb3ca9cd4a38e9c65b950a0a435a341a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd1bace_c8486715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-21T18:37:01Z",
+      "side": 1,
+      "message": "I wouldn\u0027t think so, but I\u0027d just incr the minor, if it\u0027s not a big deal.",
+      "parentUuid": "ec51e5d1_63dedc27",
+      "revId": "a6c06b7edb3ca9cd4a38e9c65b950a0a435a341a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
