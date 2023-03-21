@@ -17,6 +17,7 @@ package analysis
 import (
 	"context"
 	"fmt"
+	"math"
 	"sort"
 	"strings"
 
@@ -58,6 +59,7 @@ func resolveAlgorithm(algorithm string) string {
 }
 
 const MetricValueColumnSuffix = "value"
+const metricByDayColumnSuffix = "_by_day"
 
 type QueryClusterSummariesOptions struct {
 	// A filter on the underlying failures to include in the clusters.
@@ -70,6 +72,11 @@ type QueryClusterSummariesOptions struct {
 	TimeRange *pb.TimeRange
 }
 
+type MetricValue struct {
+	Value          int64
+	DailyBreakdown []int64
+}
+
 // ClusterSummary represents a summary of the cluster's failures
 // and their impact.
 type ClusterSummary struct {
@@ -77,7 +84,7 @@ type ClusterSummary struct {
 	ExampleFailureReason bigquery.NullString
 	ExampleTestID        string
 	UniqueTestIDs        int64
-	MetricValues         map[metrics.ID]int64
+	MetricValues         map[metrics.ID]*MetricValue
 }
 
 func defaultOrder(ms []metrics.Definition) []aip.OrderBy {
@@ -130,6 +137,9 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 		return nil, errors.Annotate(err, "time_range").Tag(InvalidArgumentTag).Err()
 	}
 
+	duration := options.TimeRange.Latest.AsTime().Sub(options.TimeRange.Earliest.AsTime())
+	daysSpanningDuration := int64(math.Ceil(duration.Hours() / 24))
+
 	// Note that the content of the filter and order_by clause is untrusted
 	// user input and is validated as part of the Where/OrderBy clause
 	// generation here.
@@ -155,6 +165,9 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 	// number of distinct failures / other items in the cluster.
 	var precomputeList []string
 	var metricSelectList []string
+	var metricValueColumnList []string
+	var metricByDayAggList []string
+	var metricByDayColumnList []string
 	for _, metric := range options.Metrics {
 		itemIdentifier := "unique_test_result_id"
 		if metric.CountSQL != "" {
@@ -169,17 +182,23 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 		metricColumnName := metric.ColumnName(MetricValueColumnSuffix)
 		metricSelect := fmt.Sprintf("APPROX_COUNT_DISTINCT(IF(%s,%s,NULL)) AS %s,", filterIdentifier, itemIdentifier, metricColumnName)
 		metricSelectList = append(metricSelectList, metricSelect)
+		metricValueColumnList = append(metricValueColumnList, fmt.Sprintf("%s,", metricColumnName))
+
+		metricByDayColumnName := metricColumnName + metricByDayColumnSuffix
+		metricByDayAggSelect := fmt.Sprintf("ARRAY_AGG(%s ORDER BY day_index) AS %s,", metricColumnName, metricByDayColumnName)
+		metricByDayAggList = append(metricByDayAggList, metricByDayAggSelect)
+		metricByDayColumnList = append(metricByDayColumnList, fmt.Sprintf("%s,", metricByDayColumnName))
 	}
 
 	sql := `
 		WITH clustered_failure_precompute AS (
 			SELECT
-				project,
 				cluster_algorithm,
 				cluster_id,
+				partition_time,
 				test_id,
 				failure_reason,
-				CONCAT(chunk_id, '/', COALESCE(chunk_index, 0)) as unique_test_result_id,
+				CONCAT(chunk_id, '/', COALESCE(chunk_index, 0)) AS unique_test_result_id,
 				` + strings.Join(precomputeList, "\n") + `
 			FROM clustered_failures f
 			WHERE
@@ -189,21 +208,66 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 				AND project = @project
 				AND (` + whereClause + `)
 				AND realm IN UNNEST(@realms)
+		),
+
+		clusters AS (
+			SELECT
+				cluster_algorithm,
+				cluster_id,
+				ANY_VALUE(failure_reason.primary_error_message) AS example_failure_reason,
+				MIN(test_id) AS example_test_id,
+				APPROX_COUNT_DISTINCT(test_id) AS unique_test_ids,
+				` + strings.Join(metricSelectList, "\n") + `
+			FROM clustered_failure_precompute
+			GROUP BY
+				cluster_algorithm,
+				cluster_id
+			` + orderByClause + `
+			LIMIT 1000
+		),
+
+		daily_clusters AS (
+			SELECT
+				cluster_algorithm,
+				cluster_id,
+				DIV(EXTRACT(HOUR from @latest - partition_time), 24) AS day_index,
+				` + strings.Join(metricSelectList, "\n") + `
+			FROM clustered_failure_precompute
+			GROUP BY
+				cluster_algorithm,
+				cluster_id,
+				day_index
+		),
+
+		daily_clusters_agg AS (
+			SELECT
+				cluster_algorithm,
+				cluster_id,
+				ARRAY_AGG(day_index ORDER BY day_index) AS day_indexes,
+				` + strings.Join(metricByDayAggList, "\n") + `
+			FROM daily_clusters
+			GROUP BY
+				cluster_algorithm,
+				cluster_id
 		)
+
 		SELECT
-			cluster_algorithm,
-			cluster_id,
-			ANY_VALUE(failure_reason.primary_error_message) AS example_failure_reason,
-			MIN(test_id) AS example_test_id,
-			APPROX_COUNT_DISTINCT(test_id) AS unique_test_ids,
-		    ` + strings.Join(metricSelectList, "\n") + `
-		FROM clustered_failure_precompute
-		GROUP BY
-			cluster_algorithm,
-			cluster_id
-		` + orderByClause + `
-		LIMIT 1000
-	`
+			c.cluster_algorithm,
+			c.cluster_id,
+			example_failure_reason,
+			example_test_id,
+			unique_test_ids,
+			` + strings.Join(metricValueColumnList, "\n") + `
+			day_indexes,
+			` + strings.Join(metricByDayColumnList, "\n") + `
+		FROM
+			clusters c
+		JOIN
+			daily_clusters_agg d
+		ON
+			c.cluster_algorithm = d.cluster_algorithm
+			AND c.cluster_id = d.cluster_id
+		` + orderByClause
 
 	q := c.client.Query(sql)
 	q.DefaultDatasetID = "internal"
@@ -241,9 +305,29 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 		row.ExampleFailureReason = rowVals.NullString("example_failure_reason")
 		row.ExampleTestID = rowVals.String("example_test_id")
 		row.UniqueTestIDs = rowVals.Int64("unique_test_ids")
-		row.MetricValues = make(map[metrics.ID]int64, len(options.Metrics))
+
+		// The day indexes to use when constructing daily breakdowns for metrics.
+		dayIndexes := rowVals.Int64s("day_indexes")
+
+		row.MetricValues = make(map[metrics.ID]*MetricValue, len(options.Metrics))
 		for _, metric := range options.Metrics {
-			row.MetricValues[metric.ID] = rowVals.Int64(metric.ColumnName(MetricValueColumnSuffix))
+			metricColumnName := metric.ColumnName(MetricValueColumnSuffix)
+
+			// Construct the metric's daily breakdown values from the query results.
+			// The metrics' daily breakdown values are partitioned by 24-hour periods,
+			// but there may not be a value for each 24-hour period in the queried
+			// time range for each cluster.
+			metricByDayColumnName := metricColumnName + metricByDayColumnSuffix
+			metricByDayResults := rowVals.Int64s(metricByDayColumnName)
+			metricByDayValues := make([]int64, daysSpanningDuration)
+			for i, dayIndex := range dayIndexes {
+				metricByDayValues[dayIndex] = metricByDayResults[i]
+			}
+
+			row.MetricValues[metric.ID] = &MetricValue{
+				Value:          rowVals.Int64(metricColumnName),
+				DailyBreakdown: metricByDayValues,
+			}
 		}
 		if err := rowVals.Error(); err != nil {
 			return nil, errors.Annotate(err, "marshal cluster summary row").Err()

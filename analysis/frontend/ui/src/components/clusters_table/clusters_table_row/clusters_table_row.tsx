@@ -24,12 +24,64 @@ import TableRow from '@mui/material/TableRow';
 
 import { ClusterSummary } from '@/services/cluster';
 import { linkToCluster } from '@/tools/urlHandling/links';
+import { getMetricColor } from '@/tools/metric_colors';
 
 import { ClusterTableContextData } from '../clusters_table_context';
 
 interface Props {
   project: string,
   cluster: ClusterSummary,
+}
+
+interface SparklineProps {
+  dailyBreakdown?: string[],
+  color: string;
+}
+
+const Sparkline = ({ dailyBreakdown, color }: SparklineProps) => {
+  if (!dailyBreakdown || dailyBreakdown.length < 2) {
+    return null;
+  }
+
+  const values = dailyBreakdown.map(v => parseInt(v, 10));
+  const max = values.reduce((max, value) => value > max ? value : max, 0) || 1;
+
+  const fullHeight = 30;
+  const fullWidth = 100;
+  const daySegment = fullWidth / values.length;
+  const barWidth = daySegment * 0.7;
+  const barOffset = (daySegment - barWidth) / 2;
+
+  let coords: string[] = [];
+  values.forEach((value, i) => {
+    const x = fullWidth - (i + 0.5) * daySegment;
+    const y = fullHeight - fullHeight * value / max;
+    coords.push(`${x},${y}`);
+  });
+
+  return <svg
+    viewBox={`0 0 ${fullWidth} ${fullHeight}`}
+    xmlns="http://www.w3.org/2000/svg">
+    <line x1={0} y1={fullHeight} x2={fullWidth} y2={fullHeight} stroke={color} />
+    {values.map((value, i) => {
+      const x = fullWidth - (i + 1) * daySegment + barOffset;
+      const height = fullHeight * value / max;
+      return <g key={i}>
+        <rect
+          x={x}
+          y={fullHeight - height}
+          width={barWidth}
+          height={height}
+          fill={color}
+          fillOpacity="10%" />
+      </g>
+        ;
+    })}
+    <polyline
+      points={coords.join(' ')}
+      fill="none"
+      stroke={color} />
+  </svg>;
 }
 
 const ClustersTableRow = ({
@@ -50,15 +102,22 @@ const ClustersTableRow = ({
       <TableCell data-testid="clusters_table_bug">
         {
           cluster.bug &&
-            <Link href={cluster.bug.url} underline="hover">{cluster.bug.linkText}</Link>
+          <Link href={cluster.bug.url} underline="hover">{cluster.bug.linkText}</Link>
         }
       </TableCell>
       {
         filteredMetrics.map((metric) => {
-          const metrics = cluster.metrics || {};
-          const metricValue = metrics[metric.metricId] || { value: '' };
+          const clusterMetrics = cluster.metrics || {};
+          const metricValue = clusterMetrics[metric.metricId] || { value: '' };
+          const metricColor = getMetricColor(metrics.indexOf(metric));
           return (
-            <TableCell key={metric.metricId} className="number">{metricValue.value || '0'}</TableCell>
+            <TableCell key={metric.metricId} className="number">
+              {metricValue.value || '0'}
+              {metricValue.dailyBreakdown && metricValue.dailyBreakdown.length > 1 &&
+                <Sparkline
+                  dailyBreakdown={metricValue.dailyBreakdown}
+                  color={metricColor} />}
+            </TableCell>
           );
         })
       }
