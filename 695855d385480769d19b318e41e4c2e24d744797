@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef8b8062_d05b5ed0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-21T17:50:12Z",
+      "side": 1,
+      "message": "(I know I\u0027m not a reviewer, but I was tagged on the other one and was curious 😊)",
+      "revId": "695855d385480769d19b318e41e4c2e24d744797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e4caf7_4337a4a8",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-21T17:50:12Z",
+      "side": 1,
+      "message": "same comment about `reserved`",
+      "revId": "695855d385480769d19b318e41e4c2e24d744797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f90c36b7_d699bc59",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-21T17:50:12Z",
+      "side": 1,
+      "message": "GithubRevision is more likely than SubversionRevision, I think 😋",
+      "range": {
+        "startLine": 275,
+        "startChar": 10,
+        "endLine": 275,
+        "endChar": 28
+      },
+      "revId": "695855d385480769d19b318e41e4c2e24d744797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7afb19d8_24aebd42",
+        "filename": "resultdb/proto/v1/invocation.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-21T17:50:12Z",
+      "side": 1,
+      "message": "I would specify here that this should ONLY be divergent changelists (I think), not a reflection of DEPS?\n\nOr is this intended to capture DEPS stuff as well?\n\nWhat I mean by divergent changelists is building chrome main@12345 + v8 main@34827. Capturing the chrome and v8 commits is (I think?) more important than the thousands of random DEPS which are otherwise constrained by those two commits.",
+      "range": {
+        "startLine": 280,
+        "startChar": 36,
+        "endLine": 280,
+        "endChar": 43
+      },
+      "revId": "695855d385480769d19b318e41e4c2e24d744797",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
