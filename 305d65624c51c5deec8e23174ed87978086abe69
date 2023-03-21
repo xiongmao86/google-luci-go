@@ -16,6 +16,24 @@
       "message": "I don\u0027t suppose we can see how many channels are on a given connection, can we? or is 4 \"good enough forever\"?",
       "revId": "305d65624c51c5deec8e23174ed87978086abe69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28bb8278_e20e0a75",
+        "filename": "swarming/server/cmd/service-default-go.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-21T22:08:47Z",
+      "side": 1,
+      "message": "\u003e I don\u0027t suppose we can see how many channels are on a given connection, can we?\n\nI don\u0027t know, there\u0027s probably a way (in worst case we can track this manually). But I don\u0027t really care yet.\n\n\u003e or is 4 \"good enough forever\"?\n\nThis number is related to max_concurrent_requests, that\u0027s why I put them both in a single yaml. 4 connections \u003d\u003e 400 concurrent RPCs tops assuming perfectly equal distribution of RPCs among gRPC clients. But GAE should not send more than 200 concurrent requests. So we\u0027ll have roughly 50 RPCs per client, with other 50 acting as a \"buffer\" in case of some imbalance.\n\nI think it is also not a big deal to create many more clients if necessary. IIUC, the only cost we are paying is RAM.",
+      "parentUuid": "8ed5241c_0b1bee47",
+      "revId": "305d65624c51c5deec8e23174ed87978086abe69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
