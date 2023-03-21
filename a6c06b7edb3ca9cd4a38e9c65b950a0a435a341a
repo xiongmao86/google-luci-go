@@ -52,6 +52,24 @@
       "parentUuid": "afd1bace_c8486715",
       "revId": "a6c06b7edb3ca9cd4a38e9c65b950a0a435a341a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0290a920_2e934ff6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2023-03-21T18:38:59Z",
+      "side": 1,
+      "message": "Ack, bumping the minor version.",
+      "parentUuid": "e05da8b2_7294a1ab",
+      "revId": "a6c06b7edb3ca9cd4a38e9c65b950a0a435a341a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
