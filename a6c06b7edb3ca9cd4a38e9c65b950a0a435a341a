@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec51e5d1_63dedc27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2023-03-21T18:32:31Z",
+      "side": 1,
+      "message": "I don\u0027t think this requires bumping the lucicfg version, but let me know if I should bump it.",
+      "revId": "a6c06b7edb3ca9cd4a38e9c65b950a0a435a341a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
