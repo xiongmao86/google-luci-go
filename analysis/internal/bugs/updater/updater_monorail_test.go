@@ -145,7 +145,7 @@ func TestMonorailUpdate(t *testing.T) {
 			})
 		})
 		Convey("With no impactful clusters", func() {
-			err = updateAnalysisAndBugsForProject(ctx, opts)
+			err = updateBugsForProject(ctx, opts)
 			So(err, ShouldBeNil)
 
 			// No failure association rules.
@@ -166,7 +166,7 @@ func TestMonorailUpdate(t *testing.T) {
 			rules.SetRulesForTesting(ctx, rs)
 
 			// Bug filing should not encounter errors.
-			err = updateAnalysisAndBugsForProject(ctx, opts)
+			err = updateBugsForProject(ctx, opts)
 			So(err, ShouldBeNil)
 		})
 		Convey("With a suggested cluster", func() {
@@ -210,7 +210,7 @@ func TestMonorailUpdate(t *testing.T) {
 			}
 
 			test := func() {
-				err = updateAnalysisAndBugsForProject(ctx, opts)
+				err = updateBugsForProject(ctx, opts)
 				So(err, ShouldBeNil)
 
 				rs, err := rules.ReadActive(span.Single(ctx), project)
@@ -442,7 +442,7 @@ func TestMonorailUpdate(t *testing.T) {
 			Convey("Reason clusters preferred over test name clusters", func() {
 				// Test name cluster has <34% more impact than the reason
 				// cluster.
-				err = updateAnalysisAndBugsForProject(ctx, opts)
+				err = updateBugsForProject(ctx, opts)
 				So(err, ShouldBeNil)
 
 				// Reason cluster filed.
@@ -461,7 +461,7 @@ func TestMonorailUpdate(t *testing.T) {
 					SevenDay: metrics.Counts{Residual: 390},
 				}
 
-				err = updateAnalysisAndBugsForProject(ctx, opts)
+				err = updateBugsForProject(ctx, opts)
 				So(err, ShouldBeNil)
 
 				// Test name cluster filed first.
@@ -505,15 +505,15 @@ func TestMonorailUpdate(t *testing.T) {
 			// we test change throttling.
 			opts.maxBugsFiledPerRun = 1
 
-			err = updateAnalysisAndBugsForProject(ctx, opts)
+			err = updateBugsForProject(ctx, opts)
 			So(err, ShouldBeNil)
 			expectBugClusters(1)
 
-			err = updateAnalysisAndBugsForProject(ctx, opts)
+			err = updateBugsForProject(ctx, opts)
 			So(err, ShouldBeNil)
 			expectBugClusters(2)
 
-			err = updateAnalysisAndBugsForProject(ctx, opts)
+			err = updateBugsForProject(ctx, opts)
 			So(err, ShouldBeNil)
 
 			expectedRules := []*rules.FailureAssociationRule{
@@ -585,7 +585,7 @@ func TestMonorailUpdate(t *testing.T) {
 
 			// Further updates do nothing.
 			originalIssues := monorail.CopyIssuesStore(f)
-			err = updateAnalysisAndBugsForProject(ctx, opts)
+			err = updateBugsForProject(ctx, opts)
 			So(err, ShouldBeNil)
 			So(f, monorail.ShouldResembleIssuesStore, originalIssues)
 			expectRules(expectedRules)
@@ -611,7 +611,7 @@ func TestMonorailUpdate(t *testing.T) {
 
 					SetResidualImpact(
 						bugClusters[1], bugs.ClosureImpact())
-					err = updateAnalysisAndBugsForProject(ctx, opts)
+					err = updateBugsForProject(ctx, opts)
 					So(err, ShouldBeNil)
 
 					So(len(f.Issues), ShouldEqual, 3)
@@ -661,7 +661,7 @@ func TestMonorailUpdate(t *testing.T) {
 					// Set P0 impact on the cluster.
 					SetResidualImpact(
 						bugClusters[2], bugs.P0Impact())
-					err = updateAnalysisAndBugsForProject(ctx, opts)
+					err = updateBugsForProject(ctx, opts)
 					So(err, ShouldBeNil)
 
 					// Check that the rule priority and status has not changed.
@@ -678,7 +678,7 @@ func TestMonorailUpdate(t *testing.T) {
 
 					SetResidualImpact(
 						bugClusters[2], bugs.P0Impact())
-					err = updateAnalysisAndBugsForProject(ctx, opts)
+					err = updateBugsForProject(ctx, opts)
 					So(err, ShouldBeNil)
 
 					So(len(f.Issues), ShouldEqual, 3)
@@ -695,7 +695,7 @@ func TestMonorailUpdate(t *testing.T) {
 
 					SetResidualImpact(
 						bugClusters[2], bugs.P3Impact())
-					err = updateAnalysisAndBugsForProject(ctx, opts)
+					err = updateBugsForProject(ctx, opts)
 					So(err, ShouldBeNil)
 
 					So(len(f.Issues), ShouldEqual, 3)
@@ -714,7 +714,7 @@ func TestMonorailUpdate(t *testing.T) {
 					// Drop the bug cluster at index 2.
 					bugClusters = bugClusters[:2]
 					ac.clusters = append(suggestedClusters, bugClusters...)
-					err = updateAnalysisAndBugsForProject(ctx, opts)
+					err = updateBugsForProject(ctx, opts)
 					So(err, ShouldBeNil)
 
 					So(len(f.Issues), ShouldEqual, 3)
@@ -728,7 +728,7 @@ func TestMonorailUpdate(t *testing.T) {
 						tc.Add(time.Hour * 24 * 30)
 
 						// Act
-						err = updateAnalysisAndBugsForProject(ctx, opts)
+						err = updateBugsForProject(ctx, opts)
 						So(err, ShouldBeNil)
 
 						// Verify
@@ -756,7 +756,7 @@ func TestMonorailUpdate(t *testing.T) {
 
 					Convey("Happy path", func() {
 						// Act
-						err = updateAnalysisAndBugsForProject(ctx, opts)
+						err = updateBugsForProject(ctx, opts)
 						So(err, ShouldBeNil)
 
 						// Verify
@@ -780,7 +780,7 @@ func TestMonorailUpdate(t *testing.T) {
 						}
 
 						// Act
-						err = updateAnalysisAndBugsForProject(ctx, opts)
+						err = updateBugsForProject(ctx, opts)
 						So(err, ShouldBeNil)
 
 						// Verify
@@ -817,7 +817,7 @@ func TestMonorailUpdate(t *testing.T) {
 						So(err, ShouldBeNil)
 
 						// Act
-						err = updateAnalysisAndBugsForProject(ctx, opts)
+						err = updateBugsForProject(ctx, opts)
 						So(err, ShouldBeNil)
 
 						// Verify
@@ -862,7 +862,7 @@ func TestMonorailUpdate(t *testing.T) {
 						So(err, ShouldBeNil)
 
 						// Act
-						err = updateAnalysisAndBugsForProject(ctx, opts)
+						err = updateBugsForProject(ctx, opts)
 						So(err, ShouldBeNil)
 
 						// Verify
@@ -878,7 +878,7 @@ func TestMonorailUpdate(t *testing.T) {
 						fakeBuganizerStore.StoreIssue(ctx, buganizer.NewFakeIssue(1234))
 
 						// Act
-						err = updateAnalysisAndBugsForProject(ctx, opts)
+						err = updateBugsForProject(ctx, opts)
 						So(err, ShouldBeNil)
 
 						// Verify
@@ -897,7 +897,7 @@ func TestMonorailUpdate(t *testing.T) {
 					issueOne.Status = &api_proto.Issue_StatusValue{Status: "Archived"}
 
 					// Act
-					err = updateAnalysisAndBugsForProject(ctx, opts)
+					err = updateBugsForProject(ctx, opts)
 					So(err, ShouldBeNil)
 
 					// Assert

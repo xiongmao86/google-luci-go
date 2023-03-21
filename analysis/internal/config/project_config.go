@@ -54,10 +54,6 @@ const ProjectCacheExpiry = 1 * time.Minute
 // discernible from "timestamp not populated" programming errors.
 var StartingEpoch = time.Date(1900, time.January, 1, 0, 0, 0, 0, time.UTC)
 
-// NotExistsErr is returned if no matching configuration could be found
-// for the specified project.
-var NotExistsErr = errors.New("no config exists for the specified project")
-
 var (
 	importAttemptCounter = metric.NewCounter(
 		"analysis/project_config/import_attempt",
@@ -222,20 +218,37 @@ func updateStoredConfig(ctx context.Context, fetchedConfigs map[string]*fetchedP
 			Meta:   fetch.Meta,
 		})
 	}
-	if err := datastore.Put(ctx, toPut); err != nil {
-		errs = append(errs, errors.Annotate(err, "updating project configs").Err())
-	}
-
+	// For config that is deleted from LUCI config, we keep an entry in datastore with
+	// an empty config except having lastUpdatedTime as the time of deletion.
+	// This is to avoid a timestamp rollback situation.
 	var toDelete []*datastore.Key
 	for project, cur := range currentConfigs {
 		if _, ok := fetchedConfigs[project]; ok {
 			continue
 		}
-		toDelete = append(toDelete, datastore.KeyForObj(ctx, cur))
+		configToSave := &configpb.ProjectConfig{LastUpdated: timestamppb.New(clock.Now(ctx))}
+		blob, err := proto.Marshal(configToSave)
+		if err != nil {
+			// Continue through errors to ensure bad config for one project
+			// does not affect others.
+			errs = append(errs, errors.Annotate(err, "marshal deleted config").Err())
+			continue
+		}
+		logging.Infof(ctx, "Mark config deleted %s", cur.ID)
+		if setForTesting {
+			toDelete = append(toDelete, datastore.KeyForObj(ctx, cur))
+		} else {
+			toPut = append(toPut, &cachedProjectConfig{
+				ID:     cur.ID,
+				Config: blob,
+			})
+		}
 	}
-
 	if err := datastore.Delete(ctx, toDelete); err != nil {
 		errs = append(errs, errors.Annotate(err, "deleting stale project configs").Err())
+	}
+	if err := datastore.Put(ctx, toPut); err != nil {
+		errs = append(errs, errors.Annotate(err, "updating project configs").Err())
 	}
 
 	if len(errs) > 0 {
@@ -318,7 +331,10 @@ func projectsWithMinimumVersion(ctx context.Context, project string, minimumVers
 	}
 
 	projectCfg, ok := pc[project]
-	if project != "" && (ok && projectCfg.LastUpdated.AsTime().Before(minimumVersion)) {
+	if !ok {
+		projectCfg = NewEmptyProject()
+	}
+	if project != "" && projectCfg.LastUpdated.AsTime().Before(minimumVersion) {
 		return nil, fmt.Errorf("could not obtain projects configuration with project %s at minimum version (%v)", project, minimumVersion)
 	}
 	return pc, nil
@@ -396,5 +412,12 @@ func ProjectWithMinimumVersion(ctx context.Context, project string, minimumVersi
 	if c, ok := configs[project]; ok {
 		return c, nil
 	}
-	return nil, NotExistsErr
+	return NewEmptyProject(), nil
+}
+
+// NewEmptyProject returnes an empty project config.
+func NewEmptyProject() *configpb.ProjectConfig {
+	return &configpb.ProjectConfig{
+		LastUpdated: timestamppb.New(StartingEpoch),
+	}
 }

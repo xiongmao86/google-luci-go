@@ -217,7 +217,7 @@ func (t *taskContext) recluster(ctx context.Context) (done bool, err error) {
 			return false, errors.Annotate(err, "obtain ruleset").Err()
 		}
 
-		// Obtain a recent configuration of at least ConfigVersion.
+		// Obtain a recent configuration of at least ConfigVersion. If no configuration exists, use a fake one.
 		cfg, err := compiledcfg.Project(ctx, t.task.Project, t.task.ConfigVersion.AsTime())
 		if err != nil {
 			return false, errors.Annotate(err, "obtain config").Err()

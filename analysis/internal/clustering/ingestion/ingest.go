@@ -212,7 +212,6 @@ func (i *Ingester) writeChunk(ctx context.Context, opts Options, chunkSeq int, c
 	if err != nil {
 		return errors.Annotate(err, "obtain config").Err()
 	}
-
 	update, err := reclustering.PrepareUpdate(ctx, ruleset, cfg, chunk, clusterState)
 	if err != nil {
 		return err

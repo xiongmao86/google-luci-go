@@ -213,7 +213,7 @@ func updateAnalysisAndBugs(ctx context.Context, monorailHost, gcpProject string,
 				// Isolate other projects from bug update errors
 				// in one project.
 				start := time.Now()
-				err := updateAnalysisAndBugsForProject(ctx, opts)
+				err := updateBugsForProject(ctx, opts)
 				if err != nil {
 					err = errors.Annotate(err, "in project %v", project).Err()
 					logging.Errorf(ctx, "Updating analysis and bugs: %s", err)
@@ -272,9 +272,8 @@ type updateOptions struct {
 	maxBugsFiledPerRun int
 }
 
-// updateAnalysisAndBugsForProject updates BigQuery analysis, and
-// LUCI Analysis-managed bugs for a particular LUCI project.
-func updateAnalysisAndBugsForProject(ctx context.Context, opts updateOptions) (retErr error) {
+// updateBugsForProject updates LUCI Analysis-managed bugs for a particular LUCI project.
+func updateBugsForProject(ctx context.Context, opts updateOptions) (retErr error) {
 	defer func() {
 		// Catch panics, to avoid panics in one project from affecting
 		// analysis and bug-filing in another.
@@ -294,7 +293,8 @@ func updateAnalysisAndBugsForProject(ctx context.Context, opts updateOptions) (r
 	if err != nil {
 		return errors.Annotate(err, "read project config").Err()
 	}
-	if opts.enableBugUpdates {
+	hasBugSystem := projectCfg.Config.Monorail != nil || projectCfg.Config.Buganizer != nil
+	if opts.enableBugUpdates && hasBugSystem {
 		mgrs := make(map[string]BugManager)
 
 		if projectCfg.Config.Monorail != nil {
