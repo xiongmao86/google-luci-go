@@ -41,6 +41,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "297e76dc_fa185a84",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-22T04:43:21Z",
+      "side": 1,
+      "message": "Yes, you are correct. It should be P(Y | C \u003d k)",
+      "parentUuid": "c15d2d6c_8e990277",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "revId": "cb060bd6ad6bdd63f9bed1b9bc6181cb16901b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bac720ad_f89e156e",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-22T04:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "700f63e4_a7f5267f",
+      "revId": "cb060bd6ad6bdd63f9bed1b9bc6181cb16901b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "052a2c81_1e167ab2",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-03-22T03:37:46Z",
       "side": 1,
       "message": "ditto, see above",
+      "range": {
+        "startLine": 72,
+        "startChar": 33,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "cb060bd6ad6bdd63f9bed1b9bc6181cb16901b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d45c940_63b5122e",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-22T04:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "052a2c81_1e167ab2",
       "range": {
         "startLine": 72,
         "startChar": 33,
@@ -101,6 +167,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fb0dea4b_8425632b",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-22T04:43:21Z",
+      "side": 1,
+      "message": "Thanks for the explanation. I have updated the explanation, I didn\u0027t divide by D here, but saying that the result will be log(P(Y)) - log (1/D), which will cancel with the one below. PTAL",
+      "parentUuid": "41ead449_eaccb021",
+      "revId": "cb060bd6ad6bdd63f9bed1b9bc6181cb16901b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f38ac738_99ca2a9d",
         "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
         "patchSetId": 2
@@ -112,6 +196,30 @@
       "writtenOn": "2023-03-22T03:43:30Z",
       "side": 1,
       "message": "This is actually calculating:\nP(C \u003d t | Y)\nsee above for explanation.\n\nAside: maybe we should rename t to k to be consistent with the explanations above ...",
+      "range": {
+        "startLine": 92,
+        "startChar": 16,
+        "endLine": 92,
+        "endChar": 71
+      },
+      "revId": "cb060bd6ad6bdd63f9bed1b9bc6181cb16901b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "739791a6_ee201178",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-22T04:43:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f38ac738_99ca2a9d",
       "range": {
         "startLine": 92,
         "startChar": 16,
