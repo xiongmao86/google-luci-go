@@ -16,6 +16,24 @@
       "message": "This will also save the empty project config in cache.",
       "revId": "91cd78947628b4c8b05bc5ab614563b39dd72f62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c6dbcd1_93acb65a",
+        "filename": "analysis/internal/config/project_config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-22T04:41:18Z",
+      "side": 1,
+      "message": "I think it is better to not mess with the cache, it makes the code harder to reason about as we are not sure what is the physical truth in datastore and what is the logical truth.\n\nI suggest writing a method that takes `map[string]*configpb.ProjectConfig` (containing the \u0027physical truth\u0027 config entries) and a project name, and returns the config entry logically present (being the one physically present in datastore or a fake logical one), and use this wherever you need to access the config logically present, e.g. on lines 316 and 342.\n\nBetter yet, if it is not too hard, define a type that wraps this map and provides a method to access the logically present configs. This would encapsulate the physical-to-logical translation problem and hide it from everyone.\n\nThis method can return that new type, or if that is too hard, continue to return the physical config entries, but in ProjectWithMinimumVersion you probably want to access the logical config.",
+      "parentUuid": "1e0b5dfd_d139b4a1",
+      "revId": "91cd78947628b4c8b05bc5ab614563b39dd72f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

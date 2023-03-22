@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc78f3d9_4ec4d8c2",
+        "filename": "analysis/internal/bugs/updater/cron.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-22T04:41:18Z",
+      "side": 1,
+      "message": "Now that analysis is being done earlier, this should probably also be done earlier to avoid race conditions...",
+      "revId": "f58e80b1593f3dc6d2f12f7668f3c74342f286fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c83da325_931197eb",
+        "filename": "analysis/internal/bugs/updater/cron.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-22T04:41:18Z",
+      "side": 1,
+      "message": "In your follow up CL, maybe also delete this line as it seems to be for a time when we wanted analysis to run without bug-filing.",
+      "range": {
+        "startLine": 297,
+        "startChar": 9,
+        "endLine": 297,
+        "endChar": 25
+      },
+      "revId": "f58e80b1593f3dc6d2f12f7668f3c74342f286fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d67bc04_f5433b51",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-22T04:41:18Z",
+      "side": 1,
+      "message": "why do we need this one?",
+      "range": {
+        "startLine": 114,
+        "startChar": 47,
+        "endLine": 114,
+        "endChar": 60
+      },
+      "revId": "f58e80b1593f3dc6d2f12f7668f3c74342f286fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2afadaf9_61a3a122",
+        "filename": "analysis/internal/clustering/state/span.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-22T04:41:18Z",
+      "side": 1,
+      "message": "nit: \"... with a clustering state entry.\"",
+      "range": {
+        "startLine": 285,
+        "startChar": 42,
+        "endLine": 285,
+        "endChar": 43
+      },
+      "revId": "f58e80b1593f3dc6d2f12f7668f3c74342f286fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f04ec861_9e677ed8",
+        "filename": "analysis/internal/config/project_config.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-22T04:41:18Z",
+      "side": 1,
+      "message": "It seems that right now we will keep entering this path for deleted configurations. This will result in the LastUpdated time being constantly advanced for these projects.",
+      "revId": "f58e80b1593f3dc6d2f12f7668f3c74342f286fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37162ffb_30f3a785",
+        "filename": "analysis/internal/config/project_config.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-22T04:41:18Z",
+      "side": 1,
+      "message": "When asking for config for a project X with minimum version StartEpoch, where X does not have config, this will result in repeated accesses to datastore. See suggestion below.",
+      "revId": "f58e80b1593f3dc6d2f12f7668f3c74342f286fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
