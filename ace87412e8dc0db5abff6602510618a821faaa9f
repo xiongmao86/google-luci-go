@@ -16,6 +16,46 @@
       "message": "This was the simplest way to do what I\u0027m trying to do, but I\u0027m not sure if it\u0027s a good idea. Feel free to reject it if this isn\u0027t a good idea :)",
       "revId": "ace87412e8dc0db5abff6602510618a821faaa9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0601b6d_ce07c1ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-22T21:45:15Z",
+      "side": 1,
+      "message": "Sorry, I was OOO and this change slightly scares me, so I also procrastinated.\n \nI didn\u0027t want to make all nodes idempotent because often duplication is a mistake (I was concerned with copy-paste errors and botched git merges). So the default mode is \"non-idempotent\". I made idempotent only declarations that often are passed as arguments or defined inside functions. This criteria is unfortunately not very well defined.",
+      "revId": "ace87412e8dc0db5abff6602510618a821faaa9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e25116f9_d0e0952f",
+        "filename": "lucicfg/testdata/errors/poller_builder_clash.star",
+        "patchSetId": 7
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-22T21:45:15Z",
+      "side": 1,
+      "message": "This is slightly concerning. Most likely the error has shifted to when this ambiguously defined entity is referenced now.\n\nPlease change the test to check what happens when (in addition to existing definitions):\n\n```\nluci.builder(\n    name \u003d \"triggered\",\n    bucket \u003d \"b\",\n    triggered_by \u003d \"clashing name\",\n)\n```\n\nIt should say the reference is ambiguous or something like that. If not, that would be a bug.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 58
+      },
+      "revId": "ace87412e8dc0db5abff6602510618a821faaa9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
