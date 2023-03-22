@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0170e5a_a9183eae",
+        "filename": "milo/ui/src/components/code_mirror_editor.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-22T04:12:25Z",
+      "side": 1,
+      "message": "nit: did the linter complain about missing dependencies in this array?",
+      "revId": "f190391e005d29a74dfe6162c515e56d6d5cfffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
