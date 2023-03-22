@@ -34,6 +34,24 @@
       "parentUuid": "61290f71_2d508878",
       "revId": "374d051f13fe3556a71939690303da725886b9d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37e49ac_67f36f34",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-22T03:51:43Z",
+      "side": 1,
+      "message": "Keeping this around for now to avoid breaking things. Same for the invocation message, to avoid making proto rolls difficult for people, as there are still a few stray usages of this, e.g.\nhttps://source.chromium.org/chromium/infra/infra/+/main:appengine/cr-buildbucket/resultdb.py?q\u003dHistoryOptions\u0026type\u003dcs\u0026start\u003d31",
+      "parentUuid": "c088694b_0fdd85b4",
+      "revId": "374d051f13fe3556a71939690303da725886b9d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
