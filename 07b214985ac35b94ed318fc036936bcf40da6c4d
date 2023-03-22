@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80c82973_a4615402",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-22T05:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48ecf2f8_5e4dac8b",
+      "revId": "07b214985ac35b94ed318fc036936bcf40da6c4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ce0a79f_086f7c95",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-03-22T04:57:30Z",
       "side": 1,
       "message": "nit: insert brackets as the operator precedence of the two divides is not clear. Also in the line below.",
+      "range": {
+        "startLine": 107,
+        "startChar": 36,
+        "endLine": 107,
+        "endChar": 41
+      },
+      "revId": "07b214985ac35b94ed318fc036936bcf40da6c4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17fe5475_57280263",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-22T05:33:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ce0a79f_086f7c95",
       "range": {
         "startLine": 107,
         "startChar": 36,
