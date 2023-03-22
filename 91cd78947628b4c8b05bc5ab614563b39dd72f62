@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e0b5dfd_d139b4a1",
+        "filename": "analysis/internal/config/project_config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-22T00:49:16Z",
+      "side": 1,
+      "message": "This will also save the empty project config in cache.",
+      "revId": "91cd78947628b4c8b05bc5ab614563b39dd72f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

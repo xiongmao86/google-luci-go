@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27164fbb_d2e3d3a6",
+        "filename": "analysis/internal/bugs/updater/cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-22T00:49:16Z",
+      "side": 1,
+      "message": "Another CL to be made to update this function name to `updateBugsForProject` as it no long update analysis.",
+      "range": {
+        "startLine": 276,
+        "startChar": 5,
+        "endLine": 276,
+        "endChar": 36
+      },
+      "revId": "977d46e55491e6791ac5991093fec18940eee8fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
