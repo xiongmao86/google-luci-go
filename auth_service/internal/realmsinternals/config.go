@@ -17,15 +17,18 @@ package realmsinternals
 import (
 	"context"
 	"fmt"
+	"sort"
 	"sync"
 
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/auth_service/internal/permissions"
 	"go.chromium.org/luci/common/errors"
+	realmsconf "go.chromium.org/luci/common/proto/realms"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/cfgclient"
 	"go.chromium.org/luci/gae/service/info"
 	"go.chromium.org/luci/server/auth/realms"
+	"go.chromium.org/luci/server/auth/service/protocol"
 
 	"golang.org/x/sync/errgroup"
 )
@@ -62,6 +65,46 @@ func CheckConfigChanges(permissionsDB *permissions.PermissionsDB, latest []*Real
 
 func UpdateRealms(revs []*RealmsCfgRev) {
 	// TODO(cjacomet): Implement
+}
+
+func ExpandRealms(db *permissions.PermissionsDB, projectID string, realmsCfg *realmsconf.RealmsCfg) *protocol.Realms {
+	internal := projectID == realms.InternalProject
+
+	var realmsMap map[string]*realmsconf.Realm
+	if internal {
+		realmsMap = toRealmsMap(realmsCfg, []*realmsconf.Binding{})
+	} else {
+		realmsMap = toRealmsMap(realmsCfg, db.ImplicitRootBindings(projectID))
+	}
+
+	realmsList := make([]*realmsconf.Realm, 0, len(realmsMap))
+	for _, v := range realmsMap {
+		realmsList = append(realmsList, v)
+	}
+	sort.Slice(realmsList, func(i, j int) bool {
+		return realmsList[i].GetName() < realmsList[j].GetName()
+	})
+
+	condsSet := &ConditionsSet{}
+	for _, realm := range realmsList {
+		for _, binding := range realm.Bindings {
+			for _, cond := range binding.Conditions {
+				condsSet.addCond(cond)
+			}
+		}
+	}
+	return nil
+}
+
+func toRealmsMap(realmsCfg *realmsconf.RealmsCfg, implicitRootBindings []*realmsconf.Binding) map[string]*realmsconf.Realm {
+	realmsMap := map[string]*realmsconf.Realm{}
+	root := &realmsconf.Realm{Name: realms.RootRealm}
+	if res, ok := realmsMap[realms.RootRealm]; ok {
+		root = res
+	}
+	root.Bindings = append(root.Bindings, implicitRootBindings...)
+	realmsMap[realms.RootRealm] = root
+	return realmsMap
 }
 
 // GetConfigs fetches the configs concurrently; the
