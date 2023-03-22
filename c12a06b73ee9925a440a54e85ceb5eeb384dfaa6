@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e36c2cc_55ce1a39",
+        "filename": "analysis/internal/clustering/rules/span.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-22T02:54:22Z",
+      "side": 1,
+      "message": "Nits: Perhaps put a comment like IsActive above?",
+      "revId": "c12a06b73ee9925a440a54e85ceb5eeb384dfaa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
