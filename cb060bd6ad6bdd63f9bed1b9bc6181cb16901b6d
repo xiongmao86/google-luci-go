@@ -97,6 +97,29 @@
       "parentUuid": "ba8ffe0d_f50db5aa",
       "revId": "cb060bd6ad6bdd63f9bed1b9bc6181cb16901b6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f38ac738_99ca2a9d",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-22T03:43:30Z",
+      "side": 1,
+      "message": "This is actually calculating:\nP(C \u003d t | Y)\nsee above for explanation.\n\nAside: maybe we should rename t to k to be consistent with the explanations above ...",
+      "range": {
+        "startLine": 92,
+        "startChar": 16,
+        "endLine": 92,
+        "endChar": 71
+      },
+      "revId": "cb060bd6ad6bdd63f9bed1b9bc6181cb16901b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
