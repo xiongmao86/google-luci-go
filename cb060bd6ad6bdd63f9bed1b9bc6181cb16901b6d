@@ -183,6 +183,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92b98746_557adecf",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-22T04:57:30Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "fb0dea4b_8425632b",
+      "revId": "cb060bd6ad6bdd63f9bed1b9bc6181cb16901b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f38ac738_99ca2a9d",
