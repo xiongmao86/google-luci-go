@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "700f63e4_a7f5267f",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-22T03:37:46Z",
+      "side": 1,
+      "message": "N.B. it would good to add to this comment that C is the changepoint and Y is the sequence.",
+      "revId": "cb060bd6ad6bdd63f9bed1b9bc6181cb16901b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15d2d6c_8e990277",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-22T03:37:46Z",
+      "side": 1,
+      "message": "I believe this is actually storing P(Y | C \u003d k), i.e. the likelihood of observing this sequence given a changepoint at position k.",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "revId": "cb060bd6ad6bdd63f9bed1b9bc6181cb16901b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052a2c81_1e167ab2",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-22T03:37:46Z",
+      "side": 1,
+      "message": "ditto, see above",
+      "range": {
+        "startLine": 72,
+        "startChar": 33,
+        "endLine": 72,
+        "endChar": 46
+      },
+      "revId": "cb060bd6ad6bdd63f9bed1b9bc6181cb16901b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba8ffe0d_f50db5aa",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-22T03:37:46Z",
+      "side": 1,
+      "message": "I think it is better to explain this as us calculating log(P(Y))^.\n\nTechnically, we are calculating log(P(Y)*D) right now, where D is a constant equal to len(changepointIndicies) but for reasons that shall become apparent later, this shall not matter. Still, for explainability, we might as well divide by D so that we can say it is P(Y) and be correct. If you do so, you will also need to divide the numerator by D below.\n\nExplanation:\n\nBelow, we want to calculate P(C \u003d k | Y) for each value of k.\n\nBy Bayes, we have P(C \u003d k | Y) \u003d P(C \u003d k AND Y)/P(Y).\nWe also have P(Y) \u003d Sum over all k of P(C \u003d k AND Y).\nWe also have that P(C \u003d k AND Y) \u003d P(Y | C \u003d k)*P(C \u003d k).\n\nIn our work, we are assuming an improper prior for k, i.e. P(C \u003d k) has the same value for all values of k, i.e. P(C \u003d k) \u003d 1/D, where D \u003d len(changepointIndicies).\n\nNote however that the constant D does not affect the value of P(C \u003d k | Y), because it gets multipled into the top and bottom just the same:\n\nP(C \u003d k | Y)\n\u003d P(C \u003d k AND Y) / P(Y)\n\u003d P(C \u003d k AND Y) / (SUM OVER k of P(C \u003d k AND Y))\n\u003d (P(Y | C \u003d k) * (1/D)) / (SUM OVER k OF P(Y | C \u003d k) * (1/D))\n\u003d (P(Y | C \u003d k) * (1/D)) / (SUM OVER k OF P(Y | C \u003d k)) * (1/D)\n\u003d P(Y | C \u003d k) / (SUM OVER k OF P(Y | C \u003d k))\n\n^Technically compared to the work in the paper, I should write log(P(Y | C !\u003d 0)), i.e. the probability of observing the sequence Y assuming there is a changepoint, but this is painful to write out everywhere. Therefore I assume everywhere that the sequence Y has a changepoint.",
+      "revId": "cb060bd6ad6bdd63f9bed1b9bc6181cb16901b6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
