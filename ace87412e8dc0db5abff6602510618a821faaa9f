@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06f8cbfb_5818599e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347995
+      },
+      "writtenOn": "2023-03-22T23:25:20Z",
+      "side": 1,
+      "message": "No worries, I can definitely see why it\u0027s scary :)\n\nI\u0027d rather play it safe, so I\u0027ll just abandon this for now.\n\nI\u0027ll come back to it if it becomes a hard blocker for some reason, but for now it\u0027s not too much of a pain to work around.",
+      "parentUuid": "a0601b6d_ce07c1ab",
+      "revId": "ace87412e8dc0db5abff6602510618a821faaa9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e25116f9_d0e0952f",
