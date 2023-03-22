@@ -69,15 +69,18 @@ func TestCompiledConfig(t *testing.T) {
 		}
 		verifyNotExists := func(minimumVersion time.Time) {
 			cfg, err := Project(ctx, "myproject", minimumVersion)
-			So(err, ShouldEqual, NotExistsErr)
-			So(cfg, ShouldBeNil)
+			So(err, ShouldBeNil)
+			So(cfg.Config, ShouldResembleProto, &configpb.ProjectConfig{LastUpdated: timestamppb.New(config.StartingEpoch)})
 		}
-
 		Convey(`Does not exist`, func() {
 			verifyNotExists(config.StartingEpoch)
 
 			Convey(`Then exists`, func() {
 				create(1)
+				// Let the cache expire (note this expires the cache
+				// in the config package, not this package).
+				tc.Add(2 * config.ProjectCacheExpiry)
+
 				verify(config.StartingEpoch, 1)
 			})
 			Convey(`Then not exists`, func() {
