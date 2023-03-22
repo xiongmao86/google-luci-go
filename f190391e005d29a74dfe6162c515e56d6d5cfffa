@@ -16,6 +16,24 @@
       "message": "nit: did the linter complain about missing dependencies in this array?",
       "revId": "f190391e005d29a74dfe6162c515e56d6d5cfffa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b7ad4b8_3c2a56b7",
+        "filename": "milo/ui/src/components/code_mirror_editor.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-22T23:22:14Z",
+      "side": 1,
+      "message": "Milo hasn\u0027t setup a lint rule for this yet.\nBut not declaring `option` as a dependency here is intentional. Updating the option is potentially costly and not necessary for now.\n\nRenamed `options` to `initOptions` and added some comments to make it explicit.",
+      "parentUuid": "e0170e5a_a9183eae",
+      "revId": "f190391e005d29a74dfe6162c515e56d6d5cfffa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
