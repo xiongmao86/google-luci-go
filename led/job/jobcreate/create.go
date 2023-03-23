@@ -31,6 +31,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/led/job"
+	"go.chromium.org/luci/luciexe/exe"
 	swarmingpb "go.chromium.org/luci/swarming/proto/api"
 )
 
@@ -311,6 +312,26 @@ func getBbagentArgsFromCMD(ctx context.Context, cmd []string, authClient *http.C
 	return bbagentArgsFromBuild(bld), nil
 }
 
+func computePayloadProperties(b *job.Buildbucket) (*swarmingpb.CASReference, *job.CipdInput) {
+	cas, cipd := b.Payload()
+	if cas != nil {
+		return &swarmingpb.CASReference{
+			CasInstance: cas.GetCasInstance(),
+			Digest: &swarmingpb.Digest{
+				Hash:      cas.GetDigest().GetHash(),
+				SizeBytes: cas.GetDigest().GetSizeBytes(),
+			},
+		}, nil
+	}
+	if len(cipd.GetSpecs()) > 0 {
+		return nil, &job.CipdInput{
+			Package: cipd.Specs[0].GetPackage(),
+			Version: cipd.Specs[0].GetVersion(),
+		}
+	}
+	return nil, nil
+}
+
 // TODO(crbug.com/1098551): Invert this and make led use the build proto directly.
 func bbagentArgsFromBuild(bld *bbpb.Build) *bbpb.BBAgentArgs {
 	return &bbpb.BBAgentArgs{
@@ -362,6 +383,23 @@ func FromBuild(build *bbpb.Build, hostname, name string, priorityDiff int, extra
 			RealBuild: true,
 		},
 	}
+
+	// Update led properties.
+	curLedProps := &job.LedProperties{}
+	_ = exe.ParseProperties(build.Input.Properties, map[string]any{
+		"$recipe_engine/led": curLedProps,
+	})
+	props := &job.LedProperties{
+		ShadowedBucket: curLedProps.ShadowedBucket,
+	}
+	bb := ret.GetBuildbucket()
+	props.RbeCasInput, props.CIPDInput = computePayloadProperties(bb)
+	bb.WriteProperties(map[string]any{
+		"$recipe_engine/led": nil,
+	})
+	bb.WriteProperties(map[string]any{
+		"$recipe_engine/led": props,
+	})
 
 	return ret
 }

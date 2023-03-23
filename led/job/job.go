@@ -39,17 +39,19 @@ import (
 	swarmingpb "go.chromium.org/luci/swarming/proto/api"
 )
 
-type cipdInput struct {
+type CipdInput struct {
 	Package string `json:"package"`
 	Version string `json:"version"`
 }
 
-type ledProperties struct {
+type LedProperties struct {
 	LedRunID string `json:"led_run_id"`
 
 	RbeCasInput *swarmingpb.CASReference `json:"rbe_cas_input,omitempty"`
 
-	CIPDInput *cipdInput `json:"cipd_input,omitempty"`
+	CIPDInput *CipdInput `json:"cipd_input,omitempty"`
+
+	ShadowedBucket string `json:"shadowed_bucket"`
 }
 
 // For accepting the "-resultdb" flag of "led launch".
@@ -109,13 +111,13 @@ func (jd *Definition) addLedProperties(ctx context.Context, uid string) (err err
 	//
 	// The logdog prefix is unique to each led job, so it can be used as an
 	// ID for the job.
-	props := ledProperties{LedRunID: logdogProjectPrefix}
+	props := LedProperties{LedRunID: logdogProjectPrefix}
 	casUserPayload, err := jd.Info().CurrentIsolated()
 	if err != nil {
 		return errors.Annotate(err, "failed to get CAS user payload for the build").Err()
 	}
 	if exe := bb.GetBbagentArgs().GetBuild().GetExe(); exe.GetCipdPackage() != "" {
-		props.CIPDInput = &cipdInput{
+		props.CIPDInput = &CipdInput{
 			Package: exe.CipdPackage,
 			Version: exe.CipdVersion,
 		}
@@ -311,17 +313,17 @@ func (jd *Definition) generateCommand(ctx context.Context, ks KitchenSupport) ([
 	return append(ret, bbinput.Encode(bb.BbagentArgs)), nil
 }
 
-func (jd *Definition) generateCIPDInputs() (cipdInputs []*swarmingpb.CIPDPackage) {
-	cipdInputs = ([]*swarmingpb.CIPDPackage)(nil)
+func (jd *Definition) generateCIPDInputs() (CipdInputs []*swarmingpb.CIPDPackage) {
+	CipdInputs = ([]*swarmingpb.CIPDPackage)(nil)
 	bb := jd.GetBuildbucket()
 	if !bb.BbagentDownloadCIPDPkgs() {
-		cipdInputs = append(cipdInputs, bb.CipdPackages...)
+		CipdInputs = append(CipdInputs, bb.CipdPackages...)
 		return
 	}
 
 	if agentSrc := bb.BbagentArgs.GetBuild().GetInfra().GetBuildbucket().GetAgent().GetSource(); agentSrc != nil {
 		if cipdSource := agentSrc.GetCipd(); cipdSource != nil {
-			cipdInputs = append(cipdInputs, &swarmingpb.CIPDPackage{
+			CipdInputs = append(CipdInputs, &swarmingpb.CIPDPackage{
 				DestPath:    ".",
 				PackageName: cipdSource.Package,
 				Version:     cipdSource.Version,

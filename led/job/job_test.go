@@ -93,15 +93,15 @@ func TestFlattenToSwarming(t *testing.T) {
 			So(bbArgs.PayloadPath, ShouldResemble, "kitchen-checkout")
 			So(bbArgs.Build.Exe.Cmd, ShouldResemble, []string{"luciexe"})
 
-			props := ledProperties{}
+			props := LedProperties{}
 			err = exe.ParseProperties(bbArgs.Build.Input.Properties, map[string]any{
 				"$recipe_engine/led": &props,
 			})
 			So(err, ShouldBeNil)
 
-			expectedProps := ledProperties{
+			expectedProps := LedProperties{
 				LedRunID: "infra/led/username/1dd4751f899d743d0780c9644375aae211327818655f3d20f84abef6a9df0898",
-				CIPDInput: &cipdInput{
+				CIPDInput: &CipdInput{
 					"infra/recipe_bundles/chromium.googlesource.com/infra/luci/recipes-py",
 					"HEAD",
 				},
@@ -199,12 +199,12 @@ func TestFlattenToSwarming(t *testing.T) {
 			So(bbArgs.PayloadPath, ShouldResemble, "some/path")
 			So(bbArgs.Build.Exe.Cmd, ShouldResemble, []string{"luciexe"})
 
-			props := ledProperties{}
+			props := LedProperties{}
 			err = exe.ParseProperties(bbArgs.Build.Input.Properties, map[string]any{
 				"$recipe_engine/led": &props,
 			})
 			So(err, ShouldBeNil)
-			expectedProps := ledProperties{
+			expectedProps := LedProperties{
 				LedRunID: "infra/led/username/1dd4751f899d743d0780c9644375aae211327818655f3d20f84abef6a9df0898",
 				RbeCasInput: &swarmingpb.CASReference{
 					CasInstance: "projects/chromium-swarm-dev/instances/default_instance",

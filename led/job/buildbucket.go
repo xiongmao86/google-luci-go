@@ -112,6 +112,18 @@ func (b *Buildbucket) PayloadPath() string {
 	return protoutil.ExePayloadPath(b.BbagentArgs.GetBuild())
 }
 
+func (b *Buildbucket) Payload() (*bbpb.InputDataRef_CAS, *bbpb.InputDataRef_CIPD) {
+	payloadPath := b.PayloadPath()
+	inputData := b.BbagentArgs.GetBuild().GetInfra().GetBuildbucket().GetAgent().GetInput().GetData()
+	if inputData == nil {
+		return nil, nil
+	}
+	if ref, ok := inputData[payloadPath]; ok {
+		return ref.GetCas(), ref.GetCipd()
+	}
+	return nil, nil
+}
+
 func (b *Buildbucket) CacheDir() string {
 	return protoutil.CacheDir(b.BbagentArgs.GetBuild())
 }
