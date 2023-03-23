@@ -36,9 +36,9 @@ import (
 var ipAllowlistNameRE = regexp.MustCompile(`^[0-9A-Za-z_\-\+\.\ ]{2,200}$`)
 
 const (
-	prefixRole         = "role/"
-	prefixCustomRole   = "customRole/"
-	prefixRoleInternal = "role/luci.internal."
+	PrefixBuiltinRole  = "role/"
+	PrefixCustomRole   = "customRole/"
+	PrefixRoleInternal = "role/luci.internal."
 )
 
 // validateAllowlist validates an ip_allowlist.cfg file.
