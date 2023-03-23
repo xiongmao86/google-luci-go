@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a580bacb_3fb65701",
+        "filename": "analysis/frontend/ui/src/components/rule/rule_edit_dialog/rule_edit_dialog.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-23T04:55:20Z",
+      "side": 1,
+      "message": "nit: spacing style, run eslint on the file",
+      "revId": "80cc750434dbc3f1b1a82e5d829d6def1c740536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41895569_97ff10e3",
+        "filename": "analysis/frontend/ui/src/components/rule/rule_info/rule_info.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-23T04:55:20Z",
+      "side": 1,
+      "message": "should this be without `\u0027\u0027`? I mean that would be always true pretty much",
+      "revId": "80cc750434dbc3f1b1a82e5d829d6def1c740536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac9586b9_c49c21ab",
+        "filename": "analysis/frontend/ui/src/components/rule/rule_info/rule_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-23T04:55:20Z",
+      "side": 1,
+      "message": "I suggest moving this to a small \u003cRuleDefinition\u003e component",
+      "revId": "80cc750434dbc3f1b1a82e5d829d6def1c740536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "357ec2ae_c149cfb9",
+        "filename": "analysis/frontend/ui/src/components/rule_edit_input/rule_edit_input.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-23T04:55:20Z",
+      "side": 1,
+      "message": "nit: please add an eslint ignore for this",
+      "revId": "80cc750434dbc3f1b1a82e5d829d6def1c740536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
