@@ -17,10 +17,10 @@ type PermissionsDB struct {
 	// Permissions is a map of permissions str -> realms.Permission
 	permissions map[string]*protocol.Permission
 	// Roles is a mapping of RoleName to Role.
-	roles      map[string]*Role
+	Roles      map[string]*Role
 	attributes stringset.Set
 	// func(projID) -> []*protocol.Binding
-	implicitRootBindings func(string) []*realms.Binding
+	ImplicitRootBindings func(string) []*realms.Binding
 }
 
 type Role struct {
@@ -31,28 +31,28 @@ type Role struct {
 func NewPermissionsDB(permissionscfg *configspb.PermissionsConfig) (*PermissionsDB, error) {
 	permissionsDB := &PermissionsDB{
 		permissions: make(map[string]*protocol.Permission),
-		roles:       make(map[string]*Role),
+		Roles:       make(map[string]*Role),
 	}
 	// TODO: Change to actual rev
 	permissionsDB.rev = 123
 	for _, role := range permissionscfg.GetRole() {
 
-		permissionsDB.roles[role.GetName()] = &Role{role.GetName(), make([]string, len(role.GetPermissions()))}
+		permissionsDB.Roles[role.GetName()] = &Role{role.GetName(), make([]string, len(role.GetPermissions()))}
 		for idx, perm := range role.GetPermissions() {
 			permissionsDB.permissions[perm.GetName()] = perm
-			permissionsDB.roles[role.GetName()].Permissions[idx] = perm.GetName()
+			permissionsDB.Roles[role.GetName()].Permissions[idx] = perm.GetName()
 		}
 	}
 
 	// Expand includes after all values in map
 	for _, role := range permissionscfg.GetRole() {
 		for _, inc := range role.GetIncludes() {
-			permissionsDB.roles[role.GetName()].Permissions = append(
-				permissionsDB.roles[role.GetName()].Permissions, permissionsDB.roles[inc].Permissions...)
+			permissionsDB.Roles[role.GetName()].Permissions = append(
+				permissionsDB.Roles[role.GetName()].Permissions, permissionsDB.Roles[inc].Permissions...)
 		}
 	}
 	permissionsDB.attributes = stringset.NewFromSlice(permissionscfg.GetAttribute()...)
-	permissionsDB.implicitRootBindings = func(projID string) []*realms.Binding {
+	permissionsDB.ImplicitRootBindings = func(projID string) []*realms.Binding {
 		return []*realms.Binding{
 			{
 				Role:       "role/luci.internal.system",
