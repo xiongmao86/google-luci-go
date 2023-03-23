@@ -197,6 +197,13 @@ CREATE TABLE TestResults (
   -- domain-specific properties of the test result.
   -- See spanutil.Compressed type for details of compression.
   Properties BYTES(MAX),
+
+  -- Whether the invocation inherits its source information from the invocation that included it.
+  InheritSources BOOL,
+
+  -- A serialized luci.resultdb.v1.Sources message describing the source information for the
+  -- invocation. Only this or InheritSources may be set, not both.
+  Sources BYTES(MAX),
 ) PRIMARY KEY (InvocationId, TestId, ResultId),
   INTERLEAVE IN PARENT Invocations ON DELETE CASCADE;
 
