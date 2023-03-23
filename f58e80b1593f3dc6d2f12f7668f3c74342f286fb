@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc6d8079_75259304",
+        "filename": "analysis/internal/bugs/updater/cron.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-23T02:37:55Z",
+      "side": 1,
+      "message": "Gotcha, this can be in follow up CL.",
+      "parentUuid": "cd49dab2_69c17711",
+      "revId": "f58e80b1593f3dc6d2f12f7668f3c74342f286fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c83da325_931197eb",
         "filename": "analysis/internal/bugs/updater/cron.go",
         "patchSetId": 10
@@ -67,6 +85,30 @@
       "writtenOn": "2023-03-22T04:41:18Z",
       "side": 1,
       "message": "In your follow up CL, maybe also delete this line as it seems to be for a time when we wanted analysis to run without bug-filing.",
+      "range": {
+        "startLine": 297,
+        "startChar": 9,
+        "endLine": 297,
+        "endChar": 25
+      },
+      "revId": "f58e80b1593f3dc6d2f12f7668f3c74342f286fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "516ba00e_63267db1",
+        "filename": "analysis/internal/bugs/updater/cron.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-23T02:37:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c83da325_931197eb",
       "range": {
         "startLine": 297,
         "startChar": 9,
