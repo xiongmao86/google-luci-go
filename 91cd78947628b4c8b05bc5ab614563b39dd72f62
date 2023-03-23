@@ -34,6 +34,24 @@
       "parentUuid": "1e0b5dfd_d139b4a1",
       "revId": "91cd78947628b4c8b05bc5ab614563b39dd72f62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fef453f_c194e145",
+        "filename": "analysis/internal/config/project_config.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-23T02:22:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c6dbcd1_93acb65a",
+      "revId": "91cd78947628b4c8b05bc5ab614563b39dd72f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

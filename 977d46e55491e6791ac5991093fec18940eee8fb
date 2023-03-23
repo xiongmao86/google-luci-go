@@ -22,6 +22,30 @@
       },
       "revId": "977d46e55491e6791ac5991093fec18940eee8fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a58c663_6a969fee",
+        "filename": "analysis/internal/bugs/updater/cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-23T02:22:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27164fbb_d2e3d3a6",
+      "range": {
+        "startLine": 276,
+        "startChar": 5,
+        "endLine": 276,
+        "endChar": 36
+      },
+      "revId": "977d46e55491e6791ac5991093fec18940eee8fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

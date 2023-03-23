@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4997f46_c010af64",
+        "filename": "analysis/internal/bugs/updater/cron.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-23T02:22:13Z",
+      "side": 1,
+      "message": "what race condition are you trying to avoid here?",
+      "parentUuid": "cc78f3d9_4ec4d8c2",
+      "revId": "f58e80b1593f3dc6d2f12f7668f3c74342f286fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c83da325_931197eb",
         "filename": "analysis/internal/bugs/updater/cron.go",
         "patchSetId": 10
@@ -64,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8085cfc7_c06dad1f",
+        "filename": "analysis/internal/clustering/reclustering/orchestrator/orchestrator_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-23T02:22:13Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "9d67bc04_f5433b51",
+      "range": {
+        "startLine": 114,
+        "startChar": 47,
+        "endLine": 114,
+        "endChar": 60
+      },
+      "revId": "f58e80b1593f3dc6d2f12f7668f3c74342f286fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2afadaf9_61a3a122",
@@ -77,6 +119,30 @@
       "writtenOn": "2023-03-22T04:41:18Z",
       "side": 1,
       "message": "nit: \"... with a clustering state entry.\"",
+      "range": {
+        "startLine": 285,
+        "startChar": 42,
+        "endLine": 285,
+        "endChar": 43
+      },
+      "revId": "f58e80b1593f3dc6d2f12f7668f3c74342f286fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8e3ef1_9269686a",
+        "filename": "analysis/internal/clustering/state/span.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-23T02:22:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2afadaf9_61a3a122",
       "range": {
         "startLine": 285,
         "startChar": 42,
@@ -104,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c9f585f_d42d0638",
+        "filename": "analysis/internal/config/project_config.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-23T02:22:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f04ec861_9e677ed8",
+      "revId": "f58e80b1593f3dc6d2f12f7668f3c74342f286fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37162ffb_30f3a785",
@@ -117,6 +201,24 @@
       "writtenOn": "2023-03-22T04:41:18Z",
       "side": 1,
       "message": "When asking for config for a project X with minimum version StartEpoch, where X does not have config, this will result in repeated accesses to datastore. See suggestion below.",
+      "revId": "f58e80b1593f3dc6d2f12f7668f3c74342f286fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c47501e_4c12b005",
+        "filename": "analysis/internal/config/project_config.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-03-23T02:22:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37162ffb_30f3a785",
       "revId": "f58e80b1593f3dc6d2f12f7668f3c74342f286fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
