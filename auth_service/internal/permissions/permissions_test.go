@@ -55,7 +55,7 @@ func TestPermissionsDBGeneration(t *testing.T) {
 				"test.config.create":      {Name: "test.config.create"},
 				"test.superconfig.create": {Name: "test.superconfig.create"},
 			},
-			roles: map[string]*Role{
+			Roles: map[string]*Role{
 				"role/test.reader": {
 					Name: "role/test.reader",
 					Permissions: []string{
@@ -77,7 +77,7 @@ func TestPermissionsDBGeneration(t *testing.T) {
 				},
 			},
 			attributes: map[string]struct{}{},
-			implicitRootBindings: func(projID string) []*realms.Binding {
+			ImplicitRootBindings: func(projID string) []*realms.Binding {
 				return []*realms.Binding{
 					{
 						Role:       "role/luci.internal.system",
@@ -97,7 +97,7 @@ func TestPermissionsDBGeneration(t *testing.T) {
 		db, err := NewPermissionsDB(cfg)
 		So(err, ShouldBeNil)
 		So(db.permissions, ShouldResemble, expectedDB.permissions)
-		So(db.roles, ShouldResemble, expectedDB.roles)
+		So(db.Roles, ShouldResemble, expectedDB.Roles)
 	})
 
 }
