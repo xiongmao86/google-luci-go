@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e5bb93d_351508ef",
+        "filename": "analysis/internal/config/compiledcfg/config_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-23T02:38:46Z",
+      "side": 1,
+      "message": "Can we update this to test two cases:\n- Evict by cache expiry\n- Manual eviction by requesting the config at a more recent version.",
+      "revId": "a127f69be08ac6d3b94377c814a0839887a01d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc7a0274_9c6322e9",
+        "filename": "analysis/internal/config/project_config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-23T02:38:46Z",
+      "side": 1,
+      "message": "\u003e ST1020: comment on exported method Keys should be of the form \"Keys ...\"\n\nPlease fix.",
+      "parentUuid": "b42f5211_ebb6cc4e",
+      "range": {
+        "startLine": 308,
+        "startChar": 0,
+        "endLine": 308,
+        "endChar": 0
+      },
+      "revId": "a127f69be08ac6d3b94377c814a0839887a01d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
