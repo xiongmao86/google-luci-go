@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd49dab2_69c17711",
+        "filename": "analysis/internal/bugs/updater/cron.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-23T02:30:21Z",
+      "side": 1,
+      "message": "System files rule A for suggested cluster A\n\u003c15 minutes elapses, reclustering is not yet complete\u003e\ncluster_summaries is regenerated based on an old clustering\n\u003creclustering completes\u003e\nReclustering progress is read here, identifies that reclustering is complete for rule A.\nBug-filing files another rule for suggested cluster A because it still has some residual impact.",
+      "parentUuid": "f4997f46_c010af64",
+      "revId": "f58e80b1593f3dc6d2f12f7668f3c74342f286fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c83da325_931197eb",
         "filename": "analysis/internal/bugs/updater/cron.go",
         "patchSetId": 10
