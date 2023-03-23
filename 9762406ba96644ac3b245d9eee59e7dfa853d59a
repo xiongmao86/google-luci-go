@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cccbb45_aea26861",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-23T03:48:48Z",
+      "side": 1,
+      "message": "Please land a CL setting this variable for all deployments before we land this CL.",
+      "revId": "9762406ba96644ac3b245d9eee59e7dfa853d59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
