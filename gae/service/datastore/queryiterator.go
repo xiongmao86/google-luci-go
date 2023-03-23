@@ -29,6 +29,8 @@ type queryIterator struct {
 	currentQueryResult    *rawQueryResult
 	itemCh                chan *rawQueryResult
 	currentItemOrderCache string // lazy loading (loaded when `CurrentItemOrder()` is call).
+	query *Query
+	cursorCB CursorCB
 }
 
 // startQueryIterator starts to run the given query and return the iterator for query results.
@@ -36,17 +38,19 @@ func startQueryIterator(ctx context.Context, fq *FinalizedQuery) *queryIterator 
 	qi := &queryIterator{
 		order:  fq.Orders(),
 		itemCh: make(chan *rawQueryResult),
+		query: fq.Original(),
 	}
 
 	go func() {
 		defer close(qi.itemCh)
-		err := Raw(ctx).Run(fq, func(k *Key, pm PropertyMap, _ CursorCB) error {
+		err := Raw(ctx).Run(fq, func(k *Key, pm PropertyMap, cursorCB CursorCB) error {
 			select {
 			case <-ctx.Done():
 				return Stop
 			case qi.itemCh <- &rawQueryResult{
 				key:  k,
 				data: pm,
+				cursorCB: cursorCB,
 			}:
 				return nil
 			}
@@ -63,11 +67,11 @@ func startQueryIterator(ctx context.Context, fq *FinalizedQuery) *queryIterator 
 }
 
 // CurrentItem returns the current query result.
-func (qi *queryIterator) CurrentItem() (*Key, PropertyMap) {
+func (qi *queryIterator) CurrentItem() (*Key, PropertyMap, CursorCB) {
 	if qi.currentQueryResult == nil {
-		return nil, PropertyMap{}
+		return nil, PropertyMap{}, nil
 	}
-	return qi.currentQueryResult.key, qi.currentQueryResult.data
+	return qi.currentQueryResult.key, qi.currentQueryResult.data, qi.currentQueryResult.cursorCB
 }
 
 // CurrentItemKey returns a serialized current item key.
@@ -76,6 +80,11 @@ func (qi *queryIterator) CurrentItemKey() string {
 		return ""
 	}
 	return string(Serialize.ToBytes(qi.currentQueryResult.key))
+}
+
+// Query returns the query that produced this iterator
+func (qi *queryIterator)Query() *Query {
+	return qi.query
 }
 
 // CurrentItemOrder returns serialized propertied which fields are used in sorting orders.
@@ -127,4 +136,5 @@ type rawQueryResult struct {
 	key  *Key
 	data PropertyMap
 	err  error
+	cursorCB CursorCB
 }
