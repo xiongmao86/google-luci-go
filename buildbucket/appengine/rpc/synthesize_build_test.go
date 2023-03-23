@@ -31,6 +31,7 @@ import (
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/authtest"
 
+	bb "go.chromium.org/luci/buildbucket"
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	"go.chromium.org/luci/buildbucket/bbperms"
@@ -150,6 +151,11 @@ func TestSynthesizeBuild(t *testing.T) {
 						ServiceAccount: "shadow@chops-service-accounts.iam.gserviceaccount.com",
 						Pool:           "pool2",
 					},
+					Exe: &pb.Executable{
+						CipdPackage: "package",
+						CipdVersion: "version",
+						Cmd:         []string{"recipes"},
+					},
 				},
 			}), ShouldBeNil)
 
@@ -195,7 +201,9 @@ func TestSynthesizeBuild(t *testing.T) {
 						Builder: "builder",
 					},
 					Exe: &pb.Executable{
-						Cmd: []string{"recipes"},
+						CipdPackage: "package",
+						CipdVersion: "version",
+						Cmd:         []string{"recipes"},
 					},
 					ExecutionTimeout: &durationpb.Duration{
 						Seconds: 10800,
@@ -211,10 +219,27 @@ func TestSynthesizeBuild(t *testing.T) {
 						Buildbucket: &pb.BuildInfra_Buildbucket{
 							Hostname: "app.appspot.com",
 							Agent: &pb.BuildInfra_Buildbucket_Agent{
-								Input: &pb.BuildInfra_Buildbucket_Agent_Input{},
+								Input: &pb.BuildInfra_Buildbucket_Agent_Input{
+									Data: map[string]*pb.InputDataRef{
+										"kitchen-checkout": {
+											DataType: &pb.InputDataRef_Cipd{
+												Cipd: &pb.InputDataRef_CIPD{
+													Specs: []*pb.InputDataRef_CIPD_PkgSpec{
+														{
+															Package: "package",
+															Version: "version"},
+													},
+												},
+											},
+										},
+									},
+								},
 								Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
 									"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
 								},
+							},
+							ExperimentReasons: map[string]pb.BuildInfra_Buildbucket_ExperimentReason{
+								bb.ExperimentBBAgent: pb.BuildInfra_Buildbucket_EXPERIMENT_REASON_BUILDER_CONFIG,
 							},
 						},
 						Logdog: &pb.BuildInfra_LogDog{
@@ -244,7 +269,36 @@ func TestSynthesizeBuild(t *testing.T) {
 						},
 					},
 					Input: &pb.Build_Input{
-						Properties: &structpb.Struct{},
+						Properties: &structpb.Struct{
+							Fields: map[string]*structpb.Value{
+								"$recipe_engine/led": {
+									Kind: &structpb.Value_StructValue{
+										StructValue: &structpb.Struct{
+											Fields: map[string]*structpb.Value{
+												"cipd_input": {
+													Kind: &structpb.Value_StructValue{
+														StructValue: &structpb.Struct{
+															Fields: map[string]*structpb.Value{
+																"package": &structpb.Value{
+																	Kind: &structpb.Value_StringValue{
+																		StringValue: "package",
+																	},
+																},
+																"version": &structpb.Value{
+																	Kind: &structpb.Value_StringValue{
+																		StringValue: "version",
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
 						GerritChanges: []*pb.GerritChange{
 							{
 								Host:     "host",
@@ -291,7 +345,9 @@ func TestSynthesizeBuild(t *testing.T) {
 						Builder: "builder",
 					},
 					Exe: &pb.Executable{
-						Cmd: []string{"recipes"},
+						CipdPackage: "package",
+						CipdVersion: "version",
+						Cmd:         []string{"recipes"},
 					},
 					ExecutionTimeout: &durationpb.Duration{
 						Seconds: 10800,
@@ -307,10 +363,27 @@ func TestSynthesizeBuild(t *testing.T) {
 						Buildbucket: &pb.BuildInfra_Buildbucket{
 							Hostname: "app.appspot.com",
 							Agent: &pb.BuildInfra_Buildbucket_Agent{
-								Input: &pb.BuildInfra_Buildbucket_Agent_Input{},
+								Input: &pb.BuildInfra_Buildbucket_Agent_Input{
+									Data: map[string]*pb.InputDataRef{
+										"kitchen-checkout": {
+											DataType: &pb.InputDataRef_Cipd{
+												Cipd: &pb.InputDataRef_CIPD{
+													Specs: []*pb.InputDataRef_CIPD_PkgSpec{
+														{
+															Package: "package",
+															Version: "version"},
+													},
+												},
+											},
+										},
+									},
+								},
 								Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
 									"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
 								},
+							},
+							ExperimentReasons: map[string]pb.BuildInfra_Buildbucket_ExperimentReason{
+								bb.ExperimentBBAgent: pb.BuildInfra_Buildbucket_EXPERIMENT_REASON_BUILDER_CONFIG,
 							},
 						},
 						Logdog: &pb.BuildInfra_LogDog{
@@ -349,6 +422,24 @@ func TestSynthesizeBuild(t *testing.T) {
 												"shadowed_bucket": {
 													Kind: &structpb.Value_StringValue{
 														StringValue: "bucket",
+													},
+												},
+												"cipd_input": {
+													Kind: &structpb.Value_StructValue{
+														StructValue: &structpb.Struct{
+															Fields: map[string]*structpb.Value{
+																"package": &structpb.Value{
+																	Kind: &structpb.Value_StringValue{
+																		StringValue: "package",
+																	},
+																},
+																"version": &structpb.Value{
+																	Kind: &structpb.Value_StringValue{
+																		StringValue: "version",
+																	},
+																},
+															},
+														},
 													},
 												},
 											},
@@ -402,7 +493,9 @@ func TestSynthesizeBuild(t *testing.T) {
 						Builder: "builder",
 					},
 					Exe: &pb.Executable{
-						Cmd: []string{"recipes"},
+						CipdPackage: "package",
+						CipdVersion: "version",
+						Cmd:         []string{"recipes"},
 					},
 					ExecutionTimeout: &durationpb.Duration{
 						Seconds: 10800,
@@ -420,9 +513,24 @@ func TestSynthesizeBuild(t *testing.T) {
 							ExperimentReasons: map[string]pb.BuildInfra_Buildbucket_ExperimentReason{
 								"cool.experiment_thing":     pb.BuildInfra_Buildbucket_EXPERIMENT_REASON_REQUESTED,
 								"disabled.experiment_thing": pb.BuildInfra_Buildbucket_EXPERIMENT_REASON_REQUESTED,
+								bb.ExperimentBBAgent:        pb.BuildInfra_Buildbucket_EXPERIMENT_REASON_BUILDER_CONFIG,
 							},
 							Agent: &pb.BuildInfra_Buildbucket_Agent{
-								Input: &pb.BuildInfra_Buildbucket_Agent_Input{},
+								Input: &pb.BuildInfra_Buildbucket_Agent_Input{
+									Data: map[string]*pb.InputDataRef{
+										"kitchen-checkout": {
+											DataType: &pb.InputDataRef_Cipd{
+												Cipd: &pb.InputDataRef_CIPD{
+													Specs: []*pb.InputDataRef_CIPD_PkgSpec{
+														{
+															Package: "package",
+															Version: "version"},
+													},
+												},
+											},
+										},
+									},
+								},
 								Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
 									"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
 								},
@@ -466,6 +574,24 @@ func TestSynthesizeBuild(t *testing.T) {
 														StringValue: "bucket",
 													},
 												},
+												"cipd_input": {
+													Kind: &structpb.Value_StructValue{
+														StructValue: &structpb.Struct{
+															Fields: map[string]*structpb.Value{
+																"package": &structpb.Value{
+																	Kind: &structpb.Value_StringValue{
+																		StringValue: "package",
+																	},
+																},
+																"version": &structpb.Value{
+																	Kind: &structpb.Value_StringValue{
+																		StringValue: "version",
+																	},
+																},
+															},
+														},
+													},
+												},
 											},
 										},
 									},
@@ -505,4 +631,93 @@ func TestSynthesizeBuild(t *testing.T) {
 
 		})
 	})
+}
+
+func TestSetLedProperties(t *testing.T) {
+	t.Parallel()
+
+	Convey("setLedProperties", t, func() {
+		Convey("with cas input", func() {
+			bld := &pb.Build{
+				Infra: &pb.BuildInfra{
+					Buildbucket: &pb.BuildInfra_Buildbucket{
+						Hostname: "app.appspot.com",
+						Agent: &pb.BuildInfra_Buildbucket_Agent{
+							Input: &pb.BuildInfra_Buildbucket_Agent_Input{
+								Data: map[string]*pb.InputDataRef{
+									"kitchen-checkout": {
+										DataType: &pb.InputDataRef_Cas{
+											Cas: &pb.InputDataRef_CAS{
+												CasInstance: "projects/project/instances/instance",
+												Digest: &pb.InputDataRef_CAS_Digest{
+													Hash:      "hash",
+													SizeBytes: 1,
+												},
+											},
+										},
+									},
+								},
+							},
+							Purposes: map[string]pb.BuildInfra_Buildbucket_Agent_Purpose{
+								"kitchen-checkout": pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD,
+							},
+						},
+					},
+				},
+				Input: &pb.Build_Input{
+					Properties: &structpb.Struct{
+						Fields: map[string]*structpb.Value{},
+					},
+				},
+			}
+			setLedProperties(bld, "")
+
+			expected := &structpb.Struct{
+				Fields: map[string]*structpb.Value{
+					"$recipe_engine/led": {
+						Kind: &structpb.Value_StructValue{
+							StructValue: &structpb.Struct{
+								Fields: map[string]*structpb.Value{
+									"rbe_cas_input": {
+										Kind: &structpb.Value_StructValue{
+											StructValue: &structpb.Struct{
+												Fields: map[string]*structpb.Value{
+													"cas_instance": &structpb.Value{
+														Kind: &structpb.Value_StringValue{
+															StringValue: "projects/project/instances/instance",
+														},
+													},
+													"digest": &structpb.Value{
+														Kind: &structpb.Value_StructValue{
+															StructValue: &structpb.Struct{
+																Fields: map[string]*structpb.Value{
+																	"hash": &structpb.Value{
+																		Kind: &structpb.Value_StringValue{
+																			StringValue: "hash",
+																		},
+																	},
+																	"size_bytes": &structpb.Value{
+																		Kind: &structpb.Value_NumberValue{
+																			NumberValue: 1,
+																		},
+																	},
+																},
+															},
+														},
+													},
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			}
+			So(bld.Input.Properties, ShouldResembleProto, expected)
+		})
+
+	})
+
 }

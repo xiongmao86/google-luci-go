@@ -47,6 +47,96 @@ func validateSynthesize(req *pb.SynthesizeBuildRequest) error {
 	return nil
 }
 
+func setLedProperties(bld *pb.Build, shadowBucket string) {
+	props := make(map[string]*structpb.Value)
+
+	agent := bld.Infra.Buildbucket.Agent
+	payloadPath := ""
+	for p, purpose := range agent.GetPurposes() {
+		if purpose == pb.BuildInfra_Buildbucket_Agent_PURPOSE_EXE_PAYLOAD {
+			payloadPath = p
+			break
+		}
+	}
+	inputData := agent.GetInput().GetData()
+	if ref, ok := inputData[payloadPath]; ok {
+		switch {
+		case ref.GetCas() != nil:
+			props["rbe_cas_input"] = &structpb.Value{
+				Kind: &structpb.Value_StructValue{
+					StructValue: &structpb.Struct{
+						Fields: map[string]*structpb.Value{
+							"cas_instance": &structpb.Value{
+								Kind: &structpb.Value_StringValue{
+									StringValue: ref.GetCas().GetCasInstance(),
+								},
+							},
+							"digest": &structpb.Value{
+								Kind: &structpb.Value_StructValue{
+									StructValue: &structpb.Struct{
+										Fields: map[string]*structpb.Value{
+											"hash": &structpb.Value{
+												Kind: &structpb.Value_StringValue{
+													StringValue: ref.GetCas().GetDigest().GetHash(),
+												},
+											},
+											"size_bytes": &structpb.Value{
+												Kind: &structpb.Value_NumberValue{
+													NumberValue: float64(ref.GetCas().GetDigest().GetSizeBytes()),
+												},
+											},
+										},
+									},
+								},
+							},
+						},
+					},
+				},
+			}
+		case ref.GetCipd() != nil:
+			if len(ref.GetCipd().Specs) > 0 {
+				spec := ref.GetCipd().Specs[0]
+				props["cipd_input"] = &structpb.Value{
+					Kind: &structpb.Value_StructValue{
+						StructValue: &structpb.Struct{
+							Fields: map[string]*structpb.Value{
+								"package": &structpb.Value{
+									Kind: &structpb.Value_StringValue{
+										StringValue: spec.GetPackage(),
+									},
+								},
+								"version": &structpb.Value{
+									Kind: &structpb.Value_StringValue{
+										StringValue: spec.GetVersion(),
+									},
+								},
+							},
+						},
+					},
+				}
+			}
+		}
+	}
+
+	if shadowBucket != "" && shadowBucket != bld.Builder.Bucket {
+		props["shadowed_bucket"] = &structpb.Value{
+			Kind: &structpb.Value_StringValue{
+				StringValue: bld.Builder.Bucket,
+			},
+		}
+	}
+	if len(props) == 0 {
+		return
+	}
+	bld.Input.Properties.Fields["$recipe_engine/led"] = &structpb.Value{
+		Kind: &structpb.Value_StructValue{
+			StructValue: &structpb.Struct{
+				Fields: props,
+			},
+		},
+	}
+}
+
 func synthesizeBuild(ctx context.Context, schReq *pb.ScheduleBuildRequest) (*pb.Build, error) {
 	builder := schReq.GetBuilder()
 	if builder == nil {
@@ -74,20 +164,9 @@ func synthesizeBuild(ctx context.Context, schReq *pb.ScheduleBuildRequest) (*pb.
 
 	bld := buildFromScheduleRequest(ctx, schReq, nil, "", bldrCfg.Config, globalCfg)
 
+	setLedProperties(bld, bktCfg.Proto.GetShadow())
+
 	if bktCfg.Proto.GetShadow() != "" && bktCfg.Proto.Shadow != builder.Bucket {
-		bld.Input.Properties.Fields["$recipe_engine/led"] = &structpb.Value{
-			Kind: &structpb.Value_StructValue{
-				StructValue: &structpb.Struct{
-					Fields: map[string]*structpb.Value{
-						"shadowed_bucket": {
-							Kind: &structpb.Value_StringValue{
-								StringValue: bld.Builder.Bucket,
-							},
-						},
-					},
-				},
-			},
-		}
 		bld.Builder.Bucket = bktCfg.Proto.Shadow
 		if shadowBldrCfg := bldrCfg.Config.GetShadowBuilderAdjustments(); shadowBldrCfg != nil {
 			if shadowBldrCfg.ServiceAccount != "" {
