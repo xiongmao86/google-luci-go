@@ -42,6 +42,9 @@ import { linkToCluster } from '@/tools/urlHandling/links';
 const definitionTooltipText = 'The failures matched by this rule.';
 const archivedTooltipText = 'Archived failure association rules do not match failures. If a rule is no longer needed, it should be archived.';
 const sourceClusterTooltipText = 'The cluster this rule was originally created from.';
+const ruleDefinitionUnavailableTooltipText = 'To view this information, your project administrator will need to grant you the "analysis.rules.getDefinition" permission. ' +
+  'While you cannot view the rule definition, you can still see matching failures.'
+
 interface Props {
     project: string;
     rule: Rule;
@@ -85,12 +88,25 @@ const RuleInfo = ({ project, rule }: Props) => {
             <HelpTooltip text={definitionTooltipText} />
           </GridLabel>
           <Grid item xs={10} alignItems="center">
-            <IconButton data-testid="rule-definition-edit" onClick={() => setEditDialogOpen(true)} aria-label="edit" sx={{ float: 'right' }}>
-              <Edit />
-            </IconButton>
-            <Box data-testid="rule-definition" sx={{ display: 'grid' }}>
-              <CodeBlock code={rule.ruleDefinition} />
-            </Box>
+            {
+              rule.ruleDefinition ? (
+                <>
+                  <IconButton data-testid="rule-definition-edit" onClick={() => setEditDialogOpen(true)} aria-label="edit" sx={{ float: 'right' }}>
+                    <Edit />
+                  </IconButton>
+                  <Box data-testid="rule-definition" sx={{ display: 'grid' }}>
+                    <CodeBlock code={rule.ruleDefinition} />
+                  </Box>
+                </>
+              ) : (
+                <>
+                  <Box sx={{ display: 'inline-block' }} paddingTop={1}>
+                    <>You do not have permission to view the rule definition.</>
+                  </Box>
+                  <HelpTooltip text={ruleDefinitionUnavailableTooltipText} />
+                </>
+              )
+            }
           </Grid>
           <GridLabel text="Source cluster">
             <HelpTooltip text={sourceClusterTooltipText} />

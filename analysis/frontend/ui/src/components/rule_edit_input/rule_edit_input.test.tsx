@@ -30,12 +30,12 @@ describe('test RuleEditInput component', () => {
 
     render(
         <RuleEditInput
-          definition={mockRule.ruleDefinition}
+          definition={mockRule.ruleDefinition!}
           onDefinitionChange={identityFunction}
         />,
     );
     await screen.findByTestId('rule-input');
 
-    expect(screen.getByText(mockRule.ruleDefinition)).toBeInTheDocument();
+    expect(screen.getByText(mockRule.ruleDefinition!)).toBeInTheDocument();
   });
 });

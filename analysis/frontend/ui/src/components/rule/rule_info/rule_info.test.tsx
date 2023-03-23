@@ -41,7 +41,24 @@ describe('Test RuleInfo component', () => {
 
     await screen.findByText('Rule Details');
 
-    expect(screen.getByText(mockRule.ruleDefinition)).toBeInTheDocument();
+    expect(screen.getByText(mockRule.ruleDefinition || '')).toBeInTheDocument();
+    expect(screen.getByText(`${mockRule.sourceCluster.algorithm}/${mockRule.sourceCluster.id}`)).toBeInTheDocument();
+    expect(screen.getByText('Archived')).toBeInTheDocument();
+    expect(screen.getByText('No')).toBeInTheDocument();
+  });
+
+  it('given a rule with definition redacted, a message should be displayed', async () => {
+    const mockRule = createDefaultMockRule();
+    mockRule.ruleDefinition = undefined;
+    renderWithRouterAndClient(
+        <RuleInfo
+          project="chromium"
+          rule={mockRule}/>,
+    );
+
+    await screen.findByText('Rule Details');
+
+    expect(screen.getByText('You do not have permission to view the rule definition.')).toBeInTheDocument();
     expect(screen.getByText(`${mockRule.sourceCluster.algorithm}/${mockRule.sourceCluster.id}`)).toBeInTheDocument();
     expect(screen.getByText('Archived')).toBeInTheDocument();
     expect(screen.getByText('No')).toBeInTheDocument();
