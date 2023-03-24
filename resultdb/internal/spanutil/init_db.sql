@@ -94,6 +94,12 @@ CREATE TABLE Invocations (
   -- See spanutil.Compressed type for details of compression.
   Properties BYTES(MAX),
 
+  -- Whether the invocation inherits its source information from the invocation that included it.
+  InheritSources BOOL,
+
+  -- A serialized luci.resultdb.v1.Sources message describing the source information for the
+  -- invocation. Only this or InheritSources may be set, not both.
+  Sources BYTES(MAX),
 ) PRIMARY KEY (InvocationId), 
 -- Add TTL of 1.5 years to Invocations table. The row deletion policy
 -- configured in the parent table will also take effect on the interleaved child
@@ -197,6 +203,7 @@ CREATE TABLE TestResults (
   -- domain-specific properties of the test result.
   -- See spanutil.Compressed type for details of compression.
   Properties BYTES(MAX),
+
 ) PRIMARY KEY (InvocationId, TestId, ResultId),
   INTERLEAVE IN PARENT Invocations ON DELETE CASCADE;
 
