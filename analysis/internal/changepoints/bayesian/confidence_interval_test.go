@@ -18,7 +18,7 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
-	"go.chromium.org/luci/analysis/internal/changepoints"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
 )
 
 func TestChangePointPositionConfidenceInterval(t *testing.T) {
@@ -137,20 +137,20 @@ func BenchmarkChangePointPositionConfidenceInterval(b *testing.B) {
 		},
 	}
 
-	var vs []changepoints.PositionVerdict
+	var vs []inputbuffer.PositionVerdict
 
 	for i := 0; i <= 1000; i++ {
-		vs = append(vs, changepoints.PositionVerdict{
+		vs = append(vs, inputbuffer.PositionVerdict{
 			CommitPosition:   i,
 			IsSimpleExpected: true,
 		})
 	}
 	for i := 1001; i < 2000; i++ {
-		vs = append(vs, changepoints.PositionVerdict{
+		vs = append(vs, inputbuffer.PositionVerdict{
 			CommitPosition:   i,
 			IsSimpleExpected: false,
-			Details: changepoints.VerdictDetails{
-				Runs: []changepoints.Run{
+			Details: inputbuffer.VerdictDetails{
+				Runs: []inputbuffer.Run{
 					{
 						UnexpectedResultCount: 1,
 					},

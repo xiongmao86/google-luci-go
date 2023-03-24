@@ -18,7 +18,7 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
-	"go.chromium.org/luci/analysis/internal/changepoints"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
 )
 
 func TestBayesianAnalysis(t *testing.T) {
@@ -188,11 +188,11 @@ func BenchmarkBayesianAnalysisConsistentPass(b *testing.B) {
 		},
 	}
 
-	var vs []changepoints.PositionVerdict
+	var vs []inputbuffer.PositionVerdict
 
 	// Consistently passing test. This represents ~99% of tests.
 	for i := 0; i < 2000; i++ {
-		vs = append(vs, changepoints.PositionVerdict{
+		vs = append(vs, inputbuffer.PositionVerdict{
 			CommitPosition:   i,
 			IsSimpleExpected: true,
 		})
@@ -220,18 +220,18 @@ func BenchmarkBayesianAnalysisFlaky(b *testing.B) {
 		},
 	}
 	// Flaky test.
-	var vs []changepoints.PositionVerdict
+	var vs []inputbuffer.PositionVerdict
 	for i := 0; i < 2000; i++ {
 		if i%2 == 0 {
-			vs = append(vs, changepoints.PositionVerdict{
+			vs = append(vs, inputbuffer.PositionVerdict{
 				CommitPosition:   i,
 				IsSimpleExpected: true,
 			})
 		} else {
-			vs = append(vs, changepoints.PositionVerdict{
+			vs = append(vs, inputbuffer.PositionVerdict{
 				CommitPosition: i,
-				Details: changepoints.VerdictDetails{
-					Runs: []changepoints.Run{
+				Details: inputbuffer.VerdictDetails{
+					Runs: []inputbuffer.Run{
 						{
 							ExpectedResultCount:   1,
 							UnexpectedResultCount: 1,
@@ -249,13 +249,13 @@ func BenchmarkBayesianAnalysisFlaky(b *testing.B) {
 	}
 }
 
-func verdicts(positions, total, hasUnexpected []int) []changepoints.PositionVerdict {
+func verdicts(positions, total, hasUnexpected []int) []inputbuffer.PositionVerdict {
 	retried := make([]int, len(total))
 	unexpectedAfterRetry := make([]int, len(total))
 	return verdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAfterRetry)
 }
 
-func verdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAfterRetry []int) []changepoints.PositionVerdict {
+func verdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAfterRetry []int) []inputbuffer.PositionVerdict {
 	if len(total) != len(hasUnexpected) {
 		panic("length mismatch between total and hasUnexpected")
 	}
@@ -265,7 +265,7 @@ func verdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAft
 	if len(total) != len(unexpectedAfterRetry) {
 		panic("length mismatch between total and unexpectedAfterRetry")
 	}
-	result := make([]changepoints.PositionVerdict, 0, len(total))
+	result := make([]inputbuffer.PositionVerdict, 0, len(total))
 	for i := range total {
 		// From top to bottom, these are increasingly restrictive.
 		totalCount := total[i]                          // Total number of test runs in this verdict.
@@ -273,14 +273,14 @@ func verdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAft
 		retriedCount := retried[i]                      // As above, plus at least two results in total.
 		unexpectedAfterRetry := unexpectedAfterRetry[i] // As above, plus all test runs have only unexpected results.
 
-		verdict := changepoints.PositionVerdict{
+		verdict := inputbuffer.PositionVerdict{
 			CommitPosition: positions[i],
 		}
 		if hasUnexpectedCount == 0 && totalCount == 1 {
 			verdict.IsSimpleExpected = true
 		} else {
-			verdict.Details = changepoints.VerdictDetails{
-				Runs: []changepoints.Run{
+			verdict.Details = inputbuffer.VerdictDetails{
+				Runs: []inputbuffer.Run{
 					{
 						// Duplicate result, should be ignored.
 						IsDuplicate:           true,
@@ -291,20 +291,20 @@ func verdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAft
 			}
 			for i := 0; i < totalCount; i++ {
 				if i < unexpectedAfterRetry {
-					verdict.Details.Runs = append(verdict.Details.Runs, changepoints.Run{
+					verdict.Details.Runs = append(verdict.Details.Runs, inputbuffer.Run{
 						UnexpectedResultCount: 2,
 					})
 				} else if i < retriedCount {
-					verdict.Details.Runs = append(verdict.Details.Runs, changepoints.Run{
+					verdict.Details.Runs = append(verdict.Details.Runs, inputbuffer.Run{
 						UnexpectedResultCount: 1,
 						ExpectedResultCount:   1,
 					})
 				} else if i < hasUnexpectedCount {
-					verdict.Details.Runs = append(verdict.Details.Runs, changepoints.Run{
+					verdict.Details.Runs = append(verdict.Details.Runs, inputbuffer.Run{
 						UnexpectedResultCount: 1,
 					})
 				} else {
-					verdict.Details.Runs = append(verdict.Details.Runs, changepoints.Run{
+					verdict.Details.Runs = append(verdict.Details.Runs, inputbuffer.Run{
 						ExpectedResultCount: 1,
 					})
 				}
