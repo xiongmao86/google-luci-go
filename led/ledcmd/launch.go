@@ -150,8 +150,11 @@ func LaunchBuild(ctx context.Context, authClient *http.Client, jd *job.Definitio
 	if jd.GetBuildbucket() == nil {
 		return nil, nil
 	}
-	build := jd.GetBuildbucket().GetBbagentArgs().GetBuild()
+	bb := jd.GetBuildbucket()
+	build := bb.GetBbagentArgs().GetBuild()
 	build.CanOutliveParent = opts.CanOutliveParent
+	bb.UpdateLedProperties()
+
 	if opts.DryRun {
 		return build, nil
 	}
