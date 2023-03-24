@@ -101,7 +101,7 @@ describe('Test ClustersTable component', () => {
     mockQueryClusterSummaries(request, response);
 
     renderWithRouterAndClient(
-      <ClustersTable project="testproject" />,
+        <ClustersTable project="testproject" />,
     );
     await screen.findByTestId('clusters_table_body');
     expect(screen.getByText('Metric Alpha')).toBeInTheDocument();
@@ -128,7 +128,7 @@ describe('Test ClustersTable component', () => {
     mockQueryClusterSummaries(request, response);
 
     renderWithRouterAndClient(
-      <ClustersTable project="testproject" />,
+        <ClustersTable project="testproject" />,
     );
 
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
@@ -151,7 +151,7 @@ describe('Test ClustersTable component', () => {
     mockQueryClusterSummaries(request, response);
 
     renderWithRouterAndClient(
-      <ClustersTable project="testproject" />,
+        <ClustersTable project="testproject" />,
     );
 
     await screen.findByTestId('clusters_table_body');
@@ -179,7 +179,7 @@ describe('Test ClustersTable component', () => {
     mockQueryClusterSummaries(request, response);
 
     renderWithRouterAndClient(
-      <ClustersTable project="testproject" />,
+        <ClustersTable project="testproject" />,
     );
 
     await screen.findByTestId('clusters_table_body');
@@ -230,7 +230,7 @@ describe('Test ClustersTable component', () => {
     mockQueryClusterSummaries(request, response);
 
     renderWithRouterAndClient(
-      <ClustersTable project="testproject" />,
+        <ClustersTable project="testproject" />,
     );
 
     await screen.findByTestId('clusters_table_body');
@@ -279,7 +279,7 @@ describe('Test ClustersTable component', () => {
     mockQueryClusterSummaries(request, response);
 
     renderWithRouterAndClient(
-      <ClustersTable project="testproject" />,
+        <ClustersTable project="testproject" />,
     );
 
     await screen.findByTestId('clusters_table_head');
@@ -305,7 +305,7 @@ describe('Test ClustersTable component', () => {
     await waitFor(() => {
       expect(screen.getByTestId('clusters_table_head')).toBeInTheDocument();
       expect(within(screen.getByTestId('clusters_table_head')).queryByText('User Cls Failed Presubmit'))
-        .not.toBeInTheDocument();
+          .not.toBeInTheDocument();
     });
   });
 
@@ -346,7 +346,7 @@ describe('Test ClustersTable component', () => {
     mockQueryClusterSummaries(request, response);
 
     renderWithRouterAndClient(
-      <ClustersTable project="testproject" />,
+        <ClustersTable project="testproject" />,
     );
     await screen.findByTestId('clusters_table_body');
     expect(screen.getByText('Metric Alpha')).toBeInTheDocument();
@@ -401,14 +401,14 @@ describe('Test ClustersTable component', () => {
       metrics: [
         'metrics/human-cls-failed-presubmit',
         'metrics/critical-failures-exonerated',
-        'metrics/failures'
+        'metrics/failures',
       ],
     };
     const response: QueryClusterSummariesResponse = { clusterSummaries: [] };
     mockQueryClusterSummaries(request, response);
 
     renderWithRouterAndClient(
-      <ClustersTable project="testproject" />,
+        <ClustersTable project="testproject" />,
     );
 
     await screen.findByTestId('clusters_table_body');
@@ -430,7 +430,7 @@ describe('Test ClustersTable component', () => {
     const mockClusters = [
       getMockSuggestedClusterSummary('1234567890abcedf1234567890abcedf'),
       getMockRuleClusterSummary('10000000000000001000000000000000'),
-    ]
+    ];
     const weekResponse: QueryClusterSummariesResponse = { clusterSummaries: mockClusters };
     mockQueryClusterSummaries(weekRequest, weekResponse);
 
