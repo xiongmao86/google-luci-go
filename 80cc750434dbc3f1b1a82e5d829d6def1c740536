@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e2ac03_b223d2d3",
+        "filename": "analysis/frontend/ui/src/components/rule/rule_edit_dialog/rule_edit_dialog.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-24T05:10:09Z",
+      "side": 1,
+      "message": "eslint didn\u0027t actually fix this one, but done manually",
+      "parentUuid": "a580bacb_3fb65701",
+      "revId": "80cc750434dbc3f1b1a82e5d829d6def1c740536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41895569_97ff10e3",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-03-23T04:55:20Z",
       "side": 1,
       "message": "should this be without `\u0027\u0027`? I mean that would be always true pretty much",
+      "revId": "80cc750434dbc3f1b1a82e5d829d6def1c740536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "148a8f7f_3d0a40e8",
+        "filename": "analysis/frontend/ui/src/components/rule/rule_info/rule_info.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-24T05:10:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41895569_97ff10e3",
       "revId": "80cc750434dbc3f1b1a82e5d829d6def1c740536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d42b971_c3f6a386",
+        "filename": "analysis/frontend/ui/src/components/rule/rule_info/rule_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-24T05:10:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac9586b9_c49c21ab",
+      "revId": "80cc750434dbc3f1b1a82e5d829d6def1c740536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "357ec2ae_c149cfb9",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-03-23T04:55:20Z",
       "side": 1,
       "message": "nit: please add an eslint ignore for this",
+      "revId": "80cc750434dbc3f1b1a82e5d829d6def1c740536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3053b9c_b34e626a",
+        "filename": "analysis/frontend/ui/src/components/rule_edit_input/rule_edit_input.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-24T05:10:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "357ec2ae_c149cfb9",
       "revId": "80cc750434dbc3f1b1a82e5d829d6def1c740536",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
