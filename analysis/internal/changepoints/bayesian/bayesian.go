@@ -18,7 +18,7 @@ package bayesian
 import (
 	"math"
 
-	"go.chromium.org/luci/analysis/internal/changepoints"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
 )
 
 type ChangepointPredictor struct {
@@ -60,7 +60,8 @@ type ChangepointPredictor struct {
 // The semantics of the returned position(s) are as follows:
 // a position p means the history is segmented as
 // history[:p] and history[p:].
-func (a ChangepointPredictor) IdentifyChangepoints(history []changepoints.PositionVerdict) []int {
+// The changepoints returned are sorted (lowest index first).
+func (a ChangepointPredictor) IdentifyChangepoints(history []inputbuffer.PositionVerdict) []int {
 	if len(history) == 0 {
 		panic("test history is empty")
 	}
@@ -113,7 +114,7 @@ func (a ChangepointPredictor) IdentifyChangepoints(history []changepoints.Positi
 // If we are to bias towards the no changepoint case, thresholding
 // should be applied to relativeLikelihood before considering the
 // changepoint real.
-func (a ChangepointPredictor) FindBestChangepoint(history []changepoints.PositionVerdict) (relativeLikelihood float64, position int) {
+func (a ChangepointPredictor) FindBestChangepoint(history []inputbuffer.PositionVerdict) (relativeLikelihood float64, position int) {
 	length := len(history)
 
 	// Stores the total for the entire history.
@@ -201,7 +202,7 @@ func (a ChangepointPredictor) FindBestChangepoint(history []changepoints.Positio
 // Preconditions:
 // The provided history is in order by commit position (either ascending or
 // descending order is fine).
-func nextPosition(history []changepoints.PositionVerdict, index int) (nextIndex int, pending counts) {
+func nextPosition(history []inputbuffer.PositionVerdict, index int) (nextIndex int, pending counts) {
 	// The commit position for which we are accumulating test runs.
 	commitPosition := history[index].CommitPosition
 
