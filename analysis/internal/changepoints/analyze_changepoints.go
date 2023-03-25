@@ -19,6 +19,9 @@ package changepoints
 import (
 	"context"
 
+	"go.chromium.org/luci/analysis/internal/changepoints/bayesian"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
+	changepointspb "go.chromium.org/luci/analysis/internal/changepoints/proto"
 	"go.chromium.org/luci/analysis/internal/ingestion/control"
 	"go.chromium.org/luci/analysis/internal/ingestion/resultdb"
 	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
@@ -145,6 +148,36 @@ func analyzeSingleBatch(ctx context.Context, tvs []*rdbpb.TestVariant, payload *
 	return err
 }
 
+func runChangePointAnalysis(tvb *TestVariantBranch) {
+	a := bayesian.ChangepointPredictor{
+		ChangepointLikelihood: 0.01,
+		// We are leaning toward consistently passing test results.
+		HasUnexpectedPrior: bayesian.BetaDistribution{
+			Alpha: 0.3,
+			Beta:  0.5,
+		},
+		UnexpectedAfterRetryPrior: bayesian.BetaDistribution{
+			Alpha: 0.5,
+			Beta:  0.5,
+		},
+	}
+	history := tvb.InputBuffer.MergeBuffer()
+	changepoints := a.IdentifyChangepoints(history)
+	segmentWrappers := BreakToSegments(tvb, history, changepoints)
+
+	for _, sw := range segmentWrappers {
+		if sw.Segment.State == changepointspb.SegmentState_FINALIZED {
+			// TODO(nqmtuan): Remove the whole segment from the input buffer.
+			// Add this segment to output buffer finalized segment list.
+		}
+		if sw.Segment.State == changepointspb.SegmentState_FINALIZING {
+			// TODO(nqmtuan): Remove the eviction range from the input buffer (if
+			// applicable).
+			// Update the finalizing segment of the output buffer with this segment.
+		}
+	}
+}
+
 // insertIntoInputBuffer inserts the new test variant tv into the input buffer
 // of TestVariantBranch tvb.
 // If tvb is nil, it means it is not in spanner. In this case, return a new
@@ -158,7 +191,7 @@ func insertIntoInputBuffer(tvb *TestVariantBranch, tv *rdbpb.TestVariant, payloa
 			VariantHash:      tv.VariantHash,
 			GitReferenceHash: gitReferenceHash(payload),
 			Variant:          pbutil.VariantFromResultDB(tv.Variant),
-			InputBuffer:      &InputBuffer{},
+			InputBuffer:      &inputbuffer.InputBuffer{},
 		}
 	}
 
