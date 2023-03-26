@@ -18,6 +18,7 @@ package changepoints
 
 import (
 	"context"
+	"math"
 
 	"go.chromium.org/luci/analysis/internal/changepoints/bayesian"
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
@@ -128,6 +129,10 @@ func analyzeSingleBatch(ctx context.Context, tvs []*rdbpb.TestVariant, payload *
 		}
 
 		for i, tv := range filteredTVs {
+			if checkOutOfOrder(tvbs[i], payload) {
+				// TODO(nqmtuan): send metric to tsmon.
+				logging.Debugf(ctx, "Out of order verdict in build %d", payload.Build.Id)
+			}
 			// "Insert" the new test variant to input buffer.
 			_, err := insertIntoInputBuffer(tvbs[i], tv, payload, duplicateMap)
 			if err != nil {
@@ -146,6 +151,41 @@ func analyzeSingleBatch(ctx context.Context, tvs []*rdbpb.TestVariant, payload *
 	})
 
 	return err
+}
+
+// checkOutOfOrder checks if this is an out-of-order verdict.
+// We only keep out-of-order test variant if either condition occurs:
+// - The test variant commit position falls within the input buffer, or
+// - There is no finalizing or finalized segment.
+func checkOutOfOrder(tvb *TestVariantBranch, payload *taskspb.IngestTestResults) bool {
+	// No test variant branch. Should be ok to proceed.
+	if tvb == nil {
+		return true
+	}
+	if len(tvb.FinalizedSegments.GetSegments()) == 0 && tvb.FinalizingSegment == nil {
+		return true
+	}
+	position := payload.Build.Commit.Position
+	hotVerdicts := tvb.InputBuffer.HotBuffer.Verdicts
+	coldVerdicts := tvb.InputBuffer.ColdBuffer.Verdicts
+	maxPos := -1
+	minPos := math.MaxInt
+	if len(hotVerdicts) > 0 && minPos > hotVerdicts[0].CommitPosition {
+		minPos = hotVerdicts[0].CommitPosition
+	}
+	if len(hotVerdicts) > 0 && maxPos < hotVerdicts[len(hotVerdicts)-1].CommitPosition {
+		maxPos = hotVerdicts[len(hotVerdicts)-1].CommitPosition
+	}
+	if len(coldVerdicts) > 0 && minPos > coldVerdicts[0].CommitPosition {
+		minPos = coldVerdicts[0].CommitPosition
+	}
+	if len(coldVerdicts) > 0 && maxPos < coldVerdicts[len(coldVerdicts)-1].CommitPosition {
+		maxPos = coldVerdicts[len(coldVerdicts)-1].CommitPosition
+	}
+	if position >= uint32(minPos) && position <= uint32(maxPos) {
+		return true
+	}
+	return false
 }
 
 func runChangePointAnalysis(tvb *TestVariantBranch) {
