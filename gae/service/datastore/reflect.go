@@ -36,4 +36,5 @@ var (
 	typeOfToggle            = reflect.TypeOf(Auto)
 	typeOfPropertyMap       = reflect.TypeOf((PropertyMap)(nil))
 	typeOfError             = reflect.TypeOf((*error)(nil)).Elem()
+	typeOfQuery             = reflect.TypeOf((*Query)(nil))
 )
