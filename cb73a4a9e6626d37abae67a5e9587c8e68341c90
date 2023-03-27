@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae68dd2_0989e9e0",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-27T03:14:46Z",
+      "side": 1,
+      "message": "I suggest starting with 0.0001 for our production implementation. This was the number used in our simulations.",
+      "range": {
+        "startLine": 153,
+        "startChar": 25,
+        "endLine": 153,
+        "endChar": 29
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "463d82b2_c33dd95f",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-27T03:14:46Z",
+      "side": 1,
+      "message": "very minor: you could add a name to these parameters to more quickly convey their meaning than the comment above, e.g.(evict bool, endIndex int). The comment can still stay to provide more information.\n\ngo/go-style/decisions#named-result-parameters",
+      "range": {
+        "startLine": 163,
+        "startChar": 39,
+        "endLine": 163,
+        "endChar": 50
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f86d972_72518b32",
+        "filename": "analysis/internal/changepoints/proto/gen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-27T03:14:46Z",
+      "side": 1,
+      "message": "nit: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78a0c93d_444c0a71",
+        "filename": "analysis/internal/changepoints/proto/output_buffer.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-27T03:14:46Z",
+      "side": 1,
+      "message": "Do we need both of these?\n\nThis appears to be different to the design:\n- In BQ Contexts, the fields should cover all data\n- In Spanner contexts, the stored proto should only store final data.",
+      "range": {
+        "startLine": 66,
+        "startChar": 28,
+        "endLine": 66,
+        "endChar": 75
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e242bb0_be86fe86",
+        "filename": "analysis/internal/changepoints/proto/output_buffer.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-27T03:14:46Z",
+      "side": 1,
+      "message": "See above.",
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0dee7eaa_590f4172",
+        "filename": "analysis/internal/changepoints/segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-27T03:14:46Z",
+      "side": 1,
+      "message": "maybe: represents a segment (or segment-part, in the case of finalizing segments) that is inside the input buffer.",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afb58f7d_1e545e14",
+        "filename": "analysis/internal/changepoints/segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-27T03:14:46Z",
+      "side": 1,
+      "message": "Would a better name be: `InputBufferSegment`?",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2daa25d8_226d5bb1",
+        "filename": "analysis/internal/changepoints/segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-27T03:14:46Z",
+      "side": 1,
+      "message": "Can we add a comment on this to be crystal clear what this is storing. Is it:\n- The finalized statistics\n- The non-finalized statistics\n- The sum of both?\n\nSee discussion re: readability below, I think this should store just the non-finalized statistics.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef550e09_08daa87d",
+        "filename": "analysis/internal/changepoints/segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-27T03:14:46Z",
+      "side": 1,
+      "message": "Readability: Although I see you have tried hard to make this readable, I had some difficulty following the logic here. Some thoughts about how we can improve the readability...\n\nFirst, what I think is a little confusing now:\n\n- There is not much documentation about what exactly the \u0027SegmentWrapper\u0027 fields contain.\n- Specifically, I originally assumed Segment.State would contain the actual state of the segment, but upon closer inspection it contains the desired state after eviction. In part, I think this confusion arose because it is not documented, but it also feels like the issue of identifying desired state could be moved out of what could be a simple and useful segment abstraction over the input buffer.\n- I assumed Segment.Counts would contain the non-finalized counts for this abstraction, but it seems to contain the finalized counts on the assumption of the segments becoming finalized as described. Again, this is a little hard to wrap my head around.\n- In general, the use of desired states and the calculations of counts based on those desired states leads to what I would describe as this method doing a lot of \"carried work\". It is computing counts based on an assumption the caller will eventually perform the proposed segment finalizations. Rather than tracking what actually is true right now and updating things when the eviction actually occurs (i.e. I think a more imperative style with less carried work would be clearer to understand.)\n- The method passes around partially initialized SegmentWrapper structures. The fact we have partially initialised structures means it is not clear what invariants hold at what point, and the methods need to be read together rather than individually. (To verify we are not using things before we set them.)\n\nSuggestion:\n1. Separate input buffer segment abstraction away from the helper methods to advise on eviction. Each segment tracks its: StartIndex/EndIndex in the history slice, Counts, First/Last Commit positions, Most recent unexpected result hours, Confidence interval. I.E. These statistics are purely with respect to verdicts in the input buffer (i.e. are the \u0027non-final\u0027 counts, ranges). If a state is to be returned, let it be either ACTIVE or FINALIZING depending on what it is now.\n2. Move the eviction logic up a level / out to another method.\n  - Recall eviction only needs to be triggered if either:\n     - changepoint \u003e 1/2 of the capacity into the history buffer\n     - input buffer exceeds capacity\n  - If we pass from the oldest part of the history to the oldest, we should be able to trigger evictions based on the above criteria (computing the state is not actually required as an interim step).\n     - When we trigger an eviction, we can update tvb.InputBuffer, tvb.FinalizingSegments, and tvb.FinalizeSegments, plus the input buffer segment collection + in buffer segment status in the same step. This reduces the amount of carried work.\n  - To make eviction easier, you could consider inverting the order of the history array, to put the most recent verdicts first instead of oldest verdicts first. This means evictions can occur segment by segment, as the segment indexes into the history array don\u0027t change when you chomp off the oldest segment (i.e. batching of evictions is not required).\n\n3. In general, a few more comments to explain things and document invariants would be welcome.",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61bfcf27_79cc4757",
+        "filename": "analysis/internal/changepoints/segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-27T03:14:46Z",
+      "side": 1,
+      "message": "(length - sw.EndIndex) \u003e\u003d (capacity / 2) would make more sense to me.",
+      "range": {
+        "startLine": 306,
+        "startChar": 13,
+        "endLine": 306,
+        "endChar": 61
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
