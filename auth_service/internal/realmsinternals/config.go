@@ -15,13 +15,17 @@
 package realmsinternals
 
 import (
+	"bytes"
 	"context"
+	"encoding/base64"
+	"encoding/gob"
 	"fmt"
 	"sort"
 	"sync"
 
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/auth_service/internal/permissions"
+	"go.chromium.org/luci/common/data/sortby"
 	"go.chromium.org/luci/common/errors"
 	realmsconf "go.chromium.org/luci/common/proto/realms"
 	"go.chromium.org/luci/config"
@@ -70,12 +74,11 @@ func UpdateRealms(revs []*RealmsCfgRev) {
 func ExpandRealms(db *permissions.PermissionsDB, projectID string, realmsCfg *realmsconf.RealmsCfg) *protocol.Realms {
 	internal := projectID == realms.InternalProject
 
-	var realmsMap map[string]*realmsconf.Realm
-	if internal {
-		realmsMap = toRealmsMap(realmsCfg, []*realmsconf.Binding{})
-	} else {
-		realmsMap = toRealmsMap(realmsCfg, db.ImplicitRootBindings(projectID))
+	bindings := []*realmsconf.Binding{}
+	if !internal {
+		bindings = db.ImplicitRootBindings(projectID)
 	}
+	realmsMap := toRealmsMap(realmsCfg, bindings)
 
 	realmsList := make([]*realmsconf.Realm, 0, len(realmsMap))
 	for _, v := range realmsMap {
@@ -84,6 +87,10 @@ func ExpandRealms(db *permissions.PermissionsDB, projectID string, realmsCfg *re
 	sort.Slice(realmsList, func(i, j int) bool {
 		return realmsList[i].GetName() < realmsList[j].GetName()
 	})
+	customRolesMap := make(map[string]*realmsconf.CustomRole, len(realmsCfg.GetCustomRoles()))
+	for _, r := range realmsCfg.GetCustomRoles() {
+		customRolesMap[r.GetName()] = r
+	}
 
 	condsSet := &ConditionsSet{}
 	for _, realm := range realmsList {
@@ -93,7 +100,117 @@ func ExpandRealms(db *permissions.PermissionsDB, projectID string, realmsCfg *re
 			}
 		}
 	}
-	return nil
+	allConditions := condsSet.finalize()
+
+	rolesExpander := RolesExpander{
+		builtinRoles: db.Roles,
+		customRoles:  customRolesMap,
+	}
+	realmsExpander := RealmsExpander{
+		rolesExpander: &rolesExpander,
+		condsSet:      condsSet,
+		realms:        realmsMap,
+	}
+
+	type realmMappingObj struct {
+		name       string
+		permsThing map[string][]string
+	}
+
+	realmsReturn := []*realmMappingObj{}
+	var permsToPrincipal map[string][]string
+
+	for _, v := range realmsList {
+		// Build a mapping from a principal + conditions to the permissions set.
+		//
+		// Each map entry ---- means principal is granted the given set of permissions
+		// if all given conditions allow it.
+		//
+		// This step essentially deduplicates permission bindings that result from
+		// expanding realms and role inheritance chains.
+		principalToPerms := map[string]*IndexSet{}
+		for _, principal := range realmsExpander.perPrincipalBindings(v.GetName()) {
+			key := toKey(&principalPerms{principal: principal.name, conds: principal.conditions})
+			principalToPerms[key] = principal.permissions
+		}
+
+		// Combine entries with the same set of permissions + conditions into one.
+		//
+		// Each map entry ---- means all principals are granted all given permissions
+		// if all given conditions allow it.
+		//
+		// This step merges principal sets of identical bindings to have a more compact
+		// final representation.
+		permsToPrincipal = map[string][]string{}
+		for wrap, perms := range principalToPerms {
+			wrapObj := toEntry(wrap)
+			permsNorm := perms.ToSortedSlice()
+			wrapObjTwo := &principalPerms{
+				conds: wrapObj.conds,
+				perms: permsNorm,
+			}
+			key := toKey(wrapObjTwo)
+			permsToPrincipal[key] = append(permsToPrincipal[key], wrapObj.principal)
+		}
+		realmsReturn = append(realmsReturn, &realmMappingObj{v.GetName(), permsToPrincipal})
+	}
+
+	perms, indexMap := rolesExpander.sortedPermissions()
+
+	permsSorted := make([]*protocol.Permission, 0, len(perms))
+	for p := range perms {
+		permsSorted = append(permsSorted, &protocol.Permission{
+			Name:     p,
+			Internal: internal,
+		})
+	}
+
+	realmsReturned := make([]*protocol.Realm, 0, len(realmsReturn))
+	for _, r := range realmsReturn {
+		realmsReturned = append(realmsReturned, &protocol.Realm{
+			Name:     r.name,
+			Bindings: toNormalizedBindings(permsToPrincipal, indexMap),
+			Data:     realmsExpander.realmData(r.name, []*protocol.RealmData{}),
+		})
+	}
+
+	return &protocol.Realms{
+		Permissions: permsSorted,
+		Conditions:  allConditions,
+		Realms:      realmsReturned,
+	}
+}
+
+type principalPerms struct {
+	principal string
+	conds     []uint32
+	perms     []uint32
+}
+
+func toKey(p *principalPerms) string {
+	b := bytes.Buffer{}
+	e := gob.NewEncoder(&b)
+	err := e.Encode(p)
+	if err != nil {
+		fmt.Println(`failed gob Encode`, err)
+	}
+	return base64.StdEncoding.EncodeToString(b.Bytes())
+}
+
+func toEntry(key string) principalPerms {
+	m := principalPerms{}
+	by, err := base64.StdEncoding.DecodeString(key)
+	if err != nil {
+		fmt.Println(`failed base64 Decode`, err)
+	}
+	b := bytes.Buffer{}
+	b.Write(by)
+	d := gob.NewDecoder(&b)
+	err = d.Decode(&m)
+	if err != nil {
+		fmt.Println(`failed gob Decode`, err)
+	}
+	return m
 }
 
 func toRealmsMap(realmsCfg *realmsconf.RealmsCfg, implicitRootBindings []*realmsconf.Binding) map[string]*realmsconf.Realm {
@@ -105,6 +222,68 @@ func toRealmsMap(realmsCfg *realmsconf.RealmsCfg, implicitRootBindings []*realms
 	root.Bindings = append(root.Bindings, implicitRootBindings...)
 	realmsMap[realms.RootRealm] = root
 	return realmsMap
+}
+
+type normalizedStruct struct {
+	permsSorted []uint32
+	conds       []uint32
+	princ       []string
+}
+
+func toNormalizedBindings(permsToPrincipal map[string][]string, indexMap map[uint32]uint32) []*protocol.Binding {
+	res := []*normalizedStruct{}
+	idxSet := IndexSet{}
+	for k, principals := range permsToPrincipal {
+		obj := toEntry(k)
+		principalsCopy := []string{}
+		copy(principalsCopy, principals)
+		sort.Strings(principalsCopy)
+		idxSet.Update(indexSetFromSlice(obj.perms))
+		res = append(res, &normalizedStruct{
+			permsSorted: idxSet.ToSortedSlice(),
+			conds:       obj.conds,
+			princ:       principalsCopy,
+		})
+	}
+	bindings := []*protocol.Binding{}
+
+	sliceSortuint := func(sli []uint32, slj []uint32) bool {
+		if len(sli) == len(slj) {
+			for other, v := range sli {
+				if v != slj[other] {
+					return v < slj[other]
+				}
+			}
+		}
+		return len(sli) < len(slj)
+	}
+
+	sliceSortstrings := func(sli []string, slj []string) bool {
+		if len(sli) == len(slj) {
+			for other, v := range sli {
+				if v != slj[other] {
+					return v < slj[other]
+				}
+			}
+		}
+		return len(sli) < len(slj)
+	}
+
+	sort.Slice(res, sortby.Chain{
+		func(i, j int) bool { return sliceSortuint(res[i].permsSorted, res[j].permsSorted) },
+		func(i, j int) bool { return sliceSortuint(res[i].conds, res[j].conds) },
+		func(i, j int) bool { return sliceSortstrings(res[i].princ, res[j].princ) },
+	}.Use)
+
+	for _, k := range res {
+		bindings = append(bindings, &protocol.Binding{
+			Permissions: k.permsSorted,
+			Principals:  k.princ,
+			Conditions:  k.conds,
+		})
+	}
+
+	return bindings
 }
 
 // GetConfigs fetches the configs concurrently; the
@@ -152,8 +331,8 @@ func GetConfigs(ctx context.Context) ([]*RealmsCfgRev, []*RealmsCfgRev, error) {
 	// Get self config i.e. services/chrome-infra-auth/realms.cfg
 	eg.Go(func() error {
 		return latestMap.getLatestConfig(childCtx, client, self(ctx))
-
 	})
+
 	// Get Project Configs
 	for _, project := range projects {
 		project := project

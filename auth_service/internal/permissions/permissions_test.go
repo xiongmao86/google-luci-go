@@ -50,7 +50,7 @@ func TestPermissionsDBGeneration(t *testing.T) {
 		expectedDB := &PermissionsDB{
 			Once: sync.Once{},
 			rev:  123,
-			permissions: map[string]*protocol.Permission{
+			Permissions: map[string]*protocol.Permission{
 				"test.config.get":         {Name: "test.config.get"},
 				"test.config.create":      {Name: "test.config.create"},
 				"test.superconfig.create": {Name: "test.superconfig.create"},
@@ -96,7 +96,7 @@ func TestPermissionsDBGeneration(t *testing.T) {
 		}
 		db, err := NewPermissionsDB(cfg)
 		So(err, ShouldBeNil)
-		So(db.permissions, ShouldResemble, expectedDB.permissions)
+		So(db.Permissions, ShouldResemble, expectedDB.Permissions)
 		So(db.Roles, ShouldResemble, expectedDB.Roles)
 	})
 

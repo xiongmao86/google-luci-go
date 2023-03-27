@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/luci/auth_service/internal/permissions"
 	"go.chromium.org/luci/common/data/stringset"
 	realmsconf "go.chromium.org/luci/common/proto/realms"
+	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/auth/service/protocol"
 )
 
@@ -200,13 +201,28 @@ func (cs *ConditionsSet) indexes(conds []*realmsconf.Condition) []uint32 {
 	return indexes
 }
 
+// RolesExpander keeps track of permissions and `role => [permission]` expansions
+//
+// Permissions are represented internally as integers to speed up set operations.
+// The mapping from a permission to a corresponding integer is lazily built and should
+// be considered arbitrary (it depends on the order of method calls). But it doesn't matter
+// since in the end we relabel all permissions according to their indexes in the final sorted
+// list of permissions.
+//
+// Should be used only with validated realmsconf.RealmsCfg, may cause stack overflow
+// or raise random exceptions otherwise.
 type RolesExpander struct {
+	// builtinRoles
 	builtinRoles map[string]*permissions.Role
-	customRoles  map[string]*realmsconf.CustomRole
-	permissions  map[string]uint32
-	roles        map[string]*IndexSet
+	// customRoles
+	customRoles map[string]*realmsconf.CustomRole
+	// permissions
+	permissions map[string]uint32
+	// roles
+	roles map[string]*IndexSet
 }
 
+// permIndex returns an internal index that represents the given permission string.
 func (re *RolesExpander) permIndex(name string) uint32 {
 	idx, ok := re.permissions[name]
 	if !ok {
@@ -216,6 +232,7 @@ func (re *RolesExpander) permIndex(name string) uint32 {
 	return idx
 }
 
+// permIndexes returns the indexes of given permission strings.
 func (re *RolesExpander) permIndexes(names ...string) []uint32 {
 	res := make([]uint32, len(names))
 	for idx, name := range names {
@@ -224,6 +241,7 @@ func (re *RolesExpander) permIndexes(names ...string) []uint32 {
 	return res
 }
 
+// role returns an unsorted  IndexSet of permissions of the role.
 func (re *RolesExpander) role(roleName string) *IndexSet {
 	perms, ok := re.roles[roleName]
 	if ok {
@@ -251,6 +269,7 @@ func (re *RolesExpander) role(roleName string) *IndexSet {
 	return perms
 }
 
+// sortedPermissions returns a sorted list of permission and a old->new index mapping.
 func (re *RolesExpander) sortedPermissions() (map[string]uint32, map[uint32]uint32) {
 	perms := make([]string, 0, len(re.permissions))
 	for k := range re.permissions {
@@ -268,6 +287,7 @@ func (re *RolesExpander) sortedPermissions() (map[string]uint32, map[uint32]uint
 	return permsMap, mapping
 }
 
+// IndexSet is a set for...
 type IndexSet struct {
 	set map[uint32]bool
 }
@@ -304,4 +324,83 @@ func (is *IndexSet) ToSortedSlice() []uint32 {
 		return res[i] < res[j]
 	})
 	return res
+}
+
+type RealmsExpander struct {
+	rolesExpander *RolesExpander
+	condsSet      *ConditionsSet
+	realms        map[string]*realmsconf.Realm
+	data          map[string]*protocol.RealmData
+	mapId         uint32
+}
+
+func parents(realm *realmsconf.Realm) []string {
+	if realm.GetName() == realms.RootRealm {
+		// noop
+	}
+	res := []string{}
+	res = append(res, realms.RootRealm)
+	for _, name := range realm.Extends {
+		if name != realms.RootRealm {
+			res = append(res, name)
+		}
+	}
+	return res
+}
+
+type principalBindings struct {
+	name        string
+	permissions *IndexSet
+	conditions  []uint32
+}
+
+func (rlme *RealmsExpander) perPrincipalBindings(realm string) []*principalBindings {
+	r, ok := rlme.realms[realm]
+	if !ok {
+		return nil
+	}
+	if r.GetName() != realm {
+		return nil
+	}
+	pBindings := []*principalBindings{}
+	for _, b := range r.Bindings {
+		perms := rlme.rolesExpander.role(b.GetRole())
+		conds := rlme.condsSet.indexes(b.GetConditions())
+		for _, principal := range b.GetPrincipals() {
+			pBindings = append(pBindings, &principalBindings{principal, perms, conds})
+		}
+	}
+
+	for _, parent := range parents(r) {
+		pBindings = append(pBindings, rlme.perPrincipalBindings(parent)...)
+	}
+	return pBindings
+}
+
+func (rlme *RealmsExpander) realmData(name string, extends []*protocol.RealmData) *protocol.RealmData {
+	_, ok := rlme.data[name]
+	if !ok {
+		rlm, dok := rlme.realms[name]
+		if !dok {
+			// do something
+		}
+		for _, p := range parents(rlm) {
+			extends = append(extends, rlme.realmData(p, extends))
+		}
+		rlme.data[name] = deriveRealmData(rlm, extends)
+	}
+	return rlme.data[name]
+}
+
+func deriveRealmData(realm *realmsconf.Realm, extends []*protocol.RealmData) *protocol.RealmData {
+	enforceInService := stringset.NewFromSlice(realm.EnforceInService...)
+	for _, d := range extends {
+		enforceInService.AddAll(d.EnforceInService)
+	}
+	if enforceInService == nil || len(enforceInService) == 0 {
+		return nil
+	}
+	return &protocol.RealmData{
+		EnforceInService: enforceInService.ToSortedSlice(),
+	}
 }
