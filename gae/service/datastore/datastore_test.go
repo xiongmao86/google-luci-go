@@ -351,10 +351,10 @@ type plsChan chan Property
 
 var _ PropertyLoadSaver = plsChan(nil)
 
-func (c plsChan) Load(pm PropertyMap) error                { return nil }
-func (c plsChan) Save(withMeta bool) (PropertyMap, error)  { return nil, nil }
-func (c plsChan) SetMeta(key string, val any) bool { return false }
-func (c plsChan) Problem() error                           { return nil }
+func (c plsChan) Load(pm PropertyMap) error               { return nil }
+func (c plsChan) Save(withMeta bool) (PropertyMap, error) { return nil, nil }
+func (c plsChan) SetMeta(key string, val any) bool        { return false }
+func (c plsChan) Problem() error                          { return nil }
 
 func (c plsChan) GetMeta(key string) (any, bool) {
 	switch key {
@@ -2105,25 +2105,38 @@ func (f *fakeDatastore2) Run(fq *FinalizedQuery, cb RawRunCB) error {
 		return nil
 	}
 
+	first := int32(0)
+	start, end := fq.Bounds()
+	if start != nil {
+		first = int32(start.(fakeCursor))
+	}
+
 	searchStr := fq.eqFilts["values"][0].Value().(string)
 	keys := make([]*Key, len(keyMap[searchStr]))
 	pms := make([]PropertyMap, len(pmMap[searchStr]))
 	copy(keys, keyMap[searchStr])
 	copy(pms, pmMap[searchStr])
 
+	last := int32(len(keys) - 1)
+	if end != nil {
+		last = int32(end.(fakeCursor))
+	}
+
 	if fq.orders[0].Property == "val" && fq.orders[0].Descending {
 		// reverse
-		for i, j := 0, len(keys)-1; i < j; i, j = i+1, j-1 {
+		for i, j := first, last; i < j; i, j = i+1, j-1 {
 			keys[i], keys[j] = keys[j], keys[i]
 			pms[i], pms[j] = pms[j], pms[i]
 		}
 	}
 
-	dummyCursorCB := func() (Cursor, error) {
-		return nil, errors.New("dummy cursorCB.")
-	}
-	for i := range keys {
-		if err := cb(keys[i], pms[i], dummyCursorCB); err != nil {
+	//dummyCursorCB := func() (Cursor, error) {
+	//	return nil, errors.New("dummy cursorCB.")
+	//}
+	for i := first; i <= last; i++ {
+		if err := cb(keys[i], pms[i], func() (Cursor, error) {
+			return fakeCursor(i), nil
+		}); err != nil {
 			return err
 		}
 	}
@@ -2196,6 +2209,103 @@ func TestRunMulti(t *testing.T) {
 				So(err, ShouldErrLike, nil)
 				So(foos, ShouldBeNil)
 			})
+
+			Convey("default - key ascending, With Cursor and Query", func() {
+				// Test callback of type func(item, CursorCB, Query) error.
+				queries := []*Query{
+					NewQuery("Foo").Eq("values", "aa"),
+					NewQuery("Foo").Eq("values", "cc"),
+				}
+				var foos []*Foo
+
+				m := make(map[string]*Query)
+				for _, query := range queries {
+					m[query.Start(nil).String()] = query
+				}
+				err := RunMulti(c, queries, func(foo *Foo, cb CursorCB, q *Query) error {
+					foos = append(foos, foo)
+					cur, err := cb()
+					if err != nil {
+						return err
+					}
+					// Using query string without the start cursor to record the position.
+					// It might be useful to nil both start and end for this.
+					m[q.Start(nil).String()] = m[q.Start(nil).String()].Start(cur)
+					// Stop after reading one entity
+					return Stop
+				})
+				So(err, ShouldBeNil)
+				So(foos, ShouldResemble, []*Foo{foo1})
+				var queries2 []*Query
+				for _, q := range m {
+					// Update the queries, As cursors are updated
+					queries2 = append(queries2, q)
+				}
+				err = RunMulti(c, queries2, func(foo *Foo, cb CursorCB, q *Query) error {
+					foos = append(foos, foo)
+					cur, err := cb()
+					if err != nil {
+						return err
+					}
+					m[q.Start(nil).String()] = m[q.Start(nil).String()].Start(cur)
+					return Stop
+				})
+				So(err, ShouldBeNil)
+				// Should have started at the correct start position
+				So(foos, ShouldResemble, []*Foo{foo1, foo2})
+				var queries3 []*Query
+				for _, q := range m {
+					queries3 = append(queries3, q)
+				}
+				err = RunMulti(c, queries3, func(foo *Foo, cb CursorCB, q *Query) error {
+					foos = append(foos, foo)
+					cur, err := cb()
+					if err != nil {
+						return err
+					}
+					m[q.Start(nil).String()] = m[q.Start(nil).String()].Start(cur)
+					return Stop
+				})
+				So(err, ShouldBeNil)
+				So(foos, ShouldResemble, []*Foo{foo1, foo2, foo3})
+			})
+
+			Convey("default - key ascending, With Cursor", func() {
+				// It is possible to do this, But you'll have no way
+				// of knowing the mapping between the cursor and query
+				queries := []*Query{
+					// Use only one query to make the mapping trivial
+					NewQuery("Foo").Eq("values", "cc"),
+				}
+				var foos []*Foo
+
+				var cur Cursor
+				var err error
+
+				err = RunMulti(c, queries, func(foo *Foo, cb CursorCB) error {
+					foos = append(foos, foo)
+					cur, err = cb()
+					if err != nil {
+						return err
+					}
+					return Stop
+				})
+				So(err, ShouldBeNil)
+				So(foos, ShouldResemble, []*Foo{foo2})
+				// There is only one query, so update the mapping
+				queries[0] = queries[0].Start(cur)
+				err = RunMulti(c, queries, func(foo *Foo, cb CursorCB) error {
+					foos = append(foos, foo)
+					cur, err = cb()
+					if err != nil {
+						return err
+					}
+					return Stop
+				})
+				So(err, ShouldBeNil)
+				So(foos, ShouldResemble, []*Foo{foo2, foo3})
+			})
+
 		})
 
 		Convey("errors in one running query", func() {
