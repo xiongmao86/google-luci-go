@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a1ccb40_b0a13f0e",
+        "filename": "analysis/frontend/ui/src/components/bug_picker/bug_picker.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-27T03:19:02Z",
+      "side": 1,
+      "message": "nit: `!projectConfig.monorail`",
+      "range": {
+        "startLine": 183,
+        "startChar": 71,
+        "endLine": 183,
+        "endChar": 115
+      },
+      "revId": "db08058bf3df65e61bd3a90aa46d535b9a6f8397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
