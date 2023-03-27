@@ -24,12 +24,12 @@ import (
 	"go.chromium.org/luci/common/errors"
 )
 
-type resolvedRunCallback func(reflect.Value, CursorCB) error
+type resolvedRunCallback func(reflect.Value, CursorCB, *Query) error
 
-func parseRunCallback(cbIface any) (rcb resolvedRunCallback, isKey bool, mat *multiArgType, hasCursorCB bool) {
+func parseRunCallback(cbIface any) (rcb resolvedRunCallback, isKey bool, mat *multiArgType, hasCursorCB, hasQuery bool) {
 	badSig := func() {
 		panic(fmt.Errorf(
-			"cb does not match the required callback signature: `%T` != `func(TYPE, [CursorCB]) [error]`",
+			"cb does not match the required callback signature: `%T` != `func(TYPE, [CursorCB, *Query]) [error]`",
 			cbIface))
 	}
 
@@ -47,7 +47,7 @@ func parseRunCallback(cbIface any) (rcb resolvedRunCallback, isKey bool, mat *mu
 	}
 
 	numIn := cbTyp.NumIn()
-	if numIn != 1 && numIn != 2 {
+	if numIn != 1 && numIn != 2 && numIn != 3 {
 		badSig()
 	}
 
@@ -61,8 +61,13 @@ func parseRunCallback(cbIface any) (rcb resolvedRunCallback, isKey bool, mat *mu
 		}
 	}
 
-	hasCursorCB = numIn == 2
+	hasCursorCB = numIn == 2 || numIn == 3
 	if hasCursorCB && cbTyp.In(1) != typeOfCursorCB {
+		badSig()
+	}
+
+	hasQuery = numIn == 3
+	if hasQuery && cbTyp.In(2) != typeOfQuery {
 		badSig()
 	}
 
@@ -73,12 +78,31 @@ func parseRunCallback(cbIface any) (rcb resolvedRunCallback, isKey bool, mat *mu
 	}
 	hasErr := cbTyp.NumOut() == 1
 
-	// Resolve to generic function.
+	// Resolve to generic function. The following callbacks are valid.
+	// 1. func(item, CursorCB) error
+	// 2. func(item, CursorCB, *Query) error
+	// 3. func(item) error
+	// 4. func(item, CursorCB)
+	// 5. func(item, CursorCB, *Query)
+	// 6. func(item)
+	// Note: the arg *Query is only included with CursorCB. It is intended
+	// for use in situations where there is one Callback function for
+	// multiple queries. This allows for differentiating the CursorCB
 	switch {
-	case hasErr && hasCursorCB:
+	case hasErr && hasCursorCB && !hasQuery:
 		// func(reflect.Value, CursorCB) error
-		rcb = func(v reflect.Value, cb CursorCB) error {
+		rcb = func(v reflect.Value, cb CursorCB, _ *Query) error {
 			err := cbVal.Call([]reflect.Value{v, reflect.ValueOf(cb)})[0].Interface()
+			if err != nil {
+				return err.(error)
+			}
+			return nil
+		}
+
+	case hasErr && hasCursorCB && hasQuery:
+		// func(reflect.Value, CursorCB, *Query) error
+		rcb = func(v reflect.Value, cb CursorCB, q *Query) error {
+			err := cbVal.Call([]reflect.Value{v, reflect.ValueOf(cb), reflect.ValueOf(q)})[0].Interface()
 			if err != nil {
 				return err.(error)
 			}
@@ -87,7 +111,7 @@ func parseRunCallback(cbIface any) (rcb resolvedRunCallback, isKey bool, mat *mu
 
 	case hasErr && !hasCursorCB:
 		// func(reflect.Value) error
-		rcb = func(v reflect.Value, _ CursorCB) error {
+		rcb = func(v reflect.Value, _ CursorCB, _ *Query) error {
 			err := cbVal.Call([]reflect.Value{v})[0].Interface()
 			if err != nil {
 				return err.(error)
@@ -95,16 +119,23 @@ func parseRunCallback(cbIface any) (rcb resolvedRunCallback, isKey bool, mat *mu
 			return nil
 		}
 
-	case !hasErr && hasCursorCB:
+	case !hasErr && hasCursorCB && !hasQuery:
 		// func(reflect.Value, CursorCB)
-		rcb = func(v reflect.Value, cb CursorCB) error {
+		rcb = func(v reflect.Value, cb CursorCB, _ *Query) error {
 			cbVal.Call([]reflect.Value{v, reflect.ValueOf(cb)})
+			return nil
+		}
+
+	case !hasErr && hasCursorCB && hasQuery:
+		// func(reflect.Value, CursorCB, *Query)
+		rcb = func(v reflect.Value, cb CursorCB, q *Query) error {
+			cbVal.Call([]reflect.Value{v, reflect.ValueOf(cb), reflect.ValueOf(q)})
 			return nil
 		}
 
 	case !hasErr && !hasCursorCB:
 		// func(reflect.Value)
-		rcb = func(v reflect.Value, _ CursorCB) error {
+		rcb = func(v reflect.Value, _ CursorCB, _ *Query) error {
 			cbVal.Call([]reflect.Value{v})
 			return nil
 		}
@@ -358,7 +389,7 @@ func RunInTransaction(c context.Context, f func(c context.Context) error, opts *
 // due to flakiness, timeout, etc. If it encounters such an error, it will
 // be returned.
 func Run(c context.Context, q *Query, cb any) error {
-	rcb, isKey, mat, _ := parseRunCallback(cb)
+	rcb, isKey, mat, _, _ := parseRunCallback(cb)
 
 	if isKey {
 		q = q.KeysOnly(true)
@@ -372,7 +403,7 @@ func Run(c context.Context, q *Query, cb any) error {
 
 	if isKey {
 		err = raw.Run(fq, func(k *Key, _ PropertyMap, gc CursorCB) error {
-			return rcb(reflect.ValueOf(k), gc)
+			return rcb(reflect.ValueOf(k), gc, q)
 		})
 	} else {
 		err = raw.Run(fq, func(k *Key, pm PropertyMap, gc CursorCB) error {
@@ -381,7 +412,7 @@ func Run(c context.Context, q *Query, cb any) error {
 				return err
 			}
 			mat.setKey(itm, k)
-			return rcb(itm, gc)
+			return rcb(itm, gc, q)
 		})
 	}
 	return filterStop(err)
@@ -401,10 +432,7 @@ func RunMulti(c context.Context, queries []*Query, cb any) error {
 	defer cancel()
 
 	// TODO(yuanjunh): validate queries.
-	rcb, isKey, mat, hasCursorCB := parseRunCallback(cb)
-	if hasCursorCB {
-		return errors.New("datastore: RunMulti doesn't support CursorCB.")
-	}
+	rcb, isKey, mat, hasCursorCB, hasQuery := parseRunCallback(cb)
 
 	iHeap := &iteratorHeap{}
 
@@ -424,26 +452,44 @@ func RunMulti(c context.Context, queries []*Query, cb any) error {
 
 	// Merge query results.
 	seenKeys := stringset.New(128)
-	dummyCursorCB := func() (Cursor, error) {
-		return nil, nil
-	}
 	for iHeap.Len() > 0 {
-		pm, key, keyStr, err := iHeap.nextData()
+		pm, key, keyStr, query, cursorCB, err := iHeap.nextData()
 		if err != nil {
 			return err
 		}
 		if added := seenKeys.Add(keyStr); !added {
 			continue
 		}
-		if isKey {
-			err = rcb(reflect.ValueOf(key), dummyCursorCB)
-		} else {
+		switch {
+		case isKey && hasCursorCB && !hasQuery:
+			err = rcb(reflect.ValueOf(key), cursorCB, nil)
+		case isKey && hasCursorCB && hasQuery:
+			err = rcb(reflect.ValueOf(key), cursorCB, query)
+		case isKey && !hasCursorCB && !hasQuery:
+			err = rcb(reflect.ValueOf(key), nil, nil)
+		case !isKey && hasCursorCB && !hasQuery:
 			itm := mat.newElem()
 			if err := mat.setPM(itm, pm); err != nil {
 				return err
 			}
 			mat.setKey(itm, key)
-			err = rcb(itm, dummyCursorCB)
+			err = rcb(itm, cursorCB, nil)
+		case !isKey && hasCursorCB && hasQuery:
+			itm := mat.newElem()
+			if err := mat.setPM(itm, pm); err != nil {
+				return err
+			}
+			mat.setKey(itm, key)
+			err = rcb(itm, cursorCB, query)
+		case !isKey && !hasCursorCB && !hasQuery:
+			itm := mat.newElem()
+			if err := mat.setPM(itm, pm); err != nil {
+				return err
+			}
+			mat.setKey(itm, key)
+			err = rcb(itm, nil, nil)
+		default:
+			return errors.New("datastore: Unexpected internal error.")
 		}
 		if err != nil {
 			return filterStop(err)
@@ -855,13 +901,14 @@ func (h *iteratorHeap) Pop() any {
 }
 
 // nextData returns data of the peak queryIterator, advances the queryIterator and puts it back
-func (h *iteratorHeap) nextData() (pm PropertyMap, key *Key, keyStr string, err error) {
+func (h *iteratorHeap) nextData() (pm PropertyMap, key *Key, keyStr string, query *Query, cursorCB CursorCB, err error) {
 	if h.Len() == 0 {
 		return
 	}
 	qi := heap.Pop(h).(*queryIterator)
-	key, pm = qi.CurrentItem()
+	key, pm, cursorCB = qi.CurrentItem()
 	keyStr = qi.CurrentItemKey()
+	query = qi.Query()
 
 	if err = qi.Next(); err != nil {
 		err = filterStop(err)
