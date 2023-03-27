@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b03538f_33bc3c8b",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-03-27T22:27:23Z",
+      "side": 1,
+      "message": "This allows using the query callback functionality. Not sure if this functionality is really necessary though",
+      "range": {
+        "startLine": 397,
+        "startChar": 10,
+        "endLine": 397,
+        "endChar": 40
+      },
+      "revId": "8ff130ead833a01f75fc1dd7976bae503c152dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf26cd7_8dd11253",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-03-27T22:27:23Z",
+      "side": 1,
+      "message": "1. What validation is required here?\n2. I\u0027m afraid adding validation might break some pre-existing workflow",
+      "range": {
+        "startLine": 425,
+        "startChar": 1,
+        "endLine": 425,
+        "endChar": 37
+      },
+      "revId": "8ff130ead833a01f75fc1dd7976bae503c152dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
