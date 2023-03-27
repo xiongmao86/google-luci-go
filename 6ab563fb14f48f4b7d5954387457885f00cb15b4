@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d7b448_e6bab43f",
+        "filename": "milo/ui/src/components/property_viewer.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-27T23:11:39Z",
+      "side": 1,
+      "message": "nit: Move to a handle function.",
+      "revId": "6ab563fb14f48f4b7d5954387457885f00cb15b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
