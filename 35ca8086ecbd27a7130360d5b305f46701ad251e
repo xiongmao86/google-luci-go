@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ea5d541_b73534d0",
+        "filename": "auth_service/internal/permissions/permissions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-03-28T18:32:55Z",
+      "side": 1,
+      "message": "I\u0027ve been going back and forth a bit on this, I was thinking to make all the values private, no pointers and only be accessible through public getter methods such that there is no mutation happening to the underlying permissionsDB. However, since for rn I\u0027m the only one interacting with it I thought it was fine while I worked the kinks out. LMK thoughts on implementation details here.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "35ca8086ecbd27a7130360d5b305f46701ad251e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
