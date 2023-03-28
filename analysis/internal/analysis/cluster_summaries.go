@@ -17,6 +17,7 @@ package analysis
 import (
 	"context"
 	"fmt"
+	"math"
 	"sort"
 	"strings"
 
@@ -58,6 +59,7 @@ func resolveAlgorithm(algorithm string) string {
 }
 
 const MetricValueColumnSuffix = "value"
+const metricByDayColumnSuffix = "_by_day"
 
 type QueryClusterSummariesOptions struct {
 	// A filter on the underlying failures to include in the clusters.
@@ -78,6 +80,30 @@ type ClusterSummary struct {
 	ExampleTestID        string
 	UniqueTestIDs        int64
 	MetricValues         map[metrics.ID]int64
+}
+
+type QueryClusterMetricBreakdownsOptions struct {
+	// A filter on the underlying failures to include in the clusters.
+	FailureFilter *aip.Filter
+	OrderBy       []aip.OrderBy
+	Realms        []string
+	// Metrics is the set of metrics to query. If a metric is referenced
+	// in the OrderBy clause, it must also be included here.
+	Metrics   []metrics.Definition
+	TimeRange *pb.TimeRange
+}
+
+// ClusterMetricBreakdown is the breakdown of impact metrics over time
+// for a cluster's failures.
+type ClusterMetricBreakdown struct {
+	ClusterID        clustering.ClusterID
+	MetricBreakdowns map[metrics.ID]*MetricBreakdown
+}
+
+// MetricBreakdown is the breakdown of values over time for a single impact
+// metric.
+type MetricBreakdown struct {
+	DailyValues []int64
 }
 
 func defaultOrder(ms []metrics.Definition) []aip.OrderBy {
@@ -174,12 +200,11 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 	sql := `
 		WITH clustered_failure_precompute AS (
 			SELECT
-				project,
 				cluster_algorithm,
 				cluster_id,
 				test_id,
 				failure_reason,
-				CONCAT(chunk_id, '/', COALESCE(chunk_index, 0)) as unique_test_result_id,
+				CONCAT(chunk_id, '/', COALESCE(chunk_index, 0)) AS unique_test_result_id,
 				` + strings.Join(precomputeList, "\n") + `
 			FROM clustered_failures f
 			WHERE
@@ -196,7 +221,7 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 			ANY_VALUE(failure_reason.primary_error_message) AS example_failure_reason,
 			MIN(test_id) AS example_test_id,
 			APPROX_COUNT_DISTINCT(test_id) AS unique_test_ids,
-		    ` + strings.Join(metricSelectList, "\n") + `
+			` + strings.Join(metricSelectList, "\n") + `
 		FROM clustered_failure_precompute
 		GROUP BY
 			cluster_algorithm,
@@ -251,6 +276,213 @@ func (c *Client) QueryClusterSummaries(ctx context.Context, luciProject string, 
 		clusters = append(clusters, row)
 	}
 	return clusters, nil
+}
+
+// QueryClusterMetricBreakdowns queries the metric breakdowns of clusters in
+// the project.
+// The subset of failures included in the clustering may be filtered.
+// If the dataset for the LUCI project does not exist, returns
+// ProjectNotExistsErr.
+// If options.TimeRange is invalid, returns an error tagged with
+// InvalidArgumentTag so that the appropriate gRPC error can be returned to the
+// client (if applicable).
+// If options.FailuresFilter or options.OrderBy is invalid with respect to the
+// query schema, returns an error tagged with InvalidArgumentTag so that the
+// appropriate gRPC error can be returned to the client (if applicable).
+func (c *Client) QueryClusterMetricBreakdowns(ctx context.Context, luciProject string, options *QueryClusterMetricBreakdownsOptions) (mb []*ClusterMetricBreakdown, err error) {
+	_, s := trace.StartSpan(ctx, "go.chromium.org/luci/analysis/internal/analysis/QueryClusterMetricBreakdowns")
+	s.Attribute("project", luciProject)
+	defer func() { s.End(err) }()
+
+	if err := pbutil.ValidateTimeRange(ctx, options.TimeRange); err != nil {
+		return nil, errors.Annotate(err, "time_range").Tag(InvalidArgumentTag).Err()
+	}
+
+	duration := options.TimeRange.Latest.AsTime().Sub(options.TimeRange.Earliest.AsTime())
+	daysSpanningDuration := int64(math.Ceil(duration.Hours() / 24))
+
+	// Note that the content of the filter and order_by clause is untrusted
+	// user input and is validated as part of the Where/OrderBy clause
+	// generation here.
+	const parameterPrefix = "w_"
+	whereClause, parameters, err := ClusteredFailuresTable.WhereClause(options.FailureFilter, parameterPrefix)
+	if err != nil {
+		return nil, errors.Annotate(err, "failure_filter").Tag(InvalidArgumentTag).Err()
+	}
+
+	resultTable := ClusterSummariesTable(options.Metrics)
+
+	order := aip.MergeWithDefaultOrder(defaultOrder(options.Metrics), options.OrderBy)
+	orderByClause, err := resultTable.OrderByClause(order)
+	if err != nil {
+		return nil, errors.Annotate(err, "order_by").Tag(InvalidArgumentTag).Err()
+	}
+
+	// The following query does not take into account removals of test failures
+	// from clusters as this dramatically slows down the query. Instead, we
+	// rely upon a periodic job to purge these results from the table.
+	// We avoid double-counting the test failures (e.g. in case of addition
+	// deletion, re-addition) by using APPROX_COUNT_DISTINCT to count the
+	// number of distinct failures / other items in the cluster.
+	var precomputeList []string
+	var metricSelectList []string
+	var metricValueColumnList []string
+	var metricByDayAggList []string
+	var metricByDayColumnList []string
+	for _, metric := range options.Metrics {
+		itemIdentifier := "unique_test_result_id"
+		if metric.CountSQL != "" {
+			itemIdentifier = metric.ColumnName("item")
+			precomputeList = append(precomputeList, fmt.Sprintf("%s AS %s,", metric.CountSQL, itemIdentifier))
+		}
+		filterIdentifier := "TRUE"
+		if metric.FilterSQL != "" {
+			filterIdentifier = metric.ColumnName("filter")
+			precomputeList = append(precomputeList, fmt.Sprintf("%s AS %s,", metric.FilterSQL, filterIdentifier))
+		}
+		metricColumnName := metric.ColumnName(MetricValueColumnSuffix)
+		metricSelect := fmt.Sprintf("APPROX_COUNT_DISTINCT(IF(%s,%s,NULL)) AS %s,", filterIdentifier, itemIdentifier, metricColumnName)
+		metricSelectList = append(metricSelectList, metricSelect)
+		metricValueColumnList = append(metricValueColumnList, fmt.Sprintf("%s,", metricColumnName))
+
+		metricByDayColumnName := metricColumnName + metricByDayColumnSuffix
+		metricByDayAggSelect := fmt.Sprintf("ARRAY_AGG(%s ORDER BY day_index) AS %s,", metricColumnName, metricByDayColumnName)
+		metricByDayAggList = append(metricByDayAggList, metricByDayAggSelect)
+		metricByDayColumnList = append(metricByDayColumnList, fmt.Sprintf("%s,", metricByDayColumnName))
+	}
+
+	sql := `
+		WITH clustered_failure_precompute AS (
+			SELECT
+				cluster_algorithm,
+				cluster_id,
+				partition_time,
+				test_id,
+				CONCAT(chunk_id, '/', COALESCE(chunk_index, 0)) AS unique_test_result_id,
+				` + strings.Join(precomputeList, "\n") + `
+			FROM clustered_failures f
+			WHERE
+				is_included_with_high_priority
+				AND partition_time >= @earliest
+				AND partition_time < @latest
+				AND project = @project
+				AND (` + whereClause + `)
+				AND realm IN UNNEST(@realms)
+		),
+
+		clusters AS (
+			SELECT
+				cluster_algorithm,
+				cluster_id,
+				` + strings.Join(metricSelectList, "\n") + `
+			FROM clustered_failure_precompute
+			GROUP BY
+				cluster_algorithm,
+				cluster_id
+			` + orderByClause + `
+			LIMIT 1000
+		),
+
+		daily_clusters AS (
+			SELECT
+				cluster_algorithm,
+				cluster_id,
+				DIV(EXTRACT(HOUR from @latest - partition_time), 24) AS day_index,
+				` + strings.Join(metricSelectList, "\n") + `
+			FROM clustered_failure_precompute
+			GROUP BY
+				cluster_algorithm,
+				cluster_id,
+				day_index
+		),
+
+		daily_clusters_agg AS (
+			SELECT
+				cluster_algorithm,
+				cluster_id,
+				ARRAY_AGG(day_index ORDER BY day_index) AS day_indexes,
+				` + strings.Join(metricByDayAggList, "\n") + `
+			FROM daily_clusters
+			GROUP BY
+				cluster_algorithm,
+				cluster_id
+		)
+
+		SELECT
+			c.cluster_algorithm,
+			c.cluster_id,
+			day_indexes,
+			` + strings.Join(metricByDayColumnList, "\n") + `
+		FROM
+			clusters c
+		JOIN
+			daily_clusters_agg d
+		ON
+			c.cluster_algorithm = d.cluster_algorithm
+			AND c.cluster_id = d.cluster_id
+		` + orderByClause
+
+	q := c.client.Query(sql)
+	q.DefaultDatasetID = "internal"
+	q.Parameters = toBigQueryParameters(parameters)
+	q.Parameters = append(q.Parameters,
+		bigquery.QueryParameter{Name: "realms", Value: options.Realms},
+		bigquery.QueryParameter{Name: "project", Value: luciProject},
+		bigquery.QueryParameter{Name: "earliest", Value: options.TimeRange.Earliest.AsTime()},
+		bigquery.QueryParameter{Name: "latest", Value: options.TimeRange.Latest.AsTime()})
+
+	job, err := q.Run(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "querying cluster metric breakdowns").Err()
+	}
+	it, err := job.Read(ctx)
+	if err != nil {
+		return nil, handleJobReadError(err)
+	}
+
+	clusterMetricBreakdowns := []*ClusterMetricBreakdown{}
+	for {
+		var rowVals rowLoader
+		err := it.Next(&rowVals)
+		if err == iterator.Done {
+			break
+		}
+		if err != nil {
+			return nil, errors.Annotate(err, "obtain next cluster metric breakdown row").Err()
+		}
+
+		row := &ClusterMetricBreakdown{}
+		row.ClusterID = clustering.ClusterID{
+			Algorithm: rowVals.String("cluster_algorithm"),
+			ID:        rowVals.String("cluster_id"),
+		}
+
+		// The day indexes to use when constructing daily breakdowns for metrics.
+		dayIndexes := rowVals.Int64s("day_indexes")
+
+		row.MetricBreakdowns = make(map[metrics.ID]*MetricBreakdown, len(options.Metrics))
+		for _, metric := range options.Metrics {
+			// Construct the metric's daily breakdown values from the query results.
+			// The metrics' daily breakdown values are partitioned by 24-hour periods,
+			// but there may not be a value for each 24-hour period in the queried
+			// time range for each cluster.
+			metricByDayColumnName := metric.ColumnName(MetricValueColumnSuffix) + metricByDayColumnSuffix
+			metricByDayResults := rowVals.Int64s(metricByDayColumnName)
+			metricByDayValues := make([]int64, daysSpanningDuration)
+			for i, dayIndex := range dayIndexes {
+				metricByDayValues[dayIndex] = metricByDayResults[i]
+			}
+
+			row.MetricBreakdowns[metric.ID] = &MetricBreakdown{
+				DailyValues: metricByDayValues,
+			}
+		}
+		if err := rowVals.Error(); err != nil {
+			return nil, errors.Annotate(err, "marshal cluster metric breakdown row").Err()
+		}
+		clusterMetricBreakdowns = append(clusterMetricBreakdowns, row)
+	}
+	return clusterMetricBreakdowns, nil
 }
 
 func toBigQueryParameters(pars []aip.QueryParameter) []bigquery.QueryParameter {

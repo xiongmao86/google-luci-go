@@ -768,9 +768,15 @@ func TestClusters(t *testing.T) {
 								Url:      "https://bugs.chromium.org/p/chromium/issues/detail?id=7654321",
 							},
 							Metrics: map[string]*pb.ClusterSummary_MetricValue{
-								metrics.HumanClsFailedPresubmit.ID.String():    {Value: 1},
-								metrics.CriticalFailuresExonerated.ID.String(): {Value: 2},
-								metrics.Failures.ID.String():                   {Value: 3},
+								metrics.HumanClsFailedPresubmit.ID.String(): {
+									Value: 1,
+								},
+								metrics.CriticalFailuresExonerated.ID.String(): {
+									Value: 2,
+								},
+								metrics.Failures.ID.String(): {
+									Value: 3,
+								},
 							},
 						},
 						{
@@ -780,9 +786,15 @@ func TestClusters(t *testing.T) {
 							},
 							Title: `Example failure reason 2.`,
 							Metrics: map[string]*pb.ClusterSummary_MetricValue{
-								metrics.HumanClsFailedPresubmit.ID.String():    {Value: 4},
-								metrics.CriticalFailuresExonerated.ID.String(): {Value: 5},
-								metrics.Failures.ID.String():                   {Value: 6},
+								metrics.HumanClsFailedPresubmit.ID.String(): {
+									Value: 4,
+								},
+								metrics.CriticalFailuresExonerated.ID.String(): {
+									Value: 5,
+								},
+								metrics.Failures.ID.String(): {
+									Value: 6,
+								},
 							},
 						},
 						{
@@ -792,9 +804,15 @@ func TestClusters(t *testing.T) {
 							},
 							Title: `(rule archived)`,
 							Metrics: map[string]*pb.ClusterSummary_MetricValue{
-								metrics.HumanClsFailedPresubmit.ID.String():    {Value: 7},
-								metrics.CriticalFailuresExonerated.ID.String(): {Value: 8},
-								metrics.Failures.ID.String():                   {Value: 9},
+								metrics.HumanClsFailedPresubmit.ID.String(): {
+									Value: 7,
+								},
+								metrics.CriticalFailuresExonerated.ID.String(): {
+									Value: 8,
+								},
+								metrics.Failures.ID.String(): {
+									Value: 9,
+								},
 							},
 						},
 					},
@@ -907,6 +925,305 @@ func TestClusters(t *testing.T) {
 
 					// Run
 					response, err := server.QueryClusterSummaries(ctx, request)
+
+					// Verify
+					So(response, ShouldBeNil)
+					So(err, ShouldBeRPCInvalidArgument, `order_by: no sortable field named "not_exists"`)
+				})
+			})
+		})
+		Convey("QueryClusterMetricBreakdowns", func() {
+			authState.IdentityPermissions = listTestResultsPermissions(
+				"testproject:realm1",
+				"testproject:realm2",
+				"otherproject:realm3",
+			)
+			authState.IdentityPermissions = append(authState.IdentityPermissions, []authtest.RealmPermission{
+				{
+					Realm:      "testproject:@root",
+					Permission: perms.PermListClusters,
+				},
+				{
+					Realm:      "testproject:@root",
+					Permission: perms.PermExpensiveClusterQueries,
+				},
+				{
+					Realm:      "testproject:@root",
+					Permission: perms.PermGetRule,
+				},
+				{
+					Realm:      "testproject:@root",
+					Permission: perms.PermGetRuleDefinition,
+				},
+			}...)
+
+			analysisClient.clusterMetricBreakdownsByProject["testproject"] = []*analysis.ClusterMetricBreakdown{
+				{
+					ClusterID: clustering.ClusterID{
+						Algorithm: rulesalgorithm.AlgorithmName,
+						ID:        rs[0].RuleID,
+					},
+					MetricBreakdowns: map[metrics.ID]*analysis.MetricBreakdown{
+						metrics.HumanClsFailedPresubmit.ID: {
+							DailyValues: []int64{1, 0, 0, 0, 0, 0, 0},
+						},
+						metrics.CriticalFailuresExonerated.ID: {
+							DailyValues: []int64{2, 0, 0, 0, 0, 0, 0},
+						},
+						metrics.Failures.ID: {
+							DailyValues: []int64{3, 0, 0, 0, 0, 0, 0},
+						},
+					},
+				},
+				{
+					ClusterID: clustering.ClusterID{
+						Algorithm: "reason-v3",
+						ID:        "cccccc00000000000000000000000001",
+					},
+					MetricBreakdowns: map[metrics.ID]*analysis.MetricBreakdown{
+						metrics.HumanClsFailedPresubmit.ID: {
+							DailyValues: []int64{4, 0, 0, 0, 0, 0, 0},
+						},
+						metrics.CriticalFailuresExonerated.ID: {
+							DailyValues: []int64{5, 0, 0, 0, 0, 0, 0},
+						},
+						metrics.Failures.ID: {
+							DailyValues: []int64{6, 0, 0, 0, 0, 0, 0},
+						},
+					},
+				},
+				{
+					ClusterID: clustering.ClusterID{
+						// Rule that is no longer active.
+						Algorithm: rulesalgorithm.AlgorithmName,
+						ID:        "01234567890abcdef01234567890abcdef",
+					},
+					MetricBreakdowns: map[metrics.ID]*analysis.MetricBreakdown{
+						metrics.HumanClsFailedPresubmit.ID: {
+							DailyValues: []int64{7, 0, 0, 0, 0, 0, 0},
+						},
+						metrics.CriticalFailuresExonerated.ID: {
+							DailyValues: []int64{8, 0, 0, 0, 0, 0, 0},
+						},
+						metrics.Failures.ID: {
+							DailyValues: []int64{9, 0, 0, 0, 0, 0, 0},
+						},
+					},
+				},
+			}
+			analysisClient.expectedRealmsQueried = []string{"testproject:realm1", "testproject:realm2"}
+
+			now := clock.Now(ctx)
+			request := &pb.QueryClusterMetricBreakdownsRequest{
+				Project:       "testproject",
+				FailureFilter: "test_id:\"pita.Boot\" failure_reason:\"failed to boot\"",
+				OrderBy:       "metrics.`human-cls-failed-presubmit`.value desc, metrics.`critical-failures-exonerated`.value desc, metrics.failures.value desc",
+				Metrics: []string{
+					"metrics/human-cls-failed-presubmit",
+					"metrics/critical-failures-exonerated",
+					"metrics/failures",
+				},
+				TimeRange: &pb.TimeRange{
+					Earliest: timestamppb.New(now.Add(-24 * 7 * time.Hour)),
+					Latest:   timestamppb.New(now),
+				},
+			}
+			Convey("Invalid time range", func() {
+				request.TimeRange = &pb.TimeRange{
+					Earliest: timestamppb.New(now),
+					Latest:   timestamppb.New(now.Add(-24 * 7 * time.Hour)),
+				}
+
+				response, err := server.QueryClusterMetricBreakdowns(ctx, request)
+				So(err, ShouldBeRPCInvalidArgument, "time_range: earliest must be before latest")
+				So(response, ShouldBeNil)
+			})
+			Convey("Not authorised to list clusters", func() {
+				authState.IdentityPermissions = removePermission(authState.IdentityPermissions, perms.PermListClusters)
+
+				response, err := server.QueryClusterMetricBreakdowns(ctx, request)
+				So(err, ShouldBeRPCPermissionDenied, "caller does not have permission analysis.clusters.list")
+				So(response, ShouldBeNil)
+			})
+			Convey("Not authorised to perform expensive queries", func() {
+				authState.IdentityPermissions = removePermission(authState.IdentityPermissions, perms.PermExpensiveClusterQueries)
+
+				response, err := server.QueryClusterMetricBreakdowns(ctx, request)
+				So(err, ShouldBeRPCPermissionDenied, "caller does not have permission analysis.clusters.expensiveQueries")
+				So(response, ShouldBeNil)
+			})
+			Convey("Not authorised to get rules", func() {
+				authState.IdentityPermissions = removePermission(authState.IdentityPermissions, perms.PermGetRule)
+
+				response, err := server.QueryClusterMetricBreakdowns(ctx, request)
+				So(err, ShouldBeRPCPermissionDenied, "caller does not have permission analysis.rules.get")
+				So(response, ShouldBeNil)
+			})
+			Convey("Not authorised to list test results in any realm", func() {
+				authState.IdentityPermissions = removePermission(authState.IdentityPermissions, rdbperms.PermListTestResults)
+
+				response, err := server.QueryClusterMetricBreakdowns(ctx, request)
+				So(err, ShouldBeRPCPermissionDenied, "caller does not have permissions [resultdb.testResults.list resultdb.testExonerations.list] in any realm in project \"testproject\"")
+				So(response, ShouldBeNil)
+			})
+			Convey("Not authorised to list test exonerations in any realm", func() {
+				authState.IdentityPermissions = removePermission(authState.IdentityPermissions, rdbperms.PermListTestExonerations)
+
+				response, err := server.QueryClusterMetricBreakdowns(ctx, request)
+				So(err, ShouldBeRPCPermissionDenied, "caller does not have permissions [resultdb.testResults.list resultdb.testExonerations.list] in any realm in project \"testproject\"")
+				So(response, ShouldBeNil)
+			})
+			Convey("Valid request", func() {
+				expectedResponse := &pb.QueryClusterMetricBreakdownsResponse{
+					ClusterMetricBreakdowns: []*pb.ClusterMetricBreakdown{
+						{
+							ClusterId: &pb.ClusterId{
+								Algorithm: "rules",
+								Id:        rs[0].RuleID,
+							},
+							MetricBreakdowns: map[string]*pb.ClusterMetricBreakdown_MetricBreakdown{
+								metrics.HumanClsFailedPresubmit.ID.String(): {
+									DailyValues: []int64{1, 0, 0, 0, 0, 0, 0},
+								},
+								metrics.CriticalFailuresExonerated.ID.String(): {
+									DailyValues: []int64{2, 0, 0, 0, 0, 0, 0},
+								},
+								metrics.Failures.ID.String(): {
+									DailyValues: []int64{3, 0, 0, 0, 0, 0, 0},
+								},
+							},
+						},
+						{
+							ClusterId: &pb.ClusterId{
+								Algorithm: "reason-v3",
+								Id:        "cccccc00000000000000000000000001",
+							},
+							MetricBreakdowns: map[string]*pb.ClusterMetricBreakdown_MetricBreakdown{
+								metrics.HumanClsFailedPresubmit.ID.String(): {
+									DailyValues: []int64{4, 0, 0, 0, 0, 0, 0},
+								},
+								metrics.CriticalFailuresExonerated.ID.String(): {
+									DailyValues: []int64{5, 0, 0, 0, 0, 0, 0},
+								},
+								metrics.Failures.ID.String(): {
+									DailyValues: []int64{6, 0, 0, 0, 0, 0, 0},
+								},
+							},
+						},
+						{
+							ClusterId: &pb.ClusterId{
+								Algorithm: "rules",
+								Id:        "01234567890abcdef01234567890abcdef",
+							},
+							MetricBreakdowns: map[string]*pb.ClusterMetricBreakdown_MetricBreakdown{
+								metrics.HumanClsFailedPresubmit.ID.String(): {
+									DailyValues: []int64{7, 0, 0, 0, 0, 0, 0},
+								},
+								metrics.CriticalFailuresExonerated.ID.String(): {
+									DailyValues: []int64{8, 0, 0, 0, 0, 0, 0},
+								},
+								metrics.Failures.ID.String(): {
+									DailyValues: []int64{9, 0, 0, 0, 0, 0, 0},
+								},
+							},
+						},
+					},
+				}
+
+				Convey("With filters and order by", func() {
+					response, err := server.QueryClusterMetricBreakdowns(ctx, request)
+					So(err, ShouldBeNil)
+					So(response, ShouldResembleProto, expectedResponse)
+				})
+				Convey("Without filters or order", func() {
+					request.FailureFilter = ""
+					request.OrderBy = ""
+
+					response, err := server.QueryClusterMetricBreakdowns(ctx, request)
+					So(err, ShouldBeNil)
+					So(response, ShouldResembleProto, expectedResponse)
+				})
+				Convey("Without metrics", func() {
+					request.Metrics = []string{}
+					request.OrderBy = ""
+
+					for _, item := range expectedResponse.ClusterMetricBreakdowns {
+						item.MetricBreakdowns = make(map[string]*pb.ClusterMetricBreakdown_MetricBreakdown)
+					}
+
+					response, err := server.QueryClusterMetricBreakdowns(ctx, request)
+					So(err, ShouldBeNil)
+					So(response, ShouldResembleProto, expectedResponse)
+				})
+			})
+			Convey("Invalid request", func() {
+				Convey("Dataset does not exist", func() {
+					delete(analysisClient.clusterMetricBreakdownsByProject, "testproject")
+
+					// Run
+					response, err := server.QueryClusterMetricBreakdowns(ctx, request)
+
+					// Verify
+					So(response, ShouldBeNil)
+					So(err, ShouldBeRPCNotFound, "LUCI Analysis BigQuery dataset not provisioned for project or cluster analysis is not yet available")
+				})
+				Convey("Failure filter syntax is invalid", func() {
+					request.FailureFilter = "test_id::"
+
+					// Run
+					response, err := server.QueryClusterMetricBreakdowns(ctx, request)
+
+					// Verify
+					So(response, ShouldBeNil)
+					So(err, ShouldBeRPCInvalidArgument, "failure_filter: expected arg after :")
+				})
+				Convey("Failure filter references non-existant column", func() {
+					request.FailureFilter = `test:"pita.Boot"`
+
+					// Run
+					response, err := server.QueryClusterMetricBreakdowns(ctx, request)
+
+					// Verify
+					So(response, ShouldBeNil)
+					So(err, ShouldBeRPCInvalidArgument, `failure_filter: no filterable field "test"`)
+				})
+				Convey("Failure filter references unimplemented feature", func() {
+					request.FailureFilter = "test_id<=\"blah\""
+
+					// Run
+					response, err := server.QueryClusterMetricBreakdowns(ctx, request)
+
+					// Verify
+					So(response, ShouldBeNil)
+					So(err, ShouldBeRPCInvalidArgument, "failure_filter: comparator operator not implemented yet")
+				})
+				Convey("Order by references metric that is not selected", func() {
+					request.Metrics = []string{"metrics/failures"}
+					request.OrderBy = "metrics.`human-cls-failed-presubmit`.value desc"
+
+					// Run
+					response, err := server.QueryClusterMetricBreakdowns(ctx, request)
+
+					// Verify
+					So(response, ShouldBeNil)
+					So(err, ShouldBeRPCInvalidArgument, "order_by: no sortable field named \"metrics.`human-cls-failed-presubmit`.value\", valid fields are metrics.failures.value")
+				})
+				Convey("Order by syntax invalid", func() {
+					// To sort in ascending order, "desc" should be omittted. "asc" is not valid syntax.
+					request.OrderBy = "metrics.`human-cls-failed-presubmit`.value asc"
+
+					// Run
+					response, err := server.QueryClusterMetricBreakdowns(ctx, request)
+
+					// Verify
+					So(response, ShouldBeNil)
+					So(err, ShouldBeRPCInvalidArgument, `order_by: syntax error: 1:44: unexpected token "asc"`)
+				})
+				Convey("Order by syntax references invalid column", func() {
+					request.OrderBy = "not_exists desc"
+
+					// Run
+					response, err := server.QueryClusterMetricBreakdowns(ctx, request)
 
 					// Verify
 					So(response, ShouldBeNil)
@@ -1464,6 +1781,7 @@ type fakeAnalysisClient struct {
 	failuresByProjectAndCluster      map[string]map[clustering.ClusterID][]*analysis.ClusterFailure
 	exoneratedTVsByProjectAndCluster map[string]map[clustering.ClusterID][]*analysis.ExoneratedTestVariant
 	clusterMetricsByProject          map[string][]*analysis.ClusterSummary
+	clusterMetricBreakdownsByProject map[string][]*analysis.ClusterMetricBreakdown
 	expectedRealmsQueried            []string
 }
 
@@ -1473,6 +1791,7 @@ func newFakeAnalysisClient() *fakeAnalysisClient {
 		failuresByProjectAndCluster:      make(map[string]map[clustering.ClusterID][]*analysis.ClusterFailure),
 		exoneratedTVsByProjectAndCluster: make(map[string]map[clustering.ClusterID][]*analysis.ExoneratedTestVariant),
 		clusterMetricsByProject:          make(map[string][]*analysis.ClusterSummary),
+		clusterMetricBreakdownsByProject: make(map[string][]*analysis.ClusterMetricBreakdown),
 	}
 }
 
@@ -1532,6 +1851,46 @@ func copyClusterSummary(cs *analysis.ClusterSummary, queriedMetrics []metrics.De
 	}
 	for _, m := range queriedMetrics {
 		result.MetricValues[m.ID] = cs.MetricValues[m.ID]
+	}
+	return result
+}
+
+func (f *fakeAnalysisClient) QueryClusterMetricBreakdowns(ctx context.Context, project string, options *analysis.QueryClusterMetricBreakdownsOptions) ([]*analysis.ClusterMetricBreakdown, error) {
+	clusterMetricBreakdowns, ok := f.clusterMetricBreakdownsByProject[project]
+	if !ok {
+		return nil, analysis.ProjectNotExistsErr
+	}
+
+	set := stringset.NewFromSlice(options.Realms...)
+	if set.Len() != len(f.expectedRealmsQueried) || !set.HasAll(f.expectedRealmsQueried...) {
+		panic("realms passed to QueryClusterMetricBreakdowns do not match expected")
+	}
+
+	_, _, err := analysis.ClusteredFailuresTable.WhereClause(options.FailureFilter, "w_")
+	if err != nil {
+		return nil, analysis.InvalidArgumentTag.Apply(errors.Annotate(err, "failure_filter").Err())
+	}
+	_, err = analysis.ClusterSummariesTable(options.Metrics).OrderByClause(options.OrderBy)
+	if err != nil {
+		return nil, analysis.InvalidArgumentTag.Apply(errors.Annotate(err, "order_by").Err())
+	}
+
+	var results []*analysis.ClusterMetricBreakdown
+	for _, c := range clusterMetricBreakdowns {
+		results = append(results, copyClusterMetricBreakdowns(c, options.Metrics))
+	}
+	return results, nil
+}
+
+func copyClusterMetricBreakdowns(c *analysis.ClusterMetricBreakdown, queriedMetrics []metrics.Definition) *analysis.ClusterMetricBreakdown {
+	result := &analysis.ClusterMetricBreakdown{
+		ClusterID:        c.ClusterID,
+		MetricBreakdowns: make(map[metrics.ID]*analysis.MetricBreakdown),
+	}
+	for _, m := range queriedMetrics {
+		result.MetricBreakdowns[m.ID] = &analysis.MetricBreakdown{
+			DailyValues: c.MetricBreakdowns[m.ID].DailyValues,
+		}
 	}
 	return result
 }

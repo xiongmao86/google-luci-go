@@ -26,6 +26,8 @@ import {
 } from '@testing-library/react';
 
 import {
+  QueryClusterMetricBreakdownsRequest,
+  QueryClusterMetricBreakdownsResponse,
   QueryClusterSummariesRequest,
   QueryClusterSummariesResponse,
   TimeRange,
@@ -34,8 +36,10 @@ import { Metric } from '@/services/metrics';
 import { renderWithRouterAndClient } from '@/testing_tools/libs/mock_router';
 import { mockFetchAuthState } from '@/testing_tools/mocks/authstate_mock';
 import {
+  getMockClusterMetricBreakdown,
   getMockRuleClusterSummary,
   getMockSuggestedClusterSummary,
+  mockQueryClusterMetricBreakdowns,
   mockQueryClusterSummaries,
 } from '@/testing_tools/mocks/cluster_mock';
 import { mockFetchMetrics } from '@/testing_tools/mocks/metrics_mock';
@@ -65,7 +69,7 @@ describe('Test ClustersTable component', () => {
   };
 
   it('should display column headings reflecting the system metrics', async () => {
-    const metrics : Metric[] = [{
+    const metrics: Metric[] = [{
       name: 'metrics/metric-a',
       metricId: 'metric-a',
       humanReadableName: 'Metric Alpha',
@@ -101,7 +105,7 @@ describe('Test ClustersTable component', () => {
     mockQueryClusterSummaries(request, response);
 
     renderWithRouterAndClient(
-        <ClustersTable project="testproject" />,
+      <ClustersTable project="testproject" />,
     );
     await screen.findByTestId('clusters_table_body');
     expect(screen.getByText('Metric Alpha')).toBeInTheDocument();
@@ -128,7 +132,7 @@ describe('Test ClustersTable component', () => {
     mockQueryClusterSummaries(request, response);
 
     renderWithRouterAndClient(
-        <ClustersTable project="testproject" />,
+      <ClustersTable project="testproject" />,
     );
 
     // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
@@ -151,7 +155,7 @@ describe('Test ClustersTable component', () => {
     mockQueryClusterSummaries(request, response);
 
     renderWithRouterAndClient(
-        <ClustersTable project="testproject" />,
+      <ClustersTable project="testproject" />,
     );
 
     await screen.findByTestId('clusters_table_body');
@@ -179,7 +183,7 @@ describe('Test ClustersTable component', () => {
     mockQueryClusterSummaries(request, response);
 
     renderWithRouterAndClient(
-        <ClustersTable project="testproject" />,
+      <ClustersTable project="testproject" />,
     );
 
     await screen.findByTestId('clusters_table_body');
@@ -230,7 +234,7 @@ describe('Test ClustersTable component', () => {
     mockQueryClusterSummaries(request, response);
 
     renderWithRouterAndClient(
-        <ClustersTable project="testproject" />,
+      <ClustersTable project="testproject" />,
     );
 
     await screen.findByTestId('clusters_table_body');
@@ -279,7 +283,7 @@ describe('Test ClustersTable component', () => {
     mockQueryClusterSummaries(request, response);
 
     renderWithRouterAndClient(
-        <ClustersTable project="testproject" />,
+      <ClustersTable project="testproject" />,
     );
 
     await screen.findByTestId('clusters_table_head');
@@ -305,12 +309,12 @@ describe('Test ClustersTable component', () => {
     await waitFor(() => {
       expect(screen.getByTestId('clusters_table_head')).toBeInTheDocument();
       expect(within(screen.getByTestId('clusters_table_head')).queryByText('User Cls Failed Presubmit'))
-          .not.toBeInTheDocument();
+        .not.toBeInTheDocument();
     });
   });
 
   it('when removing order by column, should select highest sort order in selected metrics', async () => {
-    const metrics : Metric[] = [{
+    const metrics: Metric[] = [{
       name: 'metrics/metric-a',
       metricId: 'metric-a',
       humanReadableName: 'Metric Alpha',
@@ -346,7 +350,7 @@ describe('Test ClustersTable component', () => {
     mockQueryClusterSummaries(request, response);
 
     renderWithRouterAndClient(
-        <ClustersTable project="testproject" />,
+      <ClustersTable project="testproject" />,
     );
     await screen.findByTestId('clusters_table_body');
     expect(screen.getByText('Metric Alpha')).toBeInTheDocument();
@@ -408,17 +412,18 @@ describe('Test ClustersTable component', () => {
     mockQueryClusterSummaries(request, response);
 
     renderWithRouterAndClient(
-        <ClustersTable project="testproject" />,
+      <ClustersTable project="testproject" />,
     );
 
     await screen.findByTestId('clusters_table_body');
 
     expect(screen.getByText('Last 24 hours')).toBeInTheDocument();
 
-    const weekRequest: QueryClusterSummariesRequest = {
+    const daysInWeek = 7;
+    const summariesRequest: QueryClusterSummariesRequest = {
       project: 'testproject',
       timeRange: {
-        earliest: dayjs(testNow).subtract(7 * 24, 'hours').toISOString(),
+        earliest: dayjs(testNow).subtract(daysInWeek * 24, 'hours').toISOString(),
         latest: dayjs(testNow).toISOString(),
       },
       orderBy: 'metrics.`critical-failures-exonerated`.value desc',
@@ -427,12 +432,33 @@ describe('Test ClustersTable component', () => {
         'metrics/critical-failures-exonerated',
         'metrics/failures'],
     };
-    const mockClusters = [
+    const mockClusterSummaries = [
       getMockSuggestedClusterSummary('1234567890abcedf1234567890abcedf'),
       getMockRuleClusterSummary('10000000000000001000000000000000'),
     ];
-    const weekResponse: QueryClusterSummariesResponse = { clusterSummaries: mockClusters };
-    mockQueryClusterSummaries(weekRequest, weekResponse);
+    const summariesResponse: QueryClusterSummariesResponse = { clusterSummaries: mockClusterSummaries };
+    mockQueryClusterSummaries(summariesRequest, summariesResponse);
+
+    const breakdownsRequest: QueryClusterMetricBreakdownsRequest = {
+      project: 'testproject',
+      timeRange: {
+        earliest: dayjs(testNow).subtract(daysInWeek * 24, 'hours').toISOString(),
+        latest: dayjs(testNow).toISOString(),
+      },
+      orderBy: 'metrics.`critical-failures-exonerated`.value desc',
+      failureFilter: '',
+      metrics: ['metrics/human-cls-failed-presubmit',
+        'metrics/critical-failures-exonerated',
+        'metrics/failures'],
+    };
+    const mockClusterMetricBreakdowns = [
+      getMockClusterMetricBreakdown('reason-v3', '1234567890abcedf1234567890abcedf', daysInWeek),
+      getMockClusterMetricBreakdown('rules-v2', '10000000000000001000000000000000', daysInWeek),
+    ];
+    const breakdownsResponse: QueryClusterMetricBreakdownsResponse = {
+      clusterMetricBreakdowns: mockClusterMetricBreakdowns,
+    };
+    mockQueryClusterMetricBreakdowns(breakdownsRequest, breakdownsResponse);
 
     // Change interval to the last week.
     fireEvent.mouseDown(within(screen.getByTestId('interval-selection')).getByRole('button'));
@@ -446,9 +472,14 @@ describe('Test ClustersTable component', () => {
       expect(screen.queryByText('Last 24 hours')).not.toBeInTheDocument();
       expect(screen.getByText('Last 7 days')).toBeInTheDocument();
 
-      // Clusters for the last week should be displayed
+      // Clusters for the last week should be displayed.
       // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-      expect(screen.getByText(mockClusters[1].bug!.linkText)).toBeInTheDocument();
+      expect(screen.getByText(mockClusterSummaries[1].bug!.linkText)).toBeInTheDocument();
+
+      // Check there are no loading-placeholders for sparklines.
+      expect(screen.queryAllByText('...')).toHaveLength(0);
+      // Check there are sparklines for each metric for each cluster.
+      expect(screen.queryAllByTestId('clusters_table_sparkline')).toHaveLength(6);
     });
   });
 });

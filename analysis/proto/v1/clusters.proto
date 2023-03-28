@@ -120,6 +120,14 @@ service Clusters {
     rpc QueryClusterSummaries(QueryClusterSummariesRequest)
         returns (QueryClusterSummariesResponse) {};
 
+    // Queries metric breakdowns for the given clusters.
+
+    // Please consult LUCI Analysis owners before adding additional calls
+    // to this RPC, as the implementation currently calls back to BigQuery and as
+    // such, is not cost-optimised if many queries are to be made.
+    rpc QueryClusterMetricBreakdowns(QueryClusterMetricBreakdownsRequest)
+    returns (QueryClusterMetricBreakdownsResponse) {};
+
     // Queries examples of failures in the given cluster.
     //
     // Please consult LUCI Analysis owners before adding additional calls to
@@ -419,7 +427,7 @@ message ClusterSummary {
         // calculated using all of the failures in the cluster.
         // For suggested clusters, the residual metric value is calculated
         // using the failures in the cluster which are not also part of a
-        // bug cluster. In this way, measures attributed the bug clusters
+        // bug cluster. In this way, measures attributed to bug clusters
         // are not counted again against suggested clusters.
         int64 value = 1;
     }
@@ -431,6 +439,105 @@ message ClusterSummary {
     map<string, MetricValue> metrics = 7;
 
     // Next ID: 8.
+}
+
+message QueryClusterMetricBreakdownsRequest {
+    // The LUCI Project.
+    string project = 1;
+
+    // An AIP-160 style filter to select test failures in the project
+    // to cluster and calculate metrics for.
+    //
+    // Filtering supports a subset of [AIP-160 filtering](https://google.aip.dev/160).
+    //
+    // All values are case-sensitive.
+    //
+    // A bare value is searched for in the columns test_id and
+    // failure_reason. E.g. ninja or "test failed".
+    //
+    // You can use AND, OR and NOT (case sensitive) logical operators, along
+    // with grouping. '-' is equivalent to NOT. Multiple bare values are
+    // considered to be AND separated.  E.g. These are equivalent:
+    // hello world
+    // and:
+    // hello AND world
+    //
+    // More examples:
+    // a OR b
+    // a AND NOT(b or -c)
+    //
+    // You can filter particular columns with '=', '!=' and ':' (has) operators.
+    // The right hand side of the operator must be a simple value. E.g:
+    // test_id:telemetry
+    // -failure_reason:Timeout
+    // ingested_invocation_id="build-8822963500388678513"
+    //
+    // Supported columns to search on:
+    // - test_id
+    // - failure_reason
+    // - realm
+    // - ingested_invocation_id
+    // - cluster_algorithm
+    // - cluster_id
+    // - variant_hash
+    // - test_run_id
+    //
+    // Note that cost is greatly reduced (more than 90%) if exact matches for the
+    // cluster_algorithm and cluster_id field are both provided in the filter string.
+    string failure_filter = 2;
+
+    // A comma-separated list of fields to order the response by.
+    //
+    // The default sorting order is ascending; to specify descending order
+    // for a field append a " desc" suffix. The dot syntax can be used
+    // to navigate fields and map keys, and the backtick character (``) used
+    // to escape field names that do not match `[a-zA-Z_][a-zA-Z0-9_]`.
+    //
+    // The only sortable columns that are supported currently are metric
+    // fields.
+    //
+    // For example, to sort by human CLs failed presubmit descending, use:
+    // "metrics.`human-cls-failed-presubmit`.value desc".
+    // To sort by human CLs failed presubmit followed by failures, use:
+    // "metrics.`human-cls-failed-presubmit`.value desc, metrics.`failures`.value desc"
+    //
+    // For more details, see aip.dev/132 for ordering syntax, and
+    // aip.dev/161#map-fields for navigating map fields.
+    string order_by = 3;
+
+    // The resource name(s) of the metrics to include in the cluster summaries.
+    // Format: metrics/{metric_id}.
+    // See the metrics field on the luci.analysis.v1.Cluster message for details
+    // about valid metric identifiers.
+    repeated string metrics = 4;
+
+    // The time range over which to get the cluster summaries.
+    // Note: the response will include only data for the portion of the
+    // time range that is within the data retention period of 90 days.
+    TimeRange time_range = 5;
+}
+
+message QueryClusterMetricBreakdownsResponse {
+    repeated ClusterMetricBreakdown cluster_metric_breakdowns = 1;
+}
+
+message ClusterMetricBreakdown {
+    // The cluster ID of this cluster.
+    luci.analysis.v1.ClusterId cluster_id = 1;
+
+    message MetricBreakdown {
+        // The values of the cluster metric, grouped by 24-hour periods in the
+        // queried time range, in reverse chronological order
+        // i.e. the first entry is the metric value for the 24-hour period
+        // immediately preceding the time range's latest time.
+        repeated int64 daily_values = 1;
+    }
+
+    // The cluster's breakdowns for each queried metric. The key of the map is
+    // the identifier of the metric (e.g. "human-cls-failed-presubmit").
+    // See the metrics field on the luci.analysis.v1.Cluster message for details
+    // about valid metric identifiers.
+    map<string, MetricBreakdown> metric_breakdowns = 2;
 }
 
 message QueryClusterFailuresRequest {

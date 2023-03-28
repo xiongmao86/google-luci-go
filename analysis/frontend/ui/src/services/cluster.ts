@@ -49,6 +49,10 @@ export class ClustersService {
     return this.client.call(ClustersService.SERVICE, 'QueryClusterSummaries', request);
   }
 
+  async queryClusterMetricBreakdowns(request: QueryClusterMetricBreakdownsRequest): Promise<QueryClusterMetricBreakdownsResponse> {
+    return this.client.call(ClustersService.SERVICE, 'QueryClusterMetricBreakdowns', request);
+  }
+
   async queryClusterFailures(request: QueryClusterFailuresRequest): Promise<QueryClusterFailuresResponse> {
     return this.client.call(ClustersService.SERVICE, 'QueryClusterFailures', request);
   }
@@ -182,6 +186,49 @@ export interface ClusterSummary {
 export interface MetricValue {
   // 64-bit integer serialized as a string.
   value?: string;
+}
+
+export interface QueryClusterMetricBreakdownsRequest {
+  // The LUCI project.
+  project: string;
+
+  // An AIP-160-style filter on the failures that are used as input to
+  // clustering.
+  failureFilter: string;
+
+  // An AIP-132-style order_by clause, which specifies the sort order
+  // of the result.
+  orderBy: string;
+
+  // The time range over which to get the cluster summaries.
+  timeRange: TimeRange;
+
+  // The resource name(s) of the metrics to include for each cluster
+  // in the response.
+  metrics?: string[];
+}
+
+export interface QueryClusterMetricBreakdownsResponse {
+  clusterMetricBreakdowns?: ClusterMetricBreakdown[];
+}
+
+export interface ClusterMetricBreakdown {
+  // The identity of the cluster.
+  clusterId: ClusterId;
+
+  // The values of cluster metrics. The key of the map is the identifier
+  // of the metric (e.g. "human-cls-failed-presubmit").
+  metricBreakdowns?: { [metricID: MetricId]: MetricBreakdown };
+}
+
+export interface MetricBreakdown {
+  // Metric values for each 24-hour period within the queried time range,
+  // in reverse chronological order, as 64-bit integers serialized as strings.
+  dailyValues?: string[];
+}
+
+export type ClusterMetricBreakdownMap = {
+  [clusterKey: string]: ClusterMetricBreakdown;
 }
 
 export interface QueryClusterFailuresRequest {
