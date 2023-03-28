@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d01f7b9_92190a46",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-28T01:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dae68dd2_0989e9e0",
+      "range": {
+        "startLine": 153,
+        "startChar": 25,
+        "endLine": 153,
+        "endChar": 29
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "463d82b2_c33dd95f",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb79367_277c54b9",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-28T01:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "463d82b2_c33dd95f",
+      "range": {
+        "startLine": 163,
+        "startChar": 39,
+        "endLine": 163,
+        "endChar": 50
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f86d972_72518b32",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-03-27T03:14:46Z",
       "side": 1,
       "message": "nit: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "373cda4a_07d44e82",
+        "filename": "analysis/internal/changepoints/proto/gen.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-28T01:42:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f86d972_72518b32",
       "range": {
         "startLine": 1,
         "startChar": 13,
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0eedc704_d680bdae",
+        "filename": "analysis/internal/changepoints/proto/output_buffer.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-28T01:42:32Z",
+      "side": 1,
+      "message": "Maybe I missed some point, but in the design, the comments for `most_recent_unexpected_result_hour` is\n\n```\n// The hour the most recent verdict with an unexpected test result\n// was produced. *Only* captures the most recent hour for verdicts\n// that are no longer in the input buffer. Used to set\n// has_recent_unexpected_results on the output.\ngoogle.protobuf.Timestamp most_recent_unexpected_result_hour \u003d 8;\n\n```\n\nwhich is only used for Spanner.\n\nI think we need both fields, the hour for finalized data (for spanner), and the hour for all data (for BQ). I also think having 2 separate fields, `most_recent_unexpected_result_hour` and `most_recent_unexpected_result_hour_all_verdicts` makes it clearer which data being stored in which fields.",
+      "parentUuid": "78a0c93d_444c0a71",
+      "range": {
+        "startLine": 66,
+        "startChar": 28,
+        "endLine": 66,
+        "endChar": 75
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e242bb0_be86fe86",
         "filename": "analysis/internal/changepoints/proto/output_buffer.proto",
         "patchSetId": 6
@@ -106,6 +202,24 @@
       "writtenOn": "2023-03-27T03:14:46Z",
       "side": 1,
       "message": "See above.",
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "540e288e_df9527a6",
+        "filename": "analysis/internal/changepoints/proto/output_buffer.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-28T01:42:32Z",
+      "side": 1,
+      "message": "Discussed above.",
+      "parentUuid": "1e242bb0_be86fe86",
       "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -204,6 +318,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ca1d097_0f070c05",
+        "filename": "analysis/internal/changepoints/segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-28T01:42:32Z",
+      "side": 1,
+      "message": "My plan with the SegmentWrapper was that after the `BreakToSegments` function, the results returned would be the final state of the segment (i.e. after all state updating and updating occur). After that, we will have the actual eviction process based on the states:\n\n- If the SegmentWrapper is FINALIZED, it will be evicted, and add to the list of finalized segments of the output buffer.\n- If the SegmentWrapper is FINALIZING, it will replace the finalizing segment of the output buffer, and the finalized part will be evicted from the input buffer.\n- If the SegmentWrapper is ACTIVE, it will be kept in the input buffer.\n\nAfter this step, the segments should be ready to be inserted into spanner/ bq.\n\nI will continue on this after I come back.",
+      "parentUuid": "ef550e09_08daa87d",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61bfcf27_79cc4757",
         "filename": "analysis/internal/changepoints/segment.go",
         "patchSetId": 6
@@ -215,6 +353,30 @@
       "writtenOn": "2023-03-27T03:14:46Z",
       "side": 1,
       "message": "(length - sw.EndIndex) \u003e\u003d (capacity / 2) would make more sense to me.",
+      "range": {
+        "startLine": 306,
+        "startChar": 13,
+        "endLine": 306,
+        "endChar": 61
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb7f7b6_53f3e539",
+        "filename": "analysis/internal/changepoints/segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-28T01:42:32Z",
+      "side": 1,
+      "message": "Agreed.",
+      "parentUuid": "61bfcf27_79cc4757",
       "range": {
         "startLine": 306,
         "startChar": 13,
