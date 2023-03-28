@@ -17,7 +17,10 @@ package realmsinternals
 import (
 	"errors"
 	"sort"
+	"strings"
 
+	"go.chromium.org/luci/auth_service/internal/configs/validation"
+	"go.chromium.org/luci/auth_service/internal/permissions"
 	"go.chromium.org/luci/common/data/sortby"
 	"go.chromium.org/luci/common/data/stringset"
 	realmsconf "go.chromium.org/luci/common/proto/realms"
@@ -249,4 +252,72 @@ func (is *IndexSet) ToSortedSlice() []uint32 {
 		return res[i] < res[j]
 	})
 	return res
+}
+
+type RolesExpander struct {
+	builtinRoles map[string]*permissions.Role
+	customRoles  map[string]*realmsconf.CustomRole
+	permissions  map[string]uint32
+	roles        map[string]*IndexSet
+}
+
+func (re *RolesExpander) permIndex(name string) uint32 {
+	idx, ok := re.permissions[name]
+	if !ok {
+		idx = uint32(len(re.permissions))
+		re.permissions[name] = idx
+	}
+	return idx
+}
+
+func (re *RolesExpander) permIndexes(names ...string) []uint32 {
+	res := make([]uint32, len(names))
+	for idx, name := range names {
+		res[idx] = re.permIndex(name)
+	}
+	return res
+}
+
+func (re *RolesExpander) role(roleName string) *IndexSet {
+	perms, ok := re.roles[roleName]
+	if ok {
+		return perms
+	}
+
+	// TODO: --- maybe change validation const to permissions
+	if strings.HasPrefix(roleName, validation.PrefixBuiltinRole) {
+		role, ok := re.builtinRoles[roleName]
+		if !ok {
+			// do something
+		}
+		perms = IndexSetFromSlice(re.permIndexes(role.Permissions...))
+	} else if strings.HasPrefix(roleName, validation.PrefixCustomRole) {
+		customRole, ok := re.customRoles[roleName]
+		if !ok {
+			// do something
+		}
+		perms = IndexSetFromSlice(re.permIndexes(customRole.GetPermissions()...))
+		for _, parent := range customRole.Extends {
+			perms.Update(re.role(parent))
+		}
+	}
+	re.roles[roleName] = perms
+	return perms
+}
+
+func (re *RolesExpander) sortedPermissions() (map[string]uint32, map[uint32]uint32) {
+	perms := make([]string, 0, len(re.permissions))
+	for k := range re.permissions {
+		perms = append(perms, k)
+	}
+	sort.Strings(perms)
+	permsMap := make(map[string]uint32, len(re.permissions))
+
+	mapping := make(map[uint32]uint32, len(re.permissions))
+	for newIdx, perm := range perms {
+		permsMap[perm] = uint32(newIdx)
+		oldIdx := re.permissions[perm]
+		mapping[oldIdx] = uint32(newIdx)
+	}
+	return permsMap, mapping
 }
