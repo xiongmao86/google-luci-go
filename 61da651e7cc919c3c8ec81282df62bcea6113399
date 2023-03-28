@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e8f7890_6acc9d0e",
+        "filename": "auth_service/internal/realmsinternals/expansion.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-03-28T20:32:48Z",
+      "side": 1,
+      "message": "Do you think it\u0027s better for maintainability to just key the map with something like\n\n\"${attr}-${values}\"",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 17
+      },
+      "revId": "61da651e7cc919c3c8ec81282df62bcea6113399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
