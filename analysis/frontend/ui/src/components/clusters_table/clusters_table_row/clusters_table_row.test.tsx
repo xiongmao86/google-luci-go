@@ -17,6 +17,7 @@ import '@testing-library/jest-dom';
 import { screen } from '@testing-library/react';
 
 import { ClusterTableContextWrapper } from '@/components/clusters_table/clusters_table_context';
+import { ClusterMetricBreakdown } from '@/services/cluster';
 import { renderWithRouterAndClient } from '@/testing_tools/libs/mock_router';
 import {
   getMockRuleClusterSummary,
@@ -31,18 +32,18 @@ describe('Test ClustersTableRow component', () => {
     const metrics = getMockMetricsList();
     const mockCluster = getMockRuleClusterSummary('abcdef1234567890abcdef1234567890');
     renderWithRouterAndClient(
-        <ClusterTableContextWrapper metrics={metrics}>
-          <table>
-            <tbody>
-              <ClustersTableRow
-                project='testproject'
-                cluster={mockCluster}
-              />
-            </tbody>
-          </table>
-        </ClusterTableContextWrapper>,
-        '/?selectedMetrics=human-cls-failed-presubmit,critical-failures-exonerated,test-runs-failed,failures',
-        '/',
+      <ClusterTableContextWrapper metrics={metrics}>
+        <table>
+          <tbody>
+            <ClustersTableRow
+              project='testproject'
+              cluster={mockCluster}
+            />
+          </tbody>
+        </table>
+      </ClusterTableContextWrapper>,
+      '/?selectedMetrics=human-cls-failed-presubmit,critical-failures-exonerated,test-runs-failed,failures',
+      '/',
     );
 
     await screen.findByText(mockCluster.title);
@@ -59,18 +60,18 @@ describe('Test ClustersTableRow component', () => {
     const metrics = getMockMetricsList();
     const mockCluster = getMockSuggestedClusterSummary('abcdef1234567890abcdef1234567890');
     renderWithRouterAndClient(
-        <ClusterTableContextWrapper metrics={metrics}>
-          <table>
-            <tbody>
-              <ClustersTableRow
-                project='testproject'
-                cluster={mockCluster}
-              />
-            </tbody>
-          </table>
-        </ClusterTableContextWrapper>,
-        '/?selectedMetrics=human-cls-failed-presubmit,critical-failures-exonerated,test-runs-failed,failures',
-        '/',
+      <ClusterTableContextWrapper metrics={metrics}>
+        <table>
+          <tbody>
+            <ClustersTableRow
+              project='testproject'
+              cluster={mockCluster}
+            />
+          </tbody>
+        </table>
+      </ClusterTableContextWrapper>,
+      '/?selectedMetrics=human-cls-failed-presubmit,critical-failures-exonerated,test-runs-failed,failures',
+      '/',
     );
 
     await screen.findByText(mockCluster.title);
@@ -80,5 +81,122 @@ describe('Test ClustersTableRow component', () => {
       const metricValue = metricValues[metrics[i].metricId] || { value: '' };
       expect(screen.getByText(metricValue.value || '0')).toBeInTheDocument();
     }
+  });
+
+  it('shows ellipses instead of sparklines when breakdown is loading', async () => {
+    const metrics = getMockMetricsList();
+    const mockCluster = getMockRuleClusterSummary('abcdef1234567890abcdef1234567890');
+    renderWithRouterAndClient(
+      <ClusterTableContextWrapper metrics={metrics}>
+        <table>
+          <tbody>
+            <ClustersTableRow
+              project='testproject'
+              cluster={mockCluster}
+              isBreakdownLoading={true}
+              isBreakdownSuccess={false}
+            />
+          </tbody>
+        </table>
+      </ClusterTableContextWrapper>,
+      '/?selectedMetrics=human-cls-failed-presubmit,critical-failures-exonerated,test-runs-failed,failures',
+      '/',
+    );
+
+    await screen.findByText(mockCluster.title);
+
+    // Check the metric total values are displayed.
+    for (let i = 0; i < metrics.length; i++) {
+      const metricValues = mockCluster?.metrics || {};
+      const metricValue = metricValues[metrics[i].metricId] || { value: '' };
+      expect(screen.getByText(metricValue.value || '0')).toBeInTheDocument();
+    }
+
+    // Check there is a placeholder ellipsis for each metric.
+    expect(screen.queryAllByText('...')).toHaveLength(metrics.length);
+  });
+
+  it('handles missing breakdown data', async () => {
+    const metrics = getMockMetricsList();
+    const mockCluster = getMockRuleClusterSummary('abcdef1234567890abcdef1234567890');
+    renderWithRouterAndClient(
+      <ClusterTableContextWrapper metrics={metrics}>
+        <table>
+          <tbody>
+            <ClustersTableRow
+              project='testproject'
+              cluster={mockCluster}
+              isBreakdownLoading={false}
+              isBreakdownSuccess={true}
+            />
+          </tbody>
+        </table>
+      </ClusterTableContextWrapper>,
+      '/?selectedMetrics=human-cls-failed-presubmit,critical-failures-exonerated,test-runs-failed,failures',
+      '/',
+    );
+
+    await screen.findByText(mockCluster.title);
+
+    // Check the metric total values are displayed.
+    for (let i = 0; i < metrics.length; i++) {
+      const metricValues = mockCluster?.metrics || {};
+      const metricValue = metricValues[metrics[i].metricId] || { value: '' };
+      expect(screen.getByText(metricValue.value || '0')).toBeInTheDocument();
+    }
+
+    // Check there are NO placeholder ellipses or sparklines.
+    expect(screen.queryAllByText('...')).toHaveLength(0);
+    expect(screen.queryAllByTestId('clusters_table_sparkline')).toHaveLength(0);
+  });
+
+  it('shows metric breakdowns', async () => {
+    const metrics = getMockMetricsList();
+    const mockCluster = getMockRuleClusterSummary('abcdef1234567890abcdef1234567890');
+    const metricBreakdown: ClusterMetricBreakdown = {
+      clusterId: mockCluster.clusterId,
+      metricBreakdowns: {
+        'human-cls-failed-presubmit': {
+          dailyValues: ['0', '1', '2', '3', '4', '5', '6'],
+        },
+        'critical-failures-exonerated': {
+          dailyValues: ['100', '101', '102', '103', '104', '105', '106'],
+        },
+        'test-runs-failed': {},
+      },
+    };
+    renderWithRouterAndClient(
+      <ClusterTableContextWrapper metrics={metrics}>
+        <table>
+          <tbody>
+            <ClustersTableRow
+              project='testproject'
+              cluster={mockCluster}
+              isBreakdownLoading={false}
+              isBreakdownSuccess={true}
+              metricBreakdown={metricBreakdown}
+            />
+          </tbody>
+        </table>
+      </ClusterTableContextWrapper>,
+      '/?selectedMetrics=human-cls-failed-presubmit,critical-failures-exonerated,test-runs-failed,failures',
+      '/',
+    );
+
+    await screen.findByText(mockCluster.title);
+
+    // Check the metric total values are displayed.
+    for (let i = 0; i < metrics.length; i++) {
+      const metricValues = mockCluster?.metrics || {};
+      const metricValue = metricValues[metrics[i].metricId] || { value: '' };
+      expect(screen.getByText(metricValue.value || '0')).toBeInTheDocument();
+    }
+
+    // Check there are NO placeholder ellipses.
+    expect(screen.queryAllByText('...')).toHaveLength(0);
+
+    // Check there are exactly 2 sparklines, for the metrics that had breakdown
+    // data.
+    expect(screen.queryAllByTestId('clusters_table_sparkline')).toHaveLength(2);
   });
 });

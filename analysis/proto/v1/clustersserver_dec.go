@@ -91,6 +91,23 @@ func (s *DecoratedClusters) QueryClusterSummaries(ctx context.Context, req *Quer
 	return
 }
 
+func (s *DecoratedClusters) QueryClusterMetricBreakdowns(ctx context.Context, req *QueryClusterMetricBreakdownsRequest) (rsp *QueryClusterMetricBreakdownsResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "QueryClusterMetricBreakdowns", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.QueryClusterMetricBreakdowns(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "QueryClusterMetricBreakdowns", rsp, err)
+	}
+	return
+}
+
 func (s *DecoratedClusters) QueryClusterFailures(ctx context.Context, req *QueryClusterFailuresRequest) (rsp *QueryClusterFailuresResponse, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context

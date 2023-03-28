@@ -22,17 +22,20 @@ import {
   DistinctClusterFailure,
   QueryClusterFailuresRequest,
   QueryClusterFailuresResponse,
+  QueryClusterMetricBreakdownsRequest,
+  QueryClusterMetricBreakdownsResponse,
   QueryClusterSummariesRequest,
   QueryClusterSummariesResponse,
   QueryClusterExoneratedTestVariantsRequest,
   QueryClusterExoneratedTestVariantsResponse,
   QueryClusterHistoryResponse,
+  ClusterMetricBreakdown,
 } from '@/services/cluster';
 
 export const getMockCluster = (id: string,
-    project = 'testproject',
-    algorithm = 'reason-v2',
-    title = ''): Cluster => {
+  project = 'testproject',
+  algorithm = 'reason-v2',
+  title = ''): Cluster => {
   return {
     name: `projects/${project}/clusters/${algorithm}/${id}`,
     hasExample: true,
@@ -107,6 +110,26 @@ export const getMockSuggestedClusterSummary = (id: string, algorithm = 'reason-v
   };
 };
 
+export const getMockClusterMetricBreakdown = (algorithm: string, id: string, days: number): ClusterMetricBreakdown => {
+  return {
+    clusterId: {
+      'algorithm': algorithm,
+      'id': id,
+    },
+    metricBreakdowns: {
+      'human-cls-failed-presubmit': {
+        dailyValues: new Array(days).fill('1'),
+      },
+      'critical-failures-exonerated': {
+        dailyValues: new Array(days).fill('2'),
+      },
+      'failures': {
+        dailyValues: new Array(days).fill('3'),
+      },
+    },
+  };
+};
+
 export const getMockClusterExoneratedTestVariant = (id: string, exoneratedFailures: number): ClusterExoneratedTestVariant => {
   return {
     'testId': id,
@@ -127,11 +150,23 @@ export const mockQueryClusterSummaries = (request: QueryClusterSummariesRequest,
   }, { overwriteRoutes: true });
 };
 
+export const mockQueryClusterMetricBreakdowns = (request: QueryClusterMetricBreakdownsRequest, response: QueryClusterMetricBreakdownsResponse) => {
+  fetchMock.post({
+    url: 'http://localhost/prpc/luci.analysis.v1.Clusters/QueryClusterMetricBreakdowns',
+    body: request,
+  }, {
+    headers: {
+      'X-Prpc-Grpc-Code': '0',
+    },
+    body: ')]}\'' + JSON.stringify(response),
+  }, { overwriteRoutes: true });
+};
+
 export const mockGetCluster = (
-    project: string,
-    algorithm: string,
-    id: string,
-    response: Cluster) => {
+  project: string,
+  algorithm: string,
+  id: string,
+  response: Cluster) => {
   const request: GetClusterRequest = {
     name: `projects/${encodeURIComponent(project)}/clusters/${encodeURIComponent(algorithm)}/${encodeURIComponent(id)}`,
   };
@@ -184,7 +219,7 @@ export const mockQueryExoneratedTestVariants = (parent: string, testVariants: Cl
 };
 
 export const mockQueryHistory = (
-    response: QueryClusterHistoryResponse) => {
+  response: QueryClusterHistoryResponse) => {
   fetchMock.post({
     url: 'http://localhost/prpc/luci.analysis.v1.Clusters/QueryHistory',
   }, {

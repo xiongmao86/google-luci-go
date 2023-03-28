@@ -21,8 +21,13 @@ import {
 import Link from '@mui/material/Link';
 import TableCell from '@mui/material/TableCell';
 import TableRow from '@mui/material/TableRow';
+import Typography from '@mui/material/Typography';
 
-import { ClusterSummary } from '@/services/cluster';
+import {
+  ClusterMetricBreakdown,
+  ClusterSummary,
+} from '@/services/cluster';
+import { getMetricColor } from '@/tools/metric_colors';
 import { linkToCluster } from '@/tools/urlHandling/links';
 
 import { ClusterTableContextData } from '../clusters_table_context';
@@ -30,11 +35,71 @@ import { ClusterTableContextData } from '../clusters_table_context';
 interface Props {
   project: string,
   cluster: ClusterSummary,
+  isBreakdownLoading?: boolean,
+  isBreakdownSuccess?: boolean,
+  metricBreakdown?: ClusterMetricBreakdown,
 }
+
+interface SparklineProps {
+  values: string[],
+  color: string;
+}
+
+const Sparkline = ({ values, color }: SparklineProps) => {
+  if (!values || values.length < 2) {
+    return null;
+  }
+
+  const parsedValues = values.map(v => parseInt(v, 10));
+  const max = parsedValues.reduce((max, value) => value > max ? value : max, 0) || 1;
+
+  // The dimensions of the sparkline element, in pixels.
+  const sparklineWidth = 100;
+  const sparklineHeight = 30;
+
+  const daySegment = sparklineWidth / values.length;
+  const barWidth = daySegment * 0.7;
+  const barOffset = (daySegment - barWidth) / 2;
+
+  let coords: string[] = [];
+  parsedValues.forEach((value, i) => {
+    const x = sparklineWidth - (i + 0.5) * daySegment;
+    const y = sparklineHeight - sparklineHeight * value / max;
+    coords.push(`${x},${y}`);
+  });
+
+  return <svg
+    data-testid='clusters_table_sparkline'
+    viewBox={`0 0 ${sparklineWidth} ${sparklineHeight}`}
+    xmlns="http://www.w3.org/2000/svg">
+    <line x1={0} y1={sparklineHeight} x2={sparklineWidth} y2={sparklineHeight} stroke={color} />
+    {parsedValues.map((value, i) => {
+      const x = sparklineWidth - (i + 1) * daySegment + barOffset;
+      const height = sparklineHeight * value / max;
+      return <g key={i}>
+        <rect
+          x={x}
+          y={sparklineHeight - height}
+          width={barWidth}
+          height={height}
+          fill={color}
+          fillOpacity="10%" />
+      </g>
+        ;
+    })}
+    <polyline
+      points={coords.join(' ')}
+      fill="none"
+      stroke={color} />
+  </svg>;
+};
 
 const ClustersTableRow = ({
   project,
   cluster,
+  isBreakdownLoading,
+  isBreakdownSuccess,
+  metricBreakdown,
 }: Props) => {
   const [searchParams] = useSearchParams();
   const metrics = useContext(ClusterTableContextData).metrics || [];
@@ -50,15 +115,32 @@ const ClustersTableRow = ({
       <TableCell data-testid="clusters_table_bug">
         {
           cluster.bug &&
-            <Link href={cluster.bug.url} underline="hover">{cluster.bug.linkText}</Link>
+          <Link href={cluster.bug.url} underline="hover">{cluster.bug.linkText}</Link>
         }
       </TableCell>
       {
         filteredMetrics.map((metric) => {
-          const metrics = cluster.metrics || {};
-          const metricValue = metrics[metric.metricId] || { value: '' };
+          const clusterMetrics = cluster.metrics || {};
+          const metricValue = clusterMetrics[metric.metricId] || { value: '' };
+
+          const metricColor = getMetricColor(metrics.indexOf(metric));
+          const breakdownValues = metricBreakdown?.metricBreakdowns || {};
+          const breakdown = breakdownValues[metric.metricId] || { dailyValues: [] };
+          const dailyBreakdown = breakdown.dailyValues || [];
           return (
-            <TableCell key={metric.metricId} className="number">{metricValue.value || '0'}</TableCell>
+            <TableCell key={metric.metricId} className="number">
+              {metricValue.value || '0'}
+              {isBreakdownLoading && !isBreakdownSuccess &&
+                <Typography
+                  component='div'
+                  color='GrayText'>
+                  ...
+                </Typography>
+              }
+              {isBreakdownSuccess && dailyBreakdown && dailyBreakdown.length > 1 &&
+                <Sparkline values={dailyBreakdown} color={metricColor} />
+              }
+            </TableCell>
           );
         })
       }

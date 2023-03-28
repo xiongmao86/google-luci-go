@@ -58,6 +58,7 @@ type AnalysisClient interface {
 	ReadClusterExoneratedTestVariants(ctx context.Context, options analysis.ReadClusterExoneratedTestVariantsOptions) (tvs []*analysis.ExoneratedTestVariant, err error)
 	ReadClusterHistory(ctx context.Context, options analysis.ReadClusterHistoryOptions) (ret []*analysis.ReadClusterHistoryDay, err error)
 	QueryClusterSummaries(ctx context.Context, luciProject string, options *analysis.QueryClusterSummariesOptions) ([]*analysis.ClusterSummary, error)
+	QueryClusterMetricBreakdowns(ctx context.Context, luciProject string, options *analysis.QueryClusterMetricBreakdownsOptions) ([]*analysis.ClusterMetricBreakdown, error)
 }
 
 type clustersServer struct {
@@ -533,6 +534,83 @@ func (c *clustersServer) QueryClusterSummaries(ctx context.Context, req *pb.Quer
 		result = append(result, cs)
 	}
 	return &pb.QueryClusterSummariesResponse{ClusterSummaries: result}, nil
+}
+
+func (c *clustersServer) QueryClusterMetricBreakdowns(ctx context.Context, req *pb.QueryClusterMetricBreakdownsRequest) (*pb.QueryClusterMetricBreakdownsResponse, error) {
+	if !config.ProjectRe.MatchString(req.Project) {
+		return nil, invalidArgumentError(errors.Reason("project").Err())
+	}
+
+	if err := pbutil.ValidateTimeRange(ctx, req.TimeRange); err != nil {
+		err = errors.Annotate(err, "time_range").Err()
+		return nil, invalidArgumentError(err)
+	}
+
+	// TODO(b/239768873): Provide some sort of fallback for users who do not
+	// have permission to run expensive queries if no filters are applied.
+
+	// We could make an implementation that gracefully deals with the situation
+	// where the user does not have perms.PermGetRule, but there is currently
+	// no point as the LUCI Analysis reader role currently always grants
+	// PermGetRule with PermListClusters.
+	if err := perms.VerifyProjectPermissions(ctx, req.Project, perms.PermListClusters, perms.PermExpensiveClusterQueries, perms.PermGetRule); err != nil {
+		return nil, err
+	}
+	_, err := perms.HasProjectPermission(ctx, req.Project, perms.PermGetRuleDefinition)
+	if err != nil {
+		return nil, err
+	}
+
+	start := time.Now()
+
+	opts := &analysis.QueryClusterMetricBreakdownsOptions{
+		TimeRange: req.TimeRange,
+	}
+	opts.FailureFilter, err = aip.ParseFilter(req.FailureFilter)
+	if err != nil {
+		return nil, invalidArgumentError(errors.Annotate(err, "failure_filter").Err())
+	}
+	opts.OrderBy, err = aip.ParseOrderBy(req.OrderBy)
+	if err != nil {
+		return nil, invalidArgumentError(errors.Annotate(err, "order_by").Err())
+	}
+	opts.Metrics, err = metricsByName(req.Metrics)
+	if err != nil {
+		return nil, invalidArgumentError(errors.Annotate(err, "metrics").Err())
+	}
+	opts.Realms, err = perms.QueryRealmsNonEmpty(ctx, req.Project, nil, perms.ListTestResultsAndExonerations...)
+	if err != nil {
+		return nil, err
+	}
+
+	clusterMetricBreakdowns, err := c.analysisClient.QueryClusterMetricBreakdowns(ctx, req.Project, opts)
+	if err != nil {
+		if err == analysis.ProjectNotExistsErr {
+			return nil, appstatus.Error(codes.NotFound,
+				"LUCI Analysis BigQuery dataset not provisioned for project or cluster analysis is not yet available")
+		}
+		if analysis.InvalidArgumentTag.In(err) {
+			return nil, invalidArgumentError(err)
+		}
+		return nil, errors.Annotate(err, "query clusters for metric breakdowns").Err()
+	}
+
+	logging.Infof(ctx, "QueryClusterMetricBreakdowns: BigQuery part took %v", time.Since(start))
+
+	result := make([]*pb.ClusterMetricBreakdown, len(clusterMetricBreakdowns))
+	for i, clusterMetricBreakdown := range clusterMetricBreakdowns {
+		c := &pb.ClusterMetricBreakdown{
+			ClusterId:        createClusterIdPB(clusterMetricBreakdown.ClusterID),
+			MetricBreakdowns: make(map[string]*pb.ClusterMetricBreakdown_MetricBreakdown),
+		}
+		for id, metricBreakdown := range clusterMetricBreakdown.MetricBreakdowns {
+			c.MetricBreakdowns[string(id)] = &pb.ClusterMetricBreakdown_MetricBreakdown{
+				DailyValues: metricBreakdown.DailyValues,
+			}
+		}
+		result[i] = c
+	}
+	return &pb.QueryClusterMetricBreakdownsResponse{ClusterMetricBreakdowns: result}, nil
 }
 
 func metricsByName(names []string) ([]metrics.Definition, error) {

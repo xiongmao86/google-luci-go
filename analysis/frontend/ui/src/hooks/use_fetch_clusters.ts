@@ -19,27 +19,31 @@ import {
 } from 'react-query';
 
 import {
+  ClusterMetricBreakdownMap,
   getClustersService,
+  QueryClusterMetricBreakdownsRequest,
   QueryClusterSummariesRequest,
   QueryClusterSummariesResponse,
 } from '@/services/cluster';
 import { Metric } from '@/services/metrics';
 import {
+  clusterIDAsKey,
   MetricId,
   prpcRetrier,
 } from '@/services/shared_models';
 
 export interface ClustersFetchOptions {
-  project: string,
-  failureFilter: string,
-  orderBy?: OrderBy,
-  metrics: Metric[],
-  interval?: TimeInterval,
-}
+  project: string;
+  failureFilter: string;
+  orderBy?: OrderBy;
+  metrics: Metric[];
+  interval?: TimeInterval;
+  latestTime: dayjs.Dayjs;
+};
 
 export interface OrderBy {
-  metric: MetricId,
-  isAscending: boolean,
+  metric: MetricId;
+  isAscending: boolean;
 }
 
 export interface TimeInterval {
@@ -78,34 +82,73 @@ const metricsKey = (metrics: Metric[]): string => {
   return metricIds.join(':');
 };
 
-export const useFetchClusters = (
-    { project, failureFilter, orderBy, metrics, interval }: ClustersFetchOptions,
+export const useFetchClusterSummaries = (
+  { project, failureFilter, orderBy, interval, metrics, latestTime }: ClustersFetchOptions,
 ): UseQueryResult<QueryClusterSummariesResponse, Error> => {
   const clustersService = getClustersService();
   return useQuery(
-      ['clusters', project, failureFilter, orderByClause(orderBy), metricsKey(metrics), intervalDuration(interval)],
-      async () => {
-        const now = dayjs();
-        const request: QueryClusterSummariesRequest = {
-          project: project,
-          timeRange: {
-            earliest: now.subtract(intervalDuration(interval), 'hours').toISOString(),
-            latest: now.toISOString(),
-          },
-          failureFilter: failureFilter,
-          orderBy: orderByClause(orderBy),
-          metrics: metrics.map((m) => m.name),
-        };
+    ['clusterSummaries', project, failureFilter, orderByClause(orderBy), intervalDuration(interval), metricsKey(metrics)],
+    async () => {
+      const request: QueryClusterSummariesRequest = {
+        project: project,
+        timeRange: {
+          earliest: latestTime.subtract(intervalDuration(interval), 'hours').toISOString(),
+          latest: latestTime.toISOString(),
+        },
+        failureFilter: failureFilter,
+        orderBy: orderByClause(orderBy),
+        metrics: metrics.map((m) => m.name),
+      };
+      return await clustersService.queryClusterSummaries(request);
+    },
+    {
+      retry: prpcRetrier,
+      enabled: (
+        orderBy !== undefined
+        && orderBy.metric !== ''
+        && metrics.length > 0
+        && interval !== undefined
+      ),
+    },
+  );
+};
 
-        return await clustersService.queryClusterSummaries(request);
-      }, {
-        retry: prpcRetrier,
-        enabled: (
-          orderBy !== undefined &&
-      orderBy.metric !== '' &&
-      metrics.length > 0 &&
-      interval !== undefined
-        ),
-      },
+export const useFetchClusterMetricBreakdowns = (
+  { project, failureFilter, orderBy, interval, metrics, latestTime }: ClustersFetchOptions,
+): UseQueryResult<ClusterMetricBreakdownMap, Error> => {
+  const clustersService = getClustersService();
+  return useQuery(
+    ['clusterMetricBreakdowns', project, failureFilter, orderByClause(orderBy), intervalDuration(interval), metricsKey(metrics)],
+    async () => {
+      const request: QueryClusterMetricBreakdownsRequest = {
+        project: project,
+        timeRange: {
+          earliest: latestTime.subtract(intervalDuration(interval), 'hours').toISOString(),
+          latest: latestTime.toISOString(),
+        },
+        failureFilter: failureFilter,
+        orderBy: orderByClause(orderBy),
+        metrics: metrics.map((m) => m.name),
+      };
+      const response = await clustersService.queryClusterMetricBreakdowns(request);
+
+      let breakdowns: ClusterMetricBreakdownMap = {};
+      const clusterMetricBreakdowns = response.clusterMetricBreakdowns || [];
+      clusterMetricBreakdowns.forEach((c) => {
+        breakdowns[clusterIDAsKey(c.clusterId)] = c;
+      });
+
+      return breakdowns;
+    },
+    {
+      retry: prpcRetrier,
+      enabled: (
+        orderBy !== undefined
+        && orderBy.metric !== ''
+        && metrics.length > 0
+        && interval !== undefined
+        && interval.duration > 24
+      ),
+    },
   );
 };

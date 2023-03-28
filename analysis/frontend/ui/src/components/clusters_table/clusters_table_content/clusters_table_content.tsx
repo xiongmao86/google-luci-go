@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import dayjs from 'dayjs';
 import { useContext } from 'react';
 
 import CircularProgress from '@mui/material/CircularProgress';
@@ -22,8 +23,10 @@ import TableBody from '@mui/material/TableBody';
 import LoadErrorAlert from '@/components/load_error_alert/load_error_alert';
 import {
   ClustersFetchOptions,
-  useFetchClusters,
+  useFetchClusterMetricBreakdowns,
+  useFetchClusterSummaries,
 } from '@/hooks/use_fetch_clusters';
+import { clusterIDAsKey } from '@/services/shared_models';
 
 import { ClusterTableContextData } from '../clusters_table_context';
 import { TIME_INTERVAL_OPTIONS } from '../clusters_table_form/clusters_table_interval_selection/clusters_table_interval_selection';
@@ -58,16 +61,24 @@ const ClustersTableContent = ({
     orderBy: orderBy,
     metrics: fetchMetrics,
     interval: interval,
+    latestTime: dayjs(),
   };
   const {
-    isLoading,
-    isSuccess,
-    data: clusters,
-    error,
-  } = useFetchClusters(fetchOptions);
-  const rows = clusters?.clusterSummaries || [];
+    isLoading: isSummariesLoading,
+    isSuccess: isSummariesSuccess,
+    data: summaries,
+    error: summariesError
+  } = useFetchClusterSummaries(fetchOptions);
+  const {
+    isLoading: isBreakdownsLoading,
+    isSuccess: isBreakdownsSuccess,
+    data: breakdowns,
+  } = useFetchClusterMetricBreakdowns(fetchOptions);
 
-  if (isLoading && !isSuccess) {
+  const rows = summaries?.clusterSummaries || [];
+  const rowBreakdowns = breakdowns || {};
+
+  if (isSummariesLoading && !isSummariesSuccess) {
     return (
       <Grid container item alignItems="center" justifyContent="center">
         <CircularProgress />
@@ -75,11 +86,11 @@ const ClustersTableContent = ({
     );
   }
 
-  if (error) {
+  if (summariesError) {
     return (
       <LoadErrorAlert
         entityName="clusters"
-        error={error}
+        error={summariesError}
       />
     );
   }
@@ -90,22 +101,26 @@ const ClustersTableContent = ({
         <Table size="small" sx={{ overflowWrap: 'anywhere' }}>
           <ClustersTableHead />
           {
-            isSuccess && (
+            isSummariesSuccess && (
               <TableBody data-testid='clusters_table_body'>
                 {
-                  rows.map((row) => (
-                    <ClustersTableRow
-                      key={`${row.clusterId.algorithm}:${row.clusterId.id}`}
+                  rows.map((row) => {
+                    const clusterKey = clusterIDAsKey(row.clusterId);
+                    return <ClustersTableRow
+                      key={clusterKey}
                       project={project}
                       cluster={row}
-                    />
-                  ))
+                      isBreakdownLoading={isBreakdownsLoading}
+                      isBreakdownSuccess={isBreakdownsSuccess}
+                      metricBreakdown={rowBreakdowns[clusterKey]}
+                    />;
+                  })
                 }
               </TableBody>
             )
           }
         </Table>
-        {isSuccess && rows.length === 0 && (
+        {isSummariesSuccess && rows.length === 0 && (
           <Grid container item alignItems="center" justifyContent="center">
             Hooray! There are no failures matching the specified criteria.
           </Grid>
