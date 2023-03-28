@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2855bcad_81328b84",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-28T00:12:44Z",
+      "side": 1,
+      "message": "Thanks. I fixed the logic. I changed the function name to `isOutOfOrderAndShouldBeDiscarded` to make things clear",
+      "parentUuid": "cff5ca68_1547a7bf",
+      "revId": "2cacac1a9659b4b49b79cea0596f68cfce7be61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0460c1bf_9f54b502",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c58fbf1e_a1f8aa43",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-28T00:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0460c1bf_9f54b502",
+      "revId": "2cacac1a9659b4b49b79cea0596f68cfce7be61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9433eff4_4c07ac9a",
@@ -48,6 +84,30 @@
       "writtenOn": "2023-03-27T05:03:43Z",
       "side": 1,
       "message": "to motivate this, maybe add: (i.e. the entire known test history is inside the input buffer)",
+      "range": {
+        "startLine": 160,
+        "startChar": 48,
+        "endLine": 160,
+        "endChar": 49
+      },
+      "revId": "2cacac1a9659b4b49b79cea0596f68cfce7be61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cbc6d63_8da2a5d6",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-28T00:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9433eff4_4c07ac9a",
       "range": {
         "startLine": 160,
         "startChar": 48,
@@ -81,6 +141,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12b821f3_baa69b58",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-28T00:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43f2361b_0f8b79c2",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 20
+      },
+      "revId": "2cacac1a9659b4b49b79cea0596f68cfce7be61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52e487d3_7b2a63b0",
@@ -98,6 +182,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c322566e_a1a9f468",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-28T00:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52e487d3_7b2a63b0",
+      "revId": "2cacac1a9659b4b49b79cea0596f68cfce7be61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71d4d3f0_60092a9c",
@@ -111,6 +213,30 @@
       "writtenOn": "2023-03-27T05:03:43Z",
       "side": 1,
       "message": "This condition should be deleted. We can always add more recent results, the issue is very old results.",
+      "range": {
+        "startLine": 186,
+        "startChar": 31,
+        "endLine": 186,
+        "endChar": 60
+      },
+      "revId": "2cacac1a9659b4b49b79cea0596f68cfce7be61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c99da029_980e3ac4",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-28T00:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71d4d3f0_60092a9c",
       "range": {
         "startLine": 186,
         "startChar": 31,
@@ -144,6 +270,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c0b129_f734a478",
+        "filename": "analysis/internal/changepoints/analyze_changepoints_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-28T00:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ee2678_c52f0e5e",
+      "range": {
+        "startLine": 192,
+        "startChar": 37,
+        "endLine": 192,
+        "endChar": 50
+      },
+      "revId": "2cacac1a9659b4b49b79cea0596f68cfce7be61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d921682_0e7cd6ce",
@@ -157,6 +307,30 @@
       "writtenOn": "2023-03-27T05:03:43Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 194,
+        "startChar": 37,
+        "endLine": 194,
+        "endChar": 50
+      },
+      "revId": "2cacac1a9659b4b49b79cea0596f68cfce7be61c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02c6531_88e54322",
+        "filename": "analysis/internal/changepoints/analyze_changepoints_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-03-28T00:12:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d921682_0e7cd6ce",
       "range": {
         "startLine": 194,
         "startChar": 37,
