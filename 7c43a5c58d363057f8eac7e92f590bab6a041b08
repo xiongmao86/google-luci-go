@@ -16,6 +16,23 @@
       "message": "Demo at https://aredulla-dot-luci-analysis-dev.appspot.com/",
       "revId": "7c43a5c58d363057f8eac7e92f590bab6a041b08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2caf605f_84d4c61a",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-28T04:59:25Z",
+      "side": 1,
+      "message": "High-level comment:\nThis RPC seems to share a lot with QueryClusterSummaries.\n\nDid we consider augmenting the existing Query method with a partial response capability along the lines of google.aip.dev/157 instead of adding a new RPC?\n\nThis would allow re-use of the messages (and possibly most of the implementation), the main thing would be we would have a Basic view (without the day-by-day breakdown) and a Full view (with the day-by-day breakdown).\n\nIn the long-run this might help with maintainability as we don\u0027t have to maintain two copies of the code.",
+      "revId": "7c43a5c58d363057f8eac7e92f590bab6a041b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
