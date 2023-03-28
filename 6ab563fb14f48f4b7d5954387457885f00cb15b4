@@ -16,6 +16,24 @@
       "message": "nit: Move to a handle function.",
       "revId": "6ab563fb14f48f4b7d5954387457885f00cb15b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee3ce484_90a308ca",
+        "filename": "milo/ui/src/components/property_viewer.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-28T03:08:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0d7b448_e6bab43f",
+      "revId": "6ab563fb14f48f4b7d5954387457885f00cb15b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
