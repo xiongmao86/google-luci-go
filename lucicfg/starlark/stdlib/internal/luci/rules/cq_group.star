@@ -36,7 +36,8 @@ def _cq_group(
         verifiers = None,
         additional_modes = None,
         user_limits = None,
-        user_limit_default = None):
+        user_limit_default = None,
+        post_actions = None):
     """Defines a set of refs to watch and a set of verifier to run.
 
     The CQ will run given verifiers whenever there's a pending approved CL for
@@ -111,6 +112,9 @@ def _cq_group(
         `user_limits` are applicable and `user_limit_default` is not specified,
         the user is granted unlimited runs and tryjobs. `user_limit_default`
         must not specify users and groups.
+      post_actions: a list of cq.post_action(...) or None.
+        Use utility functions that construct and return cq.post_action(...)
+        to create each item. e.g., cq.gerrit_label_votes(...)
     """
     key = keys.cq_group(validate.string("name", name))
 
@@ -152,6 +156,10 @@ def _cq_group(
         if user_limit_default.principals:
             fail("user_limit_default: must not specify user or group")
 
+    validate.list("post_actions", post_actions, required = False)
+    for i, pa in enumerate(post_actions or []):
+        cqimpl.validate_post_action("post_actions[%d]" % i, pa, required = True)
+
     # TODO(vadimsh): Convert `acls` to luci.binding(...). Need to figure out
     # what realm to use for them. This probably depends on a design of
     # Realms + CQ which doesn't exist yet.
@@ -180,6 +188,7 @@ def _cq_group(
         "additional_modes": additional_modes,
         "user_limits": user_limits,
         "user_limit_default": user_limit_default,
+        "post_actions": post_actions,
     })
     graph.add_edge(keys.project(), key)
 
