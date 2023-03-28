@@ -119,6 +119,31 @@ luci.cq_group(
     user_limit_default = cq.user_limit(
         name = "default_user_quota",
     ),
+    post_actions = [
+        cq.gerrit_label_votes(
+            name = "dry-run_verification_label",
+            statuses = [cq.STATUS_SUCCEEDED],
+            modes = [cq.MODE_DRY_RUN],
+            labels = {
+                "CQ-Verified": 1,
+            },
+        ),
+        cq.gerrit_label_votes(
+            name = "any-run-failures-and-cancellations",
+            statuses = [cq.STATUS_FAILED, cq.STATUS_CANCELLED],
+            modes = [
+                cq.MODE_NEW_PATCHSET_RUN,
+                cq.MODE_DRY_RUN,
+                cq.MODE_FULL_RUN,
+                cq.MODE_QUICK_DRY_RUN,
+                cq.MODE_ANALYZER_RUN,
+            ],
+            labels = {
+                "Code-Review": -1,
+                "CQ-Verified": 0,
+            },
+        ),
+    ],
 )
 
 # The gitiles poller: a source of commits that trigger CI builders.

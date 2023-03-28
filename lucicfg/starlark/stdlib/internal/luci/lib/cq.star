@@ -14,7 +14,7 @@
 
 """CQ related supporting structs and functions."""
 
-load("@stdlib//internal/luci/proto.star", "cq_pb")
+load("@stdlib//internal/luci/proto.star", "cq_pb", "cv_v1pb")
 load("@stdlib//internal/validate.star", "validate")
 
 # A struct returned by cq.refset(...).
@@ -48,6 +48,14 @@ _run_limits_ctor = __native__.genstruct("cq.run_limits")
 
 # A struct returned by cq.tryjob_limits(...).
 _tryjob_limits_ctor = __native__.genstruct("cq.tryjob_limits")
+
+# A struct returned by cq.post_action(...).
+_post_action_ctor = __native__.genstruct("cq.post_action")
+
+# A struct returned by cq.triggering_condition(...).
+_post_action_triggering_condition_ctor = __native__.genstruct(
+    "cq.post_acttion_triggering_condition",
+)
 
 def _refset(repo = None, *, refs = None, refs_exclude = None):
     """Defines a repository and a subset of its refs.
@@ -357,6 +365,144 @@ def _tryjob_limits(max_active = None):
         ),
     )
 
+def _gerrit_label_votes(name = None, labels = None, modes = None, statuses = None):
+    """Constructs a cq.post_action(...) for Gerrit label votes.
+
+    Args:
+        name: the name of the post action. Find cq.post_action(...) for details.
+          Required.
+        labels: a dict with a list of {string: int} where key is the label and
+          the value is a number to set the label with. Required.
+        modes: a list Run modes. All must be one of the terminal cq.MODE_*.
+            Required.
+        statuses: a list of cq.STATUS_*. Required
+    """
+    if not modes:
+        fail("missing required param `modes`")
+    if not statuses:
+        fail("missing required param `statuses`")
+
+    validate.str_dict("labels", labels, required = True)
+    for k, v in labels.items():
+        validate.int("labels[%s]" % k, v, required = True)
+
+    return _post_action(
+        name = name,
+        conditions = [
+            _post_action_triggering_condition(
+                mode = m,
+                statuses = statuses,
+            )
+            for m in modes
+        ],
+        vote_gerrit_labels = labels,
+    )
+
+def _post_action(name = None, conditions = None, vote_gerrit_labels = None):
+    """Constructs a cq.post_action(...).
+
+    Prefer to use utility functions that construct and return
+    cq.post_action(...), instead of this function.
+    e.g., cq.gerrit_label_votes(...).
+
+    Args:
+      name: the name of the post action.
+        Must be unqiue in scope where is is given. e.g., cg_group.
+        Must match regex '^[0-9A-Za-z][0-9A-Za-z\\.\\-@_+]{0,511}$'.
+        Required.
+      conditions: a list of cq.post_action_condition(...), of which
+        at least one condition has to be met for the action to be executed.
+        Required.
+      vote_gerrit_labels: a dict of labels to vote with values.
+    """
+    name = validate.string(
+        "name",
+        name,
+        required = True,
+        regexp = "^[0-9A-Za-z][0-9A-Za-z.\\-@_+]{0,511}$",
+    )
+    _validate_post_action_triggering_conditions(
+        "conditions",
+        conditions,
+        required = True,
+    )
+    return _post_action_ctor(
+        name = name,
+        conditions = conditions,
+        vote_gerrit_labels = vote_gerrit_labels,
+    )
+
+def _validate_post_action(attr, val, *, default = None, required = False):
+    """Validates that `val` was constructed via cq._post_action(...)."""
+    return validate.struct(
+        attr,
+        val,
+        _post_action_ctor,
+        default = default,
+        required = required,
+    )
+
+def _post_action_triggering_condition(mode = None, statuses = None):
+    """Constructs cq.post_action_triggering_condition(...).
+
+    The condition is met if a Run in the mode terminates with one of
+      the statuses.
+
+    Args:
+        mode: a Run mode. Must be one of the terminal cq.MODE_*. Required.
+        statuses: a list of cq.STATUS_*. Required
+    """
+    supported_modes = [
+        cq.MODE_DRY_RUN,
+        cq.MODE_QUICK_DRY_RUN,
+        cq.MODE_FULL_RUN,
+        cq.MODE_ANALYZER_RUN,
+        cq.MODE_NEW_PATCHSET_RUN,
+    ]
+    if mode == None:
+        fail("missing required param `mode`")
+    if mode not in supported_modes:
+        fail("unknown mode %r" % mode)
+
+    validate.list("statuses", statuses, required = True)
+    terminal = [cq.STATUS_CANCELLED, cq.STATUS_FAILED, cq.STATUS_SUCCEEDED]
+    non_terminal = [
+        cq.STATUS_PENDING,
+        cq.STATUS_RUNNING,
+        cq.STATUS_SUBMITTING,
+        cq.STATUS_WAITING_FOR_SUBMISSION,
+    ]
+    for i, st in enumerate(statuses):
+        if st in non_terminal:
+            fail("statues[%d]: non-terminal status %r is not allowed" % (i, st))
+        if st not in terminal:
+            fail("statuses[%d]: unknown status %r" % (i, st))
+    return _post_action_triggering_condition_ctor(
+        mode = mode,
+        statuses = statuses,
+    )
+
+def _validate_post_action_triggering_conditions(attr, val, *, required = False):
+    """Validates that `val` is a list of cq._triggering_condition(...)."""
+    conds = validate.list(attr, val, required = required)
+    for i, cond in enumerate(conds):
+        conds[i] = cqimpl.validate_post_action_triggering_condition(
+            "%s[%d]" % (attr, i),
+            cond,
+            required = True,
+        )
+    return conds
+
+def _validate_post_action_triggering_condition(attr, val, *, default = None, required = False):
+    """Validates that `val` was constructed vai cq.triggering_condition(...)."""
+    return validate.struct(
+        attr,
+        val,
+        _post_action_triggering_condition_ctor,
+        default = default,
+        required = required,
+    )
+
 # CQ module exposes structs and enums useful when defining luci.cq_group(...)
 # entities.
 #
@@ -405,11 +551,16 @@ def _tryjob_limits(max_active = None):
 #   * **cq.MODE_ANALYZER_RUN**: Run code analyzers on patchset upload.
 #     As of April 2021, all such runs are launched by Tricium. Eventually,
 #     Change Verifier(CV) will launch and manage all analyzer runs.
+#
+# `cq.STATUS_*` constants define possible values for cq run statuses.
 cq = struct(
     refset = _refset,
     retry_config = _retry_config,
     run_mode = _run_mode,
     location_filter = _location_filter,
+    post_action = _post_action,
+    post_action_triggering_condition = _post_action_triggering_condition,
+    gerrit_label_votes = _gerrit_label_votes,
     user_limit = _user_limit,
     run_limits = _run_limits,
     tryjob_limits = _tryjob_limits,
@@ -439,6 +590,15 @@ cq = struct(
     MODE_FULL_RUN = "FULL_RUN",
     MODE_ANALYZER_RUN = "ANALYZER_RUN",
     MODE_NEW_PATCHSET_RUN = "NEW_PATCHSET_RUN",
+    # non-terminal statuses
+    STATUS_PENDING = cv_v1pb.Run.PENDING,
+    STATUS_RUNNING = cv_v1pb.Run.RUNNING,
+    STATUS_SUBMITTING = cv_v1pb.Run.SUBMITTING,
+    STATUS_WAITING_FOR_SUBMISSION = cv_v1pb.Run.WAITING_FOR_SUBMISSION,
+    # terminal statuses
+    STATUS_CANCELLED = cv_v1pb.Run.CANCELLED,
+    STATUS_FAILED = cv_v1pb.Run.FAILED,
+    STATUS_SUCCEEDED = cv_v1pb.Run.SUCCEEDED,
 )
 
 cqimpl = struct(
@@ -447,4 +607,8 @@ cqimpl = struct(
     validate_run_mode = _validate_run_mode,
     validate_location_filter = _validate_location_filter,
     validate_user_limit = _validate_user_limit,
+    validate_post_action = _validate_post_action,
+    validate_post_action_triggering_condition = (
+        _validate_post_action_triggering_condition
+    ),
 )
