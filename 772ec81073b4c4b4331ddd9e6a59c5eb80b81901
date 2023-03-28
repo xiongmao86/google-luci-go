@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8262cd79_6438a548",
+        "filename": "analysis/internal/changepoints/proto/output_buffer.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-28T03:30:03Z",
+      "side": 1,
+      "message": "optional: I thought about this, this field is not actually required in this proto, as it is implicit from the field the Segment appears in.",
+      "revId": "772ec81073b4c4b4331ddd9e6a59c5eb80b81901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

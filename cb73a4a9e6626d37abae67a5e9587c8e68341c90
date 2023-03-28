@@ -191,6 +191,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13919496_8cba92b8",
+        "filename": "analysis/internal/changepoints/proto/output_buffer.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-28T03:30:03Z",
+      "side": 1,
+      "message": "Ah, I overlooked the fact the Segments proto for the BigQuery export is actually a different message to this one, so ignore the point about \"In BQ Contexts\" in my comment above.\n\nIn the design, to populate the Segments exported to BigQuery, we combine data from the output buffer (i.e. evicted verdicts) and input buffer (i.e. non-evicted verdicts). This avoids having duplication in the stored representation, and also avoids having to update FinalizingSegments/FinalizedSegments except when an eviction occurs. https://screenshot.googleplex.com/BXE3iJUZHMLsZG7.png explains how this can be done.\n\nDoes this make sense?\n\nTo summarise my thoughts:\n- Adding this field is unnecessarily complicates the design (it duplicates information we already have in the input buffer, unnecessarily increasing the statefulness of the design).\n- It means we can no longer periodically update the FinalizingSegment\n- If we need an in-memory representation of the segment, we can use this proto (if we are very clear commenting the variable that it it contains aggregated data not the evicted/finalized data only), or define a new struct.",
+      "parentUuid": "0eedc704_d680bdae",
+      "range": {
+        "startLine": 66,
+        "startChar": 28,
+        "endLine": 66,
+        "endChar": 75
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e242bb0_be86fe86",
         "filename": "analysis/internal/changepoints/proto/output_buffer.proto",
         "patchSetId": 6
@@ -330,6 +354,30 @@
       "side": 1,
       "message": "My plan with the SegmentWrapper was that after the `BreakToSegments` function, the results returned would be the final state of the segment (i.e. after all state updating and updating occur). After that, we will have the actual eviction process based on the states:\n\n- If the SegmentWrapper is FINALIZED, it will be evicted, and add to the list of finalized segments of the output buffer.\n- If the SegmentWrapper is FINALIZING, it will replace the finalizing segment of the output buffer, and the finalized part will be evicted from the input buffer.\n- If the SegmentWrapper is ACTIVE, it will be kept in the input buffer.\n\nAfter this step, the segments should be ready to be inserted into spanner/ bq.\n\nI will continue on this after I come back.",
       "parentUuid": "ef550e09_08daa87d",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f50e32da_4fc03594",
+        "filename": "analysis/internal/changepoints/segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-28T03:30:03Z",
+      "side": 1,
+      "message": "If I understand correctly, this was trying to compute the final state of segments that were previously active of finalizing after eviction has completed?\n\nI think the code would be a lot more readable if it could be refactored into two self-contained abstractions (mappings):\n- An abstraction from InputBuffer to Segments. For example, each segment would have the start/end position, confidence intervals and counts. As this abstraction is operating at the InputBuffer level, so there is no notion of segment state. For a set of InputBuffer segments, there would be a method perform eviction which would return the evicted segments and/or segment part and update the input buffer segments accordingly. \n(Note: all manipulation of the input buffer array, including indexing, aggregation of verdicts, and eligibility for eviction is hidden behind this abstraction.)\n- An abstraction from (InputBufferSegments, the FinalizingSegment and FinalizedSegments) to logical segments. At this level we are managing the input and output buffers, so the concept of segment state is introduced. We also handle the merging of the last input buffer segment with the finalizing segment. This abstraction would offer a method to trigger eviction, which would use eviction method on the InputBufferSegments abstraction above and apply the changes to the finalizing and finalized segments this abstraction is managing. A property of this abstraction would be that running eviction does not change the logical segments.\n\nAnyway, just recording my thoughts here as you\u0027re about to head off for a bit and this is going to drop out of my brain -- we can chat more when you get back.",
+      "parentUuid": "8ca1d097_0f070c05",
       "range": {
         "startLine": 54,
         "startChar": 5,
