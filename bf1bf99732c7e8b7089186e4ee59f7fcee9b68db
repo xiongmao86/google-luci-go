@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ac638bb_c94b8ee0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-29T19:03:08Z",
+      "side": 1,
+      "message": "`lib/cq.star` can\u0027t check those, but `lib/cq_group.star` can. Moved The TODOs.",
+      "parentUuid": "9c1a452b_887210f3",
+      "range": {
+        "startLine": 1126,
+        "startChar": 0,
+        "endLine": 1128,
+        "endChar": 27
+      },
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05bd7845_8a861c0e",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-03-29T17:51:27Z",
       "side": 1,
       "message": "post_action_triggering_condition",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b45bab1_407e7732",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-29T19:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05bd7845_8a861c0e",
       "range": {
         "startLine": 55,
         "startChar": 26,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01f681af_9e04e8dc",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-29T19:03:08Z",
+      "side": 1,
+      "message": "\u003e\u003e I think this method should take post_action_triggering_conditions directly instead.\n\nThat\u0027s actually a good idea. 👍 done",
+      "parentUuid": "e47cb813_83605278",
+      "range": {
+        "startLine": 394,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 26
+      },
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77d81fee_12e79d12",
@@ -83,6 +155,24 @@
       "writtenOn": "2023-03-29T17:51:27Z",
       "side": 1,
       "message": "Then maybe we should just keep it as a private method. WDYT?",
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5064b5d8_e010086b",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-29T19:03:08Z",
+      "side": 1,
+      "message": "The primary reason why I made this public is to expose the doc strings of this function.\n\nFor example, gerrit_label_votes() didn\u0027t have to repeat the description of arg:name and arg:conditions, as they are common to all post_actions. If _post_action() is not public, cq.post_action(...) won\u0027t be available, and action factory functions would have to repeat it.\n\nThat said, I\u0027m still on the fence. WDYT?",
+      "parentUuid": "77d81fee_12e79d12",
       "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a60107fb_15fcde3e",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-29T19:03:08Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "10ac3372_b4424375",
+      "range": {
+        "startLine": 461,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 29
+      },
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9edeaf37_ffb26911",
@@ -127,6 +241,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ddafb3c_d3a4f693",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-29T19:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9edeaf37_ffb26911",
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "552ab62f_9efbb965",
@@ -140,6 +272,30 @@
       "writtenOn": "2023-03-29T17:51:27Z",
       "side": 1,
       "message": "Let\u0027s not expose these non-terminal status for now. I don\u0027t think we have use case today and I\u0027m also very hesitate to expose \"STATUS_SUBMITTING\" and \"STATUS_WAITING_FOR_SUBMISSION\" unless there is a compelling reason to.",
+      "range": {
+        "startLine": 595,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 71
+      },
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d32d495_92087f9b",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-29T19:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "552ab62f_9efbb965",
       "range": {
         "startLine": 595,
         "startChar": 0,
@@ -173,6 +329,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c80dd949_b82de5ba",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-29T19:03:08Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "a14f6ce0_490dd202",
+      "range": {
+        "startLine": 613,
+        "startChar": 0,
+        "endLine": 615,
+        "endChar": 6
+      },
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbc570f6_08035699",
@@ -186,6 +366,24 @@
       "writtenOn": "2023-03-29T17:51:27Z",
       "side": 1,
       "message": "nit: I\u0027d say 1.39.2 as this is not a backwards in-compatible change.\n\nSee: https://chromium.googlesource.com/infra/luci/luci-go/+/cc75e2a1c3ee8fc412dba5588ae318448618a481/lucicfg#updating-lucicfg-version",
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d86036_a1c19091",
+        "filename": "lucicfg/version.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-29T19:03:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbc570f6_08035699",
       "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
