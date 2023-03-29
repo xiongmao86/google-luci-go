@@ -16,6 +16,23 @@
       "message": "Friendly ping!",
       "revId": "14773072d5af4379fc8616c3d9b5ab0f2d54dc7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2b8e2c9_13298341",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-29T18:03:04Z",
+      "side": 1,
+      "message": "Can you describe how cursors work?",
+      "revId": "14773072d5af4379fc8616c3d9b5ab0f2d54dc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
