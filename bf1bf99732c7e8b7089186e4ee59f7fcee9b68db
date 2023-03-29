@@ -221,6 +221,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e253b28_5babd823",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-29T19:24:02Z",
+      "side": 1,
+      "message": "Acked. I\u0027m convinced. However, `rules:cq_group(...)` still makes me hesitated.\n\n```\ndef _cq_group(...):\n    \"\"\"\n      post_actions: a list of cq.post_action(...) or None.\n        Use utility functions that construct and return cq.post_action(...)\n        to create each item. e.g., cq.gerrit_label_votes(...)\n    \"\"\"\n    ...\n    validate.list(\"post_actions\", post_actions, required \u003d False)\n    for i, pa in enumerate(post_actions or []):\n        ...\n        cqimpl.validate_post_action(\"post_actions[%d]\" % i, pa, required \u003d True)\n\n```\n\n1) Without cq.post_action(...), cq_group cannot give a link to cq.post_action(...)\nin the argument description.\n2) validate_post_action is public, because cq_group() needs to use it. So, how should validate_post_action() refer cq.post_action(...)?\n\nThey can just refer post_actions as plain text w/o a link, but...it would still be\nnice to have them linked to the docstring of cq.post_action(...).",
+      "parentUuid": "6107e935_b0d77ce0",
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10ac3372_b4424375",
         "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
         "patchSetId": 5
