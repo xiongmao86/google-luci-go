@@ -83,6 +83,8 @@ func (s *recorderServer) UpdateInvocation(ctx context.Context, in *pb.UpdateInvo
 
 	invID := invocations.MustParseName(in.Invocation.Name)
 
+	pbutil.NormalizeInvocation(in.Invocation)
+
 	var ret *pb.Invocation
 	err := mutateInvocation(ctx, invID, func(ctx context.Context) error {
 		var err error
