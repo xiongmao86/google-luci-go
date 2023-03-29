@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d088b168_6ba0f3dd",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 12
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-29T19:35:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "484d3718_32aa9485",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 63,
+        "endChar": 68
+      },
+      "revId": "0f812614155f62a749cd71e9403872c968a74603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a7851d0_a8051985",
@@ -106,6 +130,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee6deb4_65e9828e",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 12
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-29T19:35:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71d1cc36_2499988e",
+      "range": {
+        "startLine": 177,
+        "startChar": 11,
+        "endLine": 177,
+        "endChar": 17
+      },
+      "revId": "0f812614155f62a749cd71e9403872c968a74603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7206904d_d2b0ddd5",
@@ -129,6 +177,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a79f9863_e6b4e9d3",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 12
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-29T19:35:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7206904d_d2b0ddd5",
+      "range": {
+        "startLine": 221,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 28
+      },
+      "revId": "0f812614155f62a749cd71e9403872c968a74603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d316e21c_40ab60ef",
@@ -142,6 +214,30 @@
       "writtenOn": "2023-02-27T21:02:57Z",
       "side": 1,
       "message": "unless the op is RELATIVE_TO_ZREO?",
+      "range": {
+        "startLine": 120,
+        "startChar": 68,
+        "endLine": 120,
+        "endChar": 74
+      },
+      "revId": "0f812614155f62a749cd71e9403872c968a74603",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19fb8dd7_45d5f4d6",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-29T19:35:16Z",
+      "side": 1,
+      "message": "Even in that case; there are two parts to the account update:\n  1) computing the new value (RELATIVE_TO_ZERO would be OK without a policy)\n  2) applying the value (needs policy.limit or IGNORE_POLICY_BOUNDS)\n\nThough it now occurs to me that it should be possible to bring a negative close up to 0 without a policy... I think this is rare enough that I would like to keep the current state (need policy or this flag in order to apply a value to an account).",
+      "parentUuid": "d316e21c_40ab60ef",
       "range": {
         "startLine": 120,
         "startChar": 68,
