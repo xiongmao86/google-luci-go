@@ -16,6 +16,24 @@
       "message": "Was this just missing?",
       "revId": "2baaa91ee15c8a5d343646436eb2abd1a224de43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4ace7aa_1bece08f",
+        "filename": "resultdb/internal/services/recorder/create_invocation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-29T03:11:23Z",
+      "side": 1,
+      "message": "CreateInvocation did not support saving properties, so it was not validating them either. This CL adds the save support + validation.",
+      "parentUuid": "97e25fba_ace13b7b",
+      "revId": "2baaa91ee15c8a5d343646436eb2abd1a224de43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
