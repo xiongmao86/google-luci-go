@@ -239,6 +239,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4dd4fa84_57af873f",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-29T20:29:34Z",
+      "side": 1,
+      "message": "\u003e Without cq.post_action(...), cq_group cannot give a link to cq.post_action(...)\nin the argument description.\n\nThen maybe we don\u0027t need to mention `cq.post_action` here at all. WDYT of` a list of Post Action or None.\\nPlease refer to `cq.post_action_*` for all available post actions.` and add more documentation after L537 in `lib/cq.star` to enumerate all supported post action\n\n\u003e validate_post_action is public, because cq_group() needs to use it. So, how should validate_post_action() refer cq.post_action(...)?\n\nvalidate_post_action is public for this module but it won\u0027t show up in the [public lucicfg interface](https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg/doc/README.md#cq-doc). So I\u0027m not worried about that too much.\n\nBTW, you may need to regenerate the README doc by [running `go generate`](https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/lucicfg#making-changes-to-the-starlark-portion-of-the-code)",
+      "parentUuid": "9e253b28_5babd823",
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10ac3372_b4424375",
         "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
         "patchSetId": 5
