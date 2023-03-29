@@ -203,6 +203,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6107e935_b0d77ce0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-29T19:10:57Z",
+      "side": 1,
+      "message": "I would say if it\u0027s just for not repeating documentation, I\u0027m leaning more towards just copy-pasting documentation and make _post_action private. Because the cost is small (there\u0027s not a lot to copy-paste) and we will gain a much nicely encapsulated API.",
+      "parentUuid": "5064b5d8_e010086b",
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10ac3372_b4424375",
         "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
         "patchSetId": 5
