@@ -25,6 +25,7 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	lucierr "go.chromium.org/luci/common/errors"
 	realmsconf "go.chromium.org/luci/common/proto/realms"
+	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/auth/service/protocol"
 
 	"google.golang.org/protobuf/proto"
@@ -372,4 +373,92 @@ func (re *RolesExpander) sortedPermissions() ([]string, []uint32) {
 		mapping[oldIdx] = uint32(newIdx)
 	}
 	return perms, mapping
+}
+
+// RealmsExpander helps traverse the realm inheritance graph.
+type RealmsExpander struct {
+	rolesExpander *RolesExpander
+	condsSet      *ConditionsSet
+	// realms is a mapping from realm name -> *realmsconf.Realm
+	realms map[string]*realmsconf.Realm
+	// data is a mapping from realm name -> *protocol.RealmData.
+	data map[string]*protocol.RealmData
+}
+
+// parents returns the list of immediate parents given a realm.
+func parents(realm *realmsconf.Realm) []string {
+	if realm.GetName() == realms.RootRealm {
+		return nil
+	}
+	res := []string{}
+	res = append(res, realms.RootRealm)
+	for _, name := range realm.Extends {
+		if name != realms.RootRealm {
+			res = append(res, name)
+		}
+	}
+	return res
+}
+
+type principalBindings struct {
+	name        string
+	permissions *IndexSet
+	conditions  []uint32
+}
+
+// perPrincipalBindings returns a slice of principalBindings.
+//
+// Visits all bindings in the realm and its parent realms. Returns a lot
+// of duplicates. It's the caller's jobe to skip them.
+func (rlme *RealmsExpander) perPrincipalBindings(realm string) []*principalBindings {
+	r, ok := rlme.realms[realm]
+	if !ok {
+		return nil
+	}
+	if r.GetName() != realm {
+		return nil
+	}
+	pBindings := []*principalBindings{}
+	for _, b := range r.Bindings {
+		perms := rlme.rolesExpander.role(b.GetRole())
+		conds := rlme.condsSet.indexes(b.GetConditions())
+		for _, principal := range b.GetPrincipals() {
+			pBindings = append(pBindings, &principalBindings{principal, perms, conds})
+		}
+	}
+
+	for _, parent := range parents(r) {
+		pBindings = append(pBindings, rlme.perPrincipalBindings(parent)...)
+	}
+	return pBindings
+}
+
+// realmData returns calculated protocol.RealmData for a given realm.
+func (rlme *RealmsExpander) realmData(name string, extends []*protocol.RealmData) *protocol.RealmData {
+	_, ok := rlme.data[name]
+	if !ok {
+		rlm, dok := rlme.realms[name]
+		if !dok {
+			// do something
+		}
+		for _, p := range parents(rlm) {
+			extends = append(extends, rlme.realmData(p, extends))
+		}
+		rlme.data[name] = deriveRealmData(rlm, extends)
+	}
+	return rlme.data[name]
+}
+
+// deriveRealmData calculates the protocol.RealmData from the realm config and parent data.
+func deriveRealmData(realm *realmsconf.Realm, extends []*protocol.RealmData) *protocol.RealmData {
+	enforceInService := stringset.NewFromSlice(realm.EnforceInService...)
+	for _, d := range extends {
+		enforceInService.AddAll(d.EnforceInService)
+	}
+	if len(enforceInService) == 0 {
+		return nil
+	}
+	return &protocol.RealmData{
+		EnforceInService: enforceInService.ToSortedSlice(),
+	}
 }

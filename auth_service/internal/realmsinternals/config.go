@@ -116,8 +116,8 @@ func GetConfigs(ctx context.Context) ([]*RealmsCfgRev, []*RealmsCfgRev, error) {
 	// Get self config i.e. services/chrome-infra-auth/realms.cfg
 	eg.Go(func() error {
 		return latestMap.getLatestConfig(childCtx, client, self(ctx))
-
 	})
+
 	// Get Project Configs
 	for _, project := range projects {
 		project := project
