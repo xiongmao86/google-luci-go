@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c1a452b_887210f3",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 1128,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-29T17:51:27Z",
+      "side": 1,
+      "message": "Can we check it in `cq.star` rather than in the generation phase instead?",
+      "range": {
+        "startLine": 1126,
+        "startChar": 0,
+        "endLine": 1128,
+        "endChar": 27
+      },
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05bd7845_8a861c0e",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-29T17:51:27Z",
+      "side": 1,
+      "message": "post_action_triggering_condition",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 46
+      },
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e47cb813_83605278",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-29T17:51:27Z",
+      "side": 1,
+      "message": "This doesn\u0027t match the [design decision](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4228418/comment/4d444be9_1ad1e8e9/) to make mode singular. If our interface here takes a list of modes and a list of statuses, then it would be better to make repeated modes. Otherwise, in order to achieve what you suggest in the comment for complex triggering condition, I think this method should take `post_action_triggering_condition`s directly instead.",
+      "range": {
+        "startLine": 394,
+        "startChar": 0,
+        "endLine": 398,
+        "endChar": 26
+      },
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77d81fee_12e79d12",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-29T17:51:27Z",
+      "side": 1,
+      "message": "Then maybe we should just keep it as a private method. WDYT?",
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10ac3372_b4424375",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-29T17:51:27Z",
+      "side": 1,
+      "message": "Please delete. This is not a mode that is currently recognized by LUCI CV. So it is not supported at all.",
+      "range": {
+        "startLine": 461,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 29
+      },
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9edeaf37_ffb26911",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-29T17:51:27Z",
+      "side": 1,
+      "message": "consider prefix it with `post_action_`.",
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "552ab62f_9efbb965",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-29T17:51:27Z",
+      "side": 1,
+      "message": "Let\u0027s not expose these non-terminal status for now. I don\u0027t think we have use case today and I\u0027m also very hesitate to expose \"STATUS_SUBMITTING\" and \"STATUS_WAITING_FOR_SUBMISSION\" unless there is a compelling reason to.",
+      "range": {
+        "startLine": 595,
+        "startChar": 0,
+        "endLine": 599,
+        "endChar": 71
+      },
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14f6ce0_490dd202",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-29T17:51:27Z",
+      "side": 1,
+      "message": "This is never used outside, should we un-export it?",
+      "range": {
+        "startLine": 613,
+        "startChar": 0,
+        "endLine": 615,
+        "endChar": 6
+      },
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc570f6_08035699",
+        "filename": "lucicfg/version.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-29T17:51:27Z",
+      "side": 1,
+      "message": "nit: I\u0027d say 1.39.2 as this is not a backwards in-compatible change.\n\nSee: https://chromium.googlesource.com/infra/luci/luci-go/+/cc75e2a1c3ee8fc412dba5588ae318448618a481/lucicfg#updating-lucicfg-version",
+      "revId": "bf1bf99732c7e8b7089186e4ee59f7fcee9b68db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
