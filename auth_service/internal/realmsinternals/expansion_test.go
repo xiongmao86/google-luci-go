@@ -15,13 +15,109 @@
 package realmsinternals
 
 import (
+	"fmt"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/auth_service/api/configspb"
+	"go.chromium.org/luci/auth_service/internal/permissions"
 	realmsconf "go.chromium.org/luci/common/proto/realms"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/server/auth/service/protocol"
 )
+
+func testPermissionsDB(implicitRootBindings bool) *permissions.PermissionsDB {
+	db, _ := permissions.NewPermissionsDB(&configspb.PermissionsConfig{
+		Role: []*configspb.PermissionsConfig_Role{
+			{
+				Name: "role/dev.a",
+				Permissions: []*protocol.Permission{
+					{
+						Name: "luci.dev.p1",
+					},
+					{
+						Name: "luci.dev.p2",
+					},
+				},
+			},
+			{
+				Name: "role/dev.b",
+				Permissions: []*protocol.Permission{
+					{
+						Name: "luci.dev.p2",
+					},
+					{
+						Name: "luci.dev.p3",
+					},
+				},
+			},
+			{
+				Name: "role/dev.all",
+				Includes: []string{
+					"role/dev.a",
+					"role/dev.b",
+				},
+			},
+			{
+				Name: "role/dev.unused",
+				Permissions: []*protocol.Permission{
+					{
+						Name: "luci.dev.p2",
+					},
+					{
+						Name: "luci.dev.p3",
+					},
+					{
+						Name: "luci.dev.p4",
+					},
+					{
+						Name: "luci.dev.p5",
+					},
+					{
+						Name: "luci.dev.unused",
+					},
+				},
+			},
+			{
+				Name: "role/implicitRoot",
+				Permissions: []*protocol.Permission{
+					{
+						Name: "luci.dev.implicitRoot",
+					},
+				},
+			},
+		},
+		Attribute: []string{"a1", "a2", "root"},
+	}, config.Meta{
+		Revision: "123",
+	})
+	if implicitRootBindings {
+		db.ImplicitRootBindings = func(projectID string) []*realmsconf.Binding {
+			return []*realmsconf.Binding{
+				{
+					Role:       "role/implicitRoot",
+					Principals: []string{fmt.Sprintf("project:%s", projectID)},
+				},
+				{
+					Role:       "role/implicitRoot",
+					Principals: []string{"group:root"},
+					Conditions: []*realmsconf.Condition{
+						{
+							Op: &realmsconf.Condition_Restrict{
+								Restrict: &realmsconf.Condition_AttributeRestriction{
+									Attribute: "root",
+									Values:    []string{"yes"},
+								},
+							},
+						},
+					},
+				},
+			}
+		}
+	}
+	return db
+}
 
 func TestConditionsSet(t *testing.T) {
 	t.Parallel()
@@ -103,5 +199,47 @@ func TestConditionsSet(t *testing.T) {
 		So(cs.indexes([]*realmsconf.Condition{r4}), ShouldResemble, []uint32{1})
 		inds := cs.indexes([]*realmsconf.Condition{r1, r2, r3, r4})
 		So(inds, ShouldResemble, []uint32{0, 1, 2})
+	})
+}
+
+func TestRolesExpander(t *testing.T) {
+	t.Parallel()
+
+	Convey("test custom roles", t, func() {
+		permDB := testPermissionsDB(false)
+		r := &RolesExpander{
+			builtinRoles: permDB.Roles,
+			customRoles: map[string]*realmsconf.CustomRole{
+				"customRole/custom1": {
+					Name:        "customRole/custom1",
+					Extends:     []string{"role/dev.a", "customRole/custom2", "customRole/custom3"},
+					Permissions: []string{"luci.dev.p1", "luci.dev.p4"},
+				},
+				"customRole/custom2": {
+					Name:        "customRole/custom2",
+					Extends:     []string{"customRole/custom3"},
+					Permissions: []string{"luci.dev.p4"},
+				},
+				"customRole/custom3": {
+					Name:        "customRole/custom3",
+					Extends:     []string{"role/dev.b"},
+					Permissions: []string{"luci.dev.p5"},
+				},
+			},
+			permissions: map[string]uint32{},
+			roles:       map[string]*IndexSet{},
+		}
+
+		actual, err := r.role("customRole/custom1")
+		So(err, ShouldBeNil)
+		So(actual, ShouldResemble, IndexSetFromSlice([]uint32{0, 1, 2, 3, 4}))
+
+		actual, err = r.role("customRole/custom2")
+		So(err, ShouldBeNil)
+		So(actual, ShouldResemble, IndexSetFromSlice([]uint32{1, 2, 3, 4}))
+
+		actual, err = r.role("customRole/custom3")
+		So(err, ShouldBeNil)
+		So(actual, ShouldResemble, IndexSetFromSlice([]uint32{2, 3, 4}))
 	})
 }

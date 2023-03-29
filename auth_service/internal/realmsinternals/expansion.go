@@ -17,9 +17,13 @@ package realmsinternals
 import (
 	"errors"
 	"sort"
+	"strings"
 
+	"go.chromium.org/luci/auth_service/internal/configs/validation"
+	"go.chromium.org/luci/auth_service/internal/permissions"
 	"go.chromium.org/luci/common/data/sortby"
 	"go.chromium.org/luci/common/data/stringset"
+	lucierr "go.chromium.org/luci/common/errors"
 	realmsconf "go.chromium.org/luci/common/proto/realms"
 	"go.chromium.org/luci/server/auth/service/protocol"
 
@@ -30,6 +34,12 @@ var (
 	// ErrFinalized is used when the ConditionsSet has already been finalized
 	// and further modifications are attempted.
 	ErrFinalized = errors.New("conditions set has already been finalized")
+
+	// ErrRoleNotFound is used when a role requested is not found in the internal permissionsDB.
+	ErrRoleNotFound = errors.New("role does not exist in internal representation")
+
+	// ErrImpossibleRole is used when there is an attempt to expand a role that is not allowed.
+	ErrImpossibleRole = errors.New("role is impossible, does not include one of the approved prefixes")
 )
 
 //	ConditionsSet normalizes and dedups conditions, maps them to integers.
@@ -249,4 +259,86 @@ func (is *IndexSet) ToSortedSlice() []uint32 {
 		return res[i] < res[j]
 	})
 	return res
+}
+
+// RolesExpander keeps track of permissions and role -> [permission] expansions.
+//
+// Permissions are represented internally as integers to speed up set operations.
+//
+// Should be used only with validated realmsconf.RealmsCfg.
+type RolesExpander struct {
+	builtinRoles map[string]*permissions.Role
+	customRoles  map[string]*realmsconf.CustomRole
+	permissions  map[string]uint32
+	roles        map[string]*IndexSet
+}
+
+// permIndex returns an internal index that represents the given permission string.
+func (re *RolesExpander) permIndex(name string) uint32 {
+	idx, ok := re.permissions[name]
+	if !ok {
+		idx = uint32(len(re.permissions))
+		re.permissions[name] = idx
+	}
+	return idx
+}
+
+// permIndexes returns internal indexes representing the given permission strings.
+func (re *RolesExpander) permIndexes(names ...string) []uint32 {
+	res := make([]uint32, len(names))
+	for idx, name := range names {
+		res[idx] = re.permIndex(name)
+	}
+	return res
+}
+
+// role returns an IndexSet of permissions for a given role.
+func (re *RolesExpander) role(roleName string) (*IndexSet, error) {
+	if perms, ok := re.roles[roleName]; ok {
+		return perms, nil
+	}
+
+	var perms *IndexSet
+	if strings.HasPrefix(roleName, validation.PrefixBuiltinRole) {
+		role, ok := re.builtinRoles[roleName]
+		if !ok {
+			return nil, lucierr.Annotate(ErrRoleNotFound, "builtinRole: %s", roleName).Err()
+		}
+		perms = IndexSetFromSlice(re.permIndexes(role.Permissions...))
+	} else if strings.HasPrefix(roleName, validation.PrefixCustomRole) {
+		customRole, ok := re.customRoles[roleName]
+		if !ok {
+			return nil, lucierr.Annotate(ErrRoleNotFound, "customRole: %s", roleName).Err()
+		}
+		perms = IndexSetFromSlice(re.permIndexes(customRole.GetPermissions()...))
+		for _, parent := range customRole.Extends {
+			parentRole, err := re.role(parent)
+			if err != nil {
+				return nil, err
+			}
+			perms.Update(parentRole)
+		}
+	} else {
+		return nil, ErrImpossibleRole
+	}
+
+	re.roles[roleName] = perms
+	return perms, nil
+}
+
+// sortedPermissions returns a sorted slice of permissions and map
+// mapping old -> new indexes.
+func (re *RolesExpander) sortedPermissions() ([]string, map[uint32]uint32) {
+	perms := make([]string, 0, len(re.permissions))
+	for k := range re.permissions {
+		perms = append(perms, k)
+	}
+	sort.Strings(perms)
+
+	mapping := make(map[uint32]uint32, len(re.permissions))
+	for newIdx, perm := range perms {
+		oldIdx := re.permissions[perm]
+		mapping[oldIdx] = uint32(newIdx)
+	}
+	return perms, mapping
 }
