@@ -89,8 +89,11 @@ func testPermissionsDB(implicitRootBindings bool) *permissions.PermissionsDB {
 			},
 		},
 		Attribute: []string{"a1", "a2", "root"},
+<<<<<<< HEAD
 	}, config.Meta{
 		Revision: "123",
+=======
+>>>>>>> e6b77e357 ([auth-service]: Realms expander.)
 	})
 	if implicitRootBindings {
 		db.ImplicitRootBindings = func(projectID string) []*realmsconf.Binding {
