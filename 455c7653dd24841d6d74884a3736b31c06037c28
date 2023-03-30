@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba68e8bd_e6372de2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-03-30T17:22:36Z",
+      "side": 1,
+      "message": "🎉🎊🥳\nI\u0027m triggering CQ+2. If Vadim has further review comments, let\u0027s resolve them in a separate CL.",
+      "revId": "455c7653dd24841d6d74884a3736b31c06037c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
