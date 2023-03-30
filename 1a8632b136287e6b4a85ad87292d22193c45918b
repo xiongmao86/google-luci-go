@@ -16,6 +16,57 @@
       "message": "Demo at http://aredulla-dot-luci-analysis-dev.appspot.com/\n\nThere is also now a placeholder the same size as the sparkline so the table doesn\u0027t expand once the plots are available.\n\nThe data shown will be fully consistent with itself, but the table may \"jump around\" if the clusters returned are different (very unlikely with the requests being sent with near-identical time ranges).",
       "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7a40178_13dd81fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-30T04:22:37Z",
+      "side": 1,
+      "message": "Backend looks good to me.\nI\u0027ll leave the frontend to be reviewed by Mostafa.",
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4de354c9_1d6d4c35",
+        "filename": "analysis/internal/analysis/cluster_summaries.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-30T04:22:37Z",
+      "side": 1,
+      "message": "nit: Maybe move these two down, closer to where they are used",
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceee2c7b_f69728bc",
+        "filename": "analysis/internal/analysis/cluster_summaries.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-03-30T04:22:37Z",
+      "side": 1,
+      "message": "I noticed the time to render the charts on the UI takes 1-2 seconds. Should we cut down the number of rows we return to say 200 to help improve this?\n\nMostafa may also be able to advise on other ways we can cut down render time.",
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
