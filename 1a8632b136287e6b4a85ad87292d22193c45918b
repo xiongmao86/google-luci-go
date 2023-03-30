@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6fcbff_00437b94",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-30T03:44:04Z",
+      "side": 1,
+      "message": "Demo at http://aredulla-dot-luci-analysis-dev.appspot.com/\n\nThere is also now a placeholder the same size as the sparkline so the table doesn\u0027t expand once the plots are available.\n\nThe data shown will be fully consistent with itself, but the table may \"jump around\" if the clusters returned are different (very unlikely with the requests being sent with near-identical time ranges).",
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
