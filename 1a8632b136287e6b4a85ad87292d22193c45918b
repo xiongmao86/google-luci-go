@@ -37,6 +37,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0254342c_723f7a25",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-03-30T20:10:16Z",
+      "side": 1,
+      "message": "A grey box is probably a more normal placeholder for this than text.\n\nsearch for \u0027skeleton screen\u0027 if you want more detail.",
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb7fadc_ccdd6000",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-03-30T20:10:16Z",
+      "side": 1,
+      "message": "optional super nit: Math.max(...parsedValues) || 1",
+      "range": {
+        "startLine": 69,
+        "startChar": 15,
+        "endLine": 69,
+        "endChar": 85
+      },
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "669d033a_f9089e09",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-03-30T20:10:16Z",
+      "side": 1,
+      "message": "Why create groups for these?  Why not just put the rects?",
+      "range": {
+        "startLine": 90,
+        "startChar": 13,
+        "endLine": 90,
+        "endChar": 24
+      },
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4de354c9_1d6d4c35",
         "filename": "analysis/internal/analysis/cluster_summaries.go",
         "patchSetId": 4
