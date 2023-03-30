@@ -51,6 +51,24 @@
       "parentUuid": "2caf605f_84d4c61a",
       "revId": "7c43a5c58d363057f8eac7e92f590bab6a041b08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ee9409a_d0aa2397",
+        "filename": "analysis/proto/v1/clusters.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-30T03:45:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "460200dd_413e6c67",
+      "revId": "7c43a5c58d363057f8eac7e92f590bab6a041b08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
