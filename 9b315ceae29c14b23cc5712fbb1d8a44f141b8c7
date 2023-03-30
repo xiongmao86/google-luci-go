@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b20ec0_6e38a67f",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-30T15:24:55Z",
+      "side": 1,
+      "message": "post_action_triggering_condition",
+      "range": {
+        "startLine": 380,
+        "startChar": 31,
+        "endLine": 380,
+        "endChar": 52
+      },
+      "revId": "9b315ceae29c14b23cc5712fbb1d8a44f141b8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd56bc66_4c4292ab",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-30T15:24:55Z",
+      "side": 1,
+      "message": "post_action_triggering_condition",
+      "range": {
+        "startLine": 404,
+        "startChar": 31,
+        "endLine": 404,
+        "endChar": 52
+      },
+      "revId": "9b315ceae29c14b23cc5712fbb1d8a44f141b8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1934ae1_9875822d",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 450,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-30T15:24:55Z",
+      "side": 1,
+      "message": "Del. This is not supported.",
+      "revId": "9b315ceae29c14b23cc5712fbb1d8a44f141b8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de4100c_9a01a1fe",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 11
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-03-30T15:24:55Z",
+      "side": 1,
+      "message": "nit: `expecting terminal status, got: %r`",
+      "range": {
+        "startLine": 462,
+        "startChar": 32,
+        "endLine": 462,
+        "endChar": 50
+      },
+      "revId": "9b315ceae29c14b23cc5712fbb1d8a44f141b8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
