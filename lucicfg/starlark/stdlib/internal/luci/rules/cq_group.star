@@ -158,11 +158,32 @@ def _cq_group(
 
     validate.list("post_actions", post_actions, required = False)
     known_action_names = dict()
+
+    # votes_map tracks a set of labels that are configured in vote_gerrit_labels
+    # across all the post_actions. It's to ensure that there is no vote conflict
+    # between actions.
+    #
+    # For example, let's say that act-A and act-B are configured with the same
+    # or overlapped conditions. Then, they cannot have the same label for votes,
+    # unless the vote values are the same.
+    votes_map = dict()
+    dup_votes_msg = "post_action[%d]: post_action '%s' already configured a vote for label '%s' with value %d"
     for i, pa in enumerate(post_actions or []):
         cqimpl.validate_post_action("post_actions[%d]" % i, pa, required = True)
         if pa.name in known_action_names:
             fail("post_action[%d]: duplicate post_action name '%s'" % (i, pa.name))
         known_action_names[pa.name] = i
+        if pa.vote_gerrit_labels != None:
+            for cond in pa.conditions:
+                for status in cond.statuses:
+                    for label, vote_value in pa.vote_gerrit_labels.items():
+                        k = (cond.mode, status, label)
+                        if k in votes_map:
+                            existing, act_name = votes_map[k]
+                            if existing != vote_value:
+                                fail(dup_votes_msg % (i, act_name, label, existing))
+                        else:
+                            votes_map[k] = (vote_value, pa.name)
 
     # TODO(vadimsh): Convert `acls` to luci.binding(...). Need to figure out
     # what realm to use for them. This probably depends on a design of
