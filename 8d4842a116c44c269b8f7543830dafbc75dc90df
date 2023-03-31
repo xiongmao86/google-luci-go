@@ -34,6 +34,24 @@
       "parentUuid": "b30e1c67_bf534a6e",
       "revId": "8d4842a116c44c269b8f7543830dafbc75dc90df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "168ddcc0_d01054f0",
+        "filename": "milo/ui/src/components/error_boundary.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-31T06:29:58Z",
+      "side": 1,
+      "message": "I was mainly concerned that we might be displaying javascript errors which are not useful for the user, is there a way to make sure this is limited to fetch errors?",
+      "parentUuid": "8896ece8_0519f02b",
+      "revId": "8d4842a116c44c269b8f7543830dafbc75dc90df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
