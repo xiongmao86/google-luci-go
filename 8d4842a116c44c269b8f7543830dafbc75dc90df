@@ -16,6 +16,24 @@
       "message": "I am wondering if there are more development errors and won\u0027t have any value to the user. Unless this also handles API errors.\n\nAlso why are we using a class component?\n\nFinally, can you use MUI error messages? https://mui.com/material-ui/react-alert/\n\nor if we still see value in displaying programatic errors, a snackbar might be less intrusive https://mui.com/material-ui/react-snackbar/",
       "revId": "8d4842a116c44c269b8f7543830dafbc75dc90df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8896ece8_0519f02b",
+        "filename": "milo/ui/src/components/error_boundary.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-03-31T05:57:52Z",
+      "side": 1,
+      "message": "A snackbar is nice.\nBut the intention of this element is to capture errors happened during the rendering time. It\u0027s meant to be a catch all mechanism.\n\nI think they are two types of errors,\n\nOne is minor errors that doesn\u0027t break the page.\nFor example, if user wants to retry a build, but the retry request failed.\nIn which case it\u0027s appropriate to display that in a snackbar.\n\nThe other type is errors that breaks the whole page. For instance, if we failed to fetch the build when user is viewing a build page. In that case, the rest of the page has nothing to display. Putting it in a snackbar isn\u0027t very helpful.\n\nIt provides some value in that users can easily capture a screenshot and report the error via monorail.\nWe also have stackdriver for error log collection, but this allows users to attach more context.\n\n\u003e Also why are we using a class component?\n\nthis is example I took from react.dev (https://react.dev/reference/react/Component#catching-rendering-errors-with-an-error-boundary)\nLet me know if there\u0027s a way to implement it with a functional component.\n\n\u003e Finally, can you use MUI error messages?\n\nSure. Will update the CL.",
+      "parentUuid": "b30e1c67_bf534a6e",
+      "revId": "8d4842a116c44c269b8f7543830dafbc75dc90df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
