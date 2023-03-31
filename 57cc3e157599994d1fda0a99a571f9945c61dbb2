@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1dc1e73f_0b3a0321",
+        "filename": "server/cmd/selfsigned-cert/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-31T19:55:28Z",
+      "side": 1,
+      "message": "I copied this part from https://go.dev/src/crypto/tls/generate_cert.go 😊\n\nIt generates a random int in range [0, 1\u003c\u003c128) to use as a certificate serial number, since it is required. It can be a timestamps, but then we can have duplicate SNs. It is probably not a big deal though, but this rng code was already copy-pasted, it is set in stone now.",
+      "parentUuid": "9b649d29_21d784e1",
+      "revId": "57cc3e157599994d1fda0a99a571f9945c61dbb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5f13b283_f46bd0ed",
         "filename": "server/cmd/selfsigned-cert/main.go",
         "patchSetId": 2
