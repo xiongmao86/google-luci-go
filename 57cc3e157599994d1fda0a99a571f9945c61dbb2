@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b649d29_21d784e1",
+        "filename": "server/cmd/selfsigned-cert/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-31T19:45:11Z",
+      "side": 1,
+      "message": "what is the purpose of this? Could it just be a timestamp?",
+      "revId": "57cc3e157599994d1fda0a99a571f9945c61dbb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f13b283_f46bd0ed",
+        "filename": "server/cmd/selfsigned-cert/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-31T19:45:11Z",
+      "side": 1,
+      "message": "cute (from docs): parent \u003d\u003d self means self-signed",
+      "range": {
+        "startLine": 79,
+        "startChar": 67,
+        "endLine": 79,
+        "endChar": 75
+      },
+      "revId": "57cc3e157599994d1fda0a99a571f9945c61dbb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
