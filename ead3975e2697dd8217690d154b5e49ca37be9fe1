@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcc1ca23_98bc2b8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-31T06:41:02Z",
+      "side": 1,
+      "message": "Demo updated at https://aredulla-dot-luci-analysis-dev.appspot.com/\n\nAddressed nits and now using the `Skeleton` component as the sparkline placeholder. Also made the placeholder as part of the `Sparkline` component, so there is no chance of both the placeholder and the actual sparkline svg being shown at the same time.",
+      "revId": "ead3975e2697dd8217690d154b5e49ca37be9fe1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

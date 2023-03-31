@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b100dcb_84b111e3",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_content/clusters_table_content.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-31T06:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a9dc0c2_44e7f6df",
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0254342c_723f7a25",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-03-30T20:10:16Z",
       "side": 1,
       "message": "A grey box is probably a more normal placeholder for this than text.\n\nsearch for \u0027skeleton screen\u0027 if you want more detail.",
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a72d2e0_fb7c3eb4",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-31T06:41:02Z",
+      "side": 1,
+      "message": "Thanks. Turns out there\u0027s a `Skeleton` component in the MUI library already, so using that instead.",
+      "parentUuid": "0254342c_723f7a25",
       "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +151,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7a3c763_11aecce8",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-31T06:41:02Z",
+      "side": 1,
+      "message": "Ah, I think this was a remnant for when I was trying variations of the plot. Done - simplified this now.",
+      "parentUuid": "669d033a_f9089e09",
+      "range": {
+        "startLine": 90,
+        "startChar": 13,
+        "endLine": 90,
+        "endChar": 24
+      },
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaa9b8b6_c8b51c92",
@@ -134,6 +194,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2806c3b6_c9605976",
+        "filename": "analysis/frontend/ui/src/tools/metric_colors.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-31T06:41:02Z",
+      "side": 1,
+      "message": "Hmm, I think maybe a separate CL to decide on these colors would be good? For now I have increased the sparkline\u0027s main line thickness.",
+      "parentUuid": "eaa9b8b6_c8b51c92",
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4de354c9_1d6d4c35",
         "filename": "analysis/internal/analysis/cluster_summaries.go",
         "patchSetId": 4
@@ -145,6 +223,24 @@
       "writtenOn": "2023-03-30T04:22:37Z",
       "side": 1,
       "message": "nit: Maybe move these two down, closer to where they are used",
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "710b7412_5932fdd4",
+        "filename": "analysis/internal/analysis/cluster_summaries.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-31T06:41:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4de354c9_1d6d4c35",
       "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -180,6 +276,24 @@
       "side": 1,
       "message": "Are we loading these down to the UI level? I mean does the UI receive 1000 rows?",
       "parentUuid": "ceee2c7b_f69728bc",
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0574dcc4_9dd9b9fe",
+        "filename": "analysis/internal/analysis/cluster_summaries.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-03-31T06:41:02Z",
+      "side": 1,
+      "message": "Yes, the UI receives all the clusters returned from the query (so up to and usually 1000), and each cluster\u0027s metrics has daily breakdown values.",
+      "parentUuid": "9b79e262_99181954",
       "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
