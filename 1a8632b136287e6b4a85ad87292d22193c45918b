@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a9dc0c2_44e7f6df",
+        "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_content/clusters_table_content.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-31T05:30:08Z",
+      "side": 1,
+      "message": "nit: remove fragment wrapper.",
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0254342c_723f7a25",
         "filename": "analysis/frontend/ui/src/components/clusters_table/clusters_table_row/clusters_table_row.tsx",
         "patchSetId": 4
@@ -100,6 +117,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eaa9b8b6_c8b51c92",
+        "filename": "analysis/frontend/ui/src/tools/metric_colors.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-31T05:30:08Z",
+      "side": 1,
+      "message": "Make sure the red, green, and yellow are distinguishable, avoid faded shades and use more solid ones colors as it is hard to see by colorblind folks like me.",
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4de354c9_1d6d4c35",
         "filename": "analysis/internal/analysis/cluster_summaries.go",
         "patchSetId": 4
@@ -128,6 +162,24 @@
       "writtenOn": "2023-03-30T04:22:37Z",
       "side": 1,
       "message": "I noticed the time to render the charts on the UI takes 1-2 seconds. Should we cut down the number of rows we return to say 200 to help improve this?\n\nMostafa may also be able to advise on other ways we can cut down render time.",
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b79e262_99181954",
+        "filename": "analysis/internal/analysis/cluster_summaries.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-03-31T05:30:08Z",
+      "side": 1,
+      "message": "Are we loading these down to the UI level? I mean does the UI receive 1000 rows?",
+      "parentUuid": "ceee2c7b_f69728bc",
       "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
