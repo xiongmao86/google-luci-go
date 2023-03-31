@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ebf4cb3_dc595325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-03-31T19:29:25Z",
+      "side": 1,
+      "message": "PTAL\n\nI decided to use a small Go binary for this to avoid importing some \"random\" openssl docker image and then worry about keeping it up-to-date.",
+      "revId": "de7dd28779e60ac5f4ca5c6ac51c9ec0d4b99291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
