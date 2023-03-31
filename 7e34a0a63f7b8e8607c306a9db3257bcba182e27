@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8b20ffb_c80b1b53",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-31T00:11:27Z",
+      "side": 1,
+      "message": "`-stop-mode` obviously",
+      "range": {
+        "startLine": 9,
+        "startChar": 11,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "7e34a0a63f7b8e8607c306a9db3257bcba182e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3cec302_f54305b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-31T00:11:27Z",
+      "side": 1,
+      "message": "lgtm, but not seeing why the go module stuff went haywire",
+      "revId": "7e34a0a63f7b8e8607c306a9db3257bcba182e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3739116b_06a65690",
+        "filename": "common/proto/protoc/inputs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-03-31T00:11:27Z",
+      "side": 1,
+      "message": "no https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20230330172242-dd37afdbaa07/common/system/filesystem#GetCommonAncestor for case insensitivity stuff?",
+      "range": {
+        "startLine": 242,
+        "startChar": 5,
+        "endLine": 242,
+        "endChar": 22
+      },
+      "revId": "7e34a0a63f7b8e8607c306a9db3257bcba182e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
