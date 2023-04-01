@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba7f44b_9b53e7b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-04-01T14:31:50Z",
+      "side": 1,
+      "message": "Hopefully nothing will break when it rolls. I did a quick git grep in two repositories I know are using luci-go, but I may have missed other places.",
+      "revId": "21981ecbd3a642e7af13b8794b7af79477b2f541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
