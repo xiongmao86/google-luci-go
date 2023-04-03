@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b51e56c_4332a6cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-04-03T23:56:26Z",
+      "side": 1,
+      "message": "Prefix for artifact URLs is `artifact`: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/ui/src/App.tsx;l\u003d115",
+      "revId": "8854bb46928a8a04366c599205346ca058cbed18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
