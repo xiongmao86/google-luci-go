@@ -70,6 +70,24 @@
       "parentUuid": "168ddcc0_d01054f0",
       "revId": "8d4842a116c44c269b8f7543830dafbc75dc90df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8fc8471_b127a129",
+        "filename": "milo/ui/src/components/error_boundary.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-03T03:41:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b0f3d55f_4373150d",
+      "revId": "8d4842a116c44c269b8f7543830dafbc75dc90df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
