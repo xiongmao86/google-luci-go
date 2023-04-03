@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa07668d_d8252557",
+        "filename": "auth_service/internal/permissions/permissions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-04-03T04:37:23Z",
+      "side": 1,
+      "message": "update doc? this seems to be protocol.Permission rather than realms.Permission, is that deliberate?",
+      "revId": "9c751d98faadfc75ad7aeaaa61f6be0e1b93a883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "465d0521_4bab4f09",
+        "filename": "auth_service/internal/permissions/permissions.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-04-03T04:37:23Z",
+      "side": 1,
+      "message": "same comment here, except it\u0027s the other way around",
+      "revId": "9c751d98faadfc75ad7aeaaa61f6be0e1b93a883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
