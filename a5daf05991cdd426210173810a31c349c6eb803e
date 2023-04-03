@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b21d872_67d2cc89",
+        "filename": "auth_service/internal/realmsinternals/expansion.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-04-03T04:52:35Z",
+      "side": 1,
+      "message": "this is just a set of uint32s, right? it\u0027s not really index specific?\n\nif you\u0027re not planning to use this elsewhere, suggest making it private and removing unused methods",
+      "revId": "a5daf05991cdd426210173810a31c349c6eb803e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7bee870_93d3e7bc",
+        "filename": "auth_service/internal/realmsinternals/expansion_test.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-04-03T04:52:35Z",
+      "side": 1,
+      "message": "probably a good idea to satisfy Tricium and check the output of your addCond calls:\n\n`So(cs.addCond(r1), ShouldBeNil)`",
+      "revId": "a5daf05991cdd426210173810a31c349c6eb803e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

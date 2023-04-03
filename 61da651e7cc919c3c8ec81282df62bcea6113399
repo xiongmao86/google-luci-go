@@ -22,6 +22,30 @@
       },
       "revId": "61da651e7cc919c3c8ec81282df62bcea6113399",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "070c36cd_562f11af",
+        "filename": "auth_service/internal/realmsinternals/expansion.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-04-03T04:52:35Z",
+      "side": 1,
+      "message": "For maintainability, no; this is probably better since you haven\u0027t had to write custom code. As long as you\u0027ve verified with tests that this works as expected, LGTM",
+      "parentUuid": "1e8f7890_6acc9d0e",
+      "range": {
+        "startLine": 102,
+        "startChar": 5,
+        "endLine": 102,
+        "endChar": 17
+      },
+      "revId": "61da651e7cc919c3c8ec81282df62bcea6113399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
