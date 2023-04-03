@@ -52,6 +52,24 @@
       "parentUuid": "8896ece8_0519f02b",
       "revId": "8d4842a116c44c269b8f7543830dafbc75dc90df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0f3d55f_4373150d",
+        "filename": "milo/ui/src/components/error_boundary.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-04-03T01:49:15Z",
+      "side": 1,
+      "message": "Hmm. We can achieve that by wrapping all fetch errors and do instance checks here.\nBut I don\u0027t see a point doing it.\n\nSeeing JS error should be rare, and even when that happens, it doesn\u0027t really hurt the user experience more than seeing a blank page.\nAt the very least, it will be easy for the users to attach a screenshot in the bug report, which is better than us asking them to copy the logs from the console.",
+      "parentUuid": "168ddcc0_d01054f0",
+      "revId": "8d4842a116c44c269b8f7543830dafbc75dc90df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
