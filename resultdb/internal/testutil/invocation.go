@@ -34,13 +34,17 @@ func TestProperties() *structpb.Struct {
 }
 
 func TestSources() *pb.Sources {
+	return TestSourcesWithPosition(567)
+}
+
+func TestSourcesWithPosition(position int) *pb.Sources {
 	return &pb.Sources{
 		GitilesCommit: &pb.GitilesCommit{
 			Host:       "chromium.googlesource.com",
 			Project:    "infra/infra",
 			Ref:        "refs/heads/main",
 			CommitHash: "1234567890abcdefabcd1234567890abcdefabcd",
-			Position:   567,
+			Position:   uint64(position),
 		},
 		Changelists: []*pb.GerritChange{
 			{
