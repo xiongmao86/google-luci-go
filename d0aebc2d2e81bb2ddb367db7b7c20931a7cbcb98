@@ -105,6 +105,30 @@
       },
       "revId": "d0aebc2d2e81bb2ddb367db7b7c20931a7cbcb98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b353b74_ca763761",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/proto.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-04-04T04:46:04Z",
+      "side": 1,
+      "message": "Could you +1 again?\nIt seems like the +1 vote is reset after rebase.\nNot quite sure why though given there\u0027s no significant code changes.",
+      "parentUuid": "830c8dc9_68d59cfe",
+      "range": {
+        "startLine": 36,
+        "startChar": 82,
+        "endLine": 36,
+        "endChar": 86
+      },
+      "revId": "d0aebc2d2e81bb2ddb367db7b7c20931a7cbcb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
