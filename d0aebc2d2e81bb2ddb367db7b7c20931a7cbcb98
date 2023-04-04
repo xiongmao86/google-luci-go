@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2562389e_8a477e6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-04-04T01:55:31Z",
+      "side": 1,
+      "message": "That would help a lot! Thanks!",
+      "parentUuid": "503b1911_6f7f227e",
+      "revId": "d0aebc2d2e81bb2ddb367db7b7c20931a7cbcb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0736599c_b37fab22",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-04-04T01:40:17Z",
       "side": 1,
       "message": "\"luci.milo.projectconfig\"",
+      "range": {
+        "startLine": 36,
+        "startChar": 82,
+        "endLine": 36,
+        "endChar": 86
+      },
+      "revId": "d0aebc2d2e81bb2ddb367db7b7c20931a7cbcb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea39e87_3a6db42a",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/proto.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-04-04T01:55:31Z",
+      "side": 1,
+      "message": "Done.\nIs there anywhere else I need to update after making the change?",
+      "parentUuid": "0736599c_b37fab22",
       "range": {
         "startLine": 36,
         "startChar": 82,
