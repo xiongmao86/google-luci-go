@@ -16,6 +16,29 @@
       "message": "lucicfg lgtm, let me know if you need me to look at the rest of the CL as well",
       "revId": "d0aebc2d2e81bb2ddb367db7b7c20931a7cbcb98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0736599c_b37fab22",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/proto.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-04T01:40:17Z",
+      "side": 1,
+      "message": "\"luci.milo.projectconfig\"",
+      "range": {
+        "startLine": 36,
+        "startChar": 82,
+        "endLine": 36,
+        "endChar": 86
+      },
+      "revId": "d0aebc2d2e81bb2ddb367db7b7c20931a7cbcb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
