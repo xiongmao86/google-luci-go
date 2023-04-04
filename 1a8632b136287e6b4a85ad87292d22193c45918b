@@ -210,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c73fedcd_eccb46ae",
+        "filename": "analysis/frontend/ui/src/tools/metric_colors.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-04T00:23:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2806c3b6_c9605976",
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4de354c9_1d6d4c35",
