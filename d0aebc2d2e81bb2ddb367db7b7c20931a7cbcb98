@@ -81,6 +81,30 @@
       },
       "revId": "d0aebc2d2e81bb2ddb367db7b7c20931a7cbcb98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830c8dc9_68d59cfe",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/proto.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-04T02:02:07Z",
+      "side": 1,
+      "message": "It is hard to tell. This renames the full proto message name. This matters if this message is stored inside anypb.Any (anypb.Any deserialization uses the proto message name to understand how to deserialize the payload). lucicfg doesn\u0027t use it. LUCI Config (the server and the client library) should also be OK. So I think it should be OK.\n\nAll \"public\" lucicfg code uses `milo_pb` alias, so renaming the import here should be sufficient. It is theoretically possible something imports \"@proto//go.chromium.org/luci/...\" directly, but I see nothing in the code search.",
+      "parentUuid": "fea39e87_3a6db42a",
+      "range": {
+        "startLine": 36,
+        "startChar": 82,
+        "endLine": 36,
+        "endChar": 86
+      },
+      "revId": "d0aebc2d2e81bb2ddb367db7b7c20931a7cbcb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
