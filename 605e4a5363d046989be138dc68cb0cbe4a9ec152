@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afc02fd6_cf43eee0",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-04-04T19:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d05a8a8_e1a19cb2",
+      "revId": "605e4a5363d046989be138dc68cb0cbe4a9ec152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99f7ab02_622843a6",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66f81fb_01373179",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-04-04T19:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99f7ab02_622843a6",
+      "revId": "605e4a5363d046989be138dc68cb0cbe4a9ec152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ba4146e_02589a1b",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-03-22T21:59:06Z",
       "side": 1,
       "message": "I believe this needs to run in the same transaction as runAuthDBChange below, otherwise you still have a race condition where the revision could change before you commit your entities.",
+      "revId": "605e4a5363d046989be138dc68cb0cbe4a9ec152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "751bf1b5_7d2f5009",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-04-04T19:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ba4146e_02589a1b",
       "revId": "605e4a5363d046989be138dc68cb0cbe4a9ec152",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e41fbbb_d567662f",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-04-04T19:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3313d003_556d9cb6",
+      "range": {
+        "startLine": 353,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 54
+      },
+      "revId": "605e4a5363d046989be138dc68cb0cbe4a9ec152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a38a681_e014051e",
@@ -88,6 +166,30 @@
       "writtenOn": "2023-03-22T21:59:06Z",
       "side": 1,
       "message": "Couldn\u0027t this be 800 total entities?",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 3
+      },
+      "revId": "605e4a5363d046989be138dc68cb0cbe4a9ec152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb32483_0e1b129f",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-04-04T19:59:02Z",
+      "side": 1,
+      "message": "Changed to check both at the same time, lmk what you think",
+      "parentUuid": "2a38a681_e014051e",
       "range": {
         "startLine": 363,
         "startChar": 0,
