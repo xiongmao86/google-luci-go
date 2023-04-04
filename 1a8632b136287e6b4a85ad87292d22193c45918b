@@ -314,6 +314,24 @@
       "parentUuid": "9b79e262_99181954",
       "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d430f3a2_5ea5d296",
+        "filename": "analysis/internal/analysis/cluster_summaries.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-04-04T01:42:33Z",
+      "side": 1,
+      "message": "As discussed in our meeting this morning, I have made a follow-up CL to reduce the number of clusters returned when getting cluster summaries. This has greatly reduced the render time as a result.\n\nFor now, the approach with two requests to the backend (for both views, basic and full) will remain. There is a very, very small chance that the top clusters returned differ between the two requests, so the simplest solution for now is to re-render each row, which will increase the render time. We can mitigate this by reducing the number of rows from `1000` to `200`, as this should still be plenty of information for those wanting to view \u0026 prioritize top clusters.\n\nCL: https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4394907",
+      "parentUuid": "0574dcc4_9dd9b9fe",
+      "revId": "1a8632b136287e6b4a85ad87292d22193c45918b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
