@@ -33,6 +33,46 @@
       "message": "Note that this changes how backend is used. Now the experiment MUST be set in order to use a backend, else it will use swarming.\n\nI will make a CL for dev.star to add the experiment (default to 100) to turn back on the task backend.",
       "revId": "3b43224fe1a6318ad15745efe824fce2907db230",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8277860b_638d0647",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-04T22:41:29Z",
+      "side": 1,
+      "message": "Not for this CL, but we also need to validate BackendAlt in builder config, just want to make sure that\u0027s in your plan.",
+      "revId": "3b43224fe1a6318ad15745efe824fce2907db230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e55c8656_dd7b6fef",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-04T22:41:29Z",
+      "side": 1,
+      "message": "Looks like isTaskBackend is not needed any more?",
+      "range": {
+        "startLine": 906,
+        "startChar": 1,
+        "endLine": 906,
+        "endChar": 14
+      },
+      "revId": "3b43224fe1a6318ad15745efe824fce2907db230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
