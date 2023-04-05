@@ -16,6 +16,29 @@
       "message": "PTAL. I refactored my conditionals in favor of a cleaner switch statement.",
       "revId": "6173b9a15f8fa9bc36b1ba70aca56c16aed6c58b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d563c8ad_27feeefe",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 908,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-05T17:37:31Z",
+      "side": 1,
+      "message": "It\u0027s also fine to do \n\nbackendAltExpIsTrue :\u003d req.GetExperiments()[\"luci.buildbucket.backend_alt\"]",
+      "range": {
+        "startLine": 908,
+        "startChar": 1,
+        "endLine": 908,
+        "endChar": 80
+      },
+      "revId": "6173b9a15f8fa9bc36b1ba70aca56c16aed6c58b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
