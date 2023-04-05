@@ -19,9 +19,11 @@ import (
 	"context"
 	"fmt"
 	"reflect"
+	"sort"
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
+	blob "go.chromium.org/luci/gae/service/datastore/internal/protos/blob"
 )
 
 type resolvedRunCallback func(reflect.Value, CursorCB) error
@@ -402,9 +404,11 @@ func RunMulti(c context.Context, queries []*Query, cb any) error {
 
 	// TODO(yuanjunh): validate queries.
 	rcb, isKey, mat, hasCursorCB := parseRunCallback(cb)
-	if hasCursorCB {
+	/*if hasCursorCB {
 		return errors.New("datastore: RunMulti doesn't support CursorCB.")
-	}
+	}*/
+
+	cursorMap := make(map[*FinalizedQuery]CursorCB)
 
 	iHeap := &iteratorHeap{}
 
@@ -420,30 +424,85 @@ func RunMulti(c context.Context, queries []*Query, cb any) error {
 		if err := iHeap.addQuery(c, fq); err != nil {
 			return err
 		}
+		if hasCursorCB {
+			// Assign a call back that returns the start cursor of the query
+			cursorMap[fq] = func() (Cursor, error) {
+				start, _ := fq.Bounds()
+				return start, nil
+			}
+		}
 	}
 
 	// Merge query results.
 	seenKeys := stringset.New(128)
-	dummyCursorCB := func() (Cursor, error) {
-		return nil, nil
-	}
 	for iHeap.Len() > 0 {
-		pm, key, keyStr, err := iHeap.nextData()
+		pm, key, keyStr, fq, cursorCB, err := iHeap.nextData()
 		if err != nil {
 			return err
+		}
+		if hasCursorCB {
+			cursorMap[fq] = cursorCB
 		}
 		if added := seenKeys.Add(keyStr); !added {
 			continue
 		}
-		if isKey {
-			err = rcb(reflect.ValueOf(key), dummyCursorCB)
-		} else {
+		var ccb CursorCB
+		if hasCursorCB {
+			// ccb us the cursor callback for RunMulti. This grabs all the cursors for the
+			// queries involved and returns a single cursor.
+			ccb = func() (Cursor, error) {
+				// Create a list of queries
+				var fq_list []*FinalizedQuery
+				for finq, _ := range cursorMap {
+					fq_list = append(fq_list, finq)
+				}
+				// Sort the list of queries
+				sort.Slice(fq_list, func(i, j int) bool {
+					query_i := fq_list[i].Original().Start(nil).End(nil)
+					query_j := fq_list[j].Original().Start(nil).End(nil)
+					return query_i.Less(query_j)
+				})
+				// Create the cursor
+				var curs blob.Cursors
+				curs.Version = MultiCursorVersion
+				for _, finq := range fq_list {
+					cb := cursorMap[finq]
+					cur := ""
+					if cb != nil {
+						c, err := cb()
+						if err != nil {
+							return nil, err
+						}
+						if c != nil {
+							cur = c.String()
+						}
+					}
+					curs.Cursors = append(curs.Cursors, cur)
+				}
+				return MultiCursor{curs: &curs}, nil
+			}
+		}
+		switch {
+		case isKey && hasCursorCB:
+			err = rcb(reflect.ValueOf(key), ccb)
+		case isKey && !hasCursorCB:
+			err = rcb(reflect.ValueOf(key), nil)
+		case !isKey && hasCursorCB:
 			itm := mat.newElem()
 			if err := mat.setPM(itm, pm); err != nil {
 				return err
 			}
 			mat.setKey(itm, key)
-			err = rcb(itm, dummyCursorCB)
+			err = rcb(itm, ccb)
+		case !isKey && !hasCursorCB:
+			itm := mat.newElem()
+			if err := mat.setPM(itm, pm); err != nil {
+				return err
+			}
+			mat.setKey(itm, key)
+			err = rcb(itm, nil)
+		default:
+			return errors.New("datastore: Unexpected internal error.")
 		}
 		if err != nil {
 			return filterStop(err)
@@ -855,13 +914,14 @@ func (h *iteratorHeap) Pop() any {
 }
 
 // nextData returns data of the peak queryIterator, advances the queryIterator and puts it back
-func (h *iteratorHeap) nextData() (pm PropertyMap, key *Key, keyStr string, err error) {
+func (h *iteratorHeap) nextData() (pm PropertyMap, key *Key, keyStr string, query *FinalizedQuery, cursorCB CursorCB, err error) {
 	if h.Len() == 0 {
 		return
 	}
 	qi := heap.Pop(h).(*queryIterator)
-	key, pm = qi.CurrentItem()
+	key, pm, cursorCB = qi.CurrentItem()
 	keyStr = qi.CurrentItemKey()
+	query = qi.FinalizedQuery()
 
 	if err = qi.Next(); err != nil {
 		err = filterStop(err)
