@@ -45,6 +45,30 @@
       },
       "revId": "ea667bc44b4a13541c07ae721e45c32619c6dcf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68052358_982fe2cb",
+        "filename": "logdog/client/coordinator/stream.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-05T21:18:56Z",
+      "side": 1,
+      "message": "uh... oops",
+      "parentUuid": "518d8e8e_698af898",
+      "range": {
+        "startLine": 34,
+        "startChar": 18,
+        "endLine": 34,
+        "endChar": 21
+      },
+      "revId": "ea667bc44b4a13541c07ae721e45c32619c6dcf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
