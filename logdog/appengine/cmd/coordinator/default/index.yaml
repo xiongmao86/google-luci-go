@@ -13,14 +13,3 @@
 # limitations under the License.
 
 indexes:
-
-- kind: LogStream
-  properties:
-  - name: Prefix
-  - name: Created
-    direction: desc
-
-- kind: LogStreamState
-  properties:
-  - name: Created
-  - name: _ArchivalState
