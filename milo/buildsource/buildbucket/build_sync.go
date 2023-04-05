@@ -39,6 +39,7 @@ import (
 	"go.chromium.org/luci/milo/common"
 	"go.chromium.org/luci/milo/common/model"
 	"go.chromium.org/luci/milo/common/model/milostatus"
+	"go.chromium.org/luci/milo/internal/utils"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/redisconn"
 	"go.chromium.org/luci/server/router"
@@ -480,11 +481,11 @@ func syncBuildsImpl(c context.Context) error {
 							}
 
 							var buildID int64 = 0
-							builder, buildNum, err := common.ParseLegacyBuildbucketBuildID(bs.BuildID)
+							builder, buildNum, err := utils.ParseLegacyBuildbucketBuildID(bs.BuildID)
 							if err != nil {
 								// If the BuildID is not the legacy build ID, trying parsing it as
 								// the new build ID.
-								buildID, err = common.ParseBuildbucketBuildID(bs.BuildID)
+								buildID, err = utils.ParseBuildbucketBuildID(bs.BuildID)
 								if err != nil {
 									return err
 								}
