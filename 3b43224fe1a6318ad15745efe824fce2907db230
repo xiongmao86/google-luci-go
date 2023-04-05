@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c945705_51aad581",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-05T14:51:24Z",
+      "side": 1,
+      "message": "sgtm! I will write that one next.",
+      "parentUuid": "8277860b_638d0647",
+      "revId": "3b43224fe1a6318ad15745efe824fce2907db230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e55c8656_dd7b6fef",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-04-04T22:41:29Z",
       "side": 1,
       "message": "Looks like isTaskBackend is not needed any more?",
+      "range": {
+        "startLine": 906,
+        "startChar": 1,
+        "endLine": 906,
+        "endChar": 14
+      },
+      "revId": "3b43224fe1a6318ad15745efe824fce2907db230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67c24c22_283a87b3",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 906,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-05T14:51:24Z",
+      "side": 1,
+      "message": "It is. It is set true if one of the backends is not nil, and then it is passed to `setDimensions()` to set the dimensions in swarming or backend (if is true or not).",
+      "parentUuid": "e55c8656_dd7b6fef",
       "range": {
         "startLine": 906,
         "startChar": 1,
