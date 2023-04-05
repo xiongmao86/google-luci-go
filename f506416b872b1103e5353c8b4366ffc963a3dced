@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "66825a90_bc7f04a3",
+        "filename": "logdog/appengine/cmd/coordinator/default/cron.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-04-05T21:53:43Z",
+      "side": 0,
+      "message": "You may consider writing a separate CL to remove this cron from cron.yaml, and make a separate rollout for the cron turn down only, if you are planning to roll out a canary first and then stable afterwards for the index changes.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "f506416b872b1103e5353c8b4366ffc963a3dced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2d301f57_a1c15f53",
         "filename": "logdog/appengine/cmd/coordinator/default/index.yaml",
         "patchSetId": 1
