@@ -39,7 +39,7 @@ import (
 	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/caching"
 
-	"go.chromium.org/luci/milo/common"
+	"go.chromium.org/luci/milo/internal/utils"
 	projectconfigpb "go.chromium.org/luci/milo/proto/projectconfig"
 )
 
@@ -153,7 +153,7 @@ func (c *Console) ProjectID() string {
 func (c *Console) FilterBuilders(allowedRealms stringset.Set) {
 	okBuilderIDs := make([]string, 0, len(c.Builders))
 	for _, id := range c.Builders {
-		bid, err := common.ParseLegacyBuilderID(id)
+		bid, err := utils.ParseLegacyBuilderID(id)
 		if err != nil {
 			// The config is validated when ingested by milo, so this should never
 			// happen.
@@ -167,7 +167,7 @@ func (c *Console) FilterBuilders(allowedRealms stringset.Set) {
 	c.Builders = okBuilderIDs
 	okBuilders := make([]*projectconfigpb.Builder, 0, len(c.Def.Builders))
 	for _, b := range c.Def.Builders {
-		bid, err := common.ParseLegacyBuilderID(b.Name)
+		bid, err := utils.ParseLegacyBuilderID(b.Name)
 		if err != nil {
 			// The config is validated when ingested by milo, so this should never
 			// happen.
@@ -185,7 +185,7 @@ func (c *Console) FilterBuilders(allowedRealms stringset.Set) {
 func (c *Console) BuilderRealms() stringset.Set {
 	builderRealms := stringset.New(1)
 	for _, id := range c.Builders {
-		bid, err := common.ParseLegacyBuilderID(id)
+		bid, err := utils.ParseLegacyBuilderID(id)
 		if err != nil {
 			// The config is validated when ingested by milo, so this should never
 			// happen.
@@ -340,7 +340,7 @@ func fetchProject(c context.Context, cfg *configInterface.Config) (*Project, *pr
 	// Populate project.ExternalBuilderIDs
 	for _, console := range miloCfg.Consoles {
 		for _, builder := range console.Builders {
-			bid, err := common.ParseLegacyBuilderID(builder.Name)
+			bid, err := utils.ParseLegacyBuilderID(builder.Name)
 			if err != nil {
 				return nil, nil, nil, errors.Annotate(err, "invalid legacy builder name").Err()
 			}
