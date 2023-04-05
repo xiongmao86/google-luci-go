@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea9c68e8_99a40e0e",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-04-05T09:28:41Z",
+      "side": 1,
+      "message": "nit: why this change?",
+      "revId": "dd922c175009dff3499da297847ceb5b1a0ce2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a3e6ce_7cb35ff1",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-04-05T09:28:41Z",
+      "side": 1,
+      "message": "this change looks wrong. isn\u0027t it `tarball_upload` in the config file?",
+      "revId": "dd922c175009dff3499da297847ceb5b1a0ce2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7700a7c_9ba4842c",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-04-05T09:28:41Z",
+      "side": 1,
+      "message": "same here",
+      "revId": "dd922c175009dff3499da297847ceb5b1a0ce2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98101080_63ff255f",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-04-05T09:28:41Z",
+      "side": 1,
+      "message": "I don\u0027t think this logic is right... e.g. if both are 150 there\u0027ll still be truncation happening. Maybe clearer to just set `truncated \u003d true` inline next to the actual truncations on #378 and #381? Then you don\u0027t have the same logic in two places.\n\nI recommend you add a unit test for this before fixing the bug. We\u0027ll want to have good coverage since this could turn into a security issue in future (i.e. group membership revocations could silently fail).",
+      "revId": "dd922c175009dff3499da297847ceb5b1a0ce2ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

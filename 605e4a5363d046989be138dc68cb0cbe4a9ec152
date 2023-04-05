@@ -198,6 +198,30 @@
       },
       "revId": "605e4a5363d046989be138dc68cb0cbe4a9ec152",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54a6bb4f_3e2a0d90",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 21
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-04-05T09:28:41Z",
+      "side": 1,
+      "message": "to be slightly more efficient (fewer batches), you could do something like:\n\n```\nif len(entitiesToPut) \u003e 200 {\n\tentitiesToPut \u003d entitiesToPut[:200]\n\tentitiesToDel \u003d nil\n} else if len(entitiesToPut) + len(entitiesToDel) \u003e 200 {\n\tentitiesToDel \u003d entitiesToDel[:200-len(entitiesToPut)]\n}\n```\n\nbut up to you.",
+      "parentUuid": "4bb32483_0e1b129f",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 3
+      },
+      "revId": "605e4a5363d046989be138dc68cb0cbe4a9ec152",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
