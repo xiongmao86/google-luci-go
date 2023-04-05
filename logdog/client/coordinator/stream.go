@@ -31,7 +31,7 @@ import (
 type StreamState struct {
 	// Created is the time, represented as a UTC RFC3339 string, when the log
 	// stream was created.
-	Created time.Time
+	Created time.Time ``
 	// Updated is the time, represented as a UTC RFC3339 string, when the log
 	// stream was last updated.
 	Updated time.Time
@@ -68,6 +68,10 @@ type LogStream struct {
 	Path types.StreamPath
 
 	// Desc is the log stream's descriptor.
+	//
+	// TODO(iannucci): Do not embed proto messages! This should be a pointer, and
+	// all existing shallow clones of it should be converted to proto.Clone or
+	// similar.
 	Desc logpb.LogStreamDescriptor
 
 	// State is the stream's current state.

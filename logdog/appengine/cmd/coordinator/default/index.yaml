@@ -14,12 +14,7 @@
 
 indexes:
 
-- kind: LogStream
-  properties:
-  - name: Prefix
-  - name: Created
-    direction: desc
-
+# Used in appengine/cmd/coordinator/default/cron.go for a projection query.
 - kind: LogStreamState
   properties:
   - name: Created
