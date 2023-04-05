@@ -905,9 +905,9 @@ func setInfra(ctx context.Context, req *pb.ScheduleBuildRequest, cfg *pb.Builder
 	})
 	// Need to configure build.Infra for a backend or swarming.
 	isTaskBackend := false
-	backendAltExpIsTrue, ok := req.GetExperiments()["luci.buildbucket.backend_alt"]
+	backendAltExpIsTrue := req.GetExperiments()["luci.buildbucket.backend_alt"]
 	switch {
-	case ok && backendAltExpIsTrue && (cfg.GetBackendAlt() != nil || cfg.GetBackend() != nil):
+	case backendAltExpIsTrue && (cfg.GetBackendAlt() != nil || cfg.GetBackend() != nil):
 		cfgToPass := cfg.GetBackend()
 		if cfg.GetBackendAlt() != nil {
 			cfgToPass = cfg.BackendAlt
