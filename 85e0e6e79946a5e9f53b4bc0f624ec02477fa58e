@@ -33,6 +33,24 @@
       "message": "Why do we bump lucicfg version? Any changes to include?",
       "revId": "85e0e6e79946a5e9f53b4bc0f624ec02477fa58e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44737984_78b2c33e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-05T20:02:37Z",
+      "side": 1,
+      "message": "Should have been more clean in description. I did not bump the version in https://crrev.com/c/4403896, and this is doing that.",
+      "parentUuid": "10ff918b_a2744262",
+      "revId": "85e0e6e79946a5e9f53b4bc0f624ec02477fa58e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
