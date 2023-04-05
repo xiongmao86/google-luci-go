@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2884ede9_c6f2e8ae",
+        "filename": "logdog/api/endpoints/coordinator/logs/v1/logs.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-05T20:30:14Z",
+      "side": 1,
+      "message": "Did you check in logs that it isn\u0027t used (is it possible to check at all?..)",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 14
+      },
+      "revId": "ea667bc44b4a13541c07ae721e45c32619c6dcf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518d8e8e_698af898",
+        "filename": "logdog/client/coordinator/stream.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-05T20:30:14Z",
+      "side": 1,
+      "message": "huh?",
+      "range": {
+        "startLine": 34,
+        "startChar": 18,
+        "endLine": 34,
+        "endChar": 21
+      },
+      "revId": "ea667bc44b4a13541c07ae721e45c32619c6dcf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
