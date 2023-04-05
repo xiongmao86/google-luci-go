@@ -14,8 +14,10 @@
 
 package ui
 
-import "go.chromium.org/luci/milo/common"
+import (
+	"go.chromium.org/luci/milo/internal/projectconfig"
+)
 
 type Frontpage struct {
-	Projects []*common.Project
+	Projects []*projectconfig.Project
 }
