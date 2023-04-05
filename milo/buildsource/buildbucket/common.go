@@ -19,13 +19,13 @@ import (
 	"errors"
 	"time"
 
-	"go.chromium.org/luci/milo/common"
+	"go.chromium.org/luci/milo/internal/config"
 )
 
 const bbRPCTimeout = time.Minute - time.Second
 
 func GetHost(c context.Context) (string, error) {
-	settings := common.GetSettings(c)
+	settings := config.GetSettings(c)
 	if settings.Buildbucket == nil || settings.Buildbucket.Host == "" {
 		return "", errors.New("missing buildbucket host in settings")
 	}
