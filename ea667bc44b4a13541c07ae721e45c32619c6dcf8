@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a30e6c6a_34161efe",
+        "filename": "logdog/api/endpoints/coordinator/logs/v1/logs.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-06T04:06:17Z",
+      "side": 1,
+      "message": "It\u0027s not super easy to check, but the only use of this I found was in the `logdog` cli tool which, roughly, no one uses. As I mention in the CL description, it\u0027s kind of a useless feature anyway.",
+      "parentUuid": "2884ede9_c6f2e8ae",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 14
+      },
+      "revId": "ea667bc44b4a13541c07ae721e45c32619c6dcf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "518d8e8e_698af898",
         "filename": "logdog/client/coordinator/stream.go",
         "patchSetId": 1
