@@ -498,10 +498,8 @@ func TestValidateProject(t *testing.T) {
 				}
 			`
 			validateProjectSwarming(vctx, toBBSwarmingCfg(content), wellKnownExperiments)
-			ve, ok := vctx.Finalize().(*validation.Error)
-			So(ok, ShouldEqual, true)
-			So(len(ve.Errors), ShouldEqual, 1)
-			So(ve.Errors[0].Error(), ShouldContainSubstring, "only one of swarming host or task backend is allowed")
+			_, ok := vctx.Finalize().(*validation.Error)
+			So(ok, ShouldEqual, false)
 		})
 
 		Convey("task backend and no swarming in builder", func() {
@@ -527,8 +525,10 @@ func TestValidateProject(t *testing.T) {
 				}
 			`
 			validateProjectSwarming(vctx, toBBSwarmingCfg(content), wellKnownExperiments)
-			_, ok := vctx.Finalize().(*validation.Error)
-			So(ok, ShouldEqual, false)
+			ve, ok := vctx.Finalize().(*validation.Error)
+			So(ok, ShouldEqual, true)
+			So(len(ve.Errors), ShouldEqual, 1)
+			So(ve.Errors[0].Error(), ShouldContainSubstring, "swarming_host unspecified")
 		})
 
 		Convey("backend, backend_alt and no swarming in builder", func() {
@@ -561,8 +561,10 @@ func TestValidateProject(t *testing.T) {
 				}
 			`
 			validateProjectSwarming(vctx, toBBSwarmingCfg(content), wellKnownExperiments)
-			_, ok := vctx.Finalize().(*validation.Error)
-			So(ok, ShouldEqual, false)
+			ve, ok := vctx.Finalize().(*validation.Error)
+			So(ok, ShouldEqual, true)
+			So(len(ve.Errors), ShouldEqual, 1)
+			So(ve.Errors[0].Error(), ShouldContainSubstring, "swarming_host unspecified")
 		})
 	})
 

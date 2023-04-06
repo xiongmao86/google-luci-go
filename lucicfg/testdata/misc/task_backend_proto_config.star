@@ -3,6 +3,7 @@ load("@proto//google/protobuf/struct.proto", struct_pb = "google.protobuf")
 luci.project(
     name = "test",
     buildbucket = "cr-buildbucket.appspot.com",
+    swarming = "chromium-swarm-dev.appspot.com",
 )
 luci.bucket(
     name = "ci",
@@ -43,6 +44,7 @@ luci.builder(
 #           '  "key": "val"'
 #           '}'
 #       }
+#       swarming_host: "chromium-swarm-dev.appspot.com"
 #       recipe {
 #         name: "recipe"
 #         cipd_package: "cipd/package"
