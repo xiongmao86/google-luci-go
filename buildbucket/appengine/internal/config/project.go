@@ -619,19 +619,16 @@ func validateBuilderCfg(ctx *validation.Context, b *pb.BuilderConfig, wellKnownE
 		validateTaskBackend(ctx, b.BackendAlt)
 	}
 
-	// If neither backend is set, use swarming
-	if b.GetBackend() == nil && b.GetBackendAlt() == nil {
-		// validate swarming_host
-		validateHostname(ctx, "swarming_host", b.SwarmingHost)
+	// validate swarming_host
+	validateHostname(ctx, "swarming_host", b.SwarmingHost)
 
-		// validate swarming_tags
-		for i, swarmingTag := range b.SwarmingTags {
-			ctx.Enter("swarming_tags #%d", i)
-			if swarmingTag != "vpython:native-python-wrapper" {
-				ctx.Errorf("Deprecated. Used only to enable \"vpython:native-python-wrapper\"")
-			}
-			ctx.Exit()
+	// validate swarming_tags
+	for i, swarmingTag := range b.SwarmingTags {
+		ctx.Enter("swarming_tags #%d", i)
+		if swarmingTag != "vpython:native-python-wrapper" {
+			ctx.Errorf("Deprecated. Used only to enable \"vpython:native-python-wrapper\"")
 		}
+		ctx.Exit()
 	}
 
 	validateDimensions(ctx, b.Dimensions)
