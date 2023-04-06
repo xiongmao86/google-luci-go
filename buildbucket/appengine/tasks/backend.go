@@ -18,6 +18,7 @@ import (
 	"context"
 	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"strconv"
 	"strings"
@@ -47,6 +48,7 @@ import (
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/buildbucket/protoutil"
 )
 
 const (
@@ -314,6 +316,18 @@ func extractCipdDetails(ctx context.Context, project string, infra *pb.BuildInfr
 	return
 }
 
+func markBuildInfraFailure(ctx context.Context, build *model.Build, infra *model.BuildInfra, summary_markdown string) error {
+	now := clock.Now(ctx).UTC()
+	protoutil.SetStatus(now, build.Proto, pb.Status_INFRA_FAILURE)
+	build.Proto.SummaryMarkdown = summary_markdown
+	infra.Proto.Backend.Task.Status = pb.Status_INFRA_FAILURE
+	logging.Debugf(ctx, fmt.Sprintf("Build %d status has now been set as INFRA_FAILURE.", build.ID))
+	if err := datastore.Put(ctx, build, infra); err != nil {
+		return tq.Fatal.Apply(errors.Annotate(err, "failed to create a backend task and mark build as INFRA_FAILURE").Err())
+	}
+	return nil
+}
+
 // CreateBackendTask creates a backend task for the build.
 func CreateBackendTask(ctx context.Context, buildID int64) error {
 	bld := &model.Build{ID: buildID}
@@ -348,6 +362,10 @@ func CreateBackendTask(ctx context.Context, buildID int64) error {
 			logging.Errorf(ctx, "Give up backend task creation retry after %s", runTaskGiveUpTimeout.String())
 		}
 		logging.Errorf(ctx, "Backend task creation failure:%s. RunTask request: %+v", err, taskReq)
+		dsPutErr := markBuildInfraFailure(ctx, bld, infra, fmt.Sprintf("Backend task creation failure. See Cloud Task logs for RunTask request: %+v", taskReq))
+		if dsPutErr != nil {
+			return dsPutErr
+		}
 		return tq.Fatal.Apply(errors.Annotate(err, "failed to create a backend task").Err())
 	}
 	return nil
