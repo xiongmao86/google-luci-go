@@ -69,6 +69,30 @@
       },
       "revId": "45cfd7e2edae30d45c2c33d52f991e0d3878d3b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c1a2d14_aca2c3eb",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-04-06T21:08:24Z",
+      "side": 1,
+      "message": "You mean not setting task status? I guess that\u0027s also fine, since the Build status is already set to infra_failure. That\u0027s the primary status we care about. It will save one datastore call to fetch the BuildInfra entity.",
+      "parentUuid": "f2812a64_a4592896",
+      "range": {
+        "startLine": 365,
+        "startChar": 14,
+        "endLine": 365,
+        "endChar": 35
+      },
+      "revId": "45cfd7e2edae30d45c2c33d52f991e0d3878d3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
