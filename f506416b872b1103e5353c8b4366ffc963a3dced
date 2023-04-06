@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4bc56b5_be8029b8",
+        "filename": "logdog/appengine/cmd/coordinator/default/cron.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-06T04:12:24Z",
+      "side": 0,
+      "message": "good call, done.",
+      "parentUuid": "66825a90_bc7f04a3",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "f506416b872b1103e5353c8b4366ffc963a3dced",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d301f57_a1c15f53",

@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df5d1a79_156e4aa3",
+        "filename": "logdog/api/endpoints/coordinator/logs/v1/logs.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-06T04:12:24Z",
+      "side": 1,
+      "message": "I just put DEPRECATED in front of the existing comment 😊",
+      "parentUuid": "93e65f1c_5f1bd954",
+      "range": {
+        "startLine": 200,
+        "startChar": 18,
+        "endLine": 200,
+        "endChar": 23
+      },
+      "revId": "ea667bc44b4a13541c07ae721e45c32619c6dcf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66188caf_00f820ba",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-05T21:53:43Z",
       "side": 1,
       "message": "older or `older`",
+      "range": {
+        "startLine": 204,
+        "startChar": 17,
+        "endLine": 204,
+        "endChar": 18
+      },
+      "revId": "ea667bc44b4a13541c07ae721e45c32619c6dcf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "919ff7e7_ef4d3574",
+        "filename": "logdog/api/endpoints/coordinator/logs/v1/logs.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-06T04:12:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66188caf_00f820ba",
       "range": {
         "startLine": 204,
         "startChar": 17,
