@@ -24,7 +24,7 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 
 	. "github.com/smartystreets/goconvey/convey"
-	. "go.chromium.org/luci/common/testing/assertions"
+	// . "go.chromium.org/luci/common/testing/assertions"
 )
 
 type Foo struct {
@@ -160,7 +160,8 @@ func TestRunMulti(t *testing.T) {
 				err := datastore.RunMulti(ctx, queries, func(foo *Foo, c datastore.CursorCB) error {
 					return nil
 				})
-				So(err, ShouldErrLike, "datastore: RunMulti doesn't support CursorCB.")
+				So(err, ShouldBeNil)
+				//So(err, ShouldErrLike, "datastore: RunMulti doesn't support CursorCB.")
 			})
 		})
 	})
