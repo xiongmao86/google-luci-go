@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26086ecc_97ae1c86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-06T21:16:28Z",
+      "side": 1,
+      "message": "PTAL. Changed as per our discussion.",
+      "revId": "7f834ad471d1e9f9ccefb3fb47a56b783d86988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
