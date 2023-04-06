@@ -93,6 +93,30 @@
       },
       "revId": "45cfd7e2edae30d45c2c33d52f991e0d3878d3b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceaaa034_2b32a85e",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-04-06T21:19:02Z",
+      "side": 1,
+      "message": "Chatted with Chan, this is create a task flow. If it fails, a task never gets created. No point to set the task status for a non-existent task. Yeah, we should use the `faileBuild` as it is.",
+      "parentUuid": "8c1a2d14_aca2c3eb",
+      "range": {
+        "startLine": 365,
+        "startChar": 14,
+        "endLine": 365,
+        "endChar": 35
+      },
+      "revId": "45cfd7e2edae30d45c2c33d52f991e0d3878d3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
