@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b040822a_02455be2",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-04-06T21:01:49Z",
+      "side": 1,
+      "message": "`build` entity may be stale. This build is fetched at L335. During this period, some other flows may change the build entity in Datastore. If directly write it into Datastore, it may override some changed stuff. See the suggestion in another comment.",
+      "range": {
+        "startLine": 325,
+        "startChar": 30,
+        "endLine": 325,
+        "endChar": 35
+      },
+      "revId": "45cfd7e2edae30d45c2c33d52f991e0d3878d3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a01771bf_a0dd5c47",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-04-06T21:01:49Z",
+      "side": 1,
+      "message": "Can reuse this `failbuild` function [1] where it fetches the latest build info, put it in infra_failure, and also trigger other hooks, e.g metrics, notifications, bq, etc. \n\nIn that function, you can add a piece of code to check if it has infra.bankend.task.id. If yes, set the task status as well.\n\n\n[1]https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/tasks/swarming.go;l\u003d590",
+      "range": {
+        "startLine": 365,
+        "startChar": 14,
+        "endLine": 365,
+        "endChar": 35
+      },
+      "revId": "45cfd7e2edae30d45c2c33d52f991e0d3878d3b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
