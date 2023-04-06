@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30d960d4_33e69b9f",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/infra_section/ancestor_build_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-06T00:03:20Z",
+      "side": 1,
+      "message": "super nit: put the `{\u0027 \u0027}` in a new line",
+      "revId": "e16e61373e98bbddda36d51b16f63245fb6f9819",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
