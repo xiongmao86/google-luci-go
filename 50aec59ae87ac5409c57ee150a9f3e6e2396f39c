@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dbb956e_aa685737",
+        "filename": "auth_service/internal/realmsinternals/expansion.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-04-06T04:53:41Z",
+      "side": 1,
+      "message": "Nit: ErrImpossibleRole",
+      "revId": "50aec59ae87ac5409c57ee150a9f3e6e2396f39c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
