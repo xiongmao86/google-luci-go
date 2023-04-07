@@ -84,6 +84,21 @@ func expireBuilds(ctx context.Context, bs []*model.Build, mr parallel.MultiRunne
 				}
 			}
 			workC <- func() error { return datastore.Put(ctx, toUpdate) }
+			workC <- func() error {
+				buildStatuses := make([]*model.BuildStatus, 0, len(toUpdate))
+				for _, b := range toUpdate {
+					buildStatuses = append(buildStatuses, &model.BuildStatus{
+						Build: datastore.KeyForObj(ctx, b),
+					})
+				}
+				if err := datastore.Get(ctx, buildStatuses); err != nil {
+					return err
+				}
+				for _, s := range buildStatuses {
+					s.Status = pb.Status_INFRA_FAILURE
+				}
+				return datastore.Put(ctx, buildStatuses)
+			}
 		})
 	}, nil)
 
@@ -195,6 +210,21 @@ func resetLeases(ctx context.Context, bs []*model.Build, mr parallel.MultiRunner
 				workC <- func() error { return tasks.NotifyPubSub(ctx, b) }
 			}
 			workC <- func() error { return datastore.Put(ctx, toReset) }
+			workC <- func() error {
+				buildStatuses := make([]*model.BuildStatus, 0, len(toReset))
+				for _, b := range toReset {
+					buildStatuses = append(buildStatuses, &model.BuildStatus{
+						Build: datastore.KeyForObj(ctx, b),
+					})
+				}
+				if err := datastore.Get(ctx, buildStatuses); err != nil {
+					return err
+				}
+				for _, s := range buildStatuses {
+					s.Status = pb.Status_SCHEDULED
+				}
+				return datastore.Put(ctx, buildStatuses)
+			}
 		})
 	}, nil)
 
