@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3cfa16_bfbbb14e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-07T20:39:12Z",
+      "side": 1,
+      "message": "PTAL, please don\u0027t hate. I very much dislike the standard React way of \"managed components\" when used together with heavy things like ACE editor (I also finally realized why typing in modern web UIs can be so slow...).",
+      "revId": "9b12d348cd60ab3416930449d7158954b476f420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99155ddc_d90b3932",
+        "filename": "web/rpcexplorer2/src/components/request_editor.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-07T20:39:12Z",
+      "side": 1,
+      "message": "This stuff is needed to support auto-complete and Ctrl+F. Without it, it errors out at runtime with some null reference errors.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 46
+      },
+      "revId": "9b12d348cd60ab3416930449d7158954b476f420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
