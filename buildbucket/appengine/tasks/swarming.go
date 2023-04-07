@@ -326,7 +326,8 @@ func syncBuildWithTaskResult(ctx context.Context, buildID int64, taskID string, 
 	}
 	err = datastore.RunInTransaction(ctx, func(ctx context.Context) (err error) {
 		infra := &model.BuildInfra{Build: datastore.KeyForObj(ctx, bld)}
-		if err := datastore.Get(ctx, bld, infra); err != nil {
+		bs := &model.BuildStatus{Build: datastore.KeyForObj(ctx, bld)}
+		if err := datastore.Get(ctx, bld, infra, bs); err != nil {
 			return transient.Tag.Apply(errors.Annotate(err, "failed to fetch build or buildInfra: %d", bld.ID).Err())
 		}
 		oldStatus := bld.Status
@@ -339,8 +340,12 @@ func syncBuildWithTaskResult(ctx context.Context, buildID int64, taskID string, 
 			return nil
 		}
 
-		statusChanged = oldStatus != bld.Proto.Status
 		toPut := []any{bld, infra}
+		statusChanged = oldStatus != bld.Proto.Status
+		if statusChanged {
+			bs.Status = bld.Proto.Status
+			toPut = append(toPut, bs)
+		}
 		switch {
 		case statusChanged && bld.Proto.Status == pb.Status_STARTED:
 			if err := NotifyPubSub(ctx, bld); err != nil {
