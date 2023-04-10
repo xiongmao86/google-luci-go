@@ -51,6 +51,24 @@
       "parentUuid": "955b6bc5_73ccd031",
       "revId": "7445db38388dabb116944220a6b78cecc135417e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97d1872d_029b62d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-04-10T23:18:29Z",
+      "side": 1,
+      "message": "I was thinking in `GetBuildStatus` API, it\u0027s okay to support eventual consistency instead of strong consistency. It can bear a few seconds delay. But a disadvantage is that how reliable a Pubsub channel is.  For example, if it guarantees at least one delivery. Otherwise, we has to create a back up flow to do a regular check (like swarming_build_sync flow.)\n\n\nI have another idea:\nHow about in `GetBuildStatus` API:\n1 check if `BuildStatus` exists\n- 2.1 If yes, return\n- 2.2 If not, fall back to `Build`, and then cache `BuildStatus`\n\nI\u0027d rather think `BuildStatus` a \"cache\" instead of a datastore entity in general purpose.\n\nDoing so, we can save tons of changes to reduce maintenance cost. (Image,  there may be other places which can change the status, and the developers may be easy to forget to change `BuildStatus`).  Besides, in this way, it guarantee the real time sync.",
+      "parentUuid": "ac31b01b_75a67121",
+      "revId": "7445db38388dabb116944220a6b78cecc135417e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
