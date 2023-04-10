@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38f119e9_1032b876",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-10T17:35:58Z",
+      "side": 1,
+      "message": "lgtm w/ a nit",
+      "revId": "40db9a930bf5900b0c73b4634e4c42e302835646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc3383f1_a6a99e92",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-10T17:35:58Z",
+      "side": 1,
+      "message": "Nit: this msg would become the build\u0027s summary_markdown. I wonder how useful is the \"See Cloud Task logs for RunTask request: %+v\" part.",
+      "range": {
+        "startLine": 389,
+        "startChar": 37,
+        "endLine": 389,
+        "endChar": 136
+      },
+      "revId": "40db9a930bf5900b0c73b4634e4c42e302835646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
