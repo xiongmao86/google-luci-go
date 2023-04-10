@@ -87,6 +87,24 @@
       "parentUuid": "97d1872d_029b62d7",
       "revId": "7445db38388dabb116944220a6b78cecc135417e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35f726d5_d739aa54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-10T23:48:32Z",
+      "side": 1,
+      "message": "\u003e I was thinking in `GetBuildStatus` API, it\u0027s okay to support eventual consistency instead of strong consistency. \n\nI don\u0027t think the delay is OK for `GetBuildStatus` RPC, which could cause confusion. I mean we would not accept `GetBuild` returns stale data, right? And how is `GetBuildStatus` different?\n\u003e \n\u003e \n\u003e I have another idea:\n\u003e How about in `GetBuildStatus` API:\n\u003e 1 check if `BuildStatus` exists\n\u003e - 2.1 If yes, return\n\u003e - 2.2 If not, fall back to `Build`, and then cache `BuildStatus`\n\nFalling back to `Build` if `BuildStatus` doesn\u0027t exist in `GetBuildStatus` is already a part of my plan, but I don\u0027t plan to do backfill in GetBuildStatus: I want to keep the RPC as read only, I don\u0027t see the benefit of backing fill.\n\n\u003e I\u0027d rather think BuildStatus a \"cache\" instead of a datastore entity in general purpose.\nWDYM? The current implementation also uses BuildStatus as a \"cache\".",
+      "parentUuid": "97d1872d_029b62d7",
+      "revId": "7445db38388dabb116944220a6b78cecc135417e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
