@@ -33,6 +33,24 @@
       "message": "emm, it changes code everywhere, which increases the difficulty for future maintenance. \n \nAnother idea comes to my mind. How about Buildbucket also create a subscription for `builds_v2` pubsub topic? It\u0027s a dedicated channel for all build status notifications, which fits perfectly for our use case. \n\nPros: There will be only one central place to change `BuildStatus` entity. Easier to maintain and read. \n\nCons: There may be a slight delay to reflect the real status. But for CTP and `bb collect` scenarios, they don\u0027t need it that much realtime data.",
       "revId": "7445db38388dabb116944220a6b78cecc135417e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac31b01b_75a67121",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-10T21:30:15Z",
+      "side": 1,
+      "message": "I\u0027m not sure about that: it means the changes of a Build\u0027s status and its BuildStatus are async.",
+      "parentUuid": "955b6bc5_73ccd031",
+      "revId": "7445db38388dabb116944220a6b78cecc135417e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
