@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "322c9a79_82498427",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-10T17:17:51Z",
+      "side": 1,
+      "message": "was discussed in https://chat.google.com/room/AAAAo8j1x7g/OgGLy0mrOBg",
+      "parentUuid": "1de58962_97d2f76b",
+      "range": {
+        "startLine": 617,
+        "startChar": 0,
+        "endLine": 618,
+        "endChar": 55
+      },
+      "revId": "2c5409daf04393b22fe83c4ff4702396c15722d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "101ebe55_e393472e",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9462c8d_3faa660a",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-10T17:17:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "101ebe55_e393472e",
+      "range": {
+        "startLine": 477,
+        "startChar": 0,
+        "endLine": 477,
+        "endChar": 8
+      },
+      "revId": "2c5409daf04393b22fe83c4ff4702396c15722d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f129758c_bc6d11ea",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-04-06T21:38:23Z",
       "side": 1,
       "message": "In the case that the builder already has backend or backend_alt, if swarming_host is not set, I don\u0027t think we need to use the default swarming_host?\n\nHow about something like below:\n\n```\nswarming_host \u003d node.props.swarming_host\nif node.props.backend \u003d\u003d None and node.props.backend_alt \u003d\u003d None and not swarming_host:\n  if not def_swarming_host:\n                def_swarming_host \u003d get_service(\"swarming\", \"defining builders\").host\n  swarming_host \u003d def_swarming_host\n  \nif swarming_host:\n  bldr_config.swarming_host \u003d swarming_host\n  bldr_config.swarming_tags \u003d node.props.swarming_tags\n```",
+      "range": {
+        "startLine": 478,
+        "startChar": 0,
+        "endLine": 484,
+        "endChar": 60
+      },
+      "revId": "2c5409daf04393b22fe83c4ff4702396c15722d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4dac665_b6d50990",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/generators.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-10T17:17:51Z",
+      "side": 1,
+      "message": "yes this is correct.  I will make this change.",
+      "parentUuid": "f129758c_bc6d11ea",
       "range": {
         "startLine": 478,
         "startChar": 0,
