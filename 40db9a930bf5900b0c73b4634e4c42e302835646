@@ -39,6 +39,30 @@
       },
       "revId": "40db9a930bf5900b0c73b4634e4c42e302835646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bced92d_55348e59",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-10T17:49:05Z",
+      "side": 1,
+      "message": "It depends on if users have the ability to check buildbucket logs. If not then they open a bug with us and it would be easier for us to debug since we wouldn\u0027t have to dig for the request id. But can remove if you think otherwise.",
+      "parentUuid": "fc3383f1_a6a99e92",
+      "range": {
+        "startLine": 389,
+        "startChar": 37,
+        "endLine": 389,
+        "endChar": 136
+      },
+      "revId": "40db9a930bf5900b0c73b4634e4c42e302835646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
