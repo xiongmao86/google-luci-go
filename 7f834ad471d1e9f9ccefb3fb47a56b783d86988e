@@ -77,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a0cd6f8a_40a3d9db",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-10T23:08:07Z",
+      "side": 1,
+      "message": "Consider a query list say `q \u003d [..., q_x, q_y, ...]` and cursor `c`. We stop after reading `a` from `q_x` when the state looked like `..., q_x \u003d {a, b,...}, q_y \u003d {a, ...}, ...` and get a cursor `c_2`. The new state looks like `..., q_x \u003d {b,...}, q_y \u003d {a, ...}, ...`. When we run the same query with `c_2`. The response will first be `a` from `q_y`.\n\nThis means we will return `a` again. So, I wrote a claim that we only return unique responses for a given rpc call.",
+      "parentUuid": "c5736321_8977ca9d",
+      "range": {
+        "startLine": 409,
+        "startChar": 26,
+        "endLine": 409,
+        "endChar": 35
+      },
+      "revId": "7f834ad471d1e9f9ccefb3fb47a56b783d86988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8515f844_1fafc657",
         "filename": "gae/service/datastore/interface.go",
         "patchSetId": 14
@@ -88,6 +112,30 @@
       "writtenOn": "2023-04-10T17:30:41Z",
       "side": 1,
       "message": "I think this can be pulled out of the loop, if it has a closure over cursorMap? Otherwise this will generate a new closure on every loop iteration.  You could also make an explicit runMultiState struct with methods, passing the method as the callback.",
+      "range": {
+        "startLine": 468,
+        "startChar": 14,
+        "endLine": 468,
+        "endChar": 15
+      },
+      "revId": "7f834ad471d1e9f9ccefb3fb47a56b783d86988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d32e3f8_99690fe6",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-10T23:08:07Z",
+      "side": 1,
+      "message": "Right. Didn\u0027t realize this. Moved out of the loop.",
+      "parentUuid": "8515f844_1fafc657",
       "range": {
         "startLine": 468,
         "startChar": 14,
@@ -117,6 +165,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73399fd0_2e90dd1d",
+        "filename": "gae/service/datastore/internal/protos/blob/cursors.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-10T23:08:07Z",
+      "side": 1,
+      "message": "I\u0027m not really good at naming. Changed this to `multicursor`. Hope there isn\u0027t a `multicursor` too.",
+      "parentUuid": "7419f023_d6273baa",
+      "revId": "7f834ad471d1e9f9ccefb3fb47a56b783d86988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9023790_7bbe3d71",
         "filename": "gae/service/datastore/internal/protos/blob/cursors.proto",
         "patchSetId": 14
@@ -128,6 +194,24 @@
       "writtenOn": "2023-04-10T17:30:41Z",
       "side": 1,
       "message": "I would say something like \"currently `0.0.1`\"?\n\n(but I think an uint64 field would also be sufficient for this?)",
+      "revId": "7f834ad471d1e9f9ccefb3fb47a56b783d86988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09908762_2709351b",
+        "filename": "gae/service/datastore/internal/protos/blob/cursors.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-10T23:08:07Z",
+      "side": 1,
+      "message": "Changed to uint64.",
+      "parentUuid": "f9023790_7bbe3d71",
       "revId": "7f834ad471d1e9f9ccefb3fb47a56b783d86988e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -151,6 +235,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6d704ce3_1c9926df",
+        "filename": "gae/service/datastore/multicursor.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-10T23:08:07Z",
+      "side": 1,
+      "message": "It won\u0027t work because of the [`mod`](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/gae/service/datastore/query.go;l\u003d270) function. I\u0027ll have to sort the new list to given list order before returning",
+      "parentUuid": "d4aef1e5_a8950225",
+      "revId": "7f834ad471d1e9f9ccefb3fb47a56b783d86988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0016fcf_4e57f231",
         "filename": "gae/service/datastore/query.go",
         "patchSetId": 14
@@ -162,6 +264,24 @@
       "writtenOn": "2023-04-10T17:30:41Z",
       "side": 1,
       "message": "note the https://pkg.go.dev/go.chromium.org/luci@v0.0.0-20230406225525-943758f8accb/common/data/sortby package, which is pretty helpful for writing these sorts of things.",
+      "revId": "7f834ad471d1e9f9ccefb3fb47a56b783d86988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b20dd8fd_ffca4d68",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-10T23:08:07Z",
+      "side": 1,
+      "message": "Should have seen this before. I say we keep this (at least makes reading easier)",
+      "parentUuid": "d0016fcf_4e57f231",
       "revId": "7f834ad471d1e9f9ccefb3fb47a56b783d86988e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
