@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "144d50ef_801e63b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-10T21:18:32Z",
+      "side": 1,
+      "message": "PTAL.\n\nMy plan on removing the `-start-build-first` flag:\n1. land this\n2. deploy bbagent\n3. revert https://crrev.com/c/4328467\n4. remove the `-start-build-first` flag",
+      "revId": "d3e8cf59ecddf37c5daf89ca3def53c8bc5dbe85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
