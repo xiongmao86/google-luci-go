@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "491555ba_2302764b",
+        "filename": "logdog/api/endpoints/coordinator/logs/v1/logs.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-10T16:50:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a30e6c6a_34161efe",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 14
+      },
+      "revId": "ea667bc44b4a13541c07ae721e45c32619c6dcf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "518d8e8e_698af898",
