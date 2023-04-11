@@ -63,6 +63,30 @@
       },
       "revId": "40db9a930bf5900b0c73b4634e4c42e302835646",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b7d1ef8_4a29df6f",
+        "filename": "buildbucket/appengine/tasks/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-11T18:57:13Z",
+      "side": 1,
+      "message": "I\u0027m leaning toward removing it. Since the info is only for us, and may cause confusion for users.",
+      "parentUuid": "8bced92d_55348e59",
+      "range": {
+        "startLine": 389,
+        "startChar": 37,
+        "endLine": 389,
+        "endChar": 136
+      },
+      "revId": "40db9a930bf5900b0c73b4634e4c42e302835646",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
