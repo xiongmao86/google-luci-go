@@ -152,17 +152,9 @@ func Run(srv *server.Server, templatePath string) {
 	r.GET("/configs.js", baseMW, handleError(configsJSHandler))
 
 	r.GET("/auth-state", baseAuthMW, handleError(getAuthState))
-}
 
-// handleError is a wrapper for a handler so that the handler can return an error
-// rather than call ErrorHandler directly.
-// This should be used for handlers that render webpages.
-func handleError(handler func(c *router.Context) error) func(c *router.Context) {
-	return func(c *router.Context) {
-		if err := handler(c); err != nil {
-			ErrorHandler(c, err)
-		}
-	}
+	server := Server{}
+	server.RegisterRoutes(r, baseAuthMW)
 }
 
 // redirect returns a handler that responds with given HTTP status
