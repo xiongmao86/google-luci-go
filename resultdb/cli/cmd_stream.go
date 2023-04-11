@@ -144,12 +144,25 @@ func cmdStream(p Params) *subcommands.Command {
 			r.Flags.TextVar(&r.invProperties, "inv-properties", &invProperties{}, text.Doc(`
 				Stringified JSON object that contains structured,
 				domain-specific properties of the invocation.
-				The command will fail if the 'properties' is already set on the invocation
-				(NOT ENFORCED YET).
+				The command will fail if properties have already been set on
+				the invocation (NOT ENFORCED YET).
 			`))
 			r.Flags.StringVar(&r.invPropertiesFile, "inv-properties-file", "", text.Doc(`
 				Similar to -inv-properties but takes a path to the file that contains the JSON object.
 				Cannot be used when -inv-properties is specified.
+			`))
+			r.Flags.TextVar(&r.sourceSpec, "source-spec", &sourceSpec{}, text.Doc(`
+				JSON-serialized luci.resultdb.v1.SourceSpec object that
+				contains information about the code sources tested by the
+				invocation.
+				This command will fail if the source_spec has already been set
+				on the invocation (NOT ENFORCED YET).
+			`))
+			r.Flags.StringVar(&r.sourceSpecFile, "source-spec-file", "", text.Doc(`
+				Similar to -source-spec, but takes the path to a file that
+				contains the JSON-serialized luci.resultdb.v1.SourceSpec
+				object.
+				Cannot be used in combination with -source-spec.
 			`))
 			return r
 		},
@@ -189,6 +202,39 @@ func (s *invProperties) MarshalText() (text []byte, err error) {
 	return protojson.Marshal(s.Struct)
 }
 
+type sourceSpec struct {
+	*pb.SourceSpec
+}
+
+// Implements encoding.TextUnmarshaler.
+func (s *sourceSpec) UnmarshalText(text []byte) error {
+	// Treat empty text as nil. This indicates that the source spec is not
+	// specified and will not be updated.
+	// '{}' means the source spec should be set to an empty object.
+	if len(text) == 0 {
+		s.SourceSpec = nil
+		return nil
+	}
+
+	sourceSpec := &pb.SourceSpec{}
+	if err := protojson.Unmarshal(text, sourceSpec); err != nil {
+		return err
+	}
+	s.SourceSpec = sourceSpec
+	return nil
+}
+
+// Implements encoding.TextMarshaler.
+func (s *sourceSpec) MarshalText() (text []byte, err error) {
+	// Serialize nil struct to empty string so nil struct won't be serialized as
+	// '{}'.
+	if s.SourceSpec == nil {
+		return nil, nil
+	}
+
+	return protojson.Marshal(s.SourceSpec)
+}
+
 type streamRun struct {
 	baseCommandRun
 
@@ -207,6 +253,8 @@ type streamRun struct {
 	exonerateUnexpectedPass bool
 	invPropertiesFile       string
 	invProperties           invProperties
+	sourceSpecFile          string
+	sourceSpec              sourceSpec
 	// TODO(ddoman): add flags
 	// - invocation-tag
 	// - log-file
@@ -228,6 +276,9 @@ func (r *streamRun) validate(ctx context.Context, args []string) (err error) {
 	}
 	if r.invProperties.Struct != nil && r.invPropertiesFile != "" {
 		return errors.Reason("cannot specify both -inv-properties and -inv-properties-file at the same time").Err()
+	}
+	if r.sourceSpec.SourceSpec != nil && r.sourceSpecFile != "" {
+		return errors.Reason("cannot specify both -source-spec and -source-spec-file at the same time").Err()
 	}
 	return nil
 }
@@ -296,10 +347,12 @@ func (r *streamRun) Run(a subcommands.Application, args []string, env subcommand
 	if err != nil {
 		return r.done(errors.Annotate(err, "get invocation properties from arguments").Err())
 	}
-	if invProperties != nil {
-		if err := r.updateInvProperties(ctx, invProperties); err != nil {
-			return r.done(err)
-		}
+	sourceSpec, err := r.sourceSpecFromArgs(ctx)
+	if err != nil {
+		return r.done(errors.Annotate(err, "get source spec from arguments").Err())
+	}
+	if err := r.updateInvocation(ctx, invProperties, sourceSpec); err != nil {
+		return r.done(err)
 	}
 
 	defer func() {
@@ -442,15 +495,45 @@ func (r *streamRun) invPropertiesFromArgs(ctx context.Context) (*structpb.Struct
 		logging.Warningf(ctx, "rdb-stream: %s does not exist", r.invPropertiesFile)
 		return nil, nil
 	case err != nil:
-		return nil, err
+		return nil, errors.Annotate(err, "read file").Err()
 	}
 
 	properties := &structpb.Struct{}
 	if err = protojson.Unmarshal(f, properties); err != nil {
-		return nil, err
+		return nil, errors.Annotate(err, "unmarshal file").Err()
 	}
 
 	return properties, nil
+}
+
+// sourceSpecFromArgs gets the invocation source spec from arguments.
+// If r.sourceSpec is set, return it.
+// If r.sourceSpecFile is set, parse the file and return the value.
+// Return nil if neither are set.
+func (r *streamRun) sourceSpecFromArgs(ctx context.Context) (*pb.SourceSpec, error) {
+	if r.sourceSpec.SourceSpec != nil {
+		return r.sourceSpec.SourceSpec, nil
+	}
+
+	if r.sourceSpecFile == "" {
+		return nil, nil
+	}
+
+	f, err := os.ReadFile(r.sourceSpecFile)
+	switch {
+	case os.IsNotExist(err):
+		logging.Warningf(ctx, "rdb-stream: %s does not exist", r.sourceSpecFile)
+		return nil, nil
+	case err != nil:
+		return nil, errors.Annotate(err, "read file").Err()
+	}
+
+	sourceSpec := &pb.SourceSpec{}
+	if err = protojson.Unmarshal(f, sourceSpec); err != nil {
+		return nil, errors.Annotate(err, "unmarshal file").Err()
+	}
+
+	return sourceSpec, nil
 }
 
 func (r *streamRun) createInvocation(ctx context.Context, realm string) (ret lucictx.ResultDBInvocation, err error) {
@@ -489,17 +572,28 @@ func (r *streamRun) includeInvocation(ctx context.Context, parent, child *lucict
 	return err
 }
 
-// updateInvProperties sets the properties on the invocation.
-func (r *streamRun) updateInvProperties(ctx context.Context, properties *structpb.Struct) error {
+// updateInvocation sets the properties and/or source spec on the invocation.
+func (r *streamRun) updateInvocation(ctx context.Context, properties *structpb.Struct, sourceSpec *pb.SourceSpec) error {
 	ctx = metadata.AppendToOutgoingContext(ctx, pb.UpdateTokenMetadataKey, r.invocation.UpdateToken)
-	_, err := r.recorder.UpdateInvocation(ctx, &pb.UpdateInvocationRequest{
+	request := &pb.UpdateInvocationRequest{
 		Invocation: &pb.Invocation{
-			Name:       r.invocation.Name,
-			Properties: properties,
+			Name: r.invocation.Name,
 		},
-		UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{"properties"}},
-	})
-	return err
+		UpdateMask: &fieldmaskpb.FieldMask{Paths: []string{}},
+	}
+	if properties != nil {
+		request.Invocation.Properties = properties
+		request.UpdateMask.Paths = append(request.UpdateMask.Paths, "properties")
+	}
+	if sourceSpec != nil {
+		request.Invocation.SourceSpec = sourceSpec
+		request.UpdateMask.Paths = append(request.UpdateMask.Paths, "source_spec")
+	}
+	if len(request.UpdateMask.Paths) > 0 {
+		_, err := r.recorder.UpdateInvocation(ctx, request)
+		return err
+	}
+	return nil
 }
 
 // finalizeInvocation finalizes the invocation.
