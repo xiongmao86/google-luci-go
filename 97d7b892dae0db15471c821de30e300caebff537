@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02284dbd_5f1fac8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-11T03:42:56Z",
+      "side": 1,
+      "message": "I think the impact will be modest. The average cache entry is around 266 bytes (key+value). Over time, we would expect ~1 source spec per entry. This would be on the order of 100 bytes. This will cut retention time by 25% or so.\n\nSome months ago, we doubled the Memorystore capacity to smooth over changes between cache versions. I don\u0027t think we need to do anything more here.",
+      "parentUuid": "155a8b8d_ed7be5a6",
+      "revId": "97d7b892dae0db15471c821de30e300caebff537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebee40b1_a184eb8a",
@@ -42,6 +60,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b98a84c_8d64572d",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-11T03:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebee40b1_a184eb8a",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 0
+      },
+      "revId": "97d7b892dae0db15471c821de30e300caebff537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6797c7ff_e2614984",
@@ -55,6 +97,30 @@
       "writtenOn": "2023-04-11T01:27:49Z",
       "side": 1,
       "message": "Is this important, or can you leave it undefined?  Since this is defined as the return order from another function this comment could get outdated (and be very misleading)",
+      "range": {
+        "startLine": 169,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 50
+      },
+      "revId": "97d7b892dae0db15471c821de30e300caebff537",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0db9377_e137f155",
+        "filename": "resultdb/internal/invocations/graph/graph.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-11T03:42:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6797c7ff_e2614984",
       "range": {
         "startLine": 169,
         "startChar": 4,
