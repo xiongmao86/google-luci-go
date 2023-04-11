@@ -22,6 +22,30 @@
       },
       "revId": "7fcf8192e47af7516e2712c7cfa7452ee8bf4df0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b66774_d49e66b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-04-11T04:02:13Z",
+      "side": 1,
+      "message": "Thanks. You can run `npm run test`\nAnd there\u0027s already a CL for this.\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4402951",
+      "parentUuid": "7983e846_e32b3c2f",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 9
+      },
+      "revId": "7fcf8192e47af7516e2712c7cfa7452ee8bf4df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
