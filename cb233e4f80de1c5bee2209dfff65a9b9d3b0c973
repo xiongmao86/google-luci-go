@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39327f1c_bb37242c",
+        "filename": "web/rpcexplorer2/src/components/request_editor.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-11T17:57:08Z",
+      "side": 1,
+      "message": "nit: a more formal name like RequestEditorProps, but looking at how it\u0027s used, it doesn\u0027t *really* matter",
+      "revId": "cb233e4f80de1c5bee2209dfff65a9b9d3b0c973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0240df0_958f0c1a",
+        "filename": "web/rpcexplorer2/src/components/request_editor.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-11T17:57:08Z",
+      "side": 1,
+      "message": "linux too? or does mac cover? (chromebook users?)",
+      "revId": "cb233e4f80de1c5bee2209dfff65a9b9d3b0c973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
