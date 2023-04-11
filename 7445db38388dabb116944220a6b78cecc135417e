@@ -105,6 +105,24 @@
       "parentUuid": "97d1872d_029b62d7",
       "revId": "7445db38388dabb116944220a6b78cecc135417e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "691a6a9d_98bb7d8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-04-11T00:24:24Z",
+      "side": 1,
+      "message": "\u003e I mean we would not accept GetBuild returns stale data, right? And how is GetBuildStatus different?\n\n`GetBuild` is for a general use case while `GetBuildStatus` is designed for only `bb collect` use case where customers only care about the status change.  They don\u0027t even know at which time the status get changed. `GetBuildStatus` won\u0027t be used on a time-critical flow. \n\n\u003eI\u0027d rather think BuildStatus a \"cache\" instead of a datastore entity in general purpose.\n\u003eWDYM? The current implementation also uses BuildStatus as a \"cache\".\n\nIt\u0027s a justification that we can change `buildstatus` entity in a GET API flow, since we regard it as a \"cache\".  In a common practice,  a \"cache\" is able to be changed.",
+      "parentUuid": "35f726d5_d739aa54",
+      "revId": "7445db38388dabb116944220a6b78cecc135417e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
