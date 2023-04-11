@@ -33,6 +33,24 @@
       "message": "linux too? or does mac cover? (chromebook users?)",
       "revId": "cb233e4f80de1c5bee2209dfff65a9b9d3b0c973",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34fc6094_fd2ad86a",
+        "filename": "web/rpcexplorer2/src/components/request_editor.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-11T19:53:58Z",
+      "side": 1,
+      "message": "It has only `win` and `mac` fields :) I think `win` is used everywhere except OSX. OSX is special because of the Command key.",
+      "parentUuid": "a0240df0_958f0c1a",
+      "revId": "cb233e4f80de1c5bee2209dfff65a9b9d3b0c973",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
