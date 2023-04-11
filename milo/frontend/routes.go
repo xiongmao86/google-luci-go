@@ -151,6 +151,8 @@ func Run(srv *server.Server, templatePath string) {
 	// Config for ResultUI frontend.
 	r.GET("/configs.js", baseMW, handleError(configsJSHandler))
 
+	// TODO(meiring): Delete when clients have been updated to depend on the
+	// new auth state endpoint, at /auth/openid/state.
 	r.GET("/auth-state", baseAuthMW, handleError(getAuthState))
 }
 
