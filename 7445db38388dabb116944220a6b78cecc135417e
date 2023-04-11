@@ -123,6 +123,24 @@
       "parentUuid": "35f726d5_d739aa54",
       "revId": "7445db38388dabb116944220a6b78cecc135417e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4d2091e_601c85b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-04-11T00:51:15Z",
+      "side": 1,
+      "message": "chatted offline. If don\u0027t want to a regression, changing every code path looks like the only way 😞",
+      "parentUuid": "691a6a9d_98bb7d8e",
+      "revId": "7445db38388dabb116944220a6b78cecc135417e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
