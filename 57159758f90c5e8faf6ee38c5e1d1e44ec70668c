@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f61dc7d_932a87de",
+        "filename": "analysis/frontend/ui/src/components/reclustering_progress_indicator/reclustering_progress_indicator.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-04-11T07:20:26Z",
+      "side": 1,
+      "message": "super nit: remove commented import and change to single line format.",
+      "revId": "57159758f90c5e8faf6ee38c5e1d1e44ec70668c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
