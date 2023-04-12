@@ -34,6 +34,24 @@
       "parentUuid": "e401cc53_2be9f4f7",
       "revId": "de6fff4fe17860ca4fc2ebeec261d68078df9f7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf597ed_869b041a",
+        "filename": "buildbucket/appengine/tasks/swarming.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-12T02:56:23Z",
+      "side": 1,
+      "message": "sorry I think you need to rebase since I moved this function to `backend.go` https://crsrc.org/i/go/src/go.chromium.org/luci/buildbucket/appengine/tasks/backend.go;l\u003d320",
+      "parentUuid": "04ec336f_22e6d689",
+      "revId": "de6fff4fe17860ca4fc2ebeec261d68078df9f7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
