@@ -19,6 +19,7 @@ import (
 	"encoding/hex"
 	"fmt"
 	"sort"
+	"strconv"
 
 	"go.chromium.org/luci/analysis/internal/analysis"
 	"go.chromium.org/luci/analysis/internal/analysis/metrics"
@@ -744,20 +745,9 @@ func (b *BugUpdater) createBug(ctx context.Context, cs *analysis.Cluster) (creat
 		Impact:      ExtractResidualImpact(cs),
 	}
 
-	var system string
-	if b.projectCfg.Config.BugSystem == configpb.ProjectConfig_BUGANIZER {
-		system = bugs.BuganizerSystem
-	} else {
-		system = bugs.MonorailSystem
-		var monorailComponents []string
-		for _, tc := range cs.TopMonorailComponents {
-			// Any monorail component is associated for more than 30% of the
-			// failures in the cluster should be on the filed bug.
-			if tc.Count > ((cs.MetricValues[metrics.Failures.ID].SevenDay.Nominal * 3) / 10) {
-				monorailComponents = append(monorailComponents, tc.Value)
-			}
-		}
-		request.MonorailComponents = monorailComponents
+	system, err := addComponentAndExtractBugSystem(b, cs, request)
+	if err != nil {
+		return false, errors.Annotate(err, "Extracting bug system").Err()
 	}
 	manager := b.managers[system]
 	name, err := manager.Create(ctx, request)
@@ -790,6 +780,59 @@ func (b *BugUpdater) createBug(ctx context.Context, cs *analysis.Cluster) (creat
 	}
 
 	return true, nil
+}
+
+func addComponentAndExtractBugSystem(bugUpdater *BugUpdater, cs *analysis.Cluster, request *bugs.CreateRequest) (string, error) {
+	// If we have no components associated to failures, return the default system.
+	if len(cs.TopMonorailComponents) == 0 && cs.TopBuganizerComponent.Value == "" {
+		return findDefaultBugSystem(bugUpdater), nil
+	}
+
+	var monorailComponents []string
+	// The most impactful monorail component.
+	var topMonorailComponent analysis.TopCount
+	for _, tc := range cs.TopMonorailComponents {
+		// Any monorail component is associated for more than 30% of the
+		// failures in the cluster should be on the filed bug.
+		if tc.Count > ((cs.MetricValues[metrics.Failures.ID].SevenDay.Nominal * 3) / 10) {
+			if tc.Count > topMonorailComponent.Count || topMonorailComponent.Value == "" {
+				topMonorailComponent = tc
+			}
+			monorailComponents = append(monorailComponents, tc.Value)
+		}
+	}
+	request.MonorailComponents = monorailComponents
+
+	if cs.TopBuganizerComponent.Value != "" {
+		var err error
+		request.BuganizerComponent, err = strconv.ParseInt(cs.TopBuganizerComponent.Value, 10, 64)
+		if err != nil {
+			return "", errors.Annotate(err, "convert buganizer component id").Err()
+		}
+		if topMonorailComponent.Value == "" {
+			return bugs.BuganizerSystem, nil
+		} else {
+			// Return the system corresponding with the highest impact.
+			if topMonorailComponent.Count > cs.TopBuganizerComponent.Count {
+				return bugs.MonorailSystem, nil
+			} else if topMonorailComponent.Count == cs.TopBuganizerComponent.Count {
+				// If top components have equal impact, use the configured default system.
+				return findDefaultBugSystem(bugUpdater), nil
+			} else {
+				return bugs.BuganizerSystem, nil
+			}
+		}
+	} else {
+		return bugs.MonorailSystem, nil
+	}
+}
+
+func findDefaultBugSystem(bugUpdater *BugUpdater) string {
+	if bugUpdater.projectCfg.Config.BugSystem == configpb.ProjectConfig_BUGANIZER {
+		return bugs.BuganizerSystem
+	} else {
+		return bugs.MonorailSystem
+	}
 }
 
 func clusterSummaryFromAnalysis(c *analysis.Cluster) *clustering.ClusterSummary {

@@ -93,6 +93,7 @@ type CreateRequest struct {
 	// The monorail components (if any) to use.
 	// This value is ignored for Buganizer.
 	MonorailComponents []string
+	BuganizerComponent int64
 }
 
 // ClusterImpact captures details of a cluster's impact, as needed

@@ -112,13 +112,14 @@ func TestBugManager(t *testing.T) {
 					Comment: "A test is failing ninja://:blink_web_tests/media/my-suite/my-test.html" +
 						commonIssueCommentPart,
 				}
+				expectedIssue.IssueState.Title = "Tests are failing: ninja://:blink_web_tests/media/my-suite/my-test.html"
+
 				bugId, err := bm.Create(ctx, createRequest)
 				So(err, ShouldBeNil)
 				So(bugId, ShouldEqual, "1")
 				So(len(fakeStore.Issues), ShouldEqual, 1)
 				issue := fakeStore.Issues[1]
 
-				expectedIssue.IssueState.Title = "Tests are failing: ninja://:blink_web_tests/media/my-suite/my-test.html"
 				So(issue.Issue, ShouldResembleProto, expectedIssue)
 				So(len(issue.Comments), ShouldEqual, 1)
 				So(issue.Comments[0].Comment, ShouldContainSubstring, "https://luci-analysis-test.appspot.com/b/1")
@@ -129,6 +130,16 @@ func TestBugManager(t *testing.T) {
 				_, err := bm.Create(ctx, createRequest)
 				So(err, ShouldEqual, bugs.ErrCreateSimulated)
 				So(len(fakeStore.Issues), ShouldEqual, 0)
+			})
+
+			Convey("With provided component id", func() {
+				createRequest.BuganizerComponent = 7890
+				bugId, err := bm.Create(ctx, createRequest)
+				So(err, ShouldBeNil)
+				So(bugId, ShouldEqual, "1")
+				So(len(fakeStore.Issues), ShouldEqual, 1)
+				issue := fakeStore.Issues[1]
+				So(issue.Issue.IssueState.ComponentId, ShouldEqual, 7890)
 			})
 		})
 
