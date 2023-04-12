@@ -17,6 +17,8 @@
 
 package main
 
+// space
+
 import (
 	_ "github.com/envoyproxy/protoc-gen-validate"
 	_ "github.com/golang/mock/mockgen"
