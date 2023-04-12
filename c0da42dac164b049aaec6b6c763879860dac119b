@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fd551b6_25bf15d8",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-12T23:56:16Z",
+      "side": 1,
+      "message": "because 0 is treated as \"use default 15s\"\nit is OK to wait 1s when shutting down on GAE/GKE, nothing bad will happen",
+      "range": {
+        "startLine": 599,
+        "startChar": 19,
+        "endLine": 599,
+        "endChar": 30
+      },
+      "revId": "c0da42dac164b049aaec6b6c763879860dac119b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
