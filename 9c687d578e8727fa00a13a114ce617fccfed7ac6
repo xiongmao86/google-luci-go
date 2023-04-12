@@ -1,0 +1,179 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3ad1b2_5a29e36e",
+        "filename": "analysis/internal/analysis/clusters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-12T06:40:55Z",
+      "side": 1,
+      "message": "nit: top_buganizer_components (given this is an array)",
+      "range": {
+        "startLine": 444,
+        "startChar": 8,
+        "endLine": 444,
+        "endChar": 31
+      },
+      "revId": "9c687d578e8727fa00a13a114ce617fccfed7ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1c5cdc1_fd8b3d9b",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-12T06:40:55Z",
+      "side": 1,
+      "message": "\u003e ST1003: var componentId should be componentID\n\nPlease fix.",
+      "parentUuid": "d7810637_4102d34e",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 0
+      },
+      "revId": "9c687d578e8727fa00a13a114ce617fccfed7ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece99494_7fcf9d20",
+        "filename": "analysis/internal/bugs/buganizer/manager_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-12T06:40:55Z",
+      "side": 1,
+      "message": "\u003e ST1003: var bugId should be bugID\n\nPlease fix.",
+      "parentUuid": "7ee25f26_30627fb3",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 0
+      },
+      "revId": "9c687d578e8727fa00a13a114ce617fccfed7ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcae1acf_30cb5c44",
+        "filename": "analysis/internal/bugs/buganizer/manager_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-12T06:40:55Z",
+      "side": 1,
+      "message": "\u003e ST1003: var bugId should be bugID\n\nPlease fix.",
+      "parentUuid": "08bb9c14_19435052",
+      "range": {
+        "startLine": 137,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "9c687d578e8727fa00a13a114ce617fccfed7ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a40fe8df_604ce717",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-12T06:40:55Z",
+      "side": 1,
+      "message": "please add a brief comment as this is a public member",
+      "revId": "9c687d578e8727fa00a13a114ce617fccfed7ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e64cd39_75623322",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-12T06:40:55Z",
+      "side": 1,
+      "message": "I think the method would be more readable if it was refactored as follows:\n\n```\nsystem :\u003d routeToBugSystem(b.projectCfg, cs)\nif system \u003d\u003d bugs.BuganizerSystem {\n   request.BuganizerComponent, err \u003d extractBuganizerComponent(cs)\n   if err !\u003d nil {\n       ...\n   }\n} else { // Monorail\n   request.MonorailComponents \u003d extractMonorailComponents(cs)\n}\n```\n\nThis makes the dataflows clearer by:\n- making the side-effects on `request` much more transparent (indeed, we eliminate helper method that mutates the request and mutate it here directly, in the same context the request is created).\n- narrowing the types passed (i.e. passing the project config instead of the whole BugUpdater), simplifying the cognitive model of what the method could be doing.",
+      "revId": "9c687d578e8727fa00a13a114ce617fccfed7ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f31d503_5fd3fa19",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 750,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-12T06:40:55Z",
+      "side": 1,
+      "message": "nit: use lowercase in error messages",
+      "range": {
+        "startLine": 750,
+        "startChar": 38,
+        "endLine": 750,
+        "endChar": 48
+      },
+      "revId": "9c687d578e8727fa00a13a114ce617fccfed7ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18a1c2f6_cdedd3e5",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-12T06:40:55Z",
+      "side": 1,
+      "message": "micro nit: parse ?",
+      "range": {
+        "startLine": 810,
+        "startChar": 36,
+        "endLine": 810,
+        "endChar": 43
+      },
+      "revId": "9c687d578e8727fa00a13a114ce617fccfed7ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
