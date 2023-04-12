@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73bb6492_07f22b44",
+        "filename": "resultdb/cli/cmd_stream.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-04-12T01:02:34Z",
+      "side": 1,
+      "message": "I think this should be an error not a warning.  Is there a specific scenario you expect users to commonly specify a non-existent file?",
+      "revId": "3aed7f9ae4026bf6197ff4c44c817f8f5eaf05e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
