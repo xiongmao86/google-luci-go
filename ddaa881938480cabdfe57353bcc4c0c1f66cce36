@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7676343d_070fe9f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-04-12T04:33:32Z",
+      "side": 1,
+      "message": "Demo: https://weiweilin-dot-luci-milo-dev.appspot.com/raw-artifact/invocations/task-chromium-swarm-dev.appspot.com-618c4785babe2c11/tests/ninja:%2F%2Fcontent%2Ftest:content_browsertests%2FDumpAccessibilityTreeTest.AccessibilityPortalNameFromText%2FAll.blink/results/56956ece-01075/artifacts/snippet",
+      "revId": "ddaa881938480cabdfe57353bcc4c0c1f66cce36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
