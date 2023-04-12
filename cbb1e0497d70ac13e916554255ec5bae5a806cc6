@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89311b09_9ae9753c",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-12T06:12:34Z",
+      "side": 1,
+      "message": "maybe: BUGANIZER_SELF_EMAIL (see below)",
+      "range": {
+        "startLine": 57,
+        "startChar": 4,
+        "endLine": 57,
+        "endChar": 33
+      },
+      "revId": "cbb1e0497d70ac13e916554255ec5bae5a806cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e972a215_9d2f40cf",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-12T06:12:34Z",
+      "side": 1,
+      "message": "not sure why this says \"-component\", but if name updated, should be \"buganizer-self-email\"",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 36
+      },
+      "revId": "cbb1e0497d70ac13e916554255ec5bae5a806cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5f0961e_b281d3d9",
+        "filename": "analysis/internal/bugs/buganizer/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-12T06:12:34Z",
+      "side": 1,
+      "message": "maybe: buganizer-self-email\n(keeps consistent buganizer- prefix for all buganizer args, avoids repeating service name in args)",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 94,
+        "endChar": 16
+      },
+      "revId": "cbb1e0497d70ac13e916554255ec5bae5a806cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "920d7bfe_0a46a539",
+        "filename": "analysis/internal/bugs/buganizer/module.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-12T06:12:34Z",
+      "side": 1,
+      "message": "maybe add: This is used by LUCI Analysis to distinguish its own issue updates from those of users.",
+      "range": {
+        "startLine": 96,
+        "startChar": 48,
+        "endLine": 96,
+        "endChar": 49
+      },
+      "revId": "cbb1e0497d70ac13e916554255ec5bae5a806cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "383c571d_52bf4a17",
+        "filename": "analysis/result-ingestion/service-result-ingestion.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-12T06:12:34Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 89,
+        "startChar": 27,
+        "endLine": 89,
+        "endChar": 36
+      },
+      "revId": "cbb1e0497d70ac13e916554255ec5bae5a806cc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
