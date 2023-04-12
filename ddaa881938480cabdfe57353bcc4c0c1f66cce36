@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42adb4a8_c8793d57",
+        "filename": "milo/frontend/raw_artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-04-12T07:49:12Z",
+      "side": 1,
+      "message": "Added some explanation in comments.\n\nThe main reason is that ResultDB doesn\u0027t have a signin page, or cookies based authentication.\nWe can build one there but users will need to signin separately there.",
+      "parentUuid": "5766cf36_d3b768e9",
+      "revId": "ddaa881938480cabdfe57353bcc4c0c1f66cce36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53f6d034_b336a2b2",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-04-12T06:43:43Z",
       "side": 1,
       "message": "micro nit: errors should be lowercase",
+      "range": {
+        "startLine": 77,
+        "startChar": 36,
+        "endLine": 77,
+        "endChar": 42
+      },
+      "revId": "ddaa881938480cabdfe57353bcc4c0c1f66cce36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9bde6f6_3914a12a",
+        "filename": "milo/frontend/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-04-12T07:49:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53f6d034_b336a2b2",
       "range": {
         "startLine": 77,
         "startChar": 36,
