@@ -16,6 +16,46 @@
       "message": "Demo: https://weiweilin-dot-luci-milo-dev.appspot.com/raw-artifact/invocations/task-chromium-swarm-dev.appspot.com-618c4785babe2c11/tests/ninja:%2F%2Fcontent%2Ftest:content_browsertests%2FDumpAccessibilityTreeTest.AccessibilityPortalNameFromText%2FAll.blink/results/56956ece-01075/artifacts/snippet",
       "revId": "ddaa881938480cabdfe57353bcc4c0c1f66cce36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5766cf36_d3b768e9",
+        "filename": "milo/frontend/raw_artifact.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-12T06:43:43Z",
+      "side": 1,
+      "message": "clar: Not quite sure about the context here, do we think MILO is the right place for this or should it be in ResultDB?",
+      "revId": "ddaa881938480cabdfe57353bcc4c0c1f66cce36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f6d034_b336a2b2",
+        "filename": "milo/frontend/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-12T06:43:43Z",
+      "side": 1,
+      "message": "micro nit: errors should be lowercase",
+      "range": {
+        "startLine": 77,
+        "startChar": 36,
+        "endLine": 77,
+        "endChar": 42
+      },
+      "revId": "ddaa881938480cabdfe57353bcc4c0c1f66cce36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
