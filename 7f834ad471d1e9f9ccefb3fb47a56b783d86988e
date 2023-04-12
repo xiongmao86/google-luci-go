@@ -123,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "627c21b4_39221091",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-12T15:14:33Z",
+      "side": 1,
+      "message": "That doesn\u0027t really work. I don\u0027t think there is an elegant solution here",
+      "parentUuid": "370bba58_b94ec3ff",
+      "range": {
+        "startLine": 409,
+        "startChar": 26,
+        "endLine": 409,
+        "endChar": 35
+      },
+      "revId": "7f834ad471d1e9f9ccefb3fb47a56b783d86988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8515f844_1fafc657",
@@ -306,6 +330,24 @@
       "side": 1,
       "message": "Should have seen this before. I say we keep this (at least makes reading easier)",
       "parentUuid": "d0016fcf_4e57f231",
+      "revId": "7f834ad471d1e9f9ccefb3fb47a56b783d86988e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a61db07a_5e31f45e",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-12T15:14:33Z",
+      "side": 1,
+      "message": "Keeping this for the speed benefits",
+      "parentUuid": "b20dd8fd_ffca4d68",
       "revId": "7f834ad471d1e9f9ccefb3fb47a56b783d86988e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
