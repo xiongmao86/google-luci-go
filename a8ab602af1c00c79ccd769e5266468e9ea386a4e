@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df2dc66c_d3bd34f5",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-04-13T21:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af2b7968_9c7e6edd",
+      "revId": "a8ab602af1c00c79ccd769e5266468e9ea386a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53b09c30_45fead69",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b89b54f6_70c59b08",
+        "filename": "auth_service/impl/model/importer.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-04-13T21:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53b09c30_45fead69",
+      "revId": "a8ab602af1c00c79ccd769e5266468e9ea386a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3e168f5_a6d259da",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-04-06T05:07:57Z",
       "side": 1,
       "message": "suggestion: maybe these `external` parameters you\u0027re adding to this file should be called `fromTarball` or `fromExternal` or similar? otherwise it\u0027s slightly confusing, since naively the parameter reads to me as \"the group is external\", which makes the validation checks confusing to read.",
+      "revId": "a8ab602af1c00c79ccd769e5266468e9ea386a4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f571bc_94adf2a8",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 24
+      },
+      "lineNbr": 931,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-04-13T21:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3e168f5_a6d259da",
       "revId": "a8ab602af1c00c79ccd769e5266468e9ea386a4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
