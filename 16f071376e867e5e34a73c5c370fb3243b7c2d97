@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99b6e044_c804d2ce",
+        "filename": "milo/ui/src/pages/artifact/raw_artifact_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-13T01:41:10Z",
+      "side": 1,
+      "message": "Do we need to replace? Will the user not need to go back? would `assign` make more sense here?",
+      "revId": "16f071376e867e5e34a73c5c370fb3243b7c2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d62b2794_8ebfe313",
+        "filename": "milo/ui/src/pages/artifact/raw_artifact_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-13T01:41:10Z",
+      "side": 1,
+      "message": "Is this an empty component? should it just be a hook or a function, or perhaps move it to another component?",
+      "revId": "16f071376e867e5e34a73c5c370fb3243b7c2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
