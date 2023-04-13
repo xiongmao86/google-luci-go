@@ -33,6 +33,24 @@
       "message": "Is this an empty component? should it just be a hook or a function, or perhaps move it to another component?",
       "revId": "16f071376e867e5e34a73c5c370fb3243b7c2d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f30207c5_7b41f92e",
+        "filename": "milo/ui/src/pages/artifact/raw_artifact_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-13T01:47:17Z",
+      "side": 1,
+      "message": "I think I understand what this does now, you can perhaps write (redirecting) or something similar.\nWould this also just make sense being a link to a backend route?",
+      "parentUuid": "d62b2794_8ebfe313",
+      "revId": "16f071376e867e5e34a73c5c370fb3243b7c2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
