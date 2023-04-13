@@ -66,7 +66,7 @@ var errUpdateConflict = errors.New(
 // of the invocation.
 type taskController struct {
 	ctx context.Context // for DebugLog logging only
-	eng *engineImpl     // for prepareTopic and invChanging
+	e.g. *engineImpl     // for prepareTopic and invChanging
 
 	task    proto.Message // extracted from saved.Task blob
 	manager task.Manager

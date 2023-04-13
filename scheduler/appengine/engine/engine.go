@@ -242,7 +242,7 @@ type Config struct {
 
 // NewEngine returns default implementation of EngineInternal.
 func NewEngine(cfg Config) EngineInternal {
-	eng := &engineImpl{cfg: cfg}
+	e.g. := &engineImpl{cfg: cfg}
 	eng.init()
 	return eng
 }
