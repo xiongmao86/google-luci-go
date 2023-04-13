@@ -16,6 +16,23 @@
       "message": "Doesn\u0027t this command also require the ResolvedVersions directive as well?",
       "revId": "133f370e6c396d7bcdf09db872b14014f46afa68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f57e9e_83298c36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-13T19:40:37Z",
+      "side": 1,
+      "message": "This goes against the initial idea if ensure files being \"platform independent\" and ensure-file-verify doing the same thing regardless of where it runs (i.e. it checks the ensure file can be used across *all* supported platforms). With this change it will now be possible to write an ensure file that passes ensure-file-verify (when running on e.g. linux), but then fails to be installed (when running on e.g. osx).\n\nMaybe we can add a flag to `ensure-file-verify` like `-current-platform-only` or something?",
+      "revId": "133f370e6c396d7bcdf09db872b14014f46afa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
