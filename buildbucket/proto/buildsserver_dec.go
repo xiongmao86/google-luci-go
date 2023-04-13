@@ -159,6 +159,23 @@ func (s *DecoratedBuilds) SynthesizeBuild(ctx context.Context, req *SynthesizeBu
 	return
 }
 
+func (s *DecoratedBuilds) GetBuildStatus(ctx context.Context, req *GetBuildStatusRequest) (rsp *Build, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(ctx, "GetBuildStatus", req)
+		if err == nil {
+			ctx = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.GetBuildStatus(ctx, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(ctx, "GetBuildStatus", rsp, err)
+	}
+	return
+}
+
 func (s *DecoratedBuilds) StartBuild(ctx context.Context, req *StartBuildRequest) (rsp *StartBuildResponse, err error) {
 	if s.Prelude != nil {
 		var newCtx context.Context
