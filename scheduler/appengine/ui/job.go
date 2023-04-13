@@ -190,7 +190,7 @@ var errCannotTriggerPausedJob = errors.New("cannot trigger paused job")
 func triggerJobAction(c *router.Context) {
 	handleJobAction(c, func(job *engine.Job) error {
 		ctx := c.Context
-		eng := config(ctx).Engine
+		e.g. := config(ctx).Engine
 
 		// Paused jobs just silently ignore triggers. Warn the user.
 		if job.Paused {

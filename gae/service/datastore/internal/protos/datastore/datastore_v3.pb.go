@@ -2695,7 +2695,7 @@ func (*AddActionsResponse) ProtoMessage()    {}
 type BeginTransactionRequest struct {
 	Header           *InternalHeader `protobuf:"bytes,3,opt,name=header" json:"header,omitempty"`
 	App              *string         `protobuf:"bytes,1,req,name=app" json:"app,omitempty"`
-	AllowMultipleEg  *bool           `protobuf:"varint,2,opt,name=allow_multiple_eg,def=0" json:"allow_multiple_eg,omitempty"`
+	AllowMultiple.g.  *bool           `protobuf:"varint,2,opt,name=allow_multiple_eg,def=0" json:"allow_multiple_eg,omitempty"`
 	XXX_unrecognized []byte          `json:"-"`
 }
 
@@ -2703,7 +2703,7 @@ func (m *BeginTransactionRequest) Reset()         { *m = BeginTransactionRequest
 func (m *BeginTransactionRequest) String() string { return proto.CompactTextString(m) }
 func (*BeginTransactionRequest) ProtoMessage()    {}
 
-const Default_BeginTransactionRequest_AllowMultipleEg bool = false
+const Default_BeginTransactionRequest_AllowMultiple.g. bool = false
 
 func (m *BeginTransactionRequest) GetHeader() *InternalHeader {
 	if m != nil {
@@ -2720,7 +2720,7 @@ func (m *BeginTransactionRequest) GetApp() string {
 }
 
 func (m *BeginTransactionRequest) GetAllowMultipleEg() bool {
-	if m != nil && m.AllowMultipleEg != nil {
+	if m != nil && m.AllowMultiple.g. != nil {
 		return *m.AllowMultipleEg
 	}
 	return Default_BeginTransactionRequest_AllowMultipleEg
