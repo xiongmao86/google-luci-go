@@ -364,17 +364,26 @@ func (rg *RequestGenerator) prepareBugVerifiedUpdate(impact *bugs.ClusterImpact,
 	var body strings.Builder
 	var trailer string
 	if resolved {
-		status = issuetracker.Issue_VERIFIED
-		oldPriorityIndex := len(priorityMappings) - 1
-		// A priority index of len(priorityMappings) indicates
-		// a priority lower than the lowest defined priority (i.e. bug verified.)
-		newPriorityIndex := len(priorityMappings)
+		// If the issue is not already closed by the user.
+		if _, ok := ClosedStatuses[issue.IssueState.Status]; !ok {
+			if issue.IssueState.Assignee != nil {
+				status = issuetracker.Issue_VERIFIED
+				request.AddMask.Paths = append(request.AddMask.Paths, "verifier")
+				request.Add.Verifier = issue.IssueState.Assignee
+			} else {
+				status = issuetracker.Issue_OBSOLETE
+			}
+			oldPriorityIndex := len(priorityMappings) - 1
+			// A priority index of len(priorityMappings) indicates
+			// a priority lower than the lowest defined priority (i.e. bug verified.)
+			newPriorityIndex := len(priorityMappings)
 
-		body.WriteString("Because:\n")
-		body.WriteString(rg.priorityDecreaseJustification(oldPriorityIndex, newPriorityIndex))
-		body.WriteString("LUCI Analysis is marking the issue verified.")
+			body.WriteString("Because:\n")
+			body.WriteString(rg.priorityDecreaseJustification(oldPriorityIndex, newPriorityIndex))
+			body.WriteString("LUCI Analysis is marking the issue verified.")
 
-		trailer = fmt.Sprintf("Why issues are verified: https://%s.appspot.com/help#bug-verified", rg.appID)
+			trailer = fmt.Sprintf("Why issues are verified: https://%s.appspot.com/help#bug-verified", rg.appID)
+		}
 	} else {
 		if issue.IssueState.Assignee != nil {
 			status = issuetracker.Issue_ASSIGNED

@@ -311,7 +311,19 @@ func TestBugManager(t *testing.T) {
 					So(response, ShouldResemble, expectedResponse)
 					So(fakeStore.Issues[1].Issue.IssueState.Status, ShouldEqual, issuetracker.Issue_NEW)
 				})
+
+				Convey("Sets status to obsolete if there is no assignee", func() {
+					fakeStore.Issues[1].Issue.IssueState.Assignee = nil
+					response, err := bm.Update(ctx, bugsToUpdate)
+					So(err, ShouldBeNil)
+					So(response, ShouldResemble, expectedResponse)
+					So(fakeStore.Issues[1].Issue.IssueState.Status, ShouldEqual, issuetracker.Issue_OBSOLETE)
+				})
+
 				Convey("Update closes bug", func() {
+					fakeStore.Issues[1].Issue.IssueState.Assignee = &issuetracker.User{
+						EmailAddress: "user@google.com",
+					}
 					response, err := bm.Update(ctx, bugsToUpdate)
 					So(err, ShouldBeNil)
 					So(response, ShouldResemble, expectedResponse)
