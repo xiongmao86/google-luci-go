@@ -33,6 +33,42 @@
       "message": "This goes against the initial idea if ensure files being \"platform independent\" and ensure-file-verify doing the same thing regardless of where it runs (i.e. it checks the ensure file can be used across *all* supported platforms). With this change it will now be possible to write an ensure file that passes ensure-file-verify (when running on e.g. linux), but then fails to be installed (when running on e.g. osx).\n\nMaybe we can add a flag to `ensure-file-verify` like `-current-platform-only` or something?",
       "revId": "133f370e6c396d7bcdf09db872b14014f46afa68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ea2237_bbec7507",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-04-13T22:51:07Z",
+      "side": 1,
+      "message": "I dont think I did a great job of explaining what I was trying to do, I think you\u0027re right that we should add a flag. \n\nMy intention was for using in ensure-file-resolve and I overlooked the fact that this command is used everywhere. Can we add a flag to the loadEnsureFile command to use a default if not supplied ? The issue here is some parts of the file are verified in the subcommand and other parts such as the verified platforms are verified in the loadEnsureFile cmd itself.",
+      "parentUuid": "39f57e9e_83298c36",
+      "revId": "133f370e6c396d7bcdf09db872b14014f46afa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b1cd6d9_ac013443",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-04-13T22:51:07Z",
+      "side": 1,
+      "message": "I guess it does,but this is static information regardless of platform. Needing to supply the platform in cipd format is the hard part.",
+      "parentUuid": "5c53e9b2_45130538",
+      "revId": "133f370e6c396d7bcdf09db872b14014f46afa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
