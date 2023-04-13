@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf068826_068e9b61",
+        "filename": "buildbucket/appengine/rpc/get_build_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-13T20:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e04f122_979b8bb4",
+      "range": {
+        "startLine": 59,
+        "startChar": 57,
+        "endLine": 59,
+        "endChar": 62
+      },
+      "revId": "7a85020e12acad075da1854a1c4ca6590f23f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e66120f1_a8fd0f2e",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-13T19:22:21Z",
       "side": 1,
       "message": "nit: add a `BuildStatusKind` const in model/build like other data models",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 64,
+        "endChar": 38
+      },
+      "revId": "7a85020e12acad075da1854a1c4ca6590f23f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fac6a56_0742d033",
+        "filename": "buildbucket/appengine/rpc/get_build_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-13T20:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e66120f1_a8fd0f2e",
       "range": {
         "startLine": 64,
         "startChar": 27,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07340717_bf741122",
+        "filename": "buildbucket/appengine/rpc/get_build_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-13T20:36:13Z",
+      "side": 1,
+      "message": "bs is not a proto so there\u0027s no auto generated bs.GetStatus().\n\nI could potentially add one, but I prefer to do it when there are multiple usages.",
+      "parentUuid": "0e11afda_98b6decb",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 9
+      },
+      "revId": "7a85020e12acad075da1854a1c4ca6590f23f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0aa3be2d_d36c88b4",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "552e8305_0437e063",
+        "filename": "buildbucket/appengine/rpc/get_build_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-13T20:36:13Z",
+      "side": 1,
+      "message": "See L98. Need the builder to check user permission",
+      "parentUuid": "0aa3be2d_d36c88b4",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 116,
+        "endChar": 13
+      },
+      "revId": "7a85020e12acad075da1854a1c4ca6590f23f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89275f63_6c7246ab",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-04-13T19:22:21Z",
       "side": 1,
       "message": "Add a comment about which build fields will be returned.",
+      "range": {
+        "startLine": 106,
+        "startChar": 29,
+        "endLine": 106,
+        "endChar": 30
+      },
+      "revId": "7a85020e12acad075da1854a1c4ca6590f23f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65646637_2440ef11",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-13T20:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89275f63_6c7246ab",
       "range": {
         "startLine": 106,
         "startChar": 29,
