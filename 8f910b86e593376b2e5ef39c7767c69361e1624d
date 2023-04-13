@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8108d90c_61d711c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-13T17:39:07Z",
+      "side": 1,
+      "message": "lgtm w/ a nit",
+      "revId": "8f910b86e593376b2e5ef39c7767c69361e1624d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eef34e7_bb09357e",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-13T17:39:07Z",
+      "side": 1,
+      "message": "Nit: update here: build.Infra.Swarming -\u003e build.Infra.Buildbucket (looks like it\u0027s the only field in build.Infra that will be touched)",
+      "range": {
+        "startLine": 684,
+        "startChar": 15,
+        "endLine": 684,
+        "endChar": 23
+      },
+      "revId": "8f910b86e593376b2e5ef39c7767c69361e1624d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
