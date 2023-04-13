@@ -454,7 +454,8 @@ type BuildStatus struct {
 	// Address of a build.
 	// * If build number is enabled for the build, the address would be
 	// <project>/<bucket>/<builder>/<build_number>;
-	// * otherwise the address would be <project>/<bucket>/<builder>/<build_id>.
+	// * otherwise the address would be <project>/<bucket>/<builder>/b<build_id> (
+	// to easily differentiate build number and build id).
 	BuildAddress string `gae:"build_address"`
 
 	Status pb.Status `gae:"status,noindex"`

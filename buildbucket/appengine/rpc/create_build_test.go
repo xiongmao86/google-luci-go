@@ -830,7 +830,9 @@ func TestCreateBuild(t *testing.T) {
 
 			// Check datastore.
 			bld := &model.Build{ID: b.Id}
-			So(datastore.Get(ctx, bld), ShouldBeNil)
+			bs := &model.BuildStatus{Build: datastore.KeyForObj(ctx, &model.Build{ID: b.Id})}
+			So(datastore.Get(ctx, bld, bs), ShouldBeNil)
+			So(bs.Status, ShouldEqual, pb.Status_SCHEDULED)
 		})
 
 		Convey("passes with backend", func() {
