@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c930c4e_fcce2e08",
+        "filename": "common/proto/msgpackpb/luagen/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-13T22:13:40Z",
+      "side": 0,
+      "message": "these are the main changes; the issue is that line 592 uses `i`; really this first value SHOULD BE an index, which is asserted on line 589, so I renamed k to i.",
+      "revId": "a5cd652ad57d166c86590f627783890b5bcb7829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
