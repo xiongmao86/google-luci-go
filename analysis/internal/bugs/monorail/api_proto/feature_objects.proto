@@ -58,7 +58,7 @@ message Hotlist {
 }
 
 
-// Represents the the position of an Issue in a Hotlist.
+// Represents the position of an Issue in a Hotlist.
 // Next available tag: 7
 message HotlistItem {
   option (google.api.resource) = {

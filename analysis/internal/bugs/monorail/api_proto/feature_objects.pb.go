@@ -198,7 +198,7 @@ func (x *Hotlist) GetHotlistPrivacy() Hotlist_HotlistPrivacy {
 	return Hotlist_HOTLIST_PRIVACY_UNSPECIFIED
 }
 
-// Represents the the position of an Issue in a Hotlist.
+// Represents the position of an Issue in a Hotlist.
 // Next available tag: 7
 type HotlistItem struct {
 	state         protoimpl.MessageState
