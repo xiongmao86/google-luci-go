@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b12ada_23ff1c01",
+        "filename": "milo/ui/src/pages/artifact/raw_artifact_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-04-13T06:46:49Z",
+      "side": 1,
+      "message": "I think replace is better because there\u0027s no value for going back to this URL.\nIf we use assign, the go back button will take user to the /raw-artifact URL again, causing them to be stuck in a loop.",
+      "parentUuid": "99b6e044_c804d2ce",
+      "revId": "16f071376e867e5e34a73c5c370fb3243b7c2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d62b2794_8ebfe313",
@@ -49,6 +67,24 @@
       "side": 1,
       "message": "I think I understand what this does now, you can perhaps write (redirecting) or something similar.\nWould this also just make sense being a link to a backend route?",
       "parentUuid": "d62b2794_8ebfe313",
+      "revId": "16f071376e867e5e34a73c5c370fb3243b7c2d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73ce11e3_4e1cbf79",
+        "filename": "milo/ui/src/pages/artifact/raw_artifact_page.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-04-13T06:46:49Z",
+      "side": 1,
+      "message": "Added the text \"Redirecting to the new artifact URL...\".\nI don\u0027t think we need to display the link since the user will be redirected immediately.",
+      "parentUuid": "f30207c5_7b41f92e",
       "revId": "16f071376e867e5e34a73c5c370fb3243b7c2d97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
