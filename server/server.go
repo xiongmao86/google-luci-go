@@ -183,6 +183,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"time"
+	"syscall"
 
 	gcemetadata "cloud.google.com/go/compute/metadata"
 	"cloud.google.com/go/errorreporting"
@@ -1027,6 +1028,8 @@ func New(ctx context.Context, opts Options, mods []module.Module) (srv *Server, 
 		logging.Infof(srv.Context, "Running on %s (%s)", srv.Options.Hostname, networkAddrsForLog())
 	}
 
+	logging.Infof(srv.Context, "[Debug] configed GRPCAddr is %s; http addr: %s", srv.Options.GRPCAddr, srv.Options.HTTPAddr)
+
 	// Log enabled experiments, warn if some of them are unknown now.
 	var exps []experiments.ID
 	for _, name := range opts.EnableExperiments {
@@ -1483,10 +1486,20 @@ func (s *Server) Serve() error {
 	// each other, we want Endpoints list updates to win, i.e. we want the pod to
 	// actually be fully alive as long as it is still referenced in Endpoints
 	// list. We can't guarantee this, but we can improve chances.
-	stop := signals.HandleInterrupt(func() {
+	stop := signals.HandleInterrupt(func(mych os.Signal) {
 		if s.Options.Prod {
 			s.waitUntilNotServing()
 		}
+		logging.Infof(s.Context, "Received a termination signal")
+		switch mych {
+		case os.Interrupt:
+			logging.Infof(s.Context, "the signal is os.Interrupt" )
+		case syscall.SIGTERM:
+			logging.Infof(s.Context, "the signal is SIGTERM" )
+		default:
+			logging.Infof(s.Context, "the signal is None" )
+		}
+
 		s.Shutdown()
 	})
 	defer stop()
@@ -1512,6 +1525,7 @@ func (s *Server) Serve() error {
 				errs[i] = err
 				s.Shutdown() // close all other servers
 			}
+			logging.Infof(s.Context, "[Debug] reach to the end of port.serve")
 		}()
 	}
 	wg.Wait()
@@ -1624,7 +1638,7 @@ func (s *Server) waitUntilNotServing() {
 	for {
 		now := clock.Now(s.Context)
 		lastReq, ok := s.lastReqTime.Load().(time.Time)
-		if !ok || now.Sub(lastReq) > 15*time.Second {
+		if !ok || now.Sub(lastReq) > 30*time.Second {
 			logging.Infof(s.Context, "No requests received in the last 15 sec, proceeding with the shutdown...")
 			break
 		}

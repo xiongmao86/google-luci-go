@@ -1,0 +1,27 @@
+// Copyright 2020 The Swarming Authors. All rights reserved.
+// Use of this source code is governed by the Apache v2.0 license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package config.service.v2;
+
+option go_package = "go.chromium.org/luci/configtry/proto;configpb";
+
+// Provides preconfigured builders.
+service Configs {
+  rpc GetConfig(GetConfigRequest) returns (Config) {};
+}
+
+// A request message for GetBuilder rpc.
+message GetConfigRequest {
+  // Requires path. Mutually exclusive with content_hash.
+  string config_set = 1;
+  // Requires config_set. Mutually exclusive with content_hash.
+  string path = 2;
+}
+
+message Config {
+  string config_set = 1;
+  string path = 2;
+}

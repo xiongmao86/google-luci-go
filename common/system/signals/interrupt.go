@@ -27,19 +27,19 @@ import (
 // the process immediately via os.Exit(1).
 //
 // Returns a callback that can be used to remove the installed signal handlers.
-func HandleInterrupt(fn func()) (stopper func()) {
+func HandleInterrupt(fn func(mych os.Signal)) (stopper func()) {
 	ch := make(chan os.Signal, 2)
 	signal.Notify(ch, Interrupts()...)
 
 	go func() {
 		handled := false
-		for range ch {
+		for elem := range ch {
 			if handled {
 				fmt.Fprintf(os.Stderr, "Got second interrupt signal. Aborting.\n")
 				os.Exit(1)
 			}
 			handled = true
-			go fn()
+			go fn(elem)
 		}
 	}()
 
