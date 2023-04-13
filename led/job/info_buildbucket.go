@@ -56,9 +56,6 @@ func (b bbInfo) Dimensions() (ExpiringDimensions, error) {
 	ldims := logicalDimensions{}
 	for _, reqDim := range b.BbagentArgs.Build.Infra.Swarming.TaskDimensions {
 		exp := reqDim.Expiration
-		if exp == nil {
-			exp = b.BbagentArgs.Build.SchedulingTimeout
-		}
 		ldims.update(reqDim.Key, reqDim.Value, exp)
 	}
 	return ldims.toExpiringDimensions(), nil
