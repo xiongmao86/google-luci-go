@@ -16,6 +16,121 @@
       "message": "PTAL",
       "revId": "7a85020e12acad075da1854a1c4ca6590f23f5a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e04f122_979b8bb4",
+        "filename": "buildbucket/appengine/rpc/get_build_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-04-13T19:22:21Z",
+      "side": 1,
+      "message": "nit: model.BuildKind",
+      "range": {
+        "startLine": 59,
+        "startChar": 57,
+        "endLine": 59,
+        "endChar": 62
+      },
+      "revId": "7a85020e12acad075da1854a1c4ca6590f23f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e66120f1_a8fd0f2e",
+        "filename": "buildbucket/appengine/rpc/get_build_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-04-13T19:22:21Z",
+      "side": 1,
+      "message": "nit: add a `BuildStatusKind` const in model/build like other data models",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 64,
+        "endChar": 38
+      },
+      "revId": "7a85020e12acad075da1854a1c4ca6590f23f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e11afda_98b6decb",
+        "filename": "buildbucket/appengine/rpc/get_build_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-04-13T19:22:21Z",
+      "side": 1,
+      "message": "how about:\n```\n\tbuild :\u003d \u0026pb.Build{\n\t\tId:      req.Id,\n\t\tBuilder: req.Builder,\n\t\tNumber:  req.BuildNumber,\n\t\tStatus: bs.GetStatus(),\n\t}\n\tif build.Status \u003d\u003d pb.Status_STATUS_UNSPECIFIED {\n\t  // BuildStatus not found, fall back to Build.\n\t  ....\n\t}\n```\nto save a the `else` condition branch and make code shorter",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 9
+      },
+      "revId": "7a85020e12acad075da1854a1c4ca6590f23f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa3be2d_d36c88b4",
+        "filename": "buildbucket/appengine/rpc/get_build_status.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-04-13T19:22:21Z",
+      "side": 1,
+      "message": "For querying by ID only requests, do we want to return `BuilderID` field or not? The unit test implies it won\u0027t . If so, why we need L100 - L108 to extract `BuilderID`? the req.Builder should be enough and valid.",
+      "range": {
+        "startLine": 116,
+        "startChar": 8,
+        "endLine": 116,
+        "endChar": 13
+      },
+      "revId": "7a85020e12acad075da1854a1c4ca6590f23f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89275f63_6c7246ab",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-04-13T19:22:21Z",
+      "side": 1,
+      "message": "Add a comment about which build fields will be returned.",
+      "range": {
+        "startLine": 106,
+        "startChar": 29,
+        "endLine": 106,
+        "endChar": 30
+      },
+      "revId": "7a85020e12acad075da1854a1c4ca6590f23f5a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
