@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93dabcb7_55a48dcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-13T01:57:14Z",
+      "side": 1,
+      "message": "PTAL\n\nTrying to finish \"auth works by default on Cloud Run even when using non-public access\" (non-public access requires using OpenID tokens).\n\nThis is a part of it. Another part is exposing a flag that we should trust crappified JWT token with truncated signature.",
+      "revId": "b6590c6a9c10c69922ceced4dc34ca3949687e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
