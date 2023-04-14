@@ -34,6 +34,24 @@
       "parentUuid": "773e21a5_0691fc46",
       "revId": "e7af1262d2b709a0e3dfdd58a01428fc12068a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff77bc2b_fa59696a",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-14T01:09:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75d31c1a_9854c27a",
+      "revId": "e7af1262d2b709a0e3dfdd58a01428fc12068a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
