@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a9c1ad_c810fa6b",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-14T01:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51a2a092_f5183b06",
+      "range": {
+        "startLine": 270,
+        "startChar": 10,
+        "endLine": 270,
+        "endChar": 26
+      },
+      "revId": "8bc53d15c9cb423a838ce7ec7a48a72bc2a4ac6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fef8b854_3ceea8d0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-14T01:14:30Z",
       "side": 1,
       "message": "ditto here",
+      "range": {
+        "startLine": 281,
+        "startChar": 10,
+        "endLine": 281,
+        "endChar": 26
+      },
+      "revId": "8bc53d15c9cb423a838ce7ec7a48a72bc2a4ac6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cdefd98_f4d6f317",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-14T01:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fef8b854_3ceea8d0",
       "range": {
         "startLine": 281,
         "startChar": 10,
