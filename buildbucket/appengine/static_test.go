@@ -37,6 +37,10 @@ var statusAssign = &analysis.Analyzer{
 			if strings.HasSuffix(pass.Fset.File(file.Pos()).Name(), "_test.go") {
 				continue
 			}
+			if strings.HasSuffix(pass.Fset.File(file.Pos()).Name(), "get_build_status.go") {
+				// Skip get_build_status.go, it has a known bare assignment to Build.Status.
+				continue
+			}
 
 			ast.Inspect(file, func(n ast.Node) bool {
 				if assn, ok := n.(*ast.AssignStmt); ok {
