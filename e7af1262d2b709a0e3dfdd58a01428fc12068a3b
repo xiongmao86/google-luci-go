@@ -16,6 +16,24 @@
       "message": "The overall structure in this code has been that if NeedsUpdate is true, we should call MakeUpdate and then MakeUpdate should do something so that NeedsUpdate is false next time around. \n\nBy adding the conditionality here, we could get stuck repeatedly calling into MakeUpdate and making nil bug updates to Buganizer.\n\nWhat I think should happen:\n1. If we are happy with VERIFIED or OBSOLETE as verified states for clusters with no impact, we should lift these up, i.e. to line 268 and 226, so that NeedsUpdate is false and this method is not called if the bug is in one of those states and the cluster is resolved. This if-statement can then be deleted.\n2. I don\u0027t think we should skip the transition to verified if a bug is marked as fixed; the behaviour in monorail has been that we verify fixed bugs when the impact goes to zero. (I.E. I don\u0027t think we should treat closed states as verified states for the purposes of the logic here.)\n\nLet me know if I\u0027ve overlooked something.",
       "revId": "e7af1262d2b709a0e3dfdd58a01428fc12068a3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75d31c1a_9854c27a",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-14T00:25:22Z",
+      "side": 1,
+      "message": "I have changed the code to use luci-analysis as the verifier.",
+      "parentUuid": "773e21a5_0691fc46",
+      "revId": "e7af1262d2b709a0e3dfdd58a01428fc12068a3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
