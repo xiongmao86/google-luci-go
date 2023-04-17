@@ -217,6 +217,55 @@ func (Compression) EnumDescriptor() ([]byte, []int) {
 	return file_go_chromium_org_luci_buildbucket_proto_common_proto_rawDescGZIP(), []int{2}
 }
 
+type HealthClass int32
+
+const (
+	HealthClass_UNKNOWN   HealthClass = 0
+	HealthClass_HEALTHY   HealthClass = 1
+	HealthClass_UNHEALTHY HealthClass = 2
+)
+
+// Enum value maps for HealthClass.
+var (
+	HealthClass_name = map[int32]string{
+		0: "UNKNOWN",
+		1: "HEALTHY",
+		2: "UNHEALTHY",
+	}
+	HealthClass_value = map[string]int32{
+		"UNKNOWN":   0,
+		"HEALTHY":   1,
+		"UNHEALTHY": 2,
+	}
+)
+
+func (x HealthClass) Enum() *HealthClass {
+	p := new(HealthClass)
+	*p = x
+	return p
+}
+
+func (x HealthClass) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (HealthClass) Descriptor() protoreflect.EnumDescriptor {
+	return file_go_chromium_org_luci_buildbucket_proto_common_proto_enumTypes[3].Descriptor()
+}
+
+func (HealthClass) Type() protoreflect.EnumType {
+	return &file_go_chromium_org_luci_buildbucket_proto_common_proto_enumTypes[3]
+}
+
+func (x HealthClass) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use HealthClass.Descriptor instead.
+func (HealthClass) EnumDescriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_buildbucket_proto_common_proto_rawDescGZIP(), []int{3}
+}
+
 // An executable to run when the build is ready to start.
 //
 // Please refer to go.chromium.org/luci/luciexe for the protocol this executable
@@ -1000,6 +1049,103 @@ func (x *CacheEntry) GetEnvVar() string {
 	return ""
 }
 
+type HealthStatus struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	Class HealthClass `protobuf:"varint,1,opt,name=class,proto3,enum=buildbucket.v2.HealthClass" json:"class,omitempty"`
+	// A human readable summary of why the health is the way it is, without
+	// the user having to go to the dashboard to find it themselves.
+	//
+	// E.g.
+	//
+	//	"the p90 pending time has been greater than 50 minutes for at least 3
+	//	 of the last 7 days"
+	Description string `protobuf:"bytes,2,opt,name=description,proto3" json:"description,omitempty"`
+	// A clickable link for everyone.
+	DefaultLink string `protobuf:"bytes,3,opt,name=default_link,json=defaultLink,proto3" json:"default_link,omitempty"`
+	// A clickable link for only googlers.
+	InternalLink string `protobuf:"bytes,4,opt,name=internal_link,json=internalLink,proto3" json:"internal_link,omitempty"`
+	// Entity that reported the health status. e.g. chrome-browser-infra
+	Reporter     string                 `protobuf:"bytes,5,opt,name=reporter,proto3" json:"reporter,omitempty"`
+	ReportedTime *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=reported_time,json=reportedTime,proto3" json:"reported_time,omitempty"`
+}
+
+func (x *HealthStatus) Reset() {
+	*x = HealthStatus{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_buildbucket_proto_common_proto_msgTypes[9]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *HealthStatus) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HealthStatus) ProtoMessage() {}
+
+func (x *HealthStatus) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_buildbucket_proto_common_proto_msgTypes[9]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HealthStatus.ProtoReflect.Descriptor instead.
+func (*HealthStatus) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_buildbucket_proto_common_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *HealthStatus) GetClass() HealthClass {
+	if x != nil {
+		return x.Class
+	}
+	return HealthClass_UNKNOWN
+}
+
+func (x *HealthStatus) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *HealthStatus) GetDefaultLink() string {
+	if x != nil {
+		return x.DefaultLink
+	}
+	return ""
+}
+
+func (x *HealthStatus) GetInternalLink() string {
+	if x != nil {
+		return x.InternalLink
+	}
+	return ""
+}
+
+func (x *HealthStatus) GetReporter() string {
+	if x != nil {
+		return x.Reporter
+	}
+	return ""
+}
+
+func (x *HealthStatus) GetReportedTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ReportedTime
+	}
+	return nil
+}
+
 type StatusDetails_ResourceExhaustion struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -1009,7 +1155,7 @@ type StatusDetails_ResourceExhaustion struct {
 func (x *StatusDetails_ResourceExhaustion) Reset() {
 	*x = StatusDetails_ResourceExhaustion{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_buildbucket_proto_common_proto_msgTypes[9]
+		mi := &file_go_chromium_org_luci_buildbucket_proto_common_proto_msgTypes[10]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1022,7 +1168,7 @@ func (x *StatusDetails_ResourceExhaustion) String() string {
 func (*StatusDetails_ResourceExhaustion) ProtoMessage() {}
 
 func (x *StatusDetails_ResourceExhaustion) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_buildbucket_proto_common_proto_msgTypes[9]
+	mi := &file_go_chromium_org_luci_buildbucket_proto_common_proto_msgTypes[10]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1047,7 +1193,7 @@ type StatusDetails_Timeout struct {
 func (x *StatusDetails_Timeout) Reset() {
 	*x = StatusDetails_Timeout{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_go_chromium_org_luci_buildbucket_proto_common_proto_msgTypes[10]
+		mi := &file_go_chromium_org_luci_buildbucket_proto_common_proto_msgTypes[11]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1060,7 +1206,7 @@ func (x *StatusDetails_Timeout) String() string {
 func (*StatusDetails_Timeout) ProtoMessage() {}
 
 func (x *StatusDetails_Timeout) ProtoReflect() protoreflect.Message {
-	mi := &file_go_chromium_org_luci_buildbucket_proto_common_proto_msgTypes[10]
+	mi := &file_go_chromium_org_luci_buildbucket_proto_common_proto_msgTypes[11]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1157,24 +1303,44 @@ var file_go_chromium_org_luci_buildbucket_proto_common_proto_rawDesc = []byte{
 	0x6f, 0x62, 0x75, 0x66, 0x2e, 0x44, 0x75, 0x72, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x10, 0x77,
 	0x61, 0x69, 0x74, 0x46, 0x6f, 0x72, 0x57, 0x61, 0x72, 0x6d, 0x43, 0x61, 0x63, 0x68, 0x65, 0x12,
 	0x17, 0x0a, 0x07, 0x65, 0x6e, 0x76, 0x5f, 0x76, 0x61, 0x72, 0x18, 0x04, 0x20, 0x01, 0x28, 0x09,
-	0x52, 0x06, 0x65, 0x6e, 0x76, 0x56, 0x61, 0x72, 0x2a, 0x87, 0x01, 0x0a, 0x06, 0x53, 0x74, 0x61,
-	0x74, 0x75, 0x73, 0x12, 0x16, 0x0a, 0x12, 0x53, 0x54, 0x41, 0x54, 0x55, 0x53, 0x5f, 0x55, 0x4e,
-	0x53, 0x50, 0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x0d, 0x0a, 0x09, 0x53,
-	0x43, 0x48, 0x45, 0x44, 0x55, 0x4c, 0x45, 0x44, 0x10, 0x01, 0x12, 0x0b, 0x0a, 0x07, 0x53, 0x54,
-	0x41, 0x52, 0x54, 0x45, 0x44, 0x10, 0x02, 0x12, 0x0e, 0x0a, 0x0a, 0x45, 0x4e, 0x44, 0x45, 0x44,
-	0x5f, 0x4d, 0x41, 0x53, 0x4b, 0x10, 0x04, 0x12, 0x0b, 0x0a, 0x07, 0x53, 0x55, 0x43, 0x43, 0x45,
-	0x53, 0x53, 0x10, 0x0c, 0x12, 0x0b, 0x0a, 0x07, 0x46, 0x41, 0x49, 0x4c, 0x55, 0x52, 0x45, 0x10,
-	0x14, 0x12, 0x11, 0x0a, 0x0d, 0x49, 0x4e, 0x46, 0x52, 0x41, 0x5f, 0x46, 0x41, 0x49, 0x4c, 0x55,
-	0x52, 0x45, 0x10, 0x24, 0x12, 0x0c, 0x0a, 0x08, 0x43, 0x41, 0x4e, 0x43, 0x45, 0x4c, 0x45, 0x44,
-	0x10, 0x44, 0x2a, 0x25, 0x0a, 0x07, 0x54, 0x72, 0x69, 0x6e, 0x61, 0x72, 0x79, 0x12, 0x09, 0x0a,
-	0x05, 0x55, 0x4e, 0x53, 0x45, 0x54, 0x10, 0x00, 0x12, 0x07, 0x0a, 0x03, 0x59, 0x45, 0x53, 0x10,
-	0x01, 0x12, 0x06, 0x0a, 0x02, 0x4e, 0x4f, 0x10, 0x02, 0x2a, 0x21, 0x0a, 0x0b, 0x43, 0x6f, 0x6d,
-	0x70, 0x72, 0x65, 0x73, 0x73, 0x69, 0x6f, 0x6e, 0x12, 0x08, 0x0a, 0x04, 0x5a, 0x4c, 0x49, 0x42,
-	0x10, 0x00, 0x12, 0x08, 0x0a, 0x04, 0x5a, 0x53, 0x54, 0x44, 0x10, 0x01, 0x42, 0x36, 0x5a, 0x34,
-	0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f,
-	0x6c, 0x75, 0x63, 0x69, 0x2f, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x62, 0x75, 0x63, 0x6b, 0x65, 0x74,
-	0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x3b, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x62, 0x75, 0x63, 0x6b,
-	0x65, 0x74, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x52, 0x06, 0x65, 0x6e, 0x76, 0x56, 0x61, 0x72, 0x22, 0x88, 0x02, 0x0a, 0x0c, 0x48, 0x65, 0x61,
+	0x6c, 0x74, 0x68, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x12, 0x31, 0x0a, 0x05, 0x63, 0x6c, 0x61,
+	0x73, 0x73, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x1b, 0x2e, 0x62, 0x75, 0x69, 0x6c, 0x64,
+	0x62, 0x75, 0x63, 0x6b, 0x65, 0x74, 0x2e, 0x76, 0x32, 0x2e, 0x48, 0x65, 0x61, 0x6c, 0x74, 0x68,
+	0x43, 0x6c, 0x61, 0x73, 0x73, 0x52, 0x05, 0x63, 0x6c, 0x61, 0x73, 0x73, 0x12, 0x20, 0x0a, 0x0b,
+	0x64, 0x65, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x18, 0x02, 0x20, 0x01, 0x28,
+	0x09, 0x52, 0x0b, 0x64, 0x65, 0x73, 0x63, 0x72, 0x69, 0x70, 0x74, 0x69, 0x6f, 0x6e, 0x12, 0x21,
+	0x0a, 0x0c, 0x64, 0x65, 0x66, 0x61, 0x75, 0x6c, 0x74, 0x5f, 0x6c, 0x69, 0x6e, 0x6b, 0x18, 0x03,
+	0x20, 0x01, 0x28, 0x09, 0x52, 0x0b, 0x64, 0x65, 0x66, 0x61, 0x75, 0x6c, 0x74, 0x4c, 0x69, 0x6e,
+	0x6b, 0x12, 0x23, 0x0a, 0x0d, 0x69, 0x6e, 0x74, 0x65, 0x72, 0x6e, 0x61, 0x6c, 0x5f, 0x6c, 0x69,
+	0x6e, 0x6b, 0x18, 0x04, 0x20, 0x01, 0x28, 0x09, 0x52, 0x0c, 0x69, 0x6e, 0x74, 0x65, 0x72, 0x6e,
+	0x61, 0x6c, 0x4c, 0x69, 0x6e, 0x6b, 0x12, 0x1a, 0x0a, 0x08, 0x72, 0x65, 0x70, 0x6f, 0x72, 0x74,
+	0x65, 0x72, 0x18, 0x05, 0x20, 0x01, 0x28, 0x09, 0x52, 0x08, 0x72, 0x65, 0x70, 0x6f, 0x72, 0x74,
+	0x65, 0x72, 0x12, 0x3f, 0x0a, 0x0d, 0x72, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x65, 0x64, 0x5f, 0x74,
+	0x69, 0x6d, 0x65, 0x18, 0x06, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1a, 0x2e, 0x67, 0x6f, 0x6f, 0x67,
+	0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x54, 0x69, 0x6d, 0x65,
+	0x73, 0x74, 0x61, 0x6d, 0x70, 0x52, 0x0c, 0x72, 0x65, 0x70, 0x6f, 0x72, 0x74, 0x65, 0x64, 0x54,
+	0x69, 0x6d, 0x65, 0x2a, 0x87, 0x01, 0x0a, 0x06, 0x53, 0x74, 0x61, 0x74, 0x75, 0x73, 0x12, 0x16,
+	0x0a, 0x12, 0x53, 0x54, 0x41, 0x54, 0x55, 0x53, 0x5f, 0x55, 0x4e, 0x53, 0x50, 0x45, 0x43, 0x49,
+	0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x0d, 0x0a, 0x09, 0x53, 0x43, 0x48, 0x45, 0x44, 0x55,
+	0x4c, 0x45, 0x44, 0x10, 0x01, 0x12, 0x0b, 0x0a, 0x07, 0x53, 0x54, 0x41, 0x52, 0x54, 0x45, 0x44,
+	0x10, 0x02, 0x12, 0x0e, 0x0a, 0x0a, 0x45, 0x4e, 0x44, 0x45, 0x44, 0x5f, 0x4d, 0x41, 0x53, 0x4b,
+	0x10, 0x04, 0x12, 0x0b, 0x0a, 0x07, 0x53, 0x55, 0x43, 0x43, 0x45, 0x53, 0x53, 0x10, 0x0c, 0x12,
+	0x0b, 0x0a, 0x07, 0x46, 0x41, 0x49, 0x4c, 0x55, 0x52, 0x45, 0x10, 0x14, 0x12, 0x11, 0x0a, 0x0d,
+	0x49, 0x4e, 0x46, 0x52, 0x41, 0x5f, 0x46, 0x41, 0x49, 0x4c, 0x55, 0x52, 0x45, 0x10, 0x24, 0x12,
+	0x0c, 0x0a, 0x08, 0x43, 0x41, 0x4e, 0x43, 0x45, 0x4c, 0x45, 0x44, 0x10, 0x44, 0x2a, 0x25, 0x0a,
+	0x07, 0x54, 0x72, 0x69, 0x6e, 0x61, 0x72, 0x79, 0x12, 0x09, 0x0a, 0x05, 0x55, 0x4e, 0x53, 0x45,
+	0x54, 0x10, 0x00, 0x12, 0x07, 0x0a, 0x03, 0x59, 0x45, 0x53, 0x10, 0x01, 0x12, 0x06, 0x0a, 0x02,
+	0x4e, 0x4f, 0x10, 0x02, 0x2a, 0x21, 0x0a, 0x0b, 0x43, 0x6f, 0x6d, 0x70, 0x72, 0x65, 0x73, 0x73,
+	0x69, 0x6f, 0x6e, 0x12, 0x08, 0x0a, 0x04, 0x5a, 0x4c, 0x49, 0x42, 0x10, 0x00, 0x12, 0x08, 0x0a,
+	0x04, 0x5a, 0x53, 0x54, 0x44, 0x10, 0x01, 0x2a, 0x36, 0x0a, 0x0b, 0x48, 0x65, 0x61, 0x6c, 0x74,
+	0x68, 0x43, 0x6c, 0x61, 0x73, 0x73, 0x12, 0x0b, 0x0a, 0x07, 0x55, 0x4e, 0x4b, 0x4e, 0x4f, 0x57,
+	0x4e, 0x10, 0x00, 0x12, 0x0b, 0x0a, 0x07, 0x48, 0x45, 0x41, 0x4c, 0x54, 0x48, 0x59, 0x10, 0x01,
+	0x12, 0x0d, 0x0a, 0x09, 0x55, 0x4e, 0x48, 0x45, 0x41, 0x4c, 0x54, 0x48, 0x59, 0x10, 0x02, 0x42,
+	0x36, 0x5a, 0x34, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f,
+	0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x62, 0x75, 0x63,
+	0x6b, 0x65, 0x74, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x3b, 0x62, 0x75, 0x69, 0x6c, 0x64, 0x62,
+	0x75, 0x63, 0x6b, 0x65, 0x74, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -1189,38 +1355,42 @@ func file_go_chromium_org_luci_buildbucket_proto_common_proto_rawDescGZIP() []by
 	return file_go_chromium_org_luci_buildbucket_proto_common_proto_rawDescData
 }
 
-var file_go_chromium_org_luci_buildbucket_proto_common_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_go_chromium_org_luci_buildbucket_proto_common_proto_msgTypes = make([]protoimpl.MessageInfo, 11)
+var file_go_chromium_org_luci_buildbucket_proto_common_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
+var file_go_chromium_org_luci_buildbucket_proto_common_proto_msgTypes = make([]protoimpl.MessageInfo, 12)
 var file_go_chromium_org_luci_buildbucket_proto_common_proto_goTypes = []interface{}{
 	(Status)(0),                              // 0: buildbucket.v2.Status
 	(Trinary)(0),                             // 1: buildbucket.v2.Trinary
 	(Compression)(0),                         // 2: buildbucket.v2.Compression
-	(*Executable)(nil),                       // 3: buildbucket.v2.Executable
-	(*StatusDetails)(nil),                    // 4: buildbucket.v2.StatusDetails
-	(*Log)(nil),                              // 5: buildbucket.v2.Log
-	(*GerritChange)(nil),                     // 6: buildbucket.v2.GerritChange
-	(*GitilesCommit)(nil),                    // 7: buildbucket.v2.GitilesCommit
-	(*StringPair)(nil),                       // 8: buildbucket.v2.StringPair
-	(*TimeRange)(nil),                        // 9: buildbucket.v2.TimeRange
-	(*RequestedDimension)(nil),               // 10: buildbucket.v2.RequestedDimension
-	(*CacheEntry)(nil),                       // 11: buildbucket.v2.CacheEntry
-	(*StatusDetails_ResourceExhaustion)(nil), // 12: buildbucket.v2.StatusDetails.ResourceExhaustion
-	(*StatusDetails_Timeout)(nil),            // 13: buildbucket.v2.StatusDetails.Timeout
-	(*timestamppb.Timestamp)(nil),            // 14: google.protobuf.Timestamp
-	(*durationpb.Duration)(nil),              // 15: google.protobuf.Duration
+	(HealthClass)(0),                         // 3: buildbucket.v2.HealthClass
+	(*Executable)(nil),                       // 4: buildbucket.v2.Executable
+	(*StatusDetails)(nil),                    // 5: buildbucket.v2.StatusDetails
+	(*Log)(nil),                              // 6: buildbucket.v2.Log
+	(*GerritChange)(nil),                     // 7: buildbucket.v2.GerritChange
+	(*GitilesCommit)(nil),                    // 8: buildbucket.v2.GitilesCommit
+	(*StringPair)(nil),                       // 9: buildbucket.v2.StringPair
+	(*TimeRange)(nil),                        // 10: buildbucket.v2.TimeRange
+	(*RequestedDimension)(nil),               // 11: buildbucket.v2.RequestedDimension
+	(*CacheEntry)(nil),                       // 12: buildbucket.v2.CacheEntry
+	(*HealthStatus)(nil),                     // 13: buildbucket.v2.HealthStatus
+	(*StatusDetails_ResourceExhaustion)(nil), // 14: buildbucket.v2.StatusDetails.ResourceExhaustion
+	(*StatusDetails_Timeout)(nil),            // 15: buildbucket.v2.StatusDetails.Timeout
+	(*timestamppb.Timestamp)(nil),            // 16: google.protobuf.Timestamp
+	(*durationpb.Duration)(nil),              // 17: google.protobuf.Duration
 }
 var file_go_chromium_org_luci_buildbucket_proto_common_proto_depIdxs = []int32{
-	12, // 0: buildbucket.v2.StatusDetails.resource_exhaustion:type_name -> buildbucket.v2.StatusDetails.ResourceExhaustion
-	13, // 1: buildbucket.v2.StatusDetails.timeout:type_name -> buildbucket.v2.StatusDetails.Timeout
-	14, // 2: buildbucket.v2.TimeRange.start_time:type_name -> google.protobuf.Timestamp
-	14, // 3: buildbucket.v2.TimeRange.end_time:type_name -> google.protobuf.Timestamp
-	15, // 4: buildbucket.v2.RequestedDimension.expiration:type_name -> google.protobuf.Duration
-	15, // 5: buildbucket.v2.CacheEntry.wait_for_warm_cache:type_name -> google.protobuf.Duration
-	6,  // [6:6] is the sub-list for method output_type
-	6,  // [6:6] is the sub-list for method input_type
-	6,  // [6:6] is the sub-list for extension type_name
-	6,  // [6:6] is the sub-list for extension extendee
-	0,  // [0:6] is the sub-list for field type_name
+	14, // 0: buildbucket.v2.StatusDetails.resource_exhaustion:type_name -> buildbucket.v2.StatusDetails.ResourceExhaustion
+	15, // 1: buildbucket.v2.StatusDetails.timeout:type_name -> buildbucket.v2.StatusDetails.Timeout
+	16, // 2: buildbucket.v2.TimeRange.start_time:type_name -> google.protobuf.Timestamp
+	16, // 3: buildbucket.v2.TimeRange.end_time:type_name -> google.protobuf.Timestamp
+	17, // 4: buildbucket.v2.RequestedDimension.expiration:type_name -> google.protobuf.Duration
+	17, // 5: buildbucket.v2.CacheEntry.wait_for_warm_cache:type_name -> google.protobuf.Duration
+	3,  // 6: buildbucket.v2.HealthStatus.class:type_name -> buildbucket.v2.HealthClass
+	16, // 7: buildbucket.v2.HealthStatus.reported_time:type_name -> google.protobuf.Timestamp
+	8,  // [8:8] is the sub-list for method output_type
+	8,  // [8:8] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_buildbucket_proto_common_proto_init() }
@@ -1338,7 +1508,7 @@ func file_go_chromium_org_luci_buildbucket_proto_common_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_buildbucket_proto_common_proto_msgTypes[9].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*StatusDetails_ResourceExhaustion); i {
+			switch v := v.(*HealthStatus); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -1350,6 +1520,18 @@ func file_go_chromium_org_luci_buildbucket_proto_common_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_buildbucket_proto_common_proto_msgTypes[10].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*StatusDetails_ResourceExhaustion); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_buildbucket_proto_common_proto_msgTypes[11].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*StatusDetails_Timeout); i {
 			case 0:
 				return &v.state
@@ -1367,8 +1549,8 @@ func file_go_chromium_org_luci_buildbucket_proto_common_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_go_chromium_org_luci_buildbucket_proto_common_proto_rawDesc,
-			NumEnums:      3,
-			NumMessages:   11,
+			NumEnums:      4,
+			NumMessages:   12,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
