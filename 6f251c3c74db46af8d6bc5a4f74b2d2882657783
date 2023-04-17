@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2588ad01_d81eb968",
+        "filename": "analysis/frontend/ui/src/components/reclustering_progress_indicator/reclustering_progress_indicator.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-17T23:50:40Z",
+      "side": 1,
+      "message": "Yeah that one is still not fixed, I didn\u0027t mean to send it for review just yet.",
+      "parentUuid": "f1af5160_09ccf4a2",
+      "revId": "6f251c3c74db46af8d6bc5a4f74b2d2882657783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c2374f5_3af61296",
         "filename": "analysis/frontend/ui/src/components/reclustering_progress_indicator/reclustering_progress_indicator.test.tsx",
         "patchSetId": 1
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-17T06:55:39Z",
       "side": 1,
       "message": "Without the await, I think this does nothing. Should we delete it?",
+      "revId": "6f251c3c74db46af8d6bc5a4f74b2d2882657783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c35e7ca_ad05745e",
+        "filename": "analysis/frontend/ui/src/components/reclustering_progress_indicator/reclustering_progress_indicator.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-17T23:50:40Z",
+      "side": 1,
+      "message": "no they actually work without the await.",
+      "parentUuid": "4c2374f5_3af61296",
       "revId": "6f251c3c74db46af8d6bc5a4f74b2d2882657783",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
