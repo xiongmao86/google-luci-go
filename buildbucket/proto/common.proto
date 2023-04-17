@@ -329,3 +329,27 @@ message CacheEntry {
   // directory.
   string env_var = 4;
 }
+
+enum HealthClass {
+  UNKNOWN = 0;
+  HEALTHY = 1;
+  UNHEALTHY = 2;
+}
+
+message HealthStatus { 
+  HealthClass class = 1;
+  // A human readable summary of why the health is the way it is, without 
+  // the user having to go to the dashboard to find it themselves. 
+  //
+  // E.g.
+  //   "the p90 pending time has been greater than 50 minutes for at least 3     
+  //    of the last 7 days"
+  string description = 2;
+  // A list of clickable links for everyone.
+  repeated string default_links = 3;
+  // A list of clickable links for only googlers.
+  repeated string internal_links = 4;
+  // Entity that reported the health status. e.g. chrome-browser-infra
+  string reporter = 5;
+  google.protobuf.Timestamp reported_time = 6;
+}
