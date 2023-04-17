@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "100b3ac0_5dff000e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-17T19:27:02Z",
+      "side": 1,
+      "message": "yup!",
+      "parentUuid": "66bd6705_7ebc8774",
+      "range": {
+        "startLine": 7,
+        "startChar": 42,
+        "endLine": 7,
+        "endChar": 55
+      },
+      "revId": "85bbe0600f6e8b9cf57ef9d363033efd9d050eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1783a577_53709f6c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -54,6 +78,24 @@
       "writtenOn": "2023-04-17T18:55:26Z",
       "side": 1,
       "message": "My understanding was that these would be overrides.",
+      "revId": "85bbe0600f6e8b9cf57ef9d363033efd9d050eb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cee22098_db300c6c",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-17T19:27:02Z",
+      "side": 1,
+      "message": "So here is the flow:\nIn SetBuilderHealthRPC:\n1. `BuilderConfig.default_health_links` populates `BuilderItem.Metadata.Health.default_links`\n2. `SetBuilderHealthRequest.BuilderHealth.Health.internal_links` populates `BuilderItem.Metadata.Health.internal_links` \n3. saved in datastore for later use with GetBuilder.\n\nNow on Milo, when we go show the builder info:\n1. Milo calls GetBuilder. \n2. milo looks at who the user is. If googler and `internal_links` isn\u0027t empty, display `internal_links`, else display `default_health_links`.\n\n\nIn a sense they are overrides. but really these are overridden by `internal_links` for googlers.\n\nNote: I just changed `default_links` and `internal_links` to be repeated strings instead of just string. doing that now.",
+      "parentUuid": "e6635766_e160972a",
       "revId": "85bbe0600f6e8b9cf57ef9d363033efd9d050eb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
