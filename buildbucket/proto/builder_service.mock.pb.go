@@ -9,6 +9,7 @@ import (
 
 	gomock "github.com/golang/mock/gomock"
 	grpc "google.golang.org/grpc"
+	emptypb "google.golang.org/protobuf/types/known/emptypb"
 )
 
 // MockBuildersClient is a mock of BuildersClient interface.
@@ -74,6 +75,26 @@ func (mr *MockBuildersClientMockRecorder) ListBuilders(ctx, in interface{}, opts
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListBuilders", reflect.TypeOf((*MockBuildersClient)(nil).ListBuilders), varargs...)
 }
 
+// SetBuilderHealth mocks base method.
+func (m *MockBuildersClient) SetBuilderHealth(ctx context.Context, in *SetBuilderHealthRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "SetBuilderHealth", varargs...)
+	ret0, _ := ret[0].(*emptypb.Empty)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// SetBuilderHealth indicates an expected call of SetBuilderHealth.
+func (mr *MockBuildersClientMockRecorder) SetBuilderHealth(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetBuilderHealth", reflect.TypeOf((*MockBuildersClient)(nil).SetBuilderHealth), varargs...)
+}
+
 // MockBuildersServer is a mock of BuildersServer interface.
 type MockBuildersServer struct {
 	ctrl     *gomock.Controller
@@ -125,4 +146,19 @@ func (m *MockBuildersServer) ListBuilders(arg0 context.Context, arg1 *ListBuilde
 func (mr *MockBuildersServerMockRecorder) ListBuilders(arg0, arg1 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListBuilders", reflect.TypeOf((*MockBuildersServer)(nil).ListBuilders), arg0, arg1)
+}
+
+// SetBuilderHealth mocks base method.
+func (m *MockBuildersServer) SetBuilderHealth(arg0 context.Context, arg1 *SetBuilderHealthRequest) (*emptypb.Empty, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "SetBuilderHealth", arg0, arg1)
+	ret0, _ := ret[0].(*emptypb.Empty)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// SetBuilderHealth indicates an expected call of SetBuilderHealth.
+func (mr *MockBuildersServerMockRecorder) SetBuilderHealth(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SetBuilderHealth", reflect.TypeOf((*MockBuildersServer)(nil).SetBuilderHealth), arg0, arg1)
 }
