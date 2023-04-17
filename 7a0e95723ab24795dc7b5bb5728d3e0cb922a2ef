@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc0fdece_ecf0d88f",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-17T23:35:03Z",
+      "side": 1,
+      "message": "This is more because we want to sort the queries given to use without the cursor. So that the sort order remains same over the runs. In practice, yeah if we move start to last comparison in less. This shouldn\u0027t matter",
+      "parentUuid": "5dcac808_8846ab80",
+      "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c892dea_20efce8d",
@@ -65,6 +83,24 @@
       "writtenOn": "2023-04-17T20:50:21Z",
       "side": 1,
       "message": "why public?",
+      "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73aca507_158aff28",
+        "filename": "gae/service/datastore/multicursor.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-17T23:35:03Z",
+      "side": 1,
+      "message": "I don\u0027t remember why this was public. Maybe a mistake",
+      "parentUuid": "9c892dea_20efce8d",
       "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4dbb067_e81f0d5f",
+        "filename": "gae/service/datastore/multicursor.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-17T23:35:03Z",
+      "side": 1,
+      "message": "I don\u0027t remember why this was public. Maybe a mistake",
+      "parentUuid": "3b6d16d4_f8b5d260",
+      "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c5e9382_e990e5de",
@@ -99,6 +153,24 @@
       "writtenOn": "2023-04-17T20:50:21Z",
       "side": 1,
       "message": "Please note here that the cursor much come from RunMulti, and also that the queries here must match the queries from the original invocation (or what will happen if not). Also that query order is not important - they will be sorted before applying the cursors.",
+      "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e066c7_b140dac1",
+        "filename": "gae/service/datastore/multicursor.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-17T23:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c5e9382_e990e5de",
       "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +192,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbba670c_f6d510b4",
+        "filename": "gae/service/datastore/multicursor.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-17T23:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6ef8883_391fee8a",
+      "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d71cb4c_485e9f24",
@@ -137,6 +227,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad74e66_0fc6b940",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-17T23:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d71cb4c_485e9f24",
+      "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95701f34_b3e2788b",
@@ -150,6 +258,24 @@
       "writtenOn": "2023-04-17T20:50:21Z",
       "side": 1,
       "message": "I would consider a `lessBool(a,b bool)` helper for these",
+      "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "591765ff_dd803905",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-17T23:35:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95701f34_b3e2788b",
       "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
