@@ -16,6 +16,125 @@
       "message": "Friendly ping!",
       "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dcac808_8846ab80",
+        "filename": "gae/service/datastore/interface.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 462,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-17T20:50:21Z",
+      "side": 1,
+      "message": "IIUC this is because it\u0027s expected that the queries have cursors on them, but doesn\u0027t this imply that the user provided two equal queries? i.e. shouldn\u0027t Start be the very last criteria checked in Less?",
+      "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c892dea_20efce8d",
+        "filename": "gae/service/datastore/multicursor.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-17T20:50:21Z",
+      "side": 1,
+      "message": "why public?",
+      "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b6d16d4_f8b5d260",
+        "filename": "gae/service/datastore/multicursor.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-17T20:50:21Z",
+      "side": 1,
+      "message": "Not really helpful: should at least mention ApplyCursors and Run Multi.\n\nAlso not sure if this needs to be public?",
+      "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c5e9382_e990e5de",
+        "filename": "gae/service/datastore/multicursor.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-17T20:50:21Z",
+      "side": 1,
+      "message": "Please note here that the cursor much come from RunMulti, and also that the queries here must match the queries from the original invocation (or what will happen if not). Also that query order is not important - they will be sorted before applying the cursors.",
+      "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6ef8883_391fee8a",
+        "filename": "gae/service/datastore/multicursor.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-17T20:50:21Z",
+      "side": 1,
+      "message": "check version too?",
+      "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d71cb4c_485e9f24",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-17T20:50:21Z",
+      "side": 1,
+      "message": "I think it would make more sense to order the comparison like:\n\n  * Projection (SELECT \u003cproperty\u003e)\n  * Distinct (SELECT DISTINCT)\n  * Kind (FROM)\n  * Equality Filters (WHERE)\n  * Ineq Filters (WHERE)\n  * Order (ORDER BY)\n  * Limit (LIMIT)\n  * Offset (OFFSET)\n  * Other bools (keyonly, firestore, eventual consistency)\n  \nSpecifically, they should be compared in gramatical order (https://cloud.google.com/datastore/docs/reference/gql_reference)",
+      "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95701f34_b3e2788b",
+        "filename": "gae/service/datastore/query.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-17T20:50:21Z",
+      "side": 1,
+      "message": "I would consider a `lessBool(a,b bool)` helper for these",
+      "revId": "7a0e95723ab24795dc7b5bb5728d3e0cb922a2ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
