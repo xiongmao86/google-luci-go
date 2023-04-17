@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f1af5160_09ccf4a2",
+        "filename": "analysis/frontend/ui/src/components/reclustering_progress_indicator/reclustering_progress_indicator.test.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-17T06:57:05Z",
+      "side": 1,
+      "message": "I don\u0027t think the bar should pop up at all if the reclustering is already done. Do you know why this test passes?",
+      "revId": "6f251c3c74db46af8d6bc5a4f74b2d2882657783",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c2374f5_3af61296",
         "filename": "analysis/frontend/ui/src/components/reclustering_progress_indicator/reclustering_progress_indicator.test.tsx",
         "patchSetId": 1
