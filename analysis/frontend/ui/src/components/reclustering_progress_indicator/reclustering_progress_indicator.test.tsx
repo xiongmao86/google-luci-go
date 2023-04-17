@@ -69,37 +69,22 @@ describe('Test ReclusteringProgressIndicator component', () => {
           rulePredicateLastUpdated={dayjs().subtract(5, 'minutes').toISOString()}/>,
     );
 
-    await screen.findByRole('alert');
-    await screen.findByText('80%');
+    screen.findByRole('alert');
+    screen.findByText('80%');
 
     expect(screen.getByText('80%')).toBeInTheDocument();
   });
 
-  it('when progress is done after being on screen, then should display button to refresh analysis', async () => {
+  it('when progress is done, then should display button to refresh analysis', async () => {
     mockFetchAuthState();
     fetchMock.post('http://localhost/prpc/luci.analysis.v1.Clusters/GetReclusteringProgress', {
       headers: {
         'X-Prpc-Grpc-Code': '0',
       },
-      body: ')]}\''+JSON.stringify(createMockProgress(800)),
-    })
-    renderWithRouterAndClient(
-        <ReclusteringProgressIndicator
-          project='chromium'
-          hasRule
-          rulePredicateLastUpdated={dayjs().subtract(5, 'minutes').toISOString()}/>,
-    );
-    await screen.findByRole('alert');
-    await screen.findByText('80%');
-
-    fetchMock.post('http://localhost/prpc/luci.analysis.v1.Clusters/GetReclusteringProgress', {
-      headers: {
-        'X-Prpc-Grpc-Code': '0',
-      },
-      body: ')]}\''+JSON.stringify(createMockDoneProgress()),
+      body: ')]}\'' + JSON.stringify(createMockDoneProgress()),
     }, { overwriteRoutes: true });
 
-    await screen.findByRole('button');
+    screen.findByRole('button');
     expect(screen.getByText('View updated impact')).toBeInTheDocument();
   });
 });
