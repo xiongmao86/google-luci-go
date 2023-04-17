@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8122485b_ab3f9f44",
+        "filename": "buildbucket/proto/builder_common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-17T19:37:44Z",
+      "side": 1,
+      "message": "Needs actual comments",
+      "revId": "9704fadf5d1fb607fd85fa2986fd53cdaea1b8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6001249a_2ac0979c",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-17T19:37:44Z",
+      "side": 1,
+      "message": "Please define what UNHEALTHY implies. Should there be other gradations other than 👍  and 👎? Flakey? Broken (i.e. infrastructure or other problem rendering the builder entirely non-functional?). Or will all of these symptoms be rolled under a single class?",
+      "revId": "9704fadf5d1fb607fd85fa2986fd53cdaea1b8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9779f1_efa7ebc9",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-17T19:37:44Z",
+      "side": 1,
+      "message": "why a list? the comment needs to say under what conditions the links will be used. The original was a map so that chromium.org, google.com and anonymous could have links, but wasn\u0027t restricted to this for e.g. chromos partner domains, non-chrome project\u0027s own chromium.org analogs, etc.",
+      "revId": "9704fadf5d1fb607fd85fa2986fd53cdaea1b8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ea2527_e4926295",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-17T19:37:44Z",
+      "side": 1,
+      "message": "This needs to describe the format of the entity (e.g. luci-auth identity) and what will set this field (i.e. buildbucket at the time the RPC is called). OUTPUT_ONLY annotation wouldn\u0027t hurt.",
+      "revId": "9704fadf5d1fb607fd85fa2986fd53cdaea1b8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc14b123_64d6f674",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-17T19:37:44Z",
+      "side": 1,
+      "message": "Same, this needs to state that it\u0027s set by BB and output only.",
+      "revId": "9704fadf5d1fb607fd85fa2986fd53cdaea1b8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
