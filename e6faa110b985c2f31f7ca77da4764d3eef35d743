@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "680fcfac_efb68405",
+        "filename": "resultdb/internal/testmetadata/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-18T05:59:23Z",
+      "side": 1,
+      "message": "Interesting part 2.",
+      "revId": "e6faa110b985c2f31f7ca77da4764d3eef35d743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "749f65a0_7fc35fa6",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-18T05:59:23Z",
+      "side": 1,
+      "message": "Interesting part 1.",
+      "revId": "e6faa110b985c2f31f7ca77da4764d3eef35d743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
