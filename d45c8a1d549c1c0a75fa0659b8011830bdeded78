@@ -33,6 +33,24 @@
       "message": "ints make rates like failure/infra failure rate awkward. I guess we could do ints 0-100 to represent percentages. Just curious why not floats?",
       "revId": "d45c8a1d549c1c0a75fa0659b8011830bdeded78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b676d22_ce3147e7",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-18T18:30:38Z",
+      "side": 1,
+      "message": "it was supposed to be float :) lol. changed.",
+      "parentUuid": "48aed0a3_aabb6e5d",
+      "revId": "d45c8a1d549c1c0a75fa0659b8011830bdeded78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
