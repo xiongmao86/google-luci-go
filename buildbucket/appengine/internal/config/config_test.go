@@ -16,6 +16,7 @@ package config
 
 import (
 	"context"
+	"fmt"
 	"testing"
 
 	"go.chromium.org/luci/config/validation"
@@ -203,6 +204,45 @@ func TestConfig(t *testing.T) {
 			So(vctx.Finalize(), ShouldBeNil)
 		})
 
+		Convey("backend task_link_format", func() {
+			Convey("no placeholder", func() {
+				content := []byte(`
+				backends {
+					target: "swarming://chromium-swarm"
+					hostname: "chromium-swarm.appspot.com"
+					task_link_format: "chromium-swarm.appspot.com/task?id=<task_id>"
+				}
+			`)
+				So(validateSettingsCfg(vctx, configSet, path, content), ShouldBeNil)
+				So(vctx.Finalize().Error(), ShouldContainSubstring, "BackendSetting.task_link_format: must include one and only one string placeholder for task id")
+			})
+
+			Convey("multiple string placeholders", func() {
+				content := []byte(`
+				backends {
+					target: "swarming://chromium-swarm"
+					hostname: "chromium-swarm.appspot.com"
+					task_link_format: "%s/task?id=%s"
+				}
+			`)
+				So(validateSettingsCfg(vctx, configSet, path, content), ShouldBeNil)
+				fmt.Println(vctx.Finalize().Error())
+				So(vctx.Finalize().Error(), ShouldContainSubstring, "BackendSetting.task_link_format: must include one and only one string placeholder for task id")
+			})
+
+			Convey("none string placeholder", func() {
+				content := []byte(`
+				backends {
+					target: "swarming://chromium-swarm"
+					hostname: "chromium-swarm.appspot.com"
+					task_link_format: "chromium-swarm.appspot.com/task?id=%s&index=%d"
+				}
+			`)
+				So(validateSettingsCfg(vctx, configSet, path, content), ShouldBeNil)
+				So(vctx.Finalize().Error(), ShouldContainSubstring, "BackendSetting.task_link_format: must include one and only one string placeholder for task id")
+			})
+		})
+
 		Convey("OK", func() {
 			var okCfg = `
 				swarming {
@@ -246,6 +286,7 @@ func TestConfig(t *testing.T) {
 				backends {
 					target: "swarming://chromium-swarm"
 					hostname: "chromium-swarm.appspot.com"
+					task_link_format: "chromium-swarm.appspot.com/task?id=%s"
 				}
 			`
 			So(validateSettingsCfg(vctx, configSet, path, []byte(okCfg)), ShouldBeNil)

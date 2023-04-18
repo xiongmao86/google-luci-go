@@ -51,6 +51,11 @@ message BackendSetting {
 
   // hostname for the target backend. e.g. chromium-swarm.appspot.com
   string hostname = 2;
+
+  // Format to construct a task link given task id.
+  // E.g. <hostname>/task?id=%s for Swarming tasks.
+  // Format must include one and only one "%s" as the placeholder for task id.
+  string task_link_format = 3;
 }
 
 // Swarmbucket settings.

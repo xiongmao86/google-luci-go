@@ -68,6 +68,7 @@ func validateSettingsCfg(ctx *validation.Context, configSet, path string, conten
 	for i, backend := range cfg.GetBackends() {
 		ctx.Enter("Backends.BackendSetting #%d", i)
 		validateHostname(ctx, "BackendSetting.hostname", backend.GetHostname())
+		validateTaskLinkFormat(ctx, "BackendSetting.task_link_format", backend.GetTaskLinkFormat())
 		ctx.Exit()
 	}
 
@@ -115,6 +116,22 @@ func validateHostname(ctx *validation.Context, field string, host string) {
 	}
 	if strings.Contains(host, "://") {
 		ctx.Errorf("%s must not contain '://'", field)
+	}
+}
+
+func validateTaskLinkFormat(ctx *validation.Context, field, format string) {
+	if format == "" {
+		return
+	}
+
+	// Format must only contain one string placeholder.
+	if strings.Count(format, "%s") != 1 {
+		ctx.Errorf("%s: must include one and only one string placeholder for task id", field)
+	}
+
+	//  Format must not contain any other format specifiers.
+	if strings.Count(format, "%") != 1 {
+		ctx.Errorf("%s: must include one and only one string placeholder for task id", field)
 	}
 }
 
