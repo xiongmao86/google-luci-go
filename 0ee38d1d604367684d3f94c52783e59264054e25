@@ -52,6 +52,24 @@
       "parentUuid": "e1efae47_94421559",
       "revId": "0ee38d1d604367684d3f94c52783e59264054e25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbed421b_ee83eef6",
+        "filename": "auth/internal/terminal.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-04-18T05:14:20Z",
+      "side": 1,
+      "message": "\u003e This does not apply on unix systems.\n\nI think this is incorrect comment?",
+      "parentUuid": "e1efae47_94421559",
+      "revId": "0ee38d1d604367684d3f94c52783e59264054e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
