@@ -16,6 +16,7 @@ package rpc
 
 import (
 	"context"
+	"fmt"
 	"testing"
 
 	"google.golang.org/grpc/metadata"
@@ -28,6 +29,7 @@ import (
 
 	"go.chromium.org/luci/buildbucket"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
+	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -145,6 +147,17 @@ func TestStartBuild(t *testing.T) {
 
 			Convey("first StartBuild", func() {
 				Convey("first handshake", func() {
+					format := "swarming-host.appspot.com/task?id=%s"
+					globalCfg := &pb.SettingsCfg{
+						Backends: []*pb.BackendSetting{
+							{
+								Target:         "swarming://swarming-host",
+								Hostname:       "swarming-host.appspot.com",
+								TaskLinkFormat: format,
+							},
+						},
+					}
+					_ = config.SetTestSettingsCfg(ctx, globalCfg)
 					infra.Proto.Backend = &pb.BuildInfra_Backend{
 						Task: &pb.Task{
 							Id: &pb.TaskID{
@@ -166,6 +179,7 @@ func TestStartBuild(t *testing.T) {
 					err = datastore.Get(ctx, infra)
 					So(err, ShouldBeNil)
 					So(infra.Proto.Backend.Task.Id.Id, ShouldEqual, req.TaskId)
+					So(infra.Proto.Backend.Task.Link, ShouldEqual, fmt.Sprintf(format, req.TaskId))
 
 					// TQ tasks for pubsub-notification.
 					tasks := sch.Tasks()
