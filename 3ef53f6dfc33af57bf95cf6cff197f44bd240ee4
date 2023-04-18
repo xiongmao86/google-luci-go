@@ -1,0 +1,312 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be26236e_82e9c956",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:05:38Z",
+      "side": 1,
+      "message": "Only got through some of the CL, but wanted to send comments before I went home for today.",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "982c2a50_54c1ffcb",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:05:38Z",
+      "side": 1,
+      "message": "Before submitting, please create a task queue for this in Terraform.",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "813a3b8d_cb5dd02d",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:05:38Z",
+      "side": 1,
+      "message": "Can we reword this a little bit, \u0027root\u0027 does not make a lot of sense to me in this context.\n\nFor sources \u003d\u003d nil, I think a message like\n\"Skipping metadata ingestion for invocation %s, sources not available.\"\nwould make more sense.\n\nFor sources.Inherit,\n\"Skipping metadata ingestion for invocation %s. As sources are inherited, metadata will be updated when including invocation is processed.\"",
+      "range": {
+        "startLine": 70,
+        "startChar": 28,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f2c175_1f2cc876",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:05:38Z",
+      "side": 1,
+      "message": "maybe: Skipping metadata ingestion for invocation %s, invocation has applied gerrit changes or dirty sources.",
+      "range": {
+        "startLine": 74,
+        "startChar": 22,
+        "endLine": 74,
+        "endChar": 50
+      },
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34463567_ed15a28d",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:05:38Z",
+      "side": 1,
+      "message": "typo: descendants",
+      "range": {
+        "startLine": 80,
+        "startChar": 47,
+        "endLine": 80,
+        "endChar": 48
+      },
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bc5f1bc_29a0a9ad",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:05:38Z",
+      "side": 1,
+      "message": "optional: Should we move this to the invocations or graph package to keep all the Spanner code reading/writing to IncludedInvocations/Invocations together?\n\nPerhaps renaming FindDescendantsInheritingSources (or maybe you can think of a better name)",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe95c472_3ebe4536",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:05:38Z",
+      "side": 1,
+      "message": "I am worried that trying to load all test results into memory will lead to us running out of memory. We had a bunch of problems with that in LUCI Analysis ingestion in the past. While this runs on GKE with more available memory, even if it does work, I am concerned we might end up running with low margins.\n\nCan we process in batches (e.g. of 1000?). This will avoid scalability issues here.",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b8863bb_688127ae",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:05:38Z",
+      "side": 1,
+      "message": "FYI - you won\u0027t be able to commit test metadata for millions of test variants in one Spanner transaction as you will exceed the Spanner mutation limit for transactions (40k cells as at writing [1]).\n\nWhile we want to do more than one test per transaction for performance, very large increase the likelihood and consequences of contention.\n\nAs above, implementing batching to a reasonable number (e.g. 1000) should fix this.\n\n[1] https://cloud.google.com/spanner/quotas#limits-for",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4c910ec_9dd9ded9",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:05:38Z",
+      "side": 1,
+      "message": "e",
+      "range": {
+        "startLine": 117,
+        "startChar": 43,
+        "endLine": 117,
+        "endChar": 44
+      },
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc019eb5_3dff9133",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:05:38Z",
+      "side": 1,
+      "message": "A couple comments here would be good, e.g.\n\n// Update existing metadata entries\n\n...\n\n// Create metadata entries where none already exist",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd017bb7_53096561",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:05:38Z",
+      "side": 1,
+      "message": "A little comment about the logic in the if-statement would be good.",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "890e61f4_e0e93bd2",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:05:38Z",
+      "side": 1,
+      "message": "optional/FYI: I like InsertOrUpdateMap generally, because mutations written as maps tend to be more readable than those generated by slices of column names and values.\n\nBut for high volumes of mutations (as this will generate), we found InsertOrUpdateMap tends to involve a bunch of object allocations. This showed up in profiling for LUCI Analysis ingestion into the test history table.\n\nYou might consider using InsertOrUpdate instead:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/testresults/span.go;l\u003d418?q\u003dSaveUnverified\u0026type\u003dcs\n\nI am okay if you want to defer this until profiling indicates it is a problem but I think there is a reasonable chance it will register.",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0425e992_af88d2cb",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:05:38Z",
+      "side": 1,
+      "message": "insert name of proto (e.g. resultdb.v1.TestMetadata)",
+      "range": {
+        "startLine": 343,
+        "startChar": 15,
+        "endLine": 343,
+        "endChar": 16
+      },
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d015e18_524dbc70",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:05:38Z",
+      "side": 1,
+      "message": "Please check, but I thought in the TestResults table we store the protos serialized and compressed. If so, please do the same thing here.",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3d686ce_a30df099",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:05:38Z",
+      "side": 1,
+      "message": "insert: resultdb.v1.SourceRef",
+      "range": {
+        "startLine": 348,
+        "startChar": 16,
+        "endLine": 348,
+        "endChar": 17
+      },
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c0a135_b0d5e5d9",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:05:38Z",
+      "side": 1,
+      "message": "This is not wrong, but I was of the impression we were going to store the full pb.Sources message here, so we can link off to the exact commit obtained the metadata from.\n\nWhile SourceRef + Position almost gives us this, the pb.Sources message also has the commit hash.",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
