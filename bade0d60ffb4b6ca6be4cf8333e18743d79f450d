@@ -22,6 +22,30 @@
       },
       "revId": "bade0d60ffb4b6ca6be4cf8333e18743d79f450d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f8e9355_d9177a1c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-18T03:20:24Z",
+      "side": 1,
+      "message": "Yes. It is not about @google.com, it is about using \"gcloud auth print-identity-token\" to get the token.\n\nThe hack will be a command line flag that essentially disables the signature check. It must be used only when Cloud Run service is in \"Require authentication\" mode (in which case the token signature is checked by Cloud Run proxy itself).\n\nThe tricky part is that this flag must be removed before switching the service into \"Allow unauthenticated invocations\" mode (in which case the Cloud Run proxy no longer does authentication itself and we must do it). If this flag remains in place, everything will \"work\", except there\u0027ll be no security.\n\nI\u0027m still trying to figure out a better way.",
+      "parentUuid": "def0262f_4733d02e",
+      "range": {
+        "startLine": 12,
+        "startChar": 49,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "bade0d60ffb4b6ca6be4cf8333e18743d79f450d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
