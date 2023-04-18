@@ -15,6 +15,7 @@
 package pbutil
 
 import (
+	"crypto/sha256"
 	"fmt"
 	"regexp"
 	"sort"
@@ -231,4 +232,16 @@ func SortGerritChanges(changes []*pb.GerritChange) {
 		}
 		return changes[i].Patchset < changes[j].Patchset
 	})
+}
+
+// RefHash returns a short hash of the sourceRef.
+func RefHash(sr *pb.SourceRef) ([]byte, error) {
+	var result [32]byte
+	switch sr.System {
+	case pb.SourceRef_GIT:
+		result = sha256.Sum256([]byte(string(sr.System) + "\n" + sr.Git.Host + "\n" + sr.Git.Project + "\n" + sr.Git.Ref))
+	default:
+		return nil, errors.New("unknown system %s")
+	}
+	return result[:8], nil
 }
