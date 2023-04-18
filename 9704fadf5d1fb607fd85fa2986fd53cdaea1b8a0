@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da6084ad_386b20c5",
+        "filename": "buildbucket/proto/builder_common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-18T17:50:49Z",
+      "side": 1,
+      "message": "Just saw this! added.",
+      "parentUuid": "8122485b_ab3f9f44",
+      "revId": "9704fadf5d1fb607fd85fa2986fd53cdaea1b8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6001249a_2ac0979c",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-17T19:37:44Z",
       "side": 1,
       "message": "Please define what UNHEALTHY implies. Should there be other gradations other than 👍  and 👎? Flakey? Broken (i.e. infrastructure or other problem rendering the builder entirely non-functional?). Or will all of these symptoms be rolled under a single class?",
+      "revId": "9704fadf5d1fb607fd85fa2986fd53cdaea1b8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c56bc0b4_512204ab",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-18T17:50:49Z",
+      "side": 1,
+      "message": "We talked about this on GVC. Reworked this. Going to use an int score instead of enums. We can\u0027t realistically predict every type of health score, so it\u0027d be best to let the builder owners decide the score and write a description. \n\nalso added a map\u003cstring,int\u003e for metrics so that infra owners can populate specific metrics.",
+      "parentUuid": "6001249a_2ac0979c",
       "revId": "9704fadf5d1fb607fd85fa2986fd53cdaea1b8a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7087a4_05b0cc69",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-18T17:50:49Z",
+      "side": 1,
+      "message": "We discussed over GVC. see updated CL patch.",
+      "parentUuid": "1b9779f1_efa7ebc9",
+      "revId": "9704fadf5d1fb607fd85fa2986fd53cdaea1b8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09ea2527_e4926295",
@@ -69,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e4caa46_812bc9da",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-18T17:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09ea2527_e4926295",
+      "revId": "9704fadf5d1fb607fd85fa2986fd53cdaea1b8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc14b123_64d6f674",
@@ -82,6 +154,24 @@
       "writtenOn": "2023-04-17T19:37:44Z",
       "side": 1,
       "message": "Same, this needs to state that it\u0027s set by BB and output only.",
+      "revId": "9704fadf5d1fb607fd85fa2986fd53cdaea1b8a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c88d5ad8_c9416486",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-18T17:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc14b123_64d6f674",
       "revId": "9704fadf5d1fb607fd85fa2986fd53cdaea1b8a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
