@@ -87,6 +87,24 @@
       "parentUuid": "39f57e9e_83298c36",
       "revId": "133f370e6c396d7bcdf09db872b14014f46afa68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bba7b41_732a3bf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-04-18T07:26:59Z",
+      "side": 1,
+      "message": "Yeah problem A is being able to resolve several packages to the actual hash without calling the cipd backend for each one (which is the current revinfo implementation in gclient_scm). And not modifying anything.\n\nProblem B is making an ensure file in gclient to put in the cipd cmd, and getting the \"verified platform\" section correct for every OS and keeping that up to date if something changes in cipd land. Which for the \u0027ensure\u0027 command is not needed. \n\nhttps://source.chromium.org/chromium/chromium/tools/depot_tools/+/main:gclient_scm.py;l\u003d1600?q\u003dgclient_scm\n\nThen once we have all this info, we will use the DEPS output which hopefully has the actual platform to enrich the current SSCI data to point at actual instance hash links, not tags.",
+      "parentUuid": "4b02c1eb_854bdf03",
+      "revId": "133f370e6c396d7bcdf09db872b14014f46afa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
