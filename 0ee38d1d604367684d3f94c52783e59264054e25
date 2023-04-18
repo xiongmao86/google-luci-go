@@ -34,6 +34,24 @@
       "parentUuid": "e3972c8a_68f233a5",
       "revId": "0ee38d1d604367684d3f94c52783e59264054e25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e71ad0c_320d8997",
+        "filename": "auth/internal/terminal.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-18T05:13:59Z",
+      "side": 1,
+      "message": "this comment for build !windows.",
+      "parentUuid": "e1efae47_94421559",
+      "revId": "0ee38d1d604367684d3f94c52783e59264054e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
