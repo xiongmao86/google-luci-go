@@ -214,7 +214,7 @@ type TestResult struct {
 	// Can be used to refer to this test result, e.g. in ResultDB.GetTestResult
 	// RPC.
 	// Format:
-	// "invocations/{INVOCATION_ID}/tests/{URL_ESCAPED_TEST_ID}/results/{RESULT_ID}".
+	// "invocations/{INVOCATION_ID}/tests/{URL_ESCAPED_TEST_ID}/realm/{REALM}".
 	// where URL_ESCAPED_TEST_ID is test_id escaped with
 	// https://golang.org/pkg/net/url/#PathEscape See also https://aip.dev/122.
 	//
