@@ -187,8 +187,10 @@ func (dimEdits DimensionEditCommands) apply(dimMap logicalDimensions, minExp tim
 
 	for dim, edits := range dimEdits {
 		if edits.SetValues != nil {
+			fmt.Println("edits.SetValues", edits.SetValues)
 			dimMap[dim] = make(dimValueExpiration, len(edits.SetValues))
 			for _, expVal := range edits.SetValues {
+				fmt.Println(expVal.Value, expVal.Expiration, minExp)
 				if shouldApply(expVal) {
 					dimMap[dim][expVal.Value] = expVal.Expiration
 				}
