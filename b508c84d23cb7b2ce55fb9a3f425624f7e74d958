@@ -23,6 +23,23 @@
       },
       "revId": "b508c84d23cb7b2ce55fb9a3f425624f7e74d958",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955a6891_72033a75",
+        "filename": "server/auth/internal/split_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-18T06:31:17Z",
+      "side": 1,
+      "message": "worth a case for two words not starting with \"bearer\"?",
+      "revId": "b508c84d23cb7b2ce55fb9a3f425624f7e74d958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
