@@ -70,6 +70,24 @@
       "parentUuid": "e1efae47_94421559",
       "revId": "0ee38d1d604367684d3f94c52783e59264054e25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "180b43f8_5ae9813b",
+        "filename": "auth/internal/terminal.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1429892
+      },
+      "writtenOn": "2023-04-18T05:19:29Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "bbed421b_ee83eef6",
+      "revId": "0ee38d1d604367684d3f94c52783e59264054e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
