@@ -16,6 +16,7 @@ package rpc
 
 import (
 	"context"
+	"fmt"
 	"strings"
 
 	"google.golang.org/grpc/codes"
@@ -29,6 +30,7 @@ import (
 
 	"go.chromium.org/luci/buildbucket"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
+	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/model"
@@ -145,7 +147,8 @@ func startBuildOnSwarming(ctx context.Context, req *pb.StartBuildRequest) (*mode
 }
 
 func startBuildOnBackendOnFirstReq(ctx context.Context, req *pb.StartBuildRequest, b *model.Build, infra *model.BuildInfra, bs *model.BuildStatus) (bool, error) {
-	taskID := infra.Proto.Backend.Task.GetId()
+	task := infra.Proto.Backend.Task
+	taskID := task.GetId()
 	if taskID.GetId() != "" && taskID.GetId() != req.TaskId {
 		// The build has been associated with another task, possible from a previous
 		// RegisterBuildTask call from a different task.
@@ -182,6 +185,10 @@ func startBuildOnBackendOnFirstReq(ctx context.Context, req *pb.StartBuildReques
 	if taskID.GetId() == "" {
 		// First handshake, associate the task with the build.
 		taskID.Id = req.TaskId
+		if task.Link, err = generateTaskLink(ctx, taskID.Target, req.TaskId); err != nil {
+			// Task link is optional, do not fail the RPC because of it.
+			logging.Errorf(ctx, "failed to generate link for task %s/%s: %s", taskID.Target, taskID.Id, err)
+		}
 		toSave = append(toSave, infra)
 	}
 	err = datastore.Put(ctx, toSave)
@@ -194,6 +201,23 @@ func startBuildOnBackendOnFirstReq(ctx context.Context, req *pb.StartBuildReques
 	_ = tasks.NotifyPubSub(ctx, b)
 
 	return true, nil
+}
+
+func generateTaskLink(ctx context.Context, target, tID string) (string, error) {
+	globalCfg, err := config.GetSettingsCfg(ctx)
+	if err != nil {
+		return "", errors.Annotate(err, "error fetching service config").Err()
+	}
+	for _, backend := range globalCfg.Backends {
+		if backend.Target != target {
+			continue
+		}
+		if backend.TaskLinkFormat == "" {
+			return "", nil
+		}
+		return fmt.Sprintf(backend.TaskLinkFormat, tID), nil
+	}
+	return "", nil
 }
 
 func startBuildOnBackend(ctx context.Context, req *pb.StartBuildRequest) (*model.Build, bool, error) {
