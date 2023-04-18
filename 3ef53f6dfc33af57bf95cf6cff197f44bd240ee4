@@ -157,6 +157,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d5a35e1_0757c2aa",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-18T08:07:19Z",
+      "side": 1,
+      "message": "*very large batches increase",
+      "parentUuid": "3b8863bb_688127ae",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4c910ec_9dd9ded9",
         "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
         "patchSetId": 7
