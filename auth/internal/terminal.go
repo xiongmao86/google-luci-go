@@ -17,6 +17,8 @@
 
 package internal
 
+// EnableVirtualTerminal allows ANSI like escape sequences to be captured
+// when running in a windows terminal.
 func EnableVirtualTerminal() (supported bool, done func()) {
 	return true, func() {}
 }
