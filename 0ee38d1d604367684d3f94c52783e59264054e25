@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3972c8a_68f233a5",
+        "filename": "auth/internal/terminal.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-04-18T05:10:17Z",
+      "side": 1,
+      "message": "only apply on unix system?\n(not windows?)",
+      "revId": "0ee38d1d604367684d3f94c52783e59264054e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
