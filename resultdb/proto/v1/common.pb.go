@@ -35,6 +35,53 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// Machine-readable source systems.
+type SourceRef_SourceSystem int32
+
+const (
+	SourceRef_SYSTEM_UNSPECIFIED SourceRef_SourceSystem = 0
+	SourceRef_GIT                SourceRef_SourceSystem = 1
+)
+
+// Enum value maps for SourceRef_SourceSystem.
+var (
+	SourceRef_SourceSystem_name = map[int32]string{
+		0: "SYSTEM_UNSPECIFIED",
+		1: "GIT",
+	}
+	SourceRef_SourceSystem_value = map[string]int32{
+		"SYSTEM_UNSPECIFIED": 0,
+		"GIT":                1,
+	}
+)
+
+func (x SourceRef_SourceSystem) Enum() *SourceRef_SourceSystem {
+	p := new(SourceRef_SourceSystem)
+	*p = x
+	return p
+}
+
+func (x SourceRef_SourceSystem) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (SourceRef_SourceSystem) Descriptor() protoreflect.EnumDescriptor {
+	return file_go_chromium_org_luci_resultdb_proto_v1_common_proto_enumTypes[0].Descriptor()
+}
+
+func (SourceRef_SourceSystem) Type() protoreflect.EnumType {
+	return &file_go_chromium_org_luci_resultdb_proto_v1_common_proto_enumTypes[0]
+}
+
+func (x SourceRef_SourceSystem) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use SourceRef_SourceSystem.Descriptor instead.
+func (SourceRef_SourceSystem) EnumDescriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_resultdb_proto_v1_common_proto_rawDescGZIP(), []int{7, 0}
+}
+
 // A key-value map describing one variant of a test case.
 //
 // The same test case can be executed in different ways, for example on
@@ -538,6 +585,134 @@ func (x *TimeRange) GetLatest() *timestamppb.Timestamp {
 	return nil
 }
 
+// Represents a reference in a source control system.
+type SourceRef struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// The source system used.
+	// At this moment, only git is supported. Other source system such as google
+	// storage bucket might be supported in the future.
+	System SourceRef_SourceSystem `protobuf:"varint,1,opt,name=system,proto3,enum=luci.resultdb.v1.SourceRef_SourceSystem" json:"system,omitempty"`
+	// Only populate if sourceSystem is git. This is used to identify the repository
+	// and ref.
+	Git *GitReference `protobuf:"bytes,3,opt,name=git,proto3" json:"git,omitempty"`
+}
+
+func (x *SourceRef) Reset() {
+	*x = SourceRef{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_resultdb_proto_v1_common_proto_msgTypes[7]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *SourceRef) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SourceRef) ProtoMessage() {}
+
+func (x *SourceRef) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_resultdb_proto_v1_common_proto_msgTypes[7]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SourceRef.ProtoReflect.Descriptor instead.
+func (*SourceRef) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_resultdb_proto_v1_common_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *SourceRef) GetSystem() SourceRef_SourceSystem {
+	if x != nil {
+		return x.System
+	}
+	return SourceRef_SYSTEM_UNSPECIFIED
+}
+
+func (x *SourceRef) GetGit() *GitReference {
+	if x != nil {
+		return x.Git
+	}
+	return nil
+}
+
+// Represents a branch in a git repository.
+type GitReference struct {
+	state         protoimpl.MessageState
+	sizeCache     protoimpl.SizeCache
+	unknownFields protoimpl.UnknownFields
+
+	// The following fields identify a git repository
+	Host    string `protobuf:"bytes,1,opt,name=host,proto3" json:"host,omitempty"`
+	Project string `protobuf:"bytes,2,opt,name=project,proto3" json:"project,omitempty"`
+	// Commit ref, e.g. "refs/heads/main" from which the commit was fetched.
+	// Not the branch name, use "refs/heads/branch"
+	Ref string `protobuf:"bytes,3,opt,name=ref,proto3" json:"ref,omitempty"`
+}
+
+func (x *GitReference) Reset() {
+	*x = GitReference{}
+	if protoimpl.UnsafeEnabled {
+		mi := &file_go_chromium_org_luci_resultdb_proto_v1_common_proto_msgTypes[8]
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		ms.StoreMessageInfo(mi)
+	}
+}
+
+func (x *GitReference) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GitReference) ProtoMessage() {}
+
+func (x *GitReference) ProtoReflect() protoreflect.Message {
+	mi := &file_go_chromium_org_luci_resultdb_proto_v1_common_proto_msgTypes[8]
+	if protoimpl.UnsafeEnabled && x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GitReference.ProtoReflect.Descriptor instead.
+func (*GitReference) Descriptor() ([]byte, []int) {
+	return file_go_chromium_org_luci_resultdb_proto_v1_common_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *GitReference) GetHost() string {
+	if x != nil {
+		return x.Host
+	}
+	return ""
+}
+
+func (x *GitReference) GetProject() string {
+	if x != nil {
+		return x.Project
+	}
+	return ""
+}
+
+func (x *GitReference) GetRef() string {
+	if x != nil {
+		return x.Ref
+	}
+	return ""
+}
+
 var File_go_chromium_org_luci_resultdb_proto_v1_common_proto protoreflect.FileDescriptor
 
 var file_go_chromium_org_luci_resultdb_proto_v1_common_proto_rawDesc = []byte{
@@ -597,11 +772,27 @@ var file_go_chromium_org_luci_resultdb_proto_v1_common_proto_rawDesc = []byte{
 	0x70, 0x52, 0x08, 0x65, 0x61, 0x72, 0x6c, 0x69, 0x65, 0x73, 0x74, 0x12, 0x32, 0x0a, 0x06, 0x6c,
 	0x61, 0x74, 0x65, 0x73, 0x74, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1a, 0x2e, 0x67, 0x6f,
 	0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x54, 0x69,
-	0x6d, 0x65, 0x73, 0x74, 0x61, 0x6d, 0x70, 0x52, 0x06, 0x6c, 0x61, 0x74, 0x65, 0x73, 0x74, 0x42,
-	0x31, 0x5a, 0x2f, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75, 0x6d, 0x2e, 0x6f,
-	0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x64, 0x62,
-	0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f, 0x76, 0x31, 0x3b, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74,
-	0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x6d, 0x65, 0x73, 0x74, 0x61, 0x6d, 0x70, 0x52, 0x06, 0x6c, 0x61, 0x74, 0x65, 0x73, 0x74, 0x22,
+	0xb0, 0x01, 0x0a, 0x09, 0x53, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x52, 0x65, 0x66, 0x12, 0x40, 0x0a,
+	0x06, 0x73, 0x79, 0x73, 0x74, 0x65, 0x6d, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0e, 0x32, 0x28, 0x2e,
+	0x6c, 0x75, 0x63, 0x69, 0x2e, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x64, 0x62, 0x2e, 0x76, 0x31,
+	0x2e, 0x53, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x52, 0x65, 0x66, 0x2e, 0x53, 0x6f, 0x75, 0x72, 0x63,
+	0x65, 0x53, 0x79, 0x73, 0x74, 0x65, 0x6d, 0x52, 0x06, 0x73, 0x79, 0x73, 0x74, 0x65, 0x6d, 0x12,
+	0x30, 0x0a, 0x03, 0x67, 0x69, 0x74, 0x18, 0x03, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1e, 0x2e, 0x6c,
+	0x75, 0x63, 0x69, 0x2e, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x64, 0x62, 0x2e, 0x76, 0x31, 0x2e,
+	0x47, 0x69, 0x74, 0x52, 0x65, 0x66, 0x65, 0x72, 0x65, 0x6e, 0x63, 0x65, 0x52, 0x03, 0x67, 0x69,
+	0x74, 0x22, 0x2f, 0x0a, 0x0c, 0x53, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x53, 0x79, 0x73, 0x74, 0x65,
+	0x6d, 0x12, 0x16, 0x0a, 0x12, 0x53, 0x59, 0x53, 0x54, 0x45, 0x4d, 0x5f, 0x55, 0x4e, 0x53, 0x50,
+	0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x07, 0x0a, 0x03, 0x47, 0x49, 0x54,
+	0x10, 0x01, 0x22, 0x4e, 0x0a, 0x0c, 0x47, 0x69, 0x74, 0x52, 0x65, 0x66, 0x65, 0x72, 0x65, 0x6e,
+	0x63, 0x65, 0x12, 0x12, 0x0a, 0x04, 0x68, 0x6f, 0x73, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09,
+	0x52, 0x04, 0x68, 0x6f, 0x73, 0x74, 0x12, 0x18, 0x0a, 0x07, 0x70, 0x72, 0x6f, 0x6a, 0x65, 0x63,
+	0x74, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52, 0x07, 0x70, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74,
+	0x12, 0x10, 0x0a, 0x03, 0x72, 0x65, 0x66, 0x18, 0x03, 0x20, 0x01, 0x28, 0x09, 0x52, 0x03, 0x72,
+	0x65, 0x66, 0x42, 0x31, 0x5a, 0x2f, 0x67, 0x6f, 0x2e, 0x63, 0x68, 0x72, 0x6f, 0x6d, 0x69, 0x75,
+	0x6d, 0x2e, 0x6f, 0x72, 0x67, 0x2f, 0x6c, 0x75, 0x63, 0x69, 0x2f, 0x72, 0x65, 0x73, 0x75, 0x6c,
+	0x74, 0x64, 0x62, 0x2f, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x2f, 0x76, 0x31, 0x3b, 0x72, 0x65, 0x73,
+	0x75, 0x6c, 0x74, 0x70, 0x62, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -616,29 +807,35 @@ func file_go_chromium_org_luci_resultdb_proto_v1_common_proto_rawDescGZIP() []by
 	return file_go_chromium_org_luci_resultdb_proto_v1_common_proto_rawDescData
 }
 
-var file_go_chromium_org_luci_resultdb_proto_v1_common_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_go_chromium_org_luci_resultdb_proto_v1_common_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_go_chromium_org_luci_resultdb_proto_v1_common_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
 var file_go_chromium_org_luci_resultdb_proto_v1_common_proto_goTypes = []interface{}{
-	(*Variant)(nil),               // 0: luci.resultdb.v1.Variant
-	(*StringPair)(nil),            // 1: luci.resultdb.v1.StringPair
-	(*GitilesCommit)(nil),         // 2: luci.resultdb.v1.GitilesCommit
-	(*GerritChange)(nil),          // 3: luci.resultdb.v1.GerritChange
-	(*CommitPosition)(nil),        // 4: luci.resultdb.v1.CommitPosition
-	(*CommitPositionRange)(nil),   // 5: luci.resultdb.v1.CommitPositionRange
-	(*TimeRange)(nil),             // 6: luci.resultdb.v1.TimeRange
-	nil,                           // 7: luci.resultdb.v1.Variant.DefEntry
-	(*timestamppb.Timestamp)(nil), // 8: google.protobuf.Timestamp
+	(SourceRef_SourceSystem)(0),   // 0: luci.resultdb.v1.SourceRef.SourceSystem
+	(*Variant)(nil),               // 1: luci.resultdb.v1.Variant
+	(*StringPair)(nil),            // 2: luci.resultdb.v1.StringPair
+	(*GitilesCommit)(nil),         // 3: luci.resultdb.v1.GitilesCommit
+	(*GerritChange)(nil),          // 4: luci.resultdb.v1.GerritChange
+	(*CommitPosition)(nil),        // 5: luci.resultdb.v1.CommitPosition
+	(*CommitPositionRange)(nil),   // 6: luci.resultdb.v1.CommitPositionRange
+	(*TimeRange)(nil),             // 7: luci.resultdb.v1.TimeRange
+	(*SourceRef)(nil),             // 8: luci.resultdb.v1.SourceRef
+	(*GitReference)(nil),          // 9: luci.resultdb.v1.GitReference
+	nil,                           // 10: luci.resultdb.v1.Variant.DefEntry
+	(*timestamppb.Timestamp)(nil), // 11: google.protobuf.Timestamp
 }
 var file_go_chromium_org_luci_resultdb_proto_v1_common_proto_depIdxs = []int32{
-	7, // 0: luci.resultdb.v1.Variant.def:type_name -> luci.resultdb.v1.Variant.DefEntry
-	4, // 1: luci.resultdb.v1.CommitPositionRange.earliest:type_name -> luci.resultdb.v1.CommitPosition
-	4, // 2: luci.resultdb.v1.CommitPositionRange.latest:type_name -> luci.resultdb.v1.CommitPosition
-	8, // 3: luci.resultdb.v1.TimeRange.earliest:type_name -> google.protobuf.Timestamp
-	8, // 4: luci.resultdb.v1.TimeRange.latest:type_name -> google.protobuf.Timestamp
-	5, // [5:5] is the sub-list for method output_type
-	5, // [5:5] is the sub-list for method input_type
-	5, // [5:5] is the sub-list for extension type_name
-	5, // [5:5] is the sub-list for extension extendee
-	0, // [0:5] is the sub-list for field type_name
+	10, // 0: luci.resultdb.v1.Variant.def:type_name -> luci.resultdb.v1.Variant.DefEntry
+	5,  // 1: luci.resultdb.v1.CommitPositionRange.earliest:type_name -> luci.resultdb.v1.CommitPosition
+	5,  // 2: luci.resultdb.v1.CommitPositionRange.latest:type_name -> luci.resultdb.v1.CommitPosition
+	11, // 3: luci.resultdb.v1.TimeRange.earliest:type_name -> google.protobuf.Timestamp
+	11, // 4: luci.resultdb.v1.TimeRange.latest:type_name -> google.protobuf.Timestamp
+	0,  // 5: luci.resultdb.v1.SourceRef.system:type_name -> luci.resultdb.v1.SourceRef.SourceSystem
+	9,  // 6: luci.resultdb.v1.SourceRef.git:type_name -> luci.resultdb.v1.GitReference
+	7,  // [7:7] is the sub-list for method output_type
+	7,  // [7:7] is the sub-list for method input_type
+	7,  // [7:7] is the sub-list for extension type_name
+	7,  // [7:7] is the sub-list for extension extendee
+	0,  // [0:7] is the sub-list for field type_name
 }
 
 func init() { file_go_chromium_org_luci_resultdb_proto_v1_common_proto_init() }
@@ -731,19 +928,44 @@ func file_go_chromium_org_luci_resultdb_proto_v1_common_proto_init() {
 				return nil
 			}
 		}
+		file_go_chromium_org_luci_resultdb_proto_v1_common_proto_msgTypes[7].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*SourceRef); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
+		file_go_chromium_org_luci_resultdb_proto_v1_common_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
+			switch v := v.(*GitReference); i {
+			case 0:
+				return &v.state
+			case 1:
+				return &v.sizeCache
+			case 2:
+				return &v.unknownFields
+			default:
+				return nil
+			}
+		}
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_go_chromium_org_luci_resultdb_proto_v1_common_proto_rawDesc,
-			NumEnums:      0,
-			NumMessages:   8,
+			NumEnums:      1,
+			NumMessages:   10,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_go_chromium_org_luci_resultdb_proto_v1_common_proto_goTypes,
 		DependencyIndexes: file_go_chromium_org_luci_resultdb_proto_v1_common_proto_depIdxs,
+		EnumInfos:         file_go_chromium_org_luci_resultdb_proto_v1_common_proto_enumTypes,
 		MessageInfos:      file_go_chromium_org_luci_resultdb_proto_v1_common_proto_msgTypes,
 	}.Build()
 	File_go_chromium_org_luci_resultdb_proto_v1_common_proto = out.File

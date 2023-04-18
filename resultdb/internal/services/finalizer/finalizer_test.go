@@ -167,6 +167,22 @@ func TestFinalizeInvocation(t *testing.T) {
 			})
 		})
 
+		Convey(`Enqueues a test metadata updator task`, func() {
+			testutil.MustApply(ctx,
+				insert.Invocation("x", pb.Invocation_FINALIZING, map[string]any{
+					"Realm": "myproject:myrealm",
+				}),
+			)
+
+			err := finalizeInvocation(ctx, "x")
+			So(err, ShouldBeNil)
+			// Enqueued test metadata updator.
+			So(sched.Tasks().Payloads(), ShouldHaveLength, 1)
+			So(sched.Tasks().Payloads()[0], ShouldResembleProto, &taskspb.UpdateTestMetadata{
+				InvocationId: "invocations/x",
+			})
+		})
+
 		Convey(`Enqueues more bq_export tasks`, func() {
 			bq1, _ := proto.Marshal(&pb.BigQueryExport{
 				Dataset:    "dataset",
