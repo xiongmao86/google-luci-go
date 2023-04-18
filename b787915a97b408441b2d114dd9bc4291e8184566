@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f3ff89b_e146d86d",
+        "filename": "resultdb/internal/services/bqexporter/test_result_row.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-04-18T04:16:54Z",
+      "side": 1,
+      "message": "Maybe WithTestResultsIDSet().Batches()?",
+      "range": {
+        "startLine": 249,
+        "startChar": 28,
+        "endLine": 249,
+        "endChar": 35
+      },
+      "revId": "b787915a97b408441b2d114dd9bc4291e8184566",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
