@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77582482_3b575080",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-04-18T18:26:07Z",
+      "side": 1,
+      "message": "Good stuff!",
+      "revId": "273baab6374988e09a0a9ce3b9a257b854a9a309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e56ef5cc_e535710a",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-04-18T18:26:07Z",
+      "side": 1,
+      "message": "Add a \"e.g.\" here as well",
+      "revId": "273baab6374988e09a0a9ce3b9a257b854a9a309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a120556_c6ccdba6",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1377971
+      },
+      "writtenOn": "2023-04-18T18:26:07Z",
+      "side": 1,
+      "message": "I think this should parallel HealthStatus and be split into data and doc links.",
+      "revId": "273baab6374988e09a0a9ce3b9a257b854a9a309",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
