@@ -56,6 +56,30 @@
       },
       "revId": "90de27ed6a774efa14610310fd6f80a5c6f2e619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82a7058e_04be2920",
+        "filename": "gae/service/datastore/multicursor.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-04-18T22:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fd9204a_2a93f827",
+      "range": {
+        "startLine": 45,
+        "startChar": 61,
+        "endLine": 45,
+        "endChar": 64
+      },
+      "revId": "90de27ed6a774efa14610310fd6f80a5c6f2e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
