@@ -16,6 +16,46 @@
       "message": "Addressed the concerns. PTAL",
       "revId": "90de27ed6a774efa14610310fd6f80a5c6f2e619",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e5ab90_d8e060e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-18T22:35:46Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "90de27ed6a774efa14610310fd6f80a5c6f2e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fd9204a_2a93f827",
+        "filename": "gae/service/datastore/multicursor.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-18T22:35:46Z",
+      "side": 1,
+      "message": "any other?",
+      "range": {
+        "startLine": 45,
+        "startChar": 61,
+        "endLine": 45,
+        "endChar": 64
+      },
+      "revId": "90de27ed6a774efa14610310fd6f80a5c6f2e619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
