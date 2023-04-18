@@ -138,3 +138,33 @@ message TimeRange {
   // Include only timestamps that are strictly older than this.
   google.protobuf.Timestamp latest = 2;
 }
+
+
+// Represents a reference in a source control system.
+message SourceRef {
+  // Machine-readable source systems. 
+  enum SourceSystem {
+      SYSTEM_UNSPECIFIED = 0;
+      GIT = 1;
+  }
+
+  // The source system used.  
+  // At this moment, only git is supported. Other source system such as google 
+  // storage bucket might be supported in the future.  
+  SourceSystem system = 1;
+
+   // Only populate if sourceSystem is git. This is used to identify the repository  
+  // and ref. 
+  GitReference git = 3;
+}
+
+// Represents a branch in a git repository.
+message GitReference {
+  // The following fields identify a git repository 
+  string host = 1;
+  string project = 2;
+
+  // Commit ref, e.g. "refs/heads/main" from which the commit was fetched.
+  // Not the branch name, use "refs/heads/branch"
+  string ref = 3;
+}
