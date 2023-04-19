@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "925af1c9_32c8f3f8",
+        "filename": "server/auth/internal/split.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-19T00:42:17Z",
+      "side": 1,
+      "message": "Done. Need another stamp now 😞",
+      "parentUuid": "b806e5f4_b91790e8",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "b508c84d23cb7b2ce55fb9a3f425624f7e74d958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "955a6891_72033a75",
@@ -38,6 +62,24 @@
       "writtenOn": "2023-04-18T06:31:17Z",
       "side": 1,
       "message": "worth a case for two words not starting with \"bearer\"?",
+      "revId": "b508c84d23cb7b2ce55fb9a3f425624f7e74d958",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4034df38_bd714264",
+        "filename": "server/auth/internal/split_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-19T00:42:17Z",
+      "side": 1,
+      "message": "Added, but exact words don\u0027t matter.",
+      "parentUuid": "955a6891_72033a75",
       "revId": "b508c84d23cb7b2ce55fb9a3f425624f7e74d958",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
