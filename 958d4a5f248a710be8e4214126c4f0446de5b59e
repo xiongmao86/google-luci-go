@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c2648d33_7722ba2d",
+        "filename": "resultdb/internal/invocations/graph/traverse.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-19T06:46:42Z",
+      "side": 1,
+      "message": "I just used the readyToFinalize(..) as an example and it approach it with concurrency. \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/services/finalizer/finalizer.go;l\u003d127?q\u003dreadytofin\u0026sq\u003d\n\nGood to know making it run concurrently actual slow it down.",
+      "parentUuid": "4fb96f96_95e9d06a",
+      "revId": "958d4a5f248a710be8e4214126c4f0446de5b59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2410c3da_af524fcc",
         "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
         "patchSetId": 8
