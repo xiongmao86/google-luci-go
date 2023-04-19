@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8423eee_2ad3d2d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-19T06:19:43Z",
+      "side": 1,
+      "message": "Thanks so much for all your comments.",
+      "parentUuid": "c55d6d67_218da276",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "982c2a50_54c1ffcb",
@@ -75,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd6e191_932cf5b3",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-19T06:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "813a3b8d_cb5dd02d",
+      "range": {
+        "startLine": 70,
+        "startChar": 28,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77f2c175_1f2cc876",
@@ -88,6 +130,30 @@
       "writtenOn": "2023-04-18T08:05:38Z",
       "side": 1,
       "message": "maybe: Skipping metadata ingestion for invocation %s, invocation has applied gerrit changes or dirty sources.",
+      "range": {
+        "startLine": 74,
+        "startChar": 22,
+        "endLine": 74,
+        "endChar": 50
+      },
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04847c84_d7cdb1dd",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-19T06:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77f2c175_1f2cc876",
       "range": {
         "startLine": 74,
         "startChar": 22,
@@ -121,6 +187,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "336033d2_8414319d",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-19T06:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34463567_ed15a28d",
+      "range": {
+        "startLine": 80,
+        "startChar": 47,
+        "endLine": 80,
+        "endChar": 48
+      },
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3bc5f1bc_29a0a9ad",
@@ -134,6 +224,24 @@
       "writtenOn": "2023-04-18T08:05:38Z",
       "side": 1,
       "message": "optional: Should we move this to the invocations or graph package to keep all the Spanner code reading/writing to IncludedInvocations/Invocations together?\n\nPerhaps renaming FindDescendantsInheritingSources (or maybe you can think of a better name)",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ad39e2_09c8b1c2",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-19T06:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bc5f1bc_29a0a9ad",
       "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -270,6 +378,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "296a7ef7_5dd29aa9",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-19T06:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4c910ec_9dd9ded9",
+      "range": {
+        "startLine": 117,
+        "startChar": 43,
+        "endLine": 117,
+        "endChar": 44
+      },
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc019eb5_3dff9133",
@@ -283,6 +415,24 @@
       "writtenOn": "2023-04-18T08:05:38Z",
       "side": 1,
       "message": "A couple comments here would be good, e.g.\n\n// Update existing metadata entries\n\n...\n\n// Create metadata entries where none already exist",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d774d2_62538529",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-19T06:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc019eb5_3dff9133",
       "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -304,6 +454,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf8fd38_96a5672a",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-19T06:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd017bb7_53096561",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "890e61f4_e0e93bd2",
@@ -317,6 +485,24 @@
       "writtenOn": "2023-04-18T08:05:38Z",
       "side": 1,
       "message": "optional/FYI: I like InsertOrUpdateMap generally, because mutations written as maps tend to be more readable than those generated by slices of column names and values.\n\nBut for high volumes of mutations (as this will generate), we found InsertOrUpdateMap tends to involve a bunch of object allocations. This showed up in profiling for LUCI Analysis ingestion into the test history table.\n\nYou might consider using InsertOrUpdate instead:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/testresults/span.go;l\u003d418?q\u003dSaveUnverified\u0026type\u003dcs\n\nI am okay if you want to defer this until profiling indicates it is a problem but I think there is a reasonable chance it will register.",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af27349f_b4ea6314",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-19T06:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "890e61f4_e0e93bd2",
       "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -344,6 +530,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36986af7_59fd7f3c",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-19T06:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0425e992_af88d2cb",
+      "range": {
+        "startLine": 343,
+        "startChar": 15,
+        "endLine": 343,
+        "endChar": 16
+      },
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d015e18_524dbc70",
@@ -357,6 +567,24 @@
       "writtenOn": "2023-04-18T08:05:38Z",
       "side": 1,
       "message": "Please check, but I thought in the TestResults table we store the protos serialized and compressed. If so, please do the same thing here.",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fd20231_4907e0e3",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-19T06:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d015e18_524dbc70",
       "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -384,6 +612,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17bc4621_0c5fca2b",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-19T06:19:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3d686ce_a30df099",
+      "range": {
+        "startLine": 348,
+        "startChar": 16,
+        "endLine": 348,
+        "endChar": 17
+      },
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2c0a135_b0d5e5d9",
@@ -397,6 +649,24 @@
       "writtenOn": "2023-04-18T08:05:38Z",
       "side": 1,
       "message": "This is not wrong, but I was of the impression we were going to store the full pb.Sources message here, so we can link off to the exact commit obtained the metadata from.\n\nWhile SourceRef + Position almost gives us this, the pb.Sources message also has the commit hash.",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb55b0c9_75e40db5",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-19T06:19:43Z",
+      "side": 1,
+      "message": "I still lean towards using SourceRef here, because sources.changelists and sources.is_dirty fields are not applicable here,and they might get people confused.",
+      "parentUuid": "a2c0a135_b0d5e5d9",
       "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
