@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c55d6d67_218da276",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-19T05:59:48Z",
+      "side": 1,
+      "message": "Okay, review complete now.",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "982c2a50_54c1ffcb",
@@ -117,6 +134,63 @@
       "writtenOn": "2023-04-18T08:05:38Z",
       "side": 1,
       "message": "optional: Should we move this to the invocations or graph package to keep all the Spanner code reading/writing to IncludedInvocations/Invocations together?\n\nPerhaps renaming FindDescendantsInheritingSources (or maybe you can think of a better name)",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c87731d1_aa0f4324",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-19T05:59:48Z",
+      "side": 1,
+      "message": "Instead of parsing a string in base 2, you can use a binary literal (e.g. 0b11111)\nhttps://go.dev/ref/spec#Integer_literals\n\nDitto for cases below.",
+      "range": {
+        "startLine": 43,
+        "startChar": 3,
+        "endLine": 43,
+        "endChar": 52
+      },
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8982760_4997bf7b",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-19T05:59:48Z",
+      "side": 1,
+      "message": "minor/nit: This causes side-effects to the caller, which passes `expected` as a pointer. This would not be expected for a \u0027verify\u0027 method, and could cause issues if the test code is of the form:\n\n```\nverifyTestMetadata(ctx, key, expected)\n\n// Do something\n\n// Expect test metadata unchanged.\nverifyTestMetadata(ctx, key, expected)\n```\n\nSuggest removing the side-effect by accepting the struct directly (no pointer) or copying the struct before nil-ing out some fields.\n\nCurrently it does not cause problems but if the test cases are expanded in future it might cause a bit of head scratching.",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a1bffa8_5c68883e",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-19T05:59:48Z",
+      "side": 1,
+      "message": "There is a lot of repetition of the same boilerplate code in each test. This makes it hard to see what is different between the tests.\n\nCan we refactor out the common bits so that we are just left with the differences?\n\nE.g.\n- Define a method to create an invocation with given sources (and a test result)\n- Define a method to insert a given TestMetadataRow.\n- Outside this Convey() context, prepare the baseline TestMetadataRow you will insert.\n- In this Convey() context, modify the baseline row (if needed) to express the differences of this tests\u0027s particular setup scenario compared to the others. Then insert it.\n- Run updateTestMetadata\n- Set your expected TestMetadataRow row to the one you inserted above (or a clone of it). Then modify it to express the difference you expect the updateTestMetadata call to make.\n- Assert the metadata stored is what you expected.",
       "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -323,6 +397,46 @@
       "writtenOn": "2023-04-18T08:05:38Z",
       "side": 1,
       "message": "This is not wrong, but I was of the impression we were going to store the full pb.Sources message here, so we can link off to the exact commit obtained the metadata from.\n\nWhile SourceRef + Position almost gives us this, the pb.Sources message also has the commit hash.",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f84bb403_48491ff6",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-19T05:59:48Z",
+      "side": 1,
+      "message": "If this is being retained after this round of comments...\n\nCan we convert this into a one_of statement? (i.e. delete enum and system field, change to:\n```\none_of system {\n    GitReference git_reference \u003d 1;\n}\n```",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9d19d2f_2fb255fa",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-19T05:59:48Z",
+      "side": 1,
+      "message": "micro nit: delete trailing spaces",
+      "range": {
+        "startLine": 153,
+        "startChar": 52,
+        "endLine": 153,
+        "endChar": 53
+      },
       "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
