@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9ccfe92_665270aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-19T06:47:26Z",
+      "side": 1,
+      "message": "Looks good overall, once comments addressed this looks good to submit.",
+      "revId": "958d4a5f248a710be8e4214126c4f0446de5b59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fb96f96_95e9d06a",
@@ -32,6 +49,63 @@
       "side": 1,
       "message": "I just used the readyToFinalize(..) as an example and it approach it with concurrency. \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/services/finalizer/finalizer.go;l\u003d127?q\u003dreadytofin\u0026sq\u003d\n\nGood to know making it run concurrently actual slow it down.",
       "parentUuid": "4fb96f96_95e9d06a",
+      "revId": "958d4a5f248a710be8e4214126c4f0446de5b59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "678eb493_6d944e1f",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-19T06:47:26Z",
+      "side": 1,
+      "message": "Log messages are generally not multi-line, maybe use \"Part 1. \" + \"Part 2\" if you need to line wrap the code but not the message.",
+      "revId": "958d4a5f248a710be8e4214126c4f0446de5b59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23987c7e_d3cd3d8b",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-19T06:47:26Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "958d4a5f248a710be8e4214126c4f0446de5b59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db99a0a8_1e826758",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-19T06:47:26Z",
+      "side": 1,
+      "message": "minor: specify batchSize in the make call to allocate a map of roughly the right capacity? here and below",
+      "range": {
+        "startLine": 112,
+        "startChar": 58,
+        "endLine": 112,
+        "endChar": 59
+      },
       "revId": "958d4a5f248a710be8e4214126c4f0446de5b59e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
