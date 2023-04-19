@@ -671,6 +671,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e98bf06b_d80d0099",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-19T06:37:32Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bb55b0c9_75e40db5",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f84bb403_48491ff6",

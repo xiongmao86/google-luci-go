@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fb96f96_95e9d06a",
+        "filename": "resultdb/internal/invocations/graph/traverse.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-19T06:37:32Z",
+      "side": 1,
+      "message": "clar: Not wrong - any reason you decided to go with this approach with the concurrency and mutexes?\n\nWhen we were optimising the invocation graph reachability analysis, we found doing the reachability analysis by expanding the graph one level at a time (in batches) was slightly faster and avoided the need for concurrency or mutexes.\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/internal/invocations/graph/graph.go;l\u003d169\n\nAs you already have this implemented, no need to change, just curious.",
+      "revId": "958d4a5f248a710be8e4214126c4f0446de5b59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2410c3da_af524fcc",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-19T06:37:32Z",
+      "side": 1,
+      "message": "very minor: This can be extracted to just above this method to avoid needing to reallocate this slice every time.",
+      "revId": "958d4a5f248a710be8e4214126c4f0446de5b59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e365ad36_373831a6",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-19T06:37:32Z",
+      "side": 1,
+      "message": "micro nit: delete trailing whitespace",
+      "range": {
+        "startLine": 343,
+        "startChar": 43,
+        "endLine": 343,
+        "endChar": 44
+      },
+      "revId": "958d4a5f248a710be8e4214126c4f0446de5b59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
