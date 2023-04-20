@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0eaccf1_6a3ab783",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-20T19:27:35Z",
+      "side": 1,
+      "message": "This CL by itself is not enough.\n\nIf we do it this way we should also forbid attaching \"sha256\" tags, and make sure they work in all other contexts where tags are allowed (probably just SearchInstances). We will also need to sweep through existing database and ensure there are no \"sha256\" tags there now.\n\nAn alternative is to support sha256 only in /dl/ links e.g. \"dl/sha256/...\" or something and treat it only as an alternative encoding of an instance ID.",
+      "revId": "419fe54c43123a180c2b7e1b03af7fe9c59857ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "068b3b63_80b8f162",
