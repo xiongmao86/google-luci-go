@@ -25,6 +25,7 @@ import (
 
 	api "go.chromium.org/luci/cipd/api/cipd/v1"
 	"go.chromium.org/luci/cipd/appengine/impl/testutil"
+	"go.chromium.org/luci/cipd/common"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
@@ -52,9 +53,17 @@ func TestResolveVersion(t *testing.T) {
 			Package:      PackageKey(ctx, "pkg"),
 			RegisteredBy: "user:3@example.com",
 		}
+		bySHA256 := &Instance{
+			InstanceID: common.ObjectRefToInstanceID(&api.ObjectRef{
+				HashAlgo:  api.HashAlgo_SHA256,
+				HexDigest: "7d11d13e7c03f90601d01cf9875e6b64f0bc2f0d08e0ac2af8b2f74c60e3d254",
+			}),
+			Package:      PackageKey(ctx, "pkg"),
+			RegisteredBy: "user:4@example.com",
+		}
 
 		So(datastore.Put(ctx,
-			pkg, inst1, inst2, // note: do not store 'missing' here
+			pkg, inst1, inst2, bySHA256, // note: do not store 'missing' here
 			&Ref{
 				Name:       "latest",
 				Package:    PackageKey(ctx, "pkg"),
@@ -163,6 +172,12 @@ func TestResolveVersion(t *testing.T) {
 			_, err := ResolveVersion(ctx, "pkg", "ver:ambiguous")
 			So(grpcutil.Code(err), ShouldEqual, codes.FailedPrecondition)
 			So(err, ShouldErrLike, "ambiguity when resolving the tag")
+		})
+
+		Convey("Handles sha256 pseudo-tag", func() {
+			inst, err := ResolveVersion(ctx, "pkg", "sha256:7d11d13e7c03f90601d01cf9875e6b64f0bc2f0d08e0ac2af8b2f74c60e3d254")
+			So(err, ShouldBeNil)
+			So(inst, ShouldResemble, bySHA256)
 		})
 	})
 }

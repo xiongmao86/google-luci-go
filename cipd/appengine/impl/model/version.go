@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/grpcutil"
 
+	api "go.chromium.org/luci/cipd/api/cipd/v1"
 	"go.chromium.org/luci/cipd/common"
 )
 
@@ -46,7 +47,16 @@ func ResolveVersion(c context.Context, pkg, version string) (*Instance, error) {
 			iid = ref.InstanceID
 		}
 	case common.ValidateInstanceTag(version) == nil:
-		iid, err = ResolveTag(c, pkg, common.MustParseInstanceTag(version))
+		tag := common.MustParseInstanceTag(version)
+		// Support retrieving packages via "sha256" pseudo-tag.
+		if tag.Key == "sha256" {
+			iid = common.ObjectRefToInstanceID(&api.ObjectRef{
+				HashAlgo:  api.HashAlgo_SHA256,
+				HexDigest: tag.Value,
+			})
+		} else {
+			iid, err = ResolveTag(c, pkg, tag)
+		}
 	default:
 		return nil, errors.Reason("not a valid version identifier").Tag(grpcutil.InvalidArgumentTag).Err()
 	}
