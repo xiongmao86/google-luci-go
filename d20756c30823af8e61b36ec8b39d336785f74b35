@@ -33,6 +33,54 @@
       "message": "Bump the schema version because we need to re-ingest configs to populate the existing shadowed buckets.",
       "revId": "d20756c30823af8e61b36ec8b39d336785f74b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3121e2e2_8f31294e",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-04-20T02:09:15Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to shadowed\n\nPlease fix.",
+      "parentUuid": "6a5537aa_1a514cba",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 0
+      },
+      "revId": "d20756c30823af8e61b36ec8b39d336785f74b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23fbbacc_5fc9f5e6",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-04-20T02:09:15Z",
+      "side": 1,
+      "message": "\u003e ineffectual assignment to shadowed\n\nPlease fix.",
+      "parentUuid": "6a5537aa_1a514cba",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 0
+      },
+      "revId": "d20756c30823af8e61b36ec8b39d336785f74b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
