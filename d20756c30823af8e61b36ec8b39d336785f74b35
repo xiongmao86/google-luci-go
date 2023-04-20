@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "156d5c42_bfc3eb8f",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-20T18:06:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a03a2fc_0fe6f666",
+      "revId": "d20756c30823af8e61b36ec8b39d336785f74b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3121e2e2_8f31294e",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "\u003e ineffectual assignment to shadowed\n\nPlease fix.",
       "parentUuid": "6a5537aa_1a514cba",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 274,
+        "endChar": 0
+      },
+      "revId": "d20756c30823af8e61b36ec8b39d336785f74b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec8b522_2b30890d",
+        "filename": "buildbucket/appengine/internal/config/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-20T18:06:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3121e2e2_8f31294e",
       "range": {
         "startLine": 274,
         "startChar": 0,
