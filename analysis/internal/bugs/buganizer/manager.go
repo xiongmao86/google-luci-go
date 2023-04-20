@@ -280,7 +280,7 @@ func chunkRequests(requests []bugs.BugUpdateRequest) [][]bugs.BugUpdateRequest {
 		if i+maxPageSize < total {
 			end = i + maxPageSize
 		} else {
-			end = total
+			end = total - 1
 		}
 		chunks = append(chunks, requests[i:end])
 	}
