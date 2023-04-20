@@ -1,0 +1,398 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4129879a_e0062673",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "Thanks so much for making those changes, the overall structure feels much better! And overall, this is looking like a fantastic implementation of some quite challenging buffer management.\n\nI do have another round of more comments, but the changes they recommend are mostly of a smaller scale. Most of it is about documenting the invariants assumed in the code, to make the code more approachable for someone who is not familiar with the intricacies of the buffer management we are attempting to do here.",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a9db95_808cb9c4",
+        "filename": "analysis/internal/changepoints/bayesian/bayesian.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "terminology: above, we refer to the result as a set of positions, here we talk about them being indexes. Can we make the terminology consistent?",
+      "range": {
+        "startLine": 63,
+        "startChar": 48,
+        "endLine": 63,
+        "endChar": 53
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebb42dd5_52b3655c",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "nit: With the move to a new package, should we rename this to avoid repetition?\nright now, it is inputbuffer.InputBuffer. Perhaps we should make it inputbuffer.Buffer?\n\nSee go/go-style/decisions#repetition.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a99844_f001cee4",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "not this CL: can we comment that PositionVerdicts are sorted oldest first?",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b195dc_f8f2da26",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "I notice this proto is only partially populated. Can we document exactly which fields will be set on each InputBufferSegment? At present, one working on this code might assume all are populated when they are not.\n\nThat said, overall, I think it would be clearer to lift the fields you want to use to be on this struct directly. This will avoid having dead fields and avoid any confusion from using a proto designed to store finalized data in Spanner for representing non-final data.\n\nWhen we do an eviction, we can still convert from this type to the Segment proto (this makes the most sense to me, as at that point the data is becoming final).",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ccf3959_d8cbb9e5",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "Can you document whether the ranges represented by these indexes are inclusive or exclusive of the start/end indexes themselves?\n\nRight now, I think both StartIndex and EndIndex are inclusive.\n\nFurthermore, it would be good to document that because verdicts are stored oldest first in the history slice, the StartIndex corresponds to the oldest/earliest verdict (smallest position number) and EndIndex corresponds to the youngest/latest verdict (largest position number).",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25e8d63_202bb8a6",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "Can you document the ordering assumption on the history buffer? (e.g. sorted by commit position, oldest first)",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64a20fbe_ceb72207",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "Can you document your ordering assumption about changepointIndices (e.g. stored in ascending order)?",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d10f5d2e_ff4a3e97",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "optional: You may find it slightly more ergonomic to use the convention that StartIndex is inclusive and EndIndex is exclusive. This aligns with the way indexing into golang slices works (e.g. history[startIndex:endIndex]). It will also avoid the -1, +1 here.",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1d9fbf7_756c2875",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "again, it would be good to document the conventions for startIndex and endIndex (whether inclusive or exclusive)",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "570f18a5_9df31012",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "As above, I think it would help readability to document your assumed ordering invariant on inputSegments (if actioning suggestion below, then maybe move the comment to the field)",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0674866_f00b0773",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "Can you document what the caller can assume about the ordering of evicted segments?\nE.g. The evicted segments are returned oldest first. All segments will be finalized, except for the last segment evicted, which may be finalizing or finalized.",
+      "range": {
+        "startLine": 93,
+        "startChar": 23,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e70e146c_0e3ef26e",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "What about defining a small wrapper type which wraps the InputBuffer and stores the corresponding Segments (call it e.g. SegmentedInputBuffer)?\n\nThis avoids the awkwardness of passing input buffer segments back to the input buffer.\n\nE.g.\n```\ntype SegmentedInputBuffer {\n   InputBuffer *InputBuffer\n   Segments []*InputBufferSegment\n}\n```\n\nThe API flow might be:\n\n```\n// Segment() uses MergeBuffer() and bayesian.ChangepointPredictor to define segments.\nsegmentedInputBuffer :\u003d inputBuffer.Segment() \nevictedSegments :\u003d segmentedInputBuffer.Evict() // This method.\n```\n\nThis would also avoid the need to warn the caller about side-effects to the StartIndex/EndIndex of the InputSegments they pass.",
+      "range": {
+        "startLine": 95,
+        "startChar": 37,
+        "endLine": 95,
+        "endChar": 50
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c008f12_9104112a",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "observation: In this loop, it seems like we can start the next eviction before we have finished adjusting the StartIndex/EndIndexes for the previous eviction. While it may work out alright, I found this a bit hard to follow.\n\nPerhaps it would be more readable to move the offset adjustment out of this loop, and only do it at the end on the remainingSegments?",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36bd610e_2173f5bb",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "I believe the way that this loop works, we will always do all Finalized segments first, then the Finalizing segment, and then the rest of the segments will be active. Knowing this fact is important to understanding the code.\n\nAt minimum, I think we should comment this, but ideally we might be able to modify the code structure to make this self-evident.\n\ne.g.\n``` \n// Evict finalized segments.\nsegmentIndex :\u003d 0\nfor segmentIndex \u003c len(inputSegments); segmentIndex++ {\n   if !ib.isSegmentFinalized(inSeg) {\n      break\n   }\n   ...\n}\n// If the buffer is full, evict part of it to the finalizing segment.\nshouldEvict, endPos :\u003d ib.EvictionRange(endPos, inputSegments[segmentIndex])\nif shouldEvict {\n   ...\n   segmentIndex++\n}\n// Active segments.\nfor segmentIndex  \u003c len(inputSegments); segmentIndex++ {\n   remainingSegments \u003d append(remainingSegments, inSeg)\n}\n```",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dee0e5f9_cc02fa0d",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "Can we update this to \"the ending commit position of the segment is in the oldest half of the buffer\". What beyond means is a little unclear, considering the order of the buffer is inverted compared to the diagrams in the design doc.",
+      "range": {
+        "startLine": 127,
+        "startChar": 3,
+        "endLine": 127,
+        "endChar": 68
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e60863d3_f93bebf5",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "can we assign this to a variable first to document its meaning? E.g.\n\n```\n// The number of verdicts which have commit positions newer than the segment.\n// Note verdicts are stored in the input buffer from oldest to newest, so those\n// after seg.EndIndex are newer than the segment.\nverdictsNewerThanSegment :\u003d (ib.Size() - seg.EndIndex)\nreturn verdictsNewerThanSegment \u003e\u003d (capacity / 2)\n```",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 34
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a698417_984e8954",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "nit: it might be a bit more ergonomic to use time.Time values until you need to actually store things in a protobuf",
+      "range": {
+        "startLine": 253,
+        "startChar": 92,
+        "endLine": 253,
+        "endChar": 115
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204d9f44_378af41e",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "I guess we can\u0027t use ShouldResemble because of the nested protos?",
+      "range": {
+        "startLine": 94,
+        "startChar": 12,
+        "endLine": 94,
+        "endChar": 23
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "827f4243_d52b957f",
+        "filename": "analysis/internal/changepoints/proto/output_buffer.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T05:39:42Z",
+      "side": 1,
+      "message": "Can we add a comment on the `Segments` and `Segment` type that its purpose is to store (the finalized parts of) segments in Spanner?",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
