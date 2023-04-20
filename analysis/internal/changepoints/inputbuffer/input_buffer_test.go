@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package changepoints
+package inputbuffer
 
 import (
 	"testing"
@@ -220,7 +220,7 @@ func TestInputBuffer(t *testing.T) {
 		})
 	})
 
-	Convey(`Cold buffer should discard old verdicts after compaction`, t, func() {
+	Convey(`Cold buffer should keep old verdicts after compaction`, t, func() {
 		ib := InputBuffer{
 			HotBufferCapacity: 2,
 			HotBuffer: History{
@@ -243,8 +243,10 @@ func TestInputBuffer(t *testing.T) {
 
 		ib.Compact()
 		So(len(ib.HotBuffer.Verdicts), ShouldEqual, 0)
-		So(len(ib.ColdBuffer.Verdicts), ShouldEqual, 5)
+		So(len(ib.ColdBuffer.Verdicts), ShouldEqual, 7)
 		So(ib.ColdBuffer.Verdicts, ShouldResemble, []PositionVerdict{
+			createTestVerdict(2, 1),
+			createTestVerdict(4, 1),
 			createTestVerdict(6, 1),
 			createTestVerdict(7, 1),
 			createTestVerdict(8, 1),
