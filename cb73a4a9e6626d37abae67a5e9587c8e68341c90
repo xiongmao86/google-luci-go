@@ -313,6 +313,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ce51a94_d58ad3fb",
+        "filename": "analysis/internal/changepoints/segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-20T03:15:47Z",
+      "side": 1,
+      "message": "Changed the name to InputBufferSegment.",
+      "parentUuid": "0dee7eaa_590f4172",
+      "range": {
+        "startLine": 25,
+        "startChar": 18,
+        "endLine": 26,
+        "endChar": 38
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afb58f7d_1e545e14",
@@ -336,6 +360,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43f94abb_a1d99dc1",
+        "filename": "analysis/internal/changepoints/segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-20T03:15:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afb58f7d_1e545e14",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 19
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2daa25d8_226d5bb1",
@@ -349,6 +397,30 @@
       "writtenOn": "2023-03-27T03:14:46Z",
       "side": 1,
       "message": "Can we add a comment on this to be crystal clear what this is storing. Is it:\n- The finalized statistics\n- The non-finalized statistics\n- The sum of both?\n\nSee discussion re: readability below, I think this should store just the non-finalized statistics.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 28,
+        "endChar": 8
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1a69c2e_aa9a4cc7",
+        "filename": "analysis/internal/changepoints/segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-20T03:15:47Z",
+      "side": 1,
+      "message": "This is now storing just the finalized verdicts, as discussed.",
+      "parentUuid": "2daa25d8_226d5bb1",
       "range": {
         "startLine": 28,
         "startChar": 1,
