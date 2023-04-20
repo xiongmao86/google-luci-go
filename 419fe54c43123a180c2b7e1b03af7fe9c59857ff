@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3efb7841_f255fe1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118354
+      },
+      "writtenOn": "2023-04-20T18:00:32Z",
+      "side": 1,
+      "message": "WDYT?  I\u0027d like to autoroll packages which are pinned in Bazel files (eg. https://skia.googlesource.com/buildbot/+/main/WORKSPACE#395), but currently using the HTTP download requires both the use of an instance ID or tag as well as the sha256 sum for verification.  Autorollers currently only carry one piece of information (eg. the package ID) about a given revision, so it\u0027s difficult to update both an ID/tag and the sha256 sum.",
+      "revId": "419fe54c43123a180c2b7e1b03af7fe9c59857ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "068b3b63_80b8f162",
+        "filename": "cipd/appengine/impl/model/version.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1118354
+      },
+      "writtenOn": "2023-04-20T18:00:32Z",
+      "side": 1,
+      "message": "Alternatively, we could use the names in api.HashAlgo_value, eg.\n\nif algo, ok :\u003d api.HashAlgo(api.HashAlgo_value[tag.Key]); ok \u0026\u0026 algo !\u003d api.HashAlgo_HASH_ALGO_UNSPECIFIED {\n    ....\n}\n\nI thought about making this a fallback from ResolveTag, but I don\u0027t think collisions are much of a concern here; a \"sha256\" tag would either be redundant or incorrect.",
+      "range": {
+        "startLine": 52,
+        "startChar": 16,
+        "endLine": 52,
+        "endChar": 24
+      },
+      "revId": "419fe54c43123a180c2b7e1b03af7fe9c59857ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
