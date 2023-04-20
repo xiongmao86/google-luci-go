@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9b13c7f_55d99913",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T06:02:41Z",
+      "side": 1,
+      "message": "I don\u0027t think adding the -1 here is correct, as for slice[start:end], end is exclusive (IIRC).",
+      "revId": "d29ebc4ae2412237aa5a98ba5636568feea78370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
