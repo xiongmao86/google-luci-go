@@ -213,6 +213,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "729948d2_5451c332",
+        "filename": "analysis/internal/changepoints/proto/output_buffer.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-20T01:36:32Z",
+      "side": 1,
+      "message": "As discussed, I have removed those fields, and put them in a wrapper struct instead, to avoid confusion.",
+      "parentUuid": "13919496_8cba92b8",
+      "range": {
+        "startLine": 66,
+        "startChar": 28,
+        "endLine": 66,
+        "endChar": 75
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e242bb0_be86fe86",
@@ -244,6 +268,24 @@
       "side": 1,
       "message": "Discussed above.",
       "parentUuid": "1e242bb0_be86fe86",
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cab17ae4_169b449e",
+        "filename": "analysis/internal/changepoints/proto/output_buffer.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-20T01:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "540e288e_df9527a6",
       "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -378,6 +420,30 @@
       "side": 1,
       "message": "If I understand correctly, this was trying to compute the final state of segments that were previously active of finalizing after eviction has completed?\n\nI think the code would be a lot more readable if it could be refactored into two self-contained abstractions (mappings):\n- An abstraction from InputBuffer to Segments. For example, each segment would have the start/end position, confidence intervals and counts. As this abstraction is operating at the InputBuffer level, so there is no notion of segment state. For a set of InputBuffer segments, there would be a method perform eviction which would return the evicted segments and/or segment part and update the input buffer segments accordingly. \n(Note: all manipulation of the input buffer array, including indexing, aggregation of verdicts, and eligibility for eviction is hidden behind this abstraction.)\n- An abstraction from (InputBufferSegments, the FinalizingSegment and FinalizedSegments) to logical segments. At this level we are managing the input and output buffers, so the concept of segment state is introduced. We also handle the merging of the last input buffer segment with the finalizing segment. This abstraction would offer a method to trigger eviction, which would use eviction method on the InputBufferSegments abstraction above and apply the changes to the finalizing and finalized segments this abstraction is managing. A property of this abstraction would be that running eviction does not change the logical segments.\n\nAnyway, just recording my thoughts here as you\u0027re about to head off for a bit and this is going to drop out of my brain -- we can chat more when you get back.",
       "parentUuid": "8ca1d097_0f070c05",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "cb73a4a9e6626d37abae67a5e9587c8e68341c90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6992f09b_01e3650c",
+        "filename": "analysis/internal/changepoints/segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-20T01:36:32Z",
+      "side": 1,
+      "message": "I have made changes to the CL:\n- We now segmentize the input buffer into segments separately.\n- Input buffer will have a method to do eviction given the segments.\n- The evicted segments will be combined with the output segments in another CL.\n\nPTAL.",
+      "parentUuid": "f50e32da_4fc03594",
       "range": {
         "startLine": 54,
         "startChar": 5,

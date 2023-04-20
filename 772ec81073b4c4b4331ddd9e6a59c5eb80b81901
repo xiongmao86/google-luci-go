@@ -16,6 +16,24 @@
       "message": "optional: I thought about this, this field is not actually required in this proto, as it is implicit from the field the Segment appears in.",
       "revId": "772ec81073b4c4b4331ddd9e6a59c5eb80b81901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf822961_689d9366",
+        "filename": "analysis/internal/changepoints/proto/output_buffer.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-20T01:36:32Z",
+      "side": 1,
+      "message": "I think you are correct here. It is not strictly required here. But the state will be necessary when we evict the segments (e.g. to merge/combine with the segments from the output buffer). Another way is to create a wrapper for the evicted segments to contain this information.\n\nGiven that it does not take much, and it makes the code easier to read, I would prefer keeping this field, unless you have an objection on this.",
+      "parentUuid": "8262cd79_6438a548",
+      "revId": "772ec81073b4c4b4331ddd9e6a59c5eb80b81901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
