@@ -16,6 +16,80 @@
       "message": "will need another +1 after fixing help text",
       "revId": "deb465b2eca63ff673cc8973c1bce39883f8cc02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5f56aa_fea3e52d",
+        "filename": "cipd/client/cli/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 2240,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-20T21:37:47Z",
+      "side": 1,
+      "message": "let\u0027s call it expand-package-name (since \"expand package\" could have something to do with e.g. unzipping a package)",
+      "revId": "deb465b2eca63ff673cc8973c1bce39883f8cc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ed60b3_7efb7492",
+        "filename": "cipd/client/cli/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 2241,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-20T21:37:47Z",
+      "side": 1,
+      "message": "package name string",
+      "revId": "deb465b2eca63ff673cc8973c1bce39883f8cc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff59ce45_75321fd5",
+        "filename": "cipd/client/cli/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 2242,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-20T21:37:47Z",
+      "side": 1,
+      "message": "same",
+      "revId": "deb465b2eca63ff673cc8973c1bce39883f8cc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a57355dd_be6ff552",
+        "filename": "cipd/client/cli/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 2244,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-20T21:37:47Z",
+      "side": 1,
+      "message": "expansion does not match the current variable state.",
+      "range": {
+        "startLine": 2244,
+        "startChar": 37,
+        "endLine": 2244,
+        "endChar": 57
+      },
+      "revId": "deb465b2eca63ff673cc8973c1bce39883f8cc02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
