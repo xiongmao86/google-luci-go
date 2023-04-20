@@ -83,6 +83,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b265c94_91c58aa8",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-20T06:18:33Z",
+      "side": 1,
+      "message": "nit: With the move to a new package, should we rename this to avoid repetition?\nright now, it is inputbuffer.InputBufferSegment. Perhaps we should make it inputbuffer.Segment?\n\nSee go/go-style/decisions#repetition.",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71b195dc_f8f2da26",
         "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
         "patchSetId": 9
