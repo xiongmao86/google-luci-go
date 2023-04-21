@@ -16,6 +16,24 @@
       "message": "I don\u0027t think adding the -1 here is correct, as for slice[start:end], end is exclusive (IIRC).",
       "revId": "d29ebc4ae2412237aa5a98ba5636568feea78370",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf56e7b2_f67a22e5",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-21T00:19:00Z",
+      "side": 1,
+      "message": "yeah it wasn\u0027t the solution, I just added more logs in this CL",
+      "parentUuid": "c9b13c7f_55d99913",
+      "revId": "d29ebc4ae2412237aa5a98ba5636568feea78370",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
