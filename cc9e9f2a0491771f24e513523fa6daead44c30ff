@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5134f7ec_58c27200",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-21T04:11:49Z",
+      "side": 1,
+      "message": "Flagging this for discussion",
+      "revId": "cc9e9f2a0491771f24e513523fa6daead44c30ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
