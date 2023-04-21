@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c098094f_4af15763",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-04-21T05:05:34Z",
+      "side": 1,
+      "message": "Maybe just \"A hash of concatenated...\"\n\nThe actual ordering/hashing/etc is meant to be an internal implementation detail of ResultDB.",
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ac636b8_c29ca3a1",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-04-21T05:05:34Z",
+      "side": 1,
+      "message": "the name \"exported\" is problematic.  In ResultDB this is literally the invocation the user chose to export.  Here that is not the case.\n\nI\u0027m not sure what to call it exactly, maybe \"root\"?",
+      "range": {
+        "startLine": 80,
+        "startChar": 19,
+        "endLine": 80,
+        "endChar": 27
+      },
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fcd02dc_f97ca37f",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-04-21T05:05:34Z",
+      "side": 1,
+      "message": "\"must be sanitized before rendering in the browser\"?",
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11c63a96_5a131d51",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-04-21T05:05:34Z",
+      "side": 1,
+      "message": "This will be a very large column, not sure there is anything we can do about it though",
+      "range": {
+        "startLine": 140,
+        "startChar": 22,
+        "endLine": 140,
+        "endChar": 29
+      },
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e023470_983d45b8",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-04-21T05:05:34Z",
+      "side": 1,
+      "message": "is effective group id still a thing in CV?  I recall we used to use this instead of patchset number to be able to ignore things like commit message only updates.",
+      "range": {
+        "startLine": 223,
+        "startChar": 10,
+        "endLine": 223,
+        "endChar": 27
+      },
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

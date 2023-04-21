@@ -33,6 +33,24 @@
       "message": "Flagging this for discussion",
       "revId": "cc9e9f2a0491771f24e513523fa6daead44c30ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0856bc07_a8bc1386",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-04-21T05:05:34Z",
+      "side": 1,
+      "message": "seems reasonable to defer it to me, will wait for other\u0027s comments though.",
+      "parentUuid": "5134f7ec_58c27200",
+      "revId": "cc9e9f2a0491771f24e513523fa6daead44c30ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
