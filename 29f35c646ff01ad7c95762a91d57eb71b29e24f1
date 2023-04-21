@@ -34,6 +34,24 @@
       "parentUuid": "3499b8c3_28a8a549",
       "revId": "29f35c646ff01ad7c95762a91d57eb71b29e24f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f71e2936_85ff86ce",
+        "filename": "analysis/internal/bugs/updater/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-21T00:35:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "839e1de5_adcd9ee2",
+      "revId": "29f35c646ff01ad7c95762a91d57eb71b29e24f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
