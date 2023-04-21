@@ -16,6 +16,24 @@
       "message": "nit: This will result in an odd message, something like:\n```\ncaught panic\n\u003clong\u003e\n\u003cstack\u003e\n\u003ctrace\u003eindex out of bounds\n```\n\nSuggest doing a separate log call like:\n```\nlogging.Errorf(ctx, \"Caught panic updating bugs for project %s: %s\", opts.project, string(debug.Stack()))\n```\n\nAlso, debug.Stack() returns a []byte, which may get printed as a slice of bytes by %v instead of a string, so best to convert it to a string before passing to Reason(...).",
       "revId": "29f35c646ff01ad7c95762a91d57eb71b29e24f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "839e1de5_adcd9ee2",
+        "filename": "analysis/internal/bugs/updater/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-21T00:28:29Z",
+      "side": 1,
+      "message": "See https://pkg.go.dev/runtime/debug#Stack",
+      "parentUuid": "3499b8c3_28a8a549",
+      "revId": "29f35c646ff01ad7c95762a91d57eb71b29e24f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
