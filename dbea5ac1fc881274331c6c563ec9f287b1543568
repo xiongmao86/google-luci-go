@@ -60,6 +60,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18feb649_705ea574",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2023-04-21T17:48:46Z",
+      "side": 1,
+      "message": "+1, I don\u0027t understand what does `exported` mean in ResultDB. Just call it invocation?",
+      "parentUuid": "0ac636b8_c29ca3a1",
+      "range": {
+        "startLine": 80,
+        "startChar": 19,
+        "endLine": 80,
+        "endChar": 27
+      },
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3312996_7f13620c",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2023-04-21T17:48:46Z",
+      "side": 1,
+      "message": "A verdict with only expected skip would have status\u003dEXPECTED?",
+      "range": {
+        "startLine": 92,
+        "startChar": 37,
+        "endLine": 92,
+        "endChar": 43
+      },
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fcd02dc_f97ca37f",
         "filename": "analysis/proto/bq/test_verdict_row.proto",
         "patchSetId": 4
@@ -94,6 +141,47 @@
         "endLine": 140,
         "endChar": 29
       },
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1686db9_292e975a",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2023-04-21T17:48:46Z",
+      "side": 1,
+      "message": "For chrome generic flakiness dashboard use case, summary_html and failure_reason are not used, which could be the largest part of column.",
+      "parentUuid": "11c63a96_5a131d51",
+      "range": {
+        "startLine": 140,
+        "startChar": 22,
+        "endLine": 140,
+        "endChar": 29
+      },
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e04ddb_67c86cb5",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1497962
+      },
+      "writtenOn": "2023-04-21T17:48:46Z",
+      "side": 1,
+      "message": "Another summarized column like `is_exonerated` would make it easier for filtering.",
       "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
