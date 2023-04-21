@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bdd601e_8de465ce",
+        "filename": "analysis/internal/changepoints/bayesian/bayesian.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "I updated the comments for the function. I think we want to return the indices (in the history slice) here, using \"position\" will potentially confuse it with \"commit position\".",
+      "parentUuid": "e9a9db95_808cb9c4",
+      "range": {
+        "startLine": 63,
+        "startChar": 48,
+        "endLine": 63,
+        "endChar": 53
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebb42dd5_52b3655c",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-20T05:39:42Z",
       "side": 1,
       "message": "nit: With the move to a new package, should we rename this to avoid repetition?\nright now, it is inputbuffer.InputBuffer. Perhaps we should make it inputbuffer.Buffer?\n\nSee go/go-style/decisions#repetition.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "366e768b_f02d6f3d",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebb42dd5_52b3655c",
       "range": {
         "startLine": 37,
         "startChar": 5,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "843abdec_02f99436",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "Added a comment to the function.",
+      "parentUuid": "11a99844_f001cee4",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b265c94_91c58aa8",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-04-20T06:18:33Z",
       "side": 1,
       "message": "nit: With the move to a new package, should we rename this to avoid repetition?\nright now, it is inputbuffer.InputBufferSegment. Perhaps we should make it inputbuffer.Segment?\n\nSee go/go-style/decisions#repetition.",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2caa58_1e8687a0",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b265c94_91c58aa8",
       "range": {
         "startLine": 26,
         "startChar": 5,
@@ -121,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e52ece_625caed1",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "Lifted the fields to the struct",
+      "parentUuid": "71b195dc_f8f2da26",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ccf3959_d8cbb9e5",
@@ -134,6 +242,24 @@
       "writtenOn": "2023-04-20T05:39:42Z",
       "side": 1,
       "message": "Can you document whether the ranges represented by these indexes are inclusive or exclusive of the start/end indexes themselves?\n\nRight now, I think both StartIndex and EndIndex are inclusive.\n\nFurthermore, it would be good to document that because verdicts are stored oldest first in the history slice, the StartIndex corresponds to the oldest/earliest verdict (smallest position number) and EndIndex corresponds to the youngest/latest verdict (largest position number).",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "917c4e5e_00789ada",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ccf3959_d8cbb9e5",
       "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +281,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4162d1e_5468a914",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d25e8d63_202bb8a6",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64a20fbe_ceb72207",
@@ -168,6 +312,24 @@
       "writtenOn": "2023-04-20T05:39:42Z",
       "side": 1,
       "message": "Can you document your ordering assumption about changepointIndices (e.g. stored in ascending order)?",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5472b8ab_579d181b",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64a20fbe_ceb72207",
       "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -195,6 +357,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4117e4_85bf02e0",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "I am a bit indifferent on this. It is true that it will avoid -1 here, but it will add +1/-1 somewhere else, like in the isSegmentFinalized function.\n\nSo I will keep it here for now, just add a helper function for the segment length.",
+      "parentUuid": "d10f5d2e_ff4a3e97",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 41
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1d9fbf7_756c2875",
@@ -208,6 +394,24 @@
       "writtenOn": "2023-04-20T05:39:42Z",
       "side": 1,
       "message": "again, it would be good to document the conventions for startIndex and endIndex (whether inclusive or exclusive)",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74f4de47_65b0a4b2",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1d9fbf7_756c2875",
       "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -229,6 +433,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39f437b5_38c245fe",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "Added the comment on SegmentedInputBuffer.Segments to make the order clear.",
+      "parentUuid": "570f18a5_9df31012",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0674866_f00b0773",
@@ -242,6 +464,30 @@
       "writtenOn": "2023-04-20T05:39:42Z",
       "side": 1,
       "message": "Can you document what the caller can assume about the ordering of evicted segments?\nE.g. The evicted segments are returned oldest first. All segments will be finalized, except for the last segment evicted, which may be finalizing or finalized.",
+      "range": {
+        "startLine": 93,
+        "startChar": 23,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c53b9c_30261aef",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0674866_f00b0773",
       "range": {
         "startLine": 93,
         "startChar": 23,
@@ -275,6 +521,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1f7dea_25def623",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e70e146c_0e3ef26e",
+      "range": {
+        "startLine": 95,
+        "startChar": 37,
+        "endLine": 95,
+        "endChar": 50
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c008f12_9104112a",
@@ -288,6 +558,24 @@
       "writtenOn": "2023-04-20T05:39:42Z",
       "side": 1,
       "message": "observation: In this loop, it seems like we can start the next eviction before we have finished adjusting the StartIndex/EndIndexes for the previous eviction. While it may work out alright, I found this a bit hard to follow.\n\nPerhaps it would be more readable to move the offset adjustment out of this loop, and only do it at the end on the remainingSegments?",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a034d885_9b384047",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "I refactored the code.",
+      "parentUuid": "0c008f12_9104112a",
       "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -309,6 +597,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d06b912_81ebb881",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "I refactored the code to handle the 3 cases separately.",
+      "parentUuid": "36bd610e_2173f5bb",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dee0e5f9_cc02fa0d",
@@ -322,6 +628,30 @@
       "writtenOn": "2023-04-20T05:39:42Z",
       "side": 1,
       "message": "Can we update this to \"the ending commit position of the segment is in the oldest half of the buffer\". What beyond means is a little unclear, considering the order of the buffer is inverted compared to the diagrams in the design doc.",
+      "range": {
+        "startLine": 127,
+        "startChar": 3,
+        "endLine": 127,
+        "endChar": 68
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4267f253_71d508b9",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dee0e5f9_cc02fa0d",
       "range": {
         "startLine": 127,
         "startChar": 3,
@@ -355,6 +685,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c4c2f5_f8c789a4",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e60863d3_f93bebf5",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 34
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a698417_984e8954",
@@ -368,6 +722,30 @@
       "writtenOn": "2023-04-20T05:39:42Z",
       "side": 1,
       "message": "nit: it might be a bit more ergonomic to use time.Time values until you need to actually store things in a protobuf",
+      "range": {
+        "startLine": 253,
+        "startChar": 92,
+        "endLine": 253,
+        "endChar": 115
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d7b465e_4f09ac49",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "Yes, generally I agree with you on this. But in this case, I actually leaning a bit on returning the *timestamppb.Timestamp due to the possibility of nil value. It makes the code a bit cleaner. Using time.Time here we would need to return the 0 timestamp, or an extra value to denote if there is an unexpected result.\n\nSo, I\u0027d prefer to keep this as-is, unless you have an objection.",
+      "parentUuid": "9a698417_984e8954",
       "range": {
         "startLine": 253,
         "startChar": 92,
@@ -401,6 +779,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac74531_7f3ad672",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "I think that\u0027s one reason. The other reason I used it is because if the test fails because the 2 structs are not equal, using this will print out where the differences are. If I use ShouldResemble, the output will only be \"true !\u003d false\", making it harder to debug tests.",
+      "parentUuid": "204d9f44_378af41e",
+      "range": {
+        "startLine": 94,
+        "startChar": 12,
+        "endLine": 94,
+        "endChar": 23
+      },
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "827f4243_d52b957f",
@@ -414,6 +816,24 @@
       "writtenOn": "2023-04-20T05:39:42Z",
       "side": 1,
       "message": "Can we add a comment on the `Segments` and `Segment` type that its purpose is to store (the finalized parts of) segments in Spanner?",
+      "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00621225_f3dc81c2",
+        "filename": "analysis/internal/changepoints/proto/output_buffer.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-21T01:37:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "827f4243_d52b957f",
       "revId": "4a4a8177746a3d248a7dbedf1ab053d0a4b512e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
