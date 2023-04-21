@@ -100,6 +100,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ec0b94c_3adf79fa",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-21T03:00:20Z",
+      "side": 1,
+      "message": "nit: maybe add the order as well (e.g. oldest commit position to newest)",
+      "range": {
+        "startLine": 137,
+        "startChar": 29,
+        "endLine": 137,
+        "endChar": 30
+      },
+      "revId": "15a111f51f9a41fbe575eb56920b9ca56b51420f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17febfbf_2bad3d1a",
         "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
         "patchSetId": 10
