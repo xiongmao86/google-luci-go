@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdfdb02e_617b849d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-21T02:57:02Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "15a111f51f9a41fbe575eb56920b9ca56b51420f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad6064e0_971881f1",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_buffer.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-21T02:57:02Z",
+      "side": 1,
+      "message": "Should we add a check in here to verify the hot buffer is empty, or panic otherwise?",
+      "revId": "15a111f51f9a41fbe575eb56920b9ca56b51420f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47408eed_055105fb",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-21T02:57:02Z",
+      "side": 1,
+      "message": "I believe this field is only written to, never read. I think it can be deleted (the concept of segment state only arises at the layer above the input buffer, as it relates to the streaming of data from input buffer to the output buffer).",
+      "revId": "15a111f51f9a41fbe575eb56920b9ca56b51420f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e096fc_e1b78556",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-21T02:57:02Z",
+      "side": 1,
+      "message": "nit: go/go-style/guide#mixed-caps (drop the underscore)",
+      "range": {
+        "startLine": 65,
+        "startChar": 1,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "15a111f51f9a41fbe575eb56920b9ca56b51420f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e40f52d9_c09451c3",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-21T02:57:02Z",
+      "side": 1,
+      "message": "Was it deliberate to continue accepting history as an argument to this method when it can be obtained from ib.MergeBuffer()?\n\nKeeping it as an argument when it is not needed for this method to work leaves open the possibility the argument may be inconsistent with the state of the buffer.\n\nIf testability is driving the desire to have the changepoint analysis to be external to this method (which makes sense to me), perhaps we should either:\n1. remove the current arguments and instead accept a callback method of type  (history []PositionVerdict) \u003d\u003e (changepointIndicies []int).\n2. only accept the changepointIndicies",
+      "range": {
+        "startLine": 92,
+        "startChar": 29,
+        "endLine": 92,
+        "endChar": 80
+      },
+      "revId": "15a111f51f9a41fbe575eb56920b9ca56b51420f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17febfbf_2bad3d1a",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-21T02:57:02Z",
+      "side": 1,
+      "message": "FYI - When we evict a finalized segment, we will need to record the confidence interval of the start of the next segment (i.e. by exporting a token next finalizing segment), as that is the last and best opportunity we will have to capture that confidence interval.\n\nThe current eviction routine I don\u0027t think caters for this.\n\nI am happy to approve this for now, but just wanted to flag that this is probably something that will require some touch up down the line.",
+      "revId": "15a111f51f9a41fbe575eb56920b9ca56b51420f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4115afc3_f43fa2d9",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-21T02:57:02Z",
+      "side": 1,
+      "message": "redundant line?",
+      "revId": "15a111f51f9a41fbe575eb56920b9ca56b51420f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc9b9c09_f7676d02",
+        "filename": "analysis/internal/changepoints/proto/output_buffer.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-21T02:57:02Z",
+      "side": 1,
+      "message": "nit: I believe this particular proto only stores the finalized segments, not finalizing segments.",
+      "range": {
+        "startLine": 23,
+        "startChar": 52,
+        "endLine": 23,
+        "endChar": 78
+      },
+      "revId": "15a111f51f9a41fbe575eb56920b9ca56b51420f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
