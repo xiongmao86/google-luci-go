@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6aa5fe5e_bfbd2f3a",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-21T01:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0184cb9c_aaf6db12",
+      "range": {
+        "startLine": 444,
+        "startChar": 38,
+        "endLine": 444,
+        "endChar": 50
+      },
+      "revId": "dcc58da4ed0d4fa1f46b99a057966f1f583b8b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05caa10d_98f58e29",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-21T01:24:56Z",
       "side": 1,
       "message": "micro nit: rules",
+      "range": {
+        "startLine": 451,
+        "startChar": 35,
+        "endLine": 451,
+        "endChar": 39
+      },
+      "revId": "dcc58da4ed0d4fa1f46b99a057966f1f583b8b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d08f272_9076d874",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-21T01:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05caa10d_98f58e29",
       "range": {
         "startLine": 451,
         "startChar": 35,
