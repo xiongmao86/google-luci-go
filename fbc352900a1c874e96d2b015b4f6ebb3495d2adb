@@ -33,6 +33,23 @@
       "message": "but lgtm anyhow, it appears there are plenty of existing race conditions that would occasionally lead to BOT_DIED tasks due to terminating bots",
       "revId": "fbc352900a1c874e96d2b015b4f6ebb3495d2adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3193696_bab6f6a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1355298
+      },
+      "writtenOn": "2023-04-21T01:39:54Z",
+      "side": 1,
+      "message": "Are metrics emitted? Seems like an event worth tracking.",
+      "revId": "fbc352900a1c874e96d2b015b4f6ebb3495d2adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
