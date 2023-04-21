@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04637a59_7f7966fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-04-21T22:46:49Z",
+      "side": 1,
+      "message": "by looking at https://source.corp.google.com/piper///depot/google3/configs/monitoring/chrome_ops_foundation/common/gce_provider.py, I don\u0027t think we have an average metrics for the time between created and connected. Filed b/279228070",
+      "parentUuid": "d3193696_bab6f6a2",
+      "revId": "fbc352900a1c874e96d2b015b4f6ebb3495d2adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b410aab_d2eda259",
@@ -88,6 +106,54 @@
       "writtenOn": "2023-04-21T17:59:52Z",
       "side": 1,
       "message": "-\u003ewaited",
+      "range": {
+        "startLine": 95,
+        "startChar": 29,
+        "endLine": 95,
+        "endChar": 33
+      },
+      "revId": "fbc352900a1c874e96d2b015b4f6ebb3495d2adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "169895ad_4fe56fa3",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-04-21T22:46:49Z",
+      "side": 1,
+      "message": "oops right good catch, made this CL too fast. Done",
+      "parentUuid": "7b410aab_d2eda259",
+      "range": {
+        "startLine": 95,
+        "startChar": 38,
+        "endLine": 95,
+        "endChar": 40
+      },
+      "revId": "fbc352900a1c874e96d2b015b4f6ebb3495d2adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1916edff_c16008ce",
+        "filename": "gce/appengine/backend/bots.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2023-04-21T22:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98bd4e8a_d22ccd7c",
       "range": {
         "startLine": 95,
         "startChar": 29,
