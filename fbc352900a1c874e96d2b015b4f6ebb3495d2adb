@@ -16,6 +16,23 @@
       "message": "Do we have any data on what is the current latency between vm.Created and bot connecting for healthy cases? \n\nWhat will happen if destroyInstanceAsync is called, but the bot actually connects few seconds after?",
       "revId": "fbc352900a1c874e96d2b015b4f6ebb3495d2adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8a7c1f0_33b89698",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-21T00:51:35Z",
+      "side": 1,
+      "message": "but lgtm anyhow, it appears there are plenty of existing race conditions that would occasionally lead to BOT_DIED tasks due to terminating bots",
+      "revId": "fbc352900a1c874e96d2b015b4f6ebb3495d2adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
