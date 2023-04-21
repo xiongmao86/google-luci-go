@@ -66,12 +66,6 @@ func (lr *lintRun) Run(a subcommands.Application, args []string, env subcommands
 }
 
 func (lr *lintRun) run(ctx context.Context, inputs []string) (res *lintResult, err error) {
-	for i, inputPath := range inputs {
-		if inputs[i], err = filepath.Abs(inputPath); err != nil {
-			return nil, errors.Annotate(err, "failed to absolutize path: %q", inputPath).Err()
-		}
-	}
-
 	files, err := base.ExpandDirectories(inputs)
 	if err != nil {
 		return nil, err
