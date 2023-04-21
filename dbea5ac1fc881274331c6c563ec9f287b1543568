@@ -207,6 +207,29 @@
       },
       "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82c37b2_0bc7cc22",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1529897
+      },
+      "writtenOn": "2023-04-21T19:30:57Z",
+      "side": 1,
+      "message": "enum? ditto for similar fields",
+      "range": {
+        "startLine": 237,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 10
+      },
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
