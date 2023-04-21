@@ -18,6 +18,7 @@ import (
 	"context"
 	"sync"
 	"time"
+	"runtime/debug"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -279,7 +280,7 @@ func updateBugsForProject(ctx context.Context, opts updateOptions) (retErr error
 		// Catch panics, to avoid panics in one project from affecting
 		// analysis and bug-filing in another.
 		if err := recover(); err != nil {
-			retErr = errors.Reason("caught panic: %v", err).Err()
+			retErr = errors.Reason("caught panic: \n %v", debug.Stack()).Err()
 		}
 	}()
 
