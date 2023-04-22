@@ -20,6 +20,8 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/testutil"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/types"
 	changepointspb "go.chromium.org/luci/analysis/internal/changepoints/proto"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -435,26 +437,26 @@ func genSimpleInputBuffer(hotCap int, coldCap int, verdictCount int, startPos in
 }
 
 func genInputBuffer(hotCap int, coldCap int, positions, total, hasUnexpected []int) *Buffer {
-	history := Verdicts(positions, total, hasUnexpected)
+	history := testutil.Verdicts(positions, total, hasUnexpected)
 
 	return &Buffer{
 		HotBufferCapacity:  hotCap,
 		ColdBufferCapacity: coldCap,
-		HotBuffer:          History{},
-		ColdBuffer: History{
+		HotBuffer:          types.History{},
+		ColdBuffer: types.History{
 			Verdicts: history,
 		},
 	}
 }
 
 func genInputbufferWithRetries(hotCap int, coldCap int, positions, total, hasUnexpected, retried, unexpectedAfterRetry []int) *Buffer {
-	history := VerdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAfterRetry)
+	history := testutil.VerdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAfterRetry)
 
 	return &Buffer{
 		HotBufferCapacity:  hotCap,
 		ColdBufferCapacity: coldCap,
-		HotBuffer:          History{},
-		ColdBuffer: History{
+		HotBuffer:          types.History{},
+		ColdBuffer: types.History{
 			Verdicts: history,
 		},
 	}

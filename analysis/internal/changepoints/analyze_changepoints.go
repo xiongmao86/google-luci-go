@@ -163,6 +163,7 @@ func runChangePointAnalysis(tvb *TestVariantBranch) {
 	history := tvb.InputBuffer.MergeBuffer()
 	changepoints := a.IdentifyChangepoints(history)
 	sib := tvb.InputBuffer.Segmentize(changepoints)
+	sib.RunConfidenceAnalysis(a)
 	evictedSegment := sib.EvictSegments()
 	tvb.UpdateOutputBuffer(evictedSegment)
 	// TODO (nqmtuan): Combine the remaining output buffer segments and remaining

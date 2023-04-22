@@ -16,6 +16,7 @@ package changepoints
 
 import (
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/types"
 	changepointspb "go.chromium.org/luci/analysis/internal/changepoints/proto"
 	pb "go.chromium.org/luci/analysis/proto/v1"
 )
@@ -45,7 +46,7 @@ type TestVariantBranch struct {
 
 // InsertToInputBuffer inserts data of a new test variant into the input
 // buffer.
-func (tvb *TestVariantBranch) InsertToInputBuffer(pv inputbuffer.PositionVerdict) {
+func (tvb *TestVariantBranch) InsertToInputBuffer(pv types.PositionVerdict) {
 	tvb.InputBuffer.InsertVerdict(pv)
 }
 

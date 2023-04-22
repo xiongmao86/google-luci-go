@@ -17,6 +17,8 @@ package inputbuffer
 import (
 	"time"
 
+	"go.chromium.org/luci/analysis/internal/changepoints/bayesian"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/types"
 	changepointspb "go.chromium.org/luci/analysis/internal/changepoints/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
@@ -117,7 +119,7 @@ func (ib *Buffer) Segmentize(changepointIndices []int) *SegmentedInputBuffer {
 
 // inputBufferSegment returns a Segment from startIndex (inclusively) to
 // endIndex (inclusively).
-func inputBufferSegment(startIndex, endIndex int, history []PositionVerdict) *Segment {
+func inputBufferSegment(startIndex, endIndex int, history []types.PositionVerdict) *Segment {
 	// TODO (nqmtuan): Set confidence interval.
 	return &Segment{
 		StartIndex:    startIndex,
@@ -129,6 +131,13 @@ func inputBufferSegment(startIndex, endIndex int, history []PositionVerdict) *Se
 		Counts:        segmentCounts(startIndex, endIndex, history),
 		MostRecentUnexpectedResultHourAllVerdicts: mostRecentUnexpectedResultHour(startIndex, endIndex, history),
 	}
+}
+
+// RunConfidenceAnalysis runs confidence analysis for the segments in sib.
+// It updates the StartPositionLowerBound99Th and StartPositionUpperBound99Th
+// of segments.
+func (sib *SegmentedInputBuffer) RunConfidenceAnalysis(a bayesian.ChangepointPredictor) {
+
 }
 
 // EvictSegments evicts segments from the segmented input buffer.
@@ -275,7 +284,7 @@ func (ib *Buffer) evictFinalizingSegment(endPos int, seg *Segment) (evicted *cha
 
 // segmentCount counts the statistics of segment from startIndex to endIndex in
 // the input buffer history.
-func segmentCounts(startIndex int, endIndex int, history []PositionVerdict) *changepointspb.Counts {
+func segmentCounts(startIndex int, endIndex int, history []types.PositionVerdict) *changepointspb.Counts {
 	counts := &changepointspb.Counts{}
 	for i := startIndex; i <= endIndex; i++ {
 		counts.TotalVerdicts++
@@ -325,7 +334,7 @@ func segmentCounts(startIndex int, endIndex int, history []PositionVerdict) *cha
 
 // mostRecentUnexpectedResultHour return the hours for the most recent
 // verdict that contains unexpected result.
-func mostRecentUnexpectedResultHour(startIndex int, endIndex int, history []PositionVerdict) *timestamppb.Timestamp {
+func mostRecentUnexpectedResultHour(startIndex int, endIndex int, history []types.PositionVerdict) *timestamppb.Timestamp {
 	latest := time.Unix(0, 0)
 	found := false
 	// history is sorted by commit position, not hour, so we need to do a loop.
