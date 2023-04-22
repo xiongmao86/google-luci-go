@@ -24,6 +24,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/types"
 	changepointspb "go.chromium.org/luci/analysis/internal/changepoints/proto"
 	"go.chromium.org/luci/analysis/internal/testutil"
 	analysispb "go.chromium.org/luci/analysis/proto/v1"
@@ -62,8 +63,8 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 			},
 			InputBuffer: &inputbuffer.Buffer{
 				HotBufferCapacity: 100,
-				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+				HotBuffer: types.History{
+					Verdicts: []types.PositionVerdict{
 						{
 							CommitPosition:   15,
 							IsSimpleExpected: true,
@@ -84,8 +85,8 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 			GitReferenceHash: []byte("githash3"),
 			InputBuffer: &inputbuffer.Buffer{
 				HotBufferCapacity: 100,
-				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+				HotBuffer: types.History{
+					Verdicts: []types.PositionVerdict{
 						{
 							CommitPosition:   20,
 							IsSimpleExpected: true,
@@ -113,11 +114,11 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 		// After inserting, the record should not be new anymore.
 		tvb1.IsNew = false
 		// After decoding, cold buffer should be empty.
-		tvb1.InputBuffer.ColdBuffer = inputbuffer.History{Verdicts: []inputbuffer.PositionVerdict{}}
+		tvb1.InputBuffer.ColdBuffer = types.History{Verdicts: []types.PositionVerdict{}}
 		So(tvbs[0], ShouldResemble, tvb1)
 		So(tvbs[1], ShouldBeNil)
 		tvb3.IsNew = false
-		tvb3.InputBuffer.ColdBuffer = inputbuffer.History{Verdicts: []inputbuffer.PositionVerdict{}}
+		tvb3.InputBuffer.ColdBuffer = types.History{Verdicts: []types.PositionVerdict{}}
 		So(tvbs[2], ShouldResemble, tvb3)
 	})
 
@@ -139,8 +140,8 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 			},
 			InputBuffer: &inputbuffer.Buffer{
 				HotBufferCapacity: 100,
-				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+				HotBuffer: types.History{
+					Verdicts: []types.PositionVerdict{
 						{
 							CommitPosition:   15,
 							IsSimpleExpected: true,
@@ -170,8 +171,8 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 			},
 			InputBuffer: &inputbuffer.Buffer{
 				HotBufferCapacity: 100,
-				HotBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+				HotBuffer: types.History{
+					Verdicts: []types.PositionVerdict{
 						{
 							CommitPosition:   16,
 							IsSimpleExpected: true,
@@ -180,8 +181,8 @@ func TestFetchUpdateTestVariantBranch(t *testing.T) {
 					},
 				},
 				ColdBufferCapacity: 2000,
-				ColdBuffer: inputbuffer.History{
-					Verdicts: []inputbuffer.PositionVerdict{
+				ColdBuffer: types.History{
+					Verdicts: []types.PositionVerdict{
 						{
 							CommitPosition:   15,
 							IsSimpleExpected: true,
@@ -234,7 +235,7 @@ func TestInsertToInputBuffer(t *testing.T) {
 		tvb.InsertToInputBuffer(pv)
 		So(len(tvb.InputBuffer.HotBuffer.Verdicts), ShouldEqual, 1)
 
-		So(tvb.InputBuffer.HotBuffer.Verdicts[0], ShouldResemble, inputbuffer.PositionVerdict{
+		So(tvb.InputBuffer.HotBuffer.Verdicts[0], ShouldResemble, types.PositionVerdict{
 			CommitPosition:   12,
 			IsSimpleExpected: true,
 			Hour:             tv.Results[0].Result.StartTime.AsTime(),
@@ -312,13 +313,13 @@ func TestInsertToInputBuffer(t *testing.T) {
 		tvb.InsertToInputBuffer(pv)
 		So(len(tvb.InputBuffer.HotBuffer.Verdicts), ShouldEqual, 1)
 
-		So(tvb.InputBuffer.HotBuffer.Verdicts[0], ShouldResemble, inputbuffer.PositionVerdict{
+		So(tvb.InputBuffer.HotBuffer.Verdicts[0], ShouldResemble, types.PositionVerdict{
 			CommitPosition:   12,
 			IsSimpleExpected: false,
 			Hour:             tv.Results[0].Result.StartTime.AsTime(),
-			Details: inputbuffer.VerdictDetails{
+			Details: types.VerdictDetails{
 				IsExonerated: false,
-				Runs: []inputbuffer.Run{
+				Runs: []types.Run{
 					{
 						ExpectedResultCount:   0,
 						UnexpectedResultCount: 1,
