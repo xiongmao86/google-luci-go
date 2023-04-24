@@ -34,6 +34,30 @@
       "parentUuid": "9df0b623_1a69d1ff",
       "revId": "a234ac757f726f8f038002d2ae57c844155dae98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f8b2760_f3e3b0b5",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-04-24T19:04:41Z",
+      "side": 1,
+      "message": "golangci-lint is unhappy because this error is not checked, but will be overridden at L151.\n\nIf this msgpackpb.Marshal() will not fail, then `input, _` will make the linter happier. (or check the error)",
+      "parentUuid": "29d2f3fe_0fce66f2",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "a234ac757f726f8f038002d2ae57c844155dae98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
