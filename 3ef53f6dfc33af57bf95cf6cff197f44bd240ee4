@@ -363,6 +363,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9c382f_d03ad009",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-24T03:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a1bffa8_5c68883e",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe95c472_3ebe4536",
@@ -376,6 +394,24 @@
       "writtenOn": "2023-04-18T08:05:38Z",
       "side": 1,
       "message": "I am worried that trying to load all test results into memory will lead to us running out of memory. We had a bunch of problems with that in LUCI Analysis ingestion in the past. While this runs on GKE with more available memory, even if it does work, I am concerned we might end up running with low margins.\n\nCan we process in batches (e.g. of 1000?). This will avoid scalability issues here.",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6336088_8a9d798e",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-24T03:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe95c472_3ebe4536",
       "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -411,6 +447,24 @@
       "side": 1,
       "message": "*very large batches increase",
       "parentUuid": "3b8863bb_688127ae",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00763f95_22b036e7",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-24T03:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d5a35e1_0757c2aa",
       "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

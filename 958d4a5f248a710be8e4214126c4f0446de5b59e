@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a446a61_d0e241d5",
+        "filename": "resultdb/internal/invocations/graph/traverse.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-24T03:45:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2648d33_7722ba2d",
+      "revId": "958d4a5f248a710be8e4214126c4f0446de5b59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "678eb493_6d944e1f",
