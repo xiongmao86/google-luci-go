@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78e0a7b8_c3c974a5",
+        "filename": "server/quota/examples/ratelimit/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-04-24T19:35:51Z",
+      "side": 1,
+      "message": "3",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "bbe189ced51da393c24a317bb385e1cb0375800b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "988ba9b9_a646abe8",
+        "filename": "server/quota/examples/ratelimit/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-04-24T19:35:51Z",
+      "side": 1,
+      "message": "new line",
+      "range": {
+        "startLine": 86,
+        "startChar": 43,
+        "endLine": 86,
+        "endChar": 46
+      },
+      "revId": "bbe189ced51da393c24a317bb385e1cb0375800b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "014de070_deec3f83",
+        "filename": "server/quota/examples/ratelimit/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-04-24T19:35:51Z",
+      "side": 1,
+      "message": "The default is 10, whereas the limit is 60. Shouldn\u0027t this be `LIMIT`, if the intent was to restore 60 resources, as L101 claims?",
+      "range": {
+        "startLine": 108,
+        "startChar": 25,
+        "endLine": 108,
+        "endChar": 35
+      },
+      "revId": "bbe189ced51da393c24a317bb385e1cb0375800b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
