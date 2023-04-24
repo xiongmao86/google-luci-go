@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "041acbab_638b327f",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-24T02:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "678eb493_6d944e1f",
+      "revId": "958d4a5f248a710be8e4214126c4f0446de5b59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23987c7e_d3cd3d8b",
@@ -83,6 +101,24 @@
       "writtenOn": "2023-04-19T06:47:26Z",
       "side": 1,
       "message": "ditto",
+      "revId": "958d4a5f248a710be8e4214126c4f0446de5b59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5df4857_ff3e4efa",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-24T02:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23987c7e_d3cd3d8b",
       "revId": "958d4a5f248a710be8e4214126c4f0446de5b59e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -110,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08860517_06a42c67",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-24T02:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db99a0a8_1e826758",
+      "range": {
+        "startLine": 112,
+        "startChar": 58,
+        "endLine": 112,
+        "endChar": 59
+      },
+      "revId": "958d4a5f248a710be8e4214126c4f0446de5b59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2410c3da_af524fcc",
@@ -127,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e15f93_3a84dd8e",
+        "filename": "resultdb/internal/services/testmetadataupdator/updator.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-24T02:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2410c3da_af524fcc",
+      "revId": "958d4a5f248a710be8e4214126c4f0446de5b59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e365ad36_373831a6",
@@ -140,6 +218,30 @@
       "writtenOn": "2023-04-19T06:37:32Z",
       "side": 1,
       "message": "micro nit: delete trailing whitespace",
+      "range": {
+        "startLine": 343,
+        "startChar": 43,
+        "endLine": 343,
+        "endChar": 44
+      },
+      "revId": "958d4a5f248a710be8e4214126c4f0446de5b59e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4dd1c90_fb18f1e8",
+        "filename": "resultdb/internal/spanutil/init_db.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-24T02:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e365ad36_373831a6",
       "range": {
         "startLine": 343,
         "startChar": 43,

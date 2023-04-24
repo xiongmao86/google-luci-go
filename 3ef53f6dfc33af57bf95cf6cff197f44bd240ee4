@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d28b4000_7a2fef26",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-24T02:08:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "982c2a50_54c1ffcb",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "813a3b8d_cb5dd02d",
@@ -306,6 +324,24 @@
       "writtenOn": "2023-04-19T05:59:48Z",
       "side": 1,
       "message": "minor/nit: This causes side-effects to the caller, which passes `expected` as a pointer. This would not be expected for a \u0027verify\u0027 method, and could cause issues if the test code is of the form:\n\n```\nverifyTestMetadata(ctx, key, expected)\n\n// Do something\n\n// Expect test metadata unchanged.\nverifyTestMetadata(ctx, key, expected)\n```\n\nSuggest removing the side-effect by accepting the struct directly (no pointer) or copying the struct before nil-ing out some fields.\n\nCurrently it does not cause problems but if the test cases are expanded in future it might cause a bit of head scratching.",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dadc038_287cc02b",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-24T02:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8982760_4997bf7b",
       "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -730,6 +766,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73bd4ad3_0688000c",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-24T02:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f84bb403_48491ff6",
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a9d19d2f_2fb255fa",
@@ -743,6 +797,30 @@
       "writtenOn": "2023-04-19T05:59:48Z",
       "side": 1,
       "message": "micro nit: delete trailing spaces",
+      "range": {
+        "startLine": 153,
+        "startChar": 52,
+        "endLine": 153,
+        "endChar": 53
+      },
+      "revId": "3ef53f6dfc33af57bf95cf6cff197f44bd240ee4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c659d554_c510ca54",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-04-24T02:08:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9d19d2f_2fb255fa",
       "range": {
         "startLine": 153,
         "startChar": 52,
