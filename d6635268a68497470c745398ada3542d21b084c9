@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "264e83e3_6ea048e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-24T00:43:54Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d6635268a68497470c745398ada3542d21b084c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90952c83_f45b8578",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-24T00:43:54Z",
+      "side": 1,
+      "message": "optional: WDYT about asserting the expected invariants hold here, e.g.\nSegment is finalized.\nSegments have increasing commit positions relative to the previous segment (if any).",
+      "revId": "d6635268a68497470c745398ada3542d21b084c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e22a7c8_f1baa62c",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-24T00:43:54Z",
+      "side": 1,
+      "message": "Can we add a comment documenting that evictedSegments should be in commit position order (oldest segment first)?",
+      "revId": "d6635268a68497470c745398ada3542d21b084c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1b1268c_a36eb3dc",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-24T00:43:54Z",
+      "side": 1,
+      "message": "optional: it might be nice to make some assertions to verify the output buffer state is being correctly maintained, to avoid the ability of any bugs to creep in or propagate downstream (since corruption bugs are harder to fix once the corrupt state has already been committed).\n\nFor example:\n- assert the evictedSegments are in FINAILZED, FINALIZED ... FINALIZING order\n- assert the starting commit positions of the finalizing segment is after the finalized segments (if any) (at completion of this method).",
+      "revId": "d6635268a68497470c745398ada3542d21b084c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd9015d_e713b442",
+        "filename": "analysis/internal/changepoints/test_variant_branch_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-24T00:43:54Z",
+      "side": 1,
+      "message": "optional: I would generally use ShouldResembleProto in this case. I believe it prints out diffs between the formatted protos already.",
+      "revId": "d6635268a68497470c745398ada3542d21b084c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
