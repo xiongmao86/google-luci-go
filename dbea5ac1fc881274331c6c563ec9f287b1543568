@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b44a708_fc38bbd4",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-24T06:50:10Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "c098094f_4af15763",
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ac636b8_c29ca3a1",
@@ -82,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23f1fd9d_9c3299f3",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-24T06:50:10Z",
+      "side": 1,
+      "message": "Renamed to invocation. Done.",
+      "parentUuid": "18feb649_705ea574",
+      "range": {
+        "startLine": 80,
+        "startChar": 19,
+        "endLine": 80,
+        "endChar": 27
+      },
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3312996_7f13620c",
@@ -105,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "450e3373_f273e649",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-24T06:50:10Z",
+      "side": 1,
+      "message": "Yes (this is the same status as in MILO).\n\nIf you want to determine flakiness using only non-skipped results, use counts.total_non_skipped and counts.unexpected_non_skipped or counts.unexpected_non_skipped_or_passed.",
+      "parentUuid": "e3312996_7f13620c",
+      "range": {
+        "startLine": 92,
+        "startChar": 37,
+        "endLine": 92,
+        "endChar": 43
+      },
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fcd02dc_f97ca37f",
@@ -118,6 +184,24 @@
       "writtenOn": "2023-04-21T05:05:34Z",
       "side": 1,
       "message": "\"must be sanitized before rendering in the browser\"?",
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7676309_c9e59e54",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-24T06:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fcd02dc_f97ca37f",
       "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -169,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f291330_0086f5b2",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-24T06:50:10Z",
+      "side": 1,
+      "message": "BigQuery only charges you for the fields you query, even when these are nested inside structs.",
+      "parentUuid": "a1686db9_292e975a",
+      "range": {
+        "startLine": 140,
+        "startChar": 22,
+        "endLine": 140,
+        "endChar": 29
+      },
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6e04ddb_67c86cb5",
@@ -182,6 +290,24 @@
       "writtenOn": "2023-04-21T17:48:46Z",
       "side": 1,
       "message": "Another summarized column like `is_exonerated` would make it easier for filtering.",
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08fe2910_4d525224",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-24T06:50:10Z",
+      "side": 1,
+      "message": "You can use ARRAY_LENGTH(exonerations) \u003e 0 or status \u003d \u0027EXONERATED\u0027. This will have very low billable bytes cost. I will add a comment to do this.",
+      "parentUuid": "f6e04ddb_67c86cb5",
       "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -209,6 +335,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82398faa_4a7cebb6",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-24T06:50:10Z",
+      "side": 1,
+      "message": "It may be, but if it is, it is not exposed on the cvv Run protocol buffer.",
+      "parentUuid": "1e023470_983d45b8",
+      "range": {
+        "startLine": 223,
+        "startChar": 10,
+        "endLine": 223,
+        "endChar": 27
+      },
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d82c37b2_0bc7cc22",
@@ -222,6 +372,30 @@
       "writtenOn": "2023-04-21T19:30:57Z",
       "side": 1,
       "message": "enum? ditto for similar fields",
+      "range": {
+        "startLine": 237,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 10
+      },
+      "revId": "dbea5ac1fc881274331c6c563ec9f287b1543568",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af9703d7_d4669d58",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-24T06:50:10Z",
+      "side": 1,
+      "message": "Done where I can. Retained string in some places for reasons mentioned in the comments for those particular fields. (e.g. to drop \"PRESUBMIT_RUN_STATUS_\" prefix).",
+      "parentUuid": "d82c37b2_0bc7cc22",
       "range": {
         "startLine": 237,
         "startChar": 4,
