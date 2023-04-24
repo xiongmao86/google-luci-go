@@ -58,6 +58,30 @@
       },
       "revId": "a234ac757f726f8f038002d2ae57c844155dae98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd2e97e1_737d78c3",
+        "filename": "server/quota/quota.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-04-24T21:53:59Z",
+      "side": 1,
+      "message": "Good bot, Tricium 😊",
+      "parentUuid": "3f8b2760_f3e3b0b5",
+      "range": {
+        "startLine": 141,
+        "startChar": 0,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "a234ac757f726f8f038002d2ae57c844155dae98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
