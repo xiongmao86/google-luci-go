@@ -27,6 +27,8 @@ import (
 	"go.chromium.org/luci/server/auth/service/protocol"
 )
 
+const testProjectID = "test-realms-project"
+
 func testPermissionsDB(implicitRootBindings bool) *permissions.PermissionsDB {
 	db, _ := permissions.NewPermissionsDB(&configspb.PermissionsConfig{
 		Role: []*configspb.PermissionsConfig_Role{
@@ -92,6 +94,7 @@ func testPermissionsDB(implicitRootBindings bool) *permissions.PermissionsDB {
 	}, config.Meta{
 		Revision: "123",
 	})
+	db.ImplicitRootBindings = func(s string) []*realmsconf.Binding { return nil }
 	if implicitRootBindings {
 		db.ImplicitRootBindings = func(projectID string) []*realmsconf.Binding {
 			return []*realmsconf.Binding{
@@ -345,5 +348,74 @@ func TestRolesExpander(t *testing.T) {
 			"luci.dev.p5",
 			"luci.dev.p3",
 		})
+	})
+}
+
+func TestRealmsExpander(t *testing.T) {
+	t.Parallel()
+
+	binding := func(roleName string, principals []string, restrictions map[string][]string) *realmsconf.Binding {
+		conds := []*realmsconf.Condition{}
+		for attr, vals := range restrictions {
+			conds = append(conds, &realmsconf.Condition{
+				Op: &realmsconf.Condition_Restrict{
+					Restrict: &realmsconf.Condition_AttributeRestriction{
+						Attribute: attr,
+						Values:    vals,
+					},
+				},
+			})
+		}
+		return &realmsconf.Binding{
+			Role:       roleName,
+			Principals: principals,
+			Conditions: conds,
+		}
+	}
+	// Name: "role/dev.a",
+	// 			Permissions: []*protocol.Permission{
+	// 				{
+	// 					Name: "luci.dev.p1",
+	// 				},
+	// 				{
+	// 					Name: "luci.dev.p2",
+	// 				},
+	// 			},
+	// 		},
+	// 		{
+	// 			Name: "role/dev.b",
+	// 			Permissions: []*protocol.Permission{
+	// 				{
+	// 					Name: "luci.dev.p2",
+	// 				},
+	// 				{
+	// 					Name: "luci.dev.p3",
+	// 				},
+	// 			},
+	// 		},
+	// 		{
+	// 			Name: "role/dev.all",
+	// 			Includes: []string{
+	// 				"role/dev.a",
+	// 				"role/dev.b",
+	// 			},
+	// 		},
+
+	Convey("ExpandRealms works", t, func() {
+		permDB := testPermissionsDB(false)
+		out, err := ExpandRealms(permDB, "p", &realmsconf.RealmsCfg{
+			Realms: []*realmsconf.Realm{
+				{
+					Name: "r",
+					Bindings: []*realmsconf.Binding{
+						binding("role/dev.a", []string{"group:gr1", "group:gr3"}, nil),
+						binding("role/dev.b", []string{"group:gr2", "group:gr3"}, nil),
+						binding("role/dev.all", []string{"group:gr4"}, nil),
+					},
+				},
+			},
+		})
+		So(err, ShouldBeNil)
+		So(out, ShouldNotBeNil)
 	})
 }
