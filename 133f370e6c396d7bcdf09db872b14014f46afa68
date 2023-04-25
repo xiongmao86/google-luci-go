@@ -105,6 +105,23 @@
       "parentUuid": "4b02c1eb_854bdf03",
       "revId": "133f370e6c396d7bcdf09db872b14014f46afa68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e9c8f28_d3702da5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-04-25T01:36:58Z",
+      "side": 1,
+      "message": "I\u0027m happy to close this if we feel its a bad idea, but I would really like to include this ensure file feature in gclient to avoid doing cipd describe on repeat. Happy to meet to come up with a better solution.",
+      "revId": "133f370e6c396d7bcdf09db872b14014f46afa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
