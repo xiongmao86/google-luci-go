@@ -105,9 +105,27 @@ func (c *testResultChannel) setTestTags(tr *sinkpb.TestResult) {
 	if !ok || len(repo.GetDirs()) == 0 {
 		return
 	}
-	// fileName must start with "//" and it has been validated.
-	dir := path.Dir(strings.TrimPrefix(tr.TestMetadata.Location.FileName, "//"))
+
 	tagKeySet := stringset.New(0)
+
+	// if a test result has a matching file location by file name, use the metadata
+	// associated with it first. Fill in the rest using directory metadata.
+	filePath := strings.TrimPrefix(tr.TestMetadata.Location.FileName, "//")
+	if f, ok := repo.Files[file_path]; ok {
+		for _, ft := range f.Tags {
+			if !tagKeySet.Has(ft.Key) {
+				tr.Tags = append(tr.Tags, ft)
+			}
+		}
+
+		// Fill in keys from file definition so that they are not repeated.
+		for _, ft := range f.Tags {
+			tagKeySet.Add(ft.Key)
+		}
+	}
+
+	// fileName must start with "//" and it has been validated.
+	dir := path.Dir(file_path)
 
 	// Start from the directory of the file, then traverse to upper directories.
 	for {
