@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddc83776_f432541c",
+        "filename": "buildbucket/proto/builder_common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-25T17:42:49Z",
+      "side": 1,
+      "message": "discussed over chat. Going to populate from builder config.",
+      "parentUuid": "520c5547_68ab3ab6",
+      "range": {
+        "startLine": 31,
+        "startChar": 9,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "1126b2deb5fff25ab4aa66073d73883d826baf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97e30bc5_5fd4c630",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-04-19T22:00:32Z",
       "side": 1,
       "message": "remove the trailing spaces?",
+      "range": {
+        "startLine": 334,
+        "startChar": 22,
+        "endLine": 334,
+        "endChar": 23
+      },
+      "revId": "1126b2deb5fff25ab4aa66073d73883d826baf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc1bc7b_d4784b8e",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-25T17:42:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97e30bc5_5fd4c630",
       "range": {
         "startLine": 334,
         "startChar": 22,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b22d6956_64841fb2",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-25T17:42:49Z",
+      "side": 1,
+      "message": "Float because some metrics can be things like percentages or ratios. \n\nThis field is essentially display only. The `health_score` will come precomputed. Buildbucket simply needs to store this information in BuilderItem so that when milo calls getBuilder, it will return the health score and the metrics used to calculate the score (again, not by buildbucket, but by the builder that did calculate the health score).\n\nI added more to the comment to make it more clear. LMK if it is still confusing, I can change again.",
+      "parentUuid": "f57e9296_46912bfd",
+      "range": {
+        "startLine": 356,
+        "startChar": 14,
+        "endLine": 356,
+        "endChar": 19
+      },
+      "revId": "1126b2deb5fff25ab4aa66073d73883d826baf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1196edea_4b8a9647",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-04-19T22:00:32Z",
       "side": 1,
       "message": "same here",
+      "range": {
+        "startLine": 435,
+        "startChar": 4,
+        "endLine": 435,
+        "endChar": 5
+      },
+      "revId": "1126b2deb5fff25ab4aa66073d73883d826baf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "324ef616_dc35060b",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-25T17:42:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1196edea_4b8a9647",
       "range": {
         "startLine": 435,
         "startChar": 4,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3037c9f1_4f0032ac",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-25T17:42:49Z",
+      "side": 1,
+      "message": "I mean we already do it...\n\nhttps://chromium.googlesource.com/infra/infra/+/main/doc/users/recipes.md is public facing and contains go link. \n\nWe could find a work around for this by forcing the internal links to be populated when the internal builder that calculates the health score runs.",
+      "parentUuid": "cb85a0f8_44aba0bb",
+      "range": {
+        "startLine": 436,
+        "startChar": 53,
+        "endLine": 437,
+        "endChar": 13
+      },
+      "revId": "1126b2deb5fff25ab4aa66073d73883d826baf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4e67709_cc643b6d",
         "filename": "buildbucket/proto/project_config.proto",
         "patchSetId": 7
@@ -129,6 +249,30 @@
       "writtenOn": "2023-04-19T22:00:32Z",
       "side": 1,
       "message": "These are builder health specific fields, right? Maybe define a sub message including these fields?",
+      "range": {
+        "startLine": 430,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 38
+      },
+      "revId": "1126b2deb5fff25ab4aa66073d73883d826baf22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "047b59b0_996ba6ad",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-25T17:42:49Z",
+      "side": 1,
+      "message": "sgtm. Done.",
+      "parentUuid": "a4e67709_cc643b6d",
       "range": {
         "startLine": 430,
         "startChar": 0,
