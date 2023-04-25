@@ -229,6 +229,11 @@ message RunTaskRequest {
   string request_id = 16;
 }
 
+message RunTaskResponse {
+  // The TaskID for the backend task created by RunTask.
+  TaskID task_id = 1;
+}
+
 message FetchTasksRequest {
   // The number of TaskID will never be more than 1000.
   repeated TaskID task_ids = 1;
