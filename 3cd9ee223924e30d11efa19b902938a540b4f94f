@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7ef41b_71ce851f",
+        "filename": "buildbucket/proto/backend.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-25T18:49:22Z",
+      "side": 1,
+      "message": "I will create a separate CL that handles the task in the response (and updates datastore).",
+      "parentUuid": "800c8291_50353e9e",
+      "range": {
+        "startLine": 35,
+        "startChar": 38,
+        "endLine": 35,
+        "endChar": 61
+      },
+      "revId": "3cd9ee223924e30d11efa19b902938a540b4f94f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc7d7958_48b2919d",
