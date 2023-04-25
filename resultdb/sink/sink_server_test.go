@@ -324,6 +324,33 @@ func TestReportTestResults(t *testing.T) {
 			checkResults()
 		})
 
+		Convey("with ServerConfig.LocationTags file based", func() {
+			overriddenTags := pbutil.StringPairs(
+				"featureX", "featureY",
+				"monorail_component", "Monorail>File>Component",
+			)
+
+			cfg.LocationTags = &sinkpb.LocationTags{
+				Repos: map[string]*sinkpb.LocationTags_Repo{
+					"https://chromium.googlesource.com/chromium/src": {
+						Files: map[string]*sinkpb.LocationTags_File{
+							"artifact_dir/a_test.cc": {
+								Tags: overriddenTags,
+							},
+						},
+					},
+				},
+			}
+
+			expectedTR.Tags = append(expectedTR.Tags, pbutil.StringPairs(
+				"featureX", "featureY",
+				"monorail_component", "Monorail>File>Component",
+			)...)
+			pbutil.SortStringPairs(expectedTR.Tags)
+
+			checkResults()
+		})
+
 		Convey("ReportTestResults", func() {
 			sink, err := newSinkServer(ctx, cfg)
 			So(err, ShouldBeNil)
