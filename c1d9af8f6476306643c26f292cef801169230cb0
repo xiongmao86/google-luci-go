@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e1e892_0eae4d9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-25T17:50:30Z",
+      "side": 1,
+      "message": "lgtm w/ nits",
+      "revId": "c1d9af8f6476306643c26f292cef801169230cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c4a36b_22dd07b9",
+        "filename": "buildbucket/proto/common.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-25T17:50:30Z",
+      "side": 1,
+      "message": "Also remove this trailing space?",
+      "range": {
+        "startLine": 358,
+        "startChar": 40,
+        "endLine": 358,
+        "endChar": 41
+      },
+      "revId": "c1d9af8f6476306643c26f292cef801169230cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cc81de2_58a61f50",
+        "filename": "buildbucket/proto/project_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-25T17:50:30Z",
+      "side": 1,
+      "message": "Naming nit: maybe drop \"Metrics\"?",
+      "range": {
+        "startLine": 430,
+        "startChar": 10,
+        "endLine": 430,
+        "endChar": 35
+      },
+      "revId": "c1d9af8f6476306643c26f292cef801169230cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
