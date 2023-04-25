@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec562068_2842d983",
+        "filename": "resultdb/sink/test_result_channel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-04-25T22:17:30Z",
+      "side": 1,
+      "message": "Added a test into sink_server_test.go",
+      "parentUuid": "23028629_eb901bf1",
+      "revId": "368a39e9322d389ed2c124a2d592acbb00d7d2d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ce097ca_c669bff1",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-04-25T18:48:34Z",
       "side": 1,
       "message": "Could you move this comment before L113?",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 127,
+        "endChar": 60
+      },
+      "revId": "368a39e9322d389ed2c124a2d592acbb00d7d2d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e57c40_1651844c",
+        "filename": "resultdb/sink/test_result_channel.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-04-25T22:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ce097ca_c669bff1",
       "range": {
         "startLine": 127,
         "startChar": 1,
