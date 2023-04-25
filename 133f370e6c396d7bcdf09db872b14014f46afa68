@@ -122,6 +122,23 @@
       "message": "I\u0027m happy to close this if we feel its a bad idea, but I would really like to include this ensure file feature in gclient to avoid doing cipd describe on repeat. Happy to meet to come up with a better solution.",
       "revId": "133f370e6c396d7bcdf09db872b14014f46afa68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8be81a4_034aa0d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-04-25T23:16:37Z",
+      "side": 1,
+      "message": "After some consideration, having a warning logged is probably good enough. It is an advanced API after all. Shooting one\u0027s foot is expected.\n\nPlease bump https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cipd/client/cipd/client.go#131 to 2.6.12. This is eventually shows up in \"cipd version\" output an in User-Agent headers in requests. Useful during rollouts.",
+      "revId": "133f370e6c396d7bcdf09db872b14014f46afa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
