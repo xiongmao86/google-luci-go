@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f12a6dfd_b3d9bb3c",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-26T02:50:00Z",
+      "side": 1,
+      "message": "Added a few assertions",
+      "parentUuid": "90952c83_f45b8578",
+      "revId": "d6635268a68497470c745398ada3542d21b084c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e22a7c8_f1baa62c",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-04-24T00:43:54Z",
       "side": 1,
       "message": "Can we add a comment documenting that evictedSegments should be in commit position order (oldest segment first)?",
+      "revId": "d6635268a68497470c745398ada3542d21b084c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "463c357a_d9f0b0d6",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-26T02:50:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e22a7c8_f1baa62c",
       "revId": "d6635268a68497470c745398ada3542d21b084c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3102ab1_2817e41f",
+        "filename": "analysis/internal/changepoints/test_variant_branch.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-26T02:50:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1b1268c_a36eb3dc",
+      "revId": "d6635268a68497470c745398ada3542d21b084c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bd9015d_e713b442",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-04-24T00:43:54Z",
       "side": 1,
       "message": "optional: I would generally use ShouldResembleProto in this case. I believe it prints out diffs between the formatted protos already.",
+      "revId": "d6635268a68497470c745398ada3542d21b084c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "898f511c_72e22da3",
+        "filename": "analysis/internal/changepoints/test_variant_branch_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-26T02:50:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bd9015d_e713b442",
       "revId": "d6635268a68497470c745398ada3542d21b084c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
