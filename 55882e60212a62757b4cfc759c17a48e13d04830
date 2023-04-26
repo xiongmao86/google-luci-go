@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a37b2cee_ac0c8ceb",
+        "filename": "analysis/internal/ingestion/control/proto/control.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-26T06:17:58Z",
+      "side": 1,
+      "message": "Nits (unrelated to this CL, but because I needed to scan for field 12): Perhaps move this to line 73. I understand why \"bucket\" should be near to \"project\" and \"builder\", but \"changelists\" seems unrelated enough to be move to order?",
+      "revId": "55882e60212a62757b4cfc759c17a48e13d04830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d0ab64_c29c7fc1",
+        "filename": "analysis/internal/ingestion/join/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-26T06:17:58Z",
+      "side": 1,
+      "message": "Is it really the case? I understand that the \"sheriff_rotations\" value is used for sheriff-o-matic, it is to control which \"tree\" in SoM that we should display the build failure, for example, if sheriff_rotations \u003d \"chromium\", then it should appear in https://sheriff-o-matic.appspot.com/chromium.",
+      "range": {
+        "startLine": 331,
+        "startChar": 50,
+        "endLine": 331,
+        "endChar": 67
+      },
+      "revId": "55882e60212a62757b4cfc759c17a48e13d04830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
