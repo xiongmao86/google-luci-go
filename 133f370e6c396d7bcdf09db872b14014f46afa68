@@ -139,6 +139,24 @@
       "message": "After some consideration, having a warning logged is probably good enough. It is an advanced API after all. Shooting one\u0027s foot is expected.\n\nPlease bump https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/cipd/client/cipd/client.go#131 to 2.6.12. This is eventually shows up in \"cipd version\" output an in User-Agent headers in requests. Useful during rollouts.",
       "revId": "133f370e6c396d7bcdf09db872b14014f46afa68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9154cbae_141038a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559487
+      },
+      "writtenOn": "2023-04-26T00:37:08Z",
+      "side": 1,
+      "message": "Sorry to be a pain, did you mean bump it in this CL ? I guess I\u0027ll need another +1. Thanks",
+      "parentUuid": "c8be81a4_034aa0d3",
+      "revId": "133f370e6c396d7bcdf09db872b14014f46afa68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
