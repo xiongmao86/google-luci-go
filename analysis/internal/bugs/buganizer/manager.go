@@ -18,13 +18,14 @@ import (
 	"context"
 	"strconv"
 
+	"google.golang.org/protobuf/encoding/prototext"
+
 	"go.chromium.org/luci/analysis/internal/bugs"
 	configpb "go.chromium.org/luci/analysis/proto/config"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/third_party/google.golang.org/genproto/googleapis/devtools/issuetracker/v1"
-	"google.golang.org/protobuf/encoding/prototext"
 )
 
 // The maximum number of issues you can get from Buganizer
@@ -119,8 +120,20 @@ func NewBugManager(client Client,
 // Create creates an issue in Buganizer and returns the issue ID.
 func (bm *BugManager) Create(ctx context.Context, createRequest *bugs.CreateRequest) (string, error) {
 	componentID := bm.projectCfg.Buganizer.DefaultComponent.Id
-	if createRequest.BuganizerComponent > 0 {
-		componentID = createRequest.BuganizerComponent
+	wantedComponentID := createRequest.BuganizerComponent
+	if wantedComponentID != componentID && wantedComponentID > 0 {
+		if bm.Simulate {
+			logging.Debugf(ctx, "Would check Buganizer component permission: %s", textPBMultiline.Format(issueCommentReq))
+			return "", bugs.ErrCreateSimulated
+		} else {
+			// TODO: Check for permissions in component
+			isPermitted, err := checkComponentPermissions(wantedComponentID)
+			if err != nil {
+				logging.Errorf(ctx, "error when checking buganizer component permissions: %s", err)
+			} else if isPermitted {
+				componentID = createRequest.BuganizerComponent
+			}
+		}
 	}
 	createIssueRequest := bm.requestGenerator.PrepareNew(
 		createRequest.Impact,
@@ -142,11 +155,25 @@ func (bm *BugManager) Create(ctx context.Context, createRequest *bugs.CreateRequ
 	issueCommentReq := bm.requestGenerator.PrepareLinkComment(issueId)
 	if bm.Simulate {
 		logging.Debugf(ctx, "Would update Buganizer issue: %s", textPBMultiline.Format(issueCommentReq))
-		return "", bugs.ErrCreateSimulated
+	} else {
+		if _, err := bm.client.CreateIssueComment(ctx, issueCommentReq); err != nil {
+			return "", errors.Annotate(err, "create issue link comment").Err()
+		}
 	}
 
-	if _, err := bm.client.CreateIssueComment(ctx, issueCommentReq); err != nil {
-		return "", errors.Annotate(err, "create issue link comment").Err()
+	if wantedComponentID > 0 && wantedComponentID != componentID {
+		issueCommentReq := bm.requestGenerator.PrepareNoPermissionComment(issueId, wantedComponentID)
+		if bm.Simulate {
+			logging.Debugf(ctx, "Would update Buganizer issue: %s", textPBMultiline.Format(issueCommentReq))
+		} else {
+			if _, err := bm.client.CreateIssueComment(ctx, issueCommentReq); err != nil {
+				return "", errors.Annotate(err, "create issue link comment").Err()
+			}
+		}
+	}
+
+	if bm.Simulate {
+		return "", bugs.ErrCreateSimulated
 	}
 
 	bugs.BugsCreatedCounter.Add(ctx, 1, bm.project, "buganizer")
