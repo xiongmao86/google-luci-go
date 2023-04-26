@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19e37ea0_71d397ad",
+        "filename": "third_party/google.golang.org/genproto/googleapis/devtools/issuetracker/v1/issuetracker_service.pb.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-26T07:24:42Z",
+      "side": 1,
+      "message": "Delete these lines",
+      "revId": "9e63367b134d2270a5f0353181343af56a9b3f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0366b539_2f14c8b6",
+        "filename": "third_party/google.golang.org/google/devtools/issuetracker/v1/doc.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-26T07:24:42Z",
+      "side": 1,
+      "message": "remove the //import comment",
+      "revId": "9e63367b134d2270a5f0353181343af56a9b3f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715ea9ef_5a128cb0",
+        "filename": "third_party/google.golang.org/google/devtools/issuetracker/v1/gapic_metadata.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-26T07:24:42Z",
+      "side": 1,
+      "message": "revert these",
+      "revId": "9e63367b134d2270a5f0353181343af56a9b3f32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
