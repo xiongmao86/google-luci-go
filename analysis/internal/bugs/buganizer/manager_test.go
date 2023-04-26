@@ -141,6 +141,21 @@ func TestBugManager(t *testing.T) {
 				issue := fakeStore.Issues[1]
 				So(issue.Issue.IssueState.ComponentId, ShouldEqual, 7890)
 			})
+
+			Convey("With provided component id without permission", func() {
+				createRequest.BuganizerComponent = 7890
+				// TODO: Mock permission call to fail.
+				bugID, err := bm.Create(ctx, createRequest)
+				So(err, ShouldBeNil)
+				So(bugID, ShouldEqual, "1")
+				So(len(fakeStore.Issues), ShouldEqual, 1)
+				issue := fakeStore.Issues[1]
+				// Should have fallback component ID because no permission to wanted component.
+				So(issue.Issue.IssueState.ComponentId, ShouldEqual, buganizerCfg.DefaultComponent.Id)
+				// No permission to component should appear in comments.
+				So(len(issue.Comments), ShouldEqual, 2)
+				So(issue.Comments[1].Comment, ShouldContainSubstring, "7890")
+			})
 		})
 
 		Convey("Update", func() {
