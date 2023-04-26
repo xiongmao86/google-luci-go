@@ -51,6 +51,24 @@
       "parentUuid": "82d7b5e0_73bcb5a7",
       "revId": "ecfe9410a757ab090fc9170523892d41204236ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac5beff_3ed169f3",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-26T18:19:07Z",
+      "side": 1,
+      "message": "does `UNSET\u003d0` imply that if there is no value set for a field of Trinary type, then USET will be set? \n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/common.proto;l\u003d227?q\u003dTrinary\u0026ss\u003dchromium%2Finfra%2Finfra:go%2Fsrc%2Fgo.chromium.org%2Fluci%2Fbuildbucket%2Fproto%2F",
+      "parentUuid": "4d92a312_6e6417ab",
+      "revId": "ecfe9410a757ab090fc9170523892d41204236ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
