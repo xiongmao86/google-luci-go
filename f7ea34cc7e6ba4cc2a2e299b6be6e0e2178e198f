@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "f7ea34cc7e6ba4cc2a2e299b6be6e0e2178e198f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14edcc68_70175093",
+        "filename": "buildbucket/proto/build.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-04-26T17:22:22Z",
+      "side": 1,
+      "message": "are these all things that should happen/be allowed if retriable is set a NO?\n\nnit: Maybe some indentation would help distinguish that if so.",
+      "range": {
+        "startLine": 368,
+        "startChar": 5,
+        "endLine": 370,
+        "endChar": 65
+      },
+      "revId": "f7ea34cc7e6ba4cc2a2e299b6be6e0e2178e198f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
