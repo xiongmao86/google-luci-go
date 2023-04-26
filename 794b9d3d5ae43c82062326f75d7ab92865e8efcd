@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0ff7acf_f411626b",
+        "filename": "analysis/internal/clustering/proto/failure.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-26T06:06:30Z",
+      "side": 1,
+      "message": "This reference was broken by an earlier CL.",
+      "revId": "794b9d3d5ae43c82062326f75d7ab92865e8efcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc7826f2_167f5b56",
+        "filename": "analysis/internal/ingestion/control/proto/control.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-26T06:06:30Z",
+      "side": 1,
+      "message": "This reference was broken by an earlier CL.",
+      "revId": "794b9d3d5ae43c82062326f75d7ab92865e8efcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
