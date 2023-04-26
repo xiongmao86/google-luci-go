@@ -81,6 +81,30 @@
       },
       "revId": "55882e60212a62757b4cfc759c17a48e13d04830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5752bfe_c8a09d3e",
+        "filename": "analysis/internal/ingestion/join/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-26T06:55:31Z",
+      "side": 1,
+      "message": "Chatted offline. LGTM",
+      "parentUuid": "d1b6e5c5_ec0de59e",
+      "range": {
+        "startLine": 331,
+        "startChar": 50,
+        "endLine": 331,
+        "endChar": 67
+      },
+      "revId": "55882e60212a62757b4cfc759c17a48e13d04830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
