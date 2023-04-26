@@ -39,6 +39,30 @@
       },
       "revId": "55882e60212a62757b4cfc759c17a48e13d04830",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b6e5c5_ec0de59e",
+        "filename": "analysis/internal/ingestion/join/build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-26T06:22:56Z",
+      "side": 1,
+      "message": "See links sent in 1:1 chat (don\u0027t want to paste google doc link here on this public forum).",
+      "parentUuid": "40d0ab64_c29c7fc1",
+      "range": {
+        "startLine": 331,
+        "startChar": 50,
+        "endLine": 331,
+        "endChar": 67
+      },
+      "revId": "55882e60212a62757b4cfc759c17a48e13d04830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
