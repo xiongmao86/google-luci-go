@@ -261,7 +261,7 @@ func (rg *RequestGenerator) MakeUpdate(
 	}
 
 	var commentary []bugs.Commentary
-	mur := makeUpdateResult{}
+	result := makeUpdateResult{}
 	issueVerified := options.issue.IssueState.Status == issuetracker.Issue_VERIFIED
 	if !rg.isCompatibleWithVerified(options.impact, issueVerified) {
 		// Verify or reopen the issue.
@@ -276,7 +276,7 @@ func (rg *RequestGenerator) MakeUpdate(
 	if options.IsManagingBugPriority &&
 		!issueVerified &&
 		!rg.isCompatibleWithPriority(options.impact, options.issue.IssueState.Priority) {
-		hasManuallySetPriority, err := rg.hasManuallySetPriority(ctx, options.issue, options)
+		hasManuallySetPriority, err := rg.hasManuallySetPriority(ctx, options)
 		if err != nil {
 			return makeUpdateResult{}, errors.Annotate(err, "create issue update request").Err()
 		}
@@ -285,7 +285,7 @@ func (rg *RequestGenerator) MakeUpdate(
 				Body: "The bug priority has been manually set. To re-enable automatic priority updates by LUCI Analysis, enable the update priority flag on the rule.",
 			}
 			commentary = append(commentary, comment)
-			mur.disablePriorityUpdates = true
+			result.disablePriorityUpdates = true
 		} else {
 			// We were the last to update the bug priority.
 			// Apply the priority update.
@@ -303,17 +303,16 @@ func (rg *RequestGenerator) MakeUpdate(
 		IssueId: options.issue.IssueId,
 		Comment: bugs.MergeCommentary(commentary...),
 	}
-	mur.request = request
-	return mur, nil
+	result.request = request
+	return result, nil
 }
 
 // hasManuallySetPriority checks whether this issue's priority was last modified by
 // a user.
 func (rg *RequestGenerator) hasManuallySetPriority(ctx context.Context,
-	issue *issuetracker.Issue,
-	managingBugPriorityDetails MakeUpdateOptions) (bool, error) {
+	options MakeUpdateOptions) (bool, error) {
 	request := &issuetracker.ListIssueUpdatesRequest{
-		IssueId: issue.IssueId,
+		IssueId: options.issue.IssueId,
 	}
 
 	it := rg.client.ListIssueUpdates(ctx, request)
@@ -348,7 +347,7 @@ func (rg *RequestGenerator) hasManuallySetPriority(ctx context.Context,
 	// We compare the last time the user modified the priority was after
 	// the last time the rule's priority management property was enabled.
 	if foundUpdate &&
-		priorityUpdateTime.After(managingBugPriorityDetails.IsManagingBugPriorityLastUpdated) {
+		priorityUpdateTime.After(options.IsManagingBugPriorityLastUpdated) {
 		return true, nil
 	}
 	return false, nil
