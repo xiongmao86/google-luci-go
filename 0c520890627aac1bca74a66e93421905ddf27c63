@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "510102ba_696ea8f8",
+        "filename": "resultdb/sink/sink_server_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-04-26T01:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efe2fce3_2e2effe8",
+      "revId": "0c520890627aac1bca74a66e93421905ddf27c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6ee2196_265eca76",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-04-25T22:52:36Z",
       "side": 1,
       "message": "Non-overridden tags from the dir should still be populated?",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 8
+      },
+      "revId": "0c520890627aac1bca74a66e93421905ddf27c63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bcc702c_d43dc63e",
+        "filename": "resultdb/sink/test_result_channel.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1368332
+      },
+      "writtenOn": "2023-04-26T01:30:43Z",
+      "side": 1,
+      "message": "Oops. This was an error.",
+      "parentUuid": "f6ee2196_265eca76",
       "range": {
         "startLine": 127,
         "startChar": 2,
