@@ -16,6 +16,24 @@
       "message": "Can we use `loader`s as well in this update? or perhaps in a follow up CL where it makes sense?\nhttps://reactrouter.com/en/main/route/loader",
       "revId": "d6e20ecfebe7cff0e44c2c606b52cce057b70fd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae74d75_965dd823",
+        "filename": "milo/ui/src/App.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-04-27T22:47:57Z",
+      "side": 1,
+      "message": "Let\u0027s do it in a separate CL.",
+      "parentUuid": "3c18e3b3_8d4bf015",
+      "revId": "d6e20ecfebe7cff0e44c2c606b52cce057b70fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
