@@ -466,6 +466,51 @@ func (m *ConfigGroup) validate(all bool) error {
 
 	}
 
+	for idx, item := range m.GetExperiments() {
+		_, _ = idx, item
+
+		if item == nil {
+			err := ConfigGroupValidationError{
+				field:  fmt.Sprintf("Experiments[%v]", idx),
+				reason: "value is required",
+			}
+			if !all {
+				return err
+			}
+			errors = append(errors, err)
+		}
+
+		if all {
+			switch v := interface{}(item).(type) {
+			case interface{ ValidateAll() error }:
+				if err := v.ValidateAll(); err != nil {
+					errors = append(errors, ConfigGroupValidationError{
+						field:  fmt.Sprintf("Experiments[%v]", idx),
+						reason: "embedded message failed validation",
+						cause:  err,
+					})
+				}
+			case interface{ Validate() error }:
+				if err := v.Validate(); err != nil {
+					errors = append(errors, ConfigGroupValidationError{
+						field:  fmt.Sprintf("Experiments[%v]", idx),
+						reason: "embedded message failed validation",
+						cause:  err,
+					})
+				}
+			}
+		} else if v, ok := interface{}(item).(interface{ Validate() error }); ok {
+			if err := v.Validate(); err != nil {
+				return ConfigGroupValidationError{
+					field:  fmt.Sprintf("Experiments[%v]", idx),
+					reason: "embedded message failed validation",
+					cause:  err,
+				}
+			}
+		}
+
+	}
+
 	if len(errors) > 0 {
 		return ConfigGroupMultiError(errors)
 	}
@@ -1734,6 +1779,148 @@ var _ interface {
 	ErrorName() string
 } = ConfigGroup_PostActionValidationError{}
 
+// Validate checks the field values on ConfigGroup_Experiment with the rules
+// defined in the proto definition for this message. If any rules are
+// violated, the first error encountered is returned, or nil if there are no violations.
+func (m *ConfigGroup_Experiment) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on ConfigGroup_Experiment with the rules
+// defined in the proto definition for this message. If any rules are
+// violated, the result is a list of violation errors wrapped in
+// ConfigGroup_ExperimentMultiError, or nil if none found.
+func (m *ConfigGroup_Experiment) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *ConfigGroup_Experiment) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	if utf8.RuneCountInString(m.GetName()) < 1 {
+		err := ConfigGroup_ExperimentValidationError{
+			field:  "Name",
+			reason: "value length must be at least 1 runes",
+		}
+		if !all {
+			return err
+		}
+		errors = append(errors, err)
+	}
+
+	if all {
+		switch v := interface{}(m.GetCondition()).(type) {
+		case interface{ ValidateAll() error }:
+			if err := v.ValidateAll(); err != nil {
+				errors = append(errors, ConfigGroup_ExperimentValidationError{
+					field:  "Condition",
+					reason: "embedded message failed validation",
+					cause:  err,
+				})
+			}
+		case interface{ Validate() error }:
+			if err := v.Validate(); err != nil {
+				errors = append(errors, ConfigGroup_ExperimentValidationError{
+					field:  "Condition",
+					reason: "embedded message failed validation",
+					cause:  err,
+				})
+			}
+		}
+	} else if v, ok := interface{}(m.GetCondition()).(interface{ Validate() error }); ok {
+		if err := v.Validate(); err != nil {
+			return ConfigGroup_ExperimentValidationError{
+				field:  "Condition",
+				reason: "embedded message failed validation",
+				cause:  err,
+			}
+		}
+	}
+
+	if len(errors) > 0 {
+		return ConfigGroup_ExperimentMultiError(errors)
+	}
+
+	return nil
+}
+
+// ConfigGroup_ExperimentMultiError is an error wrapping multiple validation
+// errors returned by ConfigGroup_Experiment.ValidateAll() if the designated
+// constraints aren't met.
+type ConfigGroup_ExperimentMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m ConfigGroup_ExperimentMultiError) Error() string {
+	var msgs []string
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m ConfigGroup_ExperimentMultiError) AllErrors() []error { return m }
+
+// ConfigGroup_ExperimentValidationError is the validation error returned by
+// ConfigGroup_Experiment.Validate if the designated constraints aren't met.
+type ConfigGroup_ExperimentValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e ConfigGroup_ExperimentValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e ConfigGroup_ExperimentValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e ConfigGroup_ExperimentValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e ConfigGroup_ExperimentValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e ConfigGroup_ExperimentValidationError) ErrorName() string {
+	return "ConfigGroup_ExperimentValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e ConfigGroup_ExperimentValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sConfigGroup_Experiment.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = ConfigGroup_ExperimentValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = ConfigGroup_ExperimentValidationError{}
+
 // Validate checks the field values on ConfigGroup_Gerrit_Project with the
 // rules defined in the proto definition for this message. If any rules are
 // violated, the first error encountered is returned, or nil if there are no violations.
@@ -2252,6 +2439,111 @@ var _ interface {
 	Cause() error
 	ErrorName() string
 } = ConfigGroup_PostAction_VoteGerritLabels_VoteValidationError{}
+
+// Validate checks the field values on ConfigGroup_Experiment_Condition with
+// the rules defined in the proto definition for this message. If any rules
+// are violated, the first error encountered is returned, or nil if there are
+// no violations.
+func (m *ConfigGroup_Experiment_Condition) Validate() error {
+	return m.validate(false)
+}
+
+// ValidateAll checks the field values on ConfigGroup_Experiment_Condition with
+// the rules defined in the proto definition for this message. If any rules
+// are violated, the result is a list of violation errors wrapped in
+// ConfigGroup_Experiment_ConditionMultiError, or nil if none found.
+func (m *ConfigGroup_Experiment_Condition) ValidateAll() error {
+	return m.validate(true)
+}
+
+func (m *ConfigGroup_Experiment_Condition) validate(all bool) error {
+	if m == nil {
+		return nil
+	}
+
+	var errors []error
+
+	if len(errors) > 0 {
+		return ConfigGroup_Experiment_ConditionMultiError(errors)
+	}
+
+	return nil
+}
+
+// ConfigGroup_Experiment_ConditionMultiError is an error wrapping multiple
+// validation errors returned by
+// ConfigGroup_Experiment_Condition.ValidateAll() if the designated
+// constraints aren't met.
+type ConfigGroup_Experiment_ConditionMultiError []error
+
+// Error returns a concatenation of all the error messages it wraps.
+func (m ConfigGroup_Experiment_ConditionMultiError) Error() string {
+	var msgs []string
+	for _, err := range m {
+		msgs = append(msgs, err.Error())
+	}
+	return strings.Join(msgs, "; ")
+}
+
+// AllErrors returns a list of validation violation errors.
+func (m ConfigGroup_Experiment_ConditionMultiError) AllErrors() []error { return m }
+
+// ConfigGroup_Experiment_ConditionValidationError is the validation error
+// returned by ConfigGroup_Experiment_Condition.Validate if the designated
+// constraints aren't met.
+type ConfigGroup_Experiment_ConditionValidationError struct {
+	field  string
+	reason string
+	cause  error
+	key    bool
+}
+
+// Field function returns field value.
+func (e ConfigGroup_Experiment_ConditionValidationError) Field() string { return e.field }
+
+// Reason function returns reason value.
+func (e ConfigGroup_Experiment_ConditionValidationError) Reason() string { return e.reason }
+
+// Cause function returns cause value.
+func (e ConfigGroup_Experiment_ConditionValidationError) Cause() error { return e.cause }
+
+// Key function returns key value.
+func (e ConfigGroup_Experiment_ConditionValidationError) Key() bool { return e.key }
+
+// ErrorName returns error name.
+func (e ConfigGroup_Experiment_ConditionValidationError) ErrorName() string {
+	return "ConfigGroup_Experiment_ConditionValidationError"
+}
+
+// Error satisfies the builtin error interface
+func (e ConfigGroup_Experiment_ConditionValidationError) Error() string {
+	cause := ""
+	if e.cause != nil {
+		cause = fmt.Sprintf(" | caused by: %v", e.cause)
+	}
+
+	key := ""
+	if e.key {
+		key = "key for "
+	}
+
+	return fmt.Sprintf(
+		"invalid %sConfigGroup_Experiment_Condition.%s: %s%s",
+		key,
+		e.field,
+		e.reason,
+		cause)
+}
+
+var _ error = ConfigGroup_Experiment_ConditionValidationError{}
+
+var _ interface {
+	Field() string
+	Reason() string
+	Key() bool
+	Cause() error
+	ErrorName() string
+} = ConfigGroup_Experiment_ConditionValidationError{}
 
 // Validate checks the field values on Verifiers_GerritCQAbility with the rules
 // defined in the proto definition for this message. If any rules are
