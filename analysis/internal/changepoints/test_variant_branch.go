@@ -16,6 +16,7 @@ package changepoints
 
 import (
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/types"
 	changepointspb "go.chromium.org/luci/analysis/internal/changepoints/proto"
 	pb "go.chromium.org/luci/analysis/proto/v1"
 )
@@ -45,7 +46,7 @@ type TestVariantBranch struct {
 
 // InsertToInputBuffer inserts data of a new test variant into the input
 // buffer.
-func (tvb *TestVariantBranch) InsertToInputBuffer(pv inputbuffer.PositionVerdict) {
+func (tvb *TestVariantBranch) InsertToInputBuffer(pv types.PositionVerdict) {
 	tvb.InputBuffer.InsertVerdict(pv)
 }
 
@@ -69,7 +70,7 @@ func (tvb *TestVariantBranch) InsertFinalizedSegment(segment *changepointspb.Seg
 // UpdateOutputBuffer updates the output buffer with the evicted segments from
 // the input buffer.
 // evictedSegments contain all finalized segments, except for the last segment,
-// which may be a finalizing or finalized segment.
+// which is a finalizing segment.
 // evictedSegments is sorted in ascending order of commit position (oldest
 // segment first).
 func (tvb *TestVariantBranch) UpdateOutputBuffer(evictedSegments []*changepointspb.Segment) {
@@ -115,8 +116,8 @@ func verifyEvictedSegments(evictedSegments []*changepointspb.Segment) {
 				panic("evictedSegments should contains all finalized segments, except the last one")
 			}
 		} else {
-			if seg.State != changepointspb.SegmentState_FINALIZED && seg.State != changepointspb.SegmentState_FINALIZING {
-				panic("last segment of evicted segments should be finalizing or finalized")
+			if seg.State != changepointspb.SegmentState_FINALIZING {
+				panic("last segment of evicted segments should be finalizing")
 			}
 		}
 	}

@@ -17,6 +17,8 @@ package inputbuffer
 import (
 	"time"
 
+	"go.chromium.org/luci/analysis/internal/changepoints/bayesian"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/types"
 	changepointspb "go.chromium.org/luci/analysis/internal/changepoints/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
@@ -82,9 +84,8 @@ type SegmentedInputBuffer struct {
 
 // Segmentize generates segments based on the input buffer and
 // the changepoints detected.
-// history contains the input buffer verdicts (merged of hot and cold buffer).
-// It is sorted by commit position (oldest first), then by result time (oldest
-// first).
+// Input buffer verdicts are sorted by commit position (oldest first), then
+// by result time (oldest first).
 // changepointIndices is the indices of the changepoints for history. It is
 // sorted in ascending order (smallest index first).
 func (ib *Buffer) Segmentize(changepointIndices []int) *SegmentedInputBuffer {
@@ -117,8 +118,7 @@ func (ib *Buffer) Segmentize(changepointIndices []int) *SegmentedInputBuffer {
 
 // inputBufferSegment returns a Segment from startIndex (inclusively) to
 // endIndex (inclusively).
-func inputBufferSegment(startIndex, endIndex int, history []PositionVerdict) *Segment {
-	// TODO (nqmtuan): Set confidence interval.
+func inputBufferSegment(startIndex, endIndex int, history []types.PositionVerdict) *Segment {
 	return &Segment{
 		StartIndex:    startIndex,
 		EndIndex:      endIndex,
@@ -131,14 +131,39 @@ func inputBufferSegment(startIndex, endIndex int, history []PositionVerdict) *Se
 	}
 }
 
+// RunConfidenceAnalysis runs confidence analysis for the segments in sib.
+// It updates the StartPositionLowerBound99Th and StartPositionUpperBound99Th
+// of segments in sib.
+// The segments in sib are disjoined and sorted By StartIndex ascendingly.
+// This function should be run after segmentation, and before eviction.
+func (sib *SegmentedInputBuffer) RunConfidenceAnalysis(predictor bayesian.ChangepointPredictor) {
+	buf := sib.InputBuffer.MergeBuffer()
+	for i := 1; i < len(sib.Segments); i++ {
+		prevSeg := sib.Segments[i-1]
+		thisSeg := sib.Segments[i]
+		history := buf[prevSeg.StartIndex : thisSeg.EndIndex+1]
+		minIndex, maxIndex := predictor.ChangepointPositionConfidenceInterval(history, bayesian.ConfidenceIntervalTail)
+		minCP := history[minIndex].CommitPosition
+		maxCP := history[maxIndex].CommitPosition
+		thisSeg.StartPositionLowerBound99Th = int64(minCP)
+		thisSeg.StartPositionUpperBound99Th = int64(maxCP)
+	}
+}
+
 // EvictSegments evicts segments from the segmented input buffer.
 // The sib.Segments are sorted from the oldest commit position to the newest.
 // A segment will be evicted if:
 //  1. It is a finalized segment. In such case, it will be fully evicted.
 //  2. It is a finalizing segment. In such case, it will be partially evicted.
 //
-// Returns the list of evicted segments. All segments will be finalized, except
-// for the last segment, which may be finalizing or finalized.
+// Returns the list of evicted segments.
+// Note that if the last segment evicted is a finalized segment, this function
+// will add an extra finalizing segment to the end of evicted segments. This is
+// to keep track of the confidence interval of the first segment in the input
+// buffer after eviction, because after a finalized segment is evicted, we
+// cannot recalculte the confidence interval of the first segment from the
+// input buffer alone. As a result, the result of this function will contain
+// all finalized segments, except for the last segment, which is finalizing.
 // The remaining segments will be in sib.Segments.
 func (sib *SegmentedInputBuffer) EvictSegments() []*changepointspb.Segment {
 	evictedSegments := []*changepointspb.Segment{}
@@ -186,6 +211,22 @@ func (sib *SegmentedInputBuffer) EvictSegments() []*changepointspb.Segment {
 	}
 
 	sib.Segments = remainingSegments
+
+	// If the last segment is finalized, we also add a finalizing segment
+	// to the end of the evicted segments.
+	l := len(evictedSegments)
+	if l > 0 && evictedSegments[l-1].State == changepointspb.SegmentState_FINALIZED {
+		firstRemainingSeg := remainingSegments[0]
+		evictedSegments = append(evictedSegments, &changepointspb.Segment{
+			State:                        changepointspb.SegmentState_FINALIZING,
+			HasStartChangepoint:          true,
+			StartPosition:                firstRemainingSeg.StartPosition,
+			StartHour:                    firstRemainingSeg.StartHour,
+			StartPositionLowerBound_99Th: firstRemainingSeg.StartPositionLowerBound99Th,
+			StartPositionUpperBound_99Th: firstRemainingSeg.StartPositionUpperBound99Th,
+			FinalizedCounts:              &changepointspb.Counts{},
+		})
+	}
 	return evictedSegments
 }
 
@@ -275,7 +316,7 @@ func (ib *Buffer) evictFinalizingSegment(endPos int, seg *Segment) (evicted *cha
 
 // segmentCount counts the statistics of segment from startIndex to endIndex in
 // the input buffer history.
-func segmentCounts(startIndex int, endIndex int, history []PositionVerdict) *changepointspb.Counts {
+func segmentCounts(startIndex int, endIndex int, history []types.PositionVerdict) *changepointspb.Counts {
 	counts := &changepointspb.Counts{}
 	for i := startIndex; i <= endIndex; i++ {
 		counts.TotalVerdicts++
@@ -325,7 +366,7 @@ func segmentCounts(startIndex int, endIndex int, history []PositionVerdict) *cha
 
 // mostRecentUnexpectedResultHour return the hours for the most recent
 // verdict that contains unexpected result.
-func mostRecentUnexpectedResultHour(startIndex int, endIndex int, history []PositionVerdict) *timestamppb.Timestamp {
+func mostRecentUnexpectedResultHour(startIndex int, endIndex int, history []types.PositionVerdict) *timestamppb.Timestamp {
 	latest := time.Unix(0, 0)
 	found := false
 	// history is sorted by commit position, not hour, so we need to do a loop.

@@ -20,6 +20,9 @@ import (
 
 	"github.com/google/go-cmp/cmp"
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/analysis/internal/changepoints/bayesian"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/testutil"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/types"
 	changepointspb "go.chromium.org/luci/analysis/internal/changepoints/proto"
 	"google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/types/known/timestamppb"
@@ -149,6 +152,55 @@ func TestSegmentizeInputBuffer(t *testing.T) {
 			}, cmp.Comparer(proto.Equal))
 			So(diff, ShouldEqual, "")
 		})
+	})
+}
+
+func TestRunConfidenceAnalysis(t *testing.T) {
+	Convey("Run confidence analysis", t, func() {
+		a := bayesian.ChangepointPredictor{
+			HasUnexpectedPrior: bayesian.BetaDistribution{
+				Alpha: 0.3,
+				Beta:  0.5,
+			},
+			UnexpectedAfterRetryPrior: bayesian.BetaDistribution{
+				Alpha: 0.5,
+				Beta:  0.5,
+			},
+		}
+		var (
+			positions     = []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21}
+			total         = []int{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+			hasUnexpected = []int{0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0}
+		)
+		vs := testutil.Verdicts(positions, total, hasUnexpected)
+		ib := &Buffer{
+			ColdBuffer: types.History{
+				Verdicts: vs,
+			},
+		}
+		segs := []*Segment{
+			{
+				StartIndex: 0,
+				EndIndex:   6,
+			},
+			{
+				StartIndex: 7,
+				EndIndex:   13,
+			},
+			{
+				StartIndex: 14,
+				EndIndex:   20,
+			},
+		}
+		sib := &SegmentedInputBuffer{
+			InputBuffer: ib,
+			Segments:    segs,
+		}
+		sib.RunConfidenceAnalysis(a)
+		So(segs[1].StartPositionLowerBound99Th, ShouldEqual, 5)
+		So(segs[1].StartPositionUpperBound99Th, ShouldEqual, 10)
+		So(segs[2].StartPositionLowerBound99Th, ShouldEqual, 12)
+		So(segs[2].StartPositionUpperBound99Th, ShouldEqual, 17)
 	})
 }
 
@@ -435,26 +487,26 @@ func genSimpleInputBuffer(hotCap int, coldCap int, verdictCount int, startPos in
 }
 
 func genInputBuffer(hotCap int, coldCap int, positions, total, hasUnexpected []int) *Buffer {
-	history := Verdicts(positions, total, hasUnexpected)
+	history := testutil.Verdicts(positions, total, hasUnexpected)
 
 	return &Buffer{
 		HotBufferCapacity:  hotCap,
 		ColdBufferCapacity: coldCap,
-		HotBuffer:          History{},
-		ColdBuffer: History{
+		HotBuffer:          types.History{},
+		ColdBuffer: types.History{
 			Verdicts: history,
 		},
 	}
 }
 
 func genInputbufferWithRetries(hotCap int, coldCap int, positions, total, hasUnexpected, retried, unexpectedAfterRetry []int) *Buffer {
-	history := VerdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAfterRetry)
+	history := testutil.VerdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAfterRetry)
 
 	return &Buffer{
 		HotBufferCapacity:  hotCap,
 		ColdBufferCapacity: coldCap,
-		HotBuffer:          History{},
-		ColdBuffer: History{
+		HotBuffer:          types.History{},
+		ColdBuffer: types.History{
 			Verdicts: history,
 		},
 	}

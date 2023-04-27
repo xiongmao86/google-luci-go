@@ -21,6 +21,7 @@ import (
 	"fmt"
 	"time"
 
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/types"
 	"go.chromium.org/luci/analysis/internal/span"
 	"go.chromium.org/luci/common/errors"
 )
@@ -38,48 +39,13 @@ type Buffer struct {
 	// Capacity of the hot buffer. If it is full, the content will be written
 	// into the cold buffer.
 	HotBufferCapacity int
-	HotBuffer         History
+	HotBuffer         types.History
 	// Capacity of the cold buffer.
 	ColdBufferCapacity int
-	ColdBuffer         History
+	ColdBuffer         types.History
 	// IsColdBufferDirty will be set to 1 if the cold buffer is dirty.
 	// This means we need to write the cold buffer to Spanner.
 	IsColdBufferDirty bool
-}
-
-type History struct {
-	// Verdicts, sorted by commit position (oldest first), and
-	// then result time (oldest first).
-	Verdicts []PositionVerdict
-}
-
-type PositionVerdict struct {
-	// The commit position for the verdict.
-	CommitPosition int
-	// Denotes whether this verdict is a simple expected verdict or not.
-	// A simple expected verdict has only one test result, which is expected.
-	IsSimpleExpected bool
-	// The time that this verdict is produced.
-	// When stored, it is truncated to the nearest hour.
-	Hour time.Time
-	// The details of the verdict.
-	Details VerdictDetails
-}
-
-type VerdictDetails struct {
-	// Whether a verdict is exonerated or not.
-	IsExonerated bool
-	// Details of the runs in the verdict.
-	Runs []Run
-}
-
-type Run struct {
-	// Number of non-skipped expected results in the run.
-	ExpectedResultCount int
-	// Number of non-skipped unexpected results in the run.
-	UnexpectedResultCount int
-	// Whether this run is a duplicate run.
-	IsDuplicate bool
 }
 
 // InsertVerdict inserts a new verdict into the input buffer.
@@ -87,7 +53,7 @@ type Run struct {
 // as the result of the insert, then a compaction will occur.
 // If a compaction occurs, the IsColdBufferDirty flag will be set to true,
 // implying that the cold buffer content needs to be written to Spanner.
-func (ib *Buffer) InsertVerdict(v PositionVerdict) {
+func (ib *Buffer) InsertVerdict(v types.PositionVerdict) {
 	// Find the position to insert the verdict.
 	// As the new verdict is likely to have the latest commit position, we
 	// will iterate backwards from the end of the slice.
@@ -99,7 +65,7 @@ func (ib *Buffer) InsertVerdict(v PositionVerdict) {
 		}
 	}
 
-	verdicts = append(verdicts[:pos+1], append([]PositionVerdict{v}, verdicts[pos+1:]...)...)
+	verdicts = append(verdicts[:pos+1], append([]types.PositionVerdict{v}, verdicts[pos+1:]...)...)
 	ib.HotBuffer.Verdicts = verdicts
 
 	if len(verdicts) == ib.HotBufferCapacity {
@@ -114,7 +80,7 @@ func (ib *Buffer) InsertVerdict(v PositionVerdict) {
 // This needs to be handled separately.
 func (ib *Buffer) Compact() {
 	merged := ib.MergeBuffer()
-	ib.HotBuffer.Verdicts = []PositionVerdict{}
+	ib.HotBuffer.Verdicts = []types.PositionVerdict{}
 	ib.ColdBuffer.Verdicts = merged
 }
 
@@ -122,12 +88,12 @@ func (ib *Buffer) Compact() {
 // returns a merged slice.
 // The returned slice will be sorted by commit position (oldest first), and
 // then by result time (oldest first).
-func (ib *Buffer) MergeBuffer() []PositionVerdict {
+func (ib *Buffer) MergeBuffer() []types.PositionVerdict {
 	// Because the hot buffer and cold buffer are both sorted, we can simply use
 	// a single merge to merge the 2 buffers.
 	hVerdicts := ib.HotBuffer.Verdicts
 	cVerdicts := ib.ColdBuffer.Verdicts
-	merged := make([]PositionVerdict, len(hVerdicts)+len(cVerdicts))
+	merged := make([]types.PositionVerdict, len(hVerdicts)+len(cVerdicts))
 
 	hPos := 0
 	cPos := 0
@@ -180,7 +146,7 @@ func (ib *Buffer) Size() int {
 
 // EncodeHistory uses varint encoding to encode history into a byte array.
 // See go/luci-test-variant-analysis-design for details.
-func EncodeHistory(history History) []byte {
+func EncodeHistory(history types.History) []byte {
 	// At most the history will have 2000 verdicts (cold buffer).
 	// Most verdicts will be simple expected verdict, so 15,000 is probably fine
 	// for most cases.
@@ -222,8 +188,8 @@ func EncodeHistory(history History) []byte {
 }
 
 // DecodeHistory decodes the buf and returns the history.
-func DecodeHistory(buf []byte) (History, error) {
-	history := History{}
+func DecodeHistory(buf []byte) (types.History, error) {
+	history := types.History{}
 	decodedBuf := make([]byte, 10000)
 	decodedBuf, err := span.Decompress(buf, decodedBuf)
 	if err != nil {
@@ -245,11 +211,11 @@ func DecodeHistory(buf []byte) (History, error) {
 	if err != nil {
 		return history, errors.Annotate(err, "read number of verdicts").Err()
 	}
-	history.Verdicts = make([]PositionVerdict, nVerdicts)
+	history.Verdicts = make([]types.PositionVerdict, nVerdicts)
 	for i := 0; i < int(nVerdicts); i++ {
 		// Get the commit position for the verdicts, and if the verdict is simple
 		// expected.
-		verdict := PositionVerdict{}
+		verdict := types.PositionVerdict{}
 		posSim, err := binary.ReadUvarint(reader)
 		if err != nil {
 			return history, errors.Annotate(err, "read position simple verdict").Err()
@@ -291,8 +257,8 @@ func DecodeHistory(buf []byte) (History, error) {
 	return history, err
 }
 
-func readVerdictDetails(reader *bytes.Reader) (VerdictDetails, error) {
-	vd := VerdictDetails{}
+func readVerdictDetails(reader *bytes.Reader) (types.VerdictDetails, error) {
+	vd := types.VerdictDetails{}
 	// Get IsExonerated.
 	exoInt, err := binary.ReadUvarint(reader)
 	if err != nil {
@@ -305,7 +271,7 @@ func readVerdictDetails(reader *bytes.Reader) (VerdictDetails, error) {
 	if err != nil {
 		return vd, errors.Annotate(err, "read run count").Err()
 	}
-	vd.Runs = make([]Run, runCount)
+	vd.Runs = make([]types.Run, runCount)
 	for i := 0; i < int(runCount); i++ {
 		run, err := readRun(reader)
 		if err != nil {
@@ -316,8 +282,8 @@ func readVerdictDetails(reader *bytes.Reader) (VerdictDetails, error) {
 	return vd, nil
 }
 
-func readRun(reader *bytes.Reader) (Run, error) {
-	r := Run{}
+func readRun(reader *bytes.Reader) (types.Run, error) {
+	r := types.Run{}
 	// Read expected count.
 	expectedCount, err := binary.ReadUvarint(reader)
 	if err != nil {
@@ -342,7 +308,7 @@ func readRun(reader *bytes.Reader) (Run, error) {
 	return r, nil
 }
 
-func appendVerdictDetails(result []byte, vd VerdictDetails) []byte {
+func appendVerdictDetails(result []byte, vd types.VerdictDetails) []byte {
 	// Encode IsExonerated.
 	result = binary.AppendUvarint(result, boolToUInt64(vd.IsExonerated))
 
@@ -354,7 +320,7 @@ func appendVerdictDetails(result []byte, vd VerdictDetails) []byte {
 	return result
 }
 
-func appendRun(result []byte, run Run) []byte {
+func appendRun(result []byte, run types.Run) []byte {
 	result = binary.AppendUvarint(result, uint64(run.ExpectedResultCount))
 	result = binary.AppendUvarint(result, uint64(run.UnexpectedResultCount))
 	result = binary.AppendUvarint(result, boolToUInt64(run.IsDuplicate))
@@ -390,7 +356,7 @@ func uInt64ToBool(u uint64) bool {
 // compareVerdict returns 1 if v1 is later than v2, -1 if v1 is earlier than
 // v2, and 0 if they are at the same time.
 // The comparision is done on commit position, then on hour.
-func compareVerdict(v1 PositionVerdict, v2 PositionVerdict) int {
+func compareVerdict(v1 types.PositionVerdict, v2 types.PositionVerdict) int {
 	if v1.CommitPosition > v2.CommitPosition {
 		return 1
 	}
