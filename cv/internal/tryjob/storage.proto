@@ -63,15 +63,6 @@ message Definition {
   // Run will fail unless one of the attempts of this Tryjob is successful.
   bool critical = 5;
 
-  // If true, the Tryjob will be marked as experimental.
-  //
-  // Experimental Tryjobs are generally not critical. However, an experimental
-  // Tryjob could be critical iff it is requested explicitly (i.e. via git
-  // footer).
-  //
-  // Deprecated in favor of `optional`.
-  bool experimental = 7 [deprecated = true];
-
   // If true, the Tryjob will be marked as optional.
   //
   // Optional Tryjobs are generally not critical. However, an optional Tryjob
