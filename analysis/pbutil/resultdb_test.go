@@ -66,6 +66,21 @@ func TestResultDB(t *testing.T) {
 			So(status, ShouldNotEqual, pb.TestResultStatus_TEST_RESULT_STATUS_UNSPECIFIED)
 		}
 	})
+	Convey("TestVerdictStatusFromResultDB", t, func() {
+		// Confirm LUCI Analysis handles every test variant status defined by ResultDB.
+		// This test is designed to break if ResultDB extends the set of
+		// allowed values, without a corresponding update to LUCI Analysis.
+		for _, v := range rdbpb.TestVariantStatus_value {
+			rdbStatus := rdbpb.TestVariantStatus(v)
+			if rdbStatus == rdbpb.TestVariantStatus_TEST_VARIANT_STATUS_UNSPECIFIED ||
+				rdbStatus == rdbpb.TestVariantStatus_UNEXPECTED_MASK {
+				continue
+			}
+
+			status := TestVerdictStatusFromResultDB(rdbStatus)
+			So(status, ShouldNotEqual, pb.TestVerdictStatus_TEST_VERDICT_STATUS_UNSPECIFIED)
+		}
+	})
 	Convey("ExonerationReasonFromResultDB", t, func() {
 		// Confirm LUCI Analysis handles every exoneration reason defined by
 		// ResultDB.
