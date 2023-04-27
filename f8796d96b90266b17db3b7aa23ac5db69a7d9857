@@ -1,0 +1,102 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7de16707_108d44e5",
+        "filename": "analysis/internal/bugs/buganizer/manager_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-27T04:08:29Z",
+      "side": 1,
+      "message": "optional: I think replacing these three words with `IsManagingBugPriority` would make it easier to grasp what this test case is about.",
+      "range": {
+        "startLine": 315,
+        "startChar": 20,
+        "endLine": 315,
+        "endChar": 41
+      },
+      "revId": "f8796d96b90266b17db3b7aa23ac5db69a7d9857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b9fb93d_f2a99f0b",
+        "filename": "analysis/internal/bugs/updater/updater_buganizer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-27T04:08:29Z",
+      "side": 1,
+      "message": "not this CL: this should probably be cleaned up",
+      "revId": "f8796d96b90266b17db3b7aa23ac5db69a7d9857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5194e35_23075fb6",
+        "filename": "analysis/internal/bugs/updater/updater_buganizer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-27T04:08:29Z",
+      "side": 1,
+      "message": "nit: delete line?",
+      "revId": "f8796d96b90266b17db3b7aa23ac5db69a7d9857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de7d2ef8_f82db5ed",
+        "filename": "analysis/internal/bugs/updater/updater_monorail_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-27T04:08:29Z",
+      "side": 1,
+      "message": "I don\u0027t see a rule update is being applied by bug-filing in this case... is this test case really testing what it claims to?",
+      "revId": "f8796d96b90266b17db3b7aa23ac5db69a7d9857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3def61b_4afddc81",
+        "filename": "analysis/internal/bugs/updater/updater_monorail_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-27T04:08:29Z",
+      "side": 1,
+      "message": "\u003e Error return value of `rules.SetRulesForTesting` is not checked\n\nPlease fix.",
+      "parentUuid": "399c7833_e893914d",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 766,
+        "endChar": 0
+      },
+      "revId": "f8796d96b90266b17db3b7aa23ac5db69a7d9857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
