@@ -22,6 +22,30 @@
       },
       "revId": "2e96feb4a3f5a77d9dc14bfb3249ab08cb2d6097",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4df3e9_3c696158",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-04-27T22:14:35Z",
+      "side": 1,
+      "message": "Good question. I don\u0027t think it will ever happen. Even if it does happen due to some bug, then the value of critical will be the only deciding factor for whether a build should be considered when determining the final Run status.",
+      "parentUuid": "49def042_47c506d5",
+      "range": {
+        "startLine": 77,
+        "startChar": 40,
+        "endLine": 77,
+        "endChar": 48
+      },
+      "revId": "2e96feb4a3f5a77d9dc14bfb3249ab08cb2d6097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
