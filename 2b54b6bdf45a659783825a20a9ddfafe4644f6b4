@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5569f1a_c0fee8df",
+        "filename": "analysis/frontend/ui/src/components/rule/bug_info/bug_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-27T23:11:07Z",
+      "side": 1,
+      "message": "What about changing it to \"Whether the associated bug should be automatically verified (or re-opened) based on cluster impact.\"?",
+      "parentUuid": "89ab7af0_5f29f47e",
+      "range": {
+        "startLine": 82,
+        "startChar": 40,
+        "endLine": 82,
+        "endChar": 47
+      },
+      "revId": "2b54b6bdf45a659783825a20a9ddfafe4644f6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1521c6e9_e950bb79",
         "filename": "analysis/frontend/ui/src/components/rule/bug_info/bug_info.tsx",
         "patchSetId": 1
