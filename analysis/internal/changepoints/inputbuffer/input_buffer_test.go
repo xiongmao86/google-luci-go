@@ -19,12 +19,13 @@ import (
 	"time"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/types"
 )
 
 func TestEncodeAndDecode(t *testing.T) {
 	Convey(`Encode and decode should return the same result`, t, func() {
-		history := History{
-			Verdicts: []PositionVerdict{
+		history := types.History{
+			Verdicts: []types.PositionVerdict{
 				{
 					CommitPosition:   1345,
 					IsSimpleExpected: true,
@@ -34,9 +35,9 @@ func TestEncodeAndDecode(t *testing.T) {
 					CommitPosition:   1355,
 					IsSimpleExpected: false,
 					Hour:             time.Unix(1005*3600, 0),
-					Details: VerdictDetails{
+					Details: types.VerdictDetails{
 						IsExonerated: false,
-						Runs: []Run{
+						Runs: []types.Run{
 							{
 								ExpectedResultCount:   1,
 								UnexpectedResultCount: 2,
@@ -59,9 +60,9 @@ func TestEncodeAndDecode(t *testing.T) {
 					CommitPosition:   1357,
 					IsSimpleExpected: false,
 					Hour:             time.Unix(1005*3600, 0),
-					Details: VerdictDetails{
+					Details: types.VerdictDetails{
 						IsExonerated: true,
-						Runs: []Run{
+						Runs: []types.Run{
 							{
 								ExpectedResultCount:   0,
 								UnexpectedResultCount: 1,
@@ -86,16 +87,16 @@ func TestEncodeAndDecode(t *testing.T) {
 	})
 
 	Convey(`Encode and decode long history should not have error`, t, func() {
-		history := History{}
-		history.Verdicts = make([]PositionVerdict, 2000)
+		history := types.History{}
+		history.Verdicts = make([]types.PositionVerdict, 2000)
 		for i := 0; i < 2000; i++ {
-			history.Verdicts[i] = PositionVerdict{
+			history.Verdicts[i] = types.PositionVerdict{
 				CommitPosition:   i,
 				IsSimpleExpected: false,
 				Hour:             time.Unix(int64(i*3600), 0),
-				Details: VerdictDetails{
+				Details: types.VerdictDetails{
 					IsExonerated: false,
-					Runs: []Run{
+					Runs: []types.Run{
 						{
 							ExpectedResultCount:   1,
 							UnexpectedResultCount: 2,
@@ -149,7 +150,7 @@ func TestInputBuffer(t *testing.T) {
 		ib.InsertVerdict(createTestVerdict(7, 7))
 		So(ib.IsColdBufferDirty, ShouldBeFalse)
 		So(len(ib.HotBuffer.Verdicts), ShouldEqual, 9)
-		So(ib.HotBuffer.Verdicts, ShouldResemble, []PositionVerdict{
+		So(ib.HotBuffer.Verdicts, ShouldResemble, []types.PositionVerdict{
 			createTestVerdict(1, 1),
 			createTestVerdict(1, 4),
 			createTestVerdict(2, 2),
@@ -165,7 +166,7 @@ func TestInputBuffer(t *testing.T) {
 		So(ib.IsColdBufferDirty, ShouldBeTrue)
 		So(len(ib.HotBuffer.Verdicts), ShouldEqual, 0)
 		So(len(ib.ColdBuffer.Verdicts), ShouldEqual, 10)
-		So(ib.ColdBuffer.Verdicts, ShouldResemble, []PositionVerdict{
+		So(ib.ColdBuffer.Verdicts, ShouldResemble, []types.PositionVerdict{
 			createTestVerdict(1, 1),
 			createTestVerdict(1, 4),
 			createTestVerdict(2, 2),
@@ -182,8 +183,8 @@ func TestInputBuffer(t *testing.T) {
 	Convey(`Compaction should maintain order`, t, func() {
 		ib := Buffer{
 			HotBufferCapacity: 5,
-			HotBuffer: History{
-				Verdicts: []PositionVerdict{
+			HotBuffer: types.History{
+				Verdicts: []types.PositionVerdict{
 					createTestVerdict(1, 1),
 					createTestVerdict(3, 1),
 					createTestVerdict(5, 1),
@@ -192,8 +193,8 @@ func TestInputBuffer(t *testing.T) {
 				},
 			},
 			ColdBufferCapacity: 10,
-			ColdBuffer: History{
-				Verdicts: []PositionVerdict{
+			ColdBuffer: types.History{
+				Verdicts: []types.PositionVerdict{
 					createTestVerdict(2, 1),
 					createTestVerdict(4, 1),
 					createTestVerdict(6, 1),
@@ -206,7 +207,7 @@ func TestInputBuffer(t *testing.T) {
 		ib.Compact()
 		So(len(ib.HotBuffer.Verdicts), ShouldEqual, 0)
 		So(len(ib.ColdBuffer.Verdicts), ShouldEqual, 10)
-		So(ib.ColdBuffer.Verdicts, ShouldResemble, []PositionVerdict{
+		So(ib.ColdBuffer.Verdicts, ShouldResemble, []types.PositionVerdict{
 			createTestVerdict(1, 1),
 			createTestVerdict(2, 1),
 			createTestVerdict(3, 1),
@@ -223,15 +224,15 @@ func TestInputBuffer(t *testing.T) {
 	Convey(`Cold buffer should keep old verdicts after compaction`, t, func() {
 		ib := Buffer{
 			HotBufferCapacity: 2,
-			HotBuffer: History{
-				Verdicts: []PositionVerdict{
+			HotBuffer: types.History{
+				Verdicts: []types.PositionVerdict{
 					createTestVerdict(7, 1),
 					createTestVerdict(9, 1),
 				},
 			},
 			ColdBufferCapacity: 5,
-			ColdBuffer: History{
-				Verdicts: []PositionVerdict{
+			ColdBuffer: types.History{
+				Verdicts: []types.PositionVerdict{
 					createTestVerdict(2, 1),
 					createTestVerdict(4, 1),
 					createTestVerdict(6, 1),
@@ -244,7 +245,7 @@ func TestInputBuffer(t *testing.T) {
 		ib.Compact()
 		So(len(ib.HotBuffer.Verdicts), ShouldEqual, 0)
 		So(len(ib.ColdBuffer.Verdicts), ShouldEqual, 7)
-		So(ib.ColdBuffer.Verdicts, ShouldResemble, []PositionVerdict{
+		So(ib.ColdBuffer.Verdicts, ShouldResemble, []types.PositionVerdict{
 			createTestVerdict(2, 1),
 			createTestVerdict(4, 1),
 			createTestVerdict(6, 1),
@@ -256,8 +257,8 @@ func TestInputBuffer(t *testing.T) {
 	})
 }
 
-func createTestVerdict(pos int, hour int) PositionVerdict {
-	return PositionVerdict{
+func createTestVerdict(pos int, hour int) types.PositionVerdict {
+	return types.PositionVerdict{
 		CommitPosition:   pos,
 		IsSimpleExpected: true,
 		Hour:             time.Unix(int64(3600*hour), 0),
