@@ -721,6 +721,20 @@ func TestBuganizerUpdate(t *testing.T) {
 					So(issue.IssueState.Priority, ShouldEqual, originalPriority)
 					expectedRules[2].IsManagingBugPriority = false
 					expectRules(expectedRules)
+
+					Convey("Further updates leave no comments", func() {
+						initialComments := len(fakeStore.Issues[3].Comments)
+						err = updateBugsForProject(ctx, opts)
+						So(err, ShouldBeNil)
+
+						So(len(fakeStore.Issues), ShouldEqual, 3)
+						So(len(fakeStore.Issues[3].Comments), ShouldEqual, initialComments)
+						issue := fakeStore.Issues[3].Issue
+						So(issue.IssueId, ShouldEqual, 3)
+						So(issue.IssueState.Priority, ShouldEqual, originalPriority)
+						expectedRules[2].IsManagingBugPriority = false
+						expectRules(expectedRules)
+					})
 				})
 				Convey("Disabling IsManagingBugPriority prevents priority updates.", func() {
 

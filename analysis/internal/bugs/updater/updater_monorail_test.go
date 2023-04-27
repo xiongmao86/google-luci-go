@@ -753,6 +753,22 @@ func TestMonorailUpdate(t *testing.T) {
 					So(monorail.ChromiumTestIssuePriority(issue), ShouldEqual, "0")
 
 					expectRules(expectedRules)
+
+					Convey("Buganizer failures do not block rule updates", func() {
+						fakeBuganizerStore.StoreIssue(ctx, buganizer.NewFakeIssue(12345678))
+						fakeBuganizerStore.Issues[12345678].ShouldFailUpdates = true
+						expectedRules[2].BugID = bugs.BugID{
+							System: "buganizer", ID: "12345678",
+						}
+						rs[2].BugID = bugs.BugID{
+							System: "buganizer", ID: "12345678",
+						}
+						rules.SetRulesForTesting(ctx, rs)
+						err = updateBugsForProject(ctx, opts)
+						So(err, ShouldNotBeNil)
+
+						expectRules(expectedRules)
+					})
 				})
 				Convey("Decreasing cluster impact decreases issue priority", func() {
 					issue := f.Issues[2].Issue
