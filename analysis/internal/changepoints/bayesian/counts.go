@@ -14,9 +14,7 @@
 
 package bayesian
 
-import (
-	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
-)
+import "go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/types"
 
 // Stores counts of test run outcomes.
 type counts struct {
@@ -52,7 +50,7 @@ type counts struct {
 	UnexpectedAfterRetry int
 }
 
-func (h counts) addVerdict(cp inputbuffer.PositionVerdict) counts {
+func (h counts) addVerdict(cp types.PositionVerdict) counts {
 	if cp.IsSimpleExpected {
 		h.Runs += 1
 		return h

@@ -18,7 +18,8 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
-	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/testutil"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/types"
 )
 
 func TestBayesianAnalysis(t *testing.T) {
@@ -39,7 +40,7 @@ func TestBayesianAnalysis(t *testing.T) {
 			total         = []int{2, 2, 1, 1, 2, 2}
 			hasUnexpected = []int{0, 0, 0, 1, 2, 2}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := testutil.Verdicts(positions, total, hasUnexpected)
 		changepoints := a.IdentifyChangepoints(vs)
 		So(changepoints, ShouldResemble, []int{3})
 	})
@@ -50,7 +51,7 @@ func TestBayesianAnalysis(t *testing.T) {
 			total         = []int{2, 2, 1, 1, 2, 2}
 			hasUnexpected = []int{0, 0, 1, 1, 2, 2}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := testutil.Verdicts(positions, total, hasUnexpected)
 		changepoints := a.IdentifyChangepoints(vs)
 		So(changepoints, ShouldResemble, []int{2})
 	})
@@ -61,7 +62,7 @@ func TestBayesianAnalysis(t *testing.T) {
 			total         = []int{3, 3, 1, 2, 3, 3}
 			hasUnexpected = []int{0, 0, 0, 2, 3, 3}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := testutil.Verdicts(positions, total, hasUnexpected)
 		changepoints := a.IdentifyChangepoints(vs)
 		So(changepoints, ShouldResemble, []int{2})
 	})
@@ -72,7 +73,7 @@ func TestBayesianAnalysis(t *testing.T) {
 			total         = []int{2, 2, 3, 2, 3, 1, 1, 2, 2, 3, 2, 3, 2, 2}
 			hasUnexpected = []int{0, 0, 0, 0, 0, 1, 1, 2, 2, 3, 2, 3, 0, 0}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := testutil.Verdicts(positions, total, hasUnexpected)
 		changepoints := a.IdentifyChangepoints(vs)
 		So(changepoints, ShouldResemble, []int{5, 12})
 	})
@@ -83,7 +84,7 @@ func TestBayesianAnalysis(t *testing.T) {
 			total         = []int{2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}
 			hasUnexpected = []int{0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := testutil.Verdicts(positions, total, hasUnexpected)
 		changepoints := a.IdentifyChangepoints(vs)
 		So(changepoints, ShouldResemble, []int{6})
 	})
@@ -94,7 +95,7 @@ func TestBayesianAnalysis(t *testing.T) {
 			total         = []int{2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}
 			hasUnexpected = []int{1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := testutil.Verdicts(positions, total, hasUnexpected)
 		changepoints := a.IdentifyChangepoints(vs)
 		So(changepoints, ShouldResemble, []int{6})
 	})
@@ -105,7 +106,7 @@ func TestBayesianAnalysis(t *testing.T) {
 			total         = []int{2, 2, 2, 2, 2, 2, 2, 2}
 			hasUnexpected = []int{0, 0, 0, 0, 0, 0, 0, 0}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := testutil.Verdicts(positions, total, hasUnexpected)
 		changepoints := a.IdentifyChangepoints(vs)
 		So(len(changepoints), ShouldEqual, 0)
 	})
@@ -116,7 +117,7 @@ func TestBayesianAnalysis(t *testing.T) {
 			total         = []int{2, 2, 2, 2, 2, 2, 2, 2}
 			hasUnexpected = []int{2, 2, 2, 2, 2, 2, 2, 2}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := testutil.Verdicts(positions, total, hasUnexpected)
 		changepoints := a.IdentifyChangepoints(vs)
 		So(len(changepoints), ShouldEqual, 0)
 	})
@@ -127,7 +128,7 @@ func TestBayesianAnalysis(t *testing.T) {
 			total         = []int{2, 2, 2, 2, 2, 2, 2, 2}
 			hasUnexpected = []int{1, 0, 1, 0, 0, 1, 0, 2}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := testutil.Verdicts(positions, total, hasUnexpected)
 		changepoints := a.IdentifyChangepoints(vs)
 		So(len(changepoints), ShouldEqual, 0)
 	})
@@ -140,7 +141,7 @@ func TestBayesianAnalysis(t *testing.T) {
 			retries              = []int{2, 2, 2, 2, 2, 2, 2, 2}
 			unexpectedAfterRetry = []int{0, 0, 0, 0, 2, 2, 2, 2}
 		)
-		vs := inputbuffer.VerdictsWithRetries(positions, total, hasUnexpected, retries, unexpectedAfterRetry)
+		vs := testutil.VerdictsWithRetries(positions, total, hasUnexpected, retries, unexpectedAfterRetry)
 		changepoints := a.IdentifyChangepoints(vs)
 		So(changepoints, ShouldResemble, []int{4})
 	})
@@ -153,7 +154,7 @@ func TestBayesianAnalysis(t *testing.T) {
 			retries              = []int{2, 2, 2, 2, 2, 2, 2, 2}
 			unexpectedAfterRetry = []int{2, 2, 2, 2, 2, 2, 2, 2}
 		)
-		vs := inputbuffer.VerdictsWithRetries(positions, total, hasUnexpected, retries, unexpectedAfterRetry)
+		vs := testutil.VerdictsWithRetries(positions, total, hasUnexpected, retries, unexpectedAfterRetry)
 		changepoints := a.IdentifyChangepoints(vs)
 		So(len(changepoints), ShouldEqual, 0)
 	})
@@ -167,7 +168,7 @@ func TestBayesianAnalysis(t *testing.T) {
 			retries              = []int{3, 3, 3, 1, 3, 3, 3, 3}
 			unexpectedAfterRetry = []int{3, 3, 3, 1, 0, 0, 1, 1}
 		)
-		vs := inputbuffer.VerdictsWithRetries(positions, total, hasUnexpected, retries, unexpectedAfterRetry)
+		vs := testutil.VerdictsWithRetries(positions, total, hasUnexpected, retries, unexpectedAfterRetry)
 		changepoints := a.IdentifyChangepoints(vs)
 		So(changepoints, ShouldResemble, []int{3})
 	})
@@ -188,11 +189,11 @@ func BenchmarkBayesianAnalysisConsistentPass(b *testing.B) {
 		},
 	}
 
-	var vs []inputbuffer.PositionVerdict
+	var vs []types.PositionVerdict
 
 	// Consistently passing test. This represents ~99% of tests.
 	for i := 0; i < 2000; i++ {
-		vs = append(vs, inputbuffer.PositionVerdict{
+		vs = append(vs, types.PositionVerdict{
 			CommitPosition:   i,
 			IsSimpleExpected: true,
 		})
@@ -220,18 +221,18 @@ func BenchmarkBayesianAnalysisFlaky(b *testing.B) {
 		},
 	}
 	// Flaky test.
-	var vs []inputbuffer.PositionVerdict
+	var vs []types.PositionVerdict
 	for i := 0; i < 2000; i++ {
 		if i%2 == 0 {
-			vs = append(vs, inputbuffer.PositionVerdict{
+			vs = append(vs, types.PositionVerdict{
 				CommitPosition:   i,
 				IsSimpleExpected: true,
 			})
 		} else {
-			vs = append(vs, inputbuffer.PositionVerdict{
+			vs = append(vs, types.PositionVerdict{
 				CommitPosition: i,
-				Details: inputbuffer.VerdictDetails{
-					Runs: []inputbuffer.Run{
+				Details: types.VerdictDetails{
+					Runs: []types.Run{
 						{
 							ExpectedResultCount:   1,
 							UnexpectedResultCount: 1,
