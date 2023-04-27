@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57931610_075fe38f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-04-27T20:07:10Z",
+      "side": 1,
+      "message": "No unit test yet as I want to confirm you are fine with the approach first.\n\nI tested it to work in practice with https://fxrev.dev/847058, which links the external references from @static-checks//pkg.star -\u003e internal/go.star seamlessly and outputs the imported symbols docstring. It\u0027s quite cool!!",
+      "revId": "e9b3647a8e79e41a0d14f896759914ea353fa5bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
