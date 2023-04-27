@@ -69,6 +69,24 @@
       "parentUuid": "4d92a312_6e6417ab",
       "revId": "ecfe9410a757ab090fc9170523892d41204236ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72e5048a_800bdfaa",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-27T00:54:58Z",
+      "side": 1,
+      "message": "That\u0027s right, UNSET is the default value for Trinary.",
+      "parentUuid": "aac5beff_3ed169f3",
+      "revId": "ecfe9410a757ab090fc9170523892d41204236ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
