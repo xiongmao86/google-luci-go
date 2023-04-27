@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7adb6908_6be477cd",
+        "filename": "analysis/internal/bugs/buganizer/manager_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-27T04:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7de16707_108d44e5",
+      "range": {
+        "startLine": 315,
+        "startChar": 20,
+        "endLine": 315,
+        "endChar": 41
+      },
+      "revId": "f8796d96b90266b17db3b7aa23ac5db69a7d9857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b9fb93d_f2a99f0b",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-04-27T04:08:29Z",
       "side": 1,
       "message": "not this CL: this should probably be cleaned up",
+      "revId": "f8796d96b90266b17db3b7aa23ac5db69a7d9857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d8b057e_6c828be7",
+        "filename": "analysis/internal/bugs/updater/updater_buganizer_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-27T04:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b9fb93d_f2a99f0b",
       "revId": "f8796d96b90266b17db3b7aa23ac5db69a7d9857",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a76a25d_50219ede",
+        "filename": "analysis/internal/bugs/updater/updater_monorail_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-27T04:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de7d2ef8_f82db5ed",
+      "revId": "f8796d96b90266b17db3b7aa23ac5db69a7d9857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3def61b_4afddc81",
@@ -89,6 +149,30 @@
       "side": 1,
       "message": "\u003e Error return value of `rules.SetRulesForTesting` is not checked\n\nPlease fix.",
       "parentUuid": "399c7833_e893914d",
+      "range": {
+        "startLine": 766,
+        "startChar": 0,
+        "endLine": 766,
+        "endChar": 0
+      },
+      "revId": "f8796d96b90266b17db3b7aa23ac5db69a7d9857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "437a0d77_7609cb96",
+        "filename": "analysis/internal/bugs/updater/updater_monorail_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 766,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-27T04:25:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3def61b_4afddc81",
       "range": {
         "startLine": 766,
         "startChar": 0,
