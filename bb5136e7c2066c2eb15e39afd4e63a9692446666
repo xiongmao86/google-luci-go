@@ -16,6 +16,24 @@
       "message": "Should this be done after the initialization below?",
       "revId": "bb5136e7c2066c2eb15e39afd4e63a9692446666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "816d3bdf_d3c23f88",
+        "filename": "milo/ui/src/App.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-04-27T04:31:49Z",
+      "side": 1,
+      "message": "It doesn\u0027t matter too much. Since this is only for debugging purpose and it\u0027s a reference type anyway.\n\nAssigning it early has a small benefit that the store will be accessible earlier, making it slightly easier to debug something happened during the initialization step below.",
+      "parentUuid": "d9849aa1_e5cf9d62",
+      "revId": "bb5136e7c2066c2eb15e39afd4e63a9692446666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
