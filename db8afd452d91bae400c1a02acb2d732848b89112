@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b92def_28205c74",
+        "filename": "analysis/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-27T04:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f80f8854_9f0bd18c",
+      "range": {
+        "startLine": 297,
+        "startChar": 5,
+        "endLine": 297,
+        "endChar": 21
+      },
+      "revId": "db8afd452d91bae400c1a02acb2d732848b89112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2046de1_e35c8d72",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ce1cce_acf3cec2",
+        "filename": "analysis/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-27T04:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2046de1_e35c8d72",
+      "range": {
+        "startLine": 301,
+        "startChar": 1,
+        "endLine": 301,
+        "endChar": 26
+      },
+      "revId": "db8afd452d91bae400c1a02acb2d732848b89112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d1d6644_948323aa",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-04-26T04:43:22Z",
       "side": 1,
       "message": "nit: Please update, this is now out of date",
+      "range": {
+        "startLine": 333,
+        "startChar": 6,
+        "endLine": 333,
+        "endChar": 50
+      },
+      "revId": "db8afd452d91bae400c1a02acb2d732848b89112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d23b2c8b_c811648f",
+        "filename": "analysis/internal/bugs/monorail/definition.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-27T04:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d1d6644_948323aa",
       "range": {
         "startLine": 333,
         "startChar": 6,
@@ -135,6 +207,30 @@
       "writtenOn": "2023-04-26T04:43:22Z",
       "side": 1,
       "message": "nit: re-enabled?",
+      "range": {
+        "startLine": 345,
+        "startChar": 44,
+        "endLine": 345,
+        "endChar": 51
+      },
+      "revId": "db8afd452d91bae400c1a02acb2d732848b89112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07d7adf4_80784edd",
+        "filename": "analysis/internal/bugs/monorail/manager_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-27T04:01:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7966bcb2_d3e4a793",
       "range": {
         "startLine": 345,
         "startChar": 44,
