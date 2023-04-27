@@ -16,6 +16,98 @@
       "message": "PTAL",
       "revId": "ec6bbc6e6c7085175b10f908e12e297fa4368919",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "580cc9d3_dba26290",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-04-27T21:35:22Z",
+      "side": 1,
+      "message": "simpler; \"Experiment is a Buildbucket experiment that should be enabled\non the tryjobs of which CL meets the condition.\"",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 255,
+        "endChar": 22
+      },
+      "revId": "ec6bbc6e6c7085175b10f908e12e297fa4368919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a19ab0c1_9709277c",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-04-27T21:35:22Z",
+      "side": 1,
+      "message": "```\n# (1) condition is specified, but owner_group_allowlist is empty.\n# It allows all owners, but not everyone to enable the experiment.\nexperiment { condition {} }\n\n# (2) condition was not specified. Hence, everyone is allowed to enable the exp.\nexperiment {}\n```\n\nBy looking at the configs, it\u0027s hard to tell why (1) allows all owners only, whereas (2) allows everyone.\n\nWhat about\n```\noneof allowed {\n  option (validate.required) \u003d true;\n  bool all_owners \u003d 1;\n  repeated string groups \u003d 2 [(validate.rules).repeated.items.string.min_min \u003d 1];\n}\n```",
+      "range": {
+        "startLine": 268,
+        "startChar": 6,
+        "endLine": 269,
+        "endChar": 48
+      },
+      "revId": "ec6bbc6e6c7085175b10f908e12e297fa4368919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae550d70_53b2b932",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-04-27T21:35:22Z",
+      "side": 1,
+      "message": "tryjobs",
+      "range": {
+        "startLine": 283,
+        "startChar": 56,
+        "endLine": 283,
+        "endChar": 60
+      },
+      "revId": "ec6bbc6e6c7085175b10f908e12e297fa4368919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bcc2960_dd3549fa",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-04-27T21:35:22Z",
+      "side": 1,
+      "message": "remove as I explained in the above comment.",
+      "range": {
+        "startLine": 283,
+        "startChar": 61,
+        "endLine": 284,
+        "endChar": 10
+      },
+      "revId": "ec6bbc6e6c7085175b10f908e12e297fa4368919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
