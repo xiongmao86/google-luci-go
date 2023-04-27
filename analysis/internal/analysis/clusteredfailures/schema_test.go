@@ -28,9 +28,8 @@ func TestSchema(t *testing.T) {
 			fieldNames = append(fieldNames, field.Name)
 		}
 		Convey(`Time partitioning field is defined`, func() {
-			for _, clusteringField := range tableMetadata.Clustering.Fields {
-				So(clusteringField, ShouldBeIn, fieldNames)
-			}
+			partitioningField := tableMetadata.TimePartitioning.Field
+			So(partitioningField, ShouldBeIn, fieldNames)
 		})
 		Convey(`Clustering fields are defined`, func() {
 			for _, clusteringField := range tableMetadata.Clustering.Fields {
