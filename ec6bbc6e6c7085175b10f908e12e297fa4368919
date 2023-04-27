@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cf6b8d3_41b1674d",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-04-27T22:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "580cc9d3_dba26290",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 255,
+        "endChar": 22
+      },
+      "revId": "ec6bbc6e6c7085175b10f908e12e297fa4368919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b21ac7d3_a2f8d28c",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-04-27T21:37:32Z",
       "side": 1,
       "message": "nit; Alternatively, BuildExperiment may help avoid the naming confusion described in the child CL.",
+      "range": {
+        "startLine": 261,
+        "startChar": 10,
+        "endLine": 261,
+        "endChar": 20
+      },
+      "revId": "ec6bbc6e6c7085175b10f908e12e297fa4368919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52ebc045_68bbc5d8",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-04-27T22:04:14Z",
+      "side": 1,
+      "message": "good point. Named it TryjobExperiment for generalization.",
+      "parentUuid": "b21ac7d3_a2f8d28c",
       "range": {
         "startLine": 261,
         "startChar": 10,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6a73f0_42e6336f",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-04-27T22:04:14Z",
+      "side": 1,
+      "message": "I think (1) and (2) are semantically the same. There is no difference between all owners and everyone because CL owner could be everyone. I guess the way I phrase is a bit confusing, what I really mean is `is_cl_owner_a_member_in_owner_group_allowlist(allowlist) \u003d\u003d true` where `allowlist` is an empty list.\n\nI\u0027ve updated the comment and I hope it makes more sense now.",
+      "parentUuid": "a19ab0c1_9709277c",
+      "range": {
+        "startLine": 268,
+        "startChar": 6,
+        "endLine": 269,
+        "endChar": 48
+      },
+      "revId": "ec6bbc6e6c7085175b10f908e12e297fa4368919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae550d70_53b2b932",
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87302f75_215cc966",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-04-27T22:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae550d70_53b2b932",
+      "range": {
+        "startLine": 283,
+        "startChar": 56,
+        "endLine": 283,
+        "endChar": 60
+      },
+      "revId": "ec6bbc6e6c7085175b10f908e12e297fa4368919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bcc2960_dd3549fa",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-04-27T21:35:22Z",
       "side": 1,
       "message": "remove as I explained in the above comment.",
+      "range": {
+        "startLine": 283,
+        "startChar": 61,
+        "endLine": 284,
+        "endChar": 10
+      },
+      "revId": "ec6bbc6e6c7085175b10f908e12e297fa4368919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9893b390_85c1a0b6",
+        "filename": "cv/api/config/v2/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-04-27T22:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bcc2960_dd3549fa",
       "range": {
         "startLine": 283,
         "startChar": 61,
