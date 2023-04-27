@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f01c7514_877ae067",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-04-27T06:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e5cb836_2b2eb943",
+      "revId": "0c75d0fbe7c807186a5ac03020604a8ae05789d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf08f490_80893369",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-27T04:51:02Z",
       "side": 1,
       "message": "nit: type issueDefaultsAppender",
+      "revId": "0c75d0fbe7c807186a5ac03020604a8ae05789d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b956d2_6b1b4ebf",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-04-27T06:26:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf08f490_80893369",
       "revId": "0c75d0fbe7c807186a5ac03020604a8ae05789d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
