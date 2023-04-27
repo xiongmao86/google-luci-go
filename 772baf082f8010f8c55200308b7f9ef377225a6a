@@ -33,6 +33,29 @@
       "message": "+@chanli@chromium.org for approval on exposing ExperimentRE.",
       "revId": "772baf082f8010f8c55200308b7f9ef377225a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a29ae6c5_a75af867",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-04-27T23:59:52Z",
+      "side": 1,
+      "message": "I think this can be checked with\n\n```\nmessage Condition {\n      repeated string owner_group_allowlist \u003d 1 [\n          (validate.rules).repeated.items.string.min_len \u003d 1;\n      ]\n}\n```",
+      "range": {
+        "startLine": 307,
+        "startChar": 3,
+        "endLine": 307,
+        "endChar": 19
+      },
+      "revId": "772baf082f8010f8c55200308b7f9ef377225a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
