@@ -49,6 +49,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89ab7af0_5f29f47e",
+        "filename": "analysis/frontend/ui/src/components/rule/bug_info/bug_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-27T06:59:37Z",
+      "side": 1,
+      "message": "I am trying to make it less confusing for the two fields, if we add these back, then this field will be \"Whether the priority and status\" and the next would be \"whether the priority\" which might make it seem as if the top toggle makes the child toggle not required.",
+      "parentUuid": "e0e628b8_70e7a7d2",
+      "range": {
+        "startLine": 82,
+        "startChar": 40,
+        "endLine": 82,
+        "endChar": 47
+      },
+      "revId": "2b54b6bdf45a659783825a20a9ddfafe4644f6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1521c6e9_e950bb79",
         "filename": "analysis/frontend/ui/src/components/rule/bug_info/bug_info.tsx",
         "patchSetId": 1
@@ -60,6 +84,30 @@
       "writtenOn": "2023-04-27T06:52:33Z",
       "side": 1,
       "message": "I think this word should be deleted, so that this reads \"Whether the priority of the associated bug...\"",
+      "range": {
+        "startLine": 86,
+        "startChar": 56,
+        "endLine": 86,
+        "endChar": 62
+      },
+      "revId": "2b54b6bdf45a659783825a20a9ddfafe4644f6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22312c34_3778e066",
+        "filename": "analysis/frontend/ui/src/components/rule/bug_info/bug_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-27T06:59:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1521c6e9_e950bb79",
       "range": {
         "startLine": 86,
         "startChar": 56,
@@ -83,6 +131,30 @@
       "writtenOn": "2023-04-27T06:52:33Z",
       "side": 1,
       "message": "the type of all three should probably be `?: boolean`;\n\nFrom experience, fields are not included in the response json if they have the default value of that type (e.g. false).",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "2b54b6bdf45a659783825a20a9ddfafe4644f6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4431adc2_d492c8ed",
+        "filename": "analysis/frontend/ui/src/services/rules.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-27T06:59:37Z",
+      "side": 1,
+      "message": "it\u0027s fine, that won\u0027t fail in the frontend, it will just be falsey.",
+      "parentUuid": "4ce08e83_3d0fa6a2",
       "range": {
         "startLine": 71,
         "startChar": 0,
