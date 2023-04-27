@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49def042_47c506d5",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-04-27T21:41:28Z",
+      "side": 1,
+      "message": "So...if\n- critical: false  (L64)\n- optional: false  (L79)\n\nIs it optional or critical? i.e., is the build required to be done successfully in order to mark the Run successful?",
+      "range": {
+        "startLine": 77,
+        "startChar": 40,
+        "endLine": 77,
+        "endChar": 48
+      },
+      "revId": "2e96feb4a3f5a77d9dc14bfb3249ab08cb2d6097",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
