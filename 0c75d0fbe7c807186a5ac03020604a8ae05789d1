@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e5cb836_2b2eb943",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-27T04:51:02Z",
+      "side": 1,
+      "message": "nit: \"check component permission\"?",
+      "revId": "0c75d0fbe7c807186a5ac03020604a8ae05789d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf08f490_80893369",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-27T04:51:02Z",
+      "side": 1,
+      "message": "nit: type issueDefaultsAppender",
+      "revId": "0c75d0fbe7c807186a5ac03020604a8ae05789d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
