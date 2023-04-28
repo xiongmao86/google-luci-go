@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "09a899a2b94647ba674cf89ca45862a9f9e0f281",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517b8c7c_d488ee93",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-04-28T00:29:25Z",
+      "side": 1,
+      "message": "nit; it\u0027s not a big deal, as this is internal, but it\u0027s also not a big deal to add two lines. 😊\n\n```suggestion\n  bool critical \u003d 5;\n\n  reserved \"experimental\";\n  reserved 7;\n  \n  // If true, the Tryjob will be marked as optional.\n```",
+      "range": {
+        "startLine": 64,
+        "startChar": 20,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "09a899a2b94647ba674cf89ca45862a9f9e0f281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
