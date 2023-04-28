@@ -56,6 +56,30 @@
       },
       "revId": "772baf082f8010f8c55200308b7f9ef377225a6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b85856_5839bed0",
+        "filename": "cv/internal/configs/validation/project.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-04-28T00:12:03Z",
+      "side": 1,
+      "message": "Good point. Done. Also I discovered that pgv is using 0 based index while in the project validation that we wrote, 1 based index is used. I think we should convert to 0 based for consistency. WDYT?",
+      "parentUuid": "a29ae6c5_a75af867",
+      "range": {
+        "startLine": 307,
+        "startChar": 3,
+        "endLine": 307,
+        "endChar": 19
+      },
+      "revId": "772baf082f8010f8c55200308b7f9ef377225a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
