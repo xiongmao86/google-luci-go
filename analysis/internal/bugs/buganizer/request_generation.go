@@ -150,7 +150,7 @@ func (rg *RequestGenerator) clusterPriorityWithInflatedThresholds(impact *bugs.C
 //
 // issueId is the Buganizer issueId.
 func (rg *RequestGenerator) linkToRuleComment(issueId int64) string {
-	issueLink := fmt.Sprintf("https://%s.appspot.com/b/%d", rg.appID, issueId)
+	issueLink := fmt.Sprintf("https://%s.appspot.com/b/b/%d", rg.appID, issueId)
 	return fmt.Sprintf(bugs.LinkTemplate, issueLink)
 }
 

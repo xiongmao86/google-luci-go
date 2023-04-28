@@ -103,7 +103,7 @@ func TestBugManager(t *testing.T) {
 				So(issueData.Issue, ShouldResembleProto, expectedIssue)
 				So(len(issueData.Comments), ShouldEqual, 1)
 				// Link to cluster page should appear in output.
-				So(issueData.Comments[0].Comment, ShouldContainSubstring, "https://luci-analysis-test.appspot.com/b/1")
+				So(issueData.Comments[0].Comment, ShouldContainSubstring, "https://luci-analysis-test.appspot.com/b/b/1")
 			})
 
 			Convey("With test name failure cluster", func() {
@@ -124,7 +124,7 @@ func TestBugManager(t *testing.T) {
 
 				So(issue.Issue, ShouldResembleProto, expectedIssue)
 				So(len(issue.Comments), ShouldEqual, 1)
-				So(issue.Comments[0].Comment, ShouldContainSubstring, "https://luci-analysis-test.appspot.com/b/1")
+				So(issue.Comments[0].Comment, ShouldContainSubstring, "https://luci-analysis-test.appspot.com/b/b/1")
 			})
 
 			Convey("Does nothing if in simulation mode", func() {
@@ -252,7 +252,7 @@ func TestBugManager(t *testing.T) {
 					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
 						"https://luci-analysis-test.appspot.com/help#priority-update")
 					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
-						"https://luci-analysis-test.appspot.com/b/1")
+						"https://luci-analysis-test.appspot.com/b/b/1")
 					// Verify repeated update has no effect.
 					updateDoesNothing()
 				})
@@ -276,7 +276,7 @@ func TestBugManager(t *testing.T) {
 					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
 						"https://luci-analysis-test.appspot.com/help#priority-update")
 					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
-						"https://luci-analysis-test.appspot.com/b/1")
+						"https://luci-analysis-test.appspot.com/b/b/1")
 
 					// Verify repeated update has no effect.
 					updateDoesNothing()
@@ -298,7 +298,7 @@ func TestBugManager(t *testing.T) {
 					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
 						"https://luci-analysis-test.appspot.com/help#priority-update")
 					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
-						"https://luci-analysis-test.appspot.com/b/1")
+						"https://luci-analysis-test.appspot.com/b/b/1")
 
 					// Verify repeated update has no effect.
 					updateDoesNothing()
@@ -390,7 +390,7 @@ func TestBugManager(t *testing.T) {
 					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
 						"https://luci-analysis-test.appspot.com/help#bug-verified")
 					So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
-						"https://luci-analysis-test.appspot.com/b/1")
+						"https://luci-analysis-test.appspot.com/b/b/1")
 					// Verify repeated update has no effect.
 					updateDoesNothing()
 
@@ -442,7 +442,7 @@ func TestBugManager(t *testing.T) {
 							So(fakeStore.Issues[1].Comments[2].Comment, ShouldContainSubstring,
 								"https://luci-analysis-test.appspot.com/help#bug-reopened")
 							So(fakeStore.Issues[1].Comments[2].Comment, ShouldContainSubstring,
-								"https://luci-analysis-test.appspot.com/b/1")
+								"https://luci-analysis-test.appspot.com/b/b/1")
 
 							// Verify repeated update has no effect.
 							updateDoesNothing()
@@ -472,7 +472,7 @@ func TestBugManager(t *testing.T) {
 							So(fakeStore.Issues[1].Comments[2].Comment, ShouldContainSubstring,
 								"https://luci-analysis-test.appspot.com/help#bug-reopened")
 							So(fakeStore.Issues[1].Comments[2].Comment, ShouldContainSubstring,
-								"https://luci-analysis-test.appspot.com/b/1")
+								"https://luci-analysis-test.appspot.com/b/b/1")
 
 							// Verify repeated update has no effect.
 							updateDoesNothing()
@@ -598,7 +598,7 @@ func TestBugManager(t *testing.T) {
 				So(fakeStore.Issues[1].Comments, ShouldHaveLength, 2)
 				So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring, "Some error.")
 				So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
-					"https://luci-analysis-test.appspot.com/b/1")
+					"https://luci-analysis-test.appspot.com/b/b/1")
 			})
 			Convey("Without ErrorMessage", func() {
 				request := bugs.UpdateDuplicateSourceRequest{
@@ -632,7 +632,7 @@ func TestBugManager(t *testing.T) {
 			So(fakeStore.Issues[1].Comments, ShouldHaveLength, 2)
 			So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring, "merged the failure association rule for that bug into the rule for this bug.")
 			So(fakeStore.Issues[1].Comments[1].Comment, ShouldContainSubstring,
-				"https://luci-analysis-test.appspot.com/b/1")
+				"https://luci-analysis-test.appspot.com/b/b/1")
 		})
 	})
 }
