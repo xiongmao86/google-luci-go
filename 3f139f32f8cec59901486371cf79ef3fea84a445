@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e8852b_f2d1a314",
+        "filename": "analysis/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T02:12:40Z",
+      "side": 1,
+      "message": "Acknowledged. Yes, it is basically just a copy-paste job with a few tricium comments addressed and a references updated to allow the refactoring to occur.",
+      "parentUuid": "e413d2b5_2b6071aa",
+      "revId": "3f139f32f8cec59901486371cf79ef3fea84a445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ce80542_a7a2674b",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-04-28T01:41:57Z",
       "side": 1,
       "message": "Nits: for this switch with only 1 case, I think an if statement may make it easier to read.",
+      "revId": "3f139f32f8cec59901486371cf79ef3fea84a445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc2639df_7994d85a",
+        "filename": "analysis/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1025,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T02:12:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ce80542_a7a2674b",
       "revId": "3f139f32f8cec59901486371cf79ef3fea84a445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
