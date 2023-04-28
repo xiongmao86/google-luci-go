@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48d3cfc9_d45e1290",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1527237
+      },
+      "writtenOn": "2023-04-28T21:45:32Z",
+      "side": 1,
+      "message": "Looks like https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4493003 chops the value to the first line. The regexp pattern should be updated to include all lines",
+      "revId": "8fcbd356c9d4ed8ef7278c37f0b0bd5e0eb48c98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
