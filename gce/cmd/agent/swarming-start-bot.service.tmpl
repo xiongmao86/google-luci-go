@@ -4,7 +4,9 @@
 
 [Unit]
 Description=Swarming bot startup
-After=network.target
+# chromebuild-setup.service is defined at http://shortn/_FF64HGJuzz
+After=cloud-final.service chromebuild-setup.service
+Requires=chromebuild-setup.service
 
 [Service]
 Type=simple
@@ -14,4 +16,4 @@ Environment=SWARMING_EXTERNAL_BOT_SETUP=1
 ExecStart= {{.Python}} {{.BotCode}} start_bot
 
 [Install]
-WantedBy=multi-user.target
+WantedBy=cloud-init.target
