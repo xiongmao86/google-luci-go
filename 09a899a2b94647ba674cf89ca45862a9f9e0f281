@@ -39,6 +39,30 @@
       },
       "revId": "09a899a2b94647ba674cf89ca45862a9f9e0f281",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39d4698c_fb795b8e",
+        "filename": "cv/internal/tryjob/storage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-04-28T17:39:38Z",
+      "side": 1,
+      "message": "Good point. Done",
+      "parentUuid": "517b8c7c_d488ee93",
+      "range": {
+        "startLine": 64,
+        "startChar": 20,
+        "endLine": 66,
+        "endChar": 0
+      },
+      "revId": "09a899a2b94647ba674cf89ca45862a9f9e0f281",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
