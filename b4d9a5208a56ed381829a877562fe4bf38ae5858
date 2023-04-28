@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d8dfdd_77d51745",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-04-28T00:13:29Z",
+      "side": 1,
+      "message": "Looks like my CR+1 is not sticky... Approve it again.",
+      "revId": "b4d9a5208a56ed381829a877562fe4bf38ae5858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
