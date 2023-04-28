@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f009d9a3_2d5cc57e",
+        "filename": "analysis/internal/bugs/buganizer/manager_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T06:03:50Z",
+      "side": 0,
+      "message": "I actually like this link scheme (it is easy to remember and type manually). I think we should update the frontend to accept it instead of updating our links to be of the form /b/b/1.",
+      "range": {
+        "startLine": 106,
+        "startChar": 102,
+        "endLine": 106,
+        "endChar": 105
+      },
+      "revId": "c11483c7ac6d8138f91f00dc43d3cdb5b66088cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
