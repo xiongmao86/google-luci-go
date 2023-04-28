@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b21be184_5d582009",
+        "filename": "analysis/internal/testverdicts/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-28T03:03:02Z",
+      "side": 1,
+      "message": "Super Nits: create (or change line 53 to \"creating\"), to make it consistent with line 53.",
+      "range": {
+        "startLine": 41,
+        "startChar": 36,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57fe9398_a84f5f79",
+        "filename": "analysis/internal/testverdicts/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-28T03:03:02Z",
+      "side": 1,
+      "message": "Can we just call bqClient.Close() here?",
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef0f06e9_0b26e080",
+        "filename": "analysis/internal/testverdicts/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-28T03:03:02Z",
+      "side": 1,
+      "message": "Nits: Do we only close the bqClient and mwClient?\nMay be \"Ensure both bqClient and mwClient are close, even if one panics or fails\"?",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15a5e5d_cbff98e7",
+        "filename": "analysis/internal/testverdicts/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-28T03:03:02Z",
+      "side": 1,
+      "message": "Is it just me, or the correct word should be \"Applier\" instead of \"Applyer\"?",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 17
+      },
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0566584_0002422a",
+        "filename": "analysis/internal/testverdicts/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-28T03:03:02Z",
+      "side": 1,
+      "message": "Is there any reasons why you use the name \"s\" for Client?",
+      "range": {
+        "startLine": 98,
+        "startChar": 6,
+        "endLine": 98,
+        "endChar": 7
+      },
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7b5170_632c3196",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-28T03:03:02Z",
+      "side": 1,
+      "message": "Nits: Exporter (capital E)",
+      "range": {
+        "startLine": 45,
+        "startChar": 34,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0396cbd_ae9a9a4b",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-28T03:03:02Z",
+      "side": 1,
+      "message": "Nits: Perhaps\n```\nresults :\u003d make([]*bqpb.TestVerdictRow_TestResult, len(tv.Results))\nfor i, r :\u003d range tv.Results {\n  results[i] \u003d result(r.Result)\n}\n```\n\nSame for exonerations below.",
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48900d9_7828c237",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-28T03:03:02Z",
+      "side": 1,
+      "message": "Do you want to print out the name here too?",
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce1eae51_c790dd6b",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-28T03:03:02Z",
+      "side": 1,
+      "message": "Just double check if it is \"!\u003d\" or \"\u003d\u003d\"?\n\nSo \"UnexpectedNonSkippedOrPassed\" is (\"unexpected non skipped\" or \"unexpected passed\"), but should \"\"unexpected non skipped\" also include \"unexpected passed\"? Sorry I am confused about the name here.",
+      "range": {
+        "startLine": 159,
+        "startChar": 21,
+        "endLine": 159,
+        "endChar": 23
+      },
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0df9500_24b3378e",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-28T03:03:02Z",
+      "side": 1,
+      "message": "Is it save to delete the critical field (is it being used)? Should we mark it as reserved instead of changing the number?",
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
