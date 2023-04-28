@@ -39,6 +39,30 @@
       },
       "revId": "c19dcd602022326b4d4c6c7a28a1fa27154e67a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d913245a_6ef14112",
+        "filename": "cv/internal/buildbucket/fake/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-04-28T18:02:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "123d900d_9c4389dc",
+      "range": {
+        "startLine": 284,
+        "startChar": 2,
+        "endLine": 284,
+        "endChar": 39
+      },
+      "revId": "c19dcd602022326b4d4c6c7a28a1fa27154e67a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
