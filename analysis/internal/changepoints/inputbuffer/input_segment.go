@@ -80,35 +80,57 @@ type SegmentedInputBuffer struct {
 	Segments []*Segment
 }
 
+// ChangePoint records the index position of a changepoint, together with its
+// confidence interval.
+type ChangePoint struct {
+	// NominalIndex is nominal index of the change point in history.
+	NominalIndex int
+	// LowerBound99ThIndex and UpperBound99ThIndex are indices (in history) of
+	// the 99% confidence interval of the change point.
+	LowerBound99ThIndex int
+	UpperBound99ThIndex int
+}
+
 // Segmentize generates segments based on the input buffer and
 // the changepoints detected.
-// history contains the input buffer verdicts (merged of hot and cold buffer).
-// It is sorted by commit position (oldest first), then by result time (oldest
-// first).
-// changepointIndices is the indices of the changepoints for history. It is
+// Input buffer verdicts are sorted by commit position (oldest first), then
+// by result time (oldest first).
+// changepoints is the changepoints for history. It is
 // sorted in ascending order (smallest index first).
-func (ib *Buffer) Segmentize(changepointIndices []int) *SegmentedInputBuffer {
+func (ib *Buffer) Segmentize(changepoints []ChangePoint) *SegmentedInputBuffer {
 	history := ib.MergeBuffer()
 	segments := []*Segment{}
-	segmentStartIndex := 0
-	for i, changepointIndex := range changepointIndices {
-		segmentEndIndex := changepointIndex - 1
-		sw := inputBufferSegment(segmentStartIndex, segmentEndIndex, history)
-		if i > 0 {
-			sw.HasStartChangepoint = true
-		}
 
+	// Go from back to front, for easier processing of the confidence interval.
+	// We will do reverse as the last step.
+	segmentEndIndex := len(history) - 1
+	for i := len(changepoints) - 1; i >= 0; i-- {
+		// Add the segment starting from changepoint.
+		changepoint := changepoints[i]
+		segmentStartIndex := changepoint.NominalIndex
+		sw := inputBufferSegment(segmentStartIndex, segmentEndIndex, history)
+		sw.HasStartChangepoint = true
+		sw.StartPositionLowerBound99Th = int64(history[changepoint.LowerBound99ThIndex].CommitPosition)
+		sw.StartPositionUpperBound99Th = int64(history[changepoint.UpperBound99ThIndex].CommitPosition)
 		segments = append(segments, sw)
-		segmentStartIndex = segmentEndIndex + 1
+		segmentEndIndex = segmentStartIndex - 1
 	}
-	// Add the last segment.
-	if segmentStartIndex < len(history) {
-		sw := inputBufferSegment(segmentStartIndex, len(history)-1, history)
-		if len(segments) > 0 {
-			sw.HasStartChangepoint = true
-		}
+
+	// Add the first segment.
+	if segmentEndIndex > 0 {
+		sw := inputBufferSegment(0, segmentEndIndex, history)
 		segments = append(segments, sw)
 	}
+
+	// Reverse the segments to maintain the right order.
+	l := 0
+	r := len(segments) - 1
+	for l < r {
+		segments[l], segments[r] = segments[r], segments[l]
+		l++
+		r--
+	}
+
 	return &SegmentedInputBuffer{
 		InputBuffer: ib,
 		Segments:    segments,
@@ -118,7 +140,6 @@ func (ib *Buffer) Segmentize(changepointIndices []int) *SegmentedInputBuffer {
 // inputBufferSegment returns a Segment from startIndex (inclusively) to
 // endIndex (inclusively).
 func inputBufferSegment(startIndex, endIndex int, history []PositionVerdict) *Segment {
-	// TODO (nqmtuan): Set confidence interval.
 	return &Segment{
 		StartIndex:    startIndex,
 		EndIndex:      endIndex,
@@ -137,8 +158,17 @@ func inputBufferSegment(startIndex, endIndex int, history []PositionVerdict) *Se
 //  1. It is a finalized segment. In such case, it will be fully evicted.
 //  2. It is a finalizing segment. In such case, it will be partially evicted.
 //
-// Returns the list of evicted segments. All segments will be finalized, except
-// for the last segment, which may be finalizing or finalized.
+// Returns the list of evicted segments.
+//
+// Note that if the last segment evicted is a finalized segment, this function
+// will add an extra finalizing segment to the end of evicted segments. This is
+// to keep track of the confidence interval of the starting commit position of
+// the next segment in the input buffer after eviction. It is because after a
+// finalized segment is evicted, we cannot recalculte the confidence interval
+// of the first segment from the input buffer alone. As a result, the result of
+// this function will contain all finalized segments, except for the last
+// segment, which is finalizing.
+//
 // The remaining segments will be in sib.Segments.
 func (sib *SegmentedInputBuffer) EvictSegments() []*changepointspb.Segment {
 	evictedSegments := []*changepointspb.Segment{}
@@ -186,6 +216,22 @@ func (sib *SegmentedInputBuffer) EvictSegments() []*changepointspb.Segment {
 	}
 
 	sib.Segments = remainingSegments
+
+	// If the last segment is finalized, we also add a finalizing segment
+	// to the end of the evicted segments.
+	l := len(evictedSegments)
+	if l > 0 && evictedSegments[l-1].State == changepointspb.SegmentState_FINALIZED {
+		firstRemainingSeg := remainingSegments[0]
+		evictedSegments = append(evictedSegments, &changepointspb.Segment{
+			State:                        changepointspb.SegmentState_FINALIZING,
+			HasStartChangepoint:          true,
+			StartPosition:                firstRemainingSeg.StartPosition,
+			StartHour:                    firstRemainingSeg.StartHour,
+			StartPositionLowerBound_99Th: firstRemainingSeg.StartPositionLowerBound99Th,
+			StartPositionUpperBound_99Th: firstRemainingSeg.StartPositionUpperBound99Th,
+			FinalizedCounts:              &changepointspb.Counts{},
+		})
+	}
 	return evictedSegments
 }
 
@@ -257,6 +303,8 @@ func (ib *Buffer) evictFinalizingSegment(endPos int, seg *Segment) (evicted *cha
 		HasStartChangepoint:            seg.HasStartChangepoint,
 		StartPosition:                  seg.StartPosition,
 		StartHour:                      seg.StartHour,
+		StartPositionLowerBound_99Th:   seg.StartPositionLowerBound99Th,
+		StartPositionUpperBound_99Th:   seg.StartPositionUpperBound99Th,
 		MostRecentUnexpectedResultHour: evictedMostRecentHour,
 	}
 

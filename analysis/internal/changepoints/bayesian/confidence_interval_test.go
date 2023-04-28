@@ -166,3 +166,38 @@ func BenchmarkChangePointPositionConfidenceInterval(b *testing.B) {
 		}
 	}
 }
+
+func TestConfidenceIntervalForChangePoints(t *testing.T) {
+	Convey("Confidence Interval For ChangePoints", t, func() {
+		a := ChangepointPredictor{
+			HasUnexpectedPrior: BetaDistribution{
+				Alpha: 0.3,
+				Beta:  0.5,
+			},
+			UnexpectedAfterRetryPrior: BetaDistribution{
+				Alpha: 0.5,
+				Beta:  0.5,
+			},
+		}
+		var (
+			positions     = []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21}
+			total         = []int{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+			hasUnexpected = []int{0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0}
+		)
+		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		cpIndices := []int{7, 14}
+		cps := ConfidenceIntervalForChangePoints(a, vs, ConfidenceIntervalTail, cpIndices)
+		So(cps, ShouldResemble, []inputbuffer.ChangePoint{
+			{
+				NominalIndex:        7,
+				LowerBound99ThIndex: 4,
+				UpperBound99ThIndex: 9,
+			},
+			{
+				NominalIndex:        14,
+				LowerBound99ThIndex: 11,
+				UpperBound99ThIndex: 16,
+			},
+		})
+	})
+}
