@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aae5422a_e8dcf7e2",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T00:30:57Z",
+      "side": 1,
+      "message": "Design sugggestion:\n\n```\ntype Changepoint struct {\n   NominalIndex int\n   LowerBound99ThIndex int\n   UpperBound99ThIndex int\n}\n\nfunc (ib *Buffer) Segmentize(changepoints []Changepoint) *SegmentedInputBuffer {\n   ...\n}\n```\n\n(i.e. fold RunConfidenceAnalysis into Segmentize, accept the confidence interval as an extension to the nominal changepoint position)\n\nThis:\n1. avoids the coupling between input buffer and the bayesian changepoint analysis, and \n2. simplifies the creation of a SegmentedInputBuffer, avoiding the \u0027partially initialized\u0027 SegmentedInputBuffer state that currently exists between Segmentize and RunConfidenceAnalysis calls. During the current partially initialized state, calling a method on the type may produce erroneous results (may be missing confidence interval).\n\nAlong the same lines, it might be nice to add a helper method to bayesian.go to return the []Changepoint directly.",
+      "revId": "92cbe09fa8c3b0248cce4b4db9b5a7f94f6917ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "465d7f88_48dda910",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T00:30:57Z",
+      "side": 1,
+      "message": "replace with: of the starting commit position of the next segment",
+      "range": {
+        "startLine": 162,
+        "startChar": 44,
+        "endLine": 162,
+        "endChar": 64
+      },
+      "revId": "92cbe09fa8c3b0248cce4b4db9b5a7f94f6917ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a479810_84713cd4",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T00:30:57Z",
+      "side": 1,
+      "message": "nit: suggest inserting full stop here, starting new sentence (sentences which are too long are harder to read.)",
+      "range": {
+        "startLine": 163,
+        "startChar": 24,
+        "endLine": 163,
+        "endChar": 25
+      },
+      "revId": "92cbe09fa8c3b0248cce4b4db9b5a7f94f6917ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03a5cca9_4258b921",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T00:30:57Z",
+      "side": 1,
+      "message": "optional: I wonder if we can reduce complexity by folding this case together with the \n```\n// If the buffer is full, evict part of it to the finalizing segment.\n```\n\ncase above. That is, if we added a finalized segment, we will also enter the evictFinalizingSegment flow regardless of the buffer capacity situation, albeit with an endPos of -1 (inclusive) / 0 (exclusive) (or whatever the buffer capacity situation dictates, whichever is greater).",
+      "revId": "92cbe09fa8c3b0248cce4b4db9b5a7f94f6917ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eb92808_dc510a5e",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T00:30:57Z",
+      "side": 1,
+      "message": "not this CL: should we include the StartPositionLowerBound_99Th, StartPositionUpperBound_99Th?\n\nIt is only a very narrow envelope in which this matters right now, namely where a large number of verdicts are inserted in one go, and we evict need to finalized segments as well as a finalizing segment due to buffer capacity limits.\n\nI note callers don\u0027t currently use the type in a way that this will matter, but this type shouldn\u0027t really rely on that being the case.",
+      "revId": "92cbe09fa8c3b0248cce4b4db9b5a7f94f6917ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
