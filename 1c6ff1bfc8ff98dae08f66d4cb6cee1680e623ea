@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e039fd80_0f963de0",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/lib/cq.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-04-28T21:17:08Z",
+      "side": 1,
+      "message": "oops 😞",
+      "parentUuid": "af7fb469_31eb0c9e",
+      "range": {
+        "startLine": 61,
+        "startChar": 48,
+        "endLine": 61,
+        "endChar": 57
+      },
+      "revId": "1c6ff1bfc8ff98dae08f66d4cb6cee1680e623ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e31923f1_fde21b78",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76eef4e4_505ba935",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/cq_group.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-04-28T21:17:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e31923f1_fde21b78",
+      "range": {
+        "startLine": 120,
+        "startChar": 8,
+        "endLine": 120,
+        "endChar": 18
+      },
+      "revId": "1c6ff1bfc8ff98dae08f66d4cb6cee1680e623ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93aded85_e7c1dc10",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-04-28T21:01:33Z",
       "side": 1,
       "message": "I\u0027d remove this param. I guess infra teams just omit owner_group_allowlist to allow all owners, instead. For testing purposes, this [\"all\"] doesn\u0027t provide additional coverage from the sample config at L540, anyways.",
+      "range": {
+        "startLine": 546,
+        "startChar": 12,
+        "endLine": 546,
+        "endChar": 44
+      },
+      "revId": "1c6ff1bfc8ff98dae08f66d4cb6cee1680e623ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7eaf422_bd9f1631",
+        "filename": "lucicfg/testdata/full_example.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-04-28T21:17:08Z",
+      "side": 1,
+      "message": "Make sense. Done!",
+      "parentUuid": "93aded85_e7c1dc10",
       "range": {
         "startLine": 546,
         "startChar": 12,
