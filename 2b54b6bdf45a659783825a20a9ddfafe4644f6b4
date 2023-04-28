@@ -119,6 +119,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a57c58_65ceec94",
+        "filename": "analysis/frontend/ui/src/components/rule/bug_info/bug_info.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-04-28T06:16:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5569f1a_c0fee8df",
+      "range": {
+        "startLine": 82,
+        "startChar": 40,
+        "endLine": 82,
+        "endChar": 47
+      },
+      "revId": "2b54b6bdf45a659783825a20a9ddfafe4644f6b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1521c6e9_e950bb79",
