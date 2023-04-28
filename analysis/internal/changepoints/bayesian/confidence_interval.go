@@ -20,6 +20,12 @@ import (
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
 )
 
+const (
+	// Confidence interval tail is the default tail value for confidence analysis.
+	// 0.005 tail gives 99% confidence interval.
+	ConfidenceIntervalTail = 0.005
+)
+
 // ChangepointPositionConfidenceInterval returns the (100% - (2 * tail))
 // two-tailed confidence interval for a changepoint that occurs in the
 // given slice of history.
@@ -122,4 +128,31 @@ func (a ChangepointPredictor) ChangepointPositionConfidenceInterval(history []in
 	}
 
 	return changepointIndices[min], changepointIndices[max]
+}
+
+// ConfidenceIntervalForChangePoints runs confidence interval analysis for
+// history given changepointIndices.
+// history is sorted by commit position ascendingly (oldest commit first).
+// changepointIndices is the indices for changepoints in history. It is sorted
+// ascendingly (lowest indices first).
+func ConfidenceIntervalForChangePoints(a ChangepointPredictor, history []inputbuffer.PositionVerdict, tail float64, changepointIndices []int) []inputbuffer.ChangePoint {
+	// For simplicity, we add a fake index to the end.
+	ids := make([]int, len(changepointIndices)+1)
+	copy(ids, changepointIndices)
+	ids[len(ids)-1] = len(history)
+
+	result := []inputbuffer.ChangePoint{}
+	startIndex := 0
+	for i := 1; i < len(ids); i++ {
+		vds := history[startIndex:ids[i]]
+		// min and max needs to be offset by startIndex.
+		min, max := a.ChangepointPositionConfidenceInterval(vds, ConfidenceIntervalTail)
+		result = append(result, inputbuffer.ChangePoint{
+			NominalIndex:        ids[i-1],
+			LowerBound99ThIndex: min + startIndex,
+			UpperBound99ThIndex: max + startIndex,
+		})
+		startIndex = ids[i-1]
+	}
+	return result
 }

@@ -197,7 +197,8 @@ func runChangePointAnalysis(tvb *TestVariantBranch) {
 		},
 	}
 	history := tvb.InputBuffer.MergeBuffer()
-	changepoints := a.IdentifyChangepoints(history)
+	changepointIndices := a.IdentifyChangepoints(history)
+	changepoints := bayesian.ConfidenceIntervalForChangePoints(a, history, bayesian.ConfidenceIntervalTail, changepointIndices)
 	sib := tvb.InputBuffer.Segmentize(changepoints)
 	evictedSegment := sib.EvictSegments()
 	tvb.UpdateOutputBuffer(evictedSegment)
