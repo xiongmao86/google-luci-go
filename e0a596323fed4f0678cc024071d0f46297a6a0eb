@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "854f7190_5a9211c2",
+        "filename": "analysis/internal/testverdicts/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T04:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b21be184_5d582009",
+      "range": {
+        "startLine": 41,
+        "startChar": 36,
+        "endLine": 41,
+        "endChar": 44
+      },
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57fe9398_a84f5f79",
@@ -41,6 +65,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8446b6b6_f5a06329",
+        "filename": "analysis/internal/testverdicts/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T04:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57fe9398_a84f5f79",
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef0f06e9_0b26e080",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-04-28T03:03:02Z",
       "side": 1,
       "message": "Nits: Do we only close the bqClient and mwClient?\nMay be \"Ensure both bqClient and mwClient are close, even if one panics or fails\"?",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e2735f_a1f38997",
+        "filename": "analysis/internal/testverdicts/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T04:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef0f06e9_0b26e080",
       "range": {
         "startLine": 64,
         "startChar": 11,
@@ -87,6 +153,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e4fe46f_1ce589bb",
+        "filename": "analysis/internal/testverdicts/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T04:27:49Z",
+      "side": 1,
+      "message": "Updated the naming of the variable here, but leaving the type in the other package as-is as that will delay landing this CL (needs another code review approval).",
+      "parentUuid": "c15a5e5d_cbff98e7",
+      "range": {
+        "startLine": 85,
+        "startChar": 4,
+        "endLine": 85,
+        "endChar": 17
+      },
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0566584_0002422a",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-04-28T03:03:02Z",
       "side": 1,
       "message": "Is there any reasons why you use the name \"s\" for Client?",
+      "range": {
+        "startLine": 98,
+        "startChar": 6,
+        "endLine": 98,
+        "endChar": 7
+      },
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02997fe1_b84daac9",
+        "filename": "analysis/internal/testverdicts/client.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T04:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0566584_0002422a",
       "range": {
         "startLine": 98,
         "startChar": 6,
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d2b5b6_2e647a73",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T04:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b7b5170_632c3196",
+      "range": {
+        "startLine": 45,
+        "startChar": 34,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0396cbd_ae9a9a4b",
@@ -152,6 +290,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "44976182_f74b4805",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T04:27:49Z",
+      "side": 1,
+      "message": "I did half of what you\u0027re suggesting here... pre-allocate array to correct capacity for efficiency, but continuing to use append and range expressions as I think that is slightly more idiomatic.",
+      "parentUuid": "c0396cbd_ae9a9a4b",
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e48900d9_7828c237",
         "filename": "analysis/internal/testverdicts/export.go",
         "patchSetId": 8
@@ -163,6 +319,24 @@
       "writtenOn": "2023-04-28T03:03:02Z",
       "side": 1,
       "message": "Do you want to print out the name here too?",
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0aed9af_f8508e9e",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T04:27:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e48900d9_7828c237",
       "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9868443_03dad7fc",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T04:27:49Z",
+      "side": 1,
+      "message": "Renamed field to UnexpectedNonSkippedNonPassed to remove the ambiguity.",
+      "parentUuid": "ce1eae51_c790dd6b",
+      "range": {
+        "startLine": 159,
+        "startChar": 21,
+        "endLine": 159,
+        "endChar": 23
+      },
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0df9500_24b3378e",
@@ -203,6 +401,24 @@
       "writtenOn": "2023-04-28T03:03:02Z",
       "side": 1,
       "message": "Is it save to delete the critical field (is it being used)? Should we mark it as reserved instead of changing the number?",
+      "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45893d2e_4e9cfe09",
+        "filename": "analysis/proto/bq/test_verdict_row.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-04-28T04:27:49Z",
+      "side": 1,
+      "message": "I think it is safe, the protos were only landed a few days ago and are not used yet...",
+      "parentUuid": "f0df9500_24b3378e",
       "revId": "e0a596323fed4f0678cc024071d0f46297a6a0eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
