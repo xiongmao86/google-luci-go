@@ -12,19 +12,22 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package inputbuffer
+// Package testutil contains test utilities.
+package testutil
 
 import (
 	"time"
+
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/types"
 )
 
-func Verdicts(positions, total, hasUnexpected []int) []PositionVerdict {
+func Verdicts(positions, total, hasUnexpected []int) []types.PositionVerdict {
 	retried := make([]int, len(total))
 	unexpectedAfterRetry := make([]int, len(total))
 	return VerdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAfterRetry)
 }
 
-func VerdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAfterRetry []int) []PositionVerdict {
+func VerdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAfterRetry []int) []types.PositionVerdict {
 	if len(total) != len(hasUnexpected) {
 		panic("length mismatch between total and hasUnexpected")
 	}
@@ -34,7 +37,7 @@ func VerdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAft
 	if len(total) != len(unexpectedAfterRetry) {
 		panic("length mismatch between total and unexpectedAfterRetry")
 	}
-	result := make([]PositionVerdict, 0, len(total))
+	result := make([]types.PositionVerdict, 0, len(total))
 	for i := range total {
 		// From top to bottom, these are increasingly restrictive.
 		totalCount := total[i]                          // Total number of test runs in this verdict.
@@ -42,15 +45,15 @@ func VerdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAft
 		retriedCount := retried[i]                      // As above, plus at least two results in total.
 		unexpectedAfterRetry := unexpectedAfterRetry[i] // As above, plus all test runs have only unexpected results.
 
-		verdict := PositionVerdict{
+		verdict := types.PositionVerdict{
 			CommitPosition: positions[i],
 			Hour:           time.Unix(int64(3600*(i+1)), 0),
 		}
 		if hasUnexpectedCount == 0 && totalCount == 1 {
 			verdict.IsSimpleExpected = true
 		} else {
-			verdict.Details = VerdictDetails{
-				Runs: []Run{
+			verdict.Details = types.VerdictDetails{
+				Runs: []types.Run{
 					{
 						// Duplicate result, should be ignored.
 						IsDuplicate:           true,
@@ -61,20 +64,20 @@ func VerdictsWithRetries(positions, total, hasUnexpected, retried, unexpectedAft
 			}
 			for i := 0; i < totalCount; i++ {
 				if i < unexpectedAfterRetry {
-					verdict.Details.Runs = append(verdict.Details.Runs, Run{
+					verdict.Details.Runs = append(verdict.Details.Runs, types.Run{
 						UnexpectedResultCount: 2,
 					})
 				} else if i < retriedCount {
-					verdict.Details.Runs = append(verdict.Details.Runs, Run{
+					verdict.Details.Runs = append(verdict.Details.Runs, types.Run{
 						UnexpectedResultCount: 1,
 						ExpectedResultCount:   1,
 					})
 				} else if i < hasUnexpectedCount {
-					verdict.Details.Runs = append(verdict.Details.Runs, Run{
+					verdict.Details.Runs = append(verdict.Details.Runs, types.Run{
 						UnexpectedResultCount: 1,
 					})
 				} else {
-					verdict.Details.Runs = append(verdict.Details.Runs, Run{
+					verdict.Details.Runs = append(verdict.Details.Runs, types.Run{
 						ExpectedResultCount: 1,
 					})
 				}

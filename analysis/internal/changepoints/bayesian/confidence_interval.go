@@ -18,6 +18,13 @@ import (
 	"math"
 
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/types"
+)
+
+const (
+	// Confidence interval tail is the default tail value for confidence analysis.
+	// 0.005 tail gives 99% confidence interval.
+	ConfidenceIntervalTail = 0.005
 )
 
 // ChangepointPositionConfidenceInterval returns the (100% - (2 * tail))
@@ -31,7 +38,7 @@ import (
 // [3, 9], [10, 15], [16, 21].
 // To analyze the confidence interval around change point at position 16, we
 // will run this function with the slice of history between 10 and 21.
-func (a ChangepointPredictor) ChangepointPositionConfidenceInterval(history []inputbuffer.PositionVerdict, tail float64) (min int, max int) {
+func (a ChangepointPredictor) ChangepointPositionConfidenceInterval(history []types.PositionVerdict, tail float64) (min int, max int) {
 	length := len(history)
 	if length == 0 {
 		panic("test history is empty")
@@ -122,4 +129,31 @@ func (a ChangepointPredictor) ChangepointPositionConfidenceInterval(history []in
 	}
 
 	return changepointIndices[min], changepointIndices[max]
+}
+
+// ConfidenceIntervalForChangePoints runs confidence interval analysis for
+// history given changepointIndices.
+// history is sorted by commit position ascendingly (oldest commit first).
+// changepointIndices is the indices for changepoints in history. It is sorted
+// ascendingly (lowest indices first).
+func ConfidenceIntervalForChangePoints(a ChangepointPredictor, history []types.PositionVerdict, tail float64, changepointIndices []int) []inputbuffer.ChangePoint {
+	// For simplicity, we add a fake index to the end.
+	ids := make([]int, len(changepointIndices)+1)
+	copy(ids, changepointIndices)
+	ids[len(ids)-1] = len(history)
+
+	result := []inputbuffer.ChangePoint{}
+	startIndex := 0
+	for i := 1; i < len(ids); i++ {
+		vds := history[startIndex:ids[i]]
+		// min and max needs to be offset by startIndex.
+		min, max := a.ChangepointPositionConfidenceInterval(vds, ConfidenceIntervalTail)
+		result = append(result, inputbuffer.ChangePoint{
+			NominalIndex:        ids[i-1],
+			LowerBound99ThIndex: min + startIndex,
+			UpperBound99ThIndex: max + startIndex,
+		})
+		startIndex = ids[i-1]
+	}
+	return result
 }

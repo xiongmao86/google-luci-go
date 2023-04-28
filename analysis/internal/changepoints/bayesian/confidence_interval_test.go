@@ -19,6 +19,8 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/testutil"
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer/types"
 )
 
 func TestChangePointPositionConfidenceInterval(t *testing.T) {
@@ -38,7 +40,7 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 			total         = []int{2, 2, 1, 1, 2, 2}
 			hasUnexpected = []int{0, 0, 0, 1, 2, 2}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := testutil.Verdicts(positions, total, hasUnexpected)
 		min, max := a.ChangepointPositionConfidenceInterval(vs, 0.005)
 		So(min, ShouldEqual, 1)
 		So(max, ShouldEqual, 4)
@@ -50,7 +52,7 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 			total         = []int{2, 2, 2, 2, 2, 2, 2, 2}
 			hasUnexpected = []int{0, 0, 0, 0, 1, 1, 1, 1}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := testutil.Verdicts(positions, total, hasUnexpected)
 		min, max := a.ChangepointPositionConfidenceInterval(vs, 0.005)
 		So(min, ShouldEqual, 2)
 		So(max, ShouldEqual, 6)
@@ -62,7 +64,7 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 			total         = []int{3, 3, 1, 2, 3, 3}
 			hasUnexpected = []int{0, 0, 0, 2, 3, 3}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := testutil.Verdicts(positions, total, hasUnexpected)
 		min, max := a.ChangepointPositionConfidenceInterval(vs, 0.005)
 		// There is only 1 possible position for change point
 		So(min, ShouldEqual, 2)
@@ -75,7 +77,7 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 			total         = []int{2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}
 			hasUnexpected = []int{0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := testutil.Verdicts(positions, total, hasUnexpected)
 		min, max := a.ChangepointPositionConfidenceInterval(vs, 0.005)
 		So(min, ShouldEqual, 1)
 		So(max, ShouldEqual, 13)
@@ -87,7 +89,7 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 			total         = []int{2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}
 			hasUnexpected = []int{1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2}
 		)
-		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		vs := testutil.Verdicts(positions, total, hasUnexpected)
 		min, max := a.ChangepointPositionConfidenceInterval(vs, 0.005)
 		So(min, ShouldEqual, 1)
 		So(max, ShouldEqual, 13)
@@ -101,7 +103,7 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 			retries              = []int{2, 2, 2, 2, 2, 2, 2, 2}
 			unexpectedAfterRetry = []int{0, 0, 0, 0, 2, 2, 2, 2}
 		)
-		vs := inputbuffer.VerdictsWithRetries(positions, total, hasUnexpected, retries, unexpectedAfterRetry)
+		vs := testutil.VerdictsWithRetries(positions, total, hasUnexpected, retries, unexpectedAfterRetry)
 		min, max := a.ChangepointPositionConfidenceInterval(vs, 0.005)
 		So(min, ShouldEqual, 2)
 		So(max, ShouldEqual, 5)
@@ -115,7 +117,7 @@ func TestChangePointPositionConfidenceInterval(t *testing.T) {
 			retries              = []int{3, 3, 3, 1, 3, 3, 3, 3}
 			unexpectedAfterRetry = []int{3, 3, 3, 1, 0, 0, 1, 1}
 		)
-		vs := inputbuffer.VerdictsWithRetries(positions, total, hasUnexpected, retries, unexpectedAfterRetry)
+		vs := testutil.VerdictsWithRetries(positions, total, hasUnexpected, retries, unexpectedAfterRetry)
 		min, max := a.ChangepointPositionConfidenceInterval(vs, 0.005)
 		So(min, ShouldEqual, 1)
 		So(max, ShouldEqual, 3)
@@ -137,20 +139,20 @@ func BenchmarkChangePointPositionConfidenceInterval(b *testing.B) {
 		},
 	}
 
-	var vs []inputbuffer.PositionVerdict
+	var vs []types.PositionVerdict
 
 	for i := 0; i <= 1000; i++ {
-		vs = append(vs, inputbuffer.PositionVerdict{
+		vs = append(vs, types.PositionVerdict{
 			CommitPosition:   i,
 			IsSimpleExpected: true,
 		})
 	}
 	for i := 1001; i < 2000; i++ {
-		vs = append(vs, inputbuffer.PositionVerdict{
+		vs = append(vs, types.PositionVerdict{
 			CommitPosition:   i,
 			IsSimpleExpected: false,
-			Details: inputbuffer.VerdictDetails{
-				Runs: []inputbuffer.Run{
+			Details: types.VerdictDetails{
+				Runs: []types.Run{
 					{
 						UnexpectedResultCount: 1,
 					},
@@ -165,4 +167,39 @@ func BenchmarkChangePointPositionConfidenceInterval(b *testing.B) {
 			panic("Invalid result")
 		}
 	}
+}
+
+func TestConfidenceIntervalForChangePoints(t *testing.T) {
+	Convey("Confidence Interval For ChangePoints", t, func() {
+		a := ChangepointPredictor{
+			HasUnexpectedPrior: BetaDistribution{
+				Alpha: 0.3,
+				Beta:  0.5,
+			},
+			UnexpectedAfterRetryPrior: BetaDistribution{
+				Alpha: 0.5,
+				Beta:  0.5,
+			},
+		}
+		var (
+			positions     = []int{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21}
+			total         = []int{1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1}
+			hasUnexpected = []int{0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0}
+		)
+		vs := testutil.Verdicts(positions, total, hasUnexpected)
+		cpIndices := []int{7, 14}
+		cps := ConfidenceIntervalForChangePoints(a, vs, ConfidenceIntervalTail, cpIndices)
+		So(cps, ShouldResemble, []inputbuffer.ChangePoint{
+			{
+				NominalIndex:        7,
+				LowerBound99ThIndex: 4,
+				UpperBound99ThIndex: 9,
+			},
+			{
+				NominalIndex:        14,
+				LowerBound99ThIndex: 11,
+				UpperBound99ThIndex: 16,
+			},
+		})
+	})
 }
