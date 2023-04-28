@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0307c34d_a54beee9",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-28T06:27:15Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "aae5422a_e8dcf7e2",
+      "revId": "92cbe09fa8c3b0248cce4b4db9b5a7f94f6917ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "465d7f88_48dda910",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-04-28T00:30:57Z",
       "side": 1,
       "message": "replace with: of the starting commit position of the next segment",
+      "range": {
+        "startLine": 162,
+        "startChar": 44,
+        "endLine": 162,
+        "endChar": 64
+      },
+      "revId": "92cbe09fa8c3b0248cce4b4db9b5a7f94f6917ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cd1935e_23aef6f4",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-28T06:27:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "465d7f88_48dda910",
       "range": {
         "startLine": 162,
         "startChar": 44,
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d52d7182_9540ba78",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-28T06:27:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a479810_84713cd4",
+      "range": {
+        "startLine": 163,
+        "startChar": 24,
+        "endLine": 163,
+        "endChar": 25
+      },
+      "revId": "92cbe09fa8c3b0248cce4b4db9b5a7f94f6917ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03a5cca9_4258b921",
@@ -81,6 +147,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed37d238_233f303c",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-28T06:27:15Z",
+      "side": 1,
+      "message": "I actually tried this before moving this piece of code to the end. The reason I didn\u0027t like it was because although the code is shorter, we need to set endPos to -1, so it\u0027s seems more like a hack, and the logic was also not so clear.\n\nI think putting at it the end makes it more explicit, and also it corresponds to the comment for this function.",
+      "parentUuid": "03a5cca9_4258b921",
+      "revId": "92cbe09fa8c3b0248cce4b4db9b5a7f94f6917ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eb92808_dc510a5e",
@@ -94,6 +178,24 @@
       "writtenOn": "2023-04-28T00:30:57Z",
       "side": 1,
       "message": "not this CL: should we include the StartPositionLowerBound_99Th, StartPositionUpperBound_99Th?\n\nIt is only a very narrow envelope in which this matters right now, namely where a large number of verdicts are inserted in one go, and we evict need to finalized segments as well as a finalizing segment due to buffer capacity limits.\n\nI note callers don\u0027t currently use the type in a way that this will matter, but this type shouldn\u0027t really rely on that being the case.",
+      "revId": "92cbe09fa8c3b0248cce4b4db9b5a7f94f6917ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a1b2188_2e62099b",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-28T06:27:15Z",
+      "side": 1,
+      "message": "Thanks. I added StartPositionLowerBound_99Th and StartPositionUpperBound_99Th in this CL as well, and updated the tests.",
+      "parentUuid": "0eb92808_dc510a5e",
       "revId": "92cbe09fa8c3b0248cce4b4db9b5a7f94f6917ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
