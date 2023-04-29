@@ -41,6 +41,9 @@ type TestVariantBranch struct {
 	FinalizingSegment *changepointspb.Segment
 	// Store all the finalized segments for the test variant branch.
 	FinalizedSegments *changepointspb.Segments
+	// If this is true, it means we should trigger a write of FinalizedSegments
+	// to Spanner.
+	IsFinalizedSegmentsDirty bool
 }
 
 // InsertToInputBuffer inserts data of a new test variant into the input
@@ -64,6 +67,7 @@ func (tvb *TestVariantBranch) InsertFinalizedSegment(segment *changepointspb.Seg
 		panic("insert older segment to FinalizedSegments")
 	}
 	tvb.FinalizedSegments.Segments = append(tvb.FinalizedSegments.Segments, segment)
+	tvb.IsFinalizedSegmentsDirty = true
 }
 
 // UpdateOutputBuffer updates the output buffer with the evicted segments from
