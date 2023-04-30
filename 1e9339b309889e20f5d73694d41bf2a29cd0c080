@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef74cc06_2a523fa2",
+        "filename": "analysis/internal/clustering/rules/exporter/client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-04-30T20:11:52Z",
+      "side": 1,
+      "message": "Nits: \"If this method failed for some reason\"?",
+      "revId": "1e9339b309889e20f5d73694d41bf2a29cd0c080",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
