@@ -33,7 +33,7 @@ export const LoginPage = observer(() => {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const isLoggedIn = ![undefined, ANONYMOUS_IDENTITY].includes(store.authState.userIdentity);
+  const isLoggedIn = ![undefined, ANONYMOUS_IDENTITY].includes(store.authState.identity);
 
   useEffect(() => {
     if (!isLoggedIn) {
