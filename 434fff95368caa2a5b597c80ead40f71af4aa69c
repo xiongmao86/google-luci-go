@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f91da9e_a08af6b3",
+        "filename": "milo/ui/src/libs/auth_state.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-01T04:37:36Z",
+      "side": 1,
+      "message": "nit: should this be updated? 2023?",
+      "revId": "434fff95368caa2a5b597c80ead40f71af4aa69c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43809e95_b887dd97",
+        "filename": "milo/ui/src/pages/test_results_tab/count_indicator_test.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-01T04:37:36Z",
+      "side": 1,
+      "message": "nit: sort imports?",
+      "revId": "434fff95368caa2a5b597c80ead40f71af4aa69c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
