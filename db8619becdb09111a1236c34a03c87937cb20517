@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "942f3ae6_284aa961",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-01T01:33:52Z",
+      "side": 1,
+      "message": "Quick CL to show an explanation next to the analysis status if the analysis was canceled.\n\nScreenshot: https://screenshot.googleplex.com/9s4tTXBwNsqjTpN",
+      "revId": "db8619becdb09111a1236c34a03c87937cb20517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
