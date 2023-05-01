@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d399a32d_5edc6a24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-01T04:42:38Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "af205d623b758dab8baf27ee77a4e76e4c68239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9f5f3b3_4f7e9ee2",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-01T04:42:38Z",
+      "side": 1,
+      "message": "nit: What about updating this to have the following signature? This should be more ergonomic for the caller and removes the possibility for inconsistent changepoint predictors or `history` to be used between the `IdentifyChangepoints` and `ChangepointPositionConfidenceInterval` calls:\n\n```\nfunc (a ChangepointPredictor) Changepoints(history []types.PositionVerdict, tail float64) []inputbuffer.Changepoint {\n   changepointIndicies :\u003d a.IdentifyChangepoints(history)\n   ...\n   // rest of this current method\n}\n```\n\nFollowing this change, `IdentifyChangepoints` and `ChangepointPositionConfidenceInterval` could then be made package-private.\n\nThe usage then changes from \n\n```\na :\u003d ChangepointPredictor{...}\nchangepointIndices :\u003d a.IdentifyChangepoints(history)\nchangepoints :\u003d bayesian.ConfidenceIntervalForChangePoints(a, history, bayesian.ConfidenceIntervalTail, changepointIndices)\n```\n\nto\n\n```\na :\u003d ChangepointPredictor{...}\nchangepoints :\u003d a.Changepoints(history, bayesian.ConfidenceIntervalTail)\n```",
+      "range": {
+        "startLine": 138,
+        "startChar": 5,
+        "endLine": 138,
+        "endChar": 38
+      },
+      "revId": "af205d623b758dab8baf27ee77a4e76e4c68239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c06540_67c0a064",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-01T04:42:38Z",
+      "side": 1,
+      "message": "very nit: we have some inconsistent capitalisation as regards change points. We use \u0027changepoint\u0027 in many places, and \u0027changePoint\u0027 in others. Can we do a find-replace to make things consistent?\n\nBased on https://arxiv.org/abs/2003.06222 (which writes it as \"change point\"), I figure \"changePoint\" is probably correct.\n\nIt\u0027s very minor, we can deal with in another CL, if you prefer.",
+      "range": {
+        "startLine": 138,
+        "startChar": 26,
+        "endLine": 138,
+        "endChar": 38
+      },
+      "revId": "af205d623b758dab8baf27ee77a4e76e4c68239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84d1b871_ab4904cc",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-01T04:42:38Z",
+      "side": 1,
+      "message": "optional: I wonder if this code could be simplified if we did:\n```\nsegments :\u003d make([]*Segment, len(changepoints)+1)\n```\nand in this loop went:\n```\nsegments[i+1] \u003d sw\n```\n\nAnd below:\n```\nsegments[0] \u003d sw\n```\n\nThis would allow elimination of the segments reversal at the end.\n\nI suppose we would need to exit early if history had zero length, though.",
+      "revId": "af205d623b758dab8baf27ee77a4e76e4c68239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feb3cd10_0d10876f",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-01T04:42:38Z",
+      "side": 1,
+      "message": "optional/not this CL: the method signature could be simplified to just history []PositionVerdict, with the caller using golang\u0027s subslicing feature, i.e.\n\n`segmentCounts(history[startIndex:endIndex+1])`\n\nI think this slightly improves readability by avoiding the ability mix up startIndex + endIndex and making it clear to the caller what slice of history the method will operate on.",
+      "range": {
+        "startLine": 326,
+        "startChar": 19,
+        "endLine": 326,
+        "endChar": 74
+      },
+      "revId": "af205d623b758dab8baf27ee77a4e76e4c68239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78296302_c92250d3",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-01T04:42:38Z",
+      "side": 1,
+      "message": "optional: ditto here",
+      "revId": "af205d623b758dab8baf27ee77a4e76e4c68239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
