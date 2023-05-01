@@ -56,6 +56,30 @@
       },
       "revId": "db8619becdb09111a1236c34a03c87937cb20517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b26dfd94_e57c5f10",
+        "filename": "bisection/frontend/ui/src/components/analysis_overview/analysis_overview.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-01T08:11:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25c21de6_d4ba1f06",
+      "range": {
+        "startLine": 170,
+        "startChar": 36,
+        "endLine": 170,
+        "endChar": 62
+      },
+      "revId": "db8619becdb09111a1236c34a03c87937cb20517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
