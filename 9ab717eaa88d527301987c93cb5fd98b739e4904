@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0145c08c_13fb0e56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-05-01T15:37:53Z",
+      "side": 1,
+      "message": "I assume this\u0027ll get auto-deployed to dev \u0026 will need some manual pushing to get it to prod?",
+      "revId": "9ab717eaa88d527301987c93cb5fd98b739e4904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
