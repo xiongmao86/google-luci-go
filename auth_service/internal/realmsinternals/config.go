@@ -15,12 +15,17 @@
 package realmsinternals
 
 import (
+	"bytes"
 	"context"
+	"encoding/base64"
+	"encoding/gob"
 	"fmt"
+	"sort"
 	"sync"
 
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/auth_service/internal/permissions"
+	"go.chromium.org/luci/common/data/sortby"
 	"go.chromium.org/luci/common/errors"
 	realmsconf "go.chromium.org/luci/common/proto/realms"
 	"go.chromium.org/luci/config"
@@ -66,9 +71,267 @@ func UpdateRealms(revs []*RealmsCfgRev) {
 	// TODO(cjacomet): Implement
 }
 
-func ExpandRealms(db *permissions.PermissionsDB, projectID string, realmsCfg *realmsconf.RealmsCfg) *protocol.Realms {
-	// TODO(cjacomet): Implement
-	return nil
+// ExpandRealms expands a realmsconf.RealmsCfg into a flat protocol.Realms.
+//
+// The returned protocol.Realms contains realms and permissions of a single
+// project only. Permissions not mentioned in the project's realms are omitted.
+// All protocol.Permission messages have names only (no metadata). api_version field
+// is omitted.
+//
+// All such protocol.Realms messages across all projects (plus a list of all
+// defined permissions with all their metadata) are later merged together into
+// a final universal protocol.Realms by merge() in the replication phase.
+func ExpandRealms(db *permissions.PermissionsDB, projectID string, realmsCfg *realmsconf.RealmsCfg) (*protocol.Realms, error) {
+	// internal is True when expanding internal realms (defined in a service
+	// config file). Such realms can use internal roles and permissions and
+	// they do not have implicit root bindings (since they are not associated
+	// with any "project:<X>" identity used in implicit root bindings).
+	internal := projectID == realms.InternalProject
+
+	// TODO(cjacomet): Add extra validation step to ensure code hasn't changed
+
+	bindings := []*realmsconf.Binding{}
+	if !internal {
+		bindings = db.ImplicitRootBindings(projectID)
+	}
+	realmsMap := toRealmsMap(realmsCfg, bindings)
+
+	realmsList := make([]*realmsconf.Realm, 0, len(realmsMap))
+	for _, v := range realmsMap {
+		realmsList = append(realmsList, v)
+	}
+	sort.Slice(realmsList, func(i, j int) bool {
+		return realmsList[i].GetName() < realmsList[j].GetName()
+	})
+	customRolesMap := make(map[string]*realmsconf.CustomRole, len(realmsCfg.GetCustomRoles()))
+	for _, r := range realmsCfg.GetCustomRoles() {
+		customRolesMap[r.GetName()] = r
+	}
+
+	condsSet := &ConditionsSet{
+		indexMapping: make(map[*realmsconf.Condition]uint32),
+		normalized:   make(map[string]*conditionMapTuple),
+	}
+	for _, realm := range realmsList {
+		for _, binding := range realm.Bindings {
+			for _, cond := range binding.Conditions {
+				condsSet.addCond(cond)
+			}
+		}
+	}
+	allConditions := condsSet.finalize()
+
+	rolesExpander := RolesExpander{
+		builtinRoles: db.Roles,
+		customRoles:  customRolesMap,
+		permissions:  map[string]uint32{},
+		roles:        map[string]*indexSet{},
+	}
+	realmsExpander := RealmsExpander{
+		rolesExpander: &rolesExpander,
+		condsSet:      condsSet,
+		realms:        realmsMap,
+		data:          map[string]*protocol.RealmData{},
+	}
+
+	type realmMappingObj struct {
+		name       string
+		permsThing map[string][]string
+	}
+
+	realmsReturn := []*realmMappingObj{}
+	var permsToPrincipal map[string][]string
+
+	for _, v := range realmsList {
+		// Build a mapping from a principal + conditions to the permissions set.
+		//
+		// Each map entry ---- means principal is granted the given set of permissions
+		// if all given conditions allow it.
+		//
+		// This step essentially deduplicates permission bindings that result from
+		// expanding realms and role inheritance chains.
+		principalToPerms := map[string]*indexSet{}
+		principalBindings, err := realmsExpander.perPrincipalBindings(v.GetName())
+		if err != nil {
+			return nil, err
+		}
+		for _, principal := range principalBindings {
+			key := toKey(principalPerms{Principal: principal.name, Conds: principal.conditions})
+			if _, ok := principalToPerms[key]; !ok {
+				principalToPerms[key] = emptyIndexSet()
+			}
+			principalToPerms[key].update(principal.permissions)
+		}
+
+		// Combine entries with the same set of permissions + conditions into one.
+		//
+		// Each map entry ---- means all principals are granted all given permissions
+		// if all given conditions allow it.
+		//
+		// This step merges principal sets of identical bindings to have a more compact
+		// final representation.
+		permsToPrincipal = map[string][]string{}
+		for wrap, perms := range principalToPerms {
+			wrapObj := toEntry(wrap)
+			permsNorm := perms.toSortedSlice()
+			wrapObjTwo := principalPerms{
+				Conds: wrapObj.Conds,
+				Perms: permsNorm,
+			}
+			key := toKey(wrapObjTwo)
+			permsToPrincipal[key] = append(permsToPrincipal[key], wrapObj.Principal)
+		}
+		realmsReturn = append(realmsReturn, &realmMappingObj{v.GetName(), permsToPrincipal})
+	}
+
+	perms, indexMap := rolesExpander.sortedPermissions()
+
+	permsSorted := make([]*protocol.Permission, 0, len(perms))
+	for _, p := range perms {
+		permsSorted = append(permsSorted, &protocol.Permission{
+			Name:     p,
+			Internal: internal,
+		})
+	}
+
+	realmsReturned := make([]*protocol.Realm, 0, len(realmsReturn))
+	for _, r := range realmsReturn {
+		realmsReturned = append(realmsReturned, &protocol.Realm{
+			Name:     r.name,
+			Bindings: toNormalizedBindings(permsToPrincipal, indexMap),
+			Data:     realmsExpander.realmData(r.name, []*protocol.RealmData{}),
+		})
+	}
+
+	return &protocol.Realms{
+		Permissions: permsSorted,
+		Conditions:  allConditions,
+		Realms:      realmsReturned,
+	}, nil
+}
+
+type principalPerms struct {
+	Principal string
+	Conds     []uint32
+	Perms     []uint32
+}
+
+func toKey(p principalPerms) string {
+	b := bytes.Buffer{}
+	e := gob.NewEncoder(&b)
+	err := e.Encode(p)
+	if err != nil {
+		fmt.Println(`failed gob Encode`, err)
+	}
+	return base64.StdEncoding.EncodeToString(b.Bytes())
+}
+
+func toEntry(key string) principalPerms {
+	m := principalPerms{}
+	by, err := base64.StdEncoding.DecodeString(key)
+	if err != nil {
+		fmt.Println(`failed base64 Decode`, err)
+	}
+	b := bytes.Buffer{}
+	b.Write(by)
+	d := gob.NewDecoder(&b)
+	err = d.Decode(&m)
+	if err != nil {
+		fmt.Println(`failed gob Decode`, err)
+	}
+	return m
+}
+
+func toRealmsMap(realmsCfg *realmsconf.RealmsCfg, implicitRootBindings []*realmsconf.Binding) map[string]*realmsconf.Realm {
+	realmsMap := map[string]*realmsconf.Realm{}
+	for _, r := range realmsCfg.GetRealms() {
+		realmsMap[r.GetName()] = r
+	}
+	root := &realmsconf.Realm{Name: realms.RootRealm}
+	if res, ok := realmsMap[realms.RootRealm]; ok {
+		root = res
+	}
+	root.Bindings = append(root.Bindings, implicitRootBindings...)
+	realmsMap[realms.RootRealm] = root
+	return realmsMap
+}
+
+type normalizedStruct struct {
+	permsSorted []uint32
+	conds       []uint32
+	princ       []string
+}
+
+// toNormalizedBindings produces a sorted slice of *protocol.Binding.
+//
+// Bindings are given as a map from principalPerms -> list of principles
+// that should have all given permission if all given conditions allow. In
+// the principalPerms only the permissions and conditions are filled.
+//
+// Conditions are specified as indexes in ConditionSet, we use them as they are,
+// since by consruction of ConditionsSet all conditions are in use and we don't
+// need any extra filtering (and consequently index remapping to skip gaps) as we
+// do for permissions.
+//
+// permsToPrincipal is a map mapping {Conds, Perms} -> principals.
+// indexMapping defines how to remap permission indexes (old -> new).
+func toNormalizedBindings(permsToPrincipal map[string][]string, indexMapping []uint32) []*protocol.Binding {
+	normalized := []*normalizedStruct{}
+	// idxSet := emptyIndexSet()
+
+	for k, principals := range permsToPrincipal {
+		obj := toEntry(k)
+		principalsCopy := make([]string, len(principals))
+		copy(principalsCopy, principals)
+		sort.Strings(principalsCopy)
+
+		idxSet := emptyIndexSet()
+		idxSet.update(IndexSetFromSlice(obj.Perms))
+		normalized = append(normalized, &normalizedStruct{
+			permsSorted: idxSet.toSortedSlice(),
+			conds:       obj.Conds,
+			princ:       principalsCopy,
+		})
+	}
+	bindings := []*protocol.Binding{}
+
+	sliceSortuint := func(sli []uint32, slj []uint32) bool {
+		if len(sli) == len(slj) {
+			for other, v := range sli {
+				if v != slj[other] {
+					return v < slj[other]
+				}
+			}
+		}
+		return len(sli) < len(slj)
+	}
+
+	sliceSortstrings := func(sli []string, slj []string) bool {
+		if len(sli) == len(slj) {
+			for other, v := range sli {
+				if v != slj[other] {
+					return v < slj[other]
+				}
+			}
+		}
+		return len(sli) < len(slj)
+	}
+
+	sort.Slice(normalized, sortby.Chain{
+		func(i, j int) bool { return sliceSortuint(normalized[i].permsSorted, normalized[j].permsSorted) },
+		func(i, j int) bool { return sliceSortuint(normalized[i].conds, normalized[j].conds) },
+		func(i, j int) bool { return sliceSortstrings(normalized[i].princ, normalized[j].princ) },
+	}.Use)
+
+	for _, k := range normalized {
+		bindings = append(bindings, &protocol.Binding{
+			Permissions: k.permsSorted,
+			Principals:  k.princ,
+			Conditions:  k.conds,
+		})
+	}
+
+	return bindings
 }
 
 // GetConfigs fetches the configs concurrently; the
@@ -116,8 +379,8 @@ func GetConfigs(ctx context.Context) ([]*RealmsCfgRev, []*RealmsCfgRev, error) {
 	// Get self config i.e. services/chrome-infra-auth/realms.cfg
 	eg.Go(func() error {
 		return latestMap.getLatestConfig(childCtx, client, self(ctx))
-
 	})
+
 	// Get Project Configs
 	for _, project := range projects {
 		project := project
