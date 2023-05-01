@@ -16,6 +16,24 @@
       "message": "I assume this\u0027ll get auto-deployed to dev \u0026 will need some manual pushing to get it to prod?",
       "revId": "9ab717eaa88d527301987c93cb5fd98b739e4904",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36bb69cb_14a23630",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2023-05-01T17:37:51Z",
+      "side": 1,
+      "message": "Looks like it\u0027s \u0027latest\u0027 on dev, and \u0027stable\u0027 on prod:\nhttps://chrome-infra-packages.appspot.com/p/infra/gce/agent/linux-amd64/+/stable\n\n2 years old... very cool.",
+      "parentUuid": "0145c08c_13fb0e56",
+      "revId": "9ab717eaa88d527301987c93cb5fd98b739e4904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
