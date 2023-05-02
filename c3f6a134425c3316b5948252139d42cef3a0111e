@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6ae01a_97a59ecc",
+        "filename": "analysis/internal/changepoints/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-02T01:25:42Z",
+      "side": 1,
+      "message": "Added the flag IsFinalizingSegmentDirty",
+      "parentUuid": "fafb7a25_29b1e06b",
+      "revId": "c3f6a134425c3316b5948252139d42cef3a0111e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b69d88c2_de167c72",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-05-01T06:35:40Z",
       "side": 1,
       "message": "tiny nit: here we do tvb.IsNew || tvb.IsFinalizedSegmentsDirty (IsNew first), above we do \ntvb.InputBuffer.IsColdBufferDirty || tvb.IsNew (IsNew second). It would be nice to make it consistent to make skim reading easier.",
+      "range": {
+        "startLine": 193,
+        "startChar": 4,
+        "endLine": 193,
+        "endChar": 16
+      },
+      "revId": "c3f6a134425c3316b5948252139d42cef3a0111e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed46a4f8_c3ed0bee",
+        "filename": "analysis/internal/changepoints/span.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-02T01:25:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b69d88c2_de167c72",
       "range": {
         "startLine": 193,
         "startChar": 4,
