@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6bc16ac_f4b9788c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T23:19:50Z",
+      "side": 1,
+      "message": "Also went through the test cases now.",
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ed128a5_c392d433",
@@ -129,6 +146,143 @@
       "writtenOn": "2023-05-02T08:08:19Z",
       "side": 1,
       "message": "Permission check before request validation, nice! 😊\nhttps://google.aip.dev/211",
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa4a878_e33b9345",
+        "filename": "resultdb/internal/services/resultdb/query_test_metadata_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T23:19:50Z",
+      "side": 1,
+      "message": "tiny nit: Metadata (not MetaData)",
+      "range": {
+        "startLine": 43,
+        "startChar": 18,
+        "endLine": 43,
+        "endChar": 26
+      },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0ff7ad_ca36eba8",
+        "filename": "resultdb/internal/services/resultdb/query_test_metadata_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T23:19:50Z",
+      "side": 1,
+      "message": "tiny nit: delete space",
+      "range": {
+        "startLine": 60,
+        "startChar": 25,
+        "endLine": 60,
+        "endChar": 26
+      },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a1e35a_590b3751",
+        "filename": "resultdb/internal/services/resultdb/query_test_metadata_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T23:19:50Z",
+      "side": 1,
+      "message": "tiny nit: capitalise first letter of Convey cases",
+      "range": {
+        "startLine": 60,
+        "startChar": 10,
+        "endLine": 60,
+        "endChar": 11
+      },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "544c1720_9a76911c",
+        "filename": "resultdb/internal/services/resultdb/query_test_metadata_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T23:19:50Z",
+      "side": 1,
+      "message": "What about the case where Predict is specified, but TestIds is empty?\nIn predicate.proto, it is specified that\n```\n// Empty message matches all test metadata.\n```",
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1defa70_4fa24b9c",
+        "filename": "resultdb/internal/services/resultdb/query_test_metadata_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T23:19:50Z",
+      "side": 1,
+      "message": "Add assertion for the page token?",
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6069c123_d4f2a885",
+        "filename": "resultdb/internal/services/resultdb/query_test_metadata_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T23:19:50Z",
+      "side": 1,
+      "message": "For the pagination test case, we should check that the correct page token is returned for the first request (made without page token), and that subsequent requests correctly accept this page token.\nThe last request should return an empty page token.",
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3e40b94_e92bf05b",
+        "filename": "resultdb/internal/services/resultdb/query_test_metadata_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T23:19:50Z",
+      "side": 1,
+      "message": "Add assertion for the page token?",
       "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -295,6 +449,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "accc6427_99c76de4",
+        "filename": "resultdb/internal/testmetadata/query_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T23:19:50Z",
+      "side": 1,
+      "message": "Maybe populate some actual data, otherwise you won\u0027t test if the contents of this proto is correctly stored/retrieved.",
+      "range": {
+        "startLine": 152,
+        "startChar": 20,
+        "endLine": 152,
+        "endChar": 39
+      },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc2bc522_abf5db64",
         "filename": "resultdb/proto/v1/predicate.proto",
         "patchSetId": 4
@@ -335,6 +512,23 @@
         "endLine": 523,
         "endChar": 23
       },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f39c5643_c499698a",
+        "filename": "resultdb/rdbperms/rdbperms.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T23:19:50Z",
+      "side": 1,
+      "message": "I assume we will define this permission in LUCI Auth in a follow-up?",
       "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
