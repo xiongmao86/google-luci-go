@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f518d099_d780f028",
+        "filename": "gae/service/datastore/multicursor.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-02T21:34:54Z",
+      "side": 1,
+      "message": "document this in the proto field too I think",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 32,
+        "endChar": 31
+      },
+      "revId": "8d952e16ec46a65d26cddee278d30eba6d5c7bb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
