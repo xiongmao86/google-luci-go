@@ -66,6 +66,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e15a2fdd_cfb2d24e",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-02T05:10:54Z",
+      "side": 1,
+      "message": "I will do it in a follow-up CL",
+      "parentUuid": "69c06540_67c0a064",
+      "range": {
+        "startLine": 138,
+        "startChar": 26,
+        "endLine": 138,
+        "endChar": 38
+      },
+      "revId": "af205d623b758dab8baf27ee77a4e76e4c68239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "661a013a_e5b48220",
+        "filename": "analysis/internal/changepoints/bayesian/confidence_interval.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-02T05:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9f5f3b3_4f7e9ee2",
+      "range": {
+        "startLine": 138,
+        "startChar": 5,
+        "endLine": 138,
+        "endChar": 38
+      },
+      "revId": "af205d623b758dab8baf27ee77a4e76e4c68239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84d1b871_ab4904cc",
         "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
         "patchSetId": 9
@@ -77,6 +125,24 @@
       "writtenOn": "2023-05-01T04:42:38Z",
       "side": 1,
       "message": "optional: I wonder if this code could be simplified if we did:\n```\nsegments :\u003d make([]*Segment, len(changepoints)+1)\n```\nand in this loop went:\n```\nsegments[i+1] \u003d sw\n```\n\nAnd below:\n```\nsegments[0] \u003d sw\n```\n\nThis would allow elimination of the segments reversal at the end.\n\nI suppose we would need to exit early if history had zero length, though.",
+      "revId": "af205d623b758dab8baf27ee77a4e76e4c68239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74b6e0a6_d62d3e2b",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-02T05:10:54Z",
+      "side": 1,
+      "message": "Good catch. Done.\n\nI added the check for empty history, but I think this should not happen. At the beginning, we will run Segmentize() with 1 ingested verdict, and I think the merged buffer should not be in empty state even after eviction.",
+      "parentUuid": "84d1b871_ab4904cc",
       "revId": "af205d623b758dab8baf27ee77a4e76e4c68239c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b762036_af0ed22f",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-02T05:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feb3cd10_0d10876f",
+      "range": {
+        "startLine": 326,
+        "startChar": 19,
+        "endLine": 326,
+        "endChar": 74
+      },
+      "revId": "af205d623b758dab8baf27ee77a4e76e4c68239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "78296302_c92250d3",
@@ -117,6 +207,24 @@
       "writtenOn": "2023-05-01T04:42:38Z",
       "side": 1,
       "message": "optional: ditto here",
+      "revId": "af205d623b758dab8baf27ee77a4e76e4c68239c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b05b79_5032e08c",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-02T05:10:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78296302_c92250d3",
       "revId": "af205d623b758dab8baf27ee77a4e76e4c68239c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
