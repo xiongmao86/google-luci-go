@@ -1,0 +1,90 @@
+// Copyright 2023 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package resultdb
+
+import (
+	"context"
+
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/resultdb/internal/pagination"
+	"go.chromium.org/luci/resultdb/internal/permissions"
+	"go.chromium.org/luci/resultdb/internal/testmetadata"
+	"go.chromium.org/luci/resultdb/pbutil"
+	pb "go.chromium.org/luci/resultdb/proto/v1"
+	"go.chromium.org/luci/resultdb/rdbperms"
+	"go.chromium.org/luci/server/span"
+)
+
+func validateQueryTestMetadataRequest(req *pb.QueryTestMetadataRequest) error {
+	if err := pbutil.ValidateProject(req.GetProject()); err != nil {
+		return appstatus.BadRequest(errors.Annotate(err, "project: %q", req.Project).Err())
+	}
+	if err := validateTestMetadataPredicate(req.GetPredicate()); err != nil {
+		return appstatus.BadRequest(errors.Annotate(err, "predicate").Err())
+	}
+	if err := pagination.ValidatePageSize(req.GetPageSize()); err != nil {
+		return appstatus.BadRequest(errors.Annotate(err, "page_size").Err())
+	}
+	return nil
+}
+
+func validateTestMetadataPredicate(predicate *pb.TestMetadataPredicate) error {
+	if predicate == nil {
+		return errors.New("Must have a predicate.")
+	}
+	for _, testID := range predicate.TestIds {
+		if err := pbutil.ValidateTestID(testID); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// QueryTestMetadata implements pb.ResultDBServer.
+// It returns unique a collection of test metadata that matches the request.
+func (s *resultDBServer) QueryTestMetadata(ctx context.Context, in *pb.QueryTestMetadataRequest) (*pb.QueryTestMetadataResponse, error) {
+	subRealms, err := permissions.QuerySubRealmsNonEmpty(ctx, in.Project, nil, rdbperms.PermListTestMetadata)
+	if err != nil {
+		return nil, err
+	}
+	if err := validateQueryTestMetadataRequest(in); err != nil {
+		return nil, err
+	}
+
+	// Open a transaction.
+	ctx, cancel := span.ReadOnlyTransaction(ctx)
+	defer cancel()
+	q := testmetadata.Query{
+		Project:   in.Project,
+		SubRealms: subRealms,
+		Predicate: in.Predicate,
+		PageSize:  pagination.AdjustPageSize(in.PageSize),
+		PageToken: in.PageToken,
+	}
+	tmr, nextPageToken, err := q.Fetch(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	testMetadata := make([]*pb.TestMetadata, 0, len(tmr))
+	for _, row := range tmr {
+		testMetadata = append(testMetadata, row.TestMetadata)
+	}
+	return &pb.QueryTestMetadataResponse{
+		TestMetadata:  testMetadata,
+		NextPageToken: nextPageToken,
+	}, nil
+}
