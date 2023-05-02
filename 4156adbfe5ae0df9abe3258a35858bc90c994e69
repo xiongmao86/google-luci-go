@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e89dec5e_66b6a2a6",
+        "filename": "milo/ui/src/services/buildbucket.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-02T01:30:59Z",
+      "side": 1,
+      "message": "You changed the name here, but no where else. Is this field not being used?",
+      "range": {
+        "startLine": 73,
+        "startChar": 11,
+        "endLine": 73,
+        "endChar": 18
+      },
+      "revId": "4156adbfe5ae0df9abe3258a35858bc90c994e69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
