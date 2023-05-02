@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28929fb_146b4dcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-05-02T20:33:10Z",
+      "side": 1,
+      "message": "Added some QOL improvements to the RunMulti API. This is helpful to determine the type of cursor (useful while migrating existing API as this helps determine the type of API to use, when both old and new are in use)",
+      "revId": "85d531506875b05b60a4d82edd892d4ed88e7a9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
