@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e96a7fc_90d109ac",
+        "filename": "analysis/internal/analysis/clusters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-05-02T13:12:03Z",
+      "side": 1,
+      "message": "It might be easiest to combine them and have a topComponents with system/value/count.  However that is a bigger change and I would rather get something in for now.  Leaving this (maybe) for another CL.",
+      "parentUuid": "c1af26a2_e1cde8ca",
+      "revId": "04dc7c98a6ef7a2771197cec844048adb9ba123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d71d347_ddc3d1e5",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cbc853b_b4f62491",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-05-02T13:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d71d347_ddc3d1e5",
+      "revId": "04dc7c98a6ef7a2771197cec844048adb9ba123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61cf4af5_4beffc7a",
@@ -48,6 +84,30 @@
       "writtenOn": "2023-05-02T09:49:23Z",
       "side": 1,
       "message": "this case can be deleted, it is already handled",
+      "range": {
+        "startLine": 882,
+        "startChar": 45,
+        "endLine": 882,
+        "endChar": 62
+      },
+      "revId": "04dc7c98a6ef7a2771197cec844048adb9ba123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ba2c4f6_27db2460",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-05-02T13:12:03Z",
+      "side": 1,
+      "message": "thought I deleted that already, thanks.",
+      "parentUuid": "61cf4af5_4beffc7a",
       "range": {
         "startLine": 882,
         "startChar": 45,
