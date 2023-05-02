@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c35dd1e_410c597b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-02T06:36:12Z",
+      "side": 1,
+      "message": "All good. Thanks for giving the comments. I find them making a lot sense, and improving the quality our codebase.",
+      "parentUuid": "c107f7f4_354bd54f",
+      "revId": "c7f4fe4a00575cdceebf6b16df04096a4d421f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b663c10_46eb73a0",
