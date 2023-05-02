@@ -545,12 +545,12 @@ type SourceRef struct {
 	unknownFields protoimpl.UnknownFields
 
 	// The source control system used.
-	// Only git is supported at this moment. Other source system such as google
+	// Only gitiles is supported at this moment. Other source system such as google
 	// storage bucket will be supported in the future.
 	//
 	// Types that are assignable to System:
 	//
-	//	*SourceRef_Git
+	//	*SourceRef_Gitiles
 	System isSourceRef_System `protobuf_oneof:"system"`
 }
 
@@ -593,9 +593,9 @@ func (m *SourceRef) GetSystem() isSourceRef_System {
 	return nil
 }
 
-func (x *SourceRef) GetGit() *GitReference {
-	if x, ok := x.GetSystem().(*SourceRef_Git); ok {
-		return x.Git
+func (x *SourceRef) GetGitiles() *GitilesReference {
+	if x, ok := x.GetSystem().(*SourceRef_Gitiles); ok {
+		return x.Gitiles
 	}
 	return nil
 }
@@ -604,20 +604,20 @@ type isSourceRef_System interface {
 	isSourceRef_System()
 }
 
-type SourceRef_Git struct {
-	// The git repository and and git reference.
-	Git *GitReference `protobuf:"bytes,1,opt,name=git,proto3,oneof"`
+type SourceRef_Gitiles struct {
+	// A branch in gitiles repository.
+	Gitiles *GitilesReference `protobuf:"bytes,1,opt,name=gitiles,proto3,oneof"`
 }
 
-func (*SourceRef_Git) isSourceRef_System() {}
+func (*SourceRef_Gitiles) isSourceRef_System() {}
 
-// Represents a branch in a git repository.
-type GitReference struct {
+// Represents a branch in a gitiles repository.
+type GitilesReference struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
 	unknownFields protoimpl.UnknownFields
 
-	// The following fields identify a git repository
+	// The following fields identify a gitiles repository
 	Host    string `protobuf:"bytes,1,opt,name=host,proto3" json:"host,omitempty"`
 	Project string `protobuf:"bytes,2,opt,name=project,proto3" json:"project,omitempty"`
 	// Commit ref, e.g. "refs/heads/main" from which the commit was fetched.
@@ -625,8 +625,8 @@ type GitReference struct {
 	Ref string `protobuf:"bytes,3,opt,name=ref,proto3" json:"ref,omitempty"`
 }
 
-func (x *GitReference) Reset() {
-	*x = GitReference{}
+func (x *GitilesReference) Reset() {
+	*x = GitilesReference{}
 	if protoimpl.UnsafeEnabled {
 		mi := &file_go_chromium_org_luci_resultdb_proto_v1_common_proto_msgTypes[8]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -634,13 +634,13 @@ func (x *GitReference) Reset() {
 	}
 }
 
-func (x *GitReference) String() string {
+func (x *GitilesReference) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*GitReference) ProtoMessage() {}
+func (*GitilesReference) ProtoMessage() {}
 
-func (x *GitReference) ProtoReflect() protoreflect.Message {
+func (x *GitilesReference) ProtoReflect() protoreflect.Message {
 	mi := &file_go_chromium_org_luci_resultdb_proto_v1_common_proto_msgTypes[8]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -652,26 +652,26 @@ func (x *GitReference) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use GitReference.ProtoReflect.Descriptor instead.
-func (*GitReference) Descriptor() ([]byte, []int) {
+// Deprecated: Use GitilesReference.ProtoReflect.Descriptor instead.
+func (*GitilesReference) Descriptor() ([]byte, []int) {
 	return file_go_chromium_org_luci_resultdb_proto_v1_common_proto_rawDescGZIP(), []int{8}
 }
 
-func (x *GitReference) GetHost() string {
+func (x *GitilesReference) GetHost() string {
 	if x != nil {
 		return x.Host
 	}
 	return ""
 }
 
-func (x *GitReference) GetProject() string {
+func (x *GitilesReference) GetProject() string {
 	if x != nil {
 		return x.Project
 	}
 	return ""
 }
 
-func (x *GitReference) GetRef() string {
+func (x *GitilesReference) GetRef() string {
 	if x != nil {
 		return x.Ref
 	}
@@ -738,12 +738,13 @@ var file_go_chromium_org_luci_resultdb_proto_v1_common_proto_rawDesc = []byte{
 	0x61, 0x74, 0x65, 0x73, 0x74, 0x18, 0x02, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1a, 0x2e, 0x67, 0x6f,
 	0x6f, 0x67, 0x6c, 0x65, 0x2e, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x62, 0x75, 0x66, 0x2e, 0x54, 0x69,
 	0x6d, 0x65, 0x73, 0x74, 0x61, 0x6d, 0x70, 0x52, 0x06, 0x6c, 0x61, 0x74, 0x65, 0x73, 0x74, 0x22,
-	0x49, 0x0a, 0x09, 0x53, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x52, 0x65, 0x66, 0x12, 0x32, 0x0a, 0x03,
-	0x67, 0x69, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x1e, 0x2e, 0x6c, 0x75, 0x63, 0x69,
-	0x2e, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x64, 0x62, 0x2e, 0x76, 0x31, 0x2e, 0x47, 0x69, 0x74,
-	0x52, 0x65, 0x66, 0x65, 0x72, 0x65, 0x6e, 0x63, 0x65, 0x48, 0x00, 0x52, 0x03, 0x67, 0x69, 0x74,
-	0x42, 0x08, 0x0a, 0x06, 0x73, 0x79, 0x73, 0x74, 0x65, 0x6d, 0x22, 0x4e, 0x0a, 0x0c, 0x47, 0x69,
-	0x74, 0x52, 0x65, 0x66, 0x65, 0x72, 0x65, 0x6e, 0x63, 0x65, 0x12, 0x12, 0x0a, 0x04, 0x68, 0x6f,
+	0x55, 0x0a, 0x09, 0x53, 0x6f, 0x75, 0x72, 0x63, 0x65, 0x52, 0x65, 0x66, 0x12, 0x3e, 0x0a, 0x07,
+	0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x18, 0x01, 0x20, 0x01, 0x28, 0x0b, 0x32, 0x22, 0x2e,
+	0x6c, 0x75, 0x63, 0x69, 0x2e, 0x72, 0x65, 0x73, 0x75, 0x6c, 0x74, 0x64, 0x62, 0x2e, 0x76, 0x31,
+	0x2e, 0x47, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x52, 0x65, 0x66, 0x65, 0x72, 0x65, 0x6e, 0x63,
+	0x65, 0x48, 0x00, 0x52, 0x07, 0x67, 0x69, 0x74, 0x69, 0x6c, 0x65, 0x73, 0x42, 0x08, 0x0a, 0x06,
+	0x73, 0x79, 0x73, 0x74, 0x65, 0x6d, 0x22, 0x52, 0x0a, 0x10, 0x47, 0x69, 0x74, 0x69, 0x6c, 0x65,
+	0x73, 0x52, 0x65, 0x66, 0x65, 0x72, 0x65, 0x6e, 0x63, 0x65, 0x12, 0x12, 0x0a, 0x04, 0x68, 0x6f,
 	0x73, 0x74, 0x18, 0x01, 0x20, 0x01, 0x28, 0x09, 0x52, 0x04, 0x68, 0x6f, 0x73, 0x74, 0x12, 0x18,
 	0x0a, 0x07, 0x70, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x18, 0x02, 0x20, 0x01, 0x28, 0x09, 0x52,
 	0x07, 0x70, 0x72, 0x6f, 0x6a, 0x65, 0x63, 0x74, 0x12, 0x10, 0x0a, 0x03, 0x72, 0x65, 0x66, 0x18,
@@ -776,7 +777,7 @@ var file_go_chromium_org_luci_resultdb_proto_v1_common_proto_goTypes = []interfa
 	(*CommitPositionRange)(nil),   // 5: luci.resultdb.v1.CommitPositionRange
 	(*TimeRange)(nil),             // 6: luci.resultdb.v1.TimeRange
 	(*SourceRef)(nil),             // 7: luci.resultdb.v1.SourceRef
-	(*GitReference)(nil),          // 8: luci.resultdb.v1.GitReference
+	(*GitilesReference)(nil),      // 8: luci.resultdb.v1.GitilesReference
 	nil,                           // 9: luci.resultdb.v1.Variant.DefEntry
 	(*timestamppb.Timestamp)(nil), // 10: google.protobuf.Timestamp
 }
@@ -786,7 +787,7 @@ var file_go_chromium_org_luci_resultdb_proto_v1_common_proto_depIdxs = []int32{
 	4,  // 2: luci.resultdb.v1.CommitPositionRange.latest:type_name -> luci.resultdb.v1.CommitPosition
 	10, // 3: luci.resultdb.v1.TimeRange.earliest:type_name -> google.protobuf.Timestamp
 	10, // 4: luci.resultdb.v1.TimeRange.latest:type_name -> google.protobuf.Timestamp
-	8,  // 5: luci.resultdb.v1.SourceRef.git:type_name -> luci.resultdb.v1.GitReference
+	8,  // 5: luci.resultdb.v1.SourceRef.gitiles:type_name -> luci.resultdb.v1.GitilesReference
 	6,  // [6:6] is the sub-list for method output_type
 	6,  // [6:6] is the sub-list for method input_type
 	6,  // [6:6] is the sub-list for extension type_name
@@ -897,7 +898,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_common_proto_init() {
 			}
 		}
 		file_go_chromium_org_luci_resultdb_proto_v1_common_proto_msgTypes[8].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*GitReference); i {
+			switch v := v.(*GitilesReference); i {
 			case 0:
 				return &v.state
 			case 1:
@@ -910,7 +911,7 @@ func file_go_chromium_org_luci_resultdb_proto_v1_common_proto_init() {
 		}
 	}
 	file_go_chromium_org_luci_resultdb_proto_v1_common_proto_msgTypes[7].OneofWrappers = []interface{}{
-		(*SourceRef_Git)(nil),
+		(*SourceRef_Gitiles)(nil),
 	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
