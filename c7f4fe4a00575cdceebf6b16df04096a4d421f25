@@ -266,6 +266,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "38bd58c2_296c738c",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T07:01:30Z",
+      "side": 1,
+      "message": "Ah, gitiles... Thanks 😊",
+      "parentUuid": "044c657f_00098cf1",
+      "revId": "c7f4fe4a00575cdceebf6b16df04096a4d421f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0dc5686b_5d981ab2",
         "filename": "resultdb/proto/v1/common.proto",
         "patchSetId": 4
@@ -295,6 +313,24 @@
       "side": 1,
       "message": "ditto",
       "parentUuid": "0dc5686b_5d981ab2",
+      "revId": "c7f4fe4a00575cdceebf6b16df04096a4d421f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe8bcca8_c73d0dc8",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T07:01:30Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "e017cd63_2cae32f8",
       "revId": "c7f4fe4a00575cdceebf6b16df04096a4d421f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
