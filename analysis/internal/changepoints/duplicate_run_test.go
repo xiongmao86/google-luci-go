@@ -77,12 +77,13 @@ func TestDuplicateRun(t *testing.T) {
 			},
 		}
 
-		m, err := duplicateMap(span.Single(ctx), tvs, payload)
+		m, nonDups, err := duplicateMap(span.Single(ctx), tvs, payload)
 		So(err, ShouldBeNil)
 		So(m, ShouldResemble, map[string]bool{
 			"inv-1": true,
 			"inv-3": true,
 		})
+		So(nonDups, ShouldResemble, []string{"inv-2", "inv-4"})
 	})
 }
 
