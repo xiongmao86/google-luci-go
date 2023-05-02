@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d932343_663a6584",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-02T05:12:06Z",
+      "side": 1,
+      "message": "Patrick, I think your +1 CL has been outdated. Would you mind +1 again? Thanks",
+      "revId": "3de6799272a8a62f3870a17da8c05861beae246d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
