@@ -143,17 +143,17 @@ message TimeRange {
 // Represents a reference in a source control system.
 message SourceRef {
   // The source control system used.
-  // Only git is supported at this moment. Other source system such as google
+  // Only gitiles is supported at this moment. Other source system such as google
   // storage bucket will be supported in the future.
   oneof system {
-    // The git repository and and git reference.
-    GitReference git = 1;
+    // A branch in gitiles repository.
+    GitilesReference gitiles = 1;
   }
 }
 
-// Represents a branch in a git repository.
-message GitReference {
-  // The following fields identify a git repository
+// Represents a branch in a gitiles repository.
+message GitilesReference {
+  // The following fields identify a gitiles repository
   string host = 1;
   string project = 2;
 
