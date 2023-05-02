@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6070ea42_35b12be7",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T06:09:31Z",
+      "side": 1,
+      "message": "very nit: the other proto named \u0027Reference\u0027, this one is named \u0027Ref\u0027, can we make them consistent?",
+      "range": {
+        "startLine": 155,
+        "startChar": 15,
+        "endLine": 155,
+        "endChar": 24
+      },
+      "revId": "c7f4fe4a00575cdceebf6b16df04096a4d421f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a96313a2_72cfc2f0",
         "filename": "resultdb/proto/v1/common.proto",
         "patchSetId": 4
