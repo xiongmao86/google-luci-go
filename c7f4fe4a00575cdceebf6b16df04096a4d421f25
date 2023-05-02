@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cf1ff91_5e9b759d",
+        "filename": "resultdb/pbutil/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-02T06:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b663c10_46eb73a0",
+      "range": {
+        "startLine": 243,
+        "startChar": 33,
+        "endLine": 243,
+        "endChar": 36
+      },
+      "revId": "c7f4fe4a00575cdceebf6b16df04096a4d421f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ea48446_89d2619d",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-05-02T06:07:54Z",
       "side": 1,
       "message": "optional: maybe update to:\n\"If other systems need to be supported in future (e.g. non-gitiles git, subversion, google storage buckets), they can be added here.\"\n\nAnd regenerate file.",
+      "range": {
+        "startLine": 146,
+        "startChar": 47,
+        "endLine": 147,
+        "endChar": 52
+      },
+      "revId": "c7f4fe4a00575cdceebf6b16df04096a4d421f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e2be0dd_5f406547",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-02T06:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ea48446_89d2619d",
       "range": {
         "startLine": 146,
         "startChar": 47,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac22fa40_5e2f33f1",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-02T06:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6070ea42_35b12be7",
+      "range": {
+        "startLine": 155,
+        "startChar": 15,
+        "endLine": 155,
+        "endChar": 24
+      },
+      "revId": "c7f4fe4a00575cdceebf6b16df04096a4d421f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a96313a2_72cfc2f0",
@@ -117,6 +189,24 @@
       "writtenOn": "2023-05-02T06:07:54Z",
       "side": 1,
       "message": "nit: can be deleted",
+      "revId": "c7f4fe4a00575cdceebf6b16df04096a4d421f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0b5519_0de28510",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-02T06:28:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a96313a2_72cfc2f0",
       "revId": "c7f4fe4a00575cdceebf6b16df04096a4d421f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -140,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "044c657f_00098cf1",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-02T06:28:12Z",
+      "side": 1,
+      "message": "git or gitiles here?",
+      "parentUuid": "a6f3dab5_ed8f9c5e",
+      "revId": "c7f4fe4a00575cdceebf6b16df04096a4d421f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0dc5686b_5d981ab2",
         "filename": "resultdb/proto/v1/common.proto",
         "patchSetId": 4
@@ -151,6 +259,24 @@
       "writtenOn": "2023-05-02T06:07:54Z",
       "side": 1,
       "message": "Add comment:\n// The project on the git host, e.g. \"chromium/src\".",
+      "revId": "c7f4fe4a00575cdceebf6b16df04096a4d421f25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e017cd63_2cae32f8",
+        "filename": "resultdb/proto/v1/common.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-02T06:28:12Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "0dc5686b_5d981ab2",
       "revId": "c7f4fe4a00575cdceebf6b16df04096a4d421f25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
