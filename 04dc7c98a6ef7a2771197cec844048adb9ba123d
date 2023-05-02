@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1af26a2_e1cde8ca",
+        "filename": "analysis/internal/analysis/clusters.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T09:49:23Z",
+      "side": 1,
+      "message": "optional: The semantics of the TopMonorailComponents / TopBuganizerComponents seems to be a bit confused. The top entry in TopBuganizerComponents may be a NULL entry, which corresponds to no popular buganizer component (or monorail actually having the top component).\n\nIt might be cleaner to filter out such empty entries in the SQL, or failing that, here.",
+      "revId": "04dc7c98a6ef7a2771197cec844048adb9ba123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d71d347_ddc3d1e5",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T09:49:23Z",
+      "side": 1,
+      "message": "I think this logic is incorrect, but also redundant (can be deleted).\nIIRC, TopBuganizerComponents and TopMonorailComponents can have only one item, which is NULL, and we also want to fallback to the default system in this case.\n\nIgnore if addressed upstream.",
+      "revId": "04dc7c98a6ef7a2771197cec844048adb9ba123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61cf4af5_4beffc7a",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T09:49:23Z",
+      "side": 1,
+      "message": "this case can be deleted, it is already handled",
+      "range": {
+        "startLine": 882,
+        "startChar": 45,
+        "endLine": 882,
+        "endChar": 62
+      },
+      "revId": "04dc7c98a6ef7a2771197cec844048adb9ba123d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
