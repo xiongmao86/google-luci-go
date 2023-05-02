@@ -17,13 +17,15 @@ package testmetadata
 
 import (
 	"context"
+	"text/template"
 	"time"
 
 	"google.golang.org/protobuf/proto"
 
 	"cloud.google.com/go/spanner"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/resultdb/internal/pagination"
 	"go.chromium.org/luci/resultdb/internal/spanutil"
-	"go.chromium.org/luci/resultdb/pbutil"
 	pb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
@@ -43,53 +45,125 @@ type TestMetadataRow struct {
 // which have the same same subRealm and sourceRef in a LUCI project.
 type Query struct {
 	Project   string
-	TestIDs   []string
-	SourceRef *pb.SourceRef
-	SubRealm  string
+	SubRealms []string
+	Predicate *pb.TestMetadataPredicate
+
+	PageSize  int
+	PageToken string
+}
+
+// Fetch rows from TestMetadata table.
+// The returned rows have distinct (project, testID, refHash) combination.
+// Lexicogrpahically minimum subRealm is selected to deduplicate.
+func (q *Query) Fetch(ctx context.Context) (tmr []*TestMetadataRow, nextPageToken string, err error) {
+	if q.PageSize <= 0 {
+		panic("Can't use fetch with non-positive page size.")
+	}
+
+	err = q.run(ctx, func(row *TestMetadataRow) error {
+		tmr = append(tmr, row)
+		return nil
+	})
+	if err != nil {
+		return
+	}
+	if len(tmr) == q.PageSize {
+		lastRow := tmr[q.PageSize-1]
+		nextPageToken = pagination.Token(lastRow.TestID, string(lastRow.RefHash), lastRow.SubRealm)
+	}
+	return
+}
+
+func parseQueryPageToken(pageToken string) (afterTestID, afterRefHash, afterSubRealm string, err error) {
+	tokens, err := pagination.ParseToken(pageToken)
+	if err != nil {
+		return
+	}
+	if len(tokens) != 3 {
+		err = pagination.InvalidToken(errors.Reason("expected 2 components, got %d", len(tokens)).Err())
+		return
+	}
+	return tokens[0], tokens[1], tokens[2], nil
 }
 
 // Run the query and call f for each test metadata returned from the query.
-func (q *Query) Run(ctx context.Context, f func(tmd *TestMetadataRow) error) error {
-	st := spanner.NewStatement(`
-		SELECT
-		 tm.Project,
-		 tm.TestId,
-		 tm.RefHash,
-		 tm.SubRealm,
-		 tm.LastUpdated,
-		 tm.TestMetadata,
-		 tm.Position,
-		FROM TestMetadata tm
-		WHERE tm.Project = @project
-			AND tm.TestId in UNNEST(@testIDs)
-			AND tm.RefHash = @refHash
-		 	AND tm.SubRealm = @subRealm`)
-	st.Params = spanutil.ToSpannerMap(map[string]any{
-		"project":  q.Project,
-		"testIDs":  q.TestIDs,
-		"refHash":  pbutil.RefHash(q.SourceRef),
-		"subRealm": q.SubRealm,
+func (q *Query) run(ctx context.Context, f func(tmd *TestMetadataRow) error) error {
+	st, err := spanutil.GenerateStatement(queryTmpl, map[string]any{
+		"pagination": len(q.PageToken) > 0,
+		"hasLimit":   q.PageSize > 0,
 	})
+	if err != nil {
+		return err
+	}
+	params := map[string]any{
+		"project":   q.Project,
+		"testIDs":   q.Predicate.TestIds,
+		"subRealms": q.SubRealms,
+	}
+	if q.PageSize > 0 {
+		params["limit"] = q.PageSize
+	}
+	if q.PageToken != "" {
+		afterTestID, afterRefHash, afterSubRealm, err := parseQueryPageToken(q.PageToken)
+		if err != nil {
+			return err
+		}
+		params["afterTestID"] = afterTestID
+		params["afterRefHash"] = []byte(afterRefHash)
+		params["afterSubRealm"] = afterSubRealm
+	}
+	st.Params = spanutil.ToSpannerMap(params)
+
 	var b spanutil.Buffer
 	return spanutil.Query(ctx, st, func(row *spanner.Row) error {
 		tmd := &TestMetadataRow{}
 		var compressedTestMetadata spanutil.Compressed
-		var position spanner.NullInt64
 		if err := b.FromSpanner(row,
 			&tmd.Project,
 			&tmd.TestID,
 			&tmd.RefHash,
 			&tmd.SubRealm,
-			&tmd.LastUpdated,
-			&compressedTestMetadata,
-			&position); err != nil {
+			&compressedTestMetadata); err != nil {
 			return err
 		}
 		tmd.TestMetadata = &pb.TestMetadata{}
 		if err := proto.Unmarshal(compressedTestMetadata, tmd.TestMetadata); err != nil {
 			return err
 		}
-		tmd.Position = uint64(position.Int64)
 		return f(tmd)
 	})
 }
+
+var queryTmpl = template.Must(template.New("").Parse(`
+	With filtered AS (
+		SELECT
+			Project,
+			TestId,
+			RefHash,
+			min(SubRealm) as minSubRealm
+		FROM TestMetadata
+		WHERE Project = @project
+			AND TestId in UNNEST(@testIDs)
+			AND SubRealm in UNNEST(@subRealms)
+		GROUP BY project, TestId, RefHash
+		{{if .pagination}}
+			HAVING (TestId > @afterTestID) OR
+				(TestId = @afterTestID AND RefHash > @afterRefHash) OR
+				(TestId = @afterTestID AND RefHash = @afterRefHash AND minSubRealm > @afterSubRealm)
+		{{end}}
+		ORDER BY TestId, RefHash, minSubRealm
+		{{if .hasLimit}}LIMIT @limit{{end}}
+	)
+	SELECT
+		tm.Project,
+		tm.TestId,
+		tm.RefHash,
+		tm.SubRealm,
+		tm.TestMetadata
+	FROM filtered f
+	JOIN TestMetadata tm ON f.Project = tm.Project
+						AND f.TestId = tm.TestID
+						AND f.RefHash = tm.RefHash
+						AND f.minSubRealm = tm.SubRealm
+	ORDER BY f.TestId, f.RefHash, f.minSubRealm
+`))
