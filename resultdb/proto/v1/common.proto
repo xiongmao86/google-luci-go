@@ -147,12 +147,12 @@ message SourceRef {
   // storage bucket will be supported in the future.
   oneof system {
     // The git repository and and git reference.
-    GitReference git = 1;
+    GitilesReference git = 1;
   }
 }
 
 // Represents a branch in a git repository.
-message GitReference {
+message GitilesReference {
   // The following fields identify a git repository
   string host = 1;
   string project = 2;
