@@ -28,26 +28,34 @@ import (
 // It returns a map of (invocationID, bool). If an invocation ID is found in
 // the map keys, then it is from a duplicate run. If not, then the run is not
 // duplicate.
+// It also returns a slice of non-duplicate invocation IDs.
 // Note: This function should be called with a transactional context.
-func duplicateMap(ctx context.Context, tvs []*rdbpb.TestVariant, payload *taskspb.IngestTestResults) (map[string]bool, error) {
+func duplicateMap(ctx context.Context, tvs []*rdbpb.TestVariant, payload *taskspb.IngestTestResults) (map[string]bool, []string, error) {
 	invIDs, err := invocationIDsFromTestVariants(tvs)
 	if err != nil {
-		return nil, errors.Annotate(err, "invocation ids from test variant").Err()
+		return nil, nil, errors.Annotate(err, "invocation ids from test variant").Err()
 	}
 	invMap, err := readInvocations(ctx, payload.Build.Project, invIDs)
 	if err != nil {
-		return nil, errors.Annotate(err, "read invocations").Err()
+		return nil, nil, errors.Annotate(err, "read invocations").Err()
 	}
-	result := map[string]bool{}
+	dupMap := map[string]bool{}
 	buildInvID := control.BuildInvocationName(payload.Build.Id)
 	for invID, ingestedInvID := range invMap {
 		// If the ingested invocation ID stored in Spanner is different from the
 		// current invocation ID, it means this is a duplicate run.
 		if ingestedInvID != buildInvID {
-			result[invID] = true
+			dupMap[invID] = true
 		}
 	}
-	return result, nil
+
+	nonDups := []string{}
+	for _, invID := range invIDs {
+		if _, ok := dupMap[invID]; !ok {
+			nonDups = append(nonDups, invID)
+		}
+	}
+	return dupMap, nonDups, nil
 }
 
 // invocationIDsFromTestVariants gets all runs' invocation IDs for given test

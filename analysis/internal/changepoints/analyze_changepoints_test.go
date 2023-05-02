@@ -205,7 +205,6 @@ func TestOutOfOrderVerdict(t *testing.T) {
 }
 
 func countCheckPoint(ctx context.Context) int {
-	// Check that there is one checkpoint created.
 	st := spanner.NewStatement(`
 			SELECT *
 			FROM TestVariantBranchCheckPoint
