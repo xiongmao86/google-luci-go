@@ -1,0 +1,342 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ed128a5_c392d433",
+        "filename": "resultdb/internal/permissions/permissions.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T08:08:19Z",
+      "side": 1,
+      "message": "nit: what about \"...if there is no realm in which the user has the permission.\"",
+      "range": {
+        "startLine": 111,
+        "startChar": 51,
+        "endLine": 111,
+        "endChar": 80
+      },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb42a8a7_ee0b513c",
+        "filename": "resultdb/internal/services/resultdb/query_test_metadata.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T08:08:19Z",
+      "side": 1,
+      "message": "small nit: for consistency, drop the \": %q\"\n\nI\u0027ve seen this violated in places, but the practice has been to just\nannotate with the field path, i.e. \"project\". Client can see the request they sent.",
+      "range": {
+        "startLine": 33,
+        "startChar": 59,
+        "endLine": 33,
+        "endChar": 77
+      },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9037483_3f042317",
+        "filename": "resultdb/internal/services/resultdb/query_test_metadata.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T08:08:19Z",
+      "side": 1,
+      "message": "nit: this case (and others): lift appstatus.BadRequest wrapping up to QueryTestMetadata, so it only needs to be done once.",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 30
+      },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d384182_84ca142a",
+        "filename": "resultdb/internal/services/resultdb/query_test_metadata.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T08:08:19Z",
+      "side": 1,
+      "message": "nit: Error strings should not be capitalized and should not end with punctuation\ngo/go-style/decisions#error-strings\n\nAlso, see pbutil.Unspecified ... that is probably the error you want to use.",
+      "range": {
+        "startLine": 46,
+        "startChar": 9,
+        "endLine": 46,
+        "endChar": 45
+      },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d01213_69639f1f",
+        "filename": "resultdb/internal/services/resultdb/query_test_metadata.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T08:08:19Z",
+      "side": 1,
+      "message": "nit: annotate with errors.Annotate(err, \"test_ids[%v]\", i) where i is index of the testID, so that the error correctly describes the proto field path.",
+      "range": {
+        "startLine": 50,
+        "startChar": 10,
+        "endLine": 50,
+        "endChar": 13
+      },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c308d5a9_5378d022",
+        "filename": "resultdb/internal/services/resultdb/query_test_metadata.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T08:08:19Z",
+      "side": 1,
+      "message": "Permission check before request validation, nice! 😊\nhttps://google.aip.dev/211",
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b1a389b_864e633a",
+        "filename": "resultdb/internal/testmetadata/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T08:08:19Z",
+      "side": 1,
+      "message": "This method is only retrieving some fields about a TestMetadata record, but it returns []*TestMetadataRow, which suggests it returns all of them.\n\nThis either needs to be very clearly documented, or (ideally) a different type returned that only has the fields it actually returns.",
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e13c0ec4_eee2933a",
+        "filename": "resultdb/internal/testmetadata/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T08:08:19Z",
+      "side": 1,
+      "message": "nit: Lexicographically",
+      "range": {
+        "startLine": 57,
+        "startChar": 3,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f2d7a1_705b6bfa",
+        "filename": "resultdb/internal/testmetadata/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T08:08:19Z",
+      "side": 1,
+      "message": "nit: Error strings should not be capitalized and should not end with punctuation\ngo/go-style/decisions#error-strings",
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1ed0df_691f5779",
+        "filename": "resultdb/internal/testmetadata/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T08:08:19Z",
+      "side": 1,
+      "message": "Naked returns should be avoided except in very small functions, they generally impede readability.\ngo/go-style/decisions#named-result-parameters\n\nIn this case, the method returns some tmd plus an error, it would be cleaner to return default values for the other parameters when the error is set.",
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56bb4f7f_4967bf8c",
+        "filename": "resultdb/internal/testmetadata/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T08:08:19Z",
+      "side": 1,
+      "message": "As discusssed offline, let\u0027s remove the join and remove the @afterSubRealm from the page token. This will simplify the query and help make it faster.\n\nSomething like:\n```\nSELECT\n  Project,\n  TestId,\n  RefHash,\n  ANY_VALUE(TestMetadata HAVING MIN SubRealm) as TestMetadata,\n  ... other fields ...\nFROM TestMetadata\nWHERE Project \u003d @project\n  AND TestId in UNNEST(@testIDs)\n  AND SubRealm in UNNEST(@subRealms)\n  AND (\n     \u003coptional page token clause\u003e  \n  )\nORDER BY Project, TestId, RefHash\nLIMIT @limit\n```",
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d0f417_2073c185",
+        "filename": "resultdb/internal/testmetadata/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T08:08:19Z",
+      "side": 1,
+      "message": "tiny nit: MIN (capitalize for consistency with other operators)",
+      "range": {
+        "startLine": 143,
+        "startChar": 3,
+        "endLine": 143,
+        "endChar": 6
+      },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baf90a67_1df747e6",
+        "filename": "resultdb/internal/testmetadata/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T08:08:19Z",
+      "side": 1,
+      "message": "tiny nit: MinSubRealm (UpperCamelCase?)\n\nditto for usages of it below",
+      "range": {
+        "startLine": 143,
+        "startChar": 20,
+        "endLine": 143,
+        "endChar": 21
+      },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf9b375_8e4c4d9a",
+        "filename": "resultdb/internal/testmetadata/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T08:08:19Z",
+      "side": 1,
+      "message": "nit: P (capitalize)",
+      "range": {
+        "startLine": 148,
+        "startChar": 11,
+        "endLine": 148,
+        "endChar": 12
+      },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2bc522_abf5db64",
+        "filename": "resultdb/proto/v1/predicate.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T08:08:19Z",
+      "side": 1,
+      "message": "nit: delete trailing whitespace",
+      "range": {
+        "startLine": 130,
+        "startChar": 43,
+        "endLine": 130,
+        "endChar": 44
+      },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd8de5a_cb6b867b",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T08:08:19Z",
+      "side": 1,
+      "message": "I must have overlooked this in the review before. This should not be the TestMetadata proto in the sense of [1] but a collection of Test Metadata resources.\n\nThe message for the resource will contain information like:\n- The resource name (in the sense of https://google.aip.dev/122)\n- The test ID \n- The ref_hash / ref details\n- The last updated time\n- The TestMetadata in the sense of [1]\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/test_metadata.proto?q\u003dTestMetadata\u0026type\u003dcs",
+      "range": {
+        "startLine": 523,
+        "startChar": 11,
+        "endLine": 523,
+        "endChar": 23
+      },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
