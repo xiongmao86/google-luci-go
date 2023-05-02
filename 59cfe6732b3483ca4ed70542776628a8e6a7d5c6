@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfccab46_fa991d71",
+        "filename": "gae/service/datastore/multicursor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-05-02T20:58:00Z",
+      "side": 1,
+      "message": "Added a magic number",
+      "parentUuid": "351c3b83_8f592cd6",
+      "range": {
+        "startLine": 44,
+        "startChar": 44,
+        "endLine": 44,
+        "endChar": 54
+      },
+      "revId": "59cfe6732b3483ca4ed70542776628a8e6a7d5c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba170683_fff4a938",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-02T20:40:22Z",
       "side": 1,
       "message": "if you don\u0027t do the magic number thing, I would definitely make sure that this decoded message has no unknown fields.",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 9
+      },
+      "revId": "59cfe6732b3483ca4ed70542776628a8e6a7d5c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0814e9c_d2957c2f",
+        "filename": "gae/service/datastore/multicursor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-05-02T20:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba170683_fff4a938",
       "range": {
         "startLine": 59,
         "startChar": 5,
