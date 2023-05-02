@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0404570_955076e1",
+        "filename": "milo/ui/src/components/auth_state_provider.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-02T00:24:58Z",
+      "side": 1,
+      "message": "@mdraz @nqmtuan\n\nPTAL at the overall interface design.\n\nComparing to the solution used in luci-analysis/bisection\n- we do not rely on a global variable injected by the go server\n  - the index.html can be cached directly in the browser for longer duration\n- the auth state update can trigger reaction/rerenders when necessary.\n- mobx is transparent\n  - react components still do not need to talk to mobx.\n  - removing mobx later is unlikely to lead to downstream interface (e.g. hook) changes\n- when constructing prpc service clients, a `get...Token` function needs to be passed to the constructors\n  - some unit test will needs to be updated to use the new way for mocking auth-state response.\n\n\nI will add some unit tests after we agree on the design.",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 29,
+        "endChar": 30
+      },
+      "revId": "ead55780b95a97a666ef0ebaaa8dbb4cebff8910",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
