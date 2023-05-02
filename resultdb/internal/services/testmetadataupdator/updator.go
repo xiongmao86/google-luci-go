@@ -91,7 +91,7 @@ func (u *testMetadataUpdator) run(ctx context.Context) error {
 func (u *testMetadataUpdator) sourceRef() *pb.SourceRef {
 	return &pb.SourceRef{
 		System: &pb.SourceRef_Git{
-			Git: &pb.GitReference{
+			Git: &pb.GitilesReference{
 				Host:    u.sources.GitilesCommit.Host,
 				Project: u.sources.GitilesCommit.Project,
 				Ref:     u.sources.GitilesCommit.Ref,

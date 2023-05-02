@@ -61,7 +61,7 @@ func TestQueryTestMetadata(t *testing.T) {
 		ctx := testutil.SpannerTestContext(t)
 		sourceRef := &pb.SourceRef{
 			System: &pb.SourceRef_Git{
-				Git: &pb.GitReference{
+				Git: &pb.GitilesReference{
 					Host:    "testhost",
 					Project: "testproject",
 					Ref:     "testref",

@@ -112,7 +112,7 @@ func TestUpdateTestMetadata(t *testing.T) {
 		}
 		sourceRef := &pb.SourceRef{
 			System: &pb.SourceRef_Git{
-				Git: &pb.GitReference{
+				Git: &pb.GitilesReference{
 					Host:    "testHost",
 					Project: "testProject",
 					Ref:     "testRef",
