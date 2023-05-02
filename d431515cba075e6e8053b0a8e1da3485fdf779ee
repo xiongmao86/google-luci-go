@@ -16,6 +16,23 @@
       "message": "Just a simple clean-up for unused code/pages which was originally written as placeholders, or became obsolete. Removing it now as part of maintenance, and to reduce confusion over time for future UI changes.",
       "revId": "d431515cba075e6e8053b0a8e1da3485fdf779ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6309e350_8014da68",
+        "filename": "bisection/frontend/ui/src/layouts/base.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-02T00:06:43Z",
+      "side": 1,
+      "message": "Also increased the width for the content, so the analyses table will take more space. I found it slightly annoying to scroll when looking at LUCI Bisection on my Mac.",
+      "revId": "d431515cba075e6e8053b0a8e1da3485fdf779ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
