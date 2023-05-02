@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73e94150_9f8a051f",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T23:30:31Z",
+      "side": 1,
+      "message": "tiny nit: Error strings should not be capitalized and should not end in punctuation.\ngo/go-style/decisions#error-strings",
+      "range": {
+        "startLine": 70,
+        "startChar": 51,
+        "endLine": 70,
+        "endChar": 71
+      },
+      "revId": "35f0a529268de332bbe38ca7ce6a62f79378a14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68c840c0_5a5d12ec",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T23:30:31Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 101,
+        "startChar": 51,
+        "endLine": 101,
+        "endChar": 71
+      },
+      "revId": "35f0a529268de332bbe38ca7ce6a62f79378a14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0905ebfa_6a3c6621",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T23:30:31Z",
+      "side": 1,
+      "message": "nit: bug (not bugs)\n\nI think talking about bug duplicate chains up front will have a tendency to confuse users as in almost all cases the chain is of size 1.",
+      "range": {
+        "startLine": 81,
+        "startChar": 73,
+        "endLine": 81,
+        "endChar": 74
+      },
+      "revId": "35f0a529268de332bbe38ca7ce6a62f79378a14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed3fe87_2f2329df",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T23:30:31Z",
+      "side": 1,
+      "message": "update to: it doesn\u0027t have permission to access to the merged-into bug.\n(simplifying language)",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 74
+      },
+      "revId": "35f0a529268de332bbe38ca7ce6a62f79378a14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f877a72_f8ae2c21",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-02T23:30:31Z",
+      "side": 1,
+      "message": "Maybe add: \", or update rules manually and archive the rule for this bug.\"",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 35
+      },
+      "revId": "35f0a529268de332bbe38ca7ce6a62f79378a14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
