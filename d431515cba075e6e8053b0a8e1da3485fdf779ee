@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "458c73af_63f5d394",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-02T00:08:58Z",
+      "side": 1,
+      "message": "I love code deletion",
+      "revId": "d431515cba075e6e8053b0a8e1da3485fdf779ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6309e350_8014da68",
         "filename": "bisection/frontend/ui/src/layouts/base.tsx",
         "patchSetId": 3
