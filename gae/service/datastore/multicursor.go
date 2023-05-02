@@ -41,6 +41,30 @@ func (c multiCursor) String() string {
 	return base64.StdEncoding.EncodeToString(bytes)
 }
 
+// IsMultiCursor returns true if the cursor represents a multicursor that is
+// returned by RunMulti. Returns false otherwise
+func IsMultiCursor(cursor Cursor) bool {
+	return IsMultiCursorString(cursor.String())
+}
+
+// IsMultiCursorString returns true if the cursor string is a valid
+// representation of a multicursor that is returned by RunMulti. Returns false
+// otherwise
+func IsMultiCursorString(cursor string) bool {
+	cursBuf, err := base64.StdEncoding.DecodeString(cursor)
+	if err != nil {
+		// Cannot be a multicursor
+		return false
+	}
+	var curs mc.Cursors
+	err = proto.Unmarshal(cursBuf, &curs)
+	if err != nil {
+		// Definitely not a multicursor
+		return false
+	}
+	return true
+}
+
 // ApplyCursors applies the cursors to the queries and returns the new list of queries.
 // The cursor should be from RunMulti, this will not work on any other cursor. The queries
 // should match the original list of queries that was used to generate the cursor. If
@@ -48,7 +72,17 @@ func (c multiCursor) String() string {
 // important as they will be sorted before use.
 func ApplyCursors(ctx context.Context, queries []*Query, cursor Cursor) ([]*Query, error) {
 	curStr := cursor.String()
-	cursBuf, err := base64.StdEncoding.DecodeString(curStr)
+	return ApplyCursorString(ctx, queries, curStr)
+}
+
+// ApplyCursorString applies the cursors represented by the string and returns the new
+// list of queries. The cursor string should be generated from cursor returned by
+// RunMulti, this will not work on any other cursor. The queries must match the original
+// list of queries that was used to generate the cursor. If the queries don't match
+// the behavior is undefined. The order of queries is not important as they will be
+// sorted before use.
+func ApplyCursorString(ctx context.Context, queries []*Query, cursorToken string) ([]*Query, error) {
+	cursBuf, err := base64.StdEncoding.DecodeString(cursorToken)
 	if err != nil {
 		return nil, errors.Annotate(err, "Failed to decode cursor").Err()
 	}
@@ -85,4 +119,5 @@ func ApplyCursors(ctx context.Context, queries []*Query, cursor Cursor) ([]*Quer
 	}
 	// Return the queries in the order recieved
 	return queries, nil
+
 }
