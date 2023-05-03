@@ -71,7 +71,7 @@
 
 import { MobxLitElement } from '@adobe/lit-mobx';
 import merge from 'lodash-es/merge';
-import { makeObservable, observable } from 'mobx';
+import { action, makeObservable, observable } from 'mobx';
 
 import { consumer, createContextLink } from './context';
 
@@ -197,11 +197,9 @@ const connectedCBCalledSymbol = Symbol('connectedCBCalled');
 export function observer<T extends ObserverElement, C extends Constructor<T>>(cls: C) {
   // TypeScript doesn't allow type parameter in extends or implements
   // position. Cast to Constructor<MobxLitElement> to stop tsc complaining.
-  @consumer
   class EnterViewObserverElement extends (cls as Constructor<MobxLitElement>) {
     [connectedCBCalledSymbol] = false;
 
-    @consumeNotifier()
     set [notifierSymbol](newVal: Notifier) {
       if (this[privateNotifierSymbol] === newVal) {
         return;
@@ -237,8 +235,14 @@ export function observer<T extends ObserverElement, C extends Constructor<T>>(cl
       this[notifierSymbol].unsubscribe(this as MobxLitElement as ObserverElement);
     }
   }
-  // Recover the type information that lost in the down-casting above.
-  return EnterViewObserverElement as Constructor<MobxLitElement> as C;
+
+  // Babel doesn't support mixing decorators and computed properties.
+  // Apply the decorators manually instead.
+  consumeNotifier()(EnterViewObserverElement.prototype, notifierSymbol);
+  return consumer(
+    // Recover the type information that lost in the down-casting above.
+    EnterViewObserverElement as Constructor<MobxLitElement> as C
+  );
 }
 
 export interface RenderPlaceHolder extends MobxLitElement {
@@ -249,8 +253,6 @@ export interface RenderPlaceHolder extends MobxLitElement {
   renderPlaceHolder(): unknown;
 }
 
-const prerenderSymbol = Symbol('prerender');
-
 /**
  * Makes the component only renders a placeholder until it intersects with the
  * root element. See @fileoverview for examples.
@@ -260,20 +262,23 @@ export function lazyRendering<T extends RenderPlaceHolder, C extends Constructor
   // TypeScript doesn't allow type parameter in extends or implements
   // position. Cast to Constructor<MobxLitElement> to stop tsc complaining.
   class LazilyRenderedElement extends (cls as Constructor<RenderPlaceHolder>) {
-    @observable.ref [prerenderSymbol] = true;
+    // Babel doesn't support mixing decorators and computed properties.
+    // Use a private property with long prefix instead of `[symbol]` to avoid
+    // collision.
+    @observable.ref private __OBSERVER_ELEMENT_prerender = true;
 
     constructor() {
       super();
       makeObservable(this);
     }
 
-    notify() {
-      this[prerenderSymbol] = false;
+    @action notify() {
+      this.__OBSERVER_ELEMENT_prerender = false;
       return true;
     }
 
     protected render() {
-      if (this[prerenderSymbol]) {
+      if (this.__OBSERVER_ELEMENT_prerender) {
         return this.renderPlaceHolder();
       }
       return super.render();
