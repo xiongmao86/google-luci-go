@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "017e80a3_884e99c8",
+        "filename": "analysis/internal/testverdicts/export.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-03T05:37:44Z",
+      "side": 1,
+      "message": "Super nits: Should we set it as a constant (e.g. EMPTY_JSON) or something like that?",
+      "range": {
+        "startLine": 248,
+        "startChar": 10,
+        "endLine": 248,
+        "endChar": 12
+      },
+      "revId": "0a3b8e4d46ca4b1cdafb2776ffbd9a30750087ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
