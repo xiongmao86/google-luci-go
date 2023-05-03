@@ -36,7 +36,7 @@ type TestMetadataRow struct {
 	LastUpdated  time.Time
 	TestMetadata *pb.TestMetadata
 	SourceRef    *pb.SourceRef
-	Position     uint64
+	Position     int64
 }
 
 // Query a set of TestMetadataRow for a list of tests
@@ -89,7 +89,7 @@ func (q *Query) Run(ctx context.Context, f func(tmd *TestMetadataRow) error) err
 		if err := proto.Unmarshal(compressedTestMetadata, tmd.TestMetadata); err != nil {
 			return err
 		}
-		tmd.Position = uint64(position.Int64)
+		tmd.Position = position.Int64
 		return f(tmd)
 	})
 }
