@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba85b821_e85392cf",
+        "filename": "milo/ui/src/components/auth_state_provider.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-03T05:17:33Z",
+      "side": 1,
+      "message": "Is this used to trigger updates because useStore won\u0027t?",
+      "revId": "0d1c0e91bb7669c3037627be8be8bba5984092cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "961c757a_b05f487a",
+        "filename": "milo/ui/src/components/auth_state_provider.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-03T05:17:33Z",
+      "side": 1,
+      "message": "perhaps add a hook to return both id and access tokens",
+      "revId": "0d1c0e91bb7669c3037627be8be8bba5984092cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c275b227_a1c28784",
+        "filename": "milo/ui/src/layouts/base.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-03T05:17:33Z",
+      "side": 1,
+      "message": "Should we expand trhe error boundry to include the topbar as well?",
+      "revId": "0d1c0e91bb7669c3037627be8be8bba5984092cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
