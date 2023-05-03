@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4c4ea2b_d409e072",
+        "filename": "resultdb/internal/services/testmetadataupdator/update_test_metadata_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T03:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ed31756_67afab02",
+      "revId": "807074124afe69f631ccf585b23dedd3e1cdaa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b8c74cf_f255f10a",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8cf0d1_2ff52b8d",
+        "filename": "resultdb/internal/testmetadata/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T03:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b8c74cf_f255f10a",
+      "revId": "807074124afe69f631ccf585b23dedd3e1cdaa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "473fb701_3f24c57d",
@@ -65,6 +101,24 @@
       "writtenOn": "2023-05-03T01:58:58Z",
       "side": 1,
       "message": "I think we can assign the value to tmd.Position directly now: b.FromSpanner(..., \u0026tmd.Position) because Position is a non-nullable field in the TestMetadata table.",
+      "revId": "807074124afe69f631ccf585b23dedd3e1cdaa6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23442ca6_e0e00009",
+        "filename": "resultdb/internal/testmetadata/query.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T03:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "473fb701_3f24c57d",
       "revId": "807074124afe69f631ccf585b23dedd3e1cdaa6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
