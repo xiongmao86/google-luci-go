@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dbf7ada_e3e0d7bd",
+        "filename": "resultdb/internal/services/resultdb/query_test_metadata_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T07:53:32Z",
+      "side": 1,
+      "message": "nit: I think sortMetadata would be clearer (sortM is a bit short for a method at package-scope).\ngo/go-style/decisions#variable-names",
+      "range": {
+        "startLine": 136,
+        "startChar": 5,
+        "endLine": 136,
+        "endChar": 10
+      },
+      "revId": "35ff46c8fbb1f8bdb0e6597627003f5016d426cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee476a32_81f23ed1",
+        "filename": "resultdb/internal/testmetadata/test_metadata_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T07:53:32Z",
+      "side": 1,
+      "message": "nit: I think sortMetadata would be clearer (sortM is a bit short for a method at package-scope).\ngo/go-style/decisions#variable-names",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 10
+      },
+      "revId": "35ff46c8fbb1f8bdb0e6597627003f5016d426cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "412222d7_a26276d5",
+        "filename": "resultdb/pbutil/test_metadata.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T07:53:32Z",
+      "side": 1,
+      "message": "update to: \u0027refs\u0027",
+      "range": {
+        "startLine": 25,
+        "startChar": 33,
+        "endLine": 25,
+        "endChar": 42
+      },
+      "revId": "35ff46c8fbb1f8bdb0e6597627003f5016d426cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10f5050d_c899b0ad",
+        "filename": "resultdb/proto/v1/test_metadata.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T07:53:32Z",
+      "side": 1,
+      "message": "I think this collection should just be called \u0027refs\u0027",
+      "range": {
+        "startLine": 29,
+        "startChar": 25,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "35ff46c8fbb1f8bdb0e6597627003f5016d426cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d516c918_e355936d",
+        "filename": "resultdb/proto/v1/test_metadata.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T07:53:32Z",
+      "side": 1,
+      "message": "Insert full stop",
+      "range": {
+        "startLine": 31,
+        "startChar": 47,
+        "endLine": 31,
+        "endChar": 48
+      },
+      "revId": "35ff46c8fbb1f8bdb0e6597627003f5016d426cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e473f5e2_d39fddfa",
+        "filename": "resultdb/proto/v1/test_metadata.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T07:53:32Z",
+      "side": 1,
+      "message": "nit: typo (metadata). But as this is the metadata proto, I think this part is fairly self-explanatory. Perhaps copy the comment from this proto instead:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/bq/test_result_row.proto;l\u003d54?q\u003dtest_id%20lang:proto",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 31
+      },
+      "revId": "35ff46c8fbb1f8bdb0e6597627003f5016d426cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6745663_a917256e",
+        "filename": "resultdb/proto/v1/test_metadata.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T07:53:32Z",
+      "side": 1,
+      "message": "This is missing the bytes -\u003e hexadecimal string encoding step. But for the purposes of this interface, we could simply say the hash is an implementation detail, and that a given source_ref always hashes to the same value.",
+      "revId": "35ff46c8fbb1f8bdb0e6597627003f5016d426cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01e0b7d2_0a69706d",
+        "filename": "resultdb/proto/v1/test_metadata.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T07:53:32Z",
+      "side": 1,
+      "message": "insert \u0027s\u0027",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 5
+      },
+      "revId": "35ff46c8fbb1f8bdb0e6597627003f5016d426cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

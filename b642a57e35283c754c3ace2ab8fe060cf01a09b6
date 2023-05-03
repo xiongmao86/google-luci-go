@@ -1020,6 +1020,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab3e19b0_f4276480",
+        "filename": "resultdb/proto/v1/resultdb.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T07:53:32Z",
+      "side": 1,
+      "message": "I don\u0027t feel too strongly, but generally we expose all properties of the resource. Last updated time is sometimes useful for debugging why a response changed.",
+      "parentUuid": "01a3053a_6bda9c33",
+      "range": {
+        "startLine": 523,
+        "startChar": 11,
+        "endLine": 523,
+        "endChar": 23
+      },
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f39c5643_c499698a",
