@@ -16,7 +16,43 @@ syntax = "proto3";
 
 package luci.resultdb.v1;
 
+import "go.chromium.org/luci/resultdb/proto/v1/common.proto";
+
 option go_package = "go.chromium.org/luci/resultdb/proto/v1;resultpb";
+
+message TestMetadataDetail {
+
+  // Can be used to refer to a test metadata, e.g. in ResultDB.QueryTestMetadata
+  // RPC.
+  // Format:
+  // "projects/{PROJECT}/ref_hashes/{REF_HASH}/tests/{URL_ESCAPED_TEST_ID}".
+  // where URL_ESCAPED_TEST_ID is test_id escaped with
+  // https://golang.org/pkg/net/url/#PathEscape See also https://aip.dev/122.
+  //
+  // Output only.
+  string name = 1;
+
+  // The LUCI project.
+  string project = 2;
+
+  // The test of the metatadata.
+  string test_id = 3;
+
+  // Hash of the source_ref.
+  // eg. for gitiles system 
+  // ha256.Sum256([]byte("gitiles" + "\n" + Host + "\n" + Project + "\n" + Ref)).
+  //
+  // Output only.
+  string ref_hash = 12;
+
+  // A reference in a source control system where a test metadata comes from. 
+  SourceRef source_ref = 4;
+
+  // Information about a test.
+  TestMetadata testMetadata = 5;
+}
+
+
 
 // Information about a test.
 message TestMetadata {
