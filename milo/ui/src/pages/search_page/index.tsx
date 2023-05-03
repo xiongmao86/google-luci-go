@@ -94,6 +94,8 @@ export const SearchPage = observer(() => {
 
   const searchTarget = pageState.searchTarget;
 
+  throw new Error('error');
+
   return (
     <Box sx={{ px: 6, py: 5 }}>
       <Box sx={{ display: 'grid', mx: 20, gridTemplateColumns: 'auto auto 1fr' }}>
