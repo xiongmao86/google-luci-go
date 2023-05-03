@@ -2265,9 +2265,14 @@ func (c *expandPackageNameRun) Run(a subcommands.Application, args []string, env
 	}
 
 	if len(args) == 1 {
-		path, err := expandTemplate(args[0])
+		path, err := template.DefaultExpander().Expand(args[0])
 		if err != nil {
-			return c.done(nil, err)
+			if !errors.Is(err, template.ErrSkipTemplate) {
+				return c.done(nil, err)
+			}
+			// return empty string if variable expansion does not
+			// apply to current system.
+			path = ""
 		}
 
 		fmt.Println(path)
