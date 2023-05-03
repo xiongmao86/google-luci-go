@@ -18,6 +18,7 @@ import (
 	changepointspb "go.chromium.org/luci/analysis/internal/changepoints/proto"
 	"go.chromium.org/luci/analysis/internal/span"
 	"go.chromium.org/luci/common/errors"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"google.golang.org/protobuf/proto"
 )
 
@@ -42,6 +43,13 @@ func EncodeSegments(seg *changepointspb.Segments) ([]byte, error) {
 		return []byte{}, nil
 	}
 	return EncodeProtoMessage(seg)
+}
+
+func EncodeSourceRef(sourceRef *rdbpb.SourceRef) ([]byte, error) {
+	if sourceRef == nil {
+		panic("source ref should not be nil")
+	}
+	return EncodeProtoMessage(sourceRef)
 }
 
 // DecodeProtoMessage decodes a byte slice into a proto message.
@@ -79,4 +87,14 @@ func DecodeSegments(bytes []byte) (*changepointspb.Segments, error) {
 		return nil, err
 	}
 	return seg, nil
+}
+
+// DecodeSourceRef decodes []byte in to SourceRef.
+func DecodeSourceRef(bytes []byte) (*rdbpb.SourceRef, error) {
+	sourceRef := &rdbpb.SourceRef{}
+	err := DecodeProtoMessage(bytes, sourceRef)
+	if err != nil {
+		return nil, err
+	}
+	return sourceRef, nil
 }
