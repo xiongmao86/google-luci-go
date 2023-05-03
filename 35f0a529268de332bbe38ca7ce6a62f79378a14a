@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5e11426_cd201839",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-03T01:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73e94150_9f8a051f",
+      "range": {
+        "startLine": 70,
+        "startChar": 51,
+        "endLine": 70,
+        "endChar": 71
+      },
+      "revId": "35f0a529268de332bbe38ca7ce6a62f79378a14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68c840c0_5a5d12ec",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-02T23:30:31Z",
       "side": 1,
       "message": "ditto",
+      "range": {
+        "startLine": 101,
+        "startChar": 51,
+        "endLine": 101,
+        "endChar": 71
+      },
+      "revId": "35f0a529268de332bbe38ca7ce6a62f79378a14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f828df0a_2a7571fb",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-03T01:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68c840c0_5a5d12ec",
       "range": {
         "startLine": 101,
         "startChar": 51,
@@ -117,6 +165,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff3bcb2b_66166d8d",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-03T01:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed3fe87_2f2329df",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 74
+      },
+      "revId": "35f0a529268de332bbe38ca7ce6a62f79378a14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "878d77f6_166f83c2",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-03T01:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0905ebfa_6a3c6621",
+      "range": {
+        "startLine": 81,
+        "startChar": 73,
+        "endLine": 81,
+        "endChar": 74
+      },
+      "revId": "35f0a529268de332bbe38ca7ce6a62f79378a14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f877a72_f8ae2c21",
@@ -130,6 +226,30 @@
       "writtenOn": "2023-05-02T23:30:31Z",
       "side": 1,
       "message": "Maybe add: \", or update rules manually and archive the rule for this bug.\"",
+      "range": {
+        "startLine": 82,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 35
+      },
+      "revId": "35f0a529268de332bbe38ca7ce6a62f79378a14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f79313_a728cee5",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-03T01:27:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f877a72_f8ae2c21",
       "range": {
         "startLine": 82,
         "startChar": 3,
