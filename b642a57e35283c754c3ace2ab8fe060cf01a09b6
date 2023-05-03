@@ -446,6 +446,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0581526d_2d6302fb",
+        "filename": "resultdb/internal/services/resultdb/query_test_metadata_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T07:54:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "25b83080_acb4ba11",
+      "revId": "b642a57e35283c754c3ace2ab8fe060cf01a09b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1defa70_4fa24b9c",
