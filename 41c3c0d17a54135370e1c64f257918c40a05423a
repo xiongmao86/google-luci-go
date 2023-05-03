@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a9b2356_be3c86ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-03T16:48:25Z",
+      "side": 1,
+      "message": "nit: I would prefix this line with `[cipd] `",
+      "revId": "41c3c0d17a54135370e1c64f257918c40a05423a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "134b6c83_55e8690c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-03T16:48:25Z",
+      "side": 1,
+      "message": "Please bump the bug # in version.go",
+      "revId": "41c3c0d17a54135370e1c64f257918c40a05423a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb9e8ca_fd01e03c",
+        "filename": "cipd/client/cli/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 2270,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-03T16:48:25Z",
+      "side": 1,
+      "message": "Just use https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cipd/client/cipd/template/template.go;l\u003d166?q\u003dDefaultExpander\u0026ss\u003dchromium DefaultExpander directly and check for ErrSkipTemplate https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cipd/client/cipd/template/template.go;l\u003d49?q\u003dDefaultExpander\u0026ss\u003dchromium\n\nAny other error should be tagged with makeCLIError.",
+      "range": {
+        "startLine": 2270,
+        "startChar": 33,
+        "endLine": 2270,
+        "endChar": 41
+      },
+      "revId": "41c3c0d17a54135370e1c64f257918c40a05423a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
