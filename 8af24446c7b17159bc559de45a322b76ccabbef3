@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a3bb74_cfab0535",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T08:08:02Z",
+      "side": 1,
+      "message": "Looks great!",
+      "revId": "8af24446c7b17159bc559de45a322b76ccabbef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dba23c43_4ba3e97d",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T08:08:02Z",
+      "side": 1,
+      "message": "For protos used in LUCI Analysis RPCs or storage, the practice has been to replicate them to luci.analysis.v1 namespace to avoid hard coupling to ResultDB and avoiding unanticipated side-effects from ResultDB-side changes. Can we do that here too?",
+      "revId": "8af24446c7b17159bc559de45a322b76ccabbef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bf406ce_10ce5358",
+        "filename": "analysis/internal/changepoints/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T08:08:02Z",
+      "side": 1,
+      "message": "nit: it might be cleaner to define a type for RefHash, as a subtype of string. This should allow it to continue to be used as a key in a map, while dissuading people from the belief it is a human-readable string.\n\nrefHash() should be updated to return this type.\n\ntype RefHash string",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "8af24446c7b17159bc559de45a322b76ccabbef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ff6f56_56fd8274",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-03T08:08:02Z",
+      "side": 1,
+      "message": "Maybe: ZStandard-compressed, serialized luci.analysis.v1.SourceRef?",
+      "range": {
+        "startLine": 783,
+        "startChar": 5,
+        "endLine": 783,
+        "endChar": 57
+      },
+      "revId": "8af24446c7b17159bc559de45a322b76ccabbef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
