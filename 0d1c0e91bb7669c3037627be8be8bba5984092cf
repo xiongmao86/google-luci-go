@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "16ec13f7_a6182d07",
+        "filename": "milo/ui/src/components/auth_state_provider.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-03T05:56:51Z",
+      "side": 1,
+      "message": "sorry what is this comment referring to?\nThe `useState` here is just for running `store.authState.init(initialValue)`.\n\nIt\u0027s similar to\n```\nuseEffect(() \u003d\u003e store.authState.init(initialValue), []);\n```\nexpect that the later will only be executed after the render function finishes while the former is executed immediately.\nthis is important because we want to ensure auth state is already initialized when constructing `getAuthState` function below.",
+      "parentUuid": "ba85b821_e85392cf",
+      "revId": "0d1c0e91bb7669c3037627be8be8bba5984092cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "961c757a_b05f487a",
         "filename": "milo/ui/src/components/auth_state_provider.tsx",
         "patchSetId": 6
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5441070_bd410ea5",
+        "filename": "milo/ui/src/components/auth_state_provider.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-03T05:56:51Z",
+      "side": 1,
+      "message": "Hmm, I can\u0027t think of a use case for that.\nAnd I think it will be easier \u0026 cleaner to just call both hooks separately if both are needed somehow.\nThe context update will be dispatched at the same time anyway (i.e. won\u0027t trigger extra re-renders).",
+      "parentUuid": "961c757a_b05f487a",
+      "revId": "0d1c0e91bb7669c3037627be8be8bba5984092cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c275b227_a1c28784",
         "filename": "milo/ui/src/layouts/base.tsx",
         "patchSetId": 6
@@ -48,6 +84,24 @@
       "writtenOn": "2023-05-03T05:17:33Z",
       "side": 1,
       "message": "Should we expand trhe error boundry to include the topbar as well?",
+      "revId": "0d1c0e91bb7669c3037627be8be8bba5984092cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24f2dc0d_79cbef22",
+        "filename": "milo/ui/src/layouts/base.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-03T05:56:51Z",
+      "side": 1,
+      "message": "Added an error boundary at the top.\nWe still want a separate error boundary for the outlet, so the feedback button is displayed when possible.",
+      "parentUuid": "c275b227_a1c28784",
       "revId": "0d1c0e91bb7669c3037627be8be8bba5984092cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
