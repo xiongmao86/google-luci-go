@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "926818fd_b265a9c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-05-03T03:58:40Z",
+      "side": 1,
+      "message": "Thanks for CCing\n\nOnly comment is that it wuld be good if in new work you started filling in the proper bug component metadata rather than continuing to rely on the monorail_component tag: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/test_metadata.proto;l\u003d32",
+      "revId": "6ec7dbe8b7be2105a7c578390d60aa434faee57e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
