@@ -2267,7 +2267,8 @@ func (c *expandPackageNameRun) Run(a subcommands.Application, args []string, env
 	if len(args) == 1 {
 		path, err := expandTemplate(args[0])
 		if err != nil {
-			return c.done(nil, err)
+			// Just return empty value if an error occurs.
+			return c.done("", nil)
 		}
 
 		fmt.Println(path)
