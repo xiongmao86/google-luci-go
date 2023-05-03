@@ -18,6 +18,7 @@ import (
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
 	changepointspb "go.chromium.org/luci/analysis/internal/changepoints/proto"
 	pb "go.chromium.org/luci/analysis/proto/v1"
+	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 )
 
 // TestVariantBranch represents one row in the TestVariantBranch spanner table.
@@ -31,8 +32,9 @@ type TestVariantBranch struct {
 	Project                string
 	TestID                 string
 	VariantHash            string
-	GitReferenceHash       []byte
 	Variant                *pb.Variant
+	RefHash                []byte
+	SourceRef              *rdbpb.SourceRef
 	InputBuffer            *inputbuffer.Buffer
 	RecentChangepointCount int64
 	// Store the finalizing segment, if any.
