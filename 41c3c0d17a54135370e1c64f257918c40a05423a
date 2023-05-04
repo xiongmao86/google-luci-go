@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbad083_e7c60715",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-04T01:05:58Z",
+      "side": 1,
+      "message": "Yep; sorry, it\u0027s version.go in lucicfg 🙃",
+      "parentUuid": "f5a5a9fe_6f16cea6",
+      "revId": "41c3c0d17a54135370e1c64f257918c40a05423a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcb9e8ca_fd01e03c",
