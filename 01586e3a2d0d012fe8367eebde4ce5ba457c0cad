@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed7367ce_27e3b8b3",
+        "filename": "analysis/internal/bqutil/storagewrite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-04T23:57:39Z",
+      "side": 1,
+      "message": "just curious, where does this 16 bytes come from?",
+      "revId": "01586e3a2d0d012fe8367eebde4ce5ba457c0cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
