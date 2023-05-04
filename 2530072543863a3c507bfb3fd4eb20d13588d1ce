@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f45e7347_74ffddfe",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40147f64_f9957159",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b31db61_d773e5fd",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91a7dcc3_46cf9e2c",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "I don\u0027t think we will trigger inconsistent hooks error.\nWhen a component throws, React will not render that component.\nAnd therefore the number of hooks in that component does not matter.\n\nWe needs this to be here because the later function calls depends on those variables not being `undefined`.",
+      "parentUuid": "9b31db61_d773e5fd",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7020d5c_37185463",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-05-03T07:04:36Z",
       "side": 1,
       "message": "Maybe change this error to be something like \"invariant violated: project, bucket, builder should be set, please check the URL and try again.\"",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4260bb78_e3969da3",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "This is a programming error. As long as we mount the page to the correct URL pattern, this should never happen. When it does happen, there\u0027s not much user can do.",
+      "parentUuid": "d7020d5c_37185463",
       "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "553bc9c9_fb5c2ef3",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "Could you clarify a bit here?\nDo you mean something like `useBuildersService()`?",
+      "parentUuid": "2e50c8f2_b3f98406",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90d51a3d_a41791fc",
         "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
         "patchSetId": 8
@@ -82,6 +154,24 @@
       "writtenOn": "2023-05-03T07:04:36Z",
       "side": 1,
       "message": "nit: you should probably use `isLoading`",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6628fcd8_7527ab4f",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "hmm. `if (!data) {` also gives us type inference in the code below.\nBut semantically, `if (!isLoading) {` is clearer.\n\nHow about `if (!isLoading || !data) {`?\nThis is a bit verbose however.",
+      "parentUuid": "90d51a3d_a41791fc",
       "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +195,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3ad0793_4a4e78e0",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "We will also need to compute the dimensions there somewhere though.\nThat\u0027s only possible after we checked the data as been loaded after L54.\n\nAnd I think early return is easier to read than continuing the function with more conditions and flags, regardless whether this is a normal function or a React functional component. Without the early return, we will ends up with big blocks of code computing nothing (e.g. because a data is missing/invalid).\nEarly return also helps with type inference.\n\nI think it\u0027s ok to leave the early return as is, given that there\u0027s only one line of duplicated JSX template.\n\nIf there are more duplicated JSX template, we can always just extract the shared parts to another component.",
+      "parentUuid": "bab21a6e_65a3a99b",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "577f8837_f9c0ff94",
         "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
         "patchSetId": 8
@@ -116,6 +224,24 @@
       "writtenOn": "2023-05-03T07:04:36Z",
       "side": 1,
       "message": "do we need to display this progress by default?",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65452826_8a09ad66",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "the determinate variant with value set to 100 is just a bar.\nIt serves as a divider between the ID bar and the content.\nThe same pattern is used across most milo pages.",
+      "parentUuid": "577f8837_f9c0ff94",
       "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a028906d_0ae41cd1",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "this is sorted automatically.",
+      "parentUuid": "fcdc7d9e_f96c2f43",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "645b76a4_ee3acea9",
@@ -150,6 +294,24 @@
       "writtenOn": "2023-05-03T07:04:36Z",
       "side": 1,
       "message": "ditto tiny nit",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02dc2082_17c6a02c",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "645b76a4_ee3acea9",
       "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -171,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "febcc323_0d046f1e",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "207defe6_0219f2b6",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d392fd3_28e32664",
@@ -184,6 +364,24 @@
       "writtenOn": "2023-05-03T07:04:36Z",
       "side": 1,
       "message": "You don\u0027t need this useEffect as these changes are triggered mainly as a response to an event (onClick and onChange) the recommended way of doing this is in the handlers of the events.\n\nSo you should extract the event handlers into methods and perform this logic there.",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58de7f59_76907595",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "Ack\n\nThe hook is removed anyway after converting to use search query as the source of truth.",
+      "parentUuid": "5d392fd3_28e32664",
       "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -205,6 +403,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd2e87aa_f18bffb3",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_table.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1ffbf7e3_4e56c0e0",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e90330fc_fdb342e3",
@@ -218,6 +434,24 @@
       "writtenOn": "2023-05-03T07:04:36Z",
       "side": 1,
       "message": "you seem to be giving it a default value here, but later on creating some entries in the table, this value is therefore not needed.\n\nI am also not sure why we need this context? I assume we are using MobX and that should update if we subscribe to the entries, also does the context update if we update the mobx state?",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40221244_faf80db4",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_table.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "\u003e you seem to be giving it a default value here, but later on creating some entries in the table, this value is therefore not needed.\n\nRemoved the context.\n\n\u003e I am also not sure why we need this context? I assume we are using MobX and that should update if we subscribe to the entries, also does the context update if we update the mobx state?\n\nYou are right, we don\u0027t need to use context here. Passing it down as a property to individual rows would be simpler.",
+      "parentUuid": "e90330fc_fdb342e3",
       "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -239,6 +473,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17535bf0_a7356d19",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_table.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "I think two states would be simpler.\nThis button is more about action less about the state.\nIt\u0027s either expand-all or collapse-all",
+      "parentUuid": "974ba2c4_b1209392",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "194fe3d1_6c87cb23",
@@ -252,6 +504,24 @@
       "writtenOn": "2023-05-03T07:04:36Z",
       "side": 1,
       "message": "nit: extract the row into a separate sub-component file",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d1785e_dc6eed43",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_table.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "194fe3d1_6c87cb23",
       "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -273,6 +543,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "336eca15_2f1576c2",
+        "filename": "milo/ui/src/pages/builder_page/machine_pool_section/bot_table.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "831f3a92_31312259",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85a764c1_0869b1a4",
@@ -286,6 +574,24 @@
       "writtenOn": "2023-05-03T07:04:36Z",
       "side": 1,
       "message": "ditto for the template and organizing the return",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58cf9ee0_d7fc67c9",
+        "filename": "milo/ui/src/pages/builder_page/machine_pool_section/machine_pool_section.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T00:18:23Z",
+      "side": 1,
+      "message": "Let\u0027s continue the discussion in the other thread",
+      "parentUuid": "85a764c1_0869b1a4",
       "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
