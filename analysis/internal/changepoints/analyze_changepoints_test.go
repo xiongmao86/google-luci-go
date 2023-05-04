@@ -18,6 +18,7 @@ import (
 	"context"
 	"fmt"
 	"testing"
+	"time"
 
 	"cloud.google.com/go/spanner"
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
@@ -28,8 +29,10 @@ import (
 	"go.chromium.org/luci/analysis/internal/testutil"
 	analysispb "go.chromium.org/luci/analysis/proto/v1"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	. "go.chromium.org/luci/common/testing/assertions"
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 	"go.chromium.org/luci/server/span"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
@@ -186,7 +189,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 		So(err, ShouldBeNil)
 		So(countCheckPoint(ctx), ShouldEqual, 1)
 
-		// Check invocations
+		// Check invocations.
 		invs := fetchInvocations(ctx)
 		So(invs, ShouldResemble, []Invocation{
 			{
@@ -198,6 +201,164 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 				Project:              "chromium",
 				InvocationID:         "def",
 				IngestedInvocationID: "build-1234",
+			},
+		})
+
+		// Check test variant branch.
+		tvbs := fetchTestVariantBranches(ctx)
+		So(len(tvbs), ShouldEqual, 2)
+	})
+
+	Convey(`Analyze batch run analysis got change point`, t, func() {
+		ctx := testutil.IntegrationTestContext(t)
+		// Store some existing data in spanner first.
+		payload := samplePayload(10)
+
+		// Set up the verdicts in spanner.
+		positions := make([]int, 2000)
+		total := make([]int, 2000)
+		hasUnexpected := make([]int, 2000)
+		for i := 0; i < 2000; i++ {
+			positions[i] = i + 1
+			total[i] = 1
+			if i >= 100 {
+				hasUnexpected[i] = 1
+			}
+		}
+		vs := inputbuffer.Verdicts(positions, total, hasUnexpected)
+		tvb := &TestVariantBranch{
+			IsNew:       true,
+			Project:     "chromium",
+			TestID:      "test_1",
+			VariantHash: "hash_1",
+			SourceRef:   sourceRef(payload),
+			RefHash:     refHash(payload),
+			Variant: &analysispb.Variant{
+				Def: map[string]string{
+					"k": "v",
+				},
+			},
+			InputBuffer: &inputbuffer.Buffer{
+				HotBuffer: inputbuffer.History{
+					Verdicts: []inputbuffer.PositionVerdict{},
+				},
+				ColdBuffer: inputbuffer.History{
+					Verdicts: vs,
+				},
+				IsColdBufferDirty: true,
+			},
+		}
+		mutation, err := tvb.ToMutation()
+		So(err, ShouldBeNil)
+		testutil.MustApply(ctx, mutation)
+
+		tvs := []*rdbpb.TestVariant{
+			{
+				TestId:      "test_1",
+				VariantHash: "hash_1",
+				Status:      rdbpb.TestVariantStatus_EXPECTED,
+				Results: []*rdbpb.TestResultBundle{
+					{
+						Result: &rdbpb.TestResult{
+							Name:   "invocations/abc/tests/xyz",
+							Status: rdbpb.TestStatus_PASS,
+						},
+					},
+				},
+			},
+		}
+
+		err = analyzeSingleBatch(ctx, tvs, payload)
+		So(err, ShouldBeNil)
+		So(countCheckPoint(ctx), ShouldEqual, 1)
+
+		// Check invocations.
+		invs := fetchInvocations(ctx)
+		So(invs, ShouldResemble, []Invocation{
+			{
+				Project:              "chromium",
+				InvocationID:         "abc",
+				IngestedInvocationID: "build-1234",
+			},
+		})
+
+		// Check test variant branch.
+		tvbs := fetchTestVariantBranches(ctx)
+		So(len(tvbs), ShouldEqual, 1)
+		tvb = tvbs[0]
+
+		// Compare the protos separately.
+		// Compare variant.
+		variant := tvb.Variant
+		tvb.Variant = nil
+		So(variant, ShouldResembleProto, &analysispb.Variant{
+			Def: map[string]string{
+				"k": "v",
+			},
+		})
+
+		// Compare source ref.
+		sourceRef := tvb.SourceRef
+		tvb.SourceRef = nil
+		So(sourceRef, ShouldResembleProto, &analysispb.SourceRef{
+			System: &analysispb.SourceRef_Gitiles{
+				Gitiles: &analysispb.GitilesRef{
+					Host:    "host",
+					Project: "proj",
+					Ref:     "ref",
+				},
+			},
+		})
+
+		// Compare finalized segments.
+		finalizedSegments := tvb.FinalizedSegments
+		tvb.FinalizedSegments = nil
+		So(finalizedSegments, ShouldResembleProto, &changepointspb.Segments{
+			Segments: []*changepointspb.Segment{
+				{
+					State:               changepointspb.SegmentState_FINALIZED,
+					HasStartChangepoint: false,
+					StartPosition:       1,
+					StartHour:           timestamppb.New(time.Unix(3600, 0)),
+					EndPosition:         100,
+					EndHour:             timestamppb.New(time.Unix(100*3600, 0)),
+					FinalizedCounts: &changepointspb.Counts{
+						TotalResults:  101,
+						TotalRuns:     101,
+						TotalVerdicts: 101,
+					},
+				},
+			},
+		})
+
+		// Compare finalizing segment.
+		finalizingSegment := tvb.FinalizingSegment
+		tvb.FinalizingSegment = nil
+		So(finalizingSegment, ShouldResembleProto, &changepointspb.Segment{
+			State:                        changepointspb.SegmentState_FINALIZING,
+			HasStartChangepoint:          true,
+			StartPosition:                101,
+			StartHour:                    timestamppb.New(time.Unix(101*3600, 0)),
+			FinalizedCounts:              &changepointspb.Counts{},
+			StartPositionLowerBound_99Th: 100,
+			StartPositionUpperBound_99Th: 101,
+		})
+
+		// Compare the rest of tvb.
+		So(tvb, ShouldResemble, &TestVariantBranch{
+			Project:     "chromium",
+			TestID:      "test_1",
+			VariantHash: "hash_1",
+			RefHash:     refHash(payload),
+			InputBuffer: &inputbuffer.Buffer{
+				HotBuffer: inputbuffer.History{
+					Verdicts: []inputbuffer.PositionVerdict{},
+				},
+				ColdBuffer: inputbuffer.History{
+					Verdicts: vs[100:],
+				},
+				HotBufferCapacity:  inputbuffer.DefaultHotBufferCapacity,
+				ColdBufferCapacity: inputbuffer.DefaultColdBufferCapacity,
 			},
 		})
 	})
@@ -264,6 +425,26 @@ func fetchInvocations(ctx context.Context) []Invocation {
 			return err
 		}
 		results = append(results, inv)
+		return nil
+	})
+	So(err, ShouldBeNil)
+	return results
+}
+
+func fetchTestVariantBranches(ctx context.Context) []*TestVariantBranch {
+	st := spanner.NewStatement(`
+			SELECT Project, TestId, VariantHash, RefHash, Variant, SourceRef, HotInputBuffer, ColdInputBuffer, RecentChangepointCount, FinalizingSegment, FinalizedSegments
+			FROM TestVariantBranch
+			ORDER BY TestId
+		`)
+	it := span.Query(span.Single(ctx), st)
+	results := []*TestVariantBranch{}
+	err := it.Do(func(r *spanner.Row) error {
+		tvb, err := spannerRowToTestVariantBranch(r)
+		if err != nil {
+			return err
+		}
+		results = append(results, tvb)
 		return nil
 	})
 	So(err, ShouldBeNil)
