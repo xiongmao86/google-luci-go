@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ecae95_6888ce1d",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-04T02:42:16Z",
+      "side": 1,
+      "message": "Good catch - done.",
+      "parentUuid": "843fcf23_73b9bd03",
+      "range": {
+        "startLine": 111,
+        "startChar": 10,
+        "endLine": 111,
+        "endChar": 16
+      },
+      "revId": "7a4cc800ec55d7e3cf4093eb63d045a16fe8f331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03ab2cf3_effae4d5",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81da8d65_780d3c0d",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-04T02:42:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03ab2cf3_effae4d5",
+      "revId": "7a4cc800ec55d7e3cf4093eb63d045a16fe8f331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0afa6c21_50bd566f",
@@ -88,6 +130,24 @@
       "writtenOn": "2023-05-04T01:36:12Z",
       "side": 1,
       "message": "Nits: Perhaps putting a fullstop at the end.",
+      "revId": "7a4cc800ec55d7e3cf4093eb63d045a16fe8f331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53028f58_497e91e1",
+        "filename": "bisection/frontend/ui/src/components/culprits_table/culprits_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-04T02:42:16Z",
+      "side": 1,
+      "message": "Done - added a fullstop at the end of the `CulpritActionTableCell`, so it will be after any revert of bug links as well.",
+      "parentUuid": "0afa6c21_50bd566f",
       "revId": "7a4cc800ec55d7e3cf4093eb63d045a16fe8f331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
