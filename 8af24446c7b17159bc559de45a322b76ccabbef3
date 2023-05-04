@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c46cd0b_8ce25917",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-04T02:12:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dba23c43_4ba3e97d",
+      "revId": "8af24446c7b17159bc559de45a322b76ccabbef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bf406ce_10ce5358",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98dabb15_30b39d24",
+        "filename": "analysis/internal/changepoints/span.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-04T02:12:01Z",
+      "side": 1,
+      "message": "I did half of what you suggested here.\n\nI defined a RefHash type and used it instead of string, but I still keep refHash() to return []byte, as we need it in TestVariantBranch.",
+      "parentUuid": "7bf406ce_10ce5358",
+      "range": {
+        "startLine": 36,
+        "startChar": 9,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "8af24446c7b17159bc559de45a322b76ccabbef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0ff6f56_56fd8274",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-05-03T08:08:02Z",
       "side": 1,
       "message": "Maybe: ZStandard-compressed, serialized luci.analysis.v1.SourceRef?",
+      "range": {
+        "startLine": 783,
+        "startChar": 5,
+        "endLine": 783,
+        "endChar": 57
+      },
+      "revId": "8af24446c7b17159bc559de45a322b76ccabbef3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b14f2fcd_255c0ffb",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-04T02:12:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0ff6f56_56fd8274",
       "range": {
         "startLine": 783,
         "startChar": 5,
