@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c6494b_32eb10b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-04T00:34:55Z",
+      "side": 1,
+      "message": "Uploaded to https://aredulla-dot-luci-bisection-dev.appspot.com/, but no analyses will have the inaction reason saved yet, I think. Will update with an example analysis once one exists.",
+      "revId": "7a4cc800ec55d7e3cf4093eb63d045a16fe8f331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
