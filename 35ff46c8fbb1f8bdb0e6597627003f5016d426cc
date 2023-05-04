@@ -315,6 +315,24 @@
       "parentUuid": "f6745663_a917256e",
       "revId": "35ff46c8fbb1f8bdb0e6597627003f5016d426cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d437cc_093ebb6a",
+        "filename": "resultdb/proto/v1/test_metadata.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-04T04:52:17Z",
+      "side": 1,
+      "message": "It is a bit nasty to send raw bytes to clients, it is hard to surface on a UI and  depending on the language they can be hard to deal with. Better to encode it -- the precedent is VariantHash, which uses hex-encoding (lowercase).",
+      "parentUuid": "77445aac_d1eae2c2",
+      "revId": "35ff46c8fbb1f8bdb0e6597627003f5016d426cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
