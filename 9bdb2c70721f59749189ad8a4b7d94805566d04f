@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6add863b_dcc2191b",
+        "filename": "common/errors/stdlib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-04T00:15:59Z",
+      "side": 1,
+      "message": "I would copy the same docstring as the others here, for consistency.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 53
+      },
+      "revId": "9bdb2c70721f59749189ad8a4b7d94805566d04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b5f8c4_8f86bf8d",
+        "filename": "common/errors/stdlib_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-04T00:15:59Z",
+      "side": 1,
+      "message": "newline? interesting...",
+      "revId": "9bdb2c70721f59749189ad8a4b7d94805566d04f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
