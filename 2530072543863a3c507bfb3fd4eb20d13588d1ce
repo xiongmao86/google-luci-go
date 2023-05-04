@@ -142,6 +142,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "021e7137_f7f3907f",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-04T06:08:18Z",
+      "side": 1,
+      "message": "yeah that\u0027s a good point, I think it makes more sense for query params rather than URL params.",
+      "parentUuid": "ed3e8681_3b18c686",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e50c8f2_b3f98406",
@@ -209,6 +227,24 @@
       "side": 1,
       "message": "Done.\nIs there a convention for when should the query be extracted into a separate hook?",
       "parentUuid": "9519f5f9_1ecc88ed",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4617e304_71be1ea7",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-04T06:08:18Z",
+      "side": 1,
+      "message": "I would say there is a rule of thumb, as long as it is not a one liner, it should probably be extracted, i.e. if there is some logic in it, extracting it makes the code much more readable as you can understand immediately what is being fetched from the hook name instead of reading the entire block and understanding how it is done.\n\nThe convention for names has apparently changed for version 4 https://tanstack.com/query/v3/docs/react/examples/react/custom-hooks apparently it\u0027s better to remove `Query` form the name, but I would still use `Mutate` in the name, so for example `useMutateBuild`",
+      "parentUuid": "bb4acee5_5ffc61d5",
       "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -422,6 +458,24 @@
       "side": 1,
       "message": "Because this is also used in some pages to signal the status of the item.\ne.g. In the build page, the color of the bar changes depending on the status of the build.\n\nThis is a design carried over from the lit implementation.\nI\u0027d love to keep this as is for now for consistency. We can discuss whether we should change the design in the future.",
       "parentUuid": "83af2069_e745af67",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a5f41f_eb813937",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-04T06:08:18Z",
+      "side": 1,
+      "message": "Alright sounds good to me.",
+      "parentUuid": "2f5525aa_923500cd",
       "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
