@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e47bced7_b16f59d1",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-04T00:47:49Z",
+      "side": 1,
+      "message": "This can happen if the user copies the URL and misses a part of it, it also makes sure that if a user uses an old URL it informs them of what brokem.",
+      "parentUuid": "4260bb78_e3969da3",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e50c8f2_b3f98406",
         "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
         "patchSetId": 8
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "Could you clarify a bit here?\nDo you mean something like `useBuildersService()`?",
       "parentUuid": "2e50c8f2_b3f98406",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9519f5f9_1ecc88ed",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-04T00:47:49Z",
+      "side": 1,
+      "message": "it would be `useBuilderQuery()`",
+      "parentUuid": "553bc9c9_fb5c2ef3",
       "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -178,6 +214,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8892515_af833666",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-04T00:47:49Z",
+      "side": 1,
+      "message": "So semantically Is loading should be first, then error returns then success returns.\nAlso have a look at this, https://tanstack.com/query/v4/docs/react/typescript#type-narrowing, this will narrow down the data for you.",
+      "parentUuid": "6628fcd8_7527ab4f",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bab21a6e_65a3a99b",
         "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
         "patchSetId": 8
@@ -207,6 +261,24 @@
       "side": 1,
       "message": "We will also need to compute the dimensions there somewhere though.\nThat\u0027s only possible after we checked the data as been loaded after L54.\n\nAnd I think early return is easier to read than continuing the function with more conditions and flags, regardless whether this is a normal function or a React functional component. Without the early return, we will ends up with big blocks of code computing nothing (e.g. because a data is missing/invalid).\nEarly return also helps with type inference.\n\nI think it\u0027s ok to leave the early return as is, given that there\u0027s only one line of duplicated JSX template.\n\nIf there are more duplicated JSX template, we can always just extract the shared parts to another component.",
       "parentUuid": "bab21a6e_65a3a99b",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea335b45_d0deaeea",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-04T00:47:49Z",
+      "side": 1,
+      "message": "I have faced issues with this before (even the one liners) where someone would update the final return but forgets to fix the others, and it would look different on loading, error, and success. This happens often as the code gets bigger and more people work on it. Extracting a top template component also sounds good to me.",
+      "parentUuid": "f3ad0793_4a4e78e0",
       "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -248,6 +320,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83af2069_e745af67",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-04T00:47:49Z",
+      "side": 1,
+      "message": "Why not use MUI\u0027s Divider component? https://mui.com/material-ui/react-divider/ it\u0027s more light weight and built for the purpose.",
+      "parentUuid": "65452826_8a09ad66",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fcdc7d9e_f96c2f43",
         "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
         "patchSetId": 8
@@ -277,6 +367,24 @@
       "side": 1,
       "message": "this is sorted automatically.",
       "parentUuid": "fcdc7d9e_f96c2f43",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a206134a_c3db615a",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-04T00:47:49Z",
+      "side": 1,
+      "message": "interesting, imports without \u0027@\u0027 should come first, this is the React convention. Is this because of GTS? I think we will need to update the ESLint config.",
+      "parentUuid": "a028906d_0ae41cd1",
       "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
