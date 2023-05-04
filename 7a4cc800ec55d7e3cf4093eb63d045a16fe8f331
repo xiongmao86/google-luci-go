@@ -16,6 +16,80 @@
       "message": "Uploaded to https://aredulla-dot-luci-bisection-dev.appspot.com/, but no analyses will have the inaction reason saved yet, I think. Will update with an example analysis once one exists.",
       "revId": "7a4cc800ec55d7e3cf4093eb63d045a16fe8f331",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ff9085_63d46aff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-04T01:36:12Z",
+      "side": 1,
+      "message": "Looks great. Thank you Anne.",
+      "revId": "7a4cc800ec55d7e3cf4093eb63d045a16fe8f331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "843fcf23_73b9bd03",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-04T01:36:12Z",
+      "side": 1,
+      "message": "Nits: Perhaps this is Info/Debug instead of error.",
+      "range": {
+        "startLine": 111,
+        "startChar": 10,
+        "endLine": 111,
+        "endChar": 16
+      },
+      "revId": "7a4cc800ec55d7e3cf4093eb63d045a16fe8f331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03ab2cf3_effae4d5",
+        "filename": "bisection/culpritaction/revertculprit/revertculprit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-04T01:36:12Z",
+      "side": 1,
+      "message": "Do you want to put it in an else statement (i.e. if there is an error in `gerrit.IsOwnedByLUCIBisection`, we won\u0027t store the reason)",
+      "revId": "7a4cc800ec55d7e3cf4093eb63d045a16fe8f331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0afa6c21_50bd566f",
+        "filename": "bisection/frontend/ui/src/components/culprits_table/culprits_table.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-04T01:36:12Z",
+      "side": 1,
+      "message": "Nits: Perhaps putting a fullstop at the end.",
+      "revId": "7a4cc800ec55d7e3cf4093eb63d045a16fe8f331",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
