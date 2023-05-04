@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed3e8681_3b18c686",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T05:55:46Z",
+      "side": 1,
+      "message": "Won\u0027t the user just land in a different page or on the not found page in that case?\nAs long as we only mount this page to `p/:project/builders/:bucket/:builder`, which we can guarantee at coding time, those params should always be available.\nTherefore the error is a coding error rather than a user error.",
+      "parentUuid": "e47bced7_b16f59d1",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e50c8f2_b3f98406",
         "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
         "patchSetId": 8
@@ -173,6 +191,24 @@
       "side": 1,
       "message": "it would be `useBuilderQuery()`",
       "parentUuid": "553bc9c9_fb5c2ef3",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb4acee5_5ffc61d5",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T05:55:46Z",
+      "side": 1,
+      "message": "Done.\nIs there a convention for when should the query be extracted into a separate hook?",
+      "parentUuid": "9519f5f9_1ecc88ed",
       "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -230,6 +266,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ef97a72_57b255b1",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T05:55:46Z",
+      "side": 1,
+      "message": "Didn\u0027t know that existed. Thanks!",
+      "parentUuid": "b8892515_af833666",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bab21a6e_65a3a99b",
@@ -279,6 +333,24 @@
       "side": 1,
       "message": "I have faced issues with this before (even the one liners) where someone would update the final return but forgets to fix the others, and it would look different on loading, error, and success. This happens often as the code gets bigger and more people work on it. Extracting a top template component also sounds good to me.",
       "parentUuid": "f3ad0793_4a4e78e0",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55e141eb_6e7c83c2",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T05:55:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea335b45_d0deaeea",
       "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -338,6 +410,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f5525aa_923500cd",
+        "filename": "milo/ui/src/pages/builder_page/builder_page.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T05:55:46Z",
+      "side": 1,
+      "message": "Because this is also used in some pages to signal the status of the item.\ne.g. In the build page, the color of the bar changes depending on the status of the build.\n\nThis is a design carried over from the lit implementation.\nI\u0027d love to keep this as is for now for consistency. We can discuss whether we should change the design in the future.",
+      "parentUuid": "83af2069_e745af67",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fcdc7d9e_f96c2f43",
         "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
         "patchSetId": 8
@@ -385,6 +475,24 @@
       "side": 1,
       "message": "interesting, imports without \u0027@\u0027 should come first, this is the React convention. Is this because of GTS? I think we will need to update the ESLint config.",
       "parentUuid": "a028906d_0ae41cd1",
+      "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1425357e_1dda4c1e",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-04T05:55:46Z",
+      "side": 1,
+      "message": "GTS doesn\u0027t define an import order rule IIRC.\nIt\u0027s a plugin I added myself.\n\nLet\u0027s standardize the eslint config later.\nFor now, I think it\u0027s OK as long as it\u0027s sorted.",
+      "parentUuid": "a206134a_c3db615a",
       "revId": "2530072543863a3c507bfb3fd4eb20d13588d1ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
