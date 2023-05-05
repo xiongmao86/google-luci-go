@@ -22,6 +22,30 @@
       },
       "revId": "e85fea829148753435a70831aab172b9e94e60d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4b85b1_0f2b9cf2",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-05T04:37:51Z",
+      "side": 0,
+      "message": "Yes, I think the steps are:\n- Remove the NOT NULL from schema from luci-analysis dev\n- Delete the column from luci-analysis and chops-weetbix dev (or we can do it later, it doesn\u0027t matter much)\n- Land this CL\n- Delete the column from luci-analysis dev",
+      "parentUuid": "92400ffa_e100af51",
+      "range": {
+        "startLine": 801,
+        "startChar": 0,
+        "endLine": 801,
+        "endChar": 40
+      },
+      "revId": "e85fea829148753435a70831aab172b9e94e60d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
