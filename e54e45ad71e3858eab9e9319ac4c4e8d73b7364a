@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b24cd3_ab7ddd0c",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-05T05:12:35Z",
+      "side": 1,
+      "message": "You are right we don\u0027t need to disable the prev page button.",
+      "parentUuid": "39aefa93_20a3d8ea",
+      "revId": "e54e45ad71e3858eab9e9319ac4c4e8d73b7364a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f0c77b0_1bf70231",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-05T04:13:43Z",
       "side": 1,
       "message": "nit: add a comment explaining why specifically this number",
+      "revId": "e54e45ad71e3858eab9e9319ac4c4e8d73b7364a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1283cc9b_e708625f",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_table/ended_builds_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-05T05:12:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0c77b0_1bf70231",
       "revId": "e54e45ad71e3858eab9e9319ac4c4e8d73b7364a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
