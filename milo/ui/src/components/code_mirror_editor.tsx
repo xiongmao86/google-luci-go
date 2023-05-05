@@ -52,10 +52,10 @@ export interface CodeMirrorEditorProps {
    * editor. Updates are not applied.
    */
   readonly initOptions?: CodeMirror.EditorConfiguration;
-  readonly onChange?: (editor: CodeMirror.Editor) => void;
+  readonly onInit?: (editor: CodeMirror.Editor) => void;
 }
 
-export function CodeMirrorEditor({ value, initOptions, onChange }: CodeMirrorEditorProps) {
+export function CodeMirrorEditor({ value, initOptions, onInit }: CodeMirrorEditorProps) {
   const textAreaRef = useRef<HTMLTextAreaElement | null>(null);
   const editorRef = useRef<CodeMirror.EditorFromTextArea | null>(null);
 
@@ -71,6 +71,7 @@ export function CodeMirrorEditor({ value, initOptions, onChange }: CodeMirrorEdi
 
     const editor = CodeMirror.fromTextArea(textAreaRef.current, initOptions);
     editorRef.current = editor;
+    onInit?.(editorRef.current);
   }, []);
 
   useEffect(() => {
@@ -80,7 +81,6 @@ export function CodeMirrorEditor({ value, initOptions, onChange }: CodeMirrorEdi
     }
 
     editorRef.current.setValue(value);
-    onChange?.(editorRef.current);
   }, [value]);
 
   return (
