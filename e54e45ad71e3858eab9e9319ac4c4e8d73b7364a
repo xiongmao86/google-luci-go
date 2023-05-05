@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39aefa93_20a3d8ea",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_section.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-05T04:13:43Z",
+      "side": 1,
+      "message": "why disable it if we are returning data already loaded? There could be data before that that we haven\u0027t loaded right?",
+      "revId": "e54e45ad71e3858eab9e9319ac4c4e8d73b7364a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f0c77b0_1bf70231",
+        "filename": "milo/ui/src/pages/builder_page/ended_builds_section/ended_builds_table/ended_builds_table.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-05T04:13:43Z",
+      "side": 1,
+      "message": "nit: add a comment explaining why specifically this number",
+      "revId": "e54e45ad71e3858eab9e9319ac4c4e8d73b7364a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
