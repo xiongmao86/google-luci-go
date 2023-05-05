@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6eb0c4c_a50198df",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-05T01:40:17Z",
+      "side": 1,
+      "message": "Follow-up item: It would be good to add an end-to-end test to services/resultingester/ingest_test_results_test.go.\n\nYou can do this in another CL to avoid delaying your testing.",
+      "revId": "9aa6632afc9e87d099724ff8ca117da479e5d86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e0e624_d4c77dc4",
+        "filename": "analysis/internal/changepoints/analyze_changepoints_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-05T01:40:17Z",
+      "side": 1,
+      "message": "optional: It may be cleaner to refactor ReadTestVariantBranches to accept a spanner.KeySet (you can pass spanner.AllKeys()). This will avoid having two query methods.\n\nThen you may not need this method, or can reduce it to only call the other one and sort by TestID.",
+      "revId": "9aa6632afc9e87d099724ff8ca117da479e5d86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "154a889e_d6614d85",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-05T01:40:17Z",
+      "side": 1,
+      "message": "Can we move this line to be immediately below ib.IsColdBufferDirty?\nThis makes it easier to see that that IsColdBufferDirty is always set if the cold buffer is modified.",
+      "revId": "9aa6632afc9e87d099724ff8ca117da479e5d86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
