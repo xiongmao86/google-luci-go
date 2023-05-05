@@ -16,6 +16,7 @@ package realmsinternals
 
 import (
 	"errors"
+	"fmt"
 	"sort"
 	"strings"
 
@@ -25,6 +26,7 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	lucierr "go.chromium.org/luci/common/errors"
 	realmsconf "go.chromium.org/luci/common/proto/realms"
+	"go.chromium.org/luci/server/auth/realms"
 	"go.chromium.org/luci/server/auth/service/protocol"
 
 	"google.golang.org/protobuf/proto"
@@ -167,6 +169,10 @@ func (cs *ConditionsSet) finalize() []*protocol.Condition {
 
 	for key, old := range cs.indexMapping {
 		cs.indexMapping[key] = oldToNew[old]
+	}
+
+	if len(conds) == 0 {
+		return nil
 	}
 
 	return conds
@@ -319,13 +325,14 @@ func (re *RolesExpander) role(roleName string) (*indexSet, error) {
 		return perms, nil
 	}
 
-	var perms *indexSet
+	perms := emptyIndexSet()
 	if strings.HasPrefix(roleName, validation.PrefixBuiltinRole) {
 		role, ok := re.builtinRoles[roleName]
 		if !ok {
 			return nil, lucierr.Annotate(ErrRoleNotFound, "builtinRole: %s", roleName).Err()
+		} else if ok {
+			perms = IndexSetFromSlice(re.permIndexes(role.Permissions.ToSortedSlice()...))
 		}
-		perms = IndexSetFromSlice(re.permIndexes(role.Permissions...))
 	} else if strings.HasPrefix(roleName, validation.PrefixCustomRole) {
 		customRole, ok := re.customRoles[roleName]
 		if !ok {
@@ -362,4 +369,102 @@ func (re *RolesExpander) sortedPermissions() ([]string, []uint32) {
 		mapping[oldIdx] = uint32(newIdx)
 	}
 	return perms, mapping
+}
+
+// RealmsExpander helps traverse the realm inheritance graph.
+type RealmsExpander struct {
+	// rolesExpander
+	rolesExpander *RolesExpander
+	//condsSet
+	condsSet *ConditionsSet
+	// realms is a mapping from realm name -> *realmsconf.Realm
+	realms map[string]*realmsconf.Realm
+	// data is a mapping from realm name -> *protocol.RealmData.
+	data map[string]*protocol.RealmData
+}
+
+// parents returns the list of immediate parents given a realm.
+func parents(realm *realmsconf.Realm) []string {
+	if realm.GetName() == realms.RootRealm {
+		return nil
+	}
+	res := []string{}
+	res = append(res, realms.RootRealm)
+	for _, name := range realm.Extends {
+		if name != realms.RootRealm {
+			res = append(res, name)
+		}
+	}
+	return res
+}
+
+type principalBindings struct {
+	name        string
+	permissions *indexSet
+	conditions  []uint32
+}
+
+// perPrincipalBindings returns a slice of principalBindings.
+//
+// Visits all bindings in the realm and its parent realms. Returns a lot
+// of duplicates. It's the caller's jobe to skip them.
+func (rlme *RealmsExpander) perPrincipalBindings(realm string) ([]*principalBindings, error) {
+	r, ok := rlme.realms[realm]
+	if !ok {
+		return nil, errors.New("realm not found in map")
+	}
+	if r.GetName() != realm {
+		return nil, errors.New("realm doesn't match name from map")
+	}
+	pBindings := []*principalBindings{}
+	for _, b := range r.Bindings {
+		perms, err := rlme.rolesExpander.role(b.GetRole())
+		if err != nil {
+			// TODO(cjacomet): Actually handle this somehow
+			return nil, errors.New("role failed")
+		}
+		conds := rlme.condsSet.indexes(b.GetConditions())
+		for _, principal := range b.GetPrincipals() {
+			pBindings = append(pBindings, &principalBindings{principal, perms, conds})
+		}
+	}
+
+	for _, parent := range parents(r) {
+		parentBindings, err := rlme.perPrincipalBindings(parent)
+		if err != nil {
+			return nil, fmt.Errorf("failed when getting parent bindings for %s", realm)
+		}
+		pBindings = append(pBindings, parentBindings...)
+	}
+	return pBindings, nil
+}
+
+// realmData returns calculated protocol.RealmData for a given realm.
+func (rlme *RealmsExpander) realmData(name string, extends []*protocol.RealmData) *protocol.RealmData {
+	_, ok := rlme.data[name]
+	if !ok {
+		rlm, found := rlme.realms[name]
+		if !found {
+			// do something
+		}
+		for _, p := range parents(rlm) {
+			extends = append(extends, rlme.realmData(p, extends))
+		}
+		rlme.data[name] = deriveRealmData(rlm, extends)
+	}
+	return rlme.data[name]
+}
+
+// deriveRealmData calculates the protocol.RealmData from the realm config and parent data.
+func deriveRealmData(realm *realmsconf.Realm, extends []*protocol.RealmData) *protocol.RealmData {
+	enforceInService := stringset.NewFromSlice(realm.EnforceInService...)
+	for _, d := range extends {
+		enforceInService.AddAll(d.GetEnforceInService())
+	}
+	if len(enforceInService) == 0 {
+		return nil
+	}
+	return &protocol.RealmData{
+		EnforceInService: enforceInService.ToSortedSlice(),
+	}
 }

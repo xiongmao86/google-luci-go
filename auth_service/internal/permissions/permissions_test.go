@@ -20,6 +20,7 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/auth_service/api/configspb"
+	"go.chromium.org/luci/common/data/stringset"
 	realmsconf "go.chromium.org/luci/common/proto/realms"
 	"go.chromium.org/luci/config"
 	protocol "go.chromium.org/luci/server/auth/service/protocol"
@@ -71,22 +72,22 @@ func TestPermissionsDBGeneration(t *testing.T) {
 			Roles: map[string]*Role{
 				"role/test.reader": {
 					Name: "role/test.reader",
-					Permissions: []string{
+					Permissions: stringset.NewFromSlice(
 						"test.config.get",
-					},
+					),
 				},
 				"role/test.writer": {
 					Name: "role/test.writer",
-					Permissions: []string{
+					Permissions: stringset.NewFromSlice(
 						"test.config.create",
-					},
+					),
 				},
 				"role/supertest.writer": {
 					Name: "role/supertest.writer",
-					Permissions: []string{
+					Permissions: stringset.NewFromSlice(
 						"test.superconfig.create",
 						"test.config.create",
-					},
+					),
 				},
 			},
 			attributes: map[string]struct{}{},
