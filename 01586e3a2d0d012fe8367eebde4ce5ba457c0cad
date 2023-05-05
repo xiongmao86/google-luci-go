@@ -16,6 +16,24 @@
       "message": "just curious, where does this 16 bytes come from?",
       "revId": "01586e3a2d0d012fe8367eebde4ce5ba457c0cad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f20c01ed_064acba7",
+        "filename": "analysis/internal/bqutil/storagewrite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-05T00:31:32Z",
+      "side": 1,
+      "message": "16 was a conservative estimate as I didn\u0027t want to pull up the docs and didn\u0027t want to cut things too finely. But since you ask...\n\nBigQuery Write API is a gRPC API [1], so the encoding format for requests/responses is binary protocol buffer. The request message for AppengRows [2, see proto_rows.rows] has a field like this:\n\nrepeated bytes serialized_rows;\n\nWhere serialized_rows is itself an array of serialized protocol buffers.\n\nThe repeated bytes field uses the following two schemes:\nhttps://protobuf.dev/programming-guides/encoding/#length-types\nhttps://protobuf.dev/programming-guides/encoding/#optional\n\nI.E. for each entry, we have to include the field ID plus a varint for the row length. For rows ~1 KB in size, this would be around 3 bytes (1 for the ID, 2 for the length). For larger rows, it may be 4 bytes or so.\n\n[1] https://cloud.google.com/bigquery/docs/write-api#connections\n[2] https://cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.AppendRowsRequest",
+      "parentUuid": "ed7367ce_27e3b8b3",
+      "revId": "01586e3a2d0d012fe8367eebde4ce5ba457c0cad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
