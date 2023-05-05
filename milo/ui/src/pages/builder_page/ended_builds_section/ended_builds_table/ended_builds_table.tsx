@@ -32,7 +32,7 @@ export function EndedBuildsTable({ endedBuilds }: EndedBuildsTableProps) {
       <EndedBuildsTableHead tableState={tableState} />
       <TableBody
         sx={{
-          '& tr:nth-of-type(odd)': {
+          '& tr:nth-of-type(4n + 1)': {
             backgroundColor: 'var(--block-background-color)',
           },
         }}
