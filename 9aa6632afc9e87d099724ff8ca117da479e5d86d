@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd43002e_8878a6d3",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-05T02:14:45Z",
+      "side": 1,
+      "message": "Thanks. I will do it in a follow-up CL. Added a TODO.",
+      "parentUuid": "b6eb0c4c_a50198df",
+      "revId": "9aa6632afc9e87d099724ff8ca117da479e5d86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2e0e624_d4c77dc4",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55beaa7_6dccb706",
+        "filename": "analysis/internal/changepoints/analyze_changepoints_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-05T02:14:45Z",
+      "side": 1,
+      "message": "I looked into it. I think the ReadTestVariantBranches() function should still accept []TestVariantBranchKey instead of KeySet because we still want to preserve the order when returning the result for that function. Perhaps there is some better way to refactor it but I think it would not provide much value. So I\u0027d keep the fetchTestVariantBranches() function for now.",
+      "parentUuid": "f2e0e624_d4c77dc4",
+      "revId": "9aa6632afc9e87d099724ff8ca117da479e5d86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "154a889e_d6614d85",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-05-05T01:40:17Z",
       "side": 1,
       "message": "Can we move this line to be immediately below ib.IsColdBufferDirty?\nThis makes it easier to see that that IsColdBufferDirty is always set if the cold buffer is modified.",
+      "revId": "9aa6632afc9e87d099724ff8ca117da479e5d86d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ba134c7_5d3f731f",
+        "filename": "analysis/internal/changepoints/inputbuffer/input_segment.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-05T02:14:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "154a889e_d6614d85",
       "revId": "9aa6632afc9e87d099724ff8ca117da479e5d86d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
