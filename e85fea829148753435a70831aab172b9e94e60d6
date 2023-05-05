@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92400ffa_e100af51",
+        "filename": "analysis/internal/span/init_db.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 801,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-05T04:28:40Z",
+      "side": 0,
+      "message": "Rollout strategy: Will we remove the NOT NULL contraint, land the CL, and then delete the column?",
+      "range": {
+        "startLine": 801,
+        "startChar": 0,
+        "endLine": 801,
+        "endChar": 40
+      },
+      "revId": "e85fea829148753435a70831aab172b9e94e60d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
