@@ -29,7 +29,12 @@ message RegisterBuildTaskFieldOption {
   google.api.FieldBehavior field_behavior = 1;
 }
 
+message SetBuilderHealthFieldOption {
+  google.api.FieldBehavior field_behavior = 1;
+}
+
 extend google.protobuf.FieldOptions {
   CreateBuildFieldOption create_build_field_option = 54321;
   RegisterBuildTaskFieldOption register_build_task_field_option = 54322;
+  SetBuilderHealthFieldOption set_builder_health_field_option = 54323;
 }

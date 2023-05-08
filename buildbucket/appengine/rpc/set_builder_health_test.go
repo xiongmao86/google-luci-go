@@ -1,0 +1,218 @@
+// Copyright 2023 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+package rpc
+
+import (
+	"context"
+	"testing"
+
+	"go.chromium.org/luci/gae/filter/txndefer"
+	"go.chromium.org/luci/gae/impl/memory"
+	"go.chromium.org/luci/gae/service/datastore"
+
+	"go.chromium.org/luci/buildbucket/appengine/model"
+	pb "go.chromium.org/luci/buildbucket/proto"
+
+	. "github.com/smartystreets/goconvey/convey"
+)
+
+func TestValidateSetBuilderHealthRequest(t *testing.T) {
+	t.Parallel()
+	Convey("validateSetBuilderHealthRequest", t, func() {
+		ctx := context.Background()
+
+		Convey("empty req", func() {
+			req := &pb.SetBuilderHealthRequest{}
+			err := validateRequest(ctx, req)
+			So(err, ShouldBeNil)
+		})
+
+		Convey("ok req", func() {
+			req := &pb.SetBuilderHealthRequest{
+				Health: []*pb.SetBuilderHealthRequest_BuilderHealth{
+					{
+						Id: &pb.BuilderID{
+							Bucket:  "bucket",
+							Project: "project",
+							Builder: "builder",
+						},
+						Health: &pb.HealthStatus{HealthScore: 10},
+					},
+					{
+						Id: &pb.BuilderID{
+							Bucket:  "bucket",
+							Project: "project",
+							Builder: "builder",
+						},
+						Health: &pb.HealthStatus{HealthScore: 0},
+					},
+					{
+						Id: &pb.BuilderID{
+							Bucket:  "bucket",
+							Project: "project",
+							Builder: "builder",
+						},
+						Health: &pb.HealthStatus{HealthScore: 4},
+					},
+				},
+			}
+			err := validateRequest(ctx, req)
+			So(err, ShouldBeNil)
+		})
+
+		Convey("bad health score", func() {
+			req := &pb.SetBuilderHealthRequest{
+				Health: []*pb.SetBuilderHealthRequest_BuilderHealth{
+					{
+						Id: &pb.BuilderID{
+							Bucket:  "bucket",
+							Project: "project",
+							Builder: "builder",
+						},
+						Health: &pb.HealthStatus{HealthScore: 11},
+					},
+				},
+			}
+			err := validateRequest(ctx, req)
+			So(err.Error(), ShouldContainSubstring, "HealthScore should be between 0 and 10")
+		})
+	})
+}
+
+func TestSetBuilderHealth(t *testing.T) {
+	t.Parallel()
+
+	Convey("requests", t, func() {
+		ctx := context.Background()
+		srv := &Builds{}
+
+		Convey("bad request", func() {
+			req := &pb.SetBuilderHealthRequest{
+				Health: []*pb.SetBuilderHealthRequest_BuilderHealth{
+					{
+						Id:     &pb.BuilderID{},
+						Health: &pb.HealthStatus{HealthScore: 12},
+					},
+					{
+						Id:     &pb.BuilderID{},
+						Health: &pb.HealthStatus{HealthScore: 13},
+					},
+				},
+			}
+			_, err := srv.SetBuilderHealth(ctx, req)
+			So(err.Error(), ShouldContainSubstring, "health[0].id.project: required (and 5 other errors)")
+		})
+	})
+
+	Convey("existing entities", t, func() {
+		ctx := memory.UseWithAppID(context.Background(), "fake-cr-buildbucket")
+		datastore.GetTestable(ctx).AutoIndex(true)
+		datastore.GetTestable(ctx).Consistent(true)
+		ctx = txndefer.FilterRDS(ctx)
+
+		srv := &Builds{}
+
+		Convey("builders exists; update is normal", func() {
+			buildersToPut := []*model.Builder{}
+			bktKey := model.BucketKey(ctx, "chrome", "cq")
+
+			bldrToPut1 := &model.Builder{
+				ID:     "amd-cq",
+				Parent: bktKey,
+			}
+			bldrToPut2 := &model.Builder{
+				ID:     "amd-cq-2",
+				Parent: bktKey,
+			}
+			bldrToPut3 := &model.Builder{
+				ID:     "amd-cq-3",
+				Parent: bktKey,
+			}
+
+			buildersToPut = append(
+				buildersToPut,
+				bldrToPut1,
+				bldrToPut2,
+				bldrToPut3,
+			)
+			err := datastore.Put(ctx, buildersToPut)
+			So(err, ShouldBeNil)
+			req := &pb.SetBuilderHealthRequest{
+				Health: []*pb.SetBuilderHealthRequest_BuilderHealth{
+					{
+						Id: &pb.BuilderID{
+							Project: "chrome",
+							Bucket:  "cq",
+							Builder: "amd-cq",
+						},
+						Health: &pb.HealthStatus{
+							HealthScore: 9,
+						},
+					},
+					{
+						Id: &pb.BuilderID{
+							Project: "chrome",
+							Bucket:  "cq",
+							Builder: "amd-cq-2",
+						},
+						Health: &pb.HealthStatus{
+							HealthScore: 8,
+						},
+					},
+				},
+			}
+			_, err = srv.SetBuilderHealth(ctx, req)
+			So(err, ShouldBeNil)
+			expectedBuilder1 := &model.Builder{ID: "amd-cq", Parent: bktKey}
+			datastore.Get(ctx, expectedBuilder1)
+			So(expectedBuilder1.Metadata.Health.HealthScore, ShouldEqual, 9)
+		})
+
+		Convey("one builder does not exist", func() {
+			bktKey := model.BucketKey(ctx, "chrome", "cq")
+			So(datastore.Put(ctx, &model.Builder{
+				ID:     "amd-cq",
+				Parent: bktKey,
+			}), ShouldBeNil)
+
+			req := &pb.SetBuilderHealthRequest{
+				Health: []*pb.SetBuilderHealthRequest_BuilderHealth{
+					{
+						Id: &pb.BuilderID{
+							Project: "chrome",
+							Bucket:  "cq",
+							Builder: "amd-cq",
+						},
+						Health: &pb.HealthStatus{
+							HealthScore: 9,
+						},
+					},
+					{
+						Id: &pb.BuilderID{
+							Project: "chrome",
+							Bucket:  "cq",
+							Builder: "amd-cq-2",
+						},
+						Health: &pb.HealthStatus{
+							HealthScore: 8,
+						},
+					},
+				},
+			}
+			_, err := srv.SetBuilderHealth(ctx, req)
+			So(err.Error(), ShouldContainSubstring, "failed to get builder amd-cq-2: datastore: no such entity")
+		})
+	})
+}
