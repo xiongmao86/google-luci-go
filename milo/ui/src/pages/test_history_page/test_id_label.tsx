@@ -12,12 +12,50 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { useAuthState, useGetAccessToken } from '../../components/auth_state_provider';
+import { QueryTestMetadataRequest, ResultDb, GitilesRef,TestLocation} from "../../services/resultdb";
+import { useQuery } from '@tanstack/react-query';
+import { PrpcClientExt } from '../../libs/prpc_client_ext';
 export interface TestIdLabelProps {
   readonly realm: string;
   readonly testId: string;
 }
 
+const mainGitRef = "refs/heads/main"
+
+// TODO: query with pagination.
+function useTestMetadata(req: QueryTestMetadataRequest) {
+  const { identity } = useAuthState();
+  const getAccessToken = useGetAccessToken()
+  return useQuery({
+    queryKey : [identity, ResultDb.SERVICE,"QueryTestMetadata", req ],
+    queryFn: async () => {
+      const resultDBService = new ResultDb( new PrpcClientExt({ host: CONFIGS.RESULT_DB.HOST }, getAccessToken))
+      const res = await resultDBService.queryTestMetadata(req);
+      if (!res.testMetadata) {
+        return {}
+      }
+      // Select the main branch. Fallback to the first element if main branch not found.
+      const selected = res.testMetadata.find(m => m.sourceRef.gitiles.ref == mainGitRef) || res.testMetadata[0]
+      const sourceURL = (gitilesRef:GitilesRef, location?:TestLocation) => {
+        if (!location) {
+          return null
+        }
+        return `https://${gitilesRef.host}/${gitilesRef.project}/+/${gitilesRef.ref}/${location.fileName.replace(/^\/+/, '')}${"#" + location.line || ""}`
+      }
+    return {
+      metadata: selected.testMetadata ,
+      sourceURL: sourceURL(selected.sourceRef.gitiles, selected.testMetadata.location)
+    }
+    }
+  })
+}
+
 export function TestIdLabel({ realm, testId }: TestIdLabelProps) {
+  const { data, error, isError, isLoading } =  useTestMetadata({project: realm, predicate: {testIds: [testId]}})
+  if (isError) {
+    throw error;
+  }
   return (
     <table
       css={{
@@ -45,6 +83,19 @@ export function TestIdLabel({ realm, testId }: TestIdLabelProps) {
           <td css={{ color: 'var(--light-text-color)' }}>Test</td>
           <td>{testId}</td>
         </tr>
+        {!isLoading&& (
+          <>{data.metadata?.name && (
+            <tr>
+              <td css={{ color: 'var(--light-text-color)'}}>name</td>
+              <td>{data.metadata.name}</td>
+            </tr>)}
+            {data.sourceURL && (
+            <tr>
+              <td css={{ color: 'var(--light-text-color)' }}>Source</td>
+              <td><a href={data.sourceURL} target="_blank">source</a></td>
+            </tr>)}
+          </>
+        )}
       </tbody>
     </table>
   );
