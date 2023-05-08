@@ -102,6 +102,29 @@
       },
       "revId": "5e94d49f5c91cfd768ac016203cc6a11bc12ba13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0c92c7a_d46d4cd7",
+        "filename": "milo/ui/src/services/resultdb.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-08T07:13:33Z",
+      "side": 1,
+      "message": "nit: this is in a one_of, probably should be `gitiles?:` to ensure code continues to work if we add another option.",
+      "range": {
+        "startLine": 285,
+        "startChar": 26,
+        "endLine": 285,
+        "endChar": 33
+      },
+      "revId": "5e94d49f5c91cfd768ac016203cc6a11bc12ba13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
