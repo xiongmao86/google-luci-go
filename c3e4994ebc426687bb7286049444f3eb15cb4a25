@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27281125_9a5fd2cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-08T03:04:28Z",
+      "side": 1,
+      "message": "This CL adds icons for culprit actions on the main page of LUCI Bisection, so it should be easier to scan for the relevant compile failure analysis that LUCI Bisection actually did a culprit action on.\n\nScreenshot: https://screenshot.googleplex.com/6FcNueaVByMyFeB",
+      "revId": "c3e4994ebc426687bb7286049444f3eb15cb4a25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
