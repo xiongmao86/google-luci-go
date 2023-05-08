@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "15d847a6_085b2a36",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-08T07:46:30Z",
+      "side": 1,
+      "message": "The existing source url is generated here. It does seem to be reusable here. \n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/ui/src/pages/test_history_page/test_history_details_table/test_history_details_entry.ts;l\u003d93?q\u003d@computed%20%20%20private%20get%20sourceUrl()%20%7B",
+      "parentUuid": "0df0c69a_c3ffde30",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "5e94d49f5c91cfd768ac016203cc6a11bc12ba13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "311688ae_05cdae7f",
         "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
         "patchSetId": 2
@@ -94,6 +118,30 @@
       "writtenOn": "2023-05-08T07:11:44Z",
       "side": 1,
       "message": "As discussed, can we update this label to Project? (can do in another CL)",
+      "range": {
+        "startLine": 78,
+        "startChar": 12,
+        "endLine": 78,
+        "endChar": 17
+      },
+      "revId": "5e94d49f5c91cfd768ac016203cc6a11bc12ba13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49663429_d5eb1221",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-08T07:46:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "311688ae_05cdae7f",
       "range": {
         "startLine": 78,
         "startChar": 12,
@@ -117,6 +165,30 @@
       "writtenOn": "2023-05-08T07:13:33Z",
       "side": 1,
       "message": "nit: this is in a one_of, probably should be `gitiles?:` to ensure code continues to work if we add another option.",
+      "range": {
+        "startLine": 285,
+        "startChar": 26,
+        "endLine": 285,
+        "endChar": 33
+      },
+      "revId": "5e94d49f5c91cfd768ac016203cc6a11bc12ba13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "535cd931_67337cdc",
+        "filename": "milo/ui/src/services/resultdb.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-08T07:46:30Z",
+      "side": 1,
+      "message": "The plan is to extend it like this\n\n`export type SourceRef \u003d {gitiles:GitilesRef} | {other: Other}`",
+      "parentUuid": "e0c92c7a_d46d4cd7",
       "range": {
         "startLine": 285,
         "startChar": 26,
