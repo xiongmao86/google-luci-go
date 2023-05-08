@@ -16,6 +16,69 @@
       "message": "Going to suggest Weiwei review this one, he is more familiar with the code here.",
       "revId": "5e94d49f5c91cfd768ac016203cc6a11bc12ba13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e656cc5_46d4fc38",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-08T07:06:53Z",
+      "side": 1,
+      "message": "Does this package have UI tests we can add to to test this new functionality?",
+      "revId": "5e94d49f5c91cfd768ac016203cc6a11bc12ba13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e178dac1_cc1cfb32",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-08T07:06:53Z",
+      "side": 1,
+      "message": "nit: here and elsewhere, the spacing is a bit odd. Weiwei -- do you know if there is a linter/formatter we can run over this to clean it up?",
+      "range": {
+        "startLine": 31,
+        "startChar": 42,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "5e94d49f5c91cfd768ac016203cc6a11bc12ba13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0df0c69a_c3ffde30",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-08T07:06:53Z",
+      "side": 1,
+      "message": "I expected we already had a method to generate this URL, as the test result listing has a sources link.",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "5e94d49f5c91cfd768ac016203cc6a11bc12ba13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
