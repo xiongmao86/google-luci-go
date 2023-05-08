@@ -10,6 +10,7 @@ option go_package = "go.chromium.org/luci/buildbucket/proto;buildbucketpb";
 
 import "google/api/field_behavior.proto";
 import "google/protobuf/duration.proto";
+import "google/protobuf/empty.proto";
 import "google/protobuf/field_mask.proto";
 import "google/protobuf/struct.proto";
 import "google/rpc/status.proto";
@@ -148,6 +149,27 @@ service Builds {
   // the UpdateBuildTaskRequest and verify task ID in the request matches the
   // task ID associated with the build.
   rpc UpdateBuildTask(UpdateBuildTaskRequest) returns (Task) {};
+
+
+  // SetBuilderHealth allows a Builder's health to be set.
+  rpc SetBuilderHealth(SetBuilderHealthRequest) returns (google.protobuf.Empty) {};
+}
+
+// A request message for SetBuilderHealth RPC.
+message SetBuilderHealthRequest {
+  // BuilderHealth needs BuilderID so that SetBuilderHealth RPC can properly update
+  // the Builder datastore entity with the updated HealthStatus. 
+  message BuilderHealth {
+    // Required. Builders to set the health score for.
+    // You must have the 'buildbucket.builders.set_health' permission for 
+    // each of them.
+    BuilderID id = 1 [(google.api.field_behavior) = REQUIRED];
+
+    // Required. Health status of the builder.
+    HealthStatus health = 2 [(google.api.field_behavior) = REQUIRED];
+  }
+
+  repeated BuilderHealth health = 1;
 }
 
 // A request message for GetBuild RPC.
