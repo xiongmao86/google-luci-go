@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd7a541_87010d0e",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-08T23:30:06Z",
+      "side": 1,
+      "message": "nit: use `(req, { acceptCache: false, skipUpdate: true })`.\nOtherwise, the client will attempt to cache the response, which is not necessary.",
+      "range": {
+        "startLine": 35,
+        "startChar": 57,
+        "endLine": 35,
+        "endChar": 62
+      },
+      "revId": "f80e28e99ea4248dc6ed7e65daa5b6c3b1cbc0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e861aed_a41d3b03",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-08T23:30:06Z",
+      "side": 1,
+      "message": "nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 40,
+        "startChar": 74,
+        "endLine": 40,
+        "endChar": 76
+      },
+      "revId": "f80e28e99ea4248dc6ed7e65daa5b6c3b1cbc0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "143e08cd_9bc7336d",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-08T23:30:06Z",
+      "side": 1,
+      "message": "I think we should still display the test Id when there\u0027s an error.\nMaybe you can extract the test metadata to a separate component.",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 3
+      },
+      "revId": "f80e28e99ea4248dc6ed7e65daa5b6c3b1cbc0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8f4ca75_e885ff1f",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-08T23:30:06Z",
+      "side": 1,
+      "message": "nit: use `\u003cLink /\u003e` from MUI instead.",
+      "range": {
+        "startLine": 96,
+        "startChar": 19,
+        "endLine": 96,
+        "endChar": 20
+      },
+      "revId": "f80e28e99ea4248dc6ed7e65daa5b6c3b1cbc0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "758bd95d_29aaf3a0",
+        "filename": "milo/ui/src/services/resultdb.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-08T23:30:06Z",
+      "side": 1,
+      "message": "is there always at least one testMetadata?\nIf not, you should add a `?` -\u003e `testMetadata?:`",
+      "range": {
+        "startLine": 272,
+        "startChar": 11,
+        "endLine": 272,
+        "endChar": 23
+      },
+      "revId": "f80e28e99ea4248dc6ed7e65daa5b6c3b1cbc0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
