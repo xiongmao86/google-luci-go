@@ -72,6 +72,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5d90205d_686faa7f",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-09T00:20:35Z",
+      "side": 1,
+      "message": "Instead of extract it into a separate component, what about not throwing error here and hide the test metadata fields when there is an error in this call.",
+      "parentUuid": "143e08cd_9bc7336d",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 3
+      },
+      "revId": "f80e28e99ea4248dc6ed7e65daa5b6c3b1cbc0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8f4ca75_e885ff1f",
         "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
         "patchSetId": 4
