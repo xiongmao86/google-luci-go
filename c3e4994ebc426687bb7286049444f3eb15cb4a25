@@ -39,6 +39,30 @@
       },
       "revId": "c3e4994ebc426687bb7286049444f3eb15cb4a25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2713db7_d3f52276",
+        "filename": "bisection/frontend/ui/src/components/analyses_tables/analysis_table_row/analysis_table_row.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-09T00:23:15Z",
+      "side": 1,
+      "message": "Thanks for the catch. Fixed.",
+      "parentUuid": "12e28396_b6ac347b",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 17
+      },
+      "revId": "c3e4994ebc426687bb7286049444f3eb15cb4a25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
