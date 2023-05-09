@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { TestLocation} from "../services/resultdb";
 import { Build, BuilderID, GerritChange, GitilesCommit } from '../services/buildbucket';
 
 export function getBuildURLPathFromBuildData(build: Pick<Build, 'builder' | 'number' | 'id'>): string {
@@ -91,4 +92,16 @@ export function getLoginUrl(redirectTo: string) {
 // TODO(weiweilin): get the URL from `CONFIGS` instead of hardcoding it.
 export function getLogoutUrl(redirectTo: string) {
   return `/auth/openid/logout?${new URLSearchParams({ r: redirectTo })}`;
+}
+
+export function getCodeSourceUrl(testLocation?:TestLocation,branch:string = "HEAD"){
+    if (!testLocation) {
+      return null;
+    }
+    return (
+      testLocation.repo +
+      '/+/' + branch +
+      testLocation.fileName.slice(1) +
+      (testLocation.line ? '#' + testLocation.line : '')
+    );
 }
