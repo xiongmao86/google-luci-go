@@ -102,7 +102,7 @@ func TestRegisterBuildTask(t *testing.T) {
 	Convey("validate token", t, func() {
 		Convey("token missing", func() {
 			_, err := srv.RegisterBuildTask(ctx, req)
-			So(err, ShouldErrLike, `token is missing`)
+			So(err, ShouldErrLike, errBadTokenAuth)
 		})
 
 		Convey("wrong purpose", func() {

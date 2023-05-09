@@ -44,17 +44,6 @@ func TestBuildToken(t *testing.T) {
 		ctx := secrets.Use(context.Background(), secretStore)
 		ctx = secrets.GeneratePrimaryTinkAEADForTest(ctx)
 
-		Convey("success (plaintext)", func() {
-			bID := int64(123)
-			token, err := generatePlaintextToken(bID, pb.TokenBody_BUILD)
-			So(err, ShouldBeNil)
-			tBody, err := ParseToTokenBody(ctx, token, 123, pb.TokenBody_BUILD)
-			So(err, ShouldBeNil)
-			So(tBody.BuildId, ShouldEqual, bID)
-			So(tBody.Purpose, ShouldEqual, pb.TokenBody_BUILD)
-			So(len(tBody.State), ShouldNotEqual, 0)
-		})
-
 		Convey("success (encrypted)", func() {
 			bID := int64(123)
 			token, err := GenerateToken(ctx, bID, pb.TokenBody_BUILD)

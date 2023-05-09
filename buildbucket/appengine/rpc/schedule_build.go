@@ -43,6 +43,7 @@ import (
 	"go.chromium.org/luci/server/caching"
 
 	bb "go.chromium.org/luci/buildbucket"
+	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
@@ -233,19 +234,37 @@ func validateProperties(p *structpb.Struct) error {
 	return nil
 }
 
-// validateParent validates the given parent build.
+// validateParent validates the given parent build, if the request contains
+// a BUILD token.
+//
+// If there is no token present in `ctx`, returns (nil, nil).
+// Incorrect tokens, broken tokens, non-BUILD tokens, missing builds, etc.
+// all return errors.
 func validateParent(ctx context.Context) (*model.Build, error) {
-	_, pBld, err := validateToken(ctx, 0, pb.TokenBody_BUILD)
-	switch {
-	case err == errMissingToken:
+	buildTok, err := getBuildbucketToken(ctx)
+	if err == errBadTokenAuth {
 		return nil, nil
-	case err != nil:
-		return nil, err
-	case protoutil.IsEnded(pBld.Proto.Status):
-		return nil, errors.Reason("%d has ended, cannot add child to it", pBld.ID).Err()
-	default:
-		return pBld, nil
 	}
+
+	// NOTE: We pass buildid == 0 here because we are relying on the token itself
+	// to tell us what the parent build ID is. Do not do this in other locations
+	// which call validateToken or they will be suceptible to accepting tokens
+	// generated for other builds.
+	tok, err := buildtoken.ParseToTokenBody(ctx, buildTok, 0, pb.TokenBody_BUILD)
+	if err != nil || tok == nil {
+		return nil, err
+	}
+
+	pBld, err := getBuild(ctx, tok.BuildId)
+	if err != nil {
+		return nil, err
+	}
+
+	if protoutil.IsEnded(pBld.Proto.Status) {
+		return nil, errors.Reason("%d has ended, cannot add child to it", pBld.ID).Err()
+	}
+
+	return pBld, nil
 }
 
 // validateSchedule validates the given request.
@@ -1379,8 +1398,8 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 	validReq, idxMapBlds := getValidReqs(reqs, merr)
 	blds := make([]*model.Build, len(validReq))
 
-	_, pBld, err := validateToken(ctx, 0, pb.TokenBody_BUILD)
-	if err != nil && err != errMissingToken {
+	pBld, err := validateParent(ctx)
+	if err != nil {
 		return nil, err
 	}
 
