@@ -16,6 +16,23 @@
       "message": "Ok, tests should actually work now, PTAL",
       "revId": "ab5c3a66d9de0b6273ff1f85313cdb17e114d7e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a90d497_fe6e4da1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-09T00:44:26Z",
+      "side": 1,
+      "message": "Oh actually there are other test failures...\n\nI don\u0027t think we need RegisterBuildTask anymore. So feel free to remove it (or I can do it in a separate CL).",
+      "revId": "ab5c3a66d9de0b6273ff1f85313cdb17e114d7e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
