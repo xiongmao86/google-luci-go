@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e54e8a6_432217f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-09T06:02:32Z",
+      "side": 1,
+      "message": "Yes, that was my plan.",
+      "parentUuid": "ae7e4d94_a4beb1b3",
+      "revId": "e98ab951cee292dbf344bc2d3ea784d83dc7fc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a808c98_15983e45",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-05-09T05:48:34Z",
       "side": 1,
       "message": "Perhaps we should put in TODO to remove this?",
+      "revId": "e98ab951cee292dbf344bc2d3ea784d83dc7fc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ccbd33_6e6f6376",
+        "filename": "bisection/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-09T06:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a808c98_15983e45",
       "revId": "e98ab951cee292dbf344bc2d3ea784d83dc7fc63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
