@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b589fa3f_ea2525f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-09T04:58:05Z",
+      "side": 1,
+      "message": "nit: the URL will stop working after a while. You don\u0027t need to put it in the CL description.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 131
+      },
+      "revId": "9e323d0a2c75b9eb6a5f19ed91693ee50d7fca44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc98ab02_ef1ec674",
+        "filename": "milo/ui/src/libs/url_utils.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-09T04:58:05Z",
+      "side": 1,
+      "message": "nit: I think it\u0027s better to move this check to the caller side. It\u0027s a bit weird to see it here.",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 5
+      },
+      "revId": "9e323d0a2c75b9eb6a5f19ed91693ee50d7fca44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1a65873_bdf6d375",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-09T04:58:05Z",
+      "side": 1,
+      "message": "nit: MAIN_GIT_REF",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 16
+      },
+      "revId": "9e323d0a2c75b9eb6a5f19ed91693ee50d7fca44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53c62455_376021d8",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-09T04:58:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we want to add 2 extra rows.\nCould we combine this with the test ID row?\nSomething like `Test: {testId} (\u003cLink href\u003d{linkToSourceCode}\u003esource\u003c/Link\u003e)`\n\nShowing both test ID and test name seems redundant.\nWe can keep the test name row and only display the test ID on hover (and/or provide a copy button for it).\n\nBut I\u0027m happy to leave the design changes to another CL.",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 10
+      },
+      "revId": "9e323d0a2c75b9eb6a5f19ed91693ee50d7fca44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

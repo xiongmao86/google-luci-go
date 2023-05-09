@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b65782e8_a50e81e7",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-09T04:58:05Z",
+      "side": 1,
+      "message": "Yes. There was no test for this particular component, but you can follow other react unit test examples in the codebase. For example, https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/milo/ui/src/pages/build_page/overview_tab/cancel_build_dialog_test.tsx",
+      "parentUuid": "e5f083d3_3666afc8",
+      "revId": "5e94d49f5c91cfd768ac016203cc6a11bc12ba13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e178dac1_cc1cfb32",
         "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
         "patchSetId": 2
