@@ -34,6 +34,23 @@
       "parentUuid": "f384fd2b_73f0f6e6",
       "revId": "475dd4f062b0bd8a8ad82e54d15f1bac97f2f6b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71561388_51544853",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-09T03:30:45Z",
+      "side": 1,
+      "message": "We should also filter out those entries where sources.IsDirty is true.\n(And as discussed above, where gerrit changes are present, but not in the context of a successful presubmit run.)",
+      "revId": "475dd4f062b0bd8a8ad82e54d15f1bac97f2f6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
