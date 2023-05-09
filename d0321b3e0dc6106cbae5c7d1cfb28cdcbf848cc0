@@ -16,6 +16,24 @@
       "message": "have you checked https://www.npmjs.com/package/@uiw/react-codemirror?",
       "revId": "d0321b3e0dc6106cbae5c7d1cfb28cdcbf848cc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "005575f3_1e4dc223",
+        "filename": "milo/ui/src/components/code_mirror_editor.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-09T23:14:55Z",
+      "side": 1,
+      "message": "Didn\u0027t know that exited.\nBut unfortunately, that component doesn\u0027t seem to offer what we need.\nAdded explanation below.",
+      "parentUuid": "7945aa6d_75679cbb",
+      "revId": "d0321b3e0dc6106cbae5c7d1cfb28cdcbf848cc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
