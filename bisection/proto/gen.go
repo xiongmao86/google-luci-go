@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// Package gofindit contains the original proto definitions for LUCI Bisection,
+// (formerly called GoFindit). These protos will soon be deprecated and
+// replaced by the protos defined in the package luci.bisection.v1.
 package gofindit
 
 //go:generate cproto
