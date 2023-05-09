@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f384fd2b_73f0f6e6",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-09T03:20:30Z",
+      "side": 1,
+      "message": "This criteria should be updated to stop looking at payload.GetBuild().GetChangelists().\n\nIf the sources for a given test variant specify changelists were tested, there should be a presubmit run and it should have succeeded for those results to be ingested.",
+      "revId": "475dd4f062b0bd8a8ad82e54d15f1bac97f2f6b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
