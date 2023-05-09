@@ -16,6 +16,29 @@
       "message": "See: \n\nhttps://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/auth_service/realms/rules.py#327\n\nhttps://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/auth_service/realms/rules.py#308",
       "revId": "432ad4fc5f2eb3b17b47c429c8b1ba1335a63cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b17d2b_ef940683",
+        "filename": "auth_service/internal/realmsinternals/expansion.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-05-09T21:11:39Z",
+      "side": 1,
+      "message": "Will add RealmsData in followup CL just not included here for brevity and to break up CL.",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 1
+      },
+      "revId": "432ad4fc5f2eb3b17b47c429c8b1ba1335a63cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
