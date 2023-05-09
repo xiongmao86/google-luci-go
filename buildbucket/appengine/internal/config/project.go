@@ -305,7 +305,11 @@ func UpdateProjectCfg(ctx context.Context) error {
 		// Update shadow buckets.
 		var shadowBucketsToUpdate []*model.Bucket
 		for shadow, shadowed := range shadows {
-			toUpdate := buckets[shadow]
+			toUpdate, ok := buckets[shadow]
+			if !ok {
+				logging.Infof(ctx, "cannot find config for shadow bucket %s in project %s", shadow, project)
+				continue
+			}
 			toUpdate.Shadows = shadowed
 			shadowBucketsToUpdate = append(shadowBucketsToUpdate, toUpdate)
 		}
