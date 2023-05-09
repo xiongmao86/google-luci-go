@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9c733a4_1d66f2ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-09T01:19:34Z",
+      "side": 1,
+      "message": "OK; fixed; will leave removing the RPC to you (since it requires touching protos)",
+      "revId": "22daaa3af0c117d53b41dd2a0141c3091e046ee2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
