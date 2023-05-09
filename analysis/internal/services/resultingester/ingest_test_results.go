@@ -370,8 +370,7 @@ func (i *resultIngester) ingestTestResults(ctx context.Context, payload *taskspb
 		// Only log the error for now, we will return error when we have
 		// confirmed everything is working.
 		err = errors.Annotate(err, "export verdicts").Err()
-		logging.Errorf(ctx, err.Error())
-		// return err
+		return err
 	}
 
 	if nextPageToken == "" {
