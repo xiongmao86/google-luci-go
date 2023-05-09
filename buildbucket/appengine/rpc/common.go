@@ -16,7 +16,6 @@ package rpc
 
 import (
 	"context"
-	"crypto/subtle"
 	"regexp"
 	"strings"
 	"time"
@@ -299,100 +298,24 @@ func validateCommit(cm *pb.GitilesCommit) error {
 // ScheduleBuild).
 var errMissingToken = errors.New("token is missing", grpcutil.UnauthenticatedTag)
 
-// Maps token purpose to the series of headers to check.
-var tokenHeaders = map[pb.TokenBody_Purpose][]string{
-	pb.TokenBody_TASK: {buildbucket.BuildbucketTokenHeader},
-	pb.TokenBody_BUILD: {
-		buildbucket.BuildbucketTokenHeader,
-		// TODO(crbug.com/1031205): remove buildbucket.BuildTokenHeader.
-		buildbucket.BuildTokenHeader,
-	},
-	pb.TokenBody_REGISTER_TASK: {buildbucket.BuildbucketTokenHeader},
-	pb.TokenBody_START_BUILD:   {buildbucket.BuildbucketTokenHeader},
-}
-
-// validateToken validates the update token from the header.
+// validateToken validates the build token from the header.
 //
-// `bID` is used to retrieve the build with the old build token for validation,
-// if known (i.e. in UpdateBuild, `bID` can be retrieved from the request). If
-// it is 0, we are only rely on the build token contents to be self-validating
-// (i.e. when scheduling a child build).
+// The `purpose` and `bID` must match the purpose listed in the token.
+// If `bID` is 0, it will not be asserted.
 //
-// If no token is found, this returns `errMissingToken`, which is tagged as
-// Unauthenticated.
-//
-// If the token is encrypted, this will early exit if the token encryption is
-// wrong, a non-zero bID doesn't match the token body, or if the token's purpose
-// doesn't match the expected `purpose`. Once all tokens are ecnrypted,
-// validateToken should move to the top of handler functions whcih require
-// a token.
-//
-// Finally, this compares the raw token in the header against the token recorded
-// in the Build entity, to ensure that Buildbucket didn't hand out two (or more)
-// tokens for this Build.
-// BUG(crbug.com/1401174) This raw token comparison only applies to
-// BUILD-purposed tokens.
-func validateToken(ctx context.Context, bID int64, purpose pb.TokenBody_Purpose) (*pb.TokenBody, *model.Build, error) {
+// Returns errMissingToken if no token is present in the request.
+func validateToken(ctx context.Context, bID int64, purpose pb.TokenBody_Purpose) (*pb.TokenBody, error) {
 	md, _ := metadata.FromIncomingContext(ctx)
 
 	var buildTok string
-	for _, header := range tokenHeaders[purpose] {
-		buildToks := md.Get(header)
-		if len(buildToks) == 1 {
-			buildTok = buildToks[0]
-			if header == buildbucket.BuildTokenHeader {
-				logging.Infof(ctx, "BUG(crbug.com/1031205): got build-token for %d", bID)
-			}
-			break
-		} else if len(buildToks) > 1 {
-			return nil, nil, errors.Reason("multiple build tokens are provided").Err()
-		}
-	}
-	if buildTok == "" {
-		return nil, nil, errMissingToken
+	switch buildToks := md.Get(buildbucket.BuildbucketTokenHeader); {
+	case len(buildToks) == 1:
+		buildTok = buildToks[0]
+	case len(buildToks) > 1:
+		return nil, errors.Reason("multiple build tokens are provided").Err()
+	default:
+		return nil, errMissingToken
 	}
 
-	tokBody, err := buildtoken.ParseToTokenBody(ctx, buildTok, bID, purpose)
-	if err != nil {
-		// There's something wrong with the build token itself.
-		//
-		// Note that if the token was encrypted, we bail out here.
-		// ParseToTokenBody has also checked the build id and purpose of the token, if
-		// it did successfully decrypt.
-		return nil, nil, err
-	}
-
-	if tokBody != nil && bID == 0 {
-		bID = tokBody.BuildId
-	}
-
-	if bID == 0 {
-		return nil, nil, errors.Reason("failed to get build id to validate the build token").Err()
-	}
-
-	// REGISTER_TASK and START_BUILD tokens are not saved in datastore.
-	if purpose == pb.TokenBody_REGISTER_TASK || purpose == pb.TokenBody_START_BUILD {
-		return tokBody, nil, nil
-	}
-
-	bld, err := getBuild(ctx, bID)
-	if err != nil {
-		return nil, nil, err
-	}
-
-	// Validate it against the token stored in the build entity.
-	//
-	// This can catch cases where buildbucket issued two tasks, both with valid
-	// tokens for this build, but only one of them will be saved in datastore.
-	//
-	// BUG(crbug.com/1401174) - We only do this check for UpdateBuild calls
-	// currently. Really this whole protocol needs to be reworked.
-	if purpose == pb.TokenBody_BUILD {
-		if subtle.ConstantTimeCompare([]byte(buildTok), []byte(bld.UpdateToken)) == 1 {
-			return tokBody, bld, nil
-		}
-		return nil, nil, perm.NotFoundErr(ctx)
-	}
-
-	return tokBody, bld, nil
+	return buildtoken.ParseToTokenBody(ctx, buildTok, bID, purpose)
 }

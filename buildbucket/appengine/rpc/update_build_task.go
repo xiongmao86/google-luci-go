@@ -128,7 +128,11 @@ func (*Builds) UpdateBuildTask(ctx context.Context, req *pb.UpdateBuildTaskReque
 		return nil, appstatus.BadRequest(errors.Annotate(err, "bad build id").Err())
 	}
 
-	_, bld, err := validateToken(ctx, buildID, pb.TokenBody_TASK)
+	_, err = validateToken(ctx, buildID, pb.TokenBody_TASK)
+	if err != nil {
+		return nil, err
+	}
+	bld, err := getBuild(ctx, buildID)
 	if err != nil {
 		return nil, appstatus.BadRequest(errors.Annotate(err, "invalid build").Err())
 	}

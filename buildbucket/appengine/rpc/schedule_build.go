@@ -233,19 +233,29 @@ func validateProperties(p *structpb.Struct) error {
 	return nil
 }
 
-// validateParent validates the given parent build.
+// validateParent validates the given parent build, if the request contains
+// a BUILD token.
 func validateParent(ctx context.Context) (*model.Build, error) {
-	_, pBld, err := validateToken(ctx, 0, pb.TokenBody_BUILD)
-	switch {
-	case err == errMissingToken:
-		return nil, nil
-	case err != nil:
+	// NOTE: We pass buildid == 0 here because we are relying on the token itself
+	// to tell us what the parent build ID is. Do not do this in other locations
+	// which call validateToken or they will be suceptible to accepting tokens
+	// generated for other builds.
+	tok, err := validateToken(ctx, 0, pb.TokenBody_BUILD)
+	err = errors.Filter(err, errMissingToken)
+	if err != nil || tok == nil {
 		return nil, err
-	case protoutil.IsEnded(pBld.Proto.Status):
-		return nil, errors.Reason("%d has ended, cannot add child to it", pBld.ID).Err()
-	default:
-		return pBld, nil
 	}
+
+	pBld, err := getBuild(ctx, tok.BuildId)
+	if err != nil {
+		return nil, err
+	}
+
+	if protoutil.IsEnded(pBld.Proto.Status) {
+		return nil, errors.Reason("%d has ended, cannot add child to it", pBld.ID).Err()
+	}
+
+	return pBld, nil
 }
 
 // validateSchedule validates the given request.
@@ -1379,8 +1389,8 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 	validReq, idxMapBlds := getValidReqs(reqs, merr)
 	blds := make([]*model.Build, len(validReq))
 
-	_, pBld, err := validateToken(ctx, 0, pb.TokenBody_BUILD)
-	if err != nil && err != errMissingToken {
+	pBld, err := validateParent(ctx)
+	if err != nil {
 		return nil, err
 	}
 

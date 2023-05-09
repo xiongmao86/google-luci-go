@@ -74,7 +74,7 @@ func getBuildInfraStatus(ctx context.Context, id int64) (*model.Build, *model.Bu
 // For builds on Swarming, the swarming task id and update_token have been
 // saved in datastore during task creation.
 func startBuildOnSwarming(ctx context.Context, req *pb.StartBuildRequest) (*model.Build, bool, error) {
-	_, _, err := validateToken(ctx, req.BuildId, pb.TokenBody_BUILD)
+	_, err := validateToken(ctx, req.BuildId, pb.TokenBody_BUILD)
 	if err != nil {
 		if _, isAppStatusErr := appstatus.Get(err); isAppStatusErr {
 			return nil, false, err
@@ -251,7 +251,7 @@ func (*Builds) StartBuild(ctx context.Context, req *pb.StartBuildRequest) (*pb.S
 	var b *model.Build
 	var buildStatusChanged bool
 	var err error
-	_, _, err = validateToken(ctx, req.BuildId, pb.TokenBody_START_BUILD)
+	_, err = validateToken(ctx, req.BuildId, pb.TokenBody_START_BUILD)
 
 	switch {
 	case buildtoken.WrongPurpose.In(err):
