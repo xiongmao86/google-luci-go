@@ -33,6 +33,23 @@
       "message": "Oh actually there are other test failures...\n\nI don\u0027t think we need RegisterBuildTask anymore. So feel free to remove it (or I can do it in a separate CL).",
       "revId": "ab5c3a66d9de0b6273ff1f85313cdb17e114d7e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "813201ab_9503edfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-09T01:05:49Z",
+      "side": 1,
+      "message": "bah, I had a bad base revision, will fix",
+      "revId": "ab5c3a66d9de0b6273ff1f85313cdb17e114d7e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
