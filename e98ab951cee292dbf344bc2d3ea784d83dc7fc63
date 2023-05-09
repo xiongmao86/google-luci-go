@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de40d2fb_0bc37ed3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-09T04:35:03Z",
+      "side": 1,
+      "message": "This CL creates the LUCI Bisection protobuf definitions in a new package, `luci.bisection.v1`, which will soon replace the package `gofindit`.\n\nThe `gofindit` servers are still supported, as this is what is currently used by existing integrations (i.e. SoM and rerun bots). However, in this CL the LUCI Bisection UI has been updated to use the new `luci.bisection.v1.Analyses` service.\n\nDemo at https://aredulla-dot-luci-bisection-dev.appspot.com/",
+      "revId": "e98ab951cee292dbf344bc2d3ea784d83dc7fc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
