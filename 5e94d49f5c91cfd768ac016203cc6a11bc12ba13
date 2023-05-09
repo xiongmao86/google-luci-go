@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e5f083d3_3666afc8",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-09T04:32:31Z",
+      "side": 1,
+      "message": "Is there any UI test I can add?  @weiweilin@google.com",
+      "parentUuid": "6e656cc5_46d4fc38",
+      "revId": "5e94d49f5c91cfd768ac016203cc6a11bc12ba13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e178dac1_cc1cfb32",
         "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
         "patchSetId": 2
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "Yes, you can run `npx eslint --fix`",
       "parentUuid": "e178dac1_cc1cfb32",
+      "range": {
+        "startLine": 31,
+        "startChar": 42,
+        "endLine": 31,
+        "endChar": 43
+      },
+      "revId": "5e94d49f5c91cfd768ac016203cc6a11bc12ba13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b44cb736_e896b1cb",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-09T04:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdb406b5_36a66f95",
       "range": {
         "startLine": 31,
         "startChar": 42,
@@ -143,6 +185,30 @@
       "side": 1,
       "message": "Feel free to extract that into a function in url_utils.ts",
       "parentUuid": "15d847a6_085b2a36",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 21
+      },
+      "revId": "5e94d49f5c91cfd768ac016203cc6a11bc12ba13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22825edb_e370b6a4",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-09T04:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1010035a_47f6d611",
       "range": {
         "startLine": 40,
         "startChar": 12,
@@ -261,6 +327,30 @@
       "side": 1,
       "message": "The concern was that the server could be updated to support the other type of SourceRef before the client is. If the client didn\u0027t handle the absence of the gitiles field, it might break until it is updated.",
       "parentUuid": "535cd931_67337cdc",
+      "range": {
+        "startLine": 285,
+        "startChar": 26,
+        "endLine": 285,
+        "endChar": 33
+      },
+      "revId": "5e94d49f5c91cfd768ac016203cc6a11bc12ba13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42a51786_6d7efca4",
+        "filename": "milo/ui/src/services/resultdb.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-09T04:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f5902ad_bd1a9087",
       "range": {
         "startLine": 285,
         "startChar": 26,

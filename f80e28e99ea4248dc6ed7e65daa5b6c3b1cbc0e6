@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cc9a35ba_41b79edb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-09T04:32:31Z",
+      "side": 1,
+      "message": "I didn\u0027t know it. Just created this demo if you can have a look.\nhttps://beining-dot-luci-milo-dev.appspot.com/ui/test/chromium/ninja%3A%2F%2Fbase%3Abase_unittests%2FAccessTokenTest.Anonymous",
+      "parentUuid": "47236820_d566e54b",
+      "revId": "f80e28e99ea4248dc6ed7e65daa5b6c3b1cbc0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffd7a541_87010d0e",
         "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2023-05-08T23:30:06Z",
       "side": 1,
       "message": "nit: use `(req, { acceptCache: false, skipUpdate: true })`.\nOtherwise, the client will attempt to cache the response, which is not necessary.",
+      "range": {
+        "startLine": 35,
+        "startChar": 57,
+        "endLine": 35,
+        "endChar": 62
+      },
+      "revId": "f80e28e99ea4248dc6ed7e65daa5b6c3b1cbc0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a10d04_5447e76f",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-09T04:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffd7a541_87010d0e",
       "range": {
         "startLine": 35,
         "startChar": 57,
@@ -54,6 +96,30 @@
       "writtenOn": "2023-05-08T23:30:06Z",
       "side": 1,
       "message": "nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 40,
+        "startChar": 74,
+        "endLine": 40,
+        "endChar": 76
+      },
+      "revId": "f80e28e99ea4248dc6ed7e65daa5b6c3b1cbc0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a48b73f8_308b15a2",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-09T04:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e861aed_a41d3b03",
       "range": {
         "startLine": 40,
         "startChar": 74,
@@ -135,6 +201,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "166de3ae_b7e306d9",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-09T04:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acbeaab8_c91bbf61",
+      "range": {
+        "startLine": 57,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 3
+      },
+      "revId": "f80e28e99ea4248dc6ed7e65daa5b6c3b1cbc0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8f4ca75_e885ff1f",
@@ -158,6 +248,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a37bf90_a74c64fa",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-09T04:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8f4ca75_e885ff1f",
+      "range": {
+        "startLine": 96,
+        "startChar": 19,
+        "endLine": 96,
+        "endChar": 20
+      },
+      "revId": "f80e28e99ea4248dc6ed7e65daa5b6c3b1cbc0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "758bd95d_29aaf3a0",
@@ -171,6 +285,30 @@
       "writtenOn": "2023-05-08T23:30:06Z",
       "side": 1,
       "message": "is there always at least one testMetadata?\nIf not, you should add a `?` -\u003e `testMetadata?:`",
+      "range": {
+        "startLine": 272,
+        "startChar": 11,
+        "endLine": 272,
+        "endChar": 23
+      },
+      "revId": "f80e28e99ea4248dc6ed7e65daa5b6c3b1cbc0e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e68274_d8c5bf31",
+        "filename": "milo/ui/src/services/resultdb.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-09T04:32:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "758bd95d_29aaf3a0",
       "range": {
         "startLine": 272,
         "startChar": 11,
