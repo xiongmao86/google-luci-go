@@ -37,6 +37,7 @@ import { RESULT_LIMIT, TestStatus, TestVariant } from '../../../services/resultd
 import { consumeStore, StoreInstance } from '../../../store';
 import { colorClasses, commonStyles } from '../../../styles/stylesheets';
 import { consumeProject, consumeTestTabUrl } from './context';
+import { getCodeSourceUrl } from '../../../libs/url_utils';
 
 // This list defines the order in which variant def keys should be displayed.
 // Any unrecognized keys will be listed after the ones defined below.
@@ -180,16 +181,7 @@ export class TestVariantEntryElement extends MobxLitElement implements RenderPla
 
   @computed
   private get sourceUrl() {
-    const testLocation = this.variant.testMetadata?.location;
-    if (!testLocation) {
-      return null;
-    }
-    return (
-      testLocation.repo +
-      '/+/HEAD' +
-      testLocation.fileName.slice(1) +
-      (testLocation.line ? '#' + testLocation.line : '')
-    );
+    return getCodeSourceUrl(this.variant?.testMetadata?.location)
   }
 
   @computed
