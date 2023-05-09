@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package server
+package gofindit
 
 import (
 	"context"
@@ -30,8 +30,9 @@ import (
 	"go.chromium.org/luci/bisection/internal/buildbucket"
 	"go.chromium.org/luci/bisection/internal/config"
 	"go.chromium.org/luci/bisection/model"
-	pb "go.chromium.org/luci/bisection/proto"
+	gfipb "go.chromium.org/luci/bisection/proto"
 	configpb "go.chromium.org/luci/bisection/proto/config"
+	pb "go.chromium.org/luci/bisection/proto/v1"
 	tpb "go.chromium.org/luci/bisection/task/proto"
 	"go.chromium.org/luci/bisection/util/testutil"
 	"go.chromium.org/luci/server/tq"
@@ -130,7 +131,7 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 		datastore.GetTestable(c).CatchupIndexes()
 
 		// Update analysis
-		req1 := &pb.UpdateAnalysisProgressRequest{
+		req1 := &gfipb.UpdateAnalysisProgressRequest{
 			AnalysisId: 1234,
 			Bbid:       8800,
 			GitilesCommit: &bbpb.GitilesCommit{
@@ -138,13 +139,13 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 				Project: "chromium/src",
 				Id:      "3425",
 			},
-			RerunResult: &pb.RerunResult{
-				RerunStatus: pb.RerunStatus_RERUN_STATUS_FAILED,
+			RerunResult: &gfipb.RerunResult{
+				RerunStatus: gfipb.RerunStatus_RERUN_STATUS_FAILED,
 			},
 			BotId: "abc",
 		}
 
-		req2 := &pb.UpdateAnalysisProgressRequest{
+		req2 := &gfipb.UpdateAnalysisProgressRequest{
 			AnalysisId: 1234,
 			Bbid:       8801,
 			GitilesCommit: &bbpb.GitilesCommit{
@@ -152,8 +153,8 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 				Project: "chromium/src",
 				Id:      "3426",
 			},
-			RerunResult: &pb.RerunResult{
-				RerunStatus: pb.RerunStatus_RERUN_STATUS_PASSED,
+			RerunResult: &gfipb.RerunResult{
+				RerunStatus: gfipb.RerunStatus_RERUN_STATUS_PASSED,
 			},
 			BotId: "abc",
 		}
@@ -210,7 +211,7 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 				Builder: &bbpb.BuilderID{
 					Project: "chromium",
 					Bucket:  "findit",
-					Builder: "gofindit-single-revision",
+					Builder: "luci-bisection-single-revision",
 				},
 				Input: &bbpb.Build_Input{
 					GitilesCommit: &bbpb.GitilesCommit{
@@ -273,7 +274,7 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 			datastore.GetTestable(c).CatchupIndexes()
 
 			// Update analysis
-			req := &pb.UpdateAnalysisProgressRequest{
+			req := &gfipb.UpdateAnalysisProgressRequest{
 				AnalysisId: 1234,
 				Bbid:       8800,
 				GitilesCommit: &bbpb.GitilesCommit{
@@ -282,8 +283,8 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 					Ref:     "ref",
 					Id:      "commit5",
 				},
-				RerunResult: &pb.RerunResult{
-					RerunStatus: pb.RerunStatus_RERUN_STATUS_FAILED,
+				RerunResult: &gfipb.RerunResult{
+					RerunStatus: gfipb.RerunStatus_RERUN_STATUS_FAILED,
 				},
 				BotId: "abc",
 			}
@@ -293,8 +294,8 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 			datastore.GetTestable(c).CatchupIndexes()
 			So(err, ShouldBeNil)
 			So(datastore.Get(c, singleRerun), ShouldBeNil)
-			So(singleRerun.Status, ShouldEqual, pb.RerunStatus_RERUN_STATUS_FAILED)
-			So(res, ShouldResemble, &pb.UpdateAnalysisProgressResponse{})
+			So(singleRerun.Status, ShouldEqual, gfipb.RerunStatus_RERUN_STATUS_FAILED)
+			So(res, ShouldResemble, &gfipb.UpdateAnalysisProgressResponse{})
 			// Check that another rerun is scheduled
 			rr := &model.CompileRerunBuild{
 				Id: 9999,
@@ -367,7 +368,7 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 			datastore.GetTestable(c).CatchupIndexes()
 
 			// Update analysis
-			req := &pb.UpdateAnalysisProgressRequest{
+			req := &gfipb.UpdateAnalysisProgressRequest{
 				AnalysisId: 3456,
 				Bbid:       9876,
 				GitilesCommit: &bbpb.GitilesCommit{
@@ -376,8 +377,8 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 					Ref:     "ref",
 					Id:      "commit5",
 				},
-				RerunResult: &pb.RerunResult{
-					RerunStatus: pb.RerunStatus_RERUN_STATUS_FAILED,
+				RerunResult: &gfipb.RerunResult{
+					RerunStatus: gfipb.RerunStatus_RERUN_STATUS_FAILED,
 				},
 				BotId: "abc",
 			}
@@ -389,7 +390,7 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(datastore.Get(c, singleRerun1), ShouldBeNil)
 			So(singleRerun1.Status, ShouldEqual, pb.RerunStatus_RERUN_STATUS_FAILED)
-			So(res, ShouldResemble, &pb.UpdateAnalysisProgressResponse{})
+			So(res, ShouldResemble, &gfipb.UpdateAnalysisProgressResponse{})
 
 			// Check that the nthsection analysis is updated with Suspect
 			datastore.GetTestable(c).CatchupIndexes()
@@ -491,7 +492,7 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 			datastore.GetTestable(c).CatchupIndexes()
 
 			// Update analysis
-			req := &pb.UpdateAnalysisProgressRequest{
+			req := &gfipb.UpdateAnalysisProgressRequest{
 				AnalysisId: 3457,
 				Bbid:       9768,
 				GitilesCommit: &bbpb.GitilesCommit{
@@ -500,8 +501,8 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 					Ref:     "ref",
 					Id:      "commit8",
 				},
-				RerunResult: &pb.RerunResult{
-					RerunStatus: pb.RerunStatus_RERUN_STATUS_INFRA_FAILED,
+				RerunResult: &gfipb.RerunResult{
+					RerunStatus: gfipb.RerunStatus_RERUN_STATUS_INFRA_FAILED,
 				},
 				BotId: "abc",
 			}
@@ -513,7 +514,7 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 			So(err, ShouldBeNil)
 			So(datastore.Get(c, singleRerun3), ShouldBeNil)
 			So(singleRerun3.Status, ShouldEqual, pb.RerunStatus_RERUN_STATUS_INFRA_FAILED)
-			So(res, ShouldResemble, &pb.UpdateAnalysisProgressResponse{})
+			So(res, ShouldResemble, &gfipb.UpdateAnalysisProgressResponse{})
 
 			// Check that the nthsection analysis is updated with Suspect
 			datastore.GetTestable(c).CatchupIndexes()
@@ -583,7 +584,7 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 			datastore.GetTestable(c).CatchupIndexes()
 
 			// Update analysis
-			req := &pb.UpdateAnalysisProgressRequest{
+			req := &gfipb.UpdateAnalysisProgressRequest{
 				AnalysisId: 2122,
 				Bbid:       4343,
 				GitilesCommit: &bbpb.GitilesCommit{
@@ -592,8 +593,8 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 					Ref:     "ref",
 					Id:      "commit1",
 				},
-				RerunResult: &pb.RerunResult{
-					RerunStatus: pb.RerunStatus_RERUN_STATUS_PASSED, // This would result in a conflict, since commit 9 failed
+				RerunResult: &gfipb.RerunResult{
+					RerunStatus: gfipb.RerunStatus_RERUN_STATUS_PASSED, // This would result in a conflict, since commit 9 failed
 				},
 				BotId: "abc",
 			}
@@ -604,7 +605,7 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 			_, err := server.UpdateAnalysisProgress(c, req)
 			So(err, ShouldNotBeNil)
 			So(datastore.Get(c, singleRerun2), ShouldBeNil)
-			So(singleRerun2.Status, ShouldEqual, pb.RerunStatus_RERUN_STATUS_PASSED)
+			So(singleRerun2.Status, ShouldEqual, gfipb.RerunStatus_RERUN_STATUS_PASSED)
 
 			// Check analysis status
 			datastore.GetTestable(c).CatchupIndexes()
@@ -618,7 +619,7 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 	})
 
 	Convey("verifyUpdateAnalysisProgressRequest", t, func() {
-		req := &pb.UpdateAnalysisProgressRequest{}
+		req := &gfipb.UpdateAnalysisProgressRequest{}
 		So(verifyUpdateAnalysisProgressRequest(c, req), ShouldNotBeNil)
 		req.AnalysisId = 123
 		So(verifyUpdateAnalysisProgressRequest(c, req), ShouldNotBeNil)
@@ -626,8 +627,8 @@ func TestUpdateAnalysisProgress(t *testing.T) {
 		So(verifyUpdateAnalysisProgressRequest(c, req), ShouldNotBeNil)
 		req.GitilesCommit = &bbpb.GitilesCommit{}
 		So(verifyUpdateAnalysisProgressRequest(c, req), ShouldNotBeNil)
-		req.RerunResult = &pb.RerunResult{
-			RerunStatus: pb.RerunStatus_RERUN_STATUS_FAILED,
+		req.RerunResult = &gfipb.RerunResult{
+			RerunStatus: gfipb.RerunStatus_RERUN_STATUS_FAILED,
 		}
 		So(verifyUpdateAnalysisProgressRequest(c, req), ShouldNotBeNil)
 		req.BotId = "botid"

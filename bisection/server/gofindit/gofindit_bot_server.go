@@ -12,8 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-// package server implements the server to handle pRPC requests.
-package server
+package gofindit
 
 import (
 	"context"
@@ -23,7 +22,8 @@ import (
 	"go.chromium.org/luci/bisection/compilefailureanalysis/statusupdater"
 	"go.chromium.org/luci/bisection/culpritverification"
 	"go.chromium.org/luci/bisection/model"
-	pb "go.chromium.org/luci/bisection/proto"
+	gfipb "go.chromium.org/luci/bisection/proto"
+	pb "go.chromium.org/luci/bisection/proto/v1"
 	taskpb "go.chromium.org/luci/bisection/task/proto"
 	"go.chromium.org/luci/bisection/util/datastoreutil"
 	"go.chromium.org/luci/bisection/util/loggingutil"
@@ -44,7 +44,7 @@ type GoFinditBotServer struct{}
 
 // UpdateAnalysisProgress is an RPC endpoints used by the recipes to update
 // analysis progress.
-func (server *GoFinditBotServer) UpdateAnalysisProgress(c context.Context, req *pb.UpdateAnalysisProgressRequest) (*pb.UpdateAnalysisProgressResponse, error) {
+func (server *GoFinditBotServer) UpdateAnalysisProgress(c context.Context, req *gfipb.UpdateAnalysisProgressRequest) (*gfipb.UpdateAnalysisProgressResponse, error) {
 	err := verifyUpdateAnalysisProgressRequest(c, req)
 	if err != nil {
 		return nil, status.Errorf(codes.InvalidArgument, "Invalid request: %s", err)
@@ -118,7 +118,7 @@ func (server *GoFinditBotServer) UpdateAnalysisProgress(c context.Context, req *
 		// TODO (nqmtuan): It is possible that we schedule an nth-section run right after
 		// a culprit verification run within the same build. We will do this later, for
 		// safety, after we verify nth-section analysis is running fine.
-		return &pb.UpdateAnalysisProgressResponse{}, nil
+		return &gfipb.UpdateAnalysisProgressResponse{}, nil
 	}
 
 	// Nth section
@@ -153,7 +153,7 @@ func (server *GoFinditBotServer) UpdateAnalysisProgress(c context.Context, req *
 			return nil, status.Errorf(codes.Internal, "error UpdateAnalysisStatus")
 		}
 
-		return &pb.UpdateAnalysisProgressResponse{}, nil
+		return &gfipb.UpdateAnalysisProgressResponse{}, nil
 	}
 
 	return nil, status.Errorf(codes.Internal, "unknown error")
@@ -189,7 +189,7 @@ func setNthSectionError(c context.Context, nsa *model.CompileNthSectionAnalysis)
 
 // processNthSectionUpdate processes the bot update for nthsection analysis run
 // It will schedule the next run for nthsection analysis targeting the same bot
-func processNthSectionUpdate(c context.Context, req *pb.UpdateAnalysisProgressRequest) (*model.CompileNthSectionAnalysis, error) {
+func processNthSectionUpdate(c context.Context, req *gfipb.UpdateAnalysisProgressRequest) (*model.CompileNthSectionAnalysis, error) {
 	cfa, err := datastoreutil.GetCompileFailureAnalysis(c, req.AnalysisId)
 	if err != nil {
 		return nil, err
@@ -321,7 +321,7 @@ func updateNthSectionModelNotFound(c context.Context, nsa *model.CompileNthSecti
 	return nil
 }
 
-func storeNthSectionResultToDatastore(c context.Context, nsa *model.CompileNthSectionAnalysis, blCommit *pb.BlameListSingleCommit, req *pb.UpdateAnalysisProgressRequest) (*model.Suspect, error) {
+func storeNthSectionResultToDatastore(c context.Context, nsa *model.CompileNthSectionAnalysis, blCommit *pb.BlameListSingleCommit, req *gfipb.UpdateAnalysisProgressRequest) (*model.Suspect, error) {
 	suspect := &model.Suspect{
 		Type: model.SuspectType_NthSection,
 		GitilesCommit: bbpb.GitilesCommit{
@@ -433,7 +433,7 @@ func updateSuspectWithRerunData(c context.Context, rerun *model.SingleRerun) err
 	return nil
 }
 
-func verifyUpdateAnalysisProgressRequest(c context.Context, req *pb.UpdateAnalysisProgressRequest) error {
+func verifyUpdateAnalysisProgressRequest(c context.Context, req *gfipb.UpdateAnalysisProgressRequest) error {
 	if req.AnalysisId == 0 {
 		return fmt.Errorf("analysis_id is required")
 	}
@@ -525,7 +525,7 @@ func getSuspectStatus(c context.Context, rerunStatus pb.RerunStatus, parentRerun
 
 // updateRerun updates the last SingleRerun for rerunModel with the information from req.
 // Returns the last SingleRerun and error (if it occur).
-func updateRerun(c context.Context, req *pb.UpdateAnalysisProgressRequest, rerun *model.SingleRerun) error {
+func updateRerun(c context.Context, req *gfipb.UpdateAnalysisProgressRequest, rerun *model.SingleRerun) error {
 	// Verify the gitiles commit, making sure it was the right rerun we are updating
 	if !sameGitilesCommit(req.GitilesCommit, &rerun.GitilesCommit) {
 		logging.Errorf(c, "Got different Gitles commit for rerun build %d", req.Bbid)
@@ -538,7 +538,7 @@ func updateRerun(c context.Context, req *pb.UpdateAnalysisProgressRequest, rerun
 			return e
 		}
 		rerun.EndTime = clock.Now(c)
-		rerun.Status = req.RerunResult.RerunStatus
+		rerun.Status = pb.RerunStatus(req.RerunResult.RerunStatus)
 		return datastore.Put(c, rerun)
 	}, nil)
 
