@@ -24,12 +24,14 @@ import (
 	"google.golang.org/protobuf/reflect/protoreflect"
 	"google.golang.org/protobuf/types/descriptorpb"
 	"google.golang.org/protobuf/types/known/emptypb"
+	"google.golang.org/protobuf/types/known/timestamppb"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/protowalk"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/appstatus"
+	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/model"
@@ -110,6 +112,10 @@ func updateEntity(ctx context.Context, bldr *pb.SetBuilderHealthRequest_BuilderH
 			}
 			return appstatus.Errorf(codes.Internal, "failed to get builder %s: %s", bldr.Id.Builder, err)
 		}
+		bldr.Health.DataLinks = builder.Config.GetBuilderHealthMetricsLinks().GetDataLinks()
+		bldr.Health.DocLinks = builder.Config.GetBuilderHealthMetricsLinks().GetDocLinks()
+		bldr.Health.ReportedTime = timestamppb.Now()
+		bldr.Health.Reporter = auth.CurrentIdentity(ctx).Value()
 		if builder.Metadata != nil {
 			builder.Metadata.Health = bldr.Health
 		} else {
@@ -117,7 +123,6 @@ func updateEntity(ctx context.Context, bldr *pb.SetBuilderHealthRequest_BuilderH
 				Health: bldr.Health,
 			}
 		}
-
 		toSave := []any{builder}
 		return datastore.Put(ctx, toSave)
 	}, nil)

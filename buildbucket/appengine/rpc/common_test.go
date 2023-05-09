@@ -24,6 +24,7 @@ import (
 	"cloud.google.com/go/bigquery/storage/apiv1beta2/storagepb"
 
 	"go.chromium.org/luci/buildbucket"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 
@@ -32,7 +33,9 @@ import (
 	"go.chromium.org/luci/server/secrets/testsecrets"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
+	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
+	"go.chromium.org/luci/buildbucket/appengine/rpc/testutil"
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"google.golang.org/grpc/metadata"
 
@@ -369,6 +372,132 @@ func TestValidateBuildTaskToken(t *testing.T) {
 				_, _, err := validateToken(ctx, 1, pb.TokenBody_BUILD)
 				So(err, ShouldNotBeNil)
 			})
+		})
+	})
+}
+
+func TestFetchBuilderConfig(t *testing.T) {
+	Convey("fetchBuilderConfigs", t, func() {
+		ctx := metrics.WithServiceInfo(memory.Use(context.Background()), "svc", "job", "ins")
+		datastore.GetTestable(ctx).AutoIndex(true)
+		datastore.GetTestable(ctx).Consistent(true)
+
+		testutil.PutBuilder(ctx, "project", "bucket 1", "builder 1", "")
+		testutil.PutBuilder(ctx, "project", "bucket 1", "builder 2", "")
+		testutil.PutBucket(ctx, "project", "bucket 1", &pb.Bucket{
+			Swarming: &pb.Swarming{},
+		})
+		testutil.PutBucket(ctx, "project", "bucket 2", &pb.Bucket{DynamicBuilderTemplate: &pb.Bucket_DynamicBuilderTemplate{}})
+
+		Convey("bucket not found", func() {
+			bldrIDs := []*pb.BuilderID{
+				{
+					Project: "project",
+					Bucket:  "bucket 3",
+					Builder: "builder 1",
+				},
+			}
+			bldrs, _, err := FetchBuilderConfigs(ctx, bldrIDs)
+			So(len(err.(errors.MultiError)), ShouldEqual, len(bldrIDs))
+			So(err, ShouldErrLike, "bucket not found")
+			So(bldrs["project/bucket 3"]["builder 1"], ShouldBeNil)
+		})
+
+		Convey("builder not found", func() {
+			bldrIDs := []*pb.BuilderID{
+				{
+					Project: "project",
+					Bucket:  "bucket 1",
+					Builder: "builder 3",
+				},
+			}
+			bldrs, _, err := FetchBuilderConfigs(ctx, bldrIDs)
+			So(len(err.(errors.MultiError)), ShouldEqual, len(bldrIDs))
+			So(err, ShouldErrLike, "builder not found")
+			So(bldrs["project/bucket 3"]["builder 1"], ShouldBeNil)
+		})
+
+		Convey("one found and the other not found", func() {
+			bldrIDs := []*pb.BuilderID{
+				{
+					Project: "project",
+					Bucket:  "bucket 1",
+					Builder: "builder 1",
+				},
+				{
+					Project: "project",
+					Bucket:  "bucket 1",
+					Builder: "builder 100",
+				},
+			}
+			bldrs, _, err := FetchBuilderConfigs(ctx, bldrIDs)
+			So(err.(errors.MultiError)[1], ShouldErrLike, "builder not found")
+			So(bldrs["project/bucket 3"]["builder 1"], ShouldBeNil)
+			So(bldrs["project/bucket 1"]["builder 1"], ShouldResembleProto, &pb.BuilderConfig{
+				Name:         "builder 1",
+				SwarmingHost: "host",
+			})
+		})
+
+		Convey("dynamic", func() {
+			bldrIDs := []*pb.BuilderID{
+				{
+					Project: "project",
+					Bucket:  "bucket 2",
+					Builder: "builder 1",
+				},
+			}
+			bldrs, dynamicBuckets, err := FetchBuilderConfigs(ctx, bldrIDs)
+			So(err, ShouldBeNil)
+			So(bldrs["project/bucket 2"]["builder 1"], ShouldBeNil)
+			So(len(dynamicBuckets), ShouldEqual, 1)
+		})
+
+		Convey("one", func() {
+			bldrIDs := []*pb.BuilderID{
+				{
+					Project: "project",
+					Bucket:  "bucket 1",
+					Builder: "builder 1",
+				},
+			}
+			bldrs, _, err := FetchBuilderConfigs(ctx, bldrIDs)
+			So(err, ShouldBeNil)
+			So(bldrs["project/bucket 1"]["builder 1"], ShouldResembleProto, &pb.BuilderConfig{
+				Name:         "builder 1",
+				SwarmingHost: "host",
+			})
+		})
+
+		Convey("many", func() {
+			bldrIDs := []*pb.BuilderID{
+				{
+					Project: "project",
+					Bucket:  "bucket 1",
+					Builder: "builder 1",
+				},
+				{
+					Project: "project",
+					Bucket:  "bucket 1",
+					Builder: "builder 2",
+				},
+				{
+					Project: "project",
+					Bucket:  "bucket 2",
+					Builder: "builder 1",
+				},
+			}
+			bldrs, _, err := FetchBuilderConfigs(ctx, bldrIDs)
+			So(err, ShouldBeNil)
+			So(bldrs["project/bucket 1"]["builder 1"], ShouldResembleProto, &pb.BuilderConfig{
+				Name:         "builder 1",
+				SwarmingHost: "host",
+			})
+			So(bldrs["project/bucket 1"]["builder 2"], ShouldResembleProto, &pb.BuilderConfig{
+				Name:         "builder 2",
+				SwarmingHost: "host",
+			})
+			So(bldrs["project/bucket 2"]["builder 1"], ShouldBeNil)
 		})
 	})
 }
