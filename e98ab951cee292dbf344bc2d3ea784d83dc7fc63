@@ -16,6 +16,40 @@
       "message": "This CL creates the LUCI Bisection protobuf definitions in a new package, `luci.bisection.v1`, which will soon replace the package `gofindit`.\n\nThe `gofindit` servers are still supported, as this is what is currently used by existing integrations (i.e. SoM and rerun bots). However, in this CL the LUCI Bisection UI has been updated to use the new `luci.bisection.v1.Analyses` service.\n\nDemo at https://aredulla-dot-luci-bisection-dev.appspot.com/",
       "revId": "e98ab951cee292dbf344bc2d3ea784d83dc7fc63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae7e4d94_a4beb1b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-09T05:48:34Z",
+      "side": 1,
+      "message": "LGTM. I just want to ask about the general plan after this CL. Are we going to update SoM and the recipe to point to the new endpoint and remove the old one after that?",
+      "revId": "e98ab951cee292dbf344bc2d3ea784d83dc7fc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a808c98_15983e45",
+        "filename": "bisection/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-09T05:48:34Z",
+      "side": 1,
+      "message": "Perhaps we should put in TODO to remove this?",
+      "revId": "e98ab951cee292dbf344bc2d3ea784d83dc7fc63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
