@@ -12,12 +12,44 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { useAuthState, useGetAccessToken } from '../../components/auth_state_provider';
+import { QueryTestMetadataRequest, ResultDb} from "../../services/resultdb";
+import { useQuery } from '@tanstack/react-query';
+import { PrpcClientExt } from '../../libs/prpc_client_ext';
+import Link from '@mui/material/Link';
+import { getCodeSourceUrl } from '../../libs/url_utils';
+
 export interface TestIdLabelProps {
   readonly realm: string;
   readonly testId: string;
 }
 
+const mainGitRef = "refs/heads/main"
+
+// TODO: query with pagination.
+function useTestMetadata(req: QueryTestMetadataRequest) {
+  const { identity } = useAuthState();
+  const getAccessToken = useGetAccessToken()
+  return useQuery({
+    queryKey : [identity, ResultDb.SERVICE,"QueryTestMetadata", req ],
+    queryFn: async () => {
+      const resultDBService = new ResultDb( new PrpcClientExt({ host: CONFIGS.RESULT_DB.HOST }, getAccessToken))
+      const res = await resultDBService.queryTestMetadata(req, { acceptCache: false, skipUpdate: true });
+      if (!res.testMetadata) {
+        return {}
+      }
+      // Select the main branch. Fallback to the first element if main branch not found.
+      const selected = res.testMetadata.find(m => m.sourceRef.gitiles?.ref === mainGitRef) || res.testMetadata[0]
+    return {
+      metadata: selected.testMetadata ,
+      sourceURL: getCodeSourceUrl(selected.testMetadata.location,selected.sourceRef.gitiles?.ref)
+    }
+    }
+  })
+}
+
 export function TestIdLabel({ realm, testId }: TestIdLabelProps) {
+  const { data, isSuccess, isLoading } =  useTestMetadata({project: realm, predicate: {testIds: [testId]}})
   return (
     <table
       css={{
@@ -45,6 +77,19 @@ export function TestIdLabel({ realm, testId }: TestIdLabelProps) {
           <td css={{ color: 'var(--light-text-color)' }}>Test</td>
           <td>{testId}</td>
         </tr>
+        {(!isLoading && isSuccess)  &&(
+          <>{data.metadata?.name && (
+            <tr>
+              <td css={{ color: 'var(--light-text-color)'}}>name</td>
+              <td>{data.metadata.name}</td>
+            </tr>)}
+            {data.sourceURL && (
+            <tr>
+              <td css={{ color: 'var(--light-text-color)' }}>Source</td>
+              <td><Link href={data.sourceURL} target="_blank">source</Link></td>
+            </tr>)}
+          </>
+        )}
       </tbody>
     </table>
   );
