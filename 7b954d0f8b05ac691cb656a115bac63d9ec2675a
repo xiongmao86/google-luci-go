@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079d2aa1_25116a49",
+        "filename": "server/server.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1961,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-10T18:09:25Z",
+      "side": 1,
+      "message": "is it ever not a bug? I wonder if just a log is too nice... can we make this an error and replace the code with `Internal(\"BUG: Handler returned error with status OK. crbug.com/12345678.\")`?",
+      "range": {
+        "startLine": 1961,
+        "startChar": 27,
+        "endLine": 1961,
+        "endChar": 36
+      },
+      "revId": "7b954d0f8b05ac691cb656a115bac63d9ec2675a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
