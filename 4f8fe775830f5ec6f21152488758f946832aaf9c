@@ -22,6 +22,30 @@
       },
       "revId": "4f8fe775830f5ec6f21152488758f946832aaf9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4930fe32_c820c571",
+        "filename": "resultdb/cli/cmd_rpc.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-10T00:30:35Z",
+      "side": 1,
+      "message": "I don\u0027t think so, see other validation:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/cli/baserun.go?q\u003dvalidateCurrentInvocation\u0026type\u003dcs",
+      "parentUuid": "7441f448_01cf731c",
+      "range": {
+        "startLine": 105,
+        "startChar": 19,
+        "endLine": 105,
+        "endChar": 36
+      },
+      "revId": "4f8fe775830f5ec6f21152488758f946832aaf9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
