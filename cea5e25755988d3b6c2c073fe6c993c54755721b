@@ -16,6 +16,114 @@
       "message": "OK PTAL, this should be pretty good now I think",
       "revId": "cea5e25755988d3b6c2c073fe6c993c54755721b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75f7d684_f8c23f90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-10T01:27:37Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "cea5e25755988d3b6c2c073fe6c993c54755721b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b925f012_2edd498c",
+        "filename": "buildbucket/appengine/internal/buildtoken/buildtoken.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-10T01:27:37Z",
+      "side": 1,
+      "message": "made ParseTokenBody:\n\n  * accept multiple purposes for cases like StartBuild where it can accept a multi-flavored token\n  * always log the detailed error and return an opaque error (I feel like this is less leaky of the verification routine, though with encryption this is probably a toss up)",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "cea5e25755988d3b6c2c073fe6c993c54755721b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "288b9eae_be405d21",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-10T01:27:37Z",
+      "side": 1,
+      "message": "factored out the \u0027get token from headers\u0027 bit - this also removes the old BuildTokenHeader. A search in cloud logging in cr-buildbucket shows no usage (but I also didn\u0027t extensively vet this).\n\nedit: apparently the kitchen source still uses this symbol 😞. I\u0027ll revert this change.",
+      "revId": "cea5e25755988d3b6c2c073fe6c993c54755721b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7b1dd62_b702ee07",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-10T01:27:37Z",
+      "side": 1,
+      "message": "validateToken now ONLY validates the token; it does not fetch build under any circumstance. I updated callsites appropriately.\n\nI also made it error out with `bID \u003d\u003d 0`; callers have to explicitly use ParseToTokenBody for this (see ScheduleBuild). Some RPCs feed the unverified req.BuildID (or similar) directly into validateToken. This change makes it so that even if the payload claims 0, it will error out here, rather than having validateToken return OK and relying on the rest of the code to error out on BuildID \u003d\u003d 0.",
+      "revId": "cea5e25755988d3b6c2c073fe6c993c54755721b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df85f34c_4753d97b",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-10T01:27:37Z",
+      "side": 1,
+      "message": "added note here b/c we shouldn\u0027t generally use this functionality for the reasons I commented above.",
+      "revId": "cea5e25755988d3b6c2c073fe6c993c54755721b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fbcd9a_f9d17549",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-10T01:27:37Z",
+      "side": 1,
+      "message": "Now we explicitly allow both token purposes, and switch between functionality accordingly. Previously the construction was a bit wishy-washy.",
+      "revId": "cea5e25755988d3b6c2c073fe6c993c54755721b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

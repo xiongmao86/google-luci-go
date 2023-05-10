@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218e08cb_2b1ae5e7",
+        "filename": "buildbucket/appengine/internal/perm/perm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-10T01:27:37Z",
+      "side": 0,
+      "message": "this is now entirely gone (yay) - after rollout this group should be deleted.",
+      "revId": "e72d897f0108f34a08c7ab96cad01fdbf4b3aabd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0d7112_afaaafe1",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-10T01:27:37Z",
+      "side": 0,
+      "message": "done at callsite of this function.",
+      "revId": "e72d897f0108f34a08c7ab96cad01fdbf4b3aabd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
