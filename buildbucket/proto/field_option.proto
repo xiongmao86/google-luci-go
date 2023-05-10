@@ -32,4 +32,5 @@ message RegisterBuildTaskFieldOption {
 extend google.protobuf.FieldOptions {
   CreateBuildFieldOption create_build_field_option = 54321;
   RegisterBuildTaskFieldOption register_build_task_field_option = 54322;
+  string writeable = 54323;
 }
