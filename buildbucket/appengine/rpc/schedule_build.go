@@ -379,107 +379,6 @@ func scheduleRequestFromTemplate(ctx context.Context, req *pb.ScheduleBuildReque
 	return ret, nil
 }
 
-// fetchBuilderConfigs returns the Builder configs referenced by the given
-// requests in a map of Bucket ID -> Builder name -> *pb.BuilderConfig and also
-// a set of dynamic buckets.
-//
-// A single returned error means a global error which applies to every request.
-// Otherwise, it would be a MultiError where len(MultiError) equals to len(builderIDs).
-func fetchBuilderConfigs(ctx context.Context, builderIDs []*pb.BuilderID) (map[string]map[string]*pb.BuilderConfig, stringset.Set, error) {
-	merr := make(errors.MultiError, len(builderIDs))
-	var bcks []*model.Bucket
-
-	// bckCfgs and bldrCfgs use a double-pointer because GetIgnoreMissing will
-	// indirectly overwrite the pointer in the model struct when loading from the
-	// datastore (so, populating Proto and Config fields and using those values
-	// won't help).
-	bckCfgs := map[string]**pb.Bucket{} // Bucket ID -> **pb.Bucket
-	var bldrs []*model.Builder
-	bldrCfgs := map[string]map[string]**pb.BuilderConfig{} // Bucket ID -> Builder name -> **pb.BuilderConfig
-	idxMap := map[string]map[string][]int{}                // Bucket ID -> Builder name -> a list of index
-	for i, bldr := range builderIDs {
-		bucket := protoutil.FormatBucketID(bldr.Project, bldr.Bucket)
-		if _, ok := bldrCfgs[bucket]; !ok {
-			bldrCfgs[bucket] = make(map[string]**pb.BuilderConfig)
-			idxMap[bucket] = map[string][]int{}
-		}
-		if _, ok := bldrCfgs[bucket][bldr.Builder]; ok {
-			idxMap[bucket][bldr.Builder] = append(idxMap[bucket][bldr.Builder], i)
-			continue
-		}
-		if _, ok := bckCfgs[bucket]; !ok {
-			b := &model.Bucket{
-				Parent: model.ProjectKey(ctx, bldr.Project),
-				ID:     bldr.Bucket,
-			}
-			bckCfgs[bucket] = &b.Proto
-			bcks = append(bcks, b)
-		}
-		b := &model.Builder{
-			Parent: model.BucketKey(ctx, bldr.Project, bldr.Bucket),
-			ID:     bldr.Builder,
-		}
-		bldrCfgs[bucket][bldr.Builder] = &b.Config
-		bldrs = append(bldrs, b)
-		idxMap[bucket][bldr.Builder] = append(idxMap[bucket][bldr.Builder], i)
-	}
-
-	// Note; this will fill in bckCfgs and bldrCfgs.
-	if err := model.GetIgnoreMissing(ctx, bcks, bldrs); err != nil {
-		return nil, nil, errors.Annotate(err, "failed to fetch entities").Err()
-	}
-
-	dynamicBuckets := stringset.New(0)
-	// Check buckets to see if they support dynamically scheduling builds for builders which are not pre-defined.
-	for _, b := range bcks {
-		if b.Proto.GetName() == "" {
-			bucket := protoutil.FormatBucketID(b.Parent.StringID(), b.ID)
-			for _, bldrIdx := range idxMap[bucket] {
-				for idx := range bldrIdx {
-					merr[idx] = appstatus.Errorf(codes.NotFound, "bucket not found: %q", b.ID)
-				}
-			}
-		}
-	}
-	for _, b := range bldrs {
-		// Since b.Config isn't a pointer type it will always be non-nil. However, since name is validated
-		// as required, it can be used as a proxy for determining whether the builder config was found or
-		// not. If it's unspecified, the builder wasn't found. Builds for builders which aren't pre-configured
-		// can only be scheduled in buckets which support dynamic builders.
-		if b.Config.GetName() == "" {
-			bucket := protoutil.FormatBucketID(b.Parent.Parent().StringID(), b.Parent.StringID())
-			// TODO(crbug/1042991): Check if bucket is explicitly configured for dynamic builders.
-			// Currently buckets do not require pre-defined builders iff they have no Swarming config.
-			if (*bckCfgs[bucket]).GetSwarming() == nil {
-				delete(bldrCfgs[bucket], b.ID)
-				if (*bckCfgs[bucket]).GetDynamicBuilderTemplate() != nil {
-					dynamicBuckets.Add(bucket)
-				}
-				continue
-			}
-			for _, idx := range idxMap[bucket][b.ID] {
-				merr[idx] = appstatus.Errorf(codes.NotFound, "builder not found: %q", b.ID)
-			}
-		}
-	}
-
-	// deref all the pointers.
-	ret := make(map[string]map[string]*pb.BuilderConfig, len(bldrCfgs))
-	for bucket, builders := range bldrCfgs {
-		m := make(map[string]*pb.BuilderConfig, len(builders))
-		for builderName, builder := range builders {
-			m[builderName] = *builder
-		}
-		ret[bucket] = m
-	}
-
-	// doesn't contain any errors.
-	if merr.First() == nil {
-		return ret, dynamicBuckets, nil
-	}
-	return ret, dynamicBuckets, merr.AsError()
-}
-
 // builderMatches returns whether or not the given builder matches the given
 // predicate. A match occurs if any regex matches and none of the exclusions
 // rule the builder out. If there are no regexes, a match always occurs unless
@@ -1369,7 +1268,7 @@ func scheduleBuilds(ctx context.Context, globalCfg *pb.SettingsCfg, reqs ...*pb.
 	for _, req := range reqs {
 		bldrIDs = append(bldrIDs, req.Builder)
 	}
-	cfgs, dynamicBuckets, err := fetchBuilderConfigs(ctx, bldrIDs)
+	cfgs, dynamicBuckets, err := FetchBuilderConfigs(ctx, bldrIDs)
 	if me, ok := err.(errors.MultiError); ok {
 		merr = mergeErrs(merr, me, "error fetching builders", func(i int) int { return i })
 	} else if err != nil {
