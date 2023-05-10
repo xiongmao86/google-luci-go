@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c1b188_5cd8e3f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-10T18:28:55Z",
+      "side": 1,
+      "message": "I realized that such errors will be mis-reported by the monitoring interceptor as OK, since it runs before \"rootInterceptor()\". Should we bother? The solution would be to write a dedicated interceptor that \"fixes\" errors and insert it somewhere at the tail of the interceptor chain (close to the actual handlers).",
+      "revId": "5dfe05b37c3bf2e5129e12f2876ce6acdc78f636",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
