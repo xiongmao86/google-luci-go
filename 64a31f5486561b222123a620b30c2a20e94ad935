@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e662547_f7ab1dfb",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-10T19:57:42Z",
+      "side": 1,
+      "message": "nit: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b96afc83_090697f4",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-10T19:57:42Z",
+      "side": 1,
+      "message": "do we need these processors?",
+      "range": {
+        "startLine": 69,
+        "startChar": 37,
+        "endLine": 69,
+        "endChar": 135
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8fd07a6_36965559",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-10T19:57:42Z",
+      "side": 1,
+      "message": "Looking at other rpc implementations,  perm check is outside of request validation. And it makes sense to me, since request validation should only \ncheck the correctness of the request.",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 29
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c0664a7_116602c0",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-10T19:57:42Z",
+      "side": 1,
+      "message": "should we annotate the error with which builder has this invalid health score?",
+      "range": {
+        "startLine": 83,
+        "startChar": 26,
+        "endLine": 83,
+        "endChar": 87
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64afbb09_c54223f7",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-10T19:57:42Z",
+      "side": 1,
+      "message": "naming nit: I think updateEntity is too vague, change it to setBuilderHealth/updateBuilderHealth or something?",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59d6f34_43bc4496",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-10T19:57:42Z",
+      "side": 1,
+      "message": "Besides health_score, will bldr.Health contain other fields?\n\nIf yes, do we need to validate them? If no, should we only update the health_score here?",
+      "range": {
+        "startLine": 106,
+        "startChar": 34,
+        "endLine": 106,
+        "endChar": 40
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4560b7e2_0b2db7a0",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-10T19:57:42Z",
+      "side": 1,
+      "message": "just \"return datastore.Put(ctx, builder)\"?",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 35
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc8a950a_cf2c989f",
+        "filename": "buildbucket/proto/builder_service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-10T19:57:42Z",
+      "side": 1,
+      "message": "nit: remove trailing spaces?",
+      "range": {
+        "startLine": 76,
+        "startChar": 64,
+        "endLine": 76,
+        "endChar": 65
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36e62fad_56c34610",
+        "filename": "buildbucket/proto/builder_service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-10T19:57:42Z",
+      "side": 1,
+      "message": "nit: Builder?",
+      "range": {
+        "startLine": 78,
+        "startChar": 24,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bcc8de_250197dc",
+        "filename": "buildbucket/proto/field_option.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-10T19:57:42Z",
+      "side": 1,
+      "message": "Could you add a comment to describe the intended behavior of this field option?\n\nIt looks like required to me, is that right?",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
