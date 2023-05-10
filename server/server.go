@@ -193,6 +193,7 @@ import (
 	"google.golang.org/api/option"
 	codepb "google.golang.org/genproto/googleapis/rpc/code"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
 	"contrib.go.opencensus.io/exporter/stackdriver"
@@ -1956,6 +1957,8 @@ func (s *Server) rootInterceptor() grpcutil.UnifiedServerInterceptor {
 				logging.Warningf(ctx, "%s", err)
 			case statusCode >= 500:
 				logging.Errorf(ctx, "%s", err)
+			case code == codes.OK && err != nil:
+				logging.Warningf(ctx, "Potential bug in request handler: a non-nil error with OK status code: %s", err)
 			}
 
 			// Report canonical GRPC code as a log entry field for filtering by it.
