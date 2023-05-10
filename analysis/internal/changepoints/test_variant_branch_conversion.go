@@ -23,11 +23,12 @@ import (
 	rdbpb "go.chromium.org/luci/resultdb/proto/v1"
 
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
+	"go.chromium.org/luci/analysis/internal/changepoints/sources"
 	"go.chromium.org/luci/analysis/internal/ingestion/resultdb"
 	"go.chromium.org/luci/analysis/internal/tasks/taskspb"
 )
 
-func toPositionVerdict(tv *rdbpb.TestVariant, payload *taskspb.IngestTestResults, duplicateMap map[string]bool, sources *rdbpb.Sources) (inputbuffer.PositionVerdict, error) {
+func toPositionVerdict(tv *rdbpb.TestVariant, payload *taskspb.IngestTestResults, duplicateMap map[string]bool, src *rdbpb.Sources) (inputbuffer.PositionVerdict, error) {
 	// It may be enough to check the condition status == expected, given that
 	// an expected verdict should have only one expected run.
 	// However, we also check the length of the result just to be certain.
@@ -39,7 +40,7 @@ func toPositionVerdict(tv *rdbpb.TestVariant, payload *taskspb.IngestTestResults
 	}
 
 	verdict := inputbuffer.PositionVerdict{
-		CommitPosition:   sourcesCommitPosition(sources),
+		CommitPosition:   sources.CommitPosition(src),
 		IsSimpleExpected: isSimpleExpected,
 		Hour:             hour,
 	}
