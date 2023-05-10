@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ee06377_ea06a940",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-10T02:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b589fa3f_ea2525f4",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 131
+      },
+      "revId": "9e323d0a2c75b9eb6a5f19ed91693ee50d7fca44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc98ab02_ef1ec674",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-09T04:58:05Z",
       "side": 1,
       "message": "nit: I think it\u0027s better to move this check to the caller side. It\u0027s a bit weird to see it here.",
+      "range": {
+        "startLine": 98,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 5
+      },
+      "revId": "9e323d0a2c75b9eb6a5f19ed91693ee50d7fca44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ab8082a_e46fc889",
+        "filename": "milo/ui/src/libs/url_utils.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-10T02:04:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc98ab02_ef1ec674",
       "range": {
         "startLine": 98,
         "startChar": 4,
@@ -83,6 +131,30 @@
       "writtenOn": "2023-05-09T04:58:05Z",
       "side": 1,
       "message": "I\u0027m not sure if we want to add 2 extra rows.\nCould we combine this with the test ID row?\nSomething like `Test: {testId} (\u003cLink href\u003d{linkToSourceCode}\u003esource\u003c/Link\u003e)`\n\nShowing both test ID and test name seems redundant.\nWe can keep the test name row and only display the test ID on hover (and/or provide a copy button for it).\n\nBut I\u0027m happy to leave the design changes to another CL.",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 92,
+        "endChar": 10
+      },
+      "revId": "9e323d0a2c75b9eb6a5f19ed91693ee50d7fca44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc2c399f_c8436c02",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-10T02:04:13Z",
+      "side": 1,
+      "message": "Combine the test name and source link sounds good to me. I can do it in this CL. \nBut displaying the test ID on hover or provide a copy button might be confusing to users. As they expect to copy the name, but the id is copied. Also, since there is already a link attach to the name, display the test id when hover over might be too much for a single piece of text. \n\nI suggest to keep the test id part unchanged, combine the test name and source link to one line.\nWhat do you think ?",
+      "parentUuid": "53c62455_376021d8",
       "range": {
         "startLine": 80,
         "startChar": 8,
