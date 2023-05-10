@@ -193,6 +193,7 @@ import (
 	"google.golang.org/api/option"
 	codepb "google.golang.org/genproto/googleapis/rpc/code"
 	"google.golang.org/grpc"
+	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
 	"contrib.go.opencensus.io/exporter/stackdriver"
@@ -1948,6 +1949,17 @@ func (s *Server) rootInterceptor() grpcutil.UnifiedServerInterceptor {
 		// Report the status code to logging when done.
 		defer func() {
 			code := status.Code(err)
+
+			// It is technically possible for a non-nil error to have OK status code
+			// if it implements GRPCStatus() that returns nil or OK. This confuses the
+			// client (which expect to see a response body), resulting in mysterious
+			// io.EOF error. There are no known cases when this behavior is desired.
+			// Convert such malformed errors into INTERNAL ones.
+			if err != nil && code == codes.OK {
+				err = status.Errorf(codes.Internal, "BUG: the handler returned a non-nil error with OK status: %s", err)
+				code = codes.Internal
+			}
+
 			statusCode := grpcutil.CodeStatus(code)
 
 			// Log errors (for parity with pRPC server behavior).
