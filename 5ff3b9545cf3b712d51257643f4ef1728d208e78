@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cae95ef_1459d784",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label_test.tsx",
+        "patchSetId": 13
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-10T03:56:26Z",
+      "side": 1,
+      "message": "nit: remove extra space",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 4
+      },
+      "revId": "5ff3b9545cf3b712d51257643f4ef1728d208e78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
