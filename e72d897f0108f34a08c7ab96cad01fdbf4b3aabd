@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad5dc6d_45a0849a",
+        "filename": "buildbucket/appengine/internal/perm/perm.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-10T22:30:10Z",
+      "side": 0,
+      "message": "👍",
+      "parentUuid": "218e08cb_2b1ae5e7",
+      "revId": "e72d897f0108f34a08c7ab96cad01fdbf4b3aabd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d0d7112_afaaafe1",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-10T01:27:37Z",
       "side": 0,
       "message": "done at callsite of this function.",
+      "revId": "e72d897f0108f34a08c7ab96cad01fdbf4b3aabd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "515ea091_056d692f",
+        "filename": "buildbucket/appengine/rpc/start_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-10T22:30:10Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "8d0d7112_afaaafe1",
       "revId": "e72d897f0108f34a08c7ab96cad01fdbf4b3aabd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
