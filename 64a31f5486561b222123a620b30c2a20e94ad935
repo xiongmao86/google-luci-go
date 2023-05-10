@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e13f6ec_75f44431",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-10T20:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e662547_f7ab1dfb",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b96afc83_090697f4",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-10T19:57:42Z",
       "side": 1,
       "message": "do we need these processors?",
+      "range": {
+        "startLine": 69,
+        "startChar": 37,
+        "endLine": 69,
+        "endChar": 135
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9032a8c1_7fb98041",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-10T20:45:57Z",
+      "side": 1,
+      "message": "Maybe just the `\u0026protowalk.RequiredProcessor{}` processor. BuilderID in the `SetBuilderHealthRequest` itself uses a `(google.api.field_behavior) \u003d REQUIRED`, so that processors check that field.\n\nI removed `DeprecatedProcessor` and  `OutputOnlyProcessor`",
+      "parentUuid": "b96afc83_090697f4",
       "range": {
         "startLine": 69,
         "startChar": 37,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e393ed24_6ec4720c",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-10T20:45:57Z",
+      "side": 1,
+      "message": "Got it. Was doing this to optimize how many times we  loop through `req.Health`. Now that I think of it, I do think that this appropriate during request validation. If the user doesn\u0027t have permission to update that builder, but sends a request to do so, that could be considered a bad request. \n\nBut if it makes more sense to separate permission errors from \"invalid request\" errors, I can move it out to happen before.\n\nThoughts?",
+      "parentUuid": "b8fd07a6_36965559",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 29
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3c0664a7_116602c0",
         "filename": "buildbucket/appengine/rpc/set_builder_health.go",
         "patchSetId": 5
@@ -83,6 +155,30 @@
       "writtenOn": "2023-05-10T19:57:42Z",
       "side": 1,
       "message": "should we annotate the error with which builder has this invalid health score?",
+      "range": {
+        "startLine": 83,
+        "startChar": 26,
+        "endLine": 83,
+        "endChar": 87
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b1d301_34f3da7e",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-10T20:45:57Z",
+      "side": 1,
+      "message": "yes! good point, fixed!",
+      "parentUuid": "3c0664a7_116602c0",
       "range": {
         "startLine": 83,
         "startChar": 26,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6444860b_4ef035b2",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-10T20:45:57Z",
+      "side": 1,
+      "message": "Changed it to `updateBuilderEntityWithHealth`",
+      "parentUuid": "64afbb09_c54223f7",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b59d6f34_43bc4496",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-05-10T19:57:42Z",
       "side": 1,
       "message": "Besides health_score, will bldr.Health contain other fields?\n\nIf yes, do we need to validate them? If no, should we only update the health_score here?",
+      "range": {
+        "startLine": 106,
+        "startChar": 34,
+        "endLine": 106,
+        "endChar": 40
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f4f825_a0fcabd7",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-10T20:45:57Z",
+      "side": 1,
+      "message": "yes. more CLs to come (one already chained to this one). Trying to separate out for easier reviews.",
+      "parentUuid": "b59d6f34_43bc4496",
       "range": {
         "startLine": 106,
         "startChar": 34,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "909ee9ae_5d52b8b6",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-10T20:45:57Z",
+      "side": 1,
+      "message": "oh yes! I had this from when I was deciding to do a multi put or not. Will change.",
+      "parentUuid": "4560b7e2_0b2db7a0",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 35
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc8a950a_cf2c989f",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-05-10T19:57:42Z",
       "side": 1,
       "message": "nit: remove trailing spaces?",
+      "range": {
+        "startLine": 76,
+        "startChar": 64,
+        "endLine": 76,
+        "endChar": 65
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e85159b0_f1ecc0bf",
+        "filename": "buildbucket/proto/builder_service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-10T20:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc8a950a_cf2c989f",
       "range": {
         "startLine": 76,
         "startChar": 64,
@@ -208,6 +400,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5758805_0eee2d7d",
+        "filename": "buildbucket/proto/builder_service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-10T20:45:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36e62fad_56c34610",
+      "range": {
+        "startLine": 78,
+        "startChar": 24,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4bcc8de_250197dc",
@@ -221,6 +437,30 @@
       "writtenOn": "2023-05-10T19:57:42Z",
       "side": 1,
       "message": "Could you add a comment to describe the intended behavior of this field option?\n\nIt looks like required to me, is that right?",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96dfd20e_ed5eb184",
+        "filename": "buildbucket/proto/field_option.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-10T20:45:57Z",
+      "side": 1,
+      "message": "done. I changed it to be called `required_by_rpc`. much more clear.",
+      "parentUuid": "b4bcc8de_250197dc",
       "range": {
         "startLine": 35,
         "startChar": 9,
