@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa242a62_a4051bec",
+        "filename": "auth_service/internal/realmsinternals/config.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-05-11T18:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ca74259_02181f55",
+      "revId": "a40cfe341627841c37085b194ca75d3d70cd9dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "897dc098_f7ef92cc",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-05-11T04:07:09Z",
       "side": 1,
       "message": "name a bit misleading, sounds like this sorts slices but it really compares them lexicographically? maybe call it `sliceCompare`?",
+      "revId": "a40cfe341627841c37085b194ca75d3d70cd9dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c972c87_e352bc31",
+        "filename": "auth_service/internal/realmsinternals/config.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1473902
+      },
+      "writtenOn": "2023-05-11T18:18:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "897dc098_f7ef92cc",
       "revId": "a40cfe341627841c37085b194ca75d3d70cd9dca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
