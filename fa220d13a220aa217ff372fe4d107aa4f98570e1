@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c1bbf2_949f7f8d",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-11T15:45:09Z",
+      "side": 1,
+      "message": "looked into the difference of `ProcessIfUnset` vs `ProcessAlways`. Makes sense. \n\nI modified the `Process` function to be cleaner too.",
+      "parentUuid": "32857d12_1feeea46",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "fa220d13a220aa217ff372fe4d107aa4f98570e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07084bac_e10707d9",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "768e73b6_110f11b1",
+        "filename": "buildbucket/proto/field_option.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-11T15:45:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "07084bac_e10707d9",
+      "range": {
+        "startLine": 35,
+        "startChar": 84,
+        "endLine": 35,
+        "endChar": 85
+      },
+      "revId": "fa220d13a220aa217ff372fe4d107aa4f98570e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75a59e38_eb499909",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-10T22:00:12Z",
       "side": 1,
       "message": "should this be repeated? So it can support multiple RPCs.",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 8
+      },
+      "revId": "fa220d13a220aa217ff372fe4d107aa4f98570e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34594c83_749056d2",
+        "filename": "buildbucket/proto/field_option.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-11T15:45:09Z",
+      "side": 1,
+      "message": "good catch. yes!",
+      "parentUuid": "75a59e38_eb499909",
       "range": {
         "startLine": 37,
         "startChar": 2,

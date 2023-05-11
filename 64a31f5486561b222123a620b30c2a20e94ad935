@@ -166,6 +166,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c92e985_03dedccb",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-11T15:45:09Z",
+      "side": 1,
+      "message": "SGTM. Done.",
+      "parentUuid": "063c7372_c85ea15e",
+      "range": {
+        "startLine": 79,
+        "startChar": 12,
+        "endLine": 79,
+        "endChar": 29
+      },
+      "revId": "64a31f5486561b222123a620b30c2a20e94ad935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0664a7_116602c0",
