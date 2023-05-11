@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02e525c4_0d98a359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-11T16:05:46Z",
+      "side": 1,
+      "message": "I noticed that we are blind to what subproc errors arise in bbagent unless the return code is 0 (https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/cmd/bbagent/main.go;l\u003d815)\n\nI want to log the errors as we walk through them if there is a subproc error.",
+      "revId": "e94b2e23fa6e8a549fe720c81d7ed933fdd4fcf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
