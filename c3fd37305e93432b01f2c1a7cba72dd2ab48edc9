@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30f7675b_655d744f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-11T06:04:32Z",
+      "side": 1,
+      "message": "This one may actually need to wait until nothing uses these envvars. I\u0027m not sure if this could affect ChromeOS builders.",
+      "revId": "c3fd37305e93432b01f2c1a7cba72dd2ab48edc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
