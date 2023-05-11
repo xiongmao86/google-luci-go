@@ -16,6 +16,24 @@
       "message": "Is there a particular reason this is a separate docker image and a separate binary? Why can\u0027t it all be served from a single binary (and single docker image)?",
       "revId": "f69a0521a2fa4240b9df3c49a0dc1c50b0dc4db0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "878bca51_afdfb62e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-11T22:40:27Z",
+      "side": 1,
+      "message": "I think that\u0027s what we discussed in chat [1]? There are some logics (Cloud Tasks handler, web app(i.e maybe rpcexplorer)) which have to be served under HTTP routes. The luci server framework doesn\u0027t support to expose grpc and http on the same port. So we want to utilize the Cloud Run multicontainer feature. \n\n[1] https://chat.google.com/room/AAAAglaZbXU/ch0P0cbA2yM",
+      "parentUuid": "7da0a955_b53a1bab",
+      "revId": "f69a0521a2fa4240b9df3c49a0dc1c50b0dc4db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
