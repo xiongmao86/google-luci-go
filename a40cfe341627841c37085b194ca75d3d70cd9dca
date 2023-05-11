@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4ad8b9_19f8065d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-05-11T04:07:09Z",
+      "side": 1,
+      "message": "Well done on making it through this. I found it difficult to review this thoroughly, but fortunately we have an existing implementation so we can have some confidence in its correctness by running this on the prod data and verifying the output is the same.",
+      "revId": "a40cfe341627841c37085b194ca75d3d70cd9dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ca74259_02181f55",
+        "filename": "auth_service/internal/realmsinternals/config.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-05-11T04:07:09Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "a40cfe341627841c37085b194ca75d3d70cd9dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "897dc098_f7ef92cc",
+        "filename": "auth_service/internal/realmsinternals/config.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-05-11T04:07:09Z",
+      "side": 1,
+      "message": "name a bit misleading, sounds like this sorts slices but it really compares them lexicographically? maybe call it `sliceCompare`?",
+      "revId": "a40cfe341627841c37085b194ca75d3d70cd9dca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
