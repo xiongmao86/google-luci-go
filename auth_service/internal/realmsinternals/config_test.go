@@ -20,6 +20,7 @@ import (
 	"testing"
 	"time"
 
+	"go.chromium.org/luci/auth_service/impl/info"
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/config/cfgclient"
@@ -27,14 +28,21 @@ import (
 	"go.chromium.org/luci/gae/filter/txndefer"
 	gaemem "go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
+	"go.chromium.org/luci/server/auth"
+	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/auth/service/protocol"
+	"go.chromium.org/luci/server/tq"
+	"google.golang.org/protobuf/proto"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/clock/testclock"
 	realmsconf "go.chromium.org/luci/common/proto/realms"
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
 var (
+	testCreatedTS  = time.Date(2020, time.April, 20, 0, 0, 0, 0, time.UTC)
 	testModifiedTS = time.Date(2021, time.August, 16, 12, 20, 0, 0, time.UTC)
 )
 
@@ -55,8 +63,6 @@ func TestGetConfigs(t *testing.T) {
 	Convey("projects with config", t, func() {
 		ctx := gaemem.Use(context.Background())
 		ctx = cfgclient.Use(ctx, &fakeCfgClient{})
-		datastore.GetTestable(ctx).AutoIndex(true)
-		datastore.GetTestable(ctx).Consistent(true)
 		ctx = txndefer.FilterRDS(ctx)
 		datastore.Put(ctx, &model.AuthProjectRealms{
 			AuthVersionedEntityMixin: testAuthVersionedEntityMixin(),
@@ -77,37 +83,36 @@ func TestGetConfigs(t *testing.T) {
 			ModifiedTS:   testModifiedTS,
 		})
 
-		latestExpected := []*RealmsCfgRev{
+		latestExpected := []*model.RealmsCfgRev{
 			{
-				projectID:    "@internal",
-				configRev:    testRevision,
-				configDigest: testContentHash,
-				configBody:   []byte{},
-				permsRev:     "",
+				ProjectID:    "@internal",
+				ConfigRev:    testRevision,
+				ConfigDigest: testContentHash,
+				ConfigBody:   []byte{},
+				PermsRev:     "",
 			},
 			{
-				projectID:    "test-project-a",
-				configRev:    testRevision,
-				configDigest: testContentHash,
-				configBody:   []byte{},
-				permsRev:     "",
+				ProjectID:    "test-project-a",
+				ConfigRev:    testRevision,
+				ConfigDigest: testContentHash,
+				ConfigBody:   []byte{},
+				PermsRev:     "",
 			},
-
 			{
-				projectID:    "test-project-d",
-				configRev:    testRevision,
-				configDigest: testContentHash,
-				configBody:   []byte{},
-				permsRev:     "",
+				ProjectID:    "test-project-d",
+				ConfigRev:    testRevision,
+				ConfigDigest: testContentHash,
+				ConfigBody:   []byte{},
+				PermsRev:     "",
 			},
 		}
 
-		storedExpected := []*RealmsCfgRev{
+		storedExpected := []*model.RealmsCfgRev{
 			{
-				projectID:    "meta",
-				configRev:    "1234",
-				permsRev:     "123",
-				configDigest: "test-digest",
+				ProjectID:    "meta",
+				ConfigRev:    "1234",
+				PermsRev:     "123",
+				ConfigDigest: "test-digest",
 			},
 		}
 
@@ -124,8 +129,6 @@ func TestGetConfigs(t *testing.T) {
 	Convey("no projects with config", t, func() {
 		ctx := gaemem.Use(context.Background())
 		ctx = cfgclient.Use(ctx, memory.New(map[config.Set]memory.Files{}))
-		datastore.GetTestable(ctx).AutoIndex(true)
-		datastore.GetTestable(ctx).Consistent(true)
 		ctx = txndefer.FilterRDS(ctx)
 		datastore.Put(ctx, &model.AuthProjectRealms{
 			AuthVersionedEntityMixin: testAuthVersionedEntityMixin(),
@@ -955,8 +958,84 @@ func TestRealmsExpansion(t *testing.T) {
 	})
 }
 
-func sortRevsByID(revs []*RealmsCfgRev) {
+func TestUpdateRealms(t *testing.T) {
+	t.Parallel()
+
+	Convey("testing updating realms", t, func() {
+		ctx := auth.WithState(gaemem.Use(context.Background()), &authtest.FakeState{
+			Identity: "user:someone@example.com",
+		})
+		ctx = clock.Set(ctx, testclock.New(testCreatedTS))
+		ctx = info.SetImageVersion(ctx, "test-version")
+		ctx, taskScheduler := tq.TestingContext(txndefer.FilterRDS(ctx), nil)
+
+		Convey("works", func() {
+			configBody, _ := proto.Marshal(&realmsconf.RealmsCfg{
+				Realms: []*realmsconf.Realm{
+					{
+						Name: "test-realm",
+					},
+				},
+			})
+
+			revs := []*model.RealmsCfgRev{
+				{
+					ProjectID:    "test-project-d",
+					ConfigRev:    testRevision,
+					ConfigDigest: testContentHash,
+					ConfigBody:   configBody,
+					PermsRev:     "123",
+				},
+			}
+			err := UpdateRealms(ctx, testPermissionsDB(false), revs)
+			So(err, ShouldBeNil)
+			So(taskScheduler.Tasks(), ShouldHaveLength, 2)
+
+			expectedRealmsBody, _ := proto.Marshal(&protocol.Realms{
+				Realms: []*protocol.Realm{
+					{
+						Name: "test-project-d:@root",
+					},
+					{
+						Name: "test-project-d:test-realm",
+					},
+				},
+			})
+
+			fetchedPRealms, err := model.GetAuthProjectRealms(ctx, "test-project-d")
+			So(err, ShouldBeNil)
+			So(fetchedPRealms, ShouldResemble, &model.AuthProjectRealms{
+				AuthVersionedEntityMixin: model.AuthVersionedEntityMixin{
+					ModifiedTS:    testCreatedTS,
+					ModifiedBy:    "user:someone@example.com",
+					AuthDBRev:     1,
+					AuthDBPrevRev: 0,
+				},
+				Kind:      "AuthProjectRealms",
+				ID:        "test-project-d",
+				Parent:    model.RootKey(ctx),
+				Realms:    expectedRealmsBody,
+				ConfigRev: testRevision,
+				PermsRev:  "permissionsDB:123",
+			})
+
+			fetchedPRealmMeta, err := model.GetAuthProjectRealmsMeta(ctx, "test-project-d")
+			So(err, ShouldBeNil)
+			So(fetchedPRealmMeta, ShouldResemble, &model.AuthProjectRealmsMeta{
+				Kind:         "AuthProjectRealmsMeta",
+				ID:           "meta",
+				Parent:       datastore.NewKey(ctx, "AuthProjectRealms", "test-project-d", 0, model.RootKey(ctx)),
+				ConfigRev:    testRevision,
+				PermsRev:     "permissionsDB:123",
+				ConfigDigest: testContentHash,
+				ModifiedTS:   testCreatedTS,
+			})
+		})
+	})
+}
+
+func sortRevsByID(revs []*model.RealmsCfgRev) {
 	sort.Slice(revs, func(i, j int) bool {
-		return revs[i].projectID < revs[j].projectID
+		return revs[i].ProjectID < revs[j].ProjectID
 	})
 }
