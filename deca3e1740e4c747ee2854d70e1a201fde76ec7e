@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65ed1622_1fbc84ef",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-11T02:51:44Z",
+      "side": 1,
+      "message": "N.B. The way this has been implemented, I can see two risks to correctness:\n1. Export will not be retried if it fails, i.e. there is no guarantee of eventual export. (Even though the task may be retried if it fails, due to checkpointing a previous export will not be retried).\n2. There is also no synchronisation between LUCI Analysis GAE instances to ensure updates to a test variant are streamed out in order of their update in Spanner. This may lead to the row in BigQuery not being the latest row in Spanner.\n\nI am not too concerned about either of these things right now: generally things will fix themselves up when another result arrives for the test variant. But they might be noted in a comment.\n\nIf we did want to fix them:\n1. The eventual export guarantee can be resolved by adjusting the logic here to still export the rows if a checkpoint is found.\n2. We could switching from CDC back to the DML MERGE approach we planned previously, where we pick rows based on the LastUpdated timestamp we export, rather than on the time BigQuery Write API acknowledges them.",
+      "revId": "deca3e1740e4c747ee2854d70e1a201fde76ec7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "464ac4ca_21cfe7ef",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-11T02:51:44Z",
+      "side": 1,
+      "message": "This should probably be able to return an error, which should be bubbled up here.",
+      "revId": "deca3e1740e4c747ee2854d70e1a201fde76ec7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
