@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "a959a9bbd28866e85c1c7ad987073e153e4da1d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18fb2253_1241e7d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-11T17:14:14Z",
+      "side": 1,
+      "message": "have one late comment, other than that lgtm.",
+      "revId": "a959a9bbd28866e85c1c7ad987073e153e4da1d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79403fa3_478cc41c",
+        "filename": "buildbucket/proto/builder_service.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-11T17:14:14Z",
+      "side": 1,
+      "message": "Sorry for this late comment, but WDYT about changing the response to \n\n```\nmessage SetBuilderHealthMessage {\n  message Response {\n    oneof response {\n      google.protobuf.Empty result \u003d 1;\n      google.rpc.Status error \u003d 100;\n    }\n  }\n  \n  repeated Response responses \u003d 1;\n}\n```\n\nJust like how we handle Batch.\n\nThe benefit is that the responses will have 1:1 mapping to requests. So the user can easily identify which builder(s) they failed to set health score to.",
+      "range": {
+        "startLine": 25,
+        "startChar": 57,
+        "endLine": 25,
+        "endChar": 78
+      },
+      "revId": "a959a9bbd28866e85c1c7ad987073e153e4da1d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
