@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "050c26c7_1ba9bca0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-11T19:42:45Z",
+      "side": 1,
+      "message": "PTAL. I refactored to add a response for each builder (empty or error)",
+      "revId": "348371cceb9970716bdfa3e42ac0fb7f0bc01fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
