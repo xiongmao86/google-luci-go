@@ -18,6 +18,63 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "296ee3f4_b5d8bd51",
+        "filename": "auth_service/internal/permissions/permissions.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-05-11T03:00:39Z",
+      "side": 1,
+      "message": "nit: update comment (no longer sorted alphabetically, since it\u0027s a set)",
+      "revId": "432ad4fc5f2eb3b17b47c429c8b1ba1335a63cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8345f0ed_45a9362b",
+        "filename": "auth_service/internal/realmsinternals/expansion.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-05-11T03:00:39Z",
+      "side": 1,
+      "message": "this comment is a bit odd -- in both cases that return nil, the CS actually is finalized. (in the first case, it was already finalized; in the second case, there were no conditions but the CS still got finalized).",
+      "range": {
+        "startLine": 146,
+        "startChar": 56,
+        "endLine": 147,
+        "endChar": 33
+      },
+      "revId": "432ad4fc5f2eb3b17b47c429c8b1ba1335a63cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ac45fe1_891490fe",
+        "filename": "auth_service/internal/realmsinternals/expansion.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-05-11T03:00:39Z",
+      "side": 1,
+      "message": "nit: add leading space + typo \"expansion\"",
+      "revId": "432ad4fc5f2eb3b17b47c429c8b1ba1335a63cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d9b17d2b_ef940683",
@@ -37,6 +94,40 @@
         "endLine": 385,
         "endChar": 1
       },
+      "revId": "432ad4fc5f2eb3b17b47c429c8b1ba1335a63cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ebf6aa_1d0837e2",
+        "filename": "auth_service/internal/realmsinternals/expansion.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-05-11T03:00:39Z",
+      "side": 1,
+      "message": "might be worth noting that we also return the root realm, since all realms implicitly inherit from it",
+      "revId": "432ad4fc5f2eb3b17b47c429c8b1ba1335a63cb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad3da7f6_fdb99e3c",
+        "filename": "auth_service/internal/realmsinternals/expansion.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-05-11T03:00:39Z",
+      "side": 1,
+      "message": "not sure i understand this comment. what\u0027s in the slice exactly? presumably it\u0027s indexes to conditions?",
       "revId": "432ad4fc5f2eb3b17b47c429c8b1ba1335a63cb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
