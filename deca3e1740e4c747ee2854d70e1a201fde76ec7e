@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80fee057_e89c9cfc",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-11T05:37:23Z",
+      "side": 1,
+      "message": "For point 2. We agreed to switch back to the previous approach.\n\nFor point 1, I\u0027d leave a comment for now. In the case of task retried, `exportToBigQuery()` still be called, but the test variants (bqtvbs) will be empty, so nothing will be exported. If we want to fix it, we would need to read the test variant branches from Spanner and export to BigQuery. I\u0027d note that it may result in duplicate export (if the task failed because of something down the road), but I think it is not a problem as well.",
+      "parentUuid": "65ed1622_1fbc84ef",
+      "revId": "deca3e1740e4c747ee2854d70e1a201fde76ec7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "464ac4ca_21cfe7ef",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-11T02:51:44Z",
       "side": 1,
       "message": "This should probably be able to return an error, which should be bubbled up here.",
+      "revId": "deca3e1740e4c747ee2854d70e1a201fde76ec7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c59cfd10_6413e662",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-11T05:37:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "464ac4ca_21cfe7ef",
       "revId": "deca3e1740e4c747ee2854d70e1a201fde76ec7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
