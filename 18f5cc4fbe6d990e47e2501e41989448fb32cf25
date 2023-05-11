@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea6cd4f3_ffa4041f",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-11T23:22:19Z",
+      "side": 1,
+      "message": "Please add documentation to this rpc even though it\u0027s quite self-explanatory",
+      "revId": "18f5cc4fbe6d990e47e2501e41989448fb32cf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210bb7ca_27de4705",
+        "filename": "config_service/proto/config_service.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-11T23:22:19Z",
+      "side": 1,
+      "message": "Del empty lines.",
+      "revId": "18f5cc4fbe6d990e47e2501e41989448fb32cf25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
