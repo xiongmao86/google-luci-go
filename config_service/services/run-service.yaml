@@ -1,0 +1,44 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: config-service
+  namespace: '676282438913'
+  selfLink: /apis/serving.knative.dev/v1/namespaces/676282438913/services/config-service
+  labels:
+    cloud.googleapis.com/location: us-central1
+  annotations:
+    run.googleapis.com/launch-stage: BETA
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/execution-environment: gen1
+        # To let the http and grpc containers start first.
+        run.googleapis.com/container-dependencies: '{"ingress-proxy":["http-service", "grpc-service"]}'
+    spec:
+      containerConcurrency: 80
+      timeoutSeconds: 300
+      serviceAccountName: 676282438913-compute@developer.gserviceaccount.com
+      containers:
+      - name: ingress-proxy
+        image: "gcr.io/luci-config-dev/ingress-proxy@sha256:78aaa5a81332912badd6487101546a4657e1fa501f82439a81a0de660a02eac3"
+        ports:
+        - containerPort: 8080
+      - name: http-service
+        image: "gcr.io/luci-config-dev/http-service@sha256:753a9322e1854e96d55517fa76164fa01cfd72c1134e9b5692bdbf0675afa7f4"
+        args:
+        - "--http-addr"
+        - "0.0.0.0:8081"
+        - "--auth-service-host"
+        - "chrome-infra-auth-dev.appspot.com"
+      - name: grpc-service
+        image: "gcr.io/luci-config-dev/grpc-service@sha256:9a9fb0fc629d69eda4eb98b4d58d5a720eb541718f8a5c7bd570ef24bc0c4b1c"
+        args:
+        - "--grpc-addr"
+        - "0.0.0.0:8082"
+        - "--auth-service-host"
+        - "chrome-infra-auth-dev.appspot.com"
+
+  traffic:
+  - percent: 100
+    latestRevision: true
