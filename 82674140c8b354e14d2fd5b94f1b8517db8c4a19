@@ -64,6 +64,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a171c096_c343e6df",
+        "filename": "server/dsmapper/dsmapperlite/dsmapperlite.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-12T02:46:33Z",
+      "side": 1,
+      "message": "Yeah, I think ideally it should be some percent of entities. More samples \u003d\u003e more even is the final distribution of entities across shards. I don\u0027t have enough hands on experience (or math knowledge) to come up with a formula or something (also don\u0027t want to do an extra query to estimate number of entities, it will be super slow by itself).\n\nI think, considering `__scatter__` applies to 0.8% precent of entities, 500 samples are in some sense representing O(500 / 0.008) ~\u003d 62K entities. But nothing catastrophic should happen if there are more entities (shards just can end up uneven, especially if there\u0027s a clumping in the keyspace somewhere). Definitely nothing bad if there are less entities.\n\nMy plan was to gain some understanding before tweaking it. I also considered exposing it as an API parameter, but it is kind of hard to explain what it means and how to pick it (considering I don\u0027t have understanding myself).",
+      "parentUuid": "5a41a0b7_8de69d12",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 48,
+        "endChar": 14
+      },
+      "revId": "82674140c8b354e14d2fd5b94f1b8517db8c4a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee4bc76f_9bdcd9e3",
@@ -77,6 +101,30 @@
       "writtenOn": "2023-05-12T01:35:04Z",
       "side": 1,
       "message": "probably should be parameterizable; if they are giant entities then I think this will oom, right?",
+      "range": {
+        "startLine": 58,
+        "startChar": 34,
+        "endLine": 58,
+        "endChar": 38
+      },
+      "revId": "82674140c8b354e14d2fd5b94f1b8517db8c4a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f7695a_4ac1aa7f",
+        "filename": "server/dsmapper/dsmapperlite/dsmapperlite.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-12T02:46:33Z",
+      "side": 1,
+      "message": "Yeah. Done.",
+      "parentUuid": "ee4bc76f_9bdcd9e3",
       "range": {
         "startLine": 58,
         "startChar": 34,
