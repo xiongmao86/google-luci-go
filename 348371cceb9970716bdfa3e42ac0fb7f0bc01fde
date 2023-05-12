@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce218c6d_a6d7ded6",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-12T18:35:06Z",
+      "side": 1,
+      "message": "we can skip the healthscore validation but I don\u0027t think we can skip the protowalk check. I think it should be fine.",
+      "parentUuid": "9ac43a23_f59b3e12",
+      "range": {
+        "startLine": 136,
+        "startChar": 32,
+        "endLine": 136,
+        "endChar": 35
+      },
+      "revId": "348371cceb9970716bdfa3e42ac0fb7f0bc01fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26a70f99_3ffa8cc8",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3241c34f_9b365bb9",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-12T18:35:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26a70f99_3ffa8cc8",
+      "range": {
+        "startLine": 142,
+        "startChar": 14,
+        "endLine": 142,
+        "endChar": 39
+      },
+      "revId": "348371cceb9970716bdfa3e42ac0fb7f0bc01fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cba4550f_8a7c3d38",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-05-11T21:39:12Z",
       "side": 1,
       "message": "For the builders that failed validation, should they be badrequest here?\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/rpc/batch.go;l\u003d171 may be a good reference.",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 152,
+        "endChar": 37
+      },
+      "revId": "348371cceb9970716bdfa3e42ac0fb7f0bc01fde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe662dbe_66e8ed39",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-12T18:35:06Z",
+      "side": 1,
+      "message": "yes! I refactored the code so that resp is modified when an error is set. That way if there is a validation error, then the code is an InvalidArgument, if permission on builder error, then permission code, and if datastore error, then Internal code.",
+      "parentUuid": "cba4550f_8a7c3d38",
       "range": {
         "startLine": 152,
         "startChar": 6,
