@@ -16,6 +16,53 @@
       "message": "Did some more refactoring. \n\nResponses now include error status and messages specific to each error (validation, permission or internal (datastore) errors).\n\nRPC rejects multiple health updates for the same builder in one request.",
       "revId": "d5db4c19776eeb1002971cb63ee63d26945cc9a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9548a382_874155ff",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-12T19:22:46Z",
+      "side": 1,
+      "message": "nit: use stringset?",
+      "range": {
+        "startLine": 89,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 26
+      },
+      "revId": "d5db4c19776eeb1002971cb63ee63d26945cc9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b74388e_5be86ba8",
+        "filename": "buildbucket/appengine/rpc/set_builder_health.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-12T19:22:46Z",
+      "side": 1,
+      "message": "\u003e ST1003: var fullBldrId should be fullBldrID\n\nPlease fix.",
+      "parentUuid": "fac7d210_55d2f43d",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 0
+      },
+      "revId": "d5db4c19776eeb1002971cb63ee63d26945cc9a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
