@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "752207ed_ac07feea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-12T01:35:04Z",
+      "side": 1,
+      "message": "very nice 😊",
+      "revId": "82674140c8b354e14d2fd5b94f1b8517db8c4a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49dd6a3d_c25c3d44",
+        "filename": "server/dsmapper/dsmapperlite/dsmapperlite.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-12T01:35:04Z",
+      "side": 1,
+      "message": "✨🎩 fancy 🎩✨",
+      "range": {
+        "startLine": 44,
+        "startChar": 9,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "82674140c8b354e14d2fd5b94f1b8517db8c4a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a41a0b7_8de69d12",
+        "filename": "server/dsmapper/dsmapperlite/dsmapperlite.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-12T01:35:04Z",
+      "side": 1,
+      "message": "isn\u0027t this, in theory, supposed to be proportional to shards or the target dataset or something?",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 48,
+        "endChar": 14
+      },
+      "revId": "82674140c8b354e14d2fd5b94f1b8517db8c4a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4bc76f_9bdcd9e3",
+        "filename": "server/dsmapper/dsmapperlite/dsmapperlite.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-12T01:35:04Z",
+      "side": 1,
+      "message": "probably should be parameterizable; if they are giant entities then I think this will oom, right?",
+      "range": {
+        "startLine": 58,
+        "startChar": 34,
+        "endLine": 58,
+        "endChar": 38
+      },
+      "revId": "82674140c8b354e14d2fd5b94f1b8517db8c4a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
