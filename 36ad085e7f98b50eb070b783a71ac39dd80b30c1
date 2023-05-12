@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d75acaf_ca559890",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-12T12:22:19Z",
+      "side": 1,
+      "message": "Thanks. Changed it to string type.",
+      "parentUuid": "c7d488ec_53ca18e5",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "36ad085e7f98b50eb070b783a71ac39dd80b30c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be5615da_26f3c30d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-12T06:59:36Z",
       "side": 1,
       "message": "nit: so that",
+      "range": {
+        "startLine": 41,
+        "startChar": 68,
+        "endLine": 41,
+        "endChar": 73
+      },
+      "revId": "36ad085e7f98b50eb070b783a71ac39dd80b30c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4b8a766_b3dab635",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-12T12:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be5615da_26f3c30d",
       "range": {
         "startLine": 41,
         "startChar": 68,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "521ce30d_08d68bdb",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-12T12:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d987972_bddc33da",
+      "range": {
+        "startLine": 42,
+        "startChar": 29,
+        "endLine": 42,
+        "endChar": 35
+      },
+      "revId": "36ad085e7f98b50eb070b783a71ac39dd80b30c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b7b3a1f_69e1aeab",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-05-12T06:59:36Z",
       "side": 1,
       "message": "BigQuery does not support bool as partitioning key, we should update this to an int (1 for true, 0 for false?).",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 6
+      },
+      "revId": "36ad085e7f98b50eb070b783a71ac39dd80b30c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77254117_dd2c6b60",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-12T12:22:19Z",
+      "side": 1,
+      "message": "Good catch. I changed it to int32 and added a comment.",
+      "parentUuid": "2b7b3a1f_69e1aeab",
       "range": {
         "startLine": 49,
         "startChar": 2,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3d45989_709df523",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-12T12:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "500b0ef3_16780813",
+      "range": {
+        "startLine": 63,
+        "startChar": 64,
+        "endLine": 63,
+        "endChar": 65
+      },
+      "revId": "36ad085e7f98b50eb070b783a71ac39dd80b30c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "017a1fad_1d55eed3",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-05-12T06:59:36Z",
       "side": 1,
       "message": "nit: \u0027of no results\u0027",
+      "range": {
+        "startLine": 64,
+        "startChar": 20,
+        "endLine": 64,
+        "endChar": 21
+      },
+      "revId": "36ad085e7f98b50eb070b783a71ac39dd80b30c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54a07543_3abf862b",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-12T12:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "017a1fad_1d55eed3",
       "range": {
         "startLine": 64,
         "startChar": 20,
@@ -162,6 +306,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "823321a2_e7d90a55",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-12T12:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82656382_cbd27628",
+      "range": {
+        "startLine": 69,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 45
+      },
+      "revId": "36ad085e7f98b50eb070b783a71ac39dd80b30c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fc5f258_b6eb4551",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-05-12T06:59:36Z",
       "side": 1,
       "message": "This does not make sense to me as an extra condition: if has_starting_changepoint is set, we will always have an immediately previous segment.\n\nMaybe update to:\nWhen has_starting_changepoint is set, the following invariant holds:\n\u003cinsert inequality\u003e\nwhere previous_segment refers to the chronologically previous segment.",
+      "range": {
+        "startLine": 82,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 59
+      },
+      "revId": "36ad085e7f98b50eb070b783a71ac39dd80b30c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92bc6354_b9857cf0",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-12T12:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fc5f258_b6eb4551",
       "range": {
         "startLine": 82,
         "startChar": 6,
@@ -202,6 +394,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "538b35f9_fc163edc",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-12T12:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fffb843b_b1916116",
+      "revId": "36ad085e7f98b50eb070b783a71ac39dd80b30c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec86a8e3_714f1de6",
@@ -215,6 +425,30 @@
       "writtenOn": "2023-05-12T06:59:36Z",
       "side": 1,
       "message": "typo: statistics",
+      "range": {
+        "startLine": 114,
+        "startChar": 25,
+        "endLine": 114,
+        "endChar": 34
+      },
+      "revId": "36ad085e7f98b50eb070b783a71ac39dd80b30c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fbffd7d_7cd9da70",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-12T12:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec86a8e3_714f1de6",
       "range": {
         "startLine": 114,
         "startChar": 25,
@@ -266,6 +500,54 @@
         "startChar": 7,
         "endLine": 115,
         "endChar": 10
+      },
+      "revId": "36ad085e7f98b50eb070b783a71ac39dd80b30c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7dac91c_056b15f5",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-12T12:22:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe720888_e19abdf6",
+      "range": {
+        "startLine": 115,
+        "startChar": 7,
+        "endLine": 115,
+        "endChar": 10
+      },
+      "revId": "36ad085e7f98b50eb070b783a71ac39dd80b30c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038d4dbc_1b6dde74",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-12T12:22:19Z",
+      "side": 1,
+      "message": "I updated the comment to make it clearer.",
+      "parentUuid": "f7e850b6_b80be0d7",
+      "range": {
+        "startLine": 115,
+        "startChar": 37,
+        "endLine": 115,
+        "endChar": 70
       },
       "revId": "36ad085e7f98b50eb070b783a71ac39dd80b30c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
