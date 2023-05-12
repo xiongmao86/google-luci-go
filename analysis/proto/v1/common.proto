@@ -263,6 +263,27 @@ message MonorailComponent {
   string value = 2;
 }
 
+// Represents a branch in source control.
+message SourceRef {
+  // The source control system used.
+  // Only gitiles is supported at this moment. Other source systems
+  // could be supported in the future.
+  oneof system {
+    // A branch on a gitiles repository.
+    GitilesReference gitiles = 1;
+  }   
+}
+
+// Represents a branch in a gitiles repository.
+message GitilesReference {
+  // The git host, e.g. "chromium.googlesource.com".
+  string host = 1;
+  // The project on the git host, e.g. "chromium/src".
+  string project = 2;
+  // The reference on the host. E.g. "refs/heads/main" or "refs/branch-heads/5005".
+  string ref = 3;
+}
+
 // SubmittedFilter filters test verdicts based on whether they had unsubmitted
 // changes.
 enum SubmittedFilter {
