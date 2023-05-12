@@ -27,13 +27,13 @@ message GetConfigRequest {
   // Requires config_set. Mutually exclusive with content_hash.
   string path = 2;
 
-  // Mutually exclusive with all the above.
-  string content_hash = 4;
+  // Mutually exclusive with config_set and path.
+  string content_hash = 3;
 
   // Fields of the Config proto to include.
   //
   // By default, all fields are included.
-  google.protobuf.FieldMask fields = 5;
+  google.protobuf.FieldMask fields = 4;
 }
 
 // A single config.
