@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5ae345_34803ff8",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-12T21:39:39Z",
+      "side": 1,
+      "message": "It looks like it needs to be int64 for the RangePartitioning to work. I will update it in another CL.",
+      "revId": "63eeabc9d3b3d46e7b099152917e4574dbd11668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
