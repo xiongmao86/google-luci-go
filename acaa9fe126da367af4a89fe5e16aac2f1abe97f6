@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9518703e_3f7e95ab",
+        "filename": "config_service/cmd/config_server/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-13T00:09:20Z",
+      "side": 1,
+      "message": "Del? as soon we will be adding all handlers here. unless you need if for health-check purpose to setup multi container.",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 4
+      },
+      "revId": "acaa9fe126da367af4a89fe5e16aac2f1abe97f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88bfbad_baa86da6",
+        "filename": "config_service/rpc/get_config.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-13T00:09:20Z",
+      "side": 1,
+      "message": "nit: over 80 character. Maybe it can be as simple as \"GetConfig implements `configpb.ConfigsServer`?",
+      "revId": "acaa9fe126da367af4a89fe5e16aac2f1abe97f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
