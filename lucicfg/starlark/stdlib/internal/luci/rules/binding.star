@@ -52,6 +52,10 @@ def _binding(
         binding is active. Currently only a list of luci.restrict_attribute(...)
         conditions is supported. See luci.restrict_attribute(...) for more
         details. This is an experimental feature.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     return realms.binding(
         impl = realms.default_impl,

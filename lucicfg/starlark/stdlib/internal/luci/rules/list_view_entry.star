@@ -53,6 +53,10 @@ def _list_view_entry(
       list_view: a list view to add the builder to. Can be omitted if
         `list_view_entry` is used inline inside some luci.list_view(...)
         declaration.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     return view.add_entry(
         kind = kinds.LIST_VIEW_ENTRY,

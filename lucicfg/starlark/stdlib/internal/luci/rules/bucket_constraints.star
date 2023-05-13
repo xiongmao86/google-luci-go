@@ -68,6 +68,10 @@ def _bucket_constraints(
       pools: list of allowed swarming pools to add to the bucket's constraints.
       service_accounts: list of allowed service accounts to add to the bucket's
         constraints.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     pools = validate.str_list("pools", pools, required = False)
     service_accounts = validate.str_list("service_accounts", service_accounts, required = False)

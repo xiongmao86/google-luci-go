@@ -112,6 +112,10 @@ def _realm(
         permissions. Children realms inherit and extend this list. Used only
         during Realms migration to gradually roll out the enforcement realm by
         realm, service by service.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     return realms.realm(
         impl = realms.default_impl,

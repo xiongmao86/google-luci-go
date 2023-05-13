@@ -123,6 +123,10 @@ def _executable(
         The 0th argument of the wrapper may be an absolute path. It is up to the
         owner of the builder to ensure that the wrapper executable is distributed
         to whatever machines this executable may run on.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     name = validate.string("name", name)
     key = keys.executable(name)
@@ -204,6 +208,10 @@ def _recipe(
         The 0th argument of the wrapper may be an absolute path. It is up to the
         owner of the builder to ensure that the wrapper executable is distributed
         to whatever machines this executable may run on.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     name = validate.string("name", name)
     use_bbagent = validate.bool(

@@ -177,6 +177,10 @@ def _console_view(
       default_expand: if set, will default the console page to expanded view.
       entries: a list of luci.console_view_entry(...) entities specifying
         builders to show on the console.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     refs = validate.list("refs", refs) or ["refs/heads/main"]
     for r in refs:

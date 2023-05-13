@@ -44,6 +44,10 @@ def _custom_role(
         category of resources (`<subject>`), managed by some particular kind of
         LUCI service (`<service>`). See **TODO** for the up-to-date list of
         available permissions and their meaning.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     return realms.custom_role(
         impl = realms.default_impl,

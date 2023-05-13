@@ -260,6 +260,10 @@ def _builder(
       notifies: list of luci.notifier(...) or luci.tree_closer(...) the builder
         notifies when it changes its status. This relation can also be defined
         via `notified_by` field in luci.notifier(...) or luci.tree_closer(...).
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     name = validate.string("name", name)
     bucket_key = keys.bucket(bucket)

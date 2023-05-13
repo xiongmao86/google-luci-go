@@ -43,6 +43,10 @@ def _buildbucket_notification_topic(
       ctx: the implicit rule context, see lucicfg.rule(...).
       name: a full topic name. e.g. 'projects/my-cloud-project/topics/my-topic'. Required.
       compression: specify a compression method. The default is "ZLIB".
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     validate.string("name", name, regexp = r"^projects/[^/]+/topics/[^/]+$")
     if compression not in _compression_enum.keys():

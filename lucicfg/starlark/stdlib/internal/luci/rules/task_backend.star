@@ -67,6 +67,10 @@ def _task_backend(
       target: URI for this backend, e.g. "swarming://chromium-swarm". Required.
       config: A dict with string keys or a proto message to be interpreted as
         JSON encapsulating configuration for this backend.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     key = keys.task_backend(name)
     graph.add_node(key, props = {

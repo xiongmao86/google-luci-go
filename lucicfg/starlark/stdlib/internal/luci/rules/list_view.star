@@ -66,6 +66,10 @@ def _list_view(
         on `storage.googleapis.com`. Defaults to `favicon` in luci.milo(...).
       entries: a list of builders or luci.list_view_entry(...) entities to
         include into this view.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     return view.add_view(
         key = keys.list_view(name),

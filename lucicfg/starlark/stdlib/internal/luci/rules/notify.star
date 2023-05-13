@@ -30,6 +30,10 @@ def _notify(
       tree_closing_enabled: if this is set to False, LUCI-Notify won't close
         trees for this project, just monitor builders and log what actions it
         would have taken.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     key = keys.notify()
     graph.add_node(key, props = {

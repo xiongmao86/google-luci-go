@@ -70,6 +70,10 @@ def _console_view_entry(
       console_view: a console view to add the builder to. Can be omitted if
         `console_view_entry` is used inline inside some luci.console_view(...)
         declaration.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     return view.add_entry(
         kind = kinds.CONSOLE_VIEW_ENTRY,

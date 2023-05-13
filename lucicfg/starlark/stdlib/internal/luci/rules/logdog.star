@@ -33,6 +33,10 @@ def _logdog(
       gs_bucket: base Google Storage archival path, archive logs will be written
         to this bucket/path.
       cloud_logging_project: the name of the Cloud project to export logs.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     key = keys.logdog()
 

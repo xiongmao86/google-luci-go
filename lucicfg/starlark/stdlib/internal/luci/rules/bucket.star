@@ -62,6 +62,10 @@ def _bucket(
         at the moment.
         TODO(crbug.com/1114804): update the docstring when we start to use the
         new feature.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     name = validate.string("name", name)
     if name.startswith("luci."):

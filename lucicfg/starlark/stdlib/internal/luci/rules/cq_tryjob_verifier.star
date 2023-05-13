@@ -305,6 +305,10 @@ def _cq_tryjob_verifier(
         `cq.MODE_NEW_PATCHSET_RUN` out of the box.
         Additional Run modes can be defined via
         `luci.cq_group(additional_modes=...)`.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     builder = keys.builder_ref(builder, attr = "builder", allow_external = True)
 

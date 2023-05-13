@@ -133,6 +133,10 @@ def _notifier_template(
         luci.tree_closer(...) rules. Must match `^[a-z][a-z0-9\_]*$`. Required.
       body: string with the template body. Use io.read_file(...) to load it from
         an external file, if necessary. Required.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     name = validate.string("name", name, regexp = r"^[a-z][a-z0-9\_]*$")
     key = keys.notifier_template(name)

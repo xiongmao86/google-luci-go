@@ -109,6 +109,10 @@ def _gitiles_poller(
         schedules for pollers. By default, the poller will run each 30 sec.
       triggers: builders to trigger whenever the poller detects a new git commit
         on any ref in the watched ref set.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     name = validate.string("name", name)
     bucket_key = keys.bucket(bucket)

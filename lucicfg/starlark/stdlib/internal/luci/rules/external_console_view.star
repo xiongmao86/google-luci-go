@@ -47,6 +47,10 @@ def _external_console_view(
       title: a title for this console, will show up in UI. Defaults to `name`.
       source: a string referring to the external console to be included, in the
         format `project:console_id`. Required.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     chunks = validate.string("source", source, regexp = r"^[^:]+:[^:]+$").split(":", 1)
     external_project, external_id = chunks[0], chunks[1]

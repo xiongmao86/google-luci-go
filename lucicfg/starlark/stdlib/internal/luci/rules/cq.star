@@ -62,6 +62,10 @@ def _cq(
         Googlers can access run details. Please don't use the public host if
         the Project launches internal builders for public repos. It can leak
         the builder names, which may be confidential.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     submit_max_burst = validate.int("submit_max_burst", submit_max_burst, required = False)
     submit_burst_delay = validate.duration("submit_burst_delay", submit_burst_delay, required = False)

@@ -1050,6 +1050,11 @@ be used to setup permissions that apply to all resources in the project. See
 * **omit_lucicfg_metadata**: if True, do not generate `lucicfg {...}` block with lucicfg invocation details in `project.cfg`. This may be useful if you pass frequently changing `-var ...` when generating configs and the resulting generated `lucicfg { vars {...} }` metadata causes frequent merge conflicts. This option is **strongly discouraged** as it makes it impossible to reproducibly regenerate project configs in the LUCI automation (it doesn't know what var values to use). If you use this option, your project may be left out of automatic config migrations. If this happens, you'll need to manually complete the migration on-schedule in order to have your LUCI project continue to function.
 
 
+#### Returns  {#luci.project-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
+
 
 
 ### luci.realm {#luci.realm}
@@ -1152,6 +1157,11 @@ Or separately one by one via [luci.binding(...)](#luci.binding) declarations:
 * **enforce_in**: a list of LUCI service IDs that should enforce this realm's permissions. Children realms inherit and extend this list. Used only during Realms migration to gradually roll out the enforcement realm by realm, service by service.
 
 
+#### Returns  {#luci.realm-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
+
 
 
 ### luci.binding {#luci.binding}
@@ -1193,6 +1203,11 @@ of permissions.
 * **projects**: a single LUCI project name or a list of project names to assign the role to.
 * **conditions**: a list of conditions (ANDed together) that define when this binding is active. Currently only a list of [luci.restrict_attribute(...)](#luci.restrict-attribute) conditions is supported. See [luci.restrict_attribute(...)](#luci.restrict-attribute) for more details. This is an experimental feature.
 
+
+#### Returns  {#luci.binding-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
 
 
 
@@ -1258,6 +1273,11 @@ identically named, but semantically different custom roles).
 * **permissions**: optional list of permissions to include in the role. Each permission is a symbol that has form `<service>.<subject>.<verb>`, which describes some elementary action (`<verb>`) that can be done to some category of resources (`<subject>`), managed by some particular kind of LUCI service (`<service>`). See **TODO** for the up-to-date list of available permissions and their meaning.
 
 
+#### Returns  {#luci.custom-role-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
+
 
 
 ### luci.logdog {#luci.logdog}
@@ -1277,6 +1297,11 @@ Usually required for any non-trivial project.
 * **gs_bucket**: base Google Storage archival path, archive logs will be written to this bucket/path.
 * **cloud_logging_project**: the name of the Cloud project to export logs.
 
+
+#### Returns  {#luci.logdog-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
 
 
 
@@ -1315,6 +1340,11 @@ this bucket and all resources these builds produce. See [luci.realm(...)](#luci.
 * **constraints**: a [luci.bucket_constraints(...)](#luci.bucket-constraints) to add to the bucket.
 * **dynamic**: a flag for if the bucket is a dynamic bucket. A dynamic bucket must not have pre-defined builders.  Note that this is a part of the new led process (WIP) so it's not in use at the moment. TODO(crbug.com/1114804): update the docstring when we start to use the new feature.
 
+
+#### Returns  {#luci.bucket-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
 
 
 
@@ -1359,6 +1389,11 @@ once declares a builder and an executable needed for this builder.
 * **cmd**: a list of strings which are the command line to use for this executable. If omitted, either `('recipes',)` or `('luciexe',)` will be used by Buildbucket, according to its global configuration. The special value of `('recipes',)` indicates that this executable should be run under the legacy kitchen runtime. All other values will be executed under the go.chromium.org/luci/luciexe protocol.
 * **wrapper**: an optional list of strings which are a command and its arguments to wrap around `cmd`. If set, the builder will run `<wrapper> -- <cmd>`. The 0th argument of the wrapper may be an absolute path. It is up to the owner of the builder to ensure that the wrapper executable is distributed to whatever machines this executable may run on.
 
+
+#### Returns  {#luci.executable-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
 
 
 
@@ -1420,6 +1455,11 @@ a builder and a recipe needed for this builder.
 * **use_python3**: a boolean to use python3 to run the recipes. If set, also implies use_bbagent=True. This is equivalent to setting the 'luci.recipes.use_python3' experiment on the builder to 100%. Supports the module-scoped default.
 * **wrapper**: an optional list of strings which are a command and its arguments to wrap around recipe execution. If set, the builder will run `<wrapper> -- <luciexe>`. The 0th argument of the wrapper may be an absolute path. It is up to the owner of the builder to ensure that the wrapper executable is distributed to whatever machines this executable may run on.
 
+
+#### Returns  {#luci.recipe-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
 
 
 
@@ -1550,6 +1590,11 @@ Buildbucket.
 * **notifies**: list of [luci.notifier(...)](#luci.notifier) or [luci.tree_closer(...)](#luci.tree-closer) the builder notifies when it changes its status. This relation can also be defined via `notified_by` field in [luci.notifier(...)](#luci.notifier) or [luci.tree_closer(...)](#luci.tree-closer).
 
 
+#### Returns  {#luci.builder-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
+
 
 
 ### luci.gitiles_poller {#luci.gitiles-poller}
@@ -1636,6 +1681,11 @@ at once declares a builder and a poller that triggers this builder.
 * **triggers**: builders to trigger whenever the poller detects a new git commit on any ref in the watched ref set.
 
 
+#### Returns  {#luci.gitiles-poller-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
+
 
 
 ### luci.milo {#luci.milo}
@@ -1678,6 +1728,11 @@ above, the link is not displayed.
 * **favicon**: optional https URL to the project favicon (usually \*.ico), must be hosted on `storage.googleapis.com`.
 * **bug_url_template**: optional string template for making a custom bug link for filing a bug against a build that displays on the build page.
 
+
+#### Returns  {#luci.milo-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
 
 
 
@@ -1734,6 +1789,11 @@ details.
 * **entries**: a list of builders or [luci.list_view_entry(...)](#luci.list-view-entry) entities to include into this view.
 
 
+#### Returns  {#luci.list-view-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
+
 
 
 ### luci.list_view_entry {#luci.list-view-entry}
@@ -1772,6 +1832,11 @@ can be omitted in this case:
 * **builder**: a builder to add, see [luci.builder(...)](#luci.builder). Can also be a reference to a builder defined in another project. See [Referring to builders in other projects](#external-builders) for more details.
 * **list_view**: a list view to add the builder to. Can be omitted if `list_view_entry` is used inline inside some [luci.list_view(...)](#luci.list-view) declaration.
 
+
+#### Returns  {#luci.list-view-entry-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
 
 
 
@@ -1916,6 +1981,11 @@ There are two way to supply this message via `header` field:
 * **entries**: a list of [luci.console_view_entry(...)](#luci.console-view-entry) entities specifying builders to show on the console.
 
 
+#### Returns  {#luci.console-view-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
+
 
 
 ### luci.console_view_entry {#luci.console-view-entry}
@@ -1968,6 +2038,11 @@ the console declaration. In particular useful in functions. For example:
 * **console_view**: a console view to add the builder to. Can be omitted if `console_view_entry` is used inline inside some [luci.console_view(...)](#luci.console-view) declaration.
 
 
+#### Returns  {#luci.console-view-entry-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
+
 
 
 ### luci.external_console_view {#luci.external-console-view}
@@ -2000,6 +2075,11 @@ called 'main', and we give it a local name of 'cr-main' and title of
 * **source**: a string referring to the external console to be included, in the format `project:console_id`. Required.
 
 
+#### Returns  {#luci.external-console-view-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
+
 
 
 ### luci.notify {#luci.notify}
@@ -2016,6 +2096,11 @@ Defines configuration of the LUCI-Notify service for this project.
 
 * **tree_closing_enabled**: if this is set to False, LUCI-Notify won't close trees for this project, just monitor builders and log what actions it would have taken.
 
+
+#### Returns  {#luci.notify-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
 
 
 
@@ -2086,6 +2171,11 @@ the same name.
 * **notified_by**: builders to receive status notifications from. This relation can also be defined via `notifies` field in [luci.builder(...)](#luci.builder).
 
 
+#### Returns  {#luci.notifier-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
+
 
 
 ### luci.tree_closer {#luci.tree-closer}
@@ -2130,6 +2220,11 @@ the same name.
 * **template**: a [luci.notifier_template(...)](#luci.notifier-template) to use to format tree closure notifications. If not specified, and a template `default_tree_status` is defined in the project somewhere, it is used implicitly by the tree closer.
 * **notified_by**: builders to receive status notifications from. This relation can also be defined via `notifies` field in [luci.builder(...)](#luci.builder).
 
+
+#### Returns  {#luci.tree-closer-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
 
 
 
@@ -2247,6 +2342,11 @@ failure.
 * **body**: string with the template body. Use [io.read_file(...)](#io.read-file) to load it from an external file, if necessary. Required.
 
 
+#### Returns  {#luci.notifier-template-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
+
 
 
 ### luci.cq {#luci.cq}
@@ -2283,6 +2383,11 @@ This optional rule can be used to set global CQ parameters that apply to all
 * **draining_start_time**: **Temporarily not supported, see https://crbug.com/1208569. Reach out to LUCI team oncall if you need urgent help.**. If present, the CQ will refrain from processing any CLs, on which CQ was triggered after the specified time. This is an UTC RFC3339 string representing the time, e.g. `2017-12-23T15:47:58Z` and Z is mandatory.
 * **status_host**: Optional. Decide whether user has access to the details of runs in this Project in LUCI CV UI. Currently, only the following hosts are accepted: 1) "chromium-cq-status.appspot.com" where everyone can access run details. 2) "internal-cq-status.appspot.com" where only Googlers can access run details. Please don't use the public host if the Project launches internal builders for public repos. It can leak the builder names, which may be confidential.
 
+
+#### Returns  {#luci.cq-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
 
 
 
@@ -2342,6 +2447,11 @@ pub/sub integration is enabled for the Gerrit host.
 * **post_actions**: a list of post actions or None. Please refer to cq.post_action_* for all the available post actions. e.g., [cq.post_action_gerrit_label_votes(...)](#cq.post-action-gerrit-label-votes)
 * **tryjob_experiments**: a list of [cq.tryjob_experiment(...)](#cq.tryjob-experiment) or None. The experiments will be enabled when launching Tryjobs if condition is met.
 
+
+#### Returns  {#luci.cq-group-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
 
 
 
@@ -2588,6 +2698,11 @@ break CQ. This can be done by asking lucicfg to track only Tricium config:
 * **mode_allowlist**: a list of modes that CQ will trigger this verifier for. CQ supports `cq.MODE_DRY_RUN` and `cq.MODE_FULL_RUN`, and `cq.MODE_NEW_PATCHSET_RUN` out of the box. Additional Run modes can be defined via `luci.cq_group(additional_modes=...)`.
 
 
+#### Returns  {#luci.cq-tryjob-verifier-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
+
 
 
 ### luci.bucket_constraints {#luci.bucket-constraints}
@@ -2642,6 +2757,11 @@ the bucket declaration. For example:
 * **service_accounts**: list of allowed service accounts to add to the bucket's constraints.
 
 
+#### Returns  {#luci.bucket-constraints-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
+
 
 
 ### luci.buildbucket_notification_topic {#luci.buildbucket-notification-topic}
@@ -2666,6 +2786,11 @@ see [BuildbucketCfg.builds_notification_topics]
 * **compression**: specify a compression method. The default is "ZLIB".
 
 
+#### Returns  {#luci.buildbucket-notification-topic-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
+
 
 
 ### luci.task_backend {#luci.task-backend}
@@ -2684,6 +2809,11 @@ Specifies how Buildbucket should integrate with TaskBackend.
 * **target**: URI for this backend, e.g. "swarming://chromium-swarm". Required.
 * **config**: A dict with string keys or a proto message to be interpreted as JSON encapsulating configuration for this backend.
 
+
+#### Returns  {#luci.task-backend-returns}
+
+A graph.keyset(...) with the set of graph keys that represent the added
+node (or nodes).
 
 
 

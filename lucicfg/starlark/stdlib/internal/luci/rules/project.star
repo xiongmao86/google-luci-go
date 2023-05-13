@@ -86,6 +86,10 @@ def _project(
         migrations. If this happens, you'll need to manually complete the
         migration on-schedule in order to have your LUCI project continue to
         function.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     key = keys.project()
     graph.add_node(key, props = {

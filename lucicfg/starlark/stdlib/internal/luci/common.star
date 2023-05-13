@@ -473,7 +473,7 @@ def _view_add_view(key, entry_kind, entry_ctor, entries, props):
       props: properties for the added node.
 
     Returns:
-      A keyset with added keys.
+      A graph.keyset(...) with the luci.milo_view key.
     """
     graph.add_node(key, props)
 
@@ -513,7 +513,8 @@ def _view_add_entry(kind, view, builder, props = None):
       props: properties for the added node.
 
     Returns:
-      A keyset with the added key.
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     if builder == None:
         fail("'builder' is required")
@@ -558,7 +559,7 @@ def _notifiable_add(name, props, template, notified_by):
       notified_by: builders to link to.
 
     Returns:
-      A keyset with the luci.notifiable key.
+      A graph.keyset(...) with the luci.notifiable key.
     """
     key = keys.notifiable(validate.string("name", name))
     graph.add_node(key, idempotent = True, props = props)

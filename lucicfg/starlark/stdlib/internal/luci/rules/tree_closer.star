@@ -63,6 +63,10 @@ def _tree_closer(
 
       notified_by: builders to receive status notifications from. This relation
         can also be defined via `notifies` field in luci.builder(...).
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
 
     return notifiable.add(

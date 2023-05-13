@@ -61,6 +61,10 @@ def _milo(
         be hosted on `storage.googleapis.com`.
       bug_url_template: optional string template for making a custom bug link
         for filing a bug against a build that displays on the build page.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
 
     key = keys.milo()

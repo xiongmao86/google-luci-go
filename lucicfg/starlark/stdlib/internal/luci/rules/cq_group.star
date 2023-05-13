@@ -118,6 +118,10 @@ def _cq_group(
         e.g., cq.post_action_gerrit_label_votes(...)
       tryjob_experiments: a list of cq.tryjob_experiment(...) or None. The
         experiments will be enabled when launching Tryjobs if condition is met.
+
+    Returns:
+      A graph.keyset(...) with the set of graph keys that represent the added
+      node (or nodes).
     """
     key = keys.cq_group(validate.string("name", name))
 
