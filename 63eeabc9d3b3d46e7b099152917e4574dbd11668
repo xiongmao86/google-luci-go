@@ -16,6 +16,24 @@
       "message": "It looks like it needs to be int64 for the RangePartitioning to work. I will update it in another CL.",
       "revId": "63eeabc9d3b3d46e7b099152917e4574dbd11668",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6149b926_70a1cdea",
+        "filename": "analysis/proto/bq/test_variant_branch_row.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-14T23:09:07Z",
+      "side": 1,
+      "message": "I think INT64 is the only integer type BigQuery supports:\nhttps://cloud.google.com/bigquery/docs/reference/standard-sql/data-types#integer_types\n\nint32 will probably convert to int64 on export:\nhttps://cloud.google.com/bigquery/docs/write-api#data_type_conversions",
+      "parentUuid": "1a5ae345_34803ff8",
+      "revId": "63eeabc9d3b3d46e7b099152917e4574dbd11668",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
