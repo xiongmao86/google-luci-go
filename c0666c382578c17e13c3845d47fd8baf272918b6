@@ -33,6 +33,143 @@
       "message": "friendly ping",
       "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "985b74f8_2cf37343",
+        "filename": "config_service/cmd/envoy/Dockerfile",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-15T21:38:42Z",
+      "side": 1,
+      "message": "Not sure if there will be a better way to be honest. This is kinda checking it in the CI/CD pipeline already but we may want to extend the check to presubmit.",
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd5a591_d9db525f",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-15T21:38:42Z",
+      "side": 1,
+      "message": "Curious if this iss this necessary?",
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "433e8afe_e0ea03a7",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-15T21:38:42Z",
+      "side": 1,
+      "message": "Curious if the reason behind setting to a short timeout instead of using the default value?",
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea8ae42_6c76a356",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-15T21:38:42Z",
+      "side": 1,
+      "message": "nit: you can remove it since there\u0027s no reason to force the request to be HTTP/1 afaik",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "370c891a_12e309d9",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-15T21:38:42Z",
+      "side": 1,
+      "message": "Since we anyway will configure the [startup probe and liveliness probe](https://cloud.google.com/run/docs/configuring/healthchecks) (i.e. using the healthcheck in cloud run). Should we avoid duplicate healthcheck in envoy?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "253f91d1_8929c30f",
+        "filename": "config_service/cmd/run-service.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-15T21:38:42Z",
+      "side": 1,
+      "message": "I\u0027m curious what is purpose of defining the yaml file here and if you decide to keep it for a long term. The yaml file would be generated using the deployment library.",
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11d10180_9a449b54",
+        "filename": "config_service/cmd/run-service.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-15T21:38:42Z",
+      "side": 1,
+      "message": "This would likley be `gcr.io/chops-public-images-prod/luci/config:latest`.",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 60
+      },
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
