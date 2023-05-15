@@ -4,20 +4,24 @@
 // you may not use this file except in compliance with the License.
 // You may obtain a copy of the License at
 //
-//      http://www.apache.org/licenses/LICENSE-2.0
+//	http://www.apache.org/licenses/LICENSE-2.0
 //
 // Unless required by applicable law or agreed to in writing, software
 // distributed under the License is distributed on an "AS IS" BASIS,
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-
 package rpc
 
 import (
 	"context"
 	"testing"
 
+	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/buildbucket/appengine/model"
+	"go.chromium.org/luci/buildbucket/appengine/rpc/testutil"
+	"go.chromium.org/luci/buildbucket/bbperms"
+	pb "go.chromium.org/luci/buildbucket/proto"
 	. "go.chromium.org/luci/common/testing/assertions"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
@@ -26,13 +30,6 @@ import (
 	"go.chromium.org/luci/server/auth/authtest"
 	"google.golang.org/genproto/googleapis/rpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
-
-	"go.chromium.org/luci/buildbucket/appengine/model"
-	"go.chromium.org/luci/buildbucket/appengine/rpc/testutil"
-	"go.chromium.org/luci/buildbucket/bbperms"
-	pb "go.chromium.org/luci/buildbucket/proto"
-
-	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestValidateSetBuilderHealthRequest(t *testing.T) {
@@ -40,13 +37,11 @@ func TestValidateSetBuilderHealthRequest(t *testing.T) {
 	Convey("validateSetBuilderHealthRequest", t, func() {
 		ctx := memory.Use(context.Background())
 		testutil.PutBucket(ctx, "project", "bucket", nil)
-
 		Convey("empty req", func() {
 			req := &pb.SetBuilderHealthRequest{}
 			err := validateRequest(ctx, req, nil, nil)
 			So(err, ShouldBeNil)
 		})
-
 		Convey("ok req", func() {
 			ctx = auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:someone@example.com",
@@ -92,7 +87,6 @@ func TestValidateSetBuilderHealthRequest(t *testing.T) {
 				nil, nil, nil,
 			})
 		})
-
 		Convey("miltiple entries", func() {
 			ctx = auth.WithState(ctx, &authtest.FakeState{
 				Identity: "user:someone@example.com",
@@ -134,7 +128,6 @@ func TestValidateSetBuilderHealthRequest(t *testing.T) {
 			So(err, ShouldNotBeNil)
 			So(err.Error(), ShouldEqual, "The following builder has multiple entries: project/bucket/builder")
 		})
-
 		Convey("bad health score", func() {
 			errs := map[int]error{}
 			ctx = auth.WithState(ctx, &authtest.FakeState{
@@ -170,7 +163,6 @@ func TestValidateSetBuilderHealthRequest(t *testing.T) {
 				},
 			})
 		})
-
 		Convey("builderID not present, health is", func() {
 			errs := map[int]error{}
 			ctx = auth.WithState(ctx, &authtest.FakeState{
@@ -193,16 +185,13 @@ func TestValidateSetBuilderHealthRequest(t *testing.T) {
 		})
 	})
 }
-
 func TestSetBuilderHealth(t *testing.T) {
 	t.Parallel()
-
 	Convey("requests", t, func() {
 		ctx := memory.Use(context.Background())
 		srv := &Builders{}
 		testutil.PutBucket(ctx, "chrome", "cq", nil)
 		testutil.PutBucket(ctx, "chromeos", "cq", nil)
-
 		Convey("bad request; no perms", func() {
 			req := &pb.SetBuilderHealthRequest{
 				Health: []*pb.SetBuilderHealthRequest_BuilderHealth{
@@ -219,7 +208,6 @@ func TestSetBuilderHealth(t *testing.T) {
 			_, err := srv.SetBuilderHealth(ctx, req)
 			So(err.Error(), ShouldContainSubstring, "User doesn't have permission to modify any of the builders provided.")
 		})
-
 		Convey("bad request; has perms", func() {
 			So(datastore.Put(ctx, &model.Builder{
 				ID:     "amd-cq",
@@ -251,7 +239,6 @@ func TestSetBuilderHealth(t *testing.T) {
 			_, err := srv.SetBuilderHealth(ctx, req)
 			So(err.Error(), ShouldContainSubstring, ".health[1].id.project: required (and 2 other errors)")
 		})
-
 		Convey("bad req; one no perm, one validation err, one no builder saved", func() {
 			So(datastore.Put(ctx, &model.Builder{
 				ID:     "amd-cq",
@@ -329,7 +316,6 @@ func TestSetBuilderHealth(t *testing.T) {
 			})
 		})
 	})
-
 	Convey("existing entities", t, func() {
 		ctx := memory.UseWithAppID(context.Background(), "fake-cr-buildbucket")
 		datastore.GetTestable(ctx).AutoIndex(true)
@@ -337,10 +323,8 @@ func TestSetBuilderHealth(t *testing.T) {
 		ctx = txndefer.FilterRDS(ctx)
 		srv := &Builders{}
 		testutil.PutBucket(ctx, "chrome", "cq", nil)
-
 		Convey("builders exists; update is normal", func() {
 			bktKey := model.BucketKey(ctx, "chrome", "cq")
-
 			bldrToPut1 := &model.Builder{
 				ID:     "amd-cq",
 				Parent: bktKey,
@@ -400,10 +384,19 @@ func TestSetBuilderHealth(t *testing.T) {
 			_, err := srv.SetBuilderHealth(ctx, req)
 			So(err, ShouldBeNil)
 			expectedBuilder1 := &model.Builder{ID: "amd-cq", Parent: bktKey}
-			So(datastore.Get(ctx, expectedBuilder1), ShouldBeNil)
+			expectedBuilder2 := &model.Builder{ID: "amd-cq-2", Parent: bktKey}
+			expectedBuilder3 := &model.Builder{ID: "amd-cq-3", Parent: bktKey}
+			So(datastore.Get(ctx, expectedBuilder1, expectedBuilder2, expectedBuilder3), ShouldBeNil)
 			So(expectedBuilder1.Metadata.Health.HealthScore, ShouldEqual, 9)
+			So(expectedBuilder1.Metadata.Health.Reporter, ShouldEqual, "someone@example.com")
+			So(expectedBuilder1.Metadata.Health.ReportedTime, ShouldNotBeNil)
+			So(expectedBuilder2.Metadata.Health.HealthScore, ShouldEqual, 8)
+			So(expectedBuilder2.Metadata.Health.Reporter, ShouldEqual, "someone@example.com")
+			So(expectedBuilder2.Metadata.Health.ReportedTime, ShouldNotBeNil)
+			So(expectedBuilder3.Metadata.Health.HealthScore, ShouldEqual, 2)
+			So(expectedBuilder3.Metadata.Health.Reporter, ShouldEqual, "someone@example.com")
+			So(expectedBuilder3.Metadata.Health.ReportedTime, ShouldNotBeNil)
 		})
-
 		Convey("one builder does not exist", func() {
 			bktKey := model.BucketKey(ctx, "chrome", "cq")
 			So(datastore.Put(ctx, &model.Builder{
@@ -464,7 +457,6 @@ func TestSetBuilderHealth(t *testing.T) {
 			So(datastore.Get(ctx, expectedBuilder1), ShouldBeNil)
 			So(expectedBuilder1.Metadata.Health.HealthScore, ShouldEqual, 9)
 		})
-
 		Convey("multiple requests for same builder", func() {
 			So(datastore.Put(ctx, &model.Builder{
 				ID:     "amd-cq",
@@ -499,6 +491,66 @@ func TestSetBuilderHealth(t *testing.T) {
 			}
 			_, err := srv.SetBuilderHealth(ctx, req)
 			So(err.Error(), ShouldContainSubstring, "The following builder has multiple entries: chrome/cq/amd-cq")
+		})
+	})
+	Convey("links", t, func() {
+		ctx := memory.UseWithAppID(context.Background(), "fake-cr-buildbucket")
+		datastore.GetTestable(ctx).AutoIndex(true)
+		datastore.GetTestable(ctx).Consistent(true)
+		ctx = txndefer.FilterRDS(ctx)
+		srv := &Builders{}
+		testutil.PutBucket(ctx, "chrome", "cq", nil)
+		bktKey := model.BucketKey(ctx, "chrome", "cq")
+		So(datastore.Put(ctx, &model.Builder{
+			ID:     "amd-cq",
+			Parent: bktKey,
+			Config: &pb.BuilderConfig{
+				BuilderHealthMetricsLinks: &pb.BuilderConfig_BuilderHealthLinks{
+					DataLinks: map[string]string{
+						"google.com":   "go/somelink",
+						"chromium.org": "some_public_link.com",
+					},
+					DocLinks: map[string]string{
+						"google.com":   "go/some_doc_link",
+						"chromium.org": "some_public_doc_link.com",
+					},
+				},
+			},
+		}), ShouldBeNil)
+		Convey("links from cfg", func() {
+			ctx = auth.WithState(ctx, &authtest.FakeState{
+				Identity: "user:someone@google.com",
+				IdentityPermissions: []authtest.RealmPermission{
+					{Realm: "chrome:cq", Permission: bbperms.BuildersSetHealth},
+					{Realm: "builder:amd-cq", Permission: bbperms.BuildersSetHealth},
+				},
+			})
+			req := &pb.SetBuilderHealthRequest{
+				Health: []*pb.SetBuilderHealthRequest_BuilderHealth{
+					{
+						Id: &pb.BuilderID{
+							Project: "chrome",
+							Bucket:  "cq",
+							Builder: "amd-cq",
+						},
+						Health: &pb.HealthStatus{
+							HealthScore: 9,
+						},
+					},
+				},
+			}
+			_, err := srv.SetBuilderHealth(ctx, req)
+			So(err, ShouldBeNil)
+			expectedBuilder := &model.Builder{ID: "amd-cq", Parent: bktKey}
+			So(datastore.Get(ctx, expectedBuilder), ShouldBeNil)
+			So(expectedBuilder.Metadata.Health.DataLinks, ShouldResemble, map[string]string{
+				"google.com":   "go/somelink",
+				"chromium.org": "some_public_link.com",
+			})
+			So(expectedBuilder.Metadata.Health.DocLinks, ShouldResemble, map[string]string{
+				"google.com":   "go/some_doc_link",
+				"chromium.org": "some_public_doc_link.com",
+			})
 		})
 	})
 }
