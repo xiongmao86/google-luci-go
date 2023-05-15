@@ -16,6 +16,23 @@
       "message": "changed based on the latest luci server lib. PTAL, thanks.",
       "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b95171_b2c8df3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-15T21:05:39Z",
+      "side": 1,
+      "message": "friendly ping",
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
