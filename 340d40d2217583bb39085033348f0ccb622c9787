@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e7840aca_a9e7763d",
+        "filename": "common/proto/config/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-16T21:01:52Z",
+      "side": 1,
+      "message": "Before discussing the naming, I think you might misunderstand how the current cfgmodule works on applications\u0027 side.\n\nTake Buildbucket as an example, It registers cfgmoulde when starting the application [1], The cfgmodule auto-register the validation routes and installed the handlers [2]. Application side doesn\u0027t have to implemented these `ValidateConfig` api. Buildbucket registers the validation rules here [3]. So When Config_service sends a validation request, it will be handled here [4]. Therefore,  we don\u0027t need to define these rpc protos at here. \n\nI\u0027m thinking one way to distinguish if\u0027s a validate request from v1 or v2 config_service is to set some key-value pair on the header[5], when it tries to decode to a `ValidationRequestMessage`.\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/frontend/main.go;l\u003d62\n[2] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/config/server/cfgmodule/handler.go;l\u003d33-52\n[3]https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/appengine/internal/config/config.go;l\u003d40-42\n[4]https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/config/server/cfgmodule/handler.go;l\u003d73\n[5]https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/config/server/cfgmodule/handler.go;l\u003d88-89",
+      "parentUuid": "ba388181_c47f1e2e",
+      "range": {
+        "startLine": 411,
+        "startChar": 8,
+        "endLine": 411,
+        "endChar": 18
+      },
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3adfd44e_7ba8b820",
         "filename": "common/proto/config/service_config.proto",
         "patchSetId": 2
