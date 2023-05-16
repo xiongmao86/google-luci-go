@@ -20,6 +20,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"sync"
+	"sync/atomic"
 
 	"github.com/klauspost/compress/gzip"
 	"google.golang.org/grpc/codes"
@@ -30,6 +32,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/proto/config"
+	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/config/validation"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
@@ -82,7 +85,102 @@ func (srv configHostServer) ValidateConfig(ctx context.Context, req *config.Vali
 	if err := srv.checkCaller(ctx); err != nil {
 		return nil, err
 	}
-	return nil, status.Errorf(codes.Unimplemented, "method ValidateConfig not implemented")
+
+	switch {
+	case req.GetConfigSet() == "":
+		return nil, status.Errorf(codes.InvalidArgument, "must specify the config_set of the file to validate")
+	case len(req.GetFiles().GetFiles()) == 0:
+		return nil, status.Errorf(codes.InvalidArgument, "must provide at least 1 file to validate")
+	default:
+		for i, file := range req.GetFiles().GetFiles() {
+			if file.GetPath() == "" {
+				return nil, status.Errorf(codes.InvalidArgument, "must specify path for file[%d]", i)
+			}
+			if file.GetRawContent() == nil && file.GetSignedUrl() == "" {
+				return nil, status.Errorf(codes.InvalidArgument, "must either provide raw_content or signed_url for file %q", file.GetPath())
+			}
+			// TODO(yiwzhang): double check whether this file can be validated by
+			// the current service
+		}
+	}
+	files := req.GetFiles().GetFiles()
+	vcs := make([]*validation.Context, len(files))
+	for i, file := range files {
+		vcs[i] = &validation.Context{Context: ctx}
+		vcs[i].SetFile(file.GetPath())
+	}
+
+	var msgs []*config.ValidateConfigResponse_Message
+	var msgsMu sync.Mutex
+	validationFailure := &atomic.Value{}
+
+	poolErr := parallel.WorkPool(8, func(work chan<- func() error) {
+		for _, file := range files {
+			file := file
+			vc := &validation.Context{Context: ctx}
+			vc.SetFile(file.GetPath())
+			work <- func() error {
+				if validationFailure.Load() != nil {
+					// skip the validation for this file as one of the previous
+					// validation has failed, so the rpc will return error.
+					return nil
+				}
+				content := file.GetRawContent()
+				if len(content) == 0 {
+					// TODO(yiwzhang): implement download from gcs.
+					panic("unimplemented")
+				}
+				if err := srv.rules.ValidateConfig(vc, req.GetConfigSet(), file.GetPath(), content); err != nil {
+					validationFailure.Store(err)
+					return nil
+				}
+
+				msgsMu.Lock()
+				defer msgsMu.Unlock()
+
+				verdict := vc.Finalize()
+				switch verr, ok := verdict.(*validation.Error); {
+				case !ok:
+					msgs = append(msgs, &config.ValidateConfigResponse_Message{
+						Path:     file.GetPath(),
+						Severity: config.ValidateConfigResponse_ERROR,
+						Text:     verdict.Error(),
+					})
+				case verr != nil && len(verr.Errors) > 0:
+					for _, err := range verr.Errors {
+						// validation.Context supports just 2 severities now,
+						// but defensively default to ERROR level in unexpected cases.
+						msgSeverity := config.ValidateConfigResponse_ERROR
+						switch severity, ok := validation.SeverityTag.In(err); {
+						case !ok:
+							logging.Errorf(ctx, "unset validation.Severity in %s", err)
+						case severity == validation.Warning:
+							msgSeverity = config.ValidateConfigResponse_WARNING
+						case severity != validation.Blocking:
+							logging.Errorf(ctx, "unrecognized validation.Severity %d in %s", severity, err)
+						}
+						msgs = append(msgs, &config.ValidateConfigResponse_Message{
+							Path:     file.GetPath(),
+							Severity: msgSeverity,
+							Text:     err.Error(),
+						})
+					}
+				}
+				return nil
+			}
+		}
+	})
+
+	switch {
+	case poolErr != nil:
+		panic(fmt.Errorf("impossible workpool error: %s", poolErr))
+	case validationFailure.Load() != nil:
+		return nil, status.Errorf(codes.Internal, "encounter internal error: %s", validationFailure.Load())
+	default:
+		return &config.ValidateConfigResponse{
+			Messages: msgs,
+		}, nil
+	}
 }
 
 // only LUCI Config and identity in admin group is allowed to call.
