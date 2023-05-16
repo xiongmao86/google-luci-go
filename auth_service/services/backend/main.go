@@ -22,6 +22,8 @@ import (
 	// NOTE: this must go before anything that depends on validation globals,
 	// e.g. cfgcache.Register in srvcfg files in allowlistcfg/ or oauthcfg/.
 	"go.chromium.org/luci/auth_service/internal/configs/validation"
+	"go.chromium.org/luci/auth_service/internal/realmsinternals"
+	"go.chromium.org/luci/config"
 
 	"context"
 
@@ -89,13 +91,15 @@ func main() {
 			if err := permissionscfg.Update(ctx); err != nil {
 				return err
 			}
-			permscfg, err := permissionscfg.Get(ctx)
+			cfgMeta := &config.Meta{}
+			permscfg, err := permissionscfg.GetConfigWithMeta(ctx, cfgMeta)
 			if err != nil {
 				return err
 			}
 			if err := model.UpdateAuthRealmsGlobals(ctx, permscfg, true); err != nil {
 				return err
 			}
+			realmsinternals.RefetchConfig(ctx, permscfg, cfgMeta)
 			return nil
 		})
 
