@@ -139,6 +139,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d2170cc5_8e6d0e23",
+        "filename": "common/proto/config/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-16T23:04:18Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not sure what is the historical background of the existing mechanism.\n\nIt was implemented before pRPC existed, when we were using Cloud Endpoints extensively. In fact, Python services still expose it via Cloud Endpoints API https://chromium.googlesource.com/infra/luci/luci-py/+/refs/heads/main/appengine/components/components/config/endpoint.py#133\n\n\u003e If we are changing the behavior to LUCI Config push the new config to the service\n\nGood point. Maybe `config.Consumer` then? As in a service that consumes configs (and validates what it consumes...). Slightly less overloaded than \"host\".",
+      "parentUuid": "6362fe5e_6fc96c5d",
+      "range": {
+        "startLine": 411,
+        "startChar": 8,
+        "endLine": 411,
+        "endChar": 18
+      },
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3adfd44e_7ba8b820",
         "filename": "common/proto/config/service_config.proto",
         "patchSetId": 2
