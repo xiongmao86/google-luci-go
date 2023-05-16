@@ -22,6 +22,7 @@ import (
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/proto/config"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/config/cfgclient"
 	"go.chromium.org/luci/config/validation"
@@ -171,6 +172,10 @@ func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts mo
 
 	// Install the validation endpoint.
 	InstallHandlers(host.Routes(), middleware, m.opts.Rules)
+
+	config.RegisterConfigHostServer(host, &configHostServer{
+		rules: m.opts.Rules,
+	})
 
 	return ctx, nil
 }
