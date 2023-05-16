@@ -60,7 +60,21 @@ func (srv configHostServer) GetMetadata(ctx context.Context, _ *emptypb.Empty) (
 	if err := srv.checkCaller(ctx); err != nil {
 		return nil, err
 	}
-	return nil, status.Errorf(codes.Unimplemented, "method GetMetadata not implemented")
+	patterns, err := srv.rules.ConfigPatterns(ctx)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "failed to collect the list of validation patterns: %s", err)
+	}
+	ret := &config.ServiceMetadata{}
+	if len(patterns) > 0 {
+		ret.ConfigPatterns = make([]*config.ConfigPattern, len(patterns))
+		for i, pattern := range patterns {
+			ret.ConfigPatterns[i] = &config.ConfigPattern{
+				ConfigSet: pattern.ConfigSet.String(),
+				Path:      pattern.Path.String(),
+			}
+		}
+	}
+	return ret, nil
 }
 
 // ValidateConfig implements config.ValidateConfig.
@@ -78,7 +92,8 @@ func (srv configHostServer) checkCaller(ctx context.Context) error {
 		logging.Errorf(ctx, "Failed to get LUCI Config service account: %s", err)
 		return status.Errorf(codes.Internal, "failed to get LUCI Config service account")
 	}
-	if caller := auth.CurrentIdentity(ctx); caller.Kind() == identity.User && caller.Value() == configServiceAccount {
+	caller := auth.CurrentIdentity(ctx)
+	if caller.Kind() == identity.User && caller.Value() == configServiceAccount {
 		return nil
 	}
 	switch admin, err := auth.IsMember(ctx, adminGroup); {
@@ -88,7 +103,7 @@ func (srv configHostServer) checkCaller(ctx context.Context) error {
 	case admin:
 		return nil
 	}
-	return status.Errorf(codes.PermissionDenied, "%q is not authorized")
+	return status.Errorf(codes.PermissionDenied, "%q is not authorized", caller)
 }
 
 // InstallHandlers installs the metadata and validation handlers that use
