@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c845952b_44daddbb",
+        "filename": "milo/ui/src/pages/build_page/overview_tab/failed_tests_section.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-16T05:00:10Z",
+      "side": 1,
+      "message": "dimension and value needs to be URL component encoded, as they can contain special characters like \u0027 \u0027.",
+      "range": {
+        "startLine": 92,
+        "startChar": 92,
+        "endLine": 92,
+        "endChar": 115
+      },
+      "revId": "748fba82df506cc9eafc9e26c61ced6ef9fd287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f929ba10_4a441a13",
+        "filename": "milo/ui/src/pages/test_results_tab/test_variants_table/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-16T05:00:10Z",
+      "side": 1,
+      "message": "likewise",
+      "range": {
+        "startLine": 164,
+        "startChar": 85,
+        "endLine": 164,
+        "endChar": 110
+      },
+      "revId": "748fba82df506cc9eafc9e26c61ced6ef9fd287b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
