@@ -91,6 +91,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "49b80e56_77fbf591",
+        "filename": "common/proto/config/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-16T21:44:53Z",
+      "side": 1,
+      "message": "Oops, sorry, I don\u0027t know how I missed the handler changes in this CL. I get what you mean. But I\u0027m still confused why not following the existing validation mechanism?\n\nBesides, it actually registers a **grpc** server not a prpc server.",
+      "parentUuid": "8b99e6f3_4de697b1",
+      "range": {
+        "startLine": 411,
+        "startChar": 8,
+        "endLine": 411,
+        "endChar": 18
+      },
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3adfd44e_7ba8b820",
         "filename": "common/proto/config/service_config.proto",
         "patchSetId": 2
