@@ -173,7 +173,17 @@ func (m *serverModule) Initialize(ctx context.Context, host module.Host, opts mo
 	// Install the validation endpoint.
 	InstallHandlers(host.Routes(), middleware, m.opts.Rules)
 
-	config.RegisterConfigHostServer(host, &configHostServer{})
+	config.RegisterConfigHostServer(host, &configHostServer{
+		rules: m.opts.Rules,
+		getConfigServiceAccountFn: func(ctx context.Context) (string, error) {
+			// Grab the expected service account ID of the LUCI Config service we use.
+			info, err := m.configServiceInfo(ctx)
+			if err != nil {
+				return "", err
+			}
+			return info.ServiceAccountName, nil
+		},
+	})
 
 	return ctx, nil
 }
