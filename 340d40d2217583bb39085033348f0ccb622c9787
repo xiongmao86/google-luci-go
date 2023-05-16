@@ -115,6 +115,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6362fe5e_6fc96c5d",
+        "filename": "common/proto/config/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-16T22:38:10Z",
+      "side": 1,
+      "message": "\u003e Before discussing the naming, I think you might misunderstand how the current cfgmodule works on applications\u0027 side.\n\u003e \n\u003e Take Buildbucket as an example, It registers cfgmoulde when starting the application [1], The cfgmodule auto-register the validation routes and installed the handlers [2]. Application side doesn\u0027t have to implemented these ValidateConfig api. Buildbucket registers the validation rules here [3]. So When Config_service sends a validation request, it will be handled here [4]. Therefore, we don\u0027t need to define these rpc protos at here.\n\u003e \n\u003e I\u0027m thinking one way to distinguish if\u0027s a validate request from v1 or v2 config_service is to set some key-value pair on the header[5], when it tries to decode to a ValidationRequestMessage.\n\nI think you might already figure it out. But for propensity, this change actually propose to expose a new prpc service on the application for getting the service metadata and validation. The existing mechanism, as you pointed out in [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/config/server/cfgmodule/handler.go;l\u003d33-52), register separate routes on the applications. Similar to the existing mechanism, the new prpc service will also be registered automatically and application developer would only need to focus on adding the validation rules.\n\n\u003e Oops, sorry, I don\u0027t know how I missed the handler changes in this CL. I get what you mean. But I\u0027m still confused why not following the existing validation mechanism?\n\nI\u0027m not sure what is the historical background of the existing mechanism. I think the new prpc solution is cleaner as the application/service no longer need to provide various different urls ([here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/config/service_config.proto;l\u003d210-211?q\u003dcommon%2Fproto%2Fconfig%2Fservice_config.proto) and [here](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/common/proto/config/service_config.proto;l\u003d358;drc\u003de7ec927c712a003d6d18f32280b5b1747573c4b0)). As long as the service provides the service point, LUCI Config will know immediately how to get the service metadata and validate because the exact same protocol will be applied to the communication between the LUCI Config service and all the applications/services. Also, it provides slightly better debugability as the apis will show up in rpcexplorer.\n\nThe migration cost imo is very similar even we use the existing mechanism and use a header to differentiate. We still need to define in the services.cfg whether a service can talk in new protocol and the service will need to be redeployed to support the new protocol.\n\n\u003e Besides, it actually registers a grpc server not a prpc server.\n\nI don\u0027t think that\u0027s true. The `host` actually knows how to [register the service to prpc server](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/server.go;l\u003d1298-1301;drc\u003d6cb8ab9491d3abf4de6193feb625ede1884395b7).\n\n\u003e How about just Validation? Then the full service name would be config.Validation.\n\nAh, I forget to mention that. I think the Validation is an good name for now. The only concern is that it\u0027s not future proof. If we are changing the behavior to LUCI Config push the new config to the service (i.e. calling a new api with the new revision), Validation would not be an ideal service name. Well, following YAGNI principle, I think I might just go with Validaiton then.",
+      "parentUuid": "49b80e56_77fbf591",
+      "range": {
+        "startLine": 411,
+        "startChar": 8,
+        "endLine": 411,
+        "endChar": 18
+      },
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3adfd44e_7ba8b820",
         "filename": "common/proto/config/service_config.proto",
         "patchSetId": 2
