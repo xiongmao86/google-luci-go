@@ -167,6 +167,14 @@ func ValidateTestMetadata(tmd *pb.TestMetadata) error {
 			return errors.Annotate(err, "location").Err()
 		}
 	}
+	if tmd.Properties != nil {
+		if tmd.PropertiesSchema == "" {
+			return errors.New("properties_schema must be specified with non-empty properties")
+		}
+		if err := ValidateProperties(tmd.Properties); err != nil {
+			return errors.Annotate(err, "properties").Err()
+		}
+	}
 	return nil
 }
 
