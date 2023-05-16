@@ -40,6 +40,13 @@ const (
 	metaDataFormatVersion = "1.0"
 )
 
+type configHostServer struct {
+	config.UnimplementedConfigHostServer
+
+	// Rules is a rule set to use for the config validation.
+	rules *validation.RuleSet
+}
+
 // InstallHandlers installs the metadata and validation handlers that use
 // the given validation rules.
 //
