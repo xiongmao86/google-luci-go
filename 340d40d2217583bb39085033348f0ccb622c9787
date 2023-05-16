@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba388181_c47f1e2e",
+        "filename": "common/proto/config/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-16T18:32:26Z",
+      "side": 1,
+      "message": "I\u0027m running out of name on how to name this service. `service Services` sounds stupid. `service Config` or `service Configs` is a bit ambiguous because the service name on LUCI Config is the same. `ConfigHost` is also mehh... Maybe we could name the service `Config` here and name the service on LUCI Config service `LUCIConfig`? WDYT @yuanjunh@google.com?",
+      "range": {
+        "startLine": 411,
+        "startChar": 8,
+        "endLine": 411,
+        "endChar": 18
+      },
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3adfd44e_7ba8b820",
+        "filename": "common/proto/config/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-16T18:32:26Z",
+      "side": 1,
+      "message": "This is the exact same copy of `ValidationResponseMessage`. I think a new message is better if I need to modify the message later so that I don\u0027t need to touch any existing code.",
+      "range": {
+        "startLine": 452,
+        "startChar": 8,
+        "endLine": 452,
+        "endChar": 30
+      },
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
