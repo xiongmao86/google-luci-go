@@ -34,6 +34,24 @@
       "parentUuid": "1a1c8e89_f5e61b32",
       "revId": "aab64966815742f26898432ca3f2a9ab04a752f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f573e5b7_9e471982",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-17T03:42:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b0ab6e7_16502c73",
+      "revId": "aab64966815742f26898432ca3f2a9ab04a752f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
