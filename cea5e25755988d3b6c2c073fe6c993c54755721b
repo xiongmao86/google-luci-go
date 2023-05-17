@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99de5c25_c89f1eef",
+        "filename": "buildbucket/appengine/internal/buildtoken/buildtoken.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-17T21:43:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b925f012_2edd498c",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "cea5e25755988d3b6c2c073fe6c993c54755721b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "288b9eae_be405d21",
@@ -89,6 +113,24 @@
       "side": 1,
       "message": "Do you mean to keep using BuildTokenHeader for now because of kitchen?",
       "parentUuid": "288b9eae_be405d21",
+      "revId": "cea5e25755988d3b6c2c073fe6c993c54755721b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54fa01e3_068fe3d0",
+        "filename": "buildbucket/appengine/rpc/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-17T21:43:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27adc257_95914587",
       "revId": "cea5e25755988d3b6c2c073fe6c993c54755721b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
