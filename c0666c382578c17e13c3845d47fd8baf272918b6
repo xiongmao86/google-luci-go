@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5ea68ef5_a45582cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-17T00:40:08Z",
+      "side": 1,
+      "message": "Consider we\u0027ll likely Envoy proxy container for other Cloud Run services, and it is generic enough, please move it to https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/main/server/cmd/ which is a dumping ground for generic server-related binaries and tools \n\nMaybe call the directory `envoy-cloudrun`?\n\nThen we should hook it up right away to the docker image builder in https://chromium.googlesource.com/infra/infra/+/refs/heads/main/build/images/. I can do that when this CL lands.",
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "985b74f8_2cf37343",
         "filename": "config_service/cmd/envoy/Dockerfile",
         "patchSetId": 4
@@ -48,6 +65,121 @@
       "writtenOn": "2023-05-15T21:38:42Z",
       "side": 1,
       "message": "Not sure if there will be a better way to be honest. This is kinda checking it in the CI/CD pipeline already but we may want to extend the check to presubmit.",
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a33bea67_dd18f74a",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-17T00:40:08Z",
+      "side": 1,
+      "message": "Consider emitting JSON logs like in [1]. They should be recognized by Cloud Run runtime and converted to Cloud Logging entries. Except I don\u0027t know how it looks like for multi-container Cloud Run deployments.\n\n[1]: https://chrome-internal.googlesource.com/infradata/k8s/+/refs/heads/main/examples/helloworld/generated/envoy.gen.yaml#306",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 100
+      },
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee22858_62ebc9eb",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-17T00:40:08Z",
+      "side": 1,
+      "message": "cool, didn\u0027t know about this",
+      "range": {
+        "startLine": 30,
+        "startChar": 18,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3d5bf4_b77a7a28",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-17T00:40:08Z",
+      "side": 1,
+      "message": "need to set `timeout`, otherwise default 15s will be used, which is way too low for many requests, see https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/route/v3/route_components.proto#config-route-v3-routeaction",
+      "range": {
+        "startLine": 31,
+        "startChar": 16,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22939023_7e47d933",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-17T00:40:08Z",
+      "side": 1,
+      "message": "We may need to tweak circuit breakers parameters, since default are potentially reachable (ResultDB cluster was reaching them). See https://www.envoyproxy.io/docs/envoy/latest/api-v3/config/cluster/v3/circuit_breaker.proto#config-cluster-v3-circuitbreakers-thresholds\n\nCan be done later. I think default might be OK for this use case of proxying a single localhost process.",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7438f1d6_abc34db1",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-17T00:40:08Z",
+      "side": 1,
+      "message": "This seems excessive. Establishing a connection to localhost should be super fast. But also doesn\u0027t really matter (because it likely will be super fast...).",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 24
+      },
       "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -71,6 +203,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c216ec5_feee1234",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-17T00:40:08Z",
+      "side": 1,
+      "message": "I don\u0027t think it is. We are not using TLS for Envoy\u003c-\u003eBackend communication.",
+      "parentUuid": "bfd5a591_d9db525f",
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "433e8afe_e0ea03a7",
         "filename": "config_service/cmd/envoy/envoy.yaml",
         "patchSetId": 4
@@ -88,6 +238,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de664364_a7c93ea9",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-17T00:40:08Z",
+      "side": 1,
+      "message": "I think it is not a very useful setting for localhost communication. I think it is OK to remove `common_http_protocol_options` and keep it at default (which is 1h). It is also OK to remove the timeout completely (by setting it to 0).",
+      "parentUuid": "433e8afe_e0ea03a7",
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ea8ae42_6c76a356",
         "filename": "config_service/cmd/envoy/envoy.yaml",
         "patchSetId": 4
@@ -99,6 +267,30 @@
       "writtenOn": "2023-05-15T21:38:42Z",
       "side": 1,
       "message": "nit: you can remove it since there\u0027s no reason to force the request to be HTTP/1 afaik",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b69e8c_9915d972",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-17T00:40:08Z",
+      "side": 1,
+      "message": "I think it will default to HTTP/1 anyway because downstream is not using TLS. I think it is OK to keep it for \"symmetry\" with HTTP2 cluster below.",
+      "parentUuid": "6ea8ae42_6c76a356",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -134,6 +326,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2c746728_80816d70",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-17T00:40:08Z",
+      "side": 1,
+      "message": "+1, better to do it through Cloud Run exclusively\nDoing it through Envoy will just introduce more confusion when something doesn\u0027t work.",
+      "parentUuid": "370c891a_12e309d9",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "253f91d1_8929c30f",
         "filename": "config_service/cmd/run-service.yaml",
         "patchSetId": 4
@@ -145,6 +361,24 @@
       "writtenOn": "2023-05-15T21:38:42Z",
       "side": 1,
       "message": "I\u0027m curious what is purpose of defining the yaml file here and if you decide to keep it for a long term. The yaml file would be generated using the deployment library.",
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb460784_4405cd69",
+        "filename": "config_service/cmd/run-service.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-17T00:40:08Z",
+      "side": 1,
+      "message": "+1, lets omit it for now",
+      "parentUuid": "253f91d1_8929c30f",
       "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
