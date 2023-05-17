@@ -238,6 +238,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9149d4d1_2d3c6fcd",
+        "filename": "analysis/rpc/test_variant_analyses.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-17T04:31:03Z",
+      "side": 1,
+      "message": "If keeping a similar check, we also should have rdbperms.PermListTestExonerations.",
+      "range": {
+        "startLine": 44,
+        "startChar": 91,
+        "endLine": 44,
+        "endChar": 92
+      },
+      "revId": "902c0a9e77435fea8d8a3a65634467354d59c9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6ae462c2_b14087a1",
         "filename": "analysis/rpc/test_variant_analyses_test.go",
         "patchSetId": 5
