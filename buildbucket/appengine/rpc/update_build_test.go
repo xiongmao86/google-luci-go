@@ -39,14 +39,11 @@ import (
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
-	"go.chromium.org/luci/server/auth"
-	"go.chromium.org/luci/server/auth/authtest"
 	"go.chromium.org/luci/server/tq"
 	"go.chromium.org/luci/server/tq/tqtesting"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
-	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	taskdefs "go.chromium.org/luci/buildbucket/appengine/tasks/defs"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -560,7 +557,7 @@ func TestCheckBuildForUpdate(t *testing.T) {
 func TestUpdateBuild(t *testing.T) {
 
 	updateContextForNewBuildToken := func(ctx context.Context, buildID int64) (string, context.Context) {
-		newToken, _ := buildtoken.GenerateToken(buildID, pb.TokenBody_BUILD)
+		newToken, _ := buildtoken.GenerateToken(ctx, buildID, pb.TokenBody_BUILD)
 		ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, newToken))
 		return newToken, ctx
 	}
@@ -571,9 +568,6 @@ func TestUpdateBuild(t *testing.T) {
 	}
 
 	t.Parallel()
-
-	// Generating a token with a BuildID of 1
-	tk, _ := buildtoken.GenerateToken(1, pb.TokenBody_BUILD)
 
 	getBuildWithDetails := func(ctx context.Context, bid int64) *model.Build {
 		b, err := getBuild(ctx, bid)
@@ -591,15 +585,11 @@ func TestUpdateBuild(t *testing.T) {
 
 	Convey("UpdateBuild", t, func() {
 		srv := &Builds{}
-		s := &authtest.FakeState{
-			Identity: "user:user",
-			FakeDB: authtest.NewFakeDB(
-				authtest.MockMembership("user:user", perm.UpdateBuildAllowedUsers),
-			),
-		}
-		ctx := auth.WithState(memory.Use(context.Background()), s)
+		ctx := memory.Use(context.Background())
 		ctx = metrics.WithServiceInfo(ctx, "svc", "job", "ins")
-		tk, ctx = updateContextForNewBuildToken(ctx, 1)
+		ctx = installTestSecret(ctx)
+
+		tk, ctx := updateContextForNewBuildToken(ctx, 1)
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
 		ctx, _ = tsmon.WithDummyInMemory(ctx)
@@ -652,11 +642,6 @@ func TestUpdateBuild(t *testing.T) {
 				"build.summary_markdown",
 			}},
 		}
-
-		Convey("permission denied, if sender is not in updater group", func() {
-			s.Identity = "anonymous:anonymous"
-			So(updateBuild(ctx, req), ShouldHaveRPCCode, codes.PermissionDenied)
-		})
 
 		Convey("open mask, empty request", func() {
 			validMasks := []struct {

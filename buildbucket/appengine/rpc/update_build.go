@@ -39,7 +39,6 @@ import (
 	"go.chromium.org/luci/server/auth"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
-	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	"go.chromium.org/luci/buildbucket/appengine/tasks"
 	taskdefs "go.chromium.org/luci/buildbucket/appengine/tasks/defs"
@@ -577,12 +576,11 @@ func updateEntities(ctx context.Context, req *pb.UpdateBuildRequest, parentID in
 
 // UpdateBuild handles a request to update a build. Implements pb.UpdateBuild.
 func (*Builds) UpdateBuild(ctx context.Context, req *pb.UpdateBuildRequest) (*pb.Build, error) {
-	switch can, err := perm.CanUpdateBuild(ctx); {
-	case err != nil:
-		return nil, appstatus.Errorf(codes.Internal, "failed to check membership of the updater group: %s", err)
-	case !can:
-		return nil, appstatus.Errorf(codes.PermissionDenied, "%q not permitted to update build", auth.CurrentIdentity(ctx))
+	_, build, err := validateToken(ctx, req.Build.Id, pb.TokenBody_BUILD)
+	if err != nil {
+		return nil, err
 	}
+
 	logging.Infof(ctx, "Received an UpdateBuild request for build-%d", req.GetBuild().GetId())
 
 	var bs model.BuildSteps
@@ -600,12 +598,6 @@ func (*Builds) UpdateBuild(ctx context.Context, req *pb.UpdateBuildRequest) (*pb
 		return nil, appstatus.BadRequest(errors.Annotate(err, "invalid mask").Err())
 	}
 
-	// TODO(crbug.com/1152628) - Use Cloud Secret Manager to validate build update tokens.
-	_, build, err := validateBuildToken(ctx, req.Build.Id, true)
-	if err != nil {
-		return nil, err
-	}
-
 	// pre-check if the build can be updated before updating it with a transaction.
 	if err := checkBuildForUpdate(updateMask, req, build); err != nil {
 		return nil, err
@@ -615,9 +607,8 @@ func (*Builds) UpdateBuild(ctx context.Context, req *pb.UpdateBuildRequest) (*pb
 	if err != nil {
 		if _, isAppStatusErr := appstatus.Get(err); isAppStatusErr {
 			return nil, err
-		} else {
-			return nil, appstatus.Errorf(codes.Internal, "failed to update the build entity: %s", err)
 		}
+		return nil, appstatus.Errorf(codes.Internal, "failed to update the build entity: %s", err)
 	}
 	experiments := stringset.NewFromSlice(build.Proto.GetInput().GetExperiments()...)
 	if experiments.Has("luci.debug.dump_buildsecret_for_manual_debugging") {

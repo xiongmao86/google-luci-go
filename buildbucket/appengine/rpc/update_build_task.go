@@ -16,6 +16,7 @@ package rpc
 
 import (
 	"context"
+	"strconv"
 	"strings"
 
 	"google.golang.org/grpc/codes"
@@ -118,13 +119,17 @@ func updateTaskEntity(ctx context.Context, req *pb.UpdateBuildTaskRequest, build
 }
 
 func (*Builds) UpdateBuildTask(ctx context.Context, req *pb.UpdateBuildTaskRequest) (*pb.Task, error) {
-	if err := validateUpdateBuildTaskRequest(ctx, req); err != nil {
-		return nil, appstatus.Errorf(codes.InvalidArgument, "%s", err)
+	buildID, err := strconv.ParseInt(req.GetBuildId(), 10, 64)
+	if err != nil {
+		return nil, appstatus.BadRequest(errors.Annotate(err, "bad build id").Err())
 	}
-
-	_, bld, err := validateBuildTaskToken(ctx, req.GetBuildId())
+	_, bld, err := validateToken(ctx, buildID, pb.TokenBody_TASK)
 	if err != nil {
 		return nil, appstatus.BadRequest(errors.Annotate(err, "invalid build").Err())
+	}
+
+	if err := validateUpdateBuildTaskRequest(ctx, req); err != nil {
+		return nil, appstatus.Errorf(codes.InvalidArgument, "%s", err)
 	}
 
 	// Pre-check if the task can be updated before updating it with a transaction.
@@ -140,9 +145,8 @@ func (*Builds) UpdateBuildTask(ctx context.Context, req *pb.UpdateBuildTaskReque
 	if err != nil {
 		if _, isAppStatusErr := appstatus.Get(err); isAppStatusErr {
 			return nil, err
-		} else {
-			return nil, appstatus.Errorf(codes.Internal, "failed to update the build entity: %s", err)
 		}
+		return nil, appstatus.Errorf(codes.Internal, "failed to update the build entity: %s", err)
 	}
 
 	return build.Infra.Backend.Task, nil
