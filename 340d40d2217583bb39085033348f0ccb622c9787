@@ -18,6 +18,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6500c5_04f299d2",
+        "filename": "common/proto/config/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-17T01:39:24Z",
+      "side": 1,
+      "message": "To clarify, a `service_url` field will be added instead of renaming this field.",
+      "range": {
+        "startLine": 218,
+        "startChar": 9,
+        "endLine": 218,
+        "endChar": 21
+      },
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ba388181_c47f1e2e",
@@ -163,6 +186,53 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9c0a1e73_599c1e7f",
+        "filename": "common/proto/config/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-17T01:39:24Z",
+      "side": 1,
+      "message": "\u003e The host actually knows how to register the service to prpc server.\n\nGood to know this feature. \n\nChatted offline. Exposing prpc handlers looks good.",
+      "parentUuid": "d2170cc5_8e6d0e23",
+      "range": {
+        "startLine": 411,
+        "startChar": 8,
+        "endLine": 411,
+        "endChar": 18
+      },
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdfa1f45_dc7399e2",
+        "filename": "common/proto/config/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-17T01:39:24Z",
+      "side": 1,
+      "message": "typo:ValidateConfigResponse",
+      "range": {
+        "startLine": 451,
+        "startChar": 3,
+        "endLine": 451,
+        "endChar": 24
+      },
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3adfd44e_7ba8b820",
         "filename": "common/proto/config/service_config.proto",
         "patchSetId": 2
@@ -179,6 +249,86 @@
         "startChar": 8,
         "endLine": 452,
         "endChar": 30
+      },
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e97abb_8eb5bd7b",
+        "filename": "config/server/cfgmodule/handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-17T01:39:24Z",
+      "side": 1,
+      "message": "nit: comment? So when new developers read the code, they won\u0027t confuse why there are two sets of validation mechanism.",
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "396c8c25_fc2c5e1f",
+        "filename": "config/server/cfgmodule/handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-17T01:39:24Z",
+      "side": 1,
+      "message": "something like: `for Luci-config v1 protocal`.",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 30
+      },
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0b320e_95ad7607",
+        "filename": "config/server/cfgmodule/module.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-17T01:39:24Z",
+      "side": 1,
+      "message": "nit: add `v1` in the comment",
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae969b9_e77f77e4",
+        "filename": "config/server/cfgmodule/module.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-17T01:39:24Z",
+      "side": 1,
+      "message": "nit: add a comment like `Install Luci-config v2 validation handlers`",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 7
       },
       "revId": "340d40d2217583bb39085033348f0ccb622c9787",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
