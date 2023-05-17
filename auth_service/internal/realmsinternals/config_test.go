@@ -1017,7 +1017,7 @@ func TestUpdateRealms(t *testing.T) {
 						ConfigBody:   configBody,
 					},
 				}
-				err := UpdateRealms(ctx, testPermissionsDB(false), revs)
+				err := UpdateRealms(ctx, testPermissionsDB(false), revs, false)
 				So(err, ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 

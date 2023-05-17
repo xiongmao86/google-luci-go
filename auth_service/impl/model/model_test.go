@@ -24,6 +24,10 @@ import (
 	"go.chromium.org/luci/auth_service/api/configspb"
 	"go.chromium.org/luci/auth_service/api/taskspb"
 	"go.chromium.org/luci/auth_service/impl/info"
+	"go.chromium.org/luci/auth_service/internal/permissions"
+	"go.chromium.org/luci/auth_service/internal/realmsinternals"
+	realmsconf "go.chromium.org/luci/common/proto/realms"
+	"go.chromium.org/luci/config"
 	"go.chromium.org/luci/gae/filter/txndefer"
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
@@ -1506,12 +1510,97 @@ func TestAuthRealmsConfig(t *testing.T) {
 		_, err = GetAuthProjectRealms(ctx, testProject)
 		So(err, ShouldBeNil)
 
-		err = DeleteAuthProjectRealms(ctx, testProject)
+		err = DeleteAuthProjectRealms(ctx, testProject, false)
 		So(err, ShouldBeNil)
 		So(ts.Tasks(), ShouldHaveLength, 2)
 
-		err = DeleteAuthProjectRealms(ctx, testProject)
+		err = DeleteAuthProjectRealms(ctx, testProject, false)
 		So(err, ShouldErrLike, datastore.ErrNoSuchEntity)
+	})
+
+	Convey("Testing UpdateAuthProjectRealms", t, func() {
+		ctx, ts := getCtx()
+
+		testProjectFromCfg := "cfg-project"
+		testProjectFromDS := "ds-project"
+		testRevision := "test-revision"
+		testContentHash := "test-hash"
+		testPermissionsRev := "permissionsDB:123"
+		configBody, _ := proto.Marshal(&realmsconf.RealmsCfg{
+			Realms: []*realmsconf.Realm{
+				{
+					Name: "test-realm",
+				},
+			},
+		})
+
+		permscfg := &configspb.PermissionsConfig{
+			Role: []*configspb.PermissionsConfig_Role{
+				{
+					Name: "role/test-role",
+					Permissions: []*protocol.Permission{
+						{
+							Name: "test.project.comitter",
+						},
+					},
+				},
+			},
+			Attribute: []string{},
+		}
+
+		permissionsDB, _ := permissions.NewPermissionsDB(permscfg, &config.Meta{
+			ContentHash: testContentHash,
+			Revision:    testRevision,
+		})
+
+		realmscfg := &realmsconf.RealmsCfg{
+			Realms: []*realmsconf.Realm{
+				{
+					Name: "test-realm",
+				},
+			},
+		}
+
+		eRealms, err := realmsinternals.ExpandRealms(permissionsDB, testProjectFromCfg, realmscfg)
+		So(err, ShouldBeNil)
+
+		expandedRealmsFromCfg := []*ExpandedRealms{
+			{
+				CfgRev: &RealmsCfgRev{
+					ProjectID:    testProjectFromCfg,
+					ConfigRev:    testRevision,
+					ConfigDigest: testContentHash,
+					ConfigBody:   configBody,
+				},
+				Realms: eRealms,
+			},
+			{
+				CfgRev: &RealmsCfgRev{
+					ProjectID:    testProjectFromDS,
+					ConfigRev:    testRevision,
+					ConfigDigest: testContentHash,
+					PermsRev:     testPermissionsRev,
+				},
+				Realms: &protocol.Realms{
+					Permissions: []*protocol.Permission{
+						{
+							Name: "test-perm-2",
+						},
+					},
+					Conditions: []*protocol.Condition{},
+					Realms: []*protocol.Realm{
+						{
+							Name:     "",
+							Bindings: []*protocol.Binding{},
+							Data:     &protocol.RealmData{},
+						},
+					},
+				},
+			},
+		}
+
+		err = UpdateAuthProjectRealms(ctx, expandedRealmsFromCfg, "permissionsDB:123", false)
+		So(err, ShouldBeNil)
 	})
 
 	Convey("Testing GetAuthProjectRealmsMeta", t, func() {

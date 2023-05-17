@@ -1445,13 +1445,18 @@ func GetAuthProjectRealms(ctx context.Context, project string) (*AuthProjectReal
 //
 // Returns error if Get from datastore failed
 // Returns error if transaction delete failed
-func DeleteAuthProjectRealms(ctx context.Context, project string) error {
+func DeleteAuthProjectRealms(ctx context.Context, project string, dryRun bool) error {
 	return runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
 		authProjectRealms, err := GetAuthProjectRealms(ctx, project)
 		if err != nil {
 			return err
 		}
-		return commitEntity(authProjectRealms, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), true)
+		if dryRun {
+			logging.Infof(ctx, "dryRun deleting:\n%+v", authProjectRealms)
+			return nil
+		} else {
+			return commitEntity(authProjectRealms, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), true)
+		}
 	})
 }
 
@@ -1488,7 +1493,7 @@ type ExpandedRealms struct {
 //		Failed to create new AuthProjectRealm entity
 //		Failed to update AuthProjectRealm entity
 //		Failed to put AuthProjectRealmsMeta entity
-func UpdateAuthProjectRealms(ctx context.Context, eRealms []*ExpandedRealms, permsRev string) error {
+func UpdateAuthProjectRealms(ctx context.Context, eRealms []*ExpandedRealms, permsRev string, dryRun bool) error {
 	return runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
 		metas := []*AuthProjectRealmsMeta{}
 		existing := []*AuthProjectRealms{}
@@ -1512,16 +1517,24 @@ func UpdateAuthProjectRealms(ctx context.Context, eRealms []*ExpandedRealms, per
 				newRealm.Realms = realms
 				newRealm.ConfigRev = r.CfgRev.ConfigRev
 				newRealm.PermsRev = permsRev
-				if err := commitEntity(newRealm, now, auth.CurrentIdentity(ctx), false); err != nil {
-					return errors.Annotate(err, "failed to create new AuthProjectRealm %s", r.CfgRev.ProjectID).Err()
+				if dryRun {
+					logging.Infof(ctx, "creating:\n%+v", newRealm)
+				} else {
+					if err := commitEntity(newRealm, now, auth.CurrentIdentity(ctx), false); err != nil {
+						return errors.Annotate(err, "failed to create new AuthProjectRealm %s", r.CfgRev.ProjectID).Err()
+					}
 				}
 			} else if !bytes.Equal(existing[idx].Realms, realms) {
 				// update
 				existing[idx].Realms = realms
 				existing[idx].ConfigRev = r.CfgRev.ConfigRev
 				existing[idx].PermsRev = permsRev
-				if err := commitEntity(existing[idx], now, auth.CurrentIdentity(ctx), false); err != nil {
-					return errors.Annotate(err, "failed to update AuthProjectRealm %s", r.CfgRev.ProjectID).Err()
+				if dryRun {
+					logging.Infof(ctx, "updating:\n%+v", existing[idx])
+				} else {
+					if err := commitEntity(existing[idx], now, auth.CurrentIdentity(ctx), false); err != nil {
+						return errors.Annotate(err, "failed to update AuthProjectRealm %s", r.CfgRev.ProjectID).Err()
+					}
 				}
 			} else {
 				logging.Infof(ctx, "configs are fresh!")
@@ -1534,8 +1547,12 @@ func UpdateAuthProjectRealms(ctx context.Context, eRealms []*ExpandedRealms, per
 			currentMeta.ModifiedTS = now
 			metas = append(metas, currentMeta)
 		}
-		if err := datastore.Put(ctx, metas); err != nil {
-			return errors.Annotate(err, "failed trying to put AuthProjectRealmsMeta").Err()
+		if dryRun {
+			logging.Infof(ctx, "putting meta:\n%+v", metas)
+		} else {
+			if err := datastore.Put(ctx, metas); err != nil {
+				return errors.Annotate(err, "failed trying to put AuthProjectRealmsMeta").Err()
+			}
 		}
 		return nil
 	})
