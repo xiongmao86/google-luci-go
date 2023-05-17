@@ -16,6 +16,24 @@
       "message": "Can we add validation for the PropertiesSchema field?\n1. There should be a maximum length\n2. There should be a constraint on the content, to follow the syntax for `fullIdent` as per https://protobuf.dev/reference/protobuf/proto3-spec/#identifiers .\n\nValidation should occur regardless of whether the properties field is set.",
       "revId": "aab64966815742f26898432ca3f2a9ab04a752f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0ab6e7_16502c73",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-17T01:27:49Z",
+      "side": 1,
+      "message": "Regarding (2.) I would probably be stricter still and require `fullIdent \".\" ident`, i.e. a message name without a package name is not allowed.\n\nSo \"MyMessage\" is not valid whereas \"mypackage.MyMessage\" is, as is \"a.b.c.MyMessage\".",
+      "parentUuid": "1a1c8e89_f5e61b32",
+      "revId": "aab64966815742f26898432ca3f2a9ab04a752f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
