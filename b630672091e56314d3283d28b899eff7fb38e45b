@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "b630672091e56314d3283d28b899eff7fb38e45b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ecd515_342b6bc7",
+        "filename": "buildbucket/appengine/rpc/get_builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-17T16:59:25Z",
+      "side": 1,
+      "message": "To double check, this means that anyone has buildersGet permission can see the builder\u0027s metadata, is that intended?\n\nAlso I wonder if we should add read mask to GetBuilderRequest, I suppose not all callers need metadata, right?",
+      "range": {
+        "startLine": 131,
+        "startChar": 20,
+        "endLine": 131,
+        "endChar": 28
+      },
+      "revId": "b630672091e56314d3283d28b899eff7fb38e45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
