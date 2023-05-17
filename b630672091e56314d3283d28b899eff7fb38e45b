@@ -39,6 +39,30 @@
       },
       "revId": "b630672091e56314d3283d28b899eff7fb38e45b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c69d265c_bbe0aecc",
+        "filename": "buildbucket/appengine/rpc/get_builder.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-17T17:02:26Z",
+      "side": 1,
+      "message": "yeah I think that should be intended. If you have buildersGet perm for that bucket/builder then you should know the health.\n\nA mask would be good. Let me make the changes.",
+      "parentUuid": "88ecd515_342b6bc7",
+      "range": {
+        "startLine": 131,
+        "startChar": 20,
+        "endLine": 131,
+        "endChar": 28
+      },
+      "revId": "b630672091e56314d3283d28b899eff7fb38e45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
