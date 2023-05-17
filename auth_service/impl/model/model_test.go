@@ -1506,11 +1506,11 @@ func TestAuthRealmsConfig(t *testing.T) {
 		_, err = GetAuthProjectRealms(ctx, testProject)
 		So(err, ShouldBeNil)
 
-		err = DeleteAuthProjectRealms(ctx, testProject)
+		err = DeleteAuthProjectRealms(ctx, testProject, false)
 		So(err, ShouldBeNil)
 		So(ts.Tasks(), ShouldHaveLength, 2)
 
-		err = DeleteAuthProjectRealms(ctx, testProject)
+		err = DeleteAuthProjectRealms(ctx, testProject, false)
 		So(err, ShouldErrLike, datastore.ErrNoSuchEntity)
 	})
 

@@ -21,10 +21,12 @@ import (
 	"encoding/gob"
 	"fmt"
 	"math"
+	"math/rand"
 	"sort"
 	"sync"
 	"time"
 
+	"go.chromium.org/luci/auth_service/api/configspb"
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/auth_service/internal/permissions"
 	"go.chromium.org/luci/common/data/sortby"
@@ -55,8 +57,73 @@ type realmsMap struct {
 	cfgMap map[string]*config.Config
 }
 
-func CheckConfigChanges(permissionsDB *permissions.PermissionsDB, latest []*model.RealmsCfgRev, stored []*model.RealmsCfgRev) {
-	// TODO(cjacomet): Implement
+func RefetchConfig(ctx context.Context, permsCfg *configspb.PermissionsConfig, meta *config.Meta, dryRun bool) error {
+	latest, stored, err := GetConfigs(ctx)
+	db, err := permissions.NewPermissionsDB(permsCfg, meta)
+	if err != nil {
+		return errors.Annotate(err, "couldn't create new permissionsDB").Err()
+	}
+	return CheckConfigChanges(ctx, db, latest, stored, dryRun)
+}
+
+func CheckConfigChanges(ctx context.Context, permissionsDB *permissions.PermissionsDB, latest []*model.RealmsCfgRev, stored []*model.RealmsCfgRev, dryRun bool) error {
+	// should return callbacks?
+	//
+	latestMap := make(map[string]*model.RealmsCfgRev)
+	storedMap := make(map[string]*model.RealmsCfgRev)
+
+	for _, rev := range latest {
+		latestMap[rev.ProjectID] = rev
+	}
+
+	for _, rev := range stored {
+		storedMap[rev.ProjectID] = rev
+	}
+
+	// assert that lengths are equal
+	if len(latestMap) != len(latest) {
+
+	}
+
+	if len(storedMap) != len(stored) {
+
+	}
+
+	// Shuffling helps to progress if one of the configs is somehow very
+	// problematic (e.g. causes OOM). When the cron job is repeatedly retried, all
+	// healthy configs will eventually be processed before the problematic ones.
+	latest = latest[:]
+	rand.New(rand.NewSource(time.Now().UnixNano()))
+	rand.Shuffle(len(latest), func(i, j int) { latest[i], latest[j] = latest[j], latest[i] })
+
+	reEval := []*model.RealmsCfgRev{}
+
+	// Detect changed realms.cfg and ones that need reevaluation
+	for _, rev := range latest {
+		if current, ok := storedMap[rev.ProjectID]; !ok || current.ConfigDigest != rev.ConfigDigest {
+			if err := UpdateRealms(ctx, permissionsDB, []*model.RealmsCfgRev{rev}, dryRun); err != nil {
+				return errors.Annotate(err, "failed trying to update realm in %s", rev.ProjectID).Err()
+			}
+		} else if current.PermsRev != permissionsDB.Rev {
+			reEval = append(reEval, rev)
+		}
+	}
+
+	for _, rev := range stored {
+		if _, ok := latestMap[rev.ProjectID]; !ok {
+			if err := DeleteRealms(ctx, rev.ProjectID, dryRun); err != nil {
+				return errors.Annotate(err, "failed trying to delete realm in %s", rev.ProjectID).Err()
+			}
+		}
+	}
+
+	batchSize := int(math.Floor(float64(len(reEval)) / 10.0))
+	for i := 0; i < len(reEval); i += batchSize {
+		if err := UpdateRealms(ctx, permissionsDB, reEval[i:i+batchSize], dryRun); err != nil {
+			return errors.Annotate(err, "failed trying to re-evaluate realms").Err()
+		}
+	}
+	return nil
 }
 
 // UpdateRealms updates realms for projects given the fetched or previously processed realms.cfg.
@@ -67,7 +134,7 @@ func CheckConfigChanges(permissionsDB *permissions.PermissionsDB, latest []*mode
 //		Unmarshalling proto error
 //		Failed Realm Expansion
 //		Failed to update datastore with Realms changes
-func UpdateRealms(ctx context.Context, db *permissions.PermissionsDB, revs []*model.RealmsCfgRev) error {
+func UpdateRealms(ctx context.Context, db *permissions.PermissionsDB, revs []*model.RealmsCfgRev, dryRun bool) error {
 	expanded := []*model.ExpandedRealms{}
 	for _, r := range revs {
 		logging.Infof(ctx, "expanding realms of project \"%s\"...", r.ProjectID)
@@ -97,7 +164,7 @@ func UpdateRealms(ctx context.Context, db *permissions.PermissionsDB, revs []*mo
 	}
 
 	logging.Infof(ctx, "entering transaction")
-	if err := model.UpdateAuthProjectRealms(ctx, expanded, db.Rev); err != nil {
+	if err := model.UpdateAuthProjectRealms(ctx, expanded, db.Rev, dryRun); err != nil {
 		return err
 	}
 	logging.Infof(ctx, "transaction landed")
@@ -105,8 +172,8 @@ func UpdateRealms(ctx context.Context, db *permissions.PermissionsDB, revs []*mo
 }
 
 // DeleteRealms will try to delete the AuthProjectRealms for a given projectID.
-func DeleteRealms(ctx context.Context, projectID string) error {
-	switch err := model.DeleteAuthProjectRealms(ctx, projectID); {
+func DeleteRealms(ctx context.Context, projectID string, dryRun bool) error {
+	switch err := model.DeleteAuthProjectRealms(ctx, projectID, dryRun); {
 	case err == datastore.ErrNoSuchEntity:
 		return errors.Annotate(err, "realms for %s do not exist or have already been deleted", projectID).Err()
 	case err != nil:
