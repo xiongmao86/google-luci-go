@@ -1,0 +1,262 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2165c7_79fcfeb6",
+        "filename": "analysis/proto/v1/test_variant_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-17T04:29:36Z",
+      "side": 1,
+      "message": "Perhaps name TestVariantBranches? or merge with TestVariants service which also provides analysis about Test Variants?\n\n(so far we have omitted the name \u0027Analysis\u0027 from an LUCI Analysis services, since most of them are about that in one way or another).",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 27
+      },
+      "revId": "902c0a9e77435fea8d8a3a65634467354d59c9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db160df1_94335f0d",
+        "filename": "analysis/proto/v1/test_variant_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-17T04:29:36Z",
+      "side": 1,
+      "message": "Should this now read `GetTestVariantBranch(Segments)Request?\n\nWhatever name we pick, we should update this to be consistent:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/proto/bq/test_variant_branch_row.proto?q\u003dTestVariantBranchRow\u0026type\u003dcs",
+      "range": {
+        "startLine": 39,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "902c0a9e77435fea8d8a3a65634467354d59c9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e7a556c_59e79695",
+        "filename": "analysis/proto/v1/test_variant_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-17T04:29:36Z",
+      "side": 1,
+      "message": "https://google.aip.dev/131 would specify that the request must contain only one field: `name`.\n\nE.g. projects/{PROJECT}/test/{TEST_ID}/variant/{VARIANT_HASH}/ref/{REF_HASH}.",
+      "revId": "902c0a9e77435fea8d8a3a65634467354d59c9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eaf5b25_59c4345b",
+        "filename": "analysis/proto/v1/test_variant_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-17T04:29:36Z",
+      "side": 1,
+      "message": "nit: funny indentation here",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 3
+      },
+      "revId": "902c0a9e77435fea8d8a3a65634467354d59c9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73b6ea7e_bcc24e38",
+        "filename": "analysis/proto/v1/test_variant_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-17T04:29:36Z",
+      "side": 1,
+      "message": "A brief comment would be useful. \"Represents changepoint analysis for a particular (project, test, variant, ref).\"",
+      "revId": "902c0a9e77435fea8d8a3a65634467354d59c9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d83b034_389ab67c",
+        "filename": "analysis/proto/v1/test_variant_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-17T04:29:36Z",
+      "side": 1,
+      "message": "update name to TestVariantBranch(Segments)?",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 27
+      },
+      "revId": "902c0a9e77435fea8d8a3a65634467354d59c9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69325ffd_6045db9e",
+        "filename": "analysis/proto/v1/test_variant_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-17T04:29:36Z",
+      "side": 1,
+      "message": "perhaps just \u0027ref\u0027? (for consistency with ref_hash)?",
+      "range": {
+        "startLine": 77,
+        "startChar": 29,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "902c0a9e77435fea8d8a3a65634467354d59c9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0bb319c_d973550e",
+        "filename": "analysis/proto/v1/test_variant_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-17T04:29:36Z",
+      "side": 1,
+      "message": "This proto should be moved to luci.analysis.v1, to reflect that it may be externally consumed.",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 54
+      },
+      "revId": "902c0a9e77435fea8d8a3a65634467354d59c9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac406311_f36e1618",
+        "filename": "analysis/proto/v1/test_variant_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-17T04:29:36Z",
+      "side": 1,
+      "message": "Brief comment on this one and PositionVerdict would be good.",
+      "revId": "902c0a9e77435fea8d8a3a65634467354d59c9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be9a86ff_10004dca",
+        "filename": "analysis/proto/v1/test_variant_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-17T04:29:36Z",
+      "side": 1,
+      "message": "nit: not required, this can be obtained by taking the length of the verdicts list?",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 19
+      },
+      "revId": "902c0a9e77435fea8d8a3a65634467354d59c9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9c17a2_c13a0714",
+        "filename": "analysis/rpc/test_variant_analyses.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-17T04:29:36Z",
+      "side": 1,
+      "message": "This check is not consistent with the design, see section\n`Access Control \u003e Restricting access to segments in user-facing tools`.\n\nImplementing the ACL model will take more effort. To unblock you, I suggest either:\n- We check the root realm for the project (which means the user has access in every realm), OR\n- We treat this as a LUCI Analysis admin-only RPC for now, and limit access only to LUCI Analysis admins, like this: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/admin/server.go?q\u003dservice-luci-analysis-admins\u0026type\u003dcs",
+      "range": {
+        "startLine": 44,
+        "startChar": 63,
+        "endLine": 44,
+        "endChar": 91
+      },
+      "revId": "902c0a9e77435fea8d8a3a65634467354d59c9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ae462c2_b14087a1",
+        "filename": "analysis/rpc/test_variant_analyses_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-17T04:29:36Z",
+      "side": 1,
+      "message": "nit: ref_hash",
+      "range": {
+        "startLine": 90,
+        "startChar": 18,
+        "endLine": 90,
+        "endChar": 25
+      },
+      "revId": "902c0a9e77435fea8d8a3a65634467354d59c9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
