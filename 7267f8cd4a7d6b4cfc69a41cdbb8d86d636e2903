@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da40a3c_7590a0cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-17T21:50:28Z",
+      "side": 1,
+      "message": "PTAL. I suspect the explanation sounds like gibberish... But basically I noticed some requests failing with HTTP 401 error and traced them to bots trying to reboot after running a task for longer than 1h.",
+      "revId": "7267f8cd4a7d6b4cfc69a41cdbb8d86d636e2903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
