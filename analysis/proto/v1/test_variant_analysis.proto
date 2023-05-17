@@ -1,0 +1,123 @@
+// Copyright 2023 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+syntax = "proto3";
+
+package luci.analysis.v1;
+
+import "google/api/field_behavior.proto";
+import "google/protobuf/timestamp.proto";
+import "go.chromium.org/luci/analysis/proto/v1/common.proto";
+import "go.chromium.org/luci/analysis/internal/changepoints/proto/output_buffer.proto";
+
+option go_package = "go.chromium.org/luci/analysis/proto/v1;analysispb";
+
+// For reading test variant analyses from Spanner.
+// At the moment, this enables us to inspect the state of a test variant
+// analysis in Spanner (which cannot easily inspected using SQL queries,
+// because the data is encoded).
+// In the future, it may be used for displaying the test variant analyses in
+// the UI, etc..
+service TestVariantAnalyses {
+  // Retrieves the current state of test variant analysis.
+  rpc Get(GetTestVariantAnalysisRequest) returns (
+    TestVariantAnalysis) {};
+}
+
+// A request message for `TestVariantAnalysis.Get` RPC.
+message GetTestVariantAnalysisRequest {
+  // Required. The LUCI Project of the test variant analysis.
+  string project = 1
+    [(google.api.field_behavior) = REQUIRED];
+
+  // Required. The test ID of the test variant analysis.
+  string test_id = 2
+    [(google.api.field_behavior) = REQUIRED];
+
+  // Required. The variant hash of the test variant analysis.
+  string variant_hash = 3
+    [(google.api.field_behavior) = REQUIRED];
+
+  // Required. The identity of the branch of the test variant analysis,
+  // as 16 lowercase hexadecimal characters.
+  string ref_hash = 4
+  [(google.api.field_behavior) = REQUIRED];
+}
+
+message TestVariantAnalysis {
+  // The LUCI Project. E.g. "chromium".
+  string project = 1;
+
+  // The identity of the test.
+  string test_id = 2;
+
+  // Hash of the variant, as 16 lowercase hexadecimal characters.
+  // E.g. "96c68dc946ab4068".
+  string variant_hash = 3;
+
+  // Hash of the source branch, as 16 lowercase hexadecimal characters.
+  string ref_hash = 4;
+
+  // Describes one specific way of running the test, e.g. a specific bucket,
+  // builder and a test suite.
+  luci.analysis.v1.Variant variant = 5;
+
+  // The branch in source control.
+  luci.analysis.v1.SourceRef source_ref = 6;
+
+  // The finalized segments in the output buffer.
+  repeated luci.analysis.internal.changepoints.Segment finalized_segments = 7;
+
+  // The finalizing segment in the output buffer.
+  luci.analysis.internal.changepoints.Segment finalizing_segment = 8;
+
+  // The hot input buffer.
+  InputBuffer hot_buffer = 9;
+
+  // The cold input buffer.
+  InputBuffer cold_buffer = 10;
+
+  // Additionally we may want to return the segmentize input buffer as well
+  // (maybe to show in the UI), but we will do it when we need it.
+}
+
+message InputBuffer {
+  // The number of test verdicts in the input buffer.
+  int64 length = 1;
+
+  // Verdicts, sorted by commit position (oldest first), and
+  // then result time (oldest first).
+  repeated PositionVerdict verdicts = 2;
+}
+
+message PositionVerdict {
+  // The commit position for the verdict.
+  int64 commitPosition = 1;
+
+  // The time that this verdict is produced, truncated to the nearest hour.
+  google.protobuf.Timestamp hour = 2;
+
+  // Whether the verdict is exonerated or not.
+  bool is_exonerated = 3;
+
+  message Run {
+    // Number of non-skipped expected results in the run.
+    int64 expected_result_count = 1;
+    // Number of non-skipped unexpected results in the run.
+    int64 unexpected_result_count = 2;
+    // Whether this run is a duplicate run.
+    bool is_duplicate = 3;
+  }
+  repeated Run runs = 4;
+}
