@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e95e7e07_e06eb75e",
+        "filename": "resultdb/pbutil/test_result_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-17T03:47:51Z",
+      "side": 1,
+      "message": "nit: prefer to write out the actual string, so we can check it is of the form \"properties_schema: \" and makes sense.",
+      "range": {
+        "startLine": 455,
+        "startChar": 37,
+        "endLine": 455,
+        "endChar": 95
+      },
+      "revId": "8bf3867ca15acff00e9a35bbffb65f581ef8e16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
