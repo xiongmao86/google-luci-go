@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a1c8e89_f5e61b32",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-17T01:24:08Z",
+      "side": 1,
+      "message": "Can we add validation for the PropertiesSchema field?\n1. There should be a maximum length\n2. There should be a constraint on the content, to follow the syntax for `fullIdent` as per https://protobuf.dev/reference/protobuf/proto3-spec/#identifiers .\n\nValidation should occur regardless of whether the properties field is set.",
+      "revId": "aab64966815742f26898432ca3f2a9ab04a752f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
