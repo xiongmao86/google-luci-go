@@ -126,7 +126,8 @@ func (*Builders) GetBuilder(ctx context.Context, req *pb.GetBuilderRequest) (*pb
 	}
 
 	return &pb.BuilderItem{
-		Id:     req.Id,
-		Config: builder.Config,
+		Id:       req.Id,
+		Config:   builder.Config,
+		Metadata: builder.Metadata,
 	}, nil
 }
