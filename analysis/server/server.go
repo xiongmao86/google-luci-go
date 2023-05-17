@@ -102,6 +102,7 @@ func Main(init func(srv *luciserver.Server) error) {
 		analysispb.RegisterTestVariantsServer(srv, rpc.NewTestVariantsServer())
 		analysispb.RegisterTestHistoryServer(srv, rpc.NewTestHistoryServer())
 		analysispb.RegisterBuganizerTesterServer(srv, rpc.NewBuganizerTesterServer())
+		analysispb.RegisterTestVariantAnalysesServer(srv, rpc.NewTestVariantAnalysesServer())
 
 		// GAE crons.
 		updateAnalysisAndBugsHandler := updater.NewHandler(srv.Options.CloudProject, srv.Options.Prod)
