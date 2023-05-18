@@ -53,6 +53,8 @@ PB.E = {
     [5] = "ERR_MISSING_ACCOUNT",
     ["ERR_POLICY_REQUIRED"] = 6,
     [6] = "ERR_POLICY_REQUIRED",
+    ["ERR_UNRESOLVED_SPILL"] = 7,
+    [7] = "ERR_UNRESOLVED_SPILL",
   },
 }
 
@@ -601,6 +603,33 @@ PB.M = {
         acc[2] = val
       end
 
+      val = obj["spill_remainders"] -- 3: map<string, int64>
+      if next(val) ~= nil then
+        local T = type(val)
+        if T ~= "table" then
+          error("field spill_remainders: expected map<string, int64>, but got "..T)
+        end
+        local i = 0
+        for k, v in next, val do
+          local T = type(k)
+          if T ~= "string" then
+            error("field spill_remainders["..i.."th entry]: expected string, but got "..T)
+          end
+          local T = type(v)
+          if T ~= "number" then
+            error("field spill_remainders["..k.."]: expected number, but got "..T)
+          end
+          if v > 9007199254740991 then
+            error("field spill_remainders["..k.."]: overflows lua max integer")
+          end
+          if v < -9007199254740991 then
+            error("field spill_remainders["..k.."]: underflows lua min integer")
+          end
+          i = i + 1
+        end
+        acc[3] = val
+      end
+
       local unknown = obj["$unknown"]
       if unknown ~= nil then
         for k, v in next, unknown do acc[k] = v end
@@ -615,6 +644,7 @@ PB.M = {
         ["$type"] = "go.chromium.org.luci.server.quota.quotapb.ApplyOpsResponse",
         ["results"] = {},
         ["originally_set"] = nil,
+        ["spill_remainders"] = {},
       }
       local dec = {
         [1] = function(val) -- results: repeated go.chromium.org.luci.server.quota.quotapb.OpResult
@@ -650,6 +680,39 @@ PB.M = {
           end
           ret["originally_set"] = PB.M["google.protobuf.Timestamp"].unmarshal(val)
         end,
+        [3] = function(val) -- spill_remainders: map<string, int64>
+          local T = type(val)
+          if T ~= "table" then
+            error("field spill_remainders: expected map<string, int64>, but got "..T)
+          end
+          local i = 0
+          for k, v in next, val do
+            local T = type(k)
+            if T == "number" then
+              if not PB.internUnmarshalTable then
+                error("field spill_remainders["..i.."th entry]: failed to look up interned string: intern table not set")
+              end
+              local origval = k
+              local newval = PB.internUnmarshalTable[k]
+              if newval == nil then
+                error("field spill_remainders["..i.."th entry]: failed to look up interned string: "..origval)
+              end
+              val = newval
+              T = type(val)
+            end
+            if T ~= "string" then
+              error("field spill_remainders["..i.."th entry]: expected string, but got "..T)
+            end
+            k = val
+            local T = type(v)
+            if T ~= "number" then
+              error("field spill_remainders["..k.."]: expected number, but got "..T)
+            end
+            val[k] = val
+            i = i + 1
+          end
+          ret["spill_remainders"] = val
+        end,
       }
       for k, v in next, raw do
         local fn = dec[k]
@@ -664,6 +727,7 @@ PB.M = {
     keys = {
       ["results"] = true,
       ["originally_set"] = true,
+      ["spill_remainders"] = true,
     },
   },
 
@@ -737,7 +801,16 @@ PB.M = {
         acc[4] = val
       end
 
-      val = obj["options"] -- 5: uint32
+      val = obj["spill"] -- 5: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field spill: expected string, but got "..T)
+        end
+        acc[5] = val
+      end
+
+      val = obj["options"] -- 6: uint32
       if val ~= 0 then
         local T = type(val)
         if T ~= "number" then
@@ -749,7 +822,7 @@ PB.M = {
         if val > 4294967295 then
           error("field options: overflows max uint32")
         end
-        acc[5] = val
+        acc[6] = val
       end
 
       local unknown = obj["$unknown"]
@@ -768,6 +841,7 @@ PB.M = {
         ["policy_id"] = nil,
         ["relative_to"] = "CURRENT_BALANCE",
         ["delta"] = 0,
+        ["spill"] = "",
         ["options"] = 0,
       }
       local dec = {
@@ -804,7 +878,26 @@ PB.M = {
           end
           ret["delta"] = val
         end,
-        [5] = function(val) -- options: uint32
+        [5] = function(val) -- spill: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field spill: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field spill: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field spill: expected string, but got "..T)
+          end
+          ret["spill"] = val
+        end,
+        [6] = function(val) -- options: uint32
           local T = type(val)
           if T ~= "number" then
             error("field options: expected number, but got "..T)
@@ -827,6 +920,7 @@ PB.M = {
       ["policy_id"] = true,
       ["relative_to"] = true,
       ["delta"] = true,
+      ["spill"] = true,
       ["options"] = true,
     },
   },
@@ -1777,7 +1871,16 @@ PB.M = {
         acc[4] = val
       end
 
-      val = obj["options"] -- 5: uint32
+      val = obj["spill"] -- 5: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field spill: expected string, but got "..T)
+        end
+        acc[5] = val
+      end
+
+      val = obj["options"] -- 6: uint32
       if val ~= 0 then
         local T = type(val)
         if T ~= "number" then
@@ -1789,7 +1892,7 @@ PB.M = {
         if val > 4294967295 then
           error("field options: overflows max uint32")
         end
-        acc[5] = val
+        acc[6] = val
       end
 
       local unknown = obj["$unknown"]
@@ -1808,6 +1911,7 @@ PB.M = {
         ["policy_ref"] = nil,
         ["relative_to"] = "CURRENT_BALANCE",
         ["delta"] = 0,
+        ["spill"] = "",
         ["options"] = 0,
       }
       local dec = {
@@ -1856,7 +1960,26 @@ PB.M = {
           end
           ret["delta"] = val
         end,
-        [5] = function(val) -- options: uint32
+        [5] = function(val) -- spill: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field spill: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field spill: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field spill: expected string, but got "..T)
+          end
+          ret["spill"] = val
+        end,
+        [6] = function(val) -- options: uint32
           local T = type(val)
           if T ~= "number" then
             error("field options: expected number, but got "..T)
@@ -1879,6 +2002,7 @@ PB.M = {
       ["policy_ref"] = true,
       ["relative_to"] = true,
       ["delta"] = true,
+      ["spill"] = true,
       ["options"] = true,
     },
   },
@@ -2513,10 +2637,9 @@ local opts = PB.E["go.chromium.org.luci.server.quota.quotapb.Op.Options"]
 local IGNORE_POLICY_BOUNDS = opts.IGNORE_POLICY_BOUNDS
 local DO_NOT_CAP_PROPOSED = opts.DO_NOT_CAP_PROPOSED
 
-local computeProposed = function(op, new_account, current, policy)
-  local relative_to = op.relative_to
+local computeProposed = function(relative_to, delta, new_account, current, policy)
   if relative_to == RELATIVE_TO_ZERO then
-    return op.delta
+    return delta
   end
 
   if policy == nil and new_account then
@@ -2524,7 +2647,7 @@ local computeProposed = function(op, new_account, current, policy)
   end
 
   if relative_to == RELATIVE_TO_CURRENT_BALANCE then
-    return current + op.delta
+    return current + delta
   end
 
   if policy == nil then
@@ -2532,17 +2655,17 @@ local computeProposed = function(op, new_account, current, policy)
   end
 
   if relative_to == RELATIVE_TO_LIMIT then
-    return policy.limit + op.delta
+    return policy.limit + delta
   end
 
   if relative_to == RELATIVE_TO_DEFAULT then
-    return policy.default + op.delta
+    return policy.default + delta
   end
 
-  error("invalid `relative_to` value: "..op.relative_to)
+  error("invalid `relative_to` value: "..relative_to)
 end
 
-function Account:applyOp(op, result)
+function Account:applyOp(op, result, spills)
   if op.policy_ref ~= nil then
     local policy_raw = Policy.get(op.policy_ref)
     if not policy_raw then
@@ -2563,26 +2686,33 @@ function Account:applyOp(op, result)
 
   local current = pb.balance
 
-  local proposed, status = computeProposed(op, self.account_status ~= "ALREADY_EXISTS", current, policy)
+  local delta = op.delta
+  if op.spill ~= "" then
+    delta = (spills[op.spill] or 0) + delta
+    spills[op.spill] = nil
+  end
+  local proposed, status = computeProposed(op.relative_to, delta, self.account_status ~= "ALREADY_EXISTS", current, policy)
   if status ~= nil then
     result.status = status
     return
   end
 
-  local limit = nil
-  if policy then
-    limit = policy.limit
+  if ignore_bounds then
+    pb.balance = proposed
+    return
   end
-  if not (no_cap or ignore_bounds) then
+
+  if policy == nil then
+    result.status = "ERR_POLICY_REQUIRED"
+    return
+  end
+
+  local limit = policy.limit
+  if not no_cap then
     proposed = math_min(proposed, limit)
   end
 
-  if ignore_bounds then
-    pb.balance = proposed
-  elseif policy == nil then
-    result.status = "ERR_POLICY_REQUIRED"
-    return
-  elseif proposed >= 0 and proposed <= limit then
+  if proposed >= 0 and proposed <= limit then
     if isInfiniteRefill(policy) then
       pb.balance = limit
     else
@@ -2590,11 +2720,22 @@ function Account:applyOp(op, result)
     end
   else
     if proposed < 0 and proposed < current then
-      result.status = "ERR_UNDERFLOW"
+      if op.spill ~= "" then
+        spills[op.spill] = proposed
+        pb.balance = 0
+      else
+        result.status = "ERR_UNDERFLOW"
+      end
       return
+    else
     end
     if proposed > limit and proposed > current then
-      result.status = "ERR_OVERFLOW"
+      if op.spill ~= "" then
+        spills[op.spill] = proposed - limit
+        pb.balance = limit
+      else
+        result.status = "ERR_OVERFLOW"
+      end
       return
     end
     pb.balance = proposed
@@ -2698,6 +2839,8 @@ end
 function Account.ApplyOps(oplist)
   local ret = PB.new("go.chromium.org.luci.server.quota.quotapb.ApplyOpsResponse")
   local allOK = true
+  local spills = {}  -- state for all spill variables
+  local spillToResult = {}  -- maps spill var to set of OpResults
   for i, op in ipairs(oplist) do
     local account = Account:get(op.account_ref)
 
@@ -2708,7 +2851,16 @@ function Account.ApplyOps(oplist)
     })
     ret.results[i] = result
 
-    local ok, err = pcall(account.applyOp, account, op, result)
+    if op.spill ~= "" then
+      local resultSet = spillToResult[op.spill]
+      if not resultSet then
+        resultSet = {}
+        spillToResult[op.spill] = resultSet
+      end
+      table.insert(resultSet, result)
+    end
+
+    local ok, err = pcall(account.applyOp, account, op, result, spills)
     if not ok then
       result.status = "ERR_UNKNOWN"
       result.status_msg = tostring(err)
@@ -2718,6 +2870,20 @@ function Account.ApplyOps(oplist)
       result.new_balance = account.pb.balance
     else
       allOK = false
+    end
+  end
+
+  if next(spills) ~= nil then
+    for spill, value in pairs(spills) do
+      if value then
+        allOK = false
+        ret.spill_remainders[spill] = value
+        for _, result in pairs(spillToResult[spill]) do
+          if result.status == "SUCCESS" then
+            result.status = "ERR_UNRESOLVED_SPILL"
+          end
+        end
+      end
     end
   end
 

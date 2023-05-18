@@ -103,6 +103,32 @@ message Op {
     lte:  9007199254740
   }];
 
+  // Spill allows you to "chain together" multiple Ops in the same transaction.
+  //
+  // If this field is set, then the Op is applied by first adding `delta` to the
+  // variable indicated by `spill` (we'll call this the `spill variable`). Then,
+  // the now-updated `spill variable` is used in place of `delta` for the
+  // remainder of this operation.
+  //
+  // If this Op would fail due to OVERFLOW or UNDERFLOW, the difference between
+  // the proposed balance and the limit (i.e. either 0 or policy.limit) will be
+  // saved into the `spill variable` instead, and the account this Op applies to
+  // will have its balance set to the limit (either 0 or policy.limit).
+  //
+  // If the `spill variable` is non-zero at the end of the transaction, and this
+  // Op has no other error, the Op will be marked with ERR_UNRESOLVED_SPILL. The
+  // ApplyOpsResponse will also include the value of all spill variables left
+  // over at the end of the transaction.
+  //
+  // This is useful to implement chains, such as:
+  //   Account(A~basic) Delta(-100) RelativeTo(CURRENT_BALANCE) Spill("A")
+  //   Account(A~reserved) RelativeTo(CURRENT_BALANCE) Spill("A")
+  //
+  // So that the balance of `A~basic` is debited before debiting `A~reserved`.
+  // If `A~basic`.balance + `A~reserved`.balance is > 100, then this transaction
+  // will succeed, even if `A~basic`.balance is only 50.
+  string spill = 5;
+
   // NOTE: Options is a collection of bit-field values, not a standard enum.
   enum Options {
     // Default value; no implied behavior change.
@@ -141,5 +167,5 @@ message Op {
     // Next entry is 4.
   }
   // Bitwise-OR of Options values.
-  uint32 options = 5;
+  uint32 options = 6;
 }

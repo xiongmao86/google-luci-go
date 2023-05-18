@@ -138,6 +138,8 @@ func (m *Op) validate(all bool) error {
 		errors = append(errors, err)
 	}
 
+	// no validation rules for Spill
+
 	// no validation rules for Options
 
 	if len(errors) > 0 {
