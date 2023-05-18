@@ -29,5 +29,6 @@ func main() {
 		&quotapb.Policy{},
 		&quotapb.UpdateAccountsInput{},
 		quotapb.Op_NO_OPTIONS,
+		quotapb.Policy_HARD_LIMIT_ON_POLICY_SWITCH,
 	)
 }

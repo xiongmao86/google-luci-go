@@ -37,6 +37,13 @@ local redis_call = redis.call
 
 local AccountPB = "go.chromium.org.luci.server.quota.quotapb.Account"
 
+local checkOption = function(field, enumValue)
+  -- This weird construction checks if the bit is set in `field`.
+  --
+  -- Requires that `field` is a bitset and enumValue is a power of 2.
+  return (field / enumValue) % 2 >= 1
+end
+
 function Account:get(key)
   assert(key, "Account:get called with <nil>")
   assert(key ~= "", "Account:get called with ''")
@@ -135,9 +142,12 @@ local isInfiniteRefill = function(policy)
   return true
 end
 
-local opts = PB.E["go.chromium.org.luci.server.quota.quotapb.Op.Options"]
-local IGNORE_POLICY_BOUNDS = opts.IGNORE_POLICY_BOUNDS
-local DO_NOT_CAP_PROPOSED = opts.DO_NOT_CAP_PROPOSED
+local opOptions = PB.E["go.chromium.org.luci.server.quota.quotapb.Op.Options"]
+local IGNORE_POLICY_BOUNDS = opOptions.IGNORE_POLICY_BOUNDS
+local DO_NOT_CAP_PROPOSED = opOptions.DO_NOT_CAP_PROPOSED
+
+local polOptions = PB.E["go.chromium.org.luci.server.quota.quotapb.Policy.Options"]
+local HARD_LIMIT_ON_POLICY_SWITCH = polOptions.HARD_LIMIT_ON_POLICY_SWITCH
 
 -- computeProposed computes the new, proposed, balance value for an account.
 --
@@ -198,10 +208,9 @@ function Account:applyOp(op, result, spills)
   local pb = self.pb
   local policy = pb.policy
 
-  -- this weird construction checks if the bit is set in options.
   local options = op.options
-  local ignore_bounds = (options/IGNORE_POLICY_BOUNDS)%2 >= 1
-  local no_cap = (options/DO_NOT_CAP_PROPOSED)%2 >= 1
+  local ignore_bounds = checkOption(options, IGNORE_POLICY_BOUNDS)
+  local no_cap = checkOption(options, DO_NOT_CAP_PROPOSED)
   if ignore_bounds and no_cap then
     error("IGNORE_POLICY_BOUNDS and DO_NOT_CAP_PROPOSED both set")
   end
@@ -377,17 +386,23 @@ end
 
 function Account:setPolicy(policy)
   if policy then
+    local already_exists = self.account_status == "ALREADY_EXISTS"
+
     -- sets Policy on this Account, updating its policy entry and replenishing it.
     if not policyRefEq(self.pb.policy_ref, policy.policy_ref) then
       self.pb.policy = policy.pb
       self.pb.policy_ref = policy.policy_ref
       self.pb.policy_change_ts = NOW
+
+      if already_exists and checkOption(policy.pb.options, HARD_LIMIT_ON_POLICY_SWITCH) then
+        -- this account already exists and we are switching to a hard-limit
+        -- policy; truncate the balance.
+        self.pb.balance = math_min(self.pb.balance, policy.pb.limit)
+      end
     end
 
-    -- this account didn't exist before; set the initial value.
-    if self.account_status ~= "ALREADY_EXISTS" then
-      -- if multiple ops apply to this Account, treat the account as existing
-      -- from this point on.
+    if not already_exists then
+      -- this account didn't exist before; set the initial value.
       self.pb.balance = policy.pb.default
     end
 

@@ -22,6 +22,8 @@ Utils = G.Utils
 local DO_NOT_CAP_PROPOSED = PB.E["go.chromium.org.luci.server.quota.quotapb.Op.Options"].DO_NOT_CAP_PROPOSED
 local IGNORE_POLICY_BOUNDS = PB.E["go.chromium.org.luci.server.quota.quotapb.Op.Options"].IGNORE_POLICY_BOUNDS
 
+local HARD_LIMIT_ON_POLICY_SWITCH = PB.E["go.chromium.org.luci.server.quota.quotapb.Policy.Options"].HARD_LIMIT_ON_POLICY_SWITCH
+
 function enumMap(e)
   local ret = {}
   for k, v in pairs(PB.E[e]) do
@@ -481,6 +483,53 @@ function testAccountApplyOpAddPolicy()
   }))
 
   lu.assertEquals(account.pb.balance, 33)
+end
+
+function testAccountApplyOpAddHardLimitPolicy()
+  local soft = setPolicy("policy_config", "soft_policy", {
+    default = 20,
+    limit = 100,
+  })
+  local hard = setPolicy("policy_config", "hard_policy", {
+    default = 20,
+    limit = 50,
+    options = HARD_LIMIT_ON_POLICY_SWITCH,
+  })
+
+  local account = Account:get(KEYS[1])
+
+  account:applyOp(mkOp({
+    policy_ref = soft,
+    relative_to = "CURRENT_BALANCE",
+    delta = 73,
+  }))
+
+  lu.assertEquals(account.pb.balance, 93)
+
+  account:applyOp(mkOp({
+    policy_ref = hard,
+    relative_to = "CURRENT_BALANCE",
+    delta = -13,
+  }))
+
+  lu.assertEquals(account.pb.balance, 37)
+
+  account:applyOp(mkOp({
+    relative_to = "ZERO",
+    delta = 300,
+    options = IGNORE_POLICY_BOUNDS,
+  }))
+
+  lu.assertEquals(account.pb.balance, 300)
+
+  account:applyOp(mkOp({
+    policy_ref = soft,
+    relative_to = "CURRENT_BALANCE",
+    delta = -13,
+    options = DO_NOT_CAP_PROPOSED,
+  }))
+
+  lu.assertEquals(account.pb.balance, 287)
 end
 
 function testApplyOpsOK()
