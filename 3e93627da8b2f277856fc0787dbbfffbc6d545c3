@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c667661e_e6f8bb34",
+        "filename": "milo/ui/src/libs/utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T01:51:37Z",
+      "side": 1,
+      "message": "nit: please add a brief comment, define as `export function ` to follow the style in this file",
+      "revId": "3e93627da8b2f277856fc0787dbbfffbc6d545c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b6a956_efb26f26",
+        "filename": "milo/ui/src/libs/utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T01:51:37Z",
+      "side": 1,
+      "message": "maybe update to extractProject(projectOrRealm:string) : string, and internalise the access of array offset [0]?\n\nThe behaviour of this method when it is not passed a realm but a project is not clear from the current name.",
+      "range": {
+        "startLine": 189,
+        "startChar": 13,
+        "endLine": 189,
+        "endChar": 23
+      },
+      "revId": "3e93627da8b2f277856fc0787dbbfffbc6d545c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b18f851a_06159e1e",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T01:51:37Z",
+      "side": 1,
+      "message": "Can we rename this `projectOrRealm`? And add a comment to the field explaining?",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "3e93627da8b2f277856fc0787dbbfffbc6d545c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
