@@ -19,6 +19,7 @@ import { useAuthState, useGetAccessToken } from '../../components/auth_state_pro
 import { PrpcClientExt } from '../../libs/prpc_client_ext';
 import { getCodeSourceUrl } from '../../libs/url_utils';
 import { QueryTestMetadataRequest, ResultDb } from '../../services/resultdb';
+import { splitRealm } from '../../libs/utils';
 
 export interface TestIdLabelProps {
   readonly realm: string;
@@ -51,7 +52,8 @@ function useTestMetadata(req: QueryTestMetadataRequest) {
 }
 
 export function TestIdLabel({ realm, testId }: TestIdLabelProps) {
-  const { data, isSuccess, isLoading } = useTestMetadata({ project: realm, predicate: { testIds: [testId] } });
+  const project = splitRealm(realm)[0]
+  const { data, isSuccess, isLoading } = useTestMetadata({ project, predicate: { testIds: [testId] } });
   return (
     <table
       css={{
@@ -73,7 +75,7 @@ export function TestIdLabel({ realm, testId }: TestIdLabelProps) {
           >
             Project
           </td>
-          <td>{realm}</td>
+          <td>{project}</td>
         </tr>
         <tr>
           <td css={{ color: 'var(--light-text-color)' }}>ID</td>
