@@ -14,17 +14,17 @@
 * limitations under the License.
 */
 
-.overview-tab-toolbar {
-    display: flex;
-    align-items: baseline;
-    gap: 1rem;
+.history-charts-toolbar {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
 }
 
-.overview-tab-charts-container {
+.history-charts-container {
   display: flex;
   flex-flow: row wrap;
 }
 
-.overview-tab-charts-item {
+.history-chart {
   flex: 1 1 30%;
 }

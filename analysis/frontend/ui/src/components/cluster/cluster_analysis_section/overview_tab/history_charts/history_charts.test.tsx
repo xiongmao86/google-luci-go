@@ -1,3 +1,4 @@
+// Copyright 2023 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -18,26 +19,29 @@ import fetchMock from 'fetch-mock-jest';
 import { screen } from '@testing-library/react';
 
 import { QueryClusterHistoryResponse } from '@/services/cluster';
-import { renderTabWithRouterAndClient } from '@/testing_tools/libs/render_tab';
+import { renderWithRouterAndClient } from '@/testing_tools/libs/mock_router';
 import { mockFetchAuthState } from '@/testing_tools/mocks/authstate_mock';
 import { mockQueryHistory } from '@/testing_tools/mocks/cluster_mock';
-import { mockFetchMetrics, getMockMetricsList } from '@/testing_tools/mocks/metrics_mock';
+import {
+  getMockMetricsList,
+  mockFetchMetrics,
+} from '@/testing_tools/mocks/metrics_mock';
 
-import { ClusterContextProvider } from '../../cluster_context';
-import OverviewTab from './overview_tab';
+import { ClusterContextProvider } from '../../../cluster_context';
+import { HistoryCharts } from './history_charts';
 
 // Mock the window.ResizeObserver that is needed by recharts.
 class ResizeObserver {
   // eslint-disable-next-line @typescript-eslint/no-empty-function
-  observe() {}
+  observe() { }
   // eslint-disable-next-line @typescript-eslint/no-empty-function
-  unobserve() {}
+  unobserve() { }
   // eslint-disable-next-line @typescript-eslint/no-empty-function
-  disconnect() {}
+  disconnect() { }
 }
 window.ResizeObserver = ResizeObserver;
 
-describe('test ImpactSection component', () => {
+describe('test HistoryCharts component', () => {
   beforeEach(() => {
     mockFetchAuthState();
     mockFetchMetrics();
@@ -52,10 +56,10 @@ describe('test ImpactSection component', () => {
     const history: QueryClusterHistoryResponse = { days: [{ date: '2023-02-16', metrics: { 'human-cls-failed-presubmit': 10, 'critical-failures-exonerated': 20, 'test-runs-failed': 100 } }] };
     mockQueryHistory(history);
 
-    renderTabWithRouterAndClient(
-        <ClusterContextProvider project='chrome' clusterAlgorithm='rules' clusterId='123456'>
-          <OverviewTab value='test' />
-        </ClusterContextProvider>,
+    renderWithRouterAndClient(
+      <ClusterContextProvider project='chrome' clusterAlgorithm='rules' clusterId='123456'>
+        <HistoryCharts />
+      </ClusterContextProvider>,
     );
 
     await screen.findAllByTestId('history-chart');

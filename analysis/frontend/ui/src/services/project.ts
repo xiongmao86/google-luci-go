@@ -14,6 +14,12 @@
 
 import { AuthorizedPrpcClient } from '@/clients/authorized_client';
 
+// An enum that represents the bug filing system that the project uses.
+export type BugSystem =
+  | "BUG_SYSTEM_UNSPECIFIED"
+  | "MONORAIL"
+  | "BUGANIZER";
+
 export const getProjectsService = () => {
   const client = new AuthorizedPrpcClient();
   return new ProjectService(client);
@@ -57,6 +63,34 @@ export interface GetProjectConfigRequest {
   name: string;
 }
 
+// MetricThreshold specifies thresholds for a particular metric.
+// The threshold is considered satisfied if any of the individual metric
+// thresholds is met or exceeded (i.e. if multiple thresholds are set, they
+// are combined using an OR-semantic). If no threshold is set, the threshold
+// as a whole is unsatisfiable.
+export interface MetricThreshold {
+  // The threshold for one day.
+  oneDay?: string;
+
+  // The threshold for three days.
+  threeDay?: string;
+
+  // The threshold for seven days.
+  sevenDay?: string;
+}
+
+export interface ImpactThreshold {
+  metricThresholds: { [metricId: string]: MetricThreshold; };
+}
+
+export interface PriorityThreshold {
+  // The priority value.
+  priority: string;
+
+  // The threshold at which to apply the priority.
+  threshold: ImpactThreshold;
+}
+
 // See luci.analysis.v1.Projects.GetProjectConfigResponse.Monorail for documentation.
 export interface Monorail {
   // The monorail project used for this LUCI project.
@@ -65,6 +99,16 @@ export interface Monorail {
   // The shortlink format used for this bug tracker.
   // For example, "crbug.com".
   displayPrefix: string;
+
+  // The possible bug priorities and their associated impact thresholds.
+  // Priorities must be listed from highest (i.e. P0) to lowest (i.e. P3).
+  // Higher priorities can only be reached if the thresholds for all lower
+  // priorities are also met.
+  priorities?: PriorityThreshold[];
+}
+
+export interface Buganizer {
+  priorities?: PriorityThreshold[];
 }
 
 // See luci.analysis.v1.Projects.ProjectConfig for documentation.
@@ -74,4 +118,10 @@ export interface ProjectConfig {
 
   // Details about the monorail project used for this LUCI project.
   monorail: Monorail;
+
+  // Details about the Buganizer configuration used for this LUCI Project.
+  buganizer?: Buganizer;
+
+  // The bug system to use for filing bugs.
+  bugSystem?: BugSystem;
 }
