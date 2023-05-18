@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a29066a2_d3e9a704",
+        "filename": "milo/ui/src/libs/utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-18T05:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c667661e_e6f8bb34",
+      "revId": "3e93627da8b2f277856fc0787dbbfffbc6d545c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "08b6a956_efb26f26",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fc6a72f_57391d3b",
+        "filename": "milo/ui/src/libs/utils.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-18T05:01:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08b6a956_efb26f26",
+      "range": {
+        "startLine": 189,
+        "startChar": 13,
+        "endLine": 189,
+        "endChar": 23
+      },
+      "revId": "3e93627da8b2f277856fc0787dbbfffbc6d545c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b18f851a_06159e1e",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-05-18T01:51:37Z",
       "side": 1,
       "message": "Can we rename this `projectOrRealm`? And add a comment to the field explaining?",
+      "range": {
+        "startLine": 25,
+        "startChar": 11,
+        "endLine": 25,
+        "endChar": 16
+      },
+      "revId": "3e93627da8b2f277856fc0787dbbfffbc6d545c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf73892_6bd4aadf",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-18T05:01:30Z",
+      "side": 1,
+      "message": "Done, also updated realm to projectOrRealm in other places which applies.",
+      "parentUuid": "b18f851a_06159e1e",
       "range": {
         "startLine": 25,
         "startChar": 11,
