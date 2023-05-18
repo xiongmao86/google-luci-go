@@ -1,0 +1,35 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: config-service
+  namespace: '676282438913'
+  selfLink: /apis/serving.knative.dev/v1/namespaces/676282438913/services/config-service
+  labels:
+    cloud.googleapis.com/location: us-central1
+  annotations:
+    run.googleapis.com/launch-stage: BETA
+spec:
+  template:
+    metadata:
+      annotations:
+        run.googleapis.com/execution-environment: gen1
+        # To let the config-server container start first.
+        run.googleapis.com/container-dependencies: '{"ingress-proxy":["config-server"]}'
+    spec:
+      containerConcurrency: 80
+      timeoutSeconds: 300
+      serviceAccountName: 676282438913-compute@developer.gserviceaccount.com
+      containers:
+      - name: ingress-proxy
+        image: "gcr.io/luci-config-dev/ingress-proxy:latest"
+        ports:
+        - containerPort: 8080
+      - name: config-server
+        image: "gcr.io/luci-config-dev/config-server:latest"
+        args:
+        - -http-addr=0.0.0.0:8081
+        - -grpc-addr=0.0.0.0:8082
+        - -auth-service-host=chrome-infra-auth-dev.appspot.com
+  traffic:
+  - percent: 100
+    latestRevision: true
