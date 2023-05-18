@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "def6c03b_f61f0d32",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-18T07:37:55Z",
+      "side": 0,
+      "message": "I simplified this logic a bit, adding early returns to make reasoning about the later states a bit easier.",
+      "revId": "4e37cfaa6b8d91f4a1219e0738b28f734b9aa567",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

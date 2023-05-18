@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27fb73ac_b9e17233",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-18T07:37:55Z",
+      "side": 1,
+      "message": "This is the first half of the implementation of spill (i.e. loading spilled state)",
+      "revId": "8b66c2be33e2a8fcb616b483857255e943405cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c5240b_84541c30",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-18T07:37:55Z",
+      "side": 1,
+      "message": "This is the second half of the implementation of spill (i.e. spilling back when OVER or UNDERFLOW)",
+      "revId": "8b66c2be33e2a8fcb616b483857255e943405cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "763abc0d_8e19a71d",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 1
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-18T07:37:55Z",
+      "side": 1,
+      "message": "bit of bookkeeping for OpResults which reference spill variables",
+      "revId": "8b66c2be33e2a8fcb616b483857255e943405cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e35390_bb9a489d",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-18T07:37:55Z",
+      "side": 1,
+      "message": "if we have leftover spill state, go back and update all the OpResults which were affected.",
+      "revId": "8b66c2be33e2a8fcb616b483857255e943405cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e911e648_72f4976b",
+        "filename": "server/quota/internal/luatest/testdata/account_test.lua",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-18T07:37:55Z",
+      "side": 1,
+      "message": "this is a unittest for the error condition",
+      "revId": "8b66c2be33e2a8fcb616b483857255e943405cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d549616_db82dc59",
+        "filename": "server/quota/internal/luatest/testdata/account_test.lua",
+        "patchSetId": 1
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-18T07:37:55Z",
+      "side": 1,
+      "message": "this was a missing test from before 🤦‍♂️",
+      "revId": "8b66c2be33e2a8fcb616b483857255e943405cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f7ac4ce_68ed5ae1",
+        "filename": "server/quota/internal/luatest/testdata/account_test.lua",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-18T07:37:55Z",
+      "side": 1,
+      "message": "test for the new functionality",
+      "revId": "8b66c2be33e2a8fcb616b483857255e943405cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22bb59d0_fa220eb2",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-18T07:37:55Z",
+      "side": 1,
+      "message": "This is the bulk of the documentation for the new feature.",
+      "revId": "8b66c2be33e2a8fcb616b483857255e943405cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ddea84_706db986",
+        "filename": "server/quota/quotapb/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-18T07:37:55Z",
+      "side": 1,
+      "message": "Figured we may as well export this on an error case.",
+      "revId": "8b66c2be33e2a8fcb616b483857255e943405cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
