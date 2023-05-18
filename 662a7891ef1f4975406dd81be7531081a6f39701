@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "242212fa_4bfb6d8c",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-18T20:33:12Z",
+      "side": 1,
+      "message": "Yes, this would allow multiple cascades in the same transaction; I also anticipate that this state functionality could be later extended to allow operations like copying the balance from one account to another.\n\nCould rename this to `spill_variable` if it makes it more clear?",
+      "parentUuid": "7b6059cc_1b593aa4",
+      "revId": "662a7891ef1f4975406dd81be7531081a6f39701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02d523da_565a5bcc",
         "filename": "server/quota/quotapb/op.proto",
         "patchSetId": 3
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c37dc71b_b12bd34a",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-18T20:33:12Z",
+      "side": 1,
+      "message": "True, but it\u0027s also not yet used in production, which is why I felt it was OK to change for now?",
+      "parentUuid": "02d523da_565a5bcc",
+      "revId": "662a7891ef1f4975406dd81be7531081a6f39701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae9c5658_a98f86b4",
         "filename": "server/quota/quotapb/service.proto",
         "patchSetId": 3
@@ -48,6 +84,24 @@
       "writtenOn": "2023-05-18T19:59:23Z",
       "side": 1,
       "message": "Could this just be rolled up into either overflow or underflow?",
+      "revId": "662a7891ef1f4975406dd81be7531081a6f39701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a03de9a_2066043b",
+        "filename": "server/quota/quotapb/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2023-05-18T20:33:12Z",
+      "side": 1,
+      "message": "Hm... true. If the spill variable is positive then all of them could be marked OVERFLOW and if it\u0027s negative they could be marked UNDERFLOW. Do you think this would be clearer?",
+      "parentUuid": "ae9c5658_a98f86b4",
       "revId": "662a7891ef1f4975406dd81be7531081a6f39701",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
