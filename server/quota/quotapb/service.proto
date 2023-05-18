@@ -153,6 +153,10 @@ message ApplyOpsResponse {
   // Note that for deduplicated requests, this could be fairly old (assuming the
   // original request was made a while ago).
   google.protobuf.Timestamp originally_set = 2;
+
+  // StateVariables will contain all non-zero state variables (e.g. those
+  // indicated by Op.SpillVariable) left at the end of the ApplyOps transaction.
+  map<string, int64> state_variables = 3;
 }
 
 message WritePolicyConfigRequest {

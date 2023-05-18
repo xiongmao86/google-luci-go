@@ -103,6 +103,32 @@ message Op {
     lte:  9007199254740
   }];
 
+  // SpillVariable allows you to "chain together" multiple Ops in the same
+  // transaction.
+  //
+  // If this field is set, then the Op is applied by first adding `delta` to
+  // a state variable indicated by `spill_variable`. Then, the now-updated state
+  // variable is used in place of `delta` for the remainder of this operation.
+  //
+  // If this Op would fail due to OVERFLOW or UNDERFLOW, the difference between
+  // the proposed balance and the limit (i.e. either 0 or policy.limit) will be
+  // saved into the state variable instead, and the account this Op applies to
+  // will have its balance set to the limit (either 0 or policy.limit).
+  //
+  // If the state variable is non-zero at the end of the transaction, and this
+  // Op has no other error, the last Op using this variable will be marked with
+  // OVERFLOW or UNDERFLOW, as appropriate. ApplyOpsResponse will also include
+  // the value of all state variables left over at the end of the transaction.
+  //
+  // This is useful to implement chains, such as:
+  //   Account(A~basic) Delta(-100) RelativeTo(CURRENT_BALANCE) SpillVariable("A")
+  //   Account(A~reserved) RelativeTo(CURRENT_BALANCE) SpillVariable("A")
+  //
+  // So that the balance of `A~basic` is debited before debiting `A~reserved`.
+  // If `A~basic`.balance + `A~reserved`.balance is > 100, then this transaction
+  // will succeed, even if `A~basic`.balance is only 50.
+  string spill_variable = 6;
+
   // NOTE: Options is a collection of bit-field values, not a standard enum.
   enum Options {
     // Default value; no implied behavior change.
@@ -134,6 +160,13 @@ message Op {
     // an Op{CURRENT_BALANCE, -5} would result in a balance of 10 (the limit),
     // but if it instead had this bit set, the Op would result in a balance of
     // 15.
+    //
+    // NOTE: You may want to use this option if you are using `spill_variable`
+    // with a positive delta (e.g. you intend for a credit in operation 1 to
+    // spill over to operation 2). Otherwise, the credit will be capped to the
+    // policy limit prior to application. In this scenario you may want to omit
+    // the option on the last operation in the chain so that any excess credit
+    // is discarded, rather than causing an OVERFLOW.
     //
     // Mutually exclusive with IGNORE_POLICY_BOUNDS.
     // No-op for Ops with delta <= 0.

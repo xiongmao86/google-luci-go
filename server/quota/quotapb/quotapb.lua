@@ -596,6 +596,33 @@ PB.M = {
         acc[2] = val
       end
 
+      val = obj["state_variables"] -- 3: map<string, int64>
+      if next(val) ~= nil then
+        local T = type(val)
+        if T ~= "table" then
+          error("field state_variables: expected map<string, int64>, but got "..T)
+        end
+        local i = 0
+        for k, v in next, val do
+          local T = type(k)
+          if T ~= "string" then
+            error("field state_variables["..i.."th entry]: expected string, but got "..T)
+          end
+          local T = type(v)
+          if T ~= "number" then
+            error("field state_variables["..k.."]: expected number, but got "..T)
+          end
+          if v > 9007199254740991 then
+            error("field state_variables["..k.."]: overflows lua max integer")
+          end
+          if v < -9007199254740991 then
+            error("field state_variables["..k.."]: underflows lua min integer")
+          end
+          i = i + 1
+        end
+        acc[3] = val
+      end
+
       local unknown = obj["$unknown"]
       if unknown ~= nil then
         for k, v in next, unknown do acc[k] = v end
@@ -610,6 +637,7 @@ PB.M = {
         ["$type"] = "go.chromium.org.luci.server.quota.quotapb.ApplyOpsResponse",
         ["results"] = {},
         ["originally_set"] = nil,
+        ["state_variables"] = {},
       }
       local dec = {
         [1] = function(val) -- results: repeated go.chromium.org.luci.server.quota.quotapb.OpResult
@@ -645,6 +673,39 @@ PB.M = {
           end
           ret["originally_set"] = PB.M["google.protobuf.Timestamp"].unmarshal(val)
         end,
+        [3] = function(val) -- state_variables: map<string, int64>
+          local T = type(val)
+          if T ~= "table" then
+            error("field state_variables: expected map<string, int64>, but got "..T)
+          end
+          local i = 0
+          for k, v in next, val do
+            local T = type(k)
+            if T == "number" then
+              if not PB.internUnmarshalTable then
+                error("field state_variables["..i.."th entry]: failed to look up interned string: intern table not set")
+              end
+              local origval = k
+              local newval = PB.internUnmarshalTable[k]
+              if newval == nil then
+                error("field state_variables["..i.."th entry]: failed to look up interned string: "..origval)
+              end
+              val = newval
+              T = type(val)
+            end
+            if T ~= "string" then
+              error("field state_variables["..i.."th entry]: expected string, but got "..T)
+            end
+            k = val
+            local T = type(v)
+            if T ~= "number" then
+              error("field state_variables["..k.."]: expected number, but got "..T)
+            end
+            val[k] = val
+            i = i + 1
+          end
+          ret["state_variables"] = val
+        end,
       }
       for k, v in next, raw do
         local fn = dec[k]
@@ -659,6 +720,7 @@ PB.M = {
     keys = {
       ["results"] = true,
       ["originally_set"] = true,
+      ["state_variables"] = true,
     },
   },
 
@@ -732,6 +794,15 @@ PB.M = {
         acc[4] = val
       end
 
+      val = obj["spill_variable"] -- 6: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field spill_variable: expected string, but got "..T)
+        end
+        acc[6] = val
+      end
+
       val = obj["options"] -- 5: uint32
       if val ~= 0 then
         local T = type(val)
@@ -763,6 +834,7 @@ PB.M = {
         ["policy_id"] = nil,
         ["relative_to"] = "CURRENT_BALANCE",
         ["delta"] = 0,
+        ["spill_variable"] = "",
         ["options"] = 0,
       }
       local dec = {
@@ -799,6 +871,25 @@ PB.M = {
           end
           ret["delta"] = val
         end,
+        [6] = function(val) -- spill_variable: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field spill_variable: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field spill_variable: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field spill_variable: expected string, but got "..T)
+          end
+          ret["spill_variable"] = val
+        end,
         [5] = function(val) -- options: uint32
           local T = type(val)
           if T ~= "number" then
@@ -822,6 +913,7 @@ PB.M = {
       ["policy_id"] = true,
       ["relative_to"] = true,
       ["delta"] = true,
+      ["spill_variable"] = true,
       ["options"] = true,
     },
   },
@@ -1772,6 +1864,15 @@ PB.M = {
         acc[4] = val
       end
 
+      val = obj["spill_variable"] -- 6: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field spill_variable: expected string, but got "..T)
+        end
+        acc[6] = val
+      end
+
       val = obj["options"] -- 5: uint32
       if val ~= 0 then
         local T = type(val)
@@ -1803,6 +1904,7 @@ PB.M = {
         ["policy_ref"] = nil,
         ["relative_to"] = "CURRENT_BALANCE",
         ["delta"] = 0,
+        ["spill_variable"] = "",
         ["options"] = 0,
       }
       local dec = {
@@ -1851,6 +1953,25 @@ PB.M = {
           end
           ret["delta"] = val
         end,
+        [6] = function(val) -- spill_variable: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field spill_variable: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field spill_variable: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field spill_variable: expected string, but got "..T)
+          end
+          ret["spill_variable"] = val
+        end,
         [5] = function(val) -- options: uint32
           local T = type(val)
           if T ~= "number" then
@@ -1874,6 +1995,7 @@ PB.M = {
       ["policy_ref"] = true,
       ["relative_to"] = true,
       ["delta"] = true,
+      ["spill_variable"] = true,
       ["options"] = true,
     },
   },

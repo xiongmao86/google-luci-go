@@ -102,7 +102,7 @@ func TestFullFlow(t *testing.T) {
 					147, 123, 205, 20, 36, 146, 1, 3,
 				}))
 
-				Convey(`account`, func() {
+				Convey(`apply op to account`, func() {
 					rsp, err := quota.ApplyOps(ctx, "somereq", []*quotapb.Op{
 						{
 							AccountId:  integrationTestApp.AccountID("project:realm", "cvgroup1", "username", "qps"),

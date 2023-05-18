@@ -142,7 +142,8 @@ local DO_NOT_CAP_PROPOSED = opts.DO_NOT_CAP_PROPOSED
 -- computeProposed computes the new, proposed, balance value for an account.
 --
 -- Args:
---   * op -- The Op message
+--   * relative_to -- The Op.relative_to value.
+--   * delta -- The Op.delta (or spill variable) value.
 --   * new_account (bool) -- True if this acccount is 'new' (i.e. prior to this
 --     Op, the Account did not exist)
 --   * current (number) -- The balance of the account (undefined for new
@@ -154,10 +155,9 @@ local DO_NOT_CAP_PROPOSED = opts.DO_NOT_CAP_PROPOSED
 --
 -- Returns the proposed account balance (number) plus a status string (if there
 -- was a error). If `op` is malformed, this raises an error.
-local computeProposed = function(op, new_account, current, policy)
-  local relative_to = op.relative_to
+local computeProposed = function(relative_to, delta, new_account, current, policy)
   if relative_to == RELATIVE_TO_ZERO then
-    return op.delta
+    return delta
   end
 
   if policy == nil and new_account then
@@ -167,7 +167,7 @@ local computeProposed = function(op, new_account, current, policy)
   end
 
   if relative_to == RELATIVE_TO_CURRENT_BALANCE then
-    return current + op.delta
+    return current + delta
   end
 
   if policy == nil then
@@ -175,17 +175,17 @@ local computeProposed = function(op, new_account, current, policy)
   end
 
   if relative_to == RELATIVE_TO_LIMIT then
-    return policy.limit + op.delta
+    return policy.limit + delta
   end
 
   if relative_to == RELATIVE_TO_DEFAULT then
-    return policy.default + op.delta
+    return policy.default + delta
   end
 
-  error("invalid `relative_to` value: "..op.relative_to)
+  error("invalid `relative_to` value: "..relative_to)
 end
 
-function Account:applyOp(op, result)
+function Account:applyOp(op, result, state)
   -- If there is a policy_ref attempt to set the policy.
   if op.policy_ref ~= nil then
     local policy_raw = Policy.get(op.policy_ref)
@@ -212,33 +212,42 @@ function Account:applyOp(op, result)
   -- NOTE: computeProposed will return an error status if the op wants to compute
   -- something relative to a value we don't have (e.g. the balance for a `new`
   -- Account, or the limit/default for a policy-less Account).
-  local proposed, status = computeProposed(op, self.account_status ~= "ALREADY_EXISTS", current, policy)
+  local delta = op.delta
+  if op.spill_variable ~= "" then
+    -- new delta includes the current spill value
+    delta = (state[op.spill_variable] or 0) + delta
+    -- reset the spill value to nil; if this Op OVER/UNDERFLOW's, it will be
+    -- assigned again.
+    state[op.spill_variable] = nil
+  end
+  local proposed, status = computeProposed(op.relative_to, delta, self.account_status ~= "ALREADY_EXISTS", current, policy)
   if status ~= nil then
     result.status = status
     return
-  end
-
-  local limit = nil
-  if policy then
-    limit = policy.limit
-  end
-  if not (no_cap or ignore_bounds) then
-    -- We haven't been instructed to cap the proposed value by policy.limit, and
-    -- we also haven't been instructed to completely ignore the bounds.
-    proposed = math_min(proposed, limit)
   end
 
   -- step 2, figure out how to apply the proposed value.
   if ignore_bounds then
     -- No boundaries matter, use the proposed value as-is.
     pb.balance = proposed
-  elseif policy == nil then
-    -- You cannot apply a value to an Account lacking a policy, without using
-    -- the ignore_bounds flag, so check that here.
+    return
+  end
+
+  -- All other situtations require a policy.
+  if policy == nil then
     result.status = "ERR_POLICY_REQUIRED"
     return
-  elseif proposed >= 0 and proposed <= limit then
-    -- We are respecting policy bounds, and this proposed value is "in bounds".
+  end
+
+  local limit = policy.limit
+  if not no_cap then
+    -- By default we cap the proposed value by the limit, unless
+    -- DO_NOT_CAP_PROPOSED option is supplied.
+    proposed = math_min(proposed, limit)
+  end
+
+  if proposed >= 0 and proposed <= limit then
+    -- This proposed value is "in bounds".
     if isInfiniteRefill(policy) then
       -- setting a value 'in bounds' with an infinite policy means that the
       -- balance automatically replenishes to policy.limit. Note that pb.balance
@@ -250,8 +259,8 @@ function Account:applyOp(op, result)
       pb.balance = proposed
     end
   else
-    -- We are respecting policy bounds, and this proposed value is "out of bounds"
-    -- (either below 0 or above policy.limit).
+    -- This proposed value is "out of bounds" (either below 0 or above
+    -- policy.limit).
     --
     -- We allow updates which bring the account balance back towards [0, limit].
     -- That is, we allow a credit to a negative account balance, and we allow
@@ -263,11 +272,21 @@ function Account:applyOp(op, result)
     -- NOTE: Even with an infinite refill policy, you are not allowed to reduce
     -- the balance below 0 without UNDERFLOW-ing.
     if proposed < 0 and proposed < current then
-      result.status = "ERR_UNDERFLOW"
+      if op.spill_variable ~= "" then
+        state[op.spill_variable] = proposed
+        pb.balance = 0
+      else
+        result.status = "ERR_UNDERFLOW"
+      end
       return
     end
     if proposed > limit and proposed > current then
-      result.status = "ERR_OVERFLOW"
+      if op.spill_variable ~= "" then
+        state[op.spill_variable] = proposed - limit
+        pb.balance = limit
+      else
+        result.status = "ERR_OVERFLOW"
+      end
       return
     end
     pb.balance = proposed
@@ -397,6 +416,8 @@ end
 function Account.ApplyOps(oplist)
   local ret = PB.new("go.chromium.org.luci.server.quota.quotapb.ApplyOpsResponse")
   local allOK = true
+  local state = {}  -- state for all spill_variables (e.g. spill_variable)
+  local spillToResult = {}  -- maps spill var to last OpResult which used this
   for i, op in ipairs(oplist) do
     local account = Account:get(op.account_ref)
 
@@ -407,8 +428,12 @@ function Account.ApplyOps(oplist)
     })
     ret.results[i] = result
 
+    if op.spill_variable ~= "" then
+      spillToResult[op.spill_variable] = result
+    end
+
     -- applyOp should never raise an error, so any caught here are unknown.
-    local ok, err = pcall(account.applyOp, account, op, result)
+    local ok, err = pcall(account.applyOp, account, op, result, state)
     if not ok then
       result.status = "ERR_UNKNOWN"
       result.status_msg = tostring(err)
@@ -418,6 +443,28 @@ function Account.ApplyOps(oplist)
       result.new_balance = account.pb.balance
     else
       allOK = false
+    end
+  end
+
+  if next(state) ~= nil then
+    for varname, value in pairs(state) do
+      if value then
+        allOK = false
+        ret.state_variables[varname] = value
+
+        -- check if this state variable was used for spill
+        local result = spillToResult[varname]
+        if result then
+          if result.status == "SUCCESS" then
+            if value > 0 then
+              result.status = "ERR_OVERFLOW"
+            else
+              result.status = "ERR_UNDERFLOW"
+            end
+            result.new_balance = 0
+          end
+        end
+      end
     end
   end
 
