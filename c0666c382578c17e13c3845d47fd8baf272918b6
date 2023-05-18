@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "467ff1e3_1b9d2623",
+        "filename": "config_service/cmd/envoy/Dockerfile",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-18T02:53:18Z",
+      "side": 1,
+      "message": "Yeah, haven\u0027t thought out a better way to check in presubmit stage",
+      "parentUuid": "985b74f8_2cf37343",
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a33bea67_dd18f74a",
@@ -82,6 +100,30 @@
       "writtenOn": "2023-05-17T00:40:08Z",
       "side": 1,
       "message": "Consider emitting JSON logs like in [1]. They should be recognized by Cloud Run runtime and converted to Cloud Logging entries. Except I don\u0027t know how it looks like for multi-container Cloud Run deployments.\n\n[1]: https://chrome-internal.googlesource.com/infradata/k8s/+/refs/heads/main/examples/helloworld/generated/envoy.gen.yaml#306",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 100
+      },
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93a32e41_6236cc8e",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-18T02:53:18Z",
+      "side": 1,
+      "message": "Added. It works in the multi-container env as well - https://screenshot.googleplex.com/74x9EXwhQqD6hRe",
+      "parentUuid": "a33bea67_dd18f74a",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -138,6 +180,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d740a07_df6fdae5",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-18T02:53:18Z",
+      "side": 1,
+      "message": "Set a longer timeout. Because this file will be shared among other projects. It\u0027s better to leave each client side or server side code to control the timeout they want. So I use the Cloud Run default timeout - 300s. Or we can even make it infinite by setting to 0.",
+      "parentUuid": "4d3d5bf4_b77a7a28",
+      "range": {
+        "startLine": 31,
+        "startChar": 16,
+        "endLine": 31,
+        "endChar": 21
+      },
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22939023_7e47d933",
@@ -161,6 +227,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6d0682_2451c93e",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-18T02:53:18Z",
+      "side": 1,
+      "message": "Done. \nAdded the one which resultdb is currently using, which should suffice for most cases.",
+      "parentUuid": "22939023_7e47d933",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7438f1d6_abc34db1",
@@ -174,6 +264,30 @@
       "writtenOn": "2023-05-17T00:40:08Z",
       "side": 1,
       "message": "This seems excessive. Establishing a connection to localhost should be super fast. But also doesn\u0027t really matter (because it likely will be super fast...).",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 24
+      },
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "127fc66b_b27c2a89",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-18T02:53:18Z",
+      "side": 1,
+      "message": "removed it",
+      "parentUuid": "7438f1d6_abc34db1",
       "range": {
         "startLine": 41,
         "startChar": 4,
@@ -219,6 +333,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b3e90a1_d782f9c8",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-18T02:53:18Z",
+      "side": 1,
+      "message": "removed",
+      "parentUuid": "3c216ec5_feee1234",
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "433e8afe_e0ea03a7",
@@ -250,6 +382,24 @@
       "side": 1,
       "message": "I think it is not a very useful setting for localhost communication. I think it is OK to remove `common_http_protocol_options` and keep it at default (which is 1h). It is also OK to remove the timeout completely (by setting it to 0).",
       "parentUuid": "433e8afe_e0ea03a7",
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd2a453e_05c828f0",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-18T02:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de664364_a7c93ea9",
       "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -291,6 +441,30 @@
       "side": 1,
       "message": "I think it will default to HTTP/1 anyway because downstream is not using TLS. I think it is OK to keep it for \"symmetry\" with HTTP2 cluster below.",
       "parentUuid": "6ea8ae42_6c76a356",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 35
+      },
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "432cfe83_35a6fab3",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-18T02:53:18Z",
+      "side": 1,
+      "message": "Kept. Since one of the [option](https://www.envoyproxy.io/docs/envoy/v1.26.1/api-v3/extensions/upstreams/http/v3/http_protocol_options.proto.html#extensions-upstreams-http-v3-httpprotocoloptions-explicithttpconfig) must to be set",
+      "parentUuid": "e4b69e8c_9915d972",
       "range": {
         "startLine": 48,
         "startChar": 0,
@@ -348,6 +522,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70fb3ba6_999ed5aa",
+        "filename": "config_service/cmd/envoy/envoy.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-18T02:53:18Z",
+      "side": 1,
+      "message": "Removed heath_check. It was added here because Cloud Run yaml doesn\u0027t allow you to specify two probes(http and grpc) in the same container. I just figured out a workaround which is to set one in each container - https://screenshot.googleplex.com/atCTtcxi3hTzu68",
+      "parentUuid": "2c746728_80816d70",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 22
+      },
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "253f91d1_8929c30f",
@@ -385,6 +583,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c0e9ecda_1b39c922",
+        "filename": "config_service/cmd/run-service.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-18T02:53:18Z",
+      "side": 1,
+      "message": "It\u0027s for short term (mentioned it in the CL description) and subject to delete. It\u0027s only for this early stage since CD hasn\u0027t been able to generate it and we need a yaml to deploy to do some testing on our code.",
+      "parentUuid": "eb460784_4405cd69",
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11d10180_9a449b54",
         "filename": "config_service/cmd/run-service.yaml",
         "patchSetId": 4
@@ -396,6 +612,30 @@
       "writtenOn": "2023-05-15T21:38:42Z",
       "side": 1,
       "message": "This would likley be `gcr.io/chops-public-images-prod/luci/config:latest`.",
+      "range": {
+        "startLine": 24,
+        "startChar": 15,
+        "endLine": 24,
+        "endChar": 60
+      },
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a23b5238_1bdf7c56",
+        "filename": "config_service/cmd/run-service.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-18T02:53:18Z",
+      "side": 1,
+      "message": "I see but `chops-public-images-prod` is for CD. I currently upload to luci-config-dev for just testing purpose. As the above comment, this file is only here when CD hasn\u0027t ben ready. Developers can change to the actual path they upload to.",
+      "parentUuid": "11d10180_9a449b54",
       "range": {
         "startLine": 24,
         "startChar": 15,
