@@ -130,6 +130,10 @@ message OpResult {
     // had no Policy attached to it, or if the Op did not include the
     // IGNORE_POLICY_BOUNDS option.
     ERR_POLICY_REQUIRED = 6;
+
+    // The Op failed because it used a `spill` variable, and at the end of the
+    // transaction the `spill` variable still had a non-zero value.
+    ERR_UNRESOLVED_SPILL = 7;
   }
   // Status for this operation.
   OpStatus status = 4;
@@ -153,6 +157,12 @@ message ApplyOpsResponse {
   // Note that for deduplicated requests, this could be fairly old (assuming the
   // original request was made a while ago).
   google.protobuf.Timestamp originally_set = 2;
+
+  // SpillRemainders will contain a mapping of any `Op.spill` variables and
+  // their values.
+  //
+  // If `results` contains no error status, this is always empty.
+  map<string, int64> spill_remainders = 3;
 }
 
 message WritePolicyConfigRequest {

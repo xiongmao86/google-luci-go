@@ -76,6 +76,7 @@ func convertToInput(ctx context.Context, requestID string, ops []*quotapb.Op) (*
 			AccountRef: quotakeys.AccountKey(op.AccountId),
 			RelativeTo: op.RelativeTo,
 			Delta:      op.Delta,
+			Spill:      op.Spill,
 			Options:    op.Options,
 		}
 		KEYS.Add(raw.AccountRef)

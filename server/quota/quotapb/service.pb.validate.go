@@ -667,6 +667,8 @@ func (m *ApplyOpsResponse) validate(all bool) error {
 		}
 	}
 
+	// no validation rules for SpillRemainders
+
 	if len(errors) > 0 {
 		return ApplyOpsResponseMultiError(errors)
 	}
