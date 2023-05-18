@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5dcee944_4f02568e",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1524595
+      },
+      "writtenOn": "2023-05-18T20:51:28Z",
+      "side": 1,
+      "message": "Yea spill_variable is more descriptive.",
+      "parentUuid": "242212fa_4bfb6d8c",
+      "revId": "662a7891ef1f4975406dd81be7531081a6f39701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "02d523da_565a5bcc",
         "filename": "server/quota/quotapb/op.proto",
         "patchSetId": 3
@@ -73,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e336a8e4_776b6f2e",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1524595
+      },
+      "writtenOn": "2023-05-18T20:51:28Z",
+      "side": 1,
+      "message": "Someone on the internet might be using it, since your library is public.  So unless there\u0027s a way to tell that no one is using it, I would suggest not making any backward incompatible changes.",
+      "parentUuid": "c37dc71b_b12bd34a",
+      "revId": "662a7891ef1f4975406dd81be7531081a6f39701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ae9c5658_a98f86b4",
         "filename": "server/quota/quotapb/service.proto",
         "patchSetId": 3
@@ -102,6 +138,24 @@
       "side": 1,
       "message": "Hm... true. If the spill variable is positive then all of them could be marked OVERFLOW and if it\u0027s negative they could be marked UNDERFLOW. Do you think this would be clearer?",
       "parentUuid": "ae9c5658_a98f86b4",
+      "revId": "662a7891ef1f4975406dd81be7531081a6f39701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb3c6410_bf2e8c78",
+        "filename": "server/quota/quotapb/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1524595
+      },
+      "writtenOn": "2023-05-18T20:51:28Z",
+      "side": 1,
+      "message": "I would just mark the last op that had leftover spill as over/underflow.  The intermediate ones would just not have error, since they\u0027re working as intended.",
+      "parentUuid": "4a03de9a_2066043b",
       "revId": "662a7891ef1f4975406dd81be7531081a6f39701",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
