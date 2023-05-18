@@ -185,3 +185,5 @@ export function createStaticTrustedURL<T extends string>(
     self.trustedTypes?.createPolicy(policy, { createScriptURL: (_) => staticUrl }).createScriptURL('') || staticUrl
   );
 }
+
+export const splitRealm = (realm:string) => realm.split(":",2)
