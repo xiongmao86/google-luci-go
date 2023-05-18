@@ -48,6 +48,8 @@ PB.E = {
     [5] = "ERR_MISSING_ACCOUNT",
     ["ERR_POLICY_REQUIRED"] = 6,
     [6] = "ERR_POLICY_REQUIRED",
+    ["ERR_UNRESOLVED_SPILL"] = 7,
+    [7] = "ERR_UNRESOLVED_SPILL",
   },
 }
 
@@ -596,6 +598,33 @@ PB.M = {
         acc[2] = val
       end
 
+      val = obj["spill_remainders"] -- 3: map<string, int64>
+      if next(val) ~= nil then
+        local T = type(val)
+        if T ~= "table" then
+          error("field spill_remainders: expected map<string, int64>, but got "..T)
+        end
+        local i = 0
+        for k, v in next, val do
+          local T = type(k)
+          if T ~= "string" then
+            error("field spill_remainders["..i.."th entry]: expected string, but got "..T)
+          end
+          local T = type(v)
+          if T ~= "number" then
+            error("field spill_remainders["..k.."]: expected number, but got "..T)
+          end
+          if v > 9007199254740991 then
+            error("field spill_remainders["..k.."]: overflows lua max integer")
+          end
+          if v < -9007199254740991 then
+            error("field spill_remainders["..k.."]: underflows lua min integer")
+          end
+          i = i + 1
+        end
+        acc[3] = val
+      end
+
       local unknown = obj["$unknown"]
       if unknown ~= nil then
         for k, v in next, unknown do acc[k] = v end
@@ -610,6 +639,7 @@ PB.M = {
         ["$type"] = "go.chromium.org.luci.server.quota.quotapb.ApplyOpsResponse",
         ["results"] = {},
         ["originally_set"] = nil,
+        ["spill_remainders"] = {},
       }
       local dec = {
         [1] = function(val) -- results: repeated go.chromium.org.luci.server.quota.quotapb.OpResult
@@ -645,6 +675,39 @@ PB.M = {
           end
           ret["originally_set"] = PB.M["google.protobuf.Timestamp"].unmarshal(val)
         end,
+        [3] = function(val) -- spill_remainders: map<string, int64>
+          local T = type(val)
+          if T ~= "table" then
+            error("field spill_remainders: expected map<string, int64>, but got "..T)
+          end
+          local i = 0
+          for k, v in next, val do
+            local T = type(k)
+            if T == "number" then
+              if not PB.internUnmarshalTable then
+                error("field spill_remainders["..i.."th entry]: failed to look up interned string: intern table not set")
+              end
+              local origval = k
+              local newval = PB.internUnmarshalTable[k]
+              if newval == nil then
+                error("field spill_remainders["..i.."th entry]: failed to look up interned string: "..origval)
+              end
+              val = newval
+              T = type(val)
+            end
+            if T ~= "string" then
+              error("field spill_remainders["..i.."th entry]: expected string, but got "..T)
+            end
+            k = val
+            local T = type(v)
+            if T ~= "number" then
+              error("field spill_remainders["..k.."]: expected number, but got "..T)
+            end
+            val[k] = val
+            i = i + 1
+          end
+          ret["spill_remainders"] = val
+        end,
       }
       for k, v in next, raw do
         local fn = dec[k]
@@ -659,6 +722,7 @@ PB.M = {
     keys = {
       ["results"] = true,
       ["originally_set"] = true,
+      ["spill_remainders"] = true,
     },
   },
 
@@ -732,7 +796,16 @@ PB.M = {
         acc[4] = val
       end
 
-      val = obj["options"] -- 5: uint32
+      val = obj["spill"] -- 5: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field spill: expected string, but got "..T)
+        end
+        acc[5] = val
+      end
+
+      val = obj["options"] -- 6: uint32
       if val ~= 0 then
         local T = type(val)
         if T ~= "number" then
@@ -744,7 +817,7 @@ PB.M = {
         if val > 4294967295 then
           error("field options: overflows max uint32")
         end
-        acc[5] = val
+        acc[6] = val
       end
 
       local unknown = obj["$unknown"]
@@ -763,6 +836,7 @@ PB.M = {
         ["policy_id"] = nil,
         ["relative_to"] = "CURRENT_BALANCE",
         ["delta"] = 0,
+        ["spill"] = "",
         ["options"] = 0,
       }
       local dec = {
@@ -799,7 +873,26 @@ PB.M = {
           end
           ret["delta"] = val
         end,
-        [5] = function(val) -- options: uint32
+        [5] = function(val) -- spill: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field spill: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field spill: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field spill: expected string, but got "..T)
+          end
+          ret["spill"] = val
+        end,
+        [6] = function(val) -- options: uint32
           local T = type(val)
           if T ~= "number" then
             error("field options: expected number, but got "..T)
@@ -822,6 +915,7 @@ PB.M = {
       ["policy_id"] = true,
       ["relative_to"] = true,
       ["delta"] = true,
+      ["spill"] = true,
       ["options"] = true,
     },
   },
@@ -1772,7 +1866,16 @@ PB.M = {
         acc[4] = val
       end
 
-      val = obj["options"] -- 5: uint32
+      val = obj["spill"] -- 5: string
+      if val ~= "" then
+        local T = type(val)
+        if T ~= "string" then
+          error("field spill: expected string, but got "..T)
+        end
+        acc[5] = val
+      end
+
+      val = obj["options"] -- 6: uint32
       if val ~= 0 then
         local T = type(val)
         if T ~= "number" then
@@ -1784,7 +1887,7 @@ PB.M = {
         if val > 4294967295 then
           error("field options: overflows max uint32")
         end
-        acc[5] = val
+        acc[6] = val
       end
 
       local unknown = obj["$unknown"]
@@ -1803,6 +1906,7 @@ PB.M = {
         ["policy_ref"] = nil,
         ["relative_to"] = "CURRENT_BALANCE",
         ["delta"] = 0,
+        ["spill"] = "",
         ["options"] = 0,
       }
       local dec = {
@@ -1851,7 +1955,26 @@ PB.M = {
           end
           ret["delta"] = val
         end,
-        [5] = function(val) -- options: uint32
+        [5] = function(val) -- spill: string
+          local T = type(val)
+          if T == "number" then
+            if not PB.internUnmarshalTable then
+              error("field spill: failed to look up interned string: intern table not set")
+            end
+            local origval = val
+            local newval = PB.internUnmarshalTable[val]
+            if newval == nil then
+              error("field spill: failed to look up interned string: "..origval)
+            end
+            val = newval
+            T = type(val)
+          end
+          if T ~= "string" then
+            error("field spill: expected string, but got "..T)
+          end
+          ret["spill"] = val
+        end,
+        [6] = function(val) -- options: uint32
           local T = type(val)
           if T ~= "number" then
             error("field options: expected number, but got "..T)
@@ -1874,6 +1997,7 @@ PB.M = {
       ["policy_ref"] = true,
       ["relative_to"] = true,
       ["delta"] = true,
+      ["spill"] = true,
       ["options"] = true,
     },
   },
