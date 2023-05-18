@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72123bf_57e3ea13",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T01:13:43Z",
+      "side": 1,
+      "message": "Consider moving the contents of this method to \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/rpc/names.go?q\u003dnames.go\u0026type\u003dcs (parseTestVariantBranchName?)\n\nThen in this method, you can annotate the error with \"name\" to indicate it relates to the name field.",
+      "revId": "f331e1bb696d373187ffd559fff6cf71d3553143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9189516a_5aebb42a",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T01:13:43Z",
+      "side": 1,
+      "message": "go/go-style/decisions#error-strings (maybe replace error with \"ref component must be an encoded hexadecimal string\")",
+      "range": {
+        "startLine": 64,
+        "startChar": 77,
+        "endLine": 64,
+        "endChar": 81
+      },
+      "revId": "f331e1bb696d373187ffd559fff6cf71d3553143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73509779_6c6a8118",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T01:13:43Z",
+      "side": 1,
+      "message": "nit: it would be better to also validate project, test ID and variant hash with respect to their individual constraints. See other LUCI Analysis requests/ResultDB for examples.",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 13
+      },
+      "revId": "f331e1bb696d373187ffd559fff6cf71d3553143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
