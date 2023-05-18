@@ -95,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bc0f417_a28a56b5",
+        "filename": "analysis/proto/v1/test_variant_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T00:39:05Z",
+      "side": 1,
+      "message": "I mean, if we picked something other than TestVariantBranch then we should update that one.",
+      "parentUuid": "d1288186_1f86a4c6",
+      "range": {
+        "startLine": 39,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "902c0a9e77435fea8d8a3a65634467354d59c9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e7a556c_59e79695",
@@ -343,6 +367,30 @@
       "side": 1,
       "message": "Moved to another package. There is one thing I am not sure here is that after moving the proto to another package, would the existing test variant branch data (stored in Spanner) still be compatible. If it does not work, we need to delete the data and populate again.",
       "parentUuid": "c0bb319c_d973550e",
+      "range": {
+        "startLine": 80,
+        "startChar": 12,
+        "endLine": 80,
+        "endChar": 54
+      },
+      "revId": "902c0a9e77435fea8d8a3a65634467354d59c9f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b440e4f_fb710e09",
+        "filename": "analysis/proto/v1/test_variant_analysis.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T00:39:05Z",
+      "side": 1,
+      "message": "Yes, it should be binary compatible so long as the structure and field IDs remain the same. The only exception I am aware of is if we use the Any type: https://docs.google.com/document/d/1F7H7QE7q4ST8DeJYRO_C3wISgOgZp6BXKHyFwDNljeA/edit?resourcekey\u003d0-TcEi26OK67-7bIotQpO-9A#heading\u003dh.8zmwced28dbp.",
+      "parentUuid": "4b0eee6d_db93f435",
       "range": {
         "startLine": 80,
         "startChar": 12,
