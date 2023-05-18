@@ -26,11 +26,46 @@ export const createMockProjectConfig = (): ProjectConfig => {
   };
 };
 
-export const mockFetchProjectConfig = () => {
+export const createMockProjectConfigWithThresholds = (): ProjectConfig => {
+  return {
+    name: 'projects/chromium/config',
+    monorail: {
+      project: 'chromium',
+      displayPrefix: 'crbug.com',
+      priorities: [
+        {
+          priority: '0',
+          threshold: {
+            metricThresholds: {
+              'human-cls-failed-presubmit': {
+                oneDay: '20',
+              },
+            },
+          },
+        },
+        {
+          priority: '1',
+          threshold: {
+            metricThresholds: {
+              'human-cls-failed-presubmit': {
+                oneDay: '10',
+              },
+            },
+          },
+        },
+      ],
+    },
+  };
+};
+
+export const mockFetchProjectConfig = (projectConfig?: ProjectConfig) => {
+  if (projectConfig === undefined) {
+    projectConfig = createMockProjectConfig();
+  }
   fetchMock.post('http://localhost/prpc/luci.analysis.v1.Projects/GetConfig', {
     headers: {
       'X-Prpc-Grpc-Code': '0',
     },
-    body: ')]}\'' + JSON.stringify(createMockProjectConfig()),
+    body: ')]}\'' + JSON.stringify(projectConfig),
   });
 };

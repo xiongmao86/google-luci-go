@@ -54,6 +54,17 @@ message GetProjectConfigRequest {
 }
 
 message ProjectConfig {
+  // An enum that represents the bug filing system that the project uses.
+  enum BugSystem {
+    // An unspecified bug system, Do not use, this will
+    // break LUCI Analysis bug filing functionality.
+    BUG_SYSTEM_UNSPECIFIED = 0;
+    // Use Monorail to file bugs.
+    MONORAIL = 1;
+    // Use Buganizer to file bugs.
+    BUGANIZER = 2;
+  }
+
   message Monorail {
     // The monorail project used for this LUCI project.
     string project = 1;
@@ -61,6 +72,28 @@ message ProjectConfig {
     // The shortlink format used for this bug tracker.
     // For example, "crbug.com".
     string display_prefix = 2;
+
+    // The possible bug priorities and their associated impact thresholds.
+    // Priorities must be listed from highest (i.e. P0) to lowest (i.e. P3).
+    // Higher priorities can only be reached if the thresholds for all lower
+    // priorities are also met.
+    // The impact thresholds for setting the lowest priority implicitly
+    // identifies the bug closure threshold -- if no priority can be
+    // matched, the bug is closed. Satisfying the threshold for filing bugs MUST
+    // at least imply the threshold for the lowest priority, and MAY imply
+    // the thresholds of higher priorities.
+    repeated MonorailPriorityThreshold priorities = 3;
+  }
+
+  message Buganizer {
+    // A list of priorities that will be used to determine the
+    // priority of the bug based on the threshold.
+    // The priorities must be the ones in BuganizerPriority.
+    // They must be in descending order of highest to lowset priority
+    // and without duplicates.
+    // In order to meet a higher priority, the impact must match all lower
+    // priorities' criteria first.
+    repeated BuganizerPriorityThreshold priorities = 1;
   }
 
   // Resource name of the project configuration.
@@ -70,4 +103,70 @@ message ProjectConfig {
 
   // Details about the monorail project used for this LUCI project.
   Monorail monorail = 2;
+
+  // Details about the Buganizer configuration used for this LUCI Project.
+  Buganizer buganizer = 3;
+
+  // The bug system to use for filing bugs.
+  BugSystem bug_system = 4;
+}
+
+// This enum represents the Buganizer priorities.
+// It is equivalent to the one in Buganizer API.
+enum BuganizerPriority {
+  // Priority unspecified; do not use this value.
+  BUGANIZER_PRIORITY_UNSPECIFIED = 0;
+  // P0, Highest priority.
+  P0 = 1;
+  P1 = 2;
+  P2 = 3;
+  P3 = 4;
+  P4 = 5;
+}
+
+// BuganizerPriorityThreshold represents configuration for when to use a given
+// priority value for a Buganizer bug.
+message BuganizerPriorityThreshold {
+  // The priority value.
+  BuganizerPriority priority = 1;
+
+  // The threshold at which to apply the priority.
+  ImpactThreshold threshold = 2;
+}
+
+// MonorailPriorityThreshold represents configuration for when to use a given
+// priority value for a Monorail bug.
+message MonorailPriorityThreshold {
+  // The Monorail priority value. For example, "0". This depends on the
+  // valid priority field values you have defined in your Monorail project.
+  string priority = 1;
+
+  // The threshold at which to apply the priority.
+  ImpactThreshold threshold = 2;
+}
+
+// ImpactThreshold specifies a condition on a cluster's impact metrics.
+// The threshold is considered satisfied if any of the individual metric
+// thresholds is met or exceeded (i.e. if multiple thresholds are set, they
+// are combined using an OR-semantic). If no threshold is set on any individual
+// metric, the threshold as a whole is unsatisfiable.
+message ImpactThreshold {
+  // MetricThreshold specifies thresholds for a particular metric.
+  // The threshold is considered satisfied if any of the individual metric
+  // thresholds is met or exceeded (i.e. if multiple thresholds are set, they
+  // are combined using an OR-semantic). If no threshold is set, the threshold
+  // as a whole is unsatisfiable.
+  message MetricThreshold {
+    // The threshold for one day.
+    optional int64 one_day = 1;
+
+    // The threshold for three day.
+    optional int64 three_day = 2;
+
+    // The threshold for seven days.
+    optional int64 seven_day = 3;
+  }
+
+  // Map of metric IDs to its corresponding threshold conditions.
+  map<string, MetricThreshold> metric_thresholds = 1;
 }
