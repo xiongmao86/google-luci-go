@@ -18,12 +18,38 @@ package bqexporter
 
 import (
 	"context"
+	"encoding/hex"
 
+	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
 	tvbr "go.chromium.org/luci/analysis/internal/changepoints/testvariantbranch"
+	bqpb "go.chromium.org/luci/analysis/proto/bq"
 )
+
+// RowInput represents the data for a TestVariantBranchRow.
+// It consists of TestVariantBranch and segments of the input buffer.
+// In theory, we may be run the changepoint analysis again for the
+// input buffer to get the segments, but it may be expensive, so we
+// made a decision to reuse the input segments from the existing analysis.
+type RowInput struct {
+	TestVariantBranch *tvbr.TestVariantBranch
+	// Segments are sorted by commit position (lowest first).
+	InputBufferSegments []*inputbuffer.Segment
+}
 
 // ExportTestVariantBranch export test variant branch to BigQuery.
 func ExportTestVariantBranch(ctx context.Context, tvb *tvbr.TestVariantBranch) error {
 	// TODO (nqmtuan): Implement this.
 	return nil
+}
+
+func ToBigQueryRow(ri *RowInput) *bqpb.TestVariantBranchRow {
+	tvb := ri.TestVariantBranch
+	row := &bqpb.TestVariantBranchRow{
+		Project:     tvb.Project,
+		TestId:      tvb.TestID,
+		VariantHash: tvb.VariantHash,
+		RefHash:     hex.EncodeToString(tvb.RefHash),
+		// Variant: ,
+	}
+	return row
 }

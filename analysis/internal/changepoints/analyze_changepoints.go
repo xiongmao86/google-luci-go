@@ -250,8 +250,6 @@ func runChangePointAnalysis(tvb *tvbr.TestVariantBranch) {
 	sib := tvb.InputBuffer.Segmentize(changePoints)
 	evictedSegment := sib.EvictSegments()
 	tvb.UpdateOutputBuffer(evictedSegment)
-	// TODO (nqmtuan): Combine the remaining output buffer segments and remaining
-	// segment for BQ exporter.
 }
 
 // insertIntoInputBuffer inserts the new test variant tv into the input buffer
