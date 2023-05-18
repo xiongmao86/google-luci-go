@@ -136,6 +136,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cb557cb_93213c87",
+        "filename": "bisection/metrics/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-18T21:00:31Z",
+      "side": 1,
+      "message": "Thanks. Noted.",
+      "parentUuid": "1ac5acb1_a8470fdf",
+      "revId": "135fbc38024b0419eaec9a6bb2132a666a5ba374",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bc55071_f622a8cf",
