@@ -53,6 +53,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf69a15_ff9b1ce5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-05-18T07:10:51Z",
+      "side": 1,
+      "message": "I\u0027m not sure what is wrong, but the values displayed don\u0027t seem to be correct: https://screenshot.googleplex.com/5T73DmYhYRhFFhZ\n\nmaybe has something to do with 1d vs 7d values?",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b145c204_f94c6eaa",
