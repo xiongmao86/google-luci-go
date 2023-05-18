@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a86707ff_bc5b842e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T01:23:03Z",
+      "side": 1,
+      "message": "I assume a separate change to Milo will follow to avoid the client making such bad requests?",
+      "revId": "fbc7dc1480d5c5e0a6a10eaf1ea0cfeebce270ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65b4f2a2_0705433f",
+        "filename": "resultdb/internal/services/resultdb/query_test_metadata.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T01:23:03Z",
+      "side": 1,
+      "message": "nit: appstatus.BadRequest(errors.Annotate(err, \"project\").Err()) would be better",
+      "range": {
+        "startLine": 49,
+        "startChar": 35,
+        "endLine": 49,
+        "endChar": 56
+      },
+      "revId": "fbc7dc1480d5c5e0a6a10eaf1ea0cfeebce270ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
