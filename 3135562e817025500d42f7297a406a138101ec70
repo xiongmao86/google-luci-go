@@ -18,6 +18,161 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba1a586_a4ce8bc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T07:00:21Z",
+      "side": 1,
+      "message": "High-level comment: I think this change is really hitting the mark. Nice work!\n\nI have made a bunch of other comments, which are mostly smaller details. In this first pass I have focused on the UX only.",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c781fcf_66c81793",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T07:00:21Z",
+      "side": 1,
+      "message": "High-level comment: I think this change is really hitting the mark. Nice work!\n\n(Other comments are mostly small details.)",
+      "parentUuid": "acf4e064_d8655f2e",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b145c204_f94c6eaa",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T07:00:21Z",
+      "side": 1,
+      "message": "optional: We could experiment lightly highlighting the row for the recommended priority row to draw the user\u0027s eye to it.",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14e3ca9f_6fe638fb",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T07:00:21Z",
+      "side": 1,
+      "message": "Can we have the OR on the same line as the previous chip?",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75f3bc59_de63f3b0",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T07:00:21Z",
+      "side": 1,
+      "message": "Can we make the table show P0, P1, P2,  instead of 0, 1, 2?",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 33
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8495bca8_248fc166",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T07:00:21Z",
+      "side": 1,
+      "message": "maybe begin a set of bullet points: `Note:\n- even if a LUCI Analysis rule is configured to control the bug priority, the priority shown here may not match the bug due to [hysteresis]{link to 1}.\n- even if a cluster has enough impact to have a priority, a bug may not be filed for it if it does not meet the [auto bug-filing threshold]{link to 2}.`\n\n[1] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/proto/config/project_config.proto?q\u003dhysteresis\n[2] https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/proto/config/project_config.proto?q\u003dbug_filing_threshold",
+      "range": {
+        "startLine": 100,
+        "startChar": 149,
+        "endLine": 100,
+        "endChar": 223
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537cdfe8_81bd35b4",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T07:00:21Z",
+      "side": 1,
+      "message": "maybe: \"the cluster\u0027s impact was compared with the thresholds specified in the [project configuration].\" And link [project configuration] to the same link as below.",
+      "range": {
+        "startLine": 100,
+        "startChar": 48,
+        "endLine": 100,
+        "endChar": 148
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73c95f32_c52c1e59",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T07:00:21Z",
+      "side": 1,
+      "message": "Delete this sentence, it looks pretty lonely. We can link to this resource inline above.",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6dee6e1_e33a89cd",
@@ -37,6 +192,116 @@
         "endLine": 145,
         "endChar": 58
       },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "325ee4c7_a0cf24b9",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T07:00:21Z",
+      "side": 1,
+      "message": "I think the link you have is fine, but:\n- go/luci-analysis-setup could be updated to have a dedicated section for configuring the project. (referred to from bullet point 2 on that page.)\n- You could deep link to this section.",
+      "parentUuid": "f6dee6e1_e33a89cd",
+      "range": {
+        "startLine": 145,
+        "startChar": 16,
+        "endLine": 145,
+        "endChar": 58
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af9a51f3_8877c50a",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T07:00:21Z",
+      "side": 1,
+      "message": "maybe: The priority with which LUCI Analysis recommends actioning this cluster, based on the cluster\u0027s impact. ?",
+      "range": {
+        "startLine": 51,
+        "startChar": 79,
+        "endLine": 51,
+        "endChar": 116
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2d0c18_08279bc5",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T07:00:21Z",
+      "side": 1,
+      "message": "I think this should read just \u0027Recommended Priority\u0027, WDYT?",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 34
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dec8fec_80b4e7b0",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T07:00:21Z",
+      "side": 1,
+      "message": "Rather than a priority of \"0\", \"1\" or \"2\", I would like to see \"P0\", \"P1\", \"P2\" as it makes it clearer this is a priority.",
+      "range": {
+        "startLine": 149,
+        "startChar": 9,
+        "endLine": 149,
+        "endChar": 22
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc3ce630_fb98a29d",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-18T07:00:21Z",
+      "side": 1,
+      "message": "I think it looks a little odd to have a \"Why?\" button only show up when the priority is N/A. Can we try how it looks if the \"Why?\" button is always present and the \u0027due to\u0027 reason(s) are in (non-clickable) bubbles?",
       "revId": "3135562e817025500d42f7297a406a138101ec70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
