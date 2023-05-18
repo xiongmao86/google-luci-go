@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba26766d_6d46c518",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-18T04:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a72123bf_57e3ea13",
+      "revId": "f331e1bb696d373187ffd559fff6cf71d3553143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9189516a_5aebb42a",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "335fd98b_13900d58",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-18T04:31:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9189516a_5aebb42a",
+      "range": {
+        "startLine": 64,
+        "startChar": 77,
+        "endLine": 64,
+        "endChar": 81
+      },
+      "revId": "f331e1bb696d373187ffd559fff6cf71d3553143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73509779_6c6a8118",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-05-18T01:13:43Z",
       "side": 1,
       "message": "nit: it would be better to also validate project, test ID and variant hash with respect to their individual constraints. See other LUCI Analysis requests/ResultDB for examples.",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 13
+      },
+      "revId": "f331e1bb696d373187ffd559fff6cf71d3553143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f5438af_5ce8ea1f",
+        "filename": "analysis/rpc/test_variant_branches.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-18T04:31:10Z",
+      "side": 1,
+      "message": "I found a few validation for project and variant hash, and they use regex to validate. So I just incorporated the regex in the main regex for name.",
+      "parentUuid": "73509779_6c6a8118",
       "range": {
         "startLine": 69,
         "startChar": 2,
