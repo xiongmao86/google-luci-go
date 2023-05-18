@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b6059cc_1b593aa4",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1524595
+      },
+      "writtenOn": "2023-05-18T19:59:23Z",
+      "side": 1,
+      "message": "Why is this a string?  Do you anticipate multiple ops setting different variables?",
+      "revId": "662a7891ef1f4975406dd81be7531081a6f39701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02d523da_565a5bcc",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1524595
+      },
+      "writtenOn": "2023-05-18T19:59:23Z",
+      "side": 1,
+      "message": "Since your library is published, you should probably not change the field number.",
+      "revId": "662a7891ef1f4975406dd81be7531081a6f39701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae9c5658_a98f86b4",
+        "filename": "server/quota/quotapb/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1524595
+      },
+      "writtenOn": "2023-05-18T19:59:23Z",
+      "side": 1,
+      "message": "Could this just be rolled up into either overflow or underflow?",
+      "revId": "662a7891ef1f4975406dd81be7531081a6f39701",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
