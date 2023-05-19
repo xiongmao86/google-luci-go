@@ -54,6 +54,15 @@ PB.E = {
     ["ERR_POLICY_REQUIRED"] = 6,
     [6] = "ERR_POLICY_REQUIRED",
   },
+
+  ["go.chromium.org.luci.server.quota.quotapb.Policy.Options"] = {
+    ["NO_OPTIONS"] = 0,
+    [0] = "NO_OPTIONS",
+    ["ABSOLUTE_RESOURCE"] = 1,
+    [1] = "ABSOLUTE_RESOURCE",
+    ["HARD_LIMIT_ON_POLICY_SWITCH"] = 2,
+    [2] = "HARD_LIMIT_ON_POLICY_SWITCH",
+  },
 }
 
 PB.M = {
@@ -2569,6 +2578,10 @@ local redis_call = redis.call
 
 local AccountPB = "go.chromium.org.luci.server.quota.quotapb.Account"
 
+local checkOption = function(field, enumValue)
+  return (field / enumValue) % 2 >= 1
+end
+
 function Account:get(key)
   assert(key, "Account:get called with <nil>")
   assert(key ~= "", "Account:get called with ''")
@@ -2631,9 +2644,12 @@ local isInfiniteRefill = function(policy)
   return true
 end
 
-local opts = PB.E["go.chromium.org.luci.server.quota.quotapb.Op.Options"]
-local IGNORE_POLICY_BOUNDS = opts.IGNORE_POLICY_BOUNDS
-local DO_NOT_CAP_PROPOSED = opts.DO_NOT_CAP_PROPOSED
+local opOptions = PB.E["go.chromium.org.luci.server.quota.quotapb.Op.Options"]
+local IGNORE_POLICY_BOUNDS = opOptions.IGNORE_POLICY_BOUNDS
+local DO_NOT_CAP_PROPOSED = opOptions.DO_NOT_CAP_PROPOSED
+
+local polOptions = PB.E["go.chromium.org.luci.server.quota.quotapb.Policy.Options"]
+local HARD_LIMIT_ON_POLICY_SWITCH = polOptions.HARD_LIMIT_ON_POLICY_SWITCH
 
 local computeProposed = function(relative_to, delta, new_account, current, policy)
   if relative_to == RELATIVE_TO_ZERO then
@@ -2676,8 +2692,8 @@ function Account:applyOp(op, result, state)
   local policy = pb.policy
 
   local options = op.options
-  local ignore_bounds = (options/IGNORE_POLICY_BOUNDS)%2 >= 1
-  local no_cap = (options/DO_NOT_CAP_PROPOSED)%2 >= 1
+  local ignore_bounds = checkOption(options, IGNORE_POLICY_BOUNDS)
+  local no_cap = checkOption(options, DO_NOT_CAP_PROPOSED)
   if ignore_bounds and no_cap then
     error("IGNORE_POLICY_BOUNDS and DO_NOT_CAP_PROPOSED both set")
   end
@@ -2801,13 +2817,19 @@ end
 
 function Account:setPolicy(policy)
   if policy then
+    local already_exists = self.account_status == "ALREADY_EXISTS"
+
     if not policyRefEq(self.pb.policy_ref, policy.policy_ref) then
       self.pb.policy = policy.pb
       self.pb.policy_ref = policy.policy_ref
       self.pb.policy_change_ts = NOW
+
+      if already_exists and checkOption(policy.pb.options, HARD_LIMIT_ON_POLICY_SWITCH) then
+        self.pb.balance = math_min(self.pb.balance, policy.pb.limit)
+      end
     end
 
-    if self.account_status ~= "ALREADY_EXISTS" then
+    if not already_exists then
       self.pb.balance = policy.pb.default
     end
 

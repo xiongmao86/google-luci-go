@@ -29,7 +29,7 @@ message Policy {
   //
   // Operations with a positive delta will be capped to this value, unless they
   // specify `POLICY_HARD_LIMIT`, in which case exceeding this limit will be an
-  // error.
+  // OVERFLOW error.
   //
   // If this policy has a positive refill, accounts with this policy will
   // gradually fill to this limit over time (but will never refill past it).
@@ -47,6 +47,9 @@ message Policy {
   // consistency with their Policy choice (e.g. they may choose a Policy based
   // on group membership, which is volatile, or some application nodes may have
   // gotten configuration to use a new Policy version while others haven't).
+  //
+  // If you want a new quota policy to immediately truncate the account balance,
+  // set the HARD_LIMIT_ON_POLICY_SWITCH option.
   uint64 limit = 2 [
     (validate.rules).uint64.lte = 9007199254740991
   ];
@@ -125,6 +128,12 @@ message Policy {
     // allow these Accounts to get out of sync with reality in the first place
     // :))
     ABSOLUTE_RESOURCE = 1;
+
+    // Indicates that when this Policy is applied to an account, the account's
+    // balance will be truncated to `limit`.
+    //
+    // See discussion in the documentation on the `limit` field.
+    HARD_LIMIT_ON_POLICY_SWITCH = 2;
   }
   // Bitwise-OR of Options values.
   int32 options = 4;

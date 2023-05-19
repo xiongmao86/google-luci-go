@@ -49,6 +49,15 @@ PB.E = {
     ["ERR_POLICY_REQUIRED"] = 6,
     [6] = "ERR_POLICY_REQUIRED",
   },
+
+  ["go.chromium.org.luci.server.quota.quotapb.Policy.Options"] = {
+    ["NO_OPTIONS"] = 0,
+    [0] = "NO_OPTIONS",
+    ["ABSOLUTE_RESOURCE"] = 1,
+    [1] = "ABSOLUTE_RESOURCE",
+    ["HARD_LIMIT_ON_POLICY_SWITCH"] = 2,
+    [2] = "HARD_LIMIT_ON_POLICY_SWITCH",
+  },
 }
 
 PB.M = {
