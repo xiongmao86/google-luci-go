@@ -396,6 +396,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b38a305_d37dc88f",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-19T05:18:58Z",
+      "side": 1,
+      "message": "Yes, good point, I will update this to Patrick\u0027s latest suggestion.",
+      "parentUuid": "050417c0_8eb58d50",
+      "range": {
+        "startLine": 51,
+        "startChar": 79,
+        "endLine": 51,
+        "endChar": 116
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f2d0c18_08279bc5",
         "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
         "patchSetId": 2
@@ -455,6 +479,30 @@
       "side": 1,
       "message": "Bug priority suggests it is the (buganizer/monorail) bug priority, which it is not?",
       "parentUuid": "9d0b1f90_99c3447c",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 34
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f0d401_0b354504",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-19T05:18:58Z",
+      "side": 1,
+      "message": "I think \"Recommended Priority\" is good, because there may or may not be a bug associated, and if there is an associated bug, it may not match this recommendation anyway.",
+      "parentUuid": "99040cfe_85a521cb",
       "range": {
         "startLine": 74,
         "startChar": 10,
