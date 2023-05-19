@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad47114f_e9b6e498",
+        "filename": "buildbucket/appengine/rpc/create_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-19T22:31:15Z",
+      "side": 0,
+      "message": "It\u0027s a shared function between create_build and schedule_build. So I extract it to L285.  In create_build, it checked `build.infra.swarming.taskDimentsion` which shouldn\u0027t allow empty value. In schedule_build, `req.dimensions` should allow empty value.",
+      "range": {
+        "startLine": 274,
+        "startChar": 1,
+        "endLine": 274,
+        "endChar": 21
+      },
+      "revId": "65edb4f2074ef99c5860bf1652fb3c46639a5fbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
