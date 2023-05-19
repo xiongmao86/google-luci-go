@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cbf8500_713df0ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-19T00:19:57Z",
+      "side": 1,
+      "message": "I will need to investigate the backend, as the frontend is displaying the data it\u0027s getting. I had a look at the RPC responses for the cluster:\n```\n{\n  \"name\": \"projects/chromeos/clusters/rules/c2f6ed440c5561b8045a4223fd760228\",\n  \"hasExample\": true,\n  \"metrics\": {\n    \"critical-failures-exonerated\": {\n      \"oneDay\": {},\n      \"threeDay\": {\n        \"nominal\": \"166\"\n      },\n      \"sevenDay\": {\n        \"nominal\": \"166\"\n      }\n    },\n    \"failures\": {\n      \"oneDay\": {\n        \"nominal\": \"67\"\n      },\n      \"threeDay\": {\n        \"nominal\": \"780\"\n      },\n      \"sevenDay\": {\n        \"nominal\": \"1012\"\n      }\n    },\n    \"human-cls-failed-presubmit\": {\n      \"oneDay\": {},\n      \"threeDay\": {\n        \"nominal\": \"6\"\n      },\n      \"sevenDay\": {\n        \"nominal\": \"6\"\n      }\n    },\n    \"test-runs-failed\": {\n      \"oneDay\": {\n        \"nominal\": \"66\"\n      },\n      \"threeDay\": {\n        \"nominal\": \"356\"\n      },\n      \"sevenDay\": {\n        \"nominal\": \"577\"\n      }\n    }\n  }\n}\n```\n\nAnd for the cluster history:\n```\n{\n  \"days\": [\n    {\n      \"metrics\": {\n        \"critical-failures-exonerated\": 0,\n        \"failures\": 34,\n        \"human-cls-failed-presubmit\": 0\n      },\n      \"date\": \"2023-05-13\"\n    },\n    {\n      \"metrics\": {\n        \"critical-failures-exonerated\": 0,\n        \"failures\": 44,\n        \"human-cls-failed-presubmit\": 0\n      },\n      \"date\": \"2023-05-14\"\n    },\n    {\n      \"metrics\": {\n        \"critical-failures-exonerated\": 0,\n        \"failures\": 56,\n        \"human-cls-failed-presubmit\": 0\n      },\n      \"date\": \"2023-05-15\"\n    },\n    {\n      \"metrics\": {\n        \"critical-failures-exonerated\": 86,\n        \"failures\": 354,\n        \"human-cls-failed-presubmit\": 6\n      },\n      \"date\": \"2023-05-16\"\n    },\n    {\n      \"metrics\": {\n        \"critical-failures-exonerated\": 80,\n        \"failures\": 327,\n        \"human-cls-failed-presubmit\": 6\n      },\n      \"date\": \"2023-05-17\"\n    },\n    {\n      \"metrics\": {\n        \"critical-failures-exonerated\": 0,\n        \"failures\": 47,\n        \"human-cls-failed-presubmit\": 0\n      },\n      \"date\": \"2023-05-18\"\n    },\n    {\n      \"metrics\": {\n        \"critical-failures-exonerated\": 0,\n        \"failures\": 0,\n        \"human-cls-failed-presubmit\": 0\n      },\n      \"date\": \"2023-05-19\"\n    }\n  ]\n}\n```",
+      "parentUuid": "ebf69a15_ff9b1ce5",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b145c204_f94c6eaa",
