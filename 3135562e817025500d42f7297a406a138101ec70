@@ -372,6 +372,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "050417c0_8eb58d50",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-19T05:06:15Z",
+      "side": 1,
+      "message": "What about \"The priority with which LUCI Analysis recommends actioning this cluster, based on the cluster\u0027s impact and project configuration.\"?",
+      "parentUuid": "442e9378_47ea4073",
+      "range": {
+        "startLine": 51,
+        "startChar": 79,
+        "endLine": 51,
+        "endChar": 116
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0f2d0c18_08279bc5",
         "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
         "patchSetId": 2
@@ -407,6 +431,30 @@
       "side": 1,
       "message": "I think bug priority is clearer.",
       "parentUuid": "0f2d0c18_08279bc5",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 34
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99040cfe_85a521cb",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-19T05:06:15Z",
+      "side": 1,
+      "message": "Bug priority suggests it is the (buganizer/monorail) bug priority, which it is not?",
+      "parentUuid": "9d0b1f90_99c3447c",
       "range": {
         "startLine": 74,
         "startChar": 10,
