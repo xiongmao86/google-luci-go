@@ -139,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "243eed5d_38915358",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-19T09:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14e3ca9f_6fe638fb",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75f3bc59_de63f3b0",
@@ -152,6 +170,30 @@
       "writtenOn": "2023-05-18T07:00:21Z",
       "side": 1,
       "message": "Can we make the table show P0, P1, P2,  instead of 0, 1, 2?",
+      "range": {
+        "startLine": 71,
+        "startChar": 8,
+        "endLine": 71,
+        "endChar": 33
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b500a2c_a77cee86",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-19T09:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75f3bc59_de63f3b0",
       "range": {
         "startLine": 71,
         "startChar": 8,
@@ -225,6 +267,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd6bcf67_0d914b4c",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-19T09:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "537cdfe8_81bd35b4",
+      "range": {
+        "startLine": 100,
+        "startChar": 48,
+        "endLine": 100,
+        "endChar": 148
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7f1845a_3fa4a62b",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-19T09:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8495bca8_248fc166",
+      "range": {
+        "startLine": 100,
+        "startChar": 149,
+        "endLine": 100,
+        "endChar": 223
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc34aa64_1e6d874b",
@@ -255,6 +345,24 @@
       "writtenOn": "2023-05-18T07:00:21Z",
       "side": 1,
       "message": "Delete this sentence, it looks pretty lonely. We can link to this resource inline above.",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cda4f29_feb774e5",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-19T09:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "73c95f32_c52c1e59",
       "revId": "3135562e817025500d42f7297a406a138101ec70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -418,6 +526,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f6fd36_71a8e529",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-19T09:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b38a305_d37dc88f",
+      "range": {
+        "startLine": 51,
+        "startChar": 79,
+        "endLine": 51,
+        "endChar": 116
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f2d0c18_08279bc5",
@@ -513,6 +645,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60d45dca_b3d103ad",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-19T09:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26f0d401_0b354504",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 34
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24f0d516_3e8b279a",
@@ -526,6 +682,24 @@
       "writtenOn": "2023-05-19T05:00:03Z",
       "side": 1,
       "message": "nit: handleOpenClicked",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a933c86_34611d57",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-19T09:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24f0d516_3e8b279a",
       "revId": "3135562e817025500d42f7297a406a138101ec70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -553,6 +727,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "663c1c13_b06baef2",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-19T09:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dec8fec_80b4e7b0",
+      "range": {
+        "startLine": 149,
+        "startChar": 9,
+        "endLine": 149,
+        "endChar": 22
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc3ce630_fb98a29d",
@@ -566,6 +764,24 @@
       "writtenOn": "2023-05-18T07:00:21Z",
       "side": 1,
       "message": "I think it looks a little odd to have a \"Why?\" button only show up when the priority is N/A. Can we try how it looks if the \"Why?\" button is always present and the \u0027due to\u0027 reason(s) are in (non-clickable) bubbles?",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d30ae4e_9a43dedb",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-19T09:45:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc3ce630_fb98a29d",
       "revId": "3135562e817025500d42f7297a406a138101ec70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

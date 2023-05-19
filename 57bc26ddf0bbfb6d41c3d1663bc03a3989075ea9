@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12f153c5_d23f9ada",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-19T09:45:01Z",
+      "side": 1,
+      "message": "Addressed some comments and feedback from standup, but still WIP.\n\nExample: https://aredulla-dot-luci-analysis-dev.appspot.com/p/chromeos/rules/436e5f094214ef357a6eba7b70d72f38",
+      "revId": "57bc26ddf0bbfb6d41c3d1663bc03a3989075ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
