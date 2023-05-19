@@ -155,12 +155,14 @@ func (rg *RequestGenerator) linkToRuleComment(issueId int64) string {
 }
 
 // PrepareLinkComment prepares a request that adds links to LUCI Analysis to
-// a Buganizer bug.
-func (rg *RequestGenerator) PrepareLinkComment(issueId int64) *issuetracker.CreateIssueCommentRequest {
-	return &issuetracker.CreateIssueCommentRequest{
-		IssueId: issueId,
+// a Buganizer bug by updating the issue description.
+func (rg *RequestGenerator) PrepareLinkComment(issue *issuetracker.Issue) *issuetracker.UpdateIssueCommentRequest {
+	linkComment := issue.Description.Comment + "\n" + rg.linkToRuleComment(issue.IssueId)
+	return &issuetracker.UpdateIssueCommentRequest{
+		IssueId: issue.IssueId,
+		CommentNumber: 1,
 		Comment: &issuetracker.IssueComment{
-			Comment: rg.linkToRuleComment(issueId),
+			Comment: linkComment,
 		},
 	}
 }
