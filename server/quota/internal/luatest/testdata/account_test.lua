@@ -21,6 +21,7 @@ Utils = G.Utils
 
 local DO_NOT_CAP_PROPOSED = PB.E["go.chromium.org.luci.server.quota.quotapb.Op.Options"].DO_NOT_CAP_PROPOSED
 local IGNORE_POLICY_BOUNDS = PB.E["go.chromium.org.luci.server.quota.quotapb.Op.Options"].IGNORE_POLICY_BOUNDS
+local POLICY_IS_DEFAULT = PB.E["go.chromium.org.luci.server.quota.quotapb.Op.Options"].POLICY_IS_DEFAULT
 
 local HARD_LIMIT_ON_POLICY_SWITCH = PB.E["go.chromium.org.luci.server.quota.quotapb.Policy.Options"].HARD_LIMIT_ON_POLICY_SWITCH
 
@@ -531,6 +532,58 @@ function testAccountApplyOpAddHardLimitPolicy()
 
   lu.assertEquals(account.pb.balance, 287)
 end
+
+function testAccountApplyOpPolicyDefault()
+  local one = setPolicy("policy_config", "one", {
+    default = 20,
+    limit = 100,
+  })
+
+  local two = setPolicy("policy_config", "two", {
+    default = 20,
+    limit = 100,
+  })
+
+  local account = Account:get(KEYS[1])
+
+  account:applyOp(mkOp({
+    policy_ref = one,
+    relative_to = "CURRENT_BALANCE",
+    delta = 13,
+    options = POLICY_IS_DEFAULT,
+  }))
+
+  -- policy set because account did not exist
+  lu.assertEquals(account.pb.balance, 33)
+  lu.assertEquals(account.pb.policy_ref, one)
+
+  -- pretend account was created without a policy
+  account.pb.policy_ref = nil
+  account.pb.policy = nil
+
+  account:applyOp(mkOp({
+    policy_ref = one,
+    relative_to = "CURRENT_BALANCE",
+    delta = 13,
+    options = POLICY_IS_DEFAULT,
+  }))
+
+  -- policy set because account existed without policy
+  lu.assertEquals(account.pb.balance, 46)
+  lu.assertEquals(account.pb.policy_ref, one)
+
+  account:applyOp(mkOp({
+    policy_ref = two,
+    relative_to = "CURRENT_BALANCE",
+    delta = 13,
+    options = POLICY_IS_DEFAULT,
+  }))
+
+  -- policy did NOT change, because account existed and already had one
+  lu.assertEquals(account.pb.balance, 59)
+  lu.assertEquals(account.pb.policy_ref, one)
+end
+
 
 function testApplyOpsOK()
   local pol_one = setPolicy("policy_config", "one", {
