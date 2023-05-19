@@ -145,6 +145,7 @@ end
 local opOptions = PB.E["go.chromium.org.luci.server.quota.quotapb.Op.Options"]
 local IGNORE_POLICY_BOUNDS = opOptions.IGNORE_POLICY_BOUNDS
 local DO_NOT_CAP_PROPOSED = opOptions.DO_NOT_CAP_PROPOSED
+local POLICY_IS_DEFAULT = opOptions.POLICY_IS_DEFAULT
 
 local polOptions = PB.E["go.chromium.org.luci.server.quota.quotapb.Policy.Options"]
 local HARD_LIMIT_ON_POLICY_SWITCH = polOptions.HARD_LIMIT_ON_POLICY_SWITCH
@@ -196,19 +197,26 @@ local computeProposed = function(relative_to, delta, new_account, current, polic
 end
 
 function Account:applyOp(op, result, state)
-  -- If there is a policy_ref attempt to set the policy.
+  local options = op.options
+  local already_exists = self.account_status == "ALREADY_EXISTS"
+
+  -- If there is a policy_ref in the Op, attempt to set the policy.
   if op.policy_ref ~= nil then
-    local policy_raw = Policy.get(op.policy_ref)
-    if not policy_raw then
-      result.status = "ERR_UNKNOWN_POLICY"
-      return
+    -- If POLICY_IS_DEFAULT is set and the Account already has a policy, then we
+    -- ignore the policy in the Op.
+    if self.pb.policy_ref == nil or not checkOption(options, POLICY_IS_DEFAULT) then
+      local policy_raw = Policy.get(op.policy_ref)
+      if not policy_raw then
+        result.status = "ERR_UNKNOWN_POLICY"
+        return
+      end
+      self:setPolicy(policy_raw, already_exists)
     end
-    self:setPolicy(policy_raw)
   end
+
   local pb = self.pb
   local policy = pb.policy
 
-  local options = op.options
   local ignore_bounds = checkOption(options, IGNORE_POLICY_BOUNDS)
   local no_cap = checkOption(options, DO_NOT_CAP_PROPOSED)
   if ignore_bounds and no_cap then
@@ -229,7 +237,7 @@ function Account:applyOp(op, result, state)
     -- assigned again.
     state[op.spill_variable] = nil
   end
-  local proposed, status = computeProposed(op.relative_to, delta, self.account_status ~= "ALREADY_EXISTS", current, policy)
+  local proposed, status = computeProposed(op.relative_to, delta, not already_exists, current, policy)
   if status ~= nil then
     result.status = status
     return
@@ -383,10 +391,8 @@ local policyRefEq = function(a, b)
   return a.config == b.config and a.key == b.key
 end
 
-function Account:setPolicy(policy)
+function Account:setPolicy(policy, already_exists)
   if policy then
-    local already_exists = self.account_status == "ALREADY_EXISTS"
-
     -- sets Policy on this Account, updating its policy entry and replenishing it.
     if not policyRefEq(self.pb.policy_ref, policy.policy_ref) then
       self.pb.policy = policy.pb

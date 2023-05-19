@@ -63,6 +63,11 @@ func init() {
 	invalidOptionsMask = ^invalidOptionsMask
 }
 
+// bitsAreSet returns true if `options` has all the bits in `bits` set.
+func bitsAreSet(options uint32, bits quotapb.Op_Options) bool {
+	return options&uint32(bits) == uint32(bits)
+}
+
 func convertToInput(ctx context.Context, requestID string, ops []*quotapb.Op) (*quotapb.UpdateAccountsInput, []string, error) {
 	ret := &quotapb.UpdateAccountsInput{Ops: make([]*quotapb.RawOp, len(ops))}
 	// KEYS will be fed directly as KEYS to the redis script.
@@ -70,6 +75,15 @@ func convertToInput(ctx context.Context, requestID string, ops []*quotapb.Op) (*
 	for i, op := range ops {
 		if err := op.Validate(); err != nil {
 			return nil, nil, errors.Annotate(err, "ops[%d]", i).Err()
+		}
+		if (op.Options & invalidOptionsMask) > 0 {
+			return nil, nil, errors.Reason("ops[%d]: unknown options", i).Err()
+		}
+		if bitsAreSet(op.Options, quotapb.Op_POLICY_IS_DEFAULT) && op.PolicyId != nil {
+			return nil, nil, errors.Reason("ops[%d]: unknown options", i).Err()
+		}
+		if bitsAreSet(op.Options, conflictOptions) {
+			return nil, nil, errors.Reason("ops[%d]: conflicting options", i).Err()
 		}
 
 		raw := &quotapb.RawOp{
@@ -80,13 +94,6 @@ func convertToInput(ctx context.Context, requestID string, ops []*quotapb.Op) (*
 			Options:       op.Options,
 		}
 		KEYS.Add(raw.AccountRef)
-
-		if (op.Options & invalidOptionsMask) > 0 {
-			return nil, nil, errors.Reason("ops[%d]: unknown options", i).Err()
-		}
-		if op.Options&uint32(conflictOptions) == uint32(conflictOptions) {
-			return nil, nil, errors.Reason("ops[%d]: conflicting options", i).Err()
-		}
 
 		if op.PolicyId != nil {
 			if op.AccountId.AppId != op.PolicyId.Config.AppId {
