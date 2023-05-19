@@ -238,3 +238,12 @@ type Definition struct {
 func (m Definition) ColumnName(suffix string) string {
 	return "metric_" + m.BaseColumnName + "_" + suffix
 }
+
+func GetByID(ID string) (Definition, error) {
+	for _, m := range ComputedMetrics {
+		if ID == m.ID.String() {
+			return m, nil
+		}
+	}
+	return Definition{}, errors.New("not found")
+}
