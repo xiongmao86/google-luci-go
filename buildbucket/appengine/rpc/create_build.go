@@ -271,8 +271,6 @@ func validateDimension(dim *pb.RequestedDimension) error {
 		return errors.Annotate(err, "expiration").Err()
 	case dim.GetKey() == "":
 		return errors.Reason("key must be specified").Err()
-	case dim.Value == "":
-		return errors.Reason("value must be specified").Err()
 	default:
 		return nil
 	}
