@@ -3,6 +3,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3bf7e1bd_ca86a26e",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-19T20:21:15Z",
+      "side": 1,
+      "message": "I think we should be able to make the application code to force a refresh rather than having a dedicated field. I\u0027d suggest we remove this field for now and add it later if this turns out having a dedicated version number is the easiest way to force refresh.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d835fe09_c50c1122",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-19T20:21:15Z",
+      "side": 1,
+      "message": "I think we should use [config.Set](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/config/set.go;l\u003d30;drc\u003d895bf598005876bef4b9b69f71f4330a111de30c) here",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 10
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd5dddd1_eaa10d62",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-19T20:21:15Z",
+      "side": 1,
+      "message": "nit: I think normally (in the luci-go codebase) and from some doc I read before (but I couldn\u0027t find it any more), we start the comment with the name of field or variable name. So the comment here should be `LatestRevision contains the latest revision info for this configset`. The same comment applies to all fields in this CL.",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "771d1784_b74480b5",
         "filename": "config_service/internal/model/model.go",
         "patchSetId": 2
@@ -19,6 +88,122 @@
         "startChar": 1,
         "endLine": 53,
         "endChar": 15
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d98a6008_2d2b939c",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-19T20:21:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "771d1784_b74480b5",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 15
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4433bc63_5440eaf1",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-19T20:21:15Z",
+      "side": 1,
+      "message": "Why location is not part of the revision as the location could change between revisions? Also intuitively, I\u0027d expect location to be a struct which contains the url to the repo and the path inside the repo. I guess here, location is just the path part.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 32
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e10a9d_38e27f1a",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-19T20:21:15Z",
+      "side": 1,
+      "message": "`no_index`? same for Version.",
+      "range": {
+        "startLine": 55,
+        "startChar": 32,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5efadc5c_b64ee9ac",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-19T20:21:15Z",
+      "side": 1,
+      "message": "Should this be exported?",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 8
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9dbb0fd_44eaec0f",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-19T20:21:15Z",
+      "side": 1,
+      "message": "Do we need this entity at all since it doesn\u0027t contain any information. I think the File entity would still be able to specify Revision as the parent in the absence of Revision entity.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 1
       },
       "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -42,6 +227,99 @@
         "startChar": 1,
         "endLine": 77,
         "endChar": 9
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "daced4dd_be969c70",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-19T20:21:15Z",
+      "side": 1,
+      "message": "Making Revision entity the parent is okay. But I\u0027m wondering if we can delete the old file entity (or just mark the entity for cleanup), add the new file entity, update the revision in the configset in the same transaction. Would that solve the problem of inconsistent GetConfigResponse.revision? This way if the filename and file content doesn\u0027t change, there\u0027s no need to write a new file entity right?",
+      "parentUuid": "e7ddd61a_a06b003c",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 9
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "946d2ce7_15705d58",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-19T20:21:15Z",
+      "side": 1,
+      "message": "attempt",
+      "range": {
+        "startLine": 104,
+        "startChar": 17,
+        "endLine": 104,
+        "endChar": 23
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb260db_07e9c8de",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-19T20:21:15Z",
+      "side": 1,
+      "message": "What is this needed for?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 92
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "379b6b64_4cb1feb3",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-19T20:21:15Z",
+      "side": 1,
+      "message": "nit: I\u0027d change to CommitTime to be more specific.",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 5
       },
       "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
