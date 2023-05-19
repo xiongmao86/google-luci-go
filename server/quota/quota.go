@@ -73,10 +73,11 @@ func convertToInput(ctx context.Context, requestID string, ops []*quotapb.Op) (*
 		}
 
 		raw := &quotapb.RawOp{
-			AccountRef: quotakeys.AccountKey(op.AccountId),
-			RelativeTo: op.RelativeTo,
-			Delta:      op.Delta,
-			Options:    op.Options,
+			AccountRef:    quotakeys.AccountKey(op.AccountId),
+			RelativeTo:    op.RelativeTo,
+			Delta:         op.Delta,
+			SpillVariable: op.SpillVariable,
+			Options:       op.Options,
 		}
 		KEYS.Add(raw.AccountRef)
 

@@ -262,6 +262,8 @@ func (m *RawOp) validate(all bool) error {
 
 	// no validation rules for Delta
 
+	// no validation rules for SpillVariable
+
 	// no validation rules for Options
 
 	if len(errors) > 0 {

@@ -52,11 +52,16 @@ message UpdateAccountsInput {
   repeated RawOp ops = 5;
 }
 
+// RawOp is an internal version of `Op` with policy and account ID's replaced
+// with strings.
+//
+// NOTE: This must be kept in sync with Op.
 message RawOp {
   string account_ref = 1;
   // policy_id of {"", ""} means "remove policy"
   PolicyRef policy_ref = 2;
   Op.RelativeTo relative_to = 3;
   int64 delta = 4;
+  string spill_variable = 6;
   uint32 options = 5;
 }
