@@ -21,6 +21,7 @@ import (
 	"time"
 
 	"cloud.google.com/go/spanner"
+	"go.chromium.org/luci/analysis/internal/changepoints/bqexporter"
 	"go.chromium.org/luci/analysis/internal/changepoints/inputbuffer"
 	"go.chromium.org/luci/analysis/internal/changepoints/sources"
 	tu "go.chromium.org/luci/analysis/internal/changepoints/testutil"
@@ -53,7 +54,7 @@ func TestAnalyzeChangePoint(t *testing.T) {
 		sourcesMap := tu.SampleSourcesMap(10)
 		// 900 test variants should result in 5 batches (1000 each, last one has 500).
 		tvs := testVariants(4500)
-		err := Analyze(ctx, tvs, payload, sourcesMap)
+		err := Analyze(ctx, tvs, payload, sourcesMap, fakeExporter())
 		So(err, ShouldBeNil)
 
 		// Check that there are 5 checkpoints created.
@@ -65,12 +66,12 @@ func TestAnalyzeChangePoint(t *testing.T) {
 		payload := tu.SamplePayload()
 		sourcesMap := tu.SampleSourcesMap(10)
 		tvs := testVariants(100)
-		err := analyzeSingleBatch(ctx, tvs, payload, sourcesMap)
+		err := analyzeSingleBatch(ctx, tvs, payload, sourcesMap, fakeExporter())
 		So(err, ShouldBeNil)
 		So(countCheckPoint(ctx), ShouldEqual, 1)
 
 		// Analyze the batch again should not throw an error.
-		err = analyzeSingleBatch(ctx, tvs, payload, sourcesMap)
+		err = analyzeSingleBatch(ctx, tvs, payload, sourcesMap, fakeExporter())
 		So(err, ShouldBeNil)
 		So(countCheckPoint(ctx), ShouldEqual, 1)
 	})
@@ -88,7 +89,7 @@ func TestAnalyzeChangePoint(t *testing.T) {
 			},
 		}
 		tvs := testVariants(100)
-		err := Analyze(ctx, tvs, payload, sourcesMap)
+		err := Analyze(ctx, tvs, payload, sourcesMap, fakeExporter())
 		So(err, ShouldBeNil)
 		So(countCheckPoint(ctx), ShouldEqual, 0)
 	})
@@ -271,7 +272,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 		}
 
-		err := analyzeSingleBatch(ctx, tvs, payload, sourcesMap)
+		err := analyzeSingleBatch(ctx, tvs, payload, sourcesMap, fakeExporter())
 		So(err, ShouldBeNil)
 		So(countCheckPoint(ctx), ShouldEqual, 1)
 
@@ -441,7 +442,7 @@ func TestAnalyzeSingleBatch(t *testing.T) {
 			},
 		}
 
-		err = analyzeSingleBatch(ctx, tvs, payload, sourcesMap)
+		err = analyzeSingleBatch(ctx, tvs, payload, sourcesMap, fakeExporter())
 		So(err, ShouldBeNil)
 		So(countCheckPoint(ctx), ShouldEqual, 1)
 
@@ -643,4 +644,8 @@ func newContext(t *testing.T) context.Context {
 	ctx := memory.Use(testutil.IntegrationTestContext(t))
 	So(config.SetTestConfig(ctx, tu.TestConfig()), ShouldBeNil)
 	return ctx
+}
+
+func fakeExporter() *bqexporter.Exporter {
+	return bqexporter.NewExporter(bqexporter.NewFakeClient())
 }
