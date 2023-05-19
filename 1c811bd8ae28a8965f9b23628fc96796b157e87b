@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d141a72_737f1a21",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-05-19T21:00:43Z",
+      "side": 1,
+      "message": "The existing logic would set the status with `ALREADY_EXISTS`. Is it ok not to set the status before this return?",
+      "range": {
+        "startLine": 233,
+        "startChar": 4,
+        "endLine": 233,
+        "endChar": 10
+      },
+      "revId": "1c811bd8ae28a8965f9b23628fc96796b157e87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610518af_b3d9321f",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 5
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-05-19T21:00:43Z",
+      "side": 1,
+      "message": "Although this line has an inline document, I\u0027d still name this local var with \"spill\" so that the intent of \"state\" becomes clearer in applyOp() and ApplyOps().\ni.e., `local spill_state`",
+      "range": {
+        "startLine": 419,
+        "startChar": 8,
+        "endLine": 419,
+        "endChar": 13
+      },
+      "revId": "1c811bd8ae28a8965f9b23628fc96796b157e87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef65f72_4adc9593",
+        "filename": "server/quota/internal/lua/account.lua",
+        "patchSetId": 5
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-05-19T21:00:43Z",
+      "side": 1,
+      "message": "why camcelCase? L203 and L204 use snake_case.",
+      "range": {
+        "startLine": 420,
+        "startChar": 8,
+        "endLine": 420,
+        "endChar": 21
+      },
+      "revId": "1c811bd8ae28a8965f9b23628fc96796b157e87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ff908ed_e2f80806",
+        "filename": "server/quota/quotapb/op.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-05-19T21:00:43Z",
+      "side": 1,
+      "message": "I\u0027d consider having this option as required if spill_variable is set. First, I can\u0027t think of a valid use case, using spil_var but w/o this option.\n\nThe side effect of not specifying this option, when an op was constructed w/ spill_var is not obvious, and it\u0027d be hard to debug. I\u0027d rather make the op to fail, if spill was set while this option was not given.",
+      "range": {
+        "startLine": 164,
+        "startChar": 13,
+        "endLine": 164,
+        "endChar": 20
+      },
+      "revId": "1c811bd8ae28a8965f9b23628fc96796b157e87b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
