@@ -11,6 +11,8 @@ PB.E = {
     [1] = "IGNORE_POLICY_BOUNDS",
     ["DO_NOT_CAP_PROPOSED"] = 2,
     [2] = "DO_NOT_CAP_PROPOSED",
+    ["POLICY_IS_DEFAULT"] = 4,
+    [4] = "POLICY_IS_DEFAULT",
   },
 
   ["go.chromium.org.luci.server.quota.quotapb.Op.RelativeTo"] = {

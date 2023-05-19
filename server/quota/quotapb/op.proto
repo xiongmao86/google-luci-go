@@ -28,7 +28,10 @@ message Op {
   // Account.
   //
   // If the Account doesn't already exist, this Op will fail with an error of
-  // status MISSING_ACCOUNT, unless relative_to is ZERO.
+  // status MISSING_ACCOUNT, unless relative_to is ZERO and options ==
+  // IGNORE_POLICY_BOUNDS.
+  //
+  // See also `policy_id_default`.
   PolicyID policy_id = 2;
 
   enum RelativeTo {
@@ -171,7 +174,15 @@ message Op {
     // Mutually exclusive with IGNORE_POLICY_BOUNDS.
     // No-op for Ops with delta <= 0.
     DO_NOT_CAP_PROPOSED = 2;
-    // Next entry is 4.
+
+    // If set, then the policy indiciated by `policy_id` will only be set on the
+    // Account if it doesn't already have a Policy set.
+    //
+    // That is, if the Account exists and it already has a policy_ref value, then
+    // `Op.policy_id` is ignored.
+    //
+    // This may only be true if `Op.policy_id` is set.
+    POLICY_IS_DEFAULT = 4; // Next entry is 8.
   }
   // Bitwise-OR of Options values.
   uint32 options = 5;

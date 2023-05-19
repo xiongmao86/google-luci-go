@@ -16,6 +16,8 @@ PB.E = {
     [1] = "IGNORE_POLICY_BOUNDS",
     ["DO_NOT_CAP_PROPOSED"] = 2,
     [2] = "DO_NOT_CAP_PROPOSED",
+    ["POLICY_IS_DEFAULT"] = 4,
+    [4] = "POLICY_IS_DEFAULT",
   },
 
   ["go.chromium.org.luci.server.quota.quotapb.Op.RelativeTo"] = {
@@ -2647,6 +2649,7 @@ end
 local opOptions = PB.E["go.chromium.org.luci.server.quota.quotapb.Op.Options"]
 local IGNORE_POLICY_BOUNDS = opOptions.IGNORE_POLICY_BOUNDS
 local DO_NOT_CAP_PROPOSED = opOptions.DO_NOT_CAP_PROPOSED
+local POLICY_IS_DEFAULT = opOptions.POLICY_IS_DEFAULT
 
 local polOptions = PB.E["go.chromium.org.luci.server.quota.quotapb.Policy.Options"]
 local HARD_LIMIT_ON_POLICY_SWITCH = polOptions.HARD_LIMIT_ON_POLICY_SWITCH
@@ -2680,18 +2683,19 @@ local computeProposed = function(relative_to, delta, new_account, current, polic
 end
 
 function Account:applyOp(op, result, state)
+  local options = op.options
+
   if op.policy_ref ~= nil then
     local policy_raw = Policy.get(op.policy_ref)
     if not policy_raw then
       result.status = "ERR_UNKNOWN_POLICY"
       return
     end
-    self:setPolicy(policy_raw)
+    self:setPolicy(policy_raw, checkOption(options, POLICY_IS_DEFAULT))
   end
   local pb = self.pb
   local policy = pb.policy
 
-  local options = op.options
   local ignore_bounds = checkOption(options, IGNORE_POLICY_BOUNDS)
   local no_cap = checkOption(options, DO_NOT_CAP_PROPOSED)
   if ignore_bounds and no_cap then
@@ -2815,17 +2819,19 @@ local policyRefEq = function(a, b)
   return a.config == b.config and a.key == b.key
 end
 
-function Account:setPolicy(policy)
+function Account:setPolicy(policy, only_if_missing)
   if policy then
     local already_exists = self.account_status == "ALREADY_EXISTS"
 
-    if not policyRefEq(self.pb.policy_ref, policy.policy_ref) then
-      self.pb.policy = policy.pb
-      self.pb.policy_ref = policy.policy_ref
-      self.pb.policy_change_ts = NOW
+    if not already_exists or not only_if_missing or not self.pb.policy_ref then
+      if not policyRefEq(self.pb.policy_ref, policy.policy_ref) then
+        self.pb.policy = policy.pb
+        self.pb.policy_ref = policy.policy_ref
+        self.pb.policy_change_ts = NOW
 
-      if already_exists and checkOption(policy.pb.options, HARD_LIMIT_ON_POLICY_SWITCH) then
-        self.pb.balance = math_min(self.pb.balance, policy.pb.limit)
+        if already_exists and checkOption(policy.pb.options, HARD_LIMIT_ON_POLICY_SWITCH) then
+          self.pb.balance = math_min(self.pb.balance, policy.pb.limit)
+        end
       end
     end
 
