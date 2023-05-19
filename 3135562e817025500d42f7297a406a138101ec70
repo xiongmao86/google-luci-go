@@ -90,6 +90,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "509929e9_b2a588f7",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/history_charts/history_charts.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-19T05:00:03Z",
+      "side": 1,
+      "message": "nit: prefer \u0027@/\u0027 imports",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b145c204_f94c6eaa",
         "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
         "patchSetId": 2
@@ -147,6 +164,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cf2baf9_be654e3f",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-19T05:00:03Z",
+      "side": 1,
+      "message": "this component is large, consider breaking it down into smaller ones.",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8495bca8_248fc166",
         "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
         "patchSetId": 2
@@ -187,6 +221,23 @@
         "endLine": 100,
         "endChar": 148
       },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc34aa64_1e6d874b",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-19T05:00:03Z",
+      "side": 1,
+      "message": "break down the if and else components into two components",
       "revId": "3135562e817025500d42f7297a406a138101ec70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -257,6 +308,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2bde4c57_5e764c75",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_recommendation.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-19T05:00:03Z",
+      "side": 1,
+      "message": "Is this code duplicating the priority recommendation calculation functionality in the backend?\nIf so this, has to be explicitly stated, I am also not sure why not do this on the backend to keep them consistent?",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af9a51f3_8877c50a",
         "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
         "patchSetId": 2
@@ -268,6 +336,30 @@
       "writtenOn": "2023-05-18T07:00:21Z",
       "side": 1,
       "message": "maybe: The priority with which LUCI Analysis recommends actioning this cluster, based on the cluster\u0027s impact. ?",
+      "range": {
+        "startLine": 51,
+        "startChar": 79,
+        "endLine": 51,
+        "endChar": 116
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "442e9378_47ea4073",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-19T05:00:03Z",
+      "side": 1,
+      "message": "Since we are basing this on the configured bug priority thresholds, I think it makes sense to mention that in the text.",
+      "parentUuid": "af9a51f3_8877c50a",
       "range": {
         "startLine": 51,
         "startChar": 79,
@@ -297,6 +389,47 @@
         "endLine": 74,
         "endChar": 34
       },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d0b1f90_99c3447c",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-19T05:00:03Z",
+      "side": 1,
+      "message": "I think bug priority is clearer.",
+      "parentUuid": "0f2d0c18_08279bc5",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 34
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f0d516_3e8b279a",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-19T05:00:03Z",
+      "side": 1,
+      "message": "nit: handleOpenClicked",
       "revId": "3135562e817025500d42f7297a406a138101ec70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
