@@ -601,6 +601,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f4b9f8d_6f62ee5f",
+        "filename": "config_service/cmd/run-service.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-19T23:53:12Z",
+      "side": 1,
+      "message": "I see. I don\u0027t know that you manually upload to `luci-config-dev`.nit: I\u0027d consider to move it to projects/luci-config/dev/ in https://chrome-internal.googlesource.com/infradata/cloud-run/+/refs/heads/main since it\u0027s where the yaml file will eventually live. And this CL can be a general purpose building envoy image for cloud run applications.",
+      "parentUuid": "c0e9ecda_1b39c922",
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "11d10180_9a449b54",
         "filename": "config_service/cmd/run-service.yaml",
         "patchSetId": 4
