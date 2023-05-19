@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "771d1784_b74480b5",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-19T00:24:50Z",
+      "side": 1,
+      "message": "Slightly different with the one in the design doc.  It would be better to include\ndetailed revision info here. If moving it into `Revision` entity, `ConfigSet` has to add a field like `revision string` to point to `Revision` entity. But it will leads to two subsequent calls to Datastore in `GetConfigSet` rpc. If including it here, it only needs one Datastore call",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 53,
+        "endChar": 15
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ddd61a_a06b003c",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-19T00:24:50Z",
+      "side": 1,
+      "message": "Pointing to `Revision` entity instead of `ConfigSet` entity is because the use case of get_config_by_content_hash, it may retrieve a slight stable revision. If pointing to `ConfigSet` which only contains latest revision, the `GetConfigResponse.revision` will be wrong.",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 9
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
