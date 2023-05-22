@@ -16,6 +16,24 @@
       "message": "This doesn\u0027t work for `Request contains: (\"key\", \"\"), (\"key\", \"value 1\", 60)`, right?",
       "revId": "26e8f39473a69352ec2f226277ecf77dd5549acc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34c57d92_3406fc81",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-22T18:35:56Z",
+      "side": 1,
+      "message": "No. But this is a conflicting situation. Users supply two values for the same key in the request. BB can\u0027t tell the real intent. I would think keeping the `(\"key\", \"value 1\", 60)` or dropping it are both correct. I choose to keep it just because it can simplify code a little bit.",
+      "parentUuid": "dc4f1a38_7a3bf7f5",
+      "revId": "26e8f39473a69352ec2f226277ecf77dd5549acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
