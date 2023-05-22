@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d12a28c_fbe93a65",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-22T04:34:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "648415b7_f53485f6",
+      "range": {
+        "startLine": 165,
+        "startChar": 3,
+        "endLine": 165,
+        "endChar": 23
+      },
+      "revId": "c2024d73abb903f266ebdf29a0349f4d5c82fdad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47d375d5_f76a5e4c",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-05-22T03:47:07Z",
       "side": 1,
       "message": "Is there a particular error we are doing this in response to (e.g. permission denied)?\n\nNormally, catching and suppressing all errors is not the right action (e.g. consider we received an invalid request error).",
+      "revId": "c2024d73abb903f266ebdf29a0349f4d5c82fdad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58263854_1a00c09b",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-22T04:34:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47d375d5_f76a5e4c",
       "revId": "c2024d73abb903f266ebdf29a0349f4d5c82fdad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
