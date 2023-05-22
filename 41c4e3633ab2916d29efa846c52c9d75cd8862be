@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f0a01b6_3b74a47f",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-22T23:56:43Z",
+      "side": 1,
+      "message": "nit: Maybe sort and group with the other BUGANIZER_ configs? 😊",
+      "revId": "41c4e3633ab2916d29efa846c52c9d75cd8862be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08ad6dc1_ceed369b",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-22T23:56:43Z",
+      "side": 1,
+      "message": "do we still need this bit of config?",
+      "range": {
+        "startLine": 94,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 60
+      },
+      "revId": "41c4e3633ab2916d29efa846c52c9d75cd8862be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30885fb5_99f53f57",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-22T23:56:43Z",
+      "side": 1,
+      "message": "This comment suggests we are only skipping the component access check, but actually we will also fall back to the default component. Can you fix this up?",
+      "revId": "41c4e3633ab2916d29efa846c52c9d75cd8862be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
