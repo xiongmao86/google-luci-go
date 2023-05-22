@@ -31,6 +31,12 @@ export interface TagsEntryProps {
 export function TagsEntry({ tags }: TagsEntryProps) {
   const [expanded, setExpanded] = useState(false);
 
+  const handleTagsBodyClick = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+    // Stop clicks on tags from collapsing the entry, so they can be
+    // highlighted and copied.
+    e.stopPropagation();
+  }
+
   return (
     <ExpandableEntry expanded={expanded} onToggle={setExpanded}>
       <ExpandableEntryHeader>
@@ -49,24 +55,27 @@ export function TagsEntry({ tags }: TagsEntryProps) {
         </span>
       </ExpandableEntryHeader>
       <ExpandableEntryBody ruler="invisible">
-        <table css={{ width: 'fit-content', overflow: 'hidden' }}>
-          <tbody>
-            {tags.map((tag, i) => (
-              <tr key={i}>
-                <td>{tag.key}:</td>
-                <td>
-                  {tag.value?.match(/^https?:\/\//i) ? (
-                    <a href={tag.value} target="_blank">
-                      {tag.value}
-                    </a>
-                  ) : (
-                    tag.value
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div onClick={handleTagsBodyClick}>
+          <table
+            css={{ width: 'fit-content', overflow: 'hidden' }}>
+            <tbody>
+              {tags.map((tag, i) => (
+                <tr key={i}>
+                  <td>{tag.key}:</td>
+                  <td>
+                    {tag.value?.match(/^https?:\/\//i) ? (
+                      <a href={tag.value} target="_blank">
+                        {tag.value}
+                      </a>
+                    ) : (
+                      tag.value
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </ExpandableEntryBody>
     </ExpandableEntry>
   );
