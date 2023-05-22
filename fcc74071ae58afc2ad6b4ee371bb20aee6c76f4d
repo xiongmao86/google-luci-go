@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b38608e_4db11959",
+        "filename": "analysis/internal/analysis/metrics/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-22T23:46:31Z",
+      "side": 1,
+      "message": "This is not needed, there is an existing `func ByID(id ID) (Definition, error) {` above.\n\nAside: methods starting with Get...() are not idiomatic unless the underlying concept relates to \"get\", e.g. HTTP GET, see go/go-style/decisions#getters",
+      "revId": "fcc74071ae58afc2ad6b4ee371bb20aee6c76f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "267f7ef0_1cd1e179",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-22T23:46:31Z",
+      "side": 1,
+      "message": "This should also validate that there are not two thresholds for the same metric (metric id is unique).",
+      "revId": "fcc74071ae58afc2ad6b4ee371bb20aee6c76f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "559a5416_5b821dd8",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-22T23:46:31Z",
+      "side": 1,
+      "message": "optional: I think using the (integer) index into the list would be more standard given it is not a map[string]MetricThreshold. Although if you implement the uniqueness validation suggested above am okay to leave it like this.",
+      "range": {
+        "startLine": 416,
+        "startChar": 22,
+        "endLine": 416,
+        "endChar": 30
+      },
+      "revId": "fcc74071ae58afc2ad6b4ee371bb20aee6c76f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b81dc9_b26a782a",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-22T23:46:31Z",
+      "side": 1,
+      "message": "nit: The usual format is:\nTODO: b/\u003cbug number\u003e - Some description of the TODO.\nOR\nTODO(beining): Some description of the TODO.\n\ngo/todo-style\n\nDitto the other cases.",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 11
+      },
+      "revId": "fcc74071ae58afc2ad6b4ee371bb20aee6c76f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2beec4_36551061",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-22T23:46:31Z",
+      "side": 1,
+      "message": "Please add something like:\n// The threshold is considered satisfied if any of the individual metric\n// thresholds is met or exceeded (i.e. if multiple thresholds are set, they\n// are combined using an OR-semantic).\n\nDitto the case below.",
+      "revId": "fcc74071ae58afc2ad6b4ee371bb20aee6c76f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
