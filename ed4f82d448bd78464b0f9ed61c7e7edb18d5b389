@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1b2da0b_1178c1d9",
+        "filename": "analysis/internal/bugs/buganizer/fake_client.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-22T01:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84443987_d78f5231",
+      "range": {
+        "startLine": 166,
+        "startChar": 43,
+        "endLine": 166,
+        "endChar": 44
+      },
+      "revId": "ed4f82d448bd78464b0f9ed61c7e7edb18d5b389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8f88eb0_29a2d845",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eb2c55d_53890f9f",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-22T01:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8f88eb0_29a2d845",
+      "range": {
+        "startLine": 159,
+        "startChar": 51,
+        "endLine": 159,
+        "endChar": 52
+      },
+      "revId": "ed4f82d448bd78464b0f9ed61c7e7edb18d5b389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39771fa1_6838395d",
@@ -60,6 +108,24 @@
       "writtenOn": "2023-05-22T00:35:20Z",
       "side": 1,
       "message": "File mode should not change from regular (644) to executable (755)? Ditto for a few other files.",
+      "revId": "ed4f82d448bd78464b0f9ed61c7e7edb18d5b389",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48a02499_001ef281",
+        "filename": "third_party/google.golang.org/genproto/googleapis/devtools/issuetracker/v1/issuetracker_service.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-22T01:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39771fa1_6838395d",
       "revId": "ed4f82d448bd78464b0f9ed61c7e7edb18d5b389",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
