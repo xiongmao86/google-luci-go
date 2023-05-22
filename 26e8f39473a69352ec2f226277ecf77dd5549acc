@@ -52,6 +52,24 @@
       "parentUuid": "34c57d92_3406fc81",
       "revId": "26e8f39473a69352ec2f226277ecf77dd5549acc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca399a2_d375818d",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-22T21:01:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f289c98_e87682cc",
+      "revId": "26e8f39473a69352ec2f226277ecf77dd5549acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
