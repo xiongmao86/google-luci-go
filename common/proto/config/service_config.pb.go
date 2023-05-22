@@ -1824,7 +1824,10 @@ type ValidateConfigRequest_File_RawContent struct {
 type ValidateConfigRequest_File_SignedUrl struct {
 	// SignedURL is a GCS singed url to download full config content.
 	//
-	// Expired in 10 minutes.
+	// Expired in 10 minutes. The service MUST handle gzip compressed config
+	// response based on the "Content-Encoding" and the service MUST provide
+	// "Accept-Encoding: gzip" header to minimize data on the wire if
+	// possible.
 	SignedUrl string `protobuf:"bytes,3,opt,name=signed_url,json=signedUrl,proto3,oneof"`
 }
 
