@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "401ee126_b1755f3b",
+        "filename": "common/proto/config/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-22T15:58:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b6500c5_04f299d2",
+      "range": {
+        "startLine": 218,
+        "startChar": 9,
+        "endLine": 218,
+        "endChar": 21
+      },
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ba388181_c47f1e2e",
         "filename": "common/proto/config/service_config.proto",
         "patchSetId": 2
@@ -208,6 +232,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3cac2c0_05727363",
+        "filename": "common/proto/config/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-22T15:58:56Z",
+      "side": 1,
+      "message": "\u003e Good point. Maybe config.Consumer then? As in a service that consumes configs (and validates what it consumes...). Slightly less overloaded than \"host\".\n\nGood idea!",
+      "parentUuid": "9c0a1e73_599c1e7f",
+      "range": {
+        "startLine": 411,
+        "startChar": 8,
+        "endLine": 411,
+        "endChar": 18
+      },
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdfa1f45_dc7399e2",
@@ -221,6 +269,30 @@
       "writtenOn": "2023-05-17T01:39:24Z",
       "side": 1,
       "message": "typo:ValidateConfigResponse",
+      "range": {
+        "startLine": 451,
+        "startChar": 3,
+        "endLine": 451,
+        "endChar": 24
+      },
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d33d4b2_4d1e6e3a",
+        "filename": "common/proto/config/service_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-22T15:58:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdfa1f45_dc7399e2",
       "range": {
         "startLine": 451,
         "startChar": 3,
@@ -271,6 +343,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54c5b6ed_278ae738",
+        "filename": "config/server/cfgmodule/handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-22T15:58:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e97abb_8eb5bd7b",
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "396c8c25_fc2c5e1f",
@@ -284,6 +374,30 @@
       "writtenOn": "2023-05-17T01:39:24Z",
       "side": 1,
       "message": "something like: `for Luci-config v1 protocal`.",
+      "range": {
+        "startLine": 51,
+        "startChar": 29,
+        "endLine": 51,
+        "endChar": 30
+      },
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cb31ce4_e0d4740a",
+        "filename": "config/server/cfgmodule/handler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-22T15:58:56Z",
+      "side": 1,
+      "message": "I added a deprecation notice.",
+      "parentUuid": "396c8c25_fc2c5e1f",
       "range": {
         "startLine": 51,
         "startChar": 29,
@@ -311,6 +425,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79ad6604_345c236d",
+        "filename": "config/server/cfgmodule/module.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-22T15:58:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be0b320e_95ad7607",
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cae969b9_e77f77e4",
@@ -324,6 +456,30 @@
       "writtenOn": "2023-05-17T01:39:24Z",
       "side": 1,
       "message": "nit: add a comment like `Install Luci-config v2 validation handlers`",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 7
+      },
+      "revId": "340d40d2217583bb39085033348f0ccb622c9787",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9049f365_a31dbf5f",
+        "filename": "config/server/cfgmodule/module.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-22T15:58:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cae969b9_e77f77e4",
       "range": {
         "startLine": 176,
         "startChar": 1,
