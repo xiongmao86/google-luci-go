@@ -22,6 +22,30 @@
       },
       "revId": "cc23c87d8322691e5e31989a740dab541cf02eaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50da36f5_a5ca4c28",
+        "filename": "milo/ui/src/components/tags_entry.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-22T01:47:36Z",
+      "side": 1,
+      "message": "Sounds good, done.",
+      "parentUuid": "2d7e9892_976e563a",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "revId": "cc23c87d8322691e5e31989a740dab541cf02eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
