@@ -27,10 +27,12 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/sync/parallel"
 
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/common/lease"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/gerrit/botdata"
@@ -185,9 +187,29 @@ func (op *PostStartMessageOp) doCL(ctx context.Context, rcl *run.RunCL) (time.Ti
 	if err != nil {
 		return notPosted, err
 	}
-	if err := util.MutateGerritCL(ctx, op.GFactory, rcl, req, 2*time.Minute, "post-start-message"); err != nil {
+	var lastNonDeadlineErr error
+	err = retry.Retry(ctx, op.makeRetryFactory(), func() error {
+		if op.IsCancelRequested() {
+			return errCancelHonored
+		}
+		gErr := util.MutateGerritCL(ctx, op.GFactory, rcl, req, 2*time.Minute, "post-start-message")
+		if gErr != context.DeadlineExceeded {
+			lastNonDeadlineErr = gErr
+		}
+		return gErr
+	}, nil)
+
+	switch {
+	case err == nil:
+	case err == context.DeadlineExceeded && lastNonDeadlineErr != nil:
+		// if the deadline error occurred after retries, then returns the last
+		// error before the deadline error. It should be more informative than
+		// `context deadline exceeded`.
+		return notPosted, lastNonDeadlineErr
+	default:
 		return notPosted, err
 	}
+
 	// NOTE: to avoid another round-trip to Gerrit, use the CV time here even
 	// though it isn't the same as what Gerrit recorded.
 	return clock.Now(ctx).Truncate(time.Second), nil
@@ -237,4 +259,17 @@ func (op *PostStartMessageOp) makeSetReviewReq(rcl *run.RunCL) (*gerritpb.SetRev
 		Notify:     gerritpb.Notify_NOTIFY_NONE,
 		Message:    msg,
 	}, nil
+}
+
+func (op *PostStartMessageOp) makeRetryFactory() retry.Factory {
+	return lease.RetryIfLeased(transient.Only(func() retry.Iterator {
+		return &retry.ExponentialBackoff{
+			Limited: retry.Limited{
+				Delay:   100 * time.Millisecond,
+				Retries: -1, // unlimited
+			},
+			Multiplier: 2,
+			MaxDelay:   1 * time.Minute,
+		}
+	}))
 }
