@@ -441,7 +441,10 @@ message ValidateConfigRequest {
       bytes raw_content = 2;
       // SignedURL is a GCS singed url to download full config content.
       //
-      // Expired in 10 minutes.
+      // Expired in 10 minutes. "Accept-Encoding: gzip" header MUST be provided
+      // to retrieve the config content and the service MUST be able to
+      // decompress the config content if the Content-Encoding of the response
+      // is gzip.
       string signed_url = 3;
     }
   }
