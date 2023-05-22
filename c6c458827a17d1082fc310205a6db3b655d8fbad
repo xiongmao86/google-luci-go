@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9558945b_794fa63e",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/history_charts/history_charts.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-22T23:33:50Z",
+      "side": 1,
+      "message": "nit: extract the toolbar to a component",
+      "revId": "c6c458827a17d1082fc310205a6db3b655d8fbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0598d3de_057bafb9",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/history_charts/history_charts.tsx",
+        "patchSetId": 6
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-22T23:33:50Z",
+      "side": 1,
+      "message": "nit extract a component or a function for this map function code.",
+      "revId": "c6c458827a17d1082fc310205a6db3b655d8fbad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
