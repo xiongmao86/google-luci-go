@@ -33,6 +33,24 @@
       "message": "If it\u0027s made general purpose, I think we should put a readme in this directory to explain the expected structure of the application/service. Specifically, we expect the grpc service exposed on port 8082 and the http service on 8081",
       "revId": "3975bf0c09882621096478b673cf3f088ce65445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a73271a_cb06df89",
+        "filename": "server/cmd/envoy-cloudrun/Dockerfile",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-22T21:32:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c33f204_7f5470fb",
+      "revId": "3975bf0c09882621096478b673cf3f088ce65445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

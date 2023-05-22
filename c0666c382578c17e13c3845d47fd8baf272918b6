@@ -617,6 +617,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f407caa1_4008d211",
+        "filename": "config_service/cmd/run-service.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-22T21:32:01Z",
+      "side": 1,
+      "message": "Done\n\nok, I\u0027ll move to there.",
+      "parentUuid": "7f4b9f8d_6f62ee5f",
+      "revId": "c0666c382578c17e13c3845d47fd8baf272918b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11d10180_9a449b54",
