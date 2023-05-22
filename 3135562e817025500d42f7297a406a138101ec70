@@ -105,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53f5f928_636b598f",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/history_charts/history_charts.test.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-22T06:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "509929e9_b2a588f7",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b145c204_f94c6eaa",
@@ -221,6 +239,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "416424f0_c6e0abd2",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-22T06:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cf2baf9_be654e3f",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8495bca8_248fc166",
@@ -332,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5aa35569_c2df10ee",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-22T06:04:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc34aa64_1e6d874b",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73c95f32_c52c1e59",
@@ -427,6 +481,24 @@
       "writtenOn": "2023-05-19T05:00:03Z",
       "side": 1,
       "message": "Is this code duplicating the priority recommendation calculation functionality in the backend?\nIf so this, has to be explicitly stated, I am also not sure why not do this on the backend to keep them consistent?",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b8676bb_ead2432b",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_recommendation.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-22T06:04:06Z",
+      "side": 1,
+      "message": "The current implementation in the backend does not achieve the granularity that I\u0027d want for the frontend here. It is more focussed on whether or not an impact threshold is met; the metric type, threshold and actual metric value is not retained. See https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/bugs/thresholding.go;l\u003d83\n\nIf we want to introduce a new RPC to calculate the priority recommendation so it\u0027s done in the backend, there would need to be some refactoring of the bug updating code (so that we have the granularity needed for the justification table). As we had existing RPCs to get the project config and cluster metrics, it was straightforward to implement the comparison in the frontend and still have all the justification details.",
+      "parentUuid": "2bde4c57_5e764c75",
       "revId": "3135562e817025500d42f7297a406a138101ec70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
