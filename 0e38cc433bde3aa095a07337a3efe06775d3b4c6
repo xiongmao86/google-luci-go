@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1f7a7d_5670f9bc",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-22T05:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "206c18d1_e0e3f7ea",
+      "range": {
+        "startLine": 77,
+        "startChar": 7,
+        "endLine": 77,
+        "endChar": 8
+      },
+      "revId": "0e38cc433bde3aa095a07337a3efe06775d3b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50311f9c_35a127d8",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-05-22T03:24:33Z",
       "side": 1,
       "message": "nit: insert \u0027a\u0027",
+      "range": {
+        "startLine": 79,
+        "startChar": 22,
+        "endLine": 79,
+        "endChar": 23
+      },
+      "revId": "0e38cc433bde3aa095a07337a3efe06775d3b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82fa0967_88666525",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-22T05:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50311f9c_35a127d8",
       "range": {
         "startLine": 79,
         "startChar": 22,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d799c28_49b24db6",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-22T05:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b11dc3c3_0a6dceb9",
+      "revId": "0e38cc433bde3aa095a07337a3efe06775d3b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28c28ef0_372d8889",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-05-22T03:24:33Z",
       "side": 1,
       "message": "This should be a \u0027string\u0027 not an enum, so that we do not have to extend the enum to add a new metric. In the comment you can mention some common metrics, e.g.:\n- \u0027human-cls-failed-presubmit\u0027\n- \u0027critical-failures-exonerated\u0027 etc.\n\nand link to the source where they are defined.",
+      "range": {
+        "startLine": 178,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 8
+      },
+      "revId": "0e38cc433bde3aa095a07337a3efe06775d3b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f3d8fbb_911f7c88",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-22T05:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28c28ef0_372d8889",
       "range": {
         "startLine": 178,
         "startChar": 2,
@@ -104,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33ee5753_b8cdeab7",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-22T05:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae7e6dcb_d5e3b457",
+      "revId": "0e38cc433bde3aa095a07337a3efe06775d3b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5d8999e_2a918f73",
@@ -117,6 +225,24 @@
       "writtenOn": "2023-05-22T03:24:33Z",
       "side": 1,
       "message": "As above",
+      "revId": "0e38cc433bde3aa095a07337a3efe06775d3b4c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb511c2_0b9b2f1e",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-22T05:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5d8999e_2a918f73",
       "revId": "0e38cc433bde3aa095a07337a3efe06775d3b4c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
