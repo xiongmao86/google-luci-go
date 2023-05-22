@@ -21,10 +21,13 @@ import (
 	"strings"
 
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/auth/realms"
 
+	"go.chromium.org/luci/analysis/internal/analysis/metrics"
 	"go.chromium.org/luci/analysis/internal/perms"
+	configpb "go.chromium.org/luci/analysis/proto/config"
 	pb "go.chromium.org/luci/analysis/proto/v1"
 )
 
@@ -55,16 +58,77 @@ func (*projectServer) GetConfig(ctx context.Context, req *pb.GetProjectConfigReq
 		return nil, err
 	}
 
+	logging.Errorf(ctx, "Project config is: %v", cfg.Config)
+
 	response := &pb.ProjectConfig{
-		Name: fmt.Sprintf("projects/%s/config", project),
+		Name:      fmt.Sprintf("projects/%s/config", project),
+		BugSystem: pb.ProjectConfig_BugSystem(cfg.Config.BugSystem),
 	}
 	if cfg.Config.Monorail != nil {
 		response.Monorail = &pb.ProjectConfig_Monorail{
 			Project:       cfg.Config.Monorail.Project,
 			DisplayPrefix: cfg.Config.Monorail.DisplayPrefix,
 		}
+
+		thresholds := []*pb.MonorailPriorityThreshold{}
+		for _, monorailPriorityThreshold := range cfg.Config.Monorail.GetPriorities() {
+			priorityThreshold := &pb.MonorailPriorityThreshold{
+				Priority:  monorailPriorityThreshold.GetPriority(),
+				Threshold: convertImpactThreshold(monorailPriorityThreshold.GetThreshold()),
+			}
+			thresholds = append(thresholds, priorityThreshold)
+		}
+		response.Monorail.Priorities = thresholds
 	}
+
+	if cfg.Config.Buganizer != nil {
+		thresholds := []*pb.BuganizerPriorityThreshold{}
+		buganizerPriorities := cfg.Config.Buganizer.GetPriorityMappings()
+		for _, buganizerPriorityThreshold := range buganizerPriorities {
+			priorityThreshold := &pb.BuganizerPriorityThreshold{
+				Priority:  pb.BuganizerPriority(buganizerPriorityThreshold.GetPriority()),
+				Threshold: convertImpactThreshold(buganizerPriorityThreshold.GetThreshold()),
+			}
+			thresholds = append(thresholds, priorityThreshold)
+		}
+		response.Buganizer = &pb.ProjectConfig_Buganizer{
+			Priorities: thresholds,
+		}
+	}
+
 	return response, nil
+}
+
+func convertImpactThreshold(threshold *configpb.ImpactThreshold) *pb.ImpactThreshold {
+	result := &pb.ImpactThreshold{}
+	if threshold == nil {
+		return result
+	}
+
+	convertMetricThreshold := func(m *configpb.MetricThreshold) *pb.ImpactThreshold_MetricThreshold {
+		return &pb.ImpactThreshold_MetricThreshold{
+			OneDay:   m.OneDay,
+			ThreeDay: m.ThreeDay,
+			SevenDay: m.SevenDay,
+		}
+	}
+
+	metricThresholds := map[string]*pb.ImpactThreshold_MetricThreshold{}
+
+	if threshold.TestResultsFailed != nil {
+		metricThresholds[metrics.Failures.ID.String()] = convertMetricThreshold(threshold.TestResultsFailed)
+	}
+	if threshold.TestRunsFailed != nil {
+		metricThresholds[metrics.TestRunsFailed.ID.String()] = convertMetricThreshold(threshold.TestRunsFailed)
+	}
+	if threshold.PresubmitRunsFailed != nil {
+		metricThresholds[metrics.HumanClsFailedPresubmit.ID.String()] = convertMetricThreshold(threshold.PresubmitRunsFailed)
+	}
+	if threshold.CriticalFailuresExonerated != nil {
+		metricThresholds[metrics.CriticalFailuresExonerated.ID.String()] = convertMetricThreshold(threshold.CriticalFailuresExonerated)
+	}
+	result.MetricThresholds = metricThresholds
+	return result
 }
 
 func (*projectServer) List(ctx context.Context, request *pb.ListProjectsRequest) (*pb.ListProjectsResponse, error) {
