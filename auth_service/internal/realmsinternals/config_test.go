@@ -1017,7 +1017,7 @@ func TestUpdateRealms(t *testing.T) {
 						ConfigBody:   configBody,
 					},
 				}
-				err := UpdateRealms(ctx, testPermissionsDB(false), revs)
+				err := UpdateRealms(ctx, testPermissionsDB(false), revs, false)
 				So(err, ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 
@@ -1058,7 +1058,7 @@ func TestUpdateRealms(t *testing.T) {
 						ConfigBody:   cfgBody,
 					},
 				}
-				So(UpdateRealms(ctx, testPermissionsDB(false), revs), ShouldBeNil)
+				So(UpdateRealms(ctx, testPermissionsDB(false), revs, true), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 
 				expectedRealmsBody, _ := proto.Marshal(&protocol.Realms{
@@ -1099,7 +1099,7 @@ func TestUpdateRealms(t *testing.T) {
 						ConfigBody:   cfgBody,
 					},
 				}
-				So(UpdateRealms(ctx, testPermissionsDB(false), revs), ShouldBeNil)
+				So(UpdateRealms(ctx, testPermissionsDB(false), revs, true), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 4)
 
 				expectedRealmsBody, _ = proto.Marshal(&protocol.Realms{
@@ -1162,7 +1162,7 @@ func TestUpdateRealms(t *testing.T) {
 						ConfigBody:   cfgBody2,
 					},
 				}
-				So(UpdateRealms(ctx, testPermissionsDB(false), revs), ShouldBeNil)
+				So(UpdateRealms(ctx, testPermissionsDB(false), revs, true), ShouldBeNil)
 				So(taskScheduler.Tasks(), ShouldHaveLength, 2)
 
 				expectedRealmsBodyA, _ := proto.Marshal(&protocol.Realms{

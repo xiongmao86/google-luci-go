@@ -88,7 +88,7 @@ func testPermissionsDB(implicitRootBindings bool) *permissions.PermissionsDB {
 			},
 		},
 		Attribute: []string{"a1", "a2", "root"},
-	}, config.Meta{
+	}, &config.Meta{
 		Revision: "123",
 	})
 	db.ImplicitRootBindings = func(s string) []*realmsconf.Binding { return nil }
