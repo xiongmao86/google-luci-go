@@ -238,3 +238,14 @@ type Definition struct {
 func (m Definition) ColumnName(suffix string) string {
 	return "metric_" + m.BaseColumnName + "_" + suffix
 }
+
+// GetByID returns a metric definition with the given metric ID.
+// If no such metric ID exists, it will return an error.
+func GetByID(ID string) (Definition, error) {
+	for _, m := range ComputedMetrics {
+		if ID == m.ID.String() {
+			return m, nil
+		}
+	}
+	return Definition{}, errors.Reason("invalid metric id %s", ID).Err()
+}
