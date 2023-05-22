@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "023e50d0c3c376458ae5f4738d86a4f9033e315c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b30fdff_ba33f7c9",
+        "filename": "server/cmd/envoy-cloudrun/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-22T22:00:37Z",
+      "side": 1,
+      "message": "```suggestion\nFor Cloud Run services in\n[Multi-Container](https://cloud.google.com/run/docs/deploying#sidecars)\narchitecture, this directory contains a generic Envoy proxy config and a\ndockerfile to build a container. It enables the ability to serve both\nHTTP/1 traffic and gRPC traffic on the same Cloud Run service with envoy\nat the front routing the traffic to the correct port.\n\nNote: The application container(s) should expose HTTP/1 port on 8081 and\ngRPC port on 8082.\n```\nDeleted extra space and made some minor adjuestment.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "023e50d0c3c376458ae5f4738d86a4f9033e315c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
