@@ -93,12 +93,15 @@ func TestBugManager(t *testing.T) {
 				issueData := fakeStore.Issues[1]
 
 				expectedIssue.IssueComment = &issuetracker.IssueComment{
-					IssueId: 1,
+					CommentNumber: 1,
 					Comment: "A cluster of failures has been found with reason: Expected equality " +
 						"of these values:\n\t\t\t\t\t\"Expected_Value\"\n\t\t\t\t\tmy_expr.evaluate(123)\n\t\t\t\t\t\t" +
 						"Which is: \"Unexpected_Value\"" +
-						commonIssueCommentPart,
+						commonIssueCommentPart +
+						"\nSee failure impact and configure the failure association rule for this bug at: https://luci-analysis-test.appspot.com/b/1",
 				}
+
+				expectedIssue.Description = expectedIssue.IssueComment
 
 				So(issueData.Issue, ShouldResembleProto, expectedIssue)
 				So(len(issueData.Comments), ShouldEqual, 1)
@@ -110,10 +113,12 @@ func TestBugManager(t *testing.T) {
 				createRequest.Description.Title = "ninja://:blink_web_tests/media/my-suite/my-test.html"
 				createRequest.Description.Description = "A test is failing " + createRequest.Description.Title
 				expectedIssue.IssueComment = &issuetracker.IssueComment{
-					IssueId: 1,
+					CommentNumber: 1,
 					Comment: "A test is failing ninja://:blink_web_tests/media/my-suite/my-test.html" +
-						commonIssueCommentPart,
+						commonIssueCommentPart +
+						"\nSee failure impact and configure the failure association rule for this bug at: https://luci-analysis-test.appspot.com/b/1",
 				}
+				expectedIssue.Description = expectedIssue.IssueComment
 				expectedIssue.IssueState.Title = "Tests are failing: ninja://:blink_web_tests/media/my-suite/my-test.html"
 
 				bugID, err := bm.Create(ctx, createRequest)
