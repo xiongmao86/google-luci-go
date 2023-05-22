@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d7e9892_976e563a",
+        "filename": "milo/ui/src/components/tags_entry.tsx",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-22T01:02:45Z",
+      "side": 1,
+      "message": "I think it\u0027s better to fix ExpandableEntry rather than just TagsEntry.\nThe onclick handler in the ExpandableEntry probably should be moved to ExpandableEntryHeader instead.",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 43
+      },
+      "revId": "cc23c87d8322691e5e31989a740dab541cf02eaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
