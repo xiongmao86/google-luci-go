@@ -34,6 +34,24 @@
       "parentUuid": "dc4f1a38_7a3bf7f5",
       "revId": "26e8f39473a69352ec2f226277ecf77dd5549acc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f289c98_e87682cc",
+        "filename": "buildbucket/appengine/rpc/schedule_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-22T18:39:51Z",
+      "side": 1,
+      "message": "How about add a validation on this case? I\u0027d prefer us to reject a request like that since it introduces ambiguity.\n\nEither way, it worth a comment at https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/buildbucket/proto/builds_service.proto;l\u003d408;drc\u003d752a2cdd5fa6f67fb4f9b3749b107f6aad151111",
+      "parentUuid": "34c57d92_3406fc81",
+      "revId": "26e8f39473a69352ec2f226277ecf77dd5549acc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
