@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feafefb6_1cee5c18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-23T07:54:54Z",
+      "side": 1,
+      "message": "Looks good. I just reviewed the UX and the go part, will leave the UI code to Mostafa to review.\n\nWould give +1 but want a change to re-review after the changes to the config RPC are made to align with Beining\u0027s work.",
+      "revId": "af7bff3f1c880cf7bcf351aef266738512af8328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3b87a1_ce3ee5a1",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-23T07:54:54Z",
+      "side": 1,
+      "message": "nit: The UI spacing is a little awkward when N/A is displayed:\nhttps://screenshot.googleplex.com/7Y98wJxBHxHVjt6.png",
+      "revId": "af7bff3f1c880cf7bcf351aef266738512af8328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9df7bf3_21ff94ee",
+        "filename": "analysis/proto/v1/projects.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-23T07:54:54Z",
+      "side": 1,
+      "message": "Beining is changing the schema for metric thresholds right now, please align your schema with hers:\nhttps://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4546810",
+      "revId": "af7bff3f1c880cf7bcf351aef266738512af8328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8102b9cc_4a1cc233",
+        "filename": "analysis/rpc/projects.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-23T07:54:54Z",
+      "side": 1,
+      "message": "Delete left-over logging statement?",
+      "revId": "af7bff3f1c880cf7bcf351aef266738512af8328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
