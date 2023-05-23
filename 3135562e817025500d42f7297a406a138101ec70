@@ -468,6 +468,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e87385d4_9f692572",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-23T07:29:54Z",
+      "side": 1,
+      "message": "I have made cl/534323565 to add a project configuration section, and will update the link depending on the timing of that CL being merged.",
+      "parentUuid": "325ee4c7_a0cf24b9",
+      "range": {
+        "startLine": 145,
+        "startChar": 16,
+        "endLine": 145,
+        "endChar": 58
+      },
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2bde4c57_5e764c75",
@@ -499,6 +523,24 @@
       "side": 1,
       "message": "The current implementation in the backend does not achieve the granularity that I\u0027d want for the frontend here. It is more focussed on whether or not an impact threshold is met; the metric type, threshold and actual metric value is not retained. See https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/bugs/thresholding.go;l\u003d83\n\nIf we want to introduce a new RPC to calculate the priority recommendation so it\u0027s done in the backend, there would need to be some refactoring of the bug updating code (so that we have the granularity needed for the justification table). As we had existing RPCs to get the project config and cluster metrics, it was straightforward to implement the comparison in the frontend and still have all the justification details.",
       "parentUuid": "2bde4c57_5e764c75",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64e841c5_b25a18be",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_recommendation.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-23T07:29:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4b8676bb_ead2432b",
       "revId": "3135562e817025500d42f7297a406a138101ec70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
