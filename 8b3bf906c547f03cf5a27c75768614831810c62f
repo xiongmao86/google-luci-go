@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd2dd74_25222fae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-23T07:22:37Z",
+      "side": 1,
+      "message": "Looks good. Nicely structured.",
+      "revId": "8b3bf906c547f03cf5a27c75768614831810c62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a21bd6_ca5b181a",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_tab/exoneration_explanation_section/explanation_chip/explanation_chip.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-23T07:22:37Z",
+      "side": 1,
+      "message": "nit: 2023",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "8b3bf906c547f03cf5a27c75768614831810c62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
