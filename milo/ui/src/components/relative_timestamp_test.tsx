@@ -12,50 +12,47 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { render, screen } from '@testing-library/react';
-import { expect } from 'chai';
+import { afterEach, beforeEach, expect, jest } from '@jest/globals';
+import { act, render, screen } from '@testing-library/react';
 import { DateTime, Duration } from 'luxon';
-import * as sinon from 'sinon';
 
 import './relative_timestamp';
 import { RelativeTimestamp } from './relative_timestamp';
 
-describe('relative_timestamp_test', () => {
-  let timer: sinon.SinonFakeTimers;
+beforeEach(() => {
+  jest.useFakeTimers();
+});
 
-  beforeEach(() => {
-    timer = sinon.useFakeTimers();
+afterEach(() => {
+  jest.useRealTimers();
+});
+
+it('should display timestamp in the past correctly', async () => {
+  const timestamp = DateTime.now().minus(Duration.fromObject({ seconds: 20, millisecond: 500 }));
+
+  render(<RelativeTimestamp timestamp={timestamp} />);
+
+  expect(screen.queryByText('20 secs ago')).not.toBeNull();
+});
+
+it('should display timestamp in the future correctly', async () => {
+  const timestamp = DateTime.now().plus(Duration.fromObject({ seconds: 20, millisecond: 500 }));
+
+  render(<RelativeTimestamp timestamp={timestamp} />);
+
+  expect(screen.queryByText('in 20 secs')).not.toBeNull();
+});
+
+it('should update timestamp correctly', async () => {
+  const timestamp = DateTime.now().plus(Duration.fromObject({ seconds: 2, millisecond: 500 }));
+
+  render(<RelativeTimestamp timestamp={timestamp} />);
+
+  expect(screen.queryByText('in 2 secs')).not.toBeNull();
+
+  await act(async () => {
+    await jest.advanceTimersByTimeAsync(5 * 1000);
   });
 
-  afterEach(() => {
-    timer.restore();
-  });
-
-  it('should display timestamp in the past correctly', async () => {
-    const timestamp = DateTime.now().minus(Duration.fromObject({ seconds: 20, millisecond: 500 }));
-
-    render(<RelativeTimestamp timestamp={timestamp} />);
-
-    expect(screen.queryByText('20 secs ago')).to.not.be.null;
-  });
-
-  it('should display timestamp in the future correctly', async () => {
-    const timestamp = DateTime.now().plus(Duration.fromObject({ seconds: 20, millisecond: 500 }));
-
-    render(<RelativeTimestamp timestamp={timestamp} />);
-
-    expect(screen.queryByText('in 20 secs')).to.not.be.null;
-  });
-
-  it('should update timestamp correctly', async () => {
-    const timestamp = DateTime.now().plus(Duration.fromObject({ seconds: 2, millisecond: 500 }));
-
-    render(<RelativeTimestamp timestamp={timestamp} />);
-
-    expect(screen.queryByText('in 2 secs')).to.not.be.null;
-
-    await timer.tickAsync('00:05');
-
-    expect(screen.queryByText('2 secs ago')).to.not.be.null;
-  });
+  expect(screen.queryByText('2 secs ago')).not.toBeNull();
 });

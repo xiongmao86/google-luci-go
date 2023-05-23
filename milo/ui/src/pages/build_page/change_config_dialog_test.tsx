@@ -12,125 +12,121 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { afterEach, beforeEach, expect, jest } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react';
-import { expect } from 'chai';
 import { destroy, Instance, protect, unprotect } from 'mobx-state-tree';
-import * as sinon from 'sinon';
 
 import { Store, StoreProvider } from '../../store';
 import { ChangeConfigDialog } from './change_config_dialog';
 
-describe('ChangeConfigDialog', () => {
-  let timer: sinon.SinonFakeTimers;
-  let store: Instance<typeof Store>;
-  let setDefaultTabSpy: sinon.SinonSpy<[string], void>;
-  beforeEach(() => {
-    timer = sinon.useFakeTimers();
-    store = Store.create();
-    unprotect(store);
-    setDefaultTabSpy = sinon.spy(store.userConfig.build, 'setDefaultTab');
-    protect(store);
-  });
+let store: Instance<typeof Store>;
+let setDefaultTabSpy: jest.SpiedFunction<(tab: string) => void>;
+beforeEach(() => {
+  jest.useFakeTimers();
+  store = Store.create();
+  unprotect(store);
+  setDefaultTabSpy = jest.spyOn(store.userConfig.build, 'setDefaultTab');
+  protect(store);
+});
 
-  afterEach(() => {
-    timer.restore();
-    destroy(store);
-  });
+afterEach(() => {
+  jest.useRealTimers();
+  destroy(store);
+});
 
-  it('should sync local state when opening the dialog', async () => {
-    store.userConfig.build.setDefaultTab('test-results');
-    const { rerender } = render(
-      <StoreProvider value={store}>
-        <ChangeConfigDialog open />
-      </StoreProvider>
-    );
+it('should sync local state when opening the dialog', async () => {
+  store.userConfig.build.setDefaultTab('test-results');
+  const { rerender } = render(
+    <StoreProvider value={store}>
+      <ChangeConfigDialog open />
+    </StoreProvider>
+  );
 
-    expect(screen.queryByRole('button', { name: 'Test Results' })).to.not.be.null;
-    expect(screen.queryByRole('button', { name: 'Timeline' })).to.be.null;
+  expect(screen.queryByRole('button', { name: 'Test Results' })).not.toBeNull();
+  expect(screen.queryByRole('button', { name: 'Timeline' })).toBeNull();
 
-    store.userConfig.build.setDefaultTab('timeline');
-    await timer.runToLastAsync();
+  store.userConfig.build.setDefaultTab('timeline');
+  await jest.runOnlyPendingTimersAsync();
 
-    // Updating the config while the dialog is still open has no effect.
-    expect(screen.queryByRole('button', { name: 'Test Results' })).to.not.be.null;
-    expect(screen.queryByRole('button', { name: 'Timeline' })).to.be.null;
+  // Updating the config while the dialog is still open has no effect.
+  expect(screen.queryByRole('button', { name: 'Test Results' })).not.toBeNull();
+  expect(screen.queryByRole('button', { name: 'Timeline' })).toBeNull();
 
-    rerender(
-      <StoreProvider value={store}>
-        <ChangeConfigDialog open={false} />
-      </StoreProvider>
-    );
-    rerender(
-      <StoreProvider value={store}>
-        <ChangeConfigDialog open />
-      </StoreProvider>
-    );
+  rerender(
+    <StoreProvider value={store}>
+      <ChangeConfigDialog open={false} />
+    </StoreProvider>
+  );
+  rerender(
+    <StoreProvider value={store}>
+      <ChangeConfigDialog open />
+    </StoreProvider>
+  );
 
-    expect(screen.queryByRole('button', { name: 'Test Results' })).to.be.null;
-    expect(screen.queryByRole('button', { name: 'Timeline' })).to.not.be.null;
-  });
+  expect(screen.queryByRole('button', { name: 'Test Results' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Timeline' })).not.toBeNull();
+});
 
-  it('should update global config when confirmed', async () => {
-    store.userConfig.build.setDefaultTab('test-results');
-    const onCloseSpy = sinon.spy();
+it('should update global config when confirmed', async () => {
+  store.userConfig.build.setDefaultTab('test-results');
+  const onCloseSpy = jest.fn();
 
-    render(
-      <StoreProvider value={store}>
-        <ChangeConfigDialog open onClose={onCloseSpy} />
-      </StoreProvider>
-    );
+  render(
+    <StoreProvider value={store}>
+      <ChangeConfigDialog open onClose={onCloseSpy} />
+    </StoreProvider>
+  );
 
-    expect(screen.queryByRole('button', { name: 'Test Results' })).to.not.be.null;
-    expect(screen.queryByRole('button', { name: 'Timeline' })).to.be.null;
+  expect(screen.queryByRole('button', { name: 'Test Results' })).not.toBeNull();
+  expect(screen.queryByRole('button', { name: 'Timeline' })).toBeNull();
 
-    fireEvent.mouseDown(screen.getByRole('button', { name: 'Test Results' }));
-    await timer.runToLastAsync();
-    fireEvent.click(screen.getByText('Timeline'));
-    await timer.runToLastAsync();
+  fireEvent.mouseDown(screen.getByRole('button', { name: 'Test Results' }));
+  await jest.runOnlyPendingTimersAsync();
+  fireEvent.click(screen.getByText('Timeline'));
+  await jest.runOnlyPendingTimersAsync();
 
-    expect(screen.queryByRole('button', { name: 'Test Results' })).to.be.null;
-    expect(screen.queryByRole('button', { name: 'Timeline' })).to.not.be.null;
+  expect(screen.queryByRole('button', { name: 'Test Results' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Timeline' })).not.toBeNull();
 
-    expect(onCloseSpy.callCount).to.eq(0);
-    expect(setDefaultTabSpy.callCount).to.eq(1);
+  expect(onCloseSpy.mock.calls.length).toStrictEqual(0);
+  expect(setDefaultTabSpy.mock.calls.length).toStrictEqual(1);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Confirm' }));
-    await timer.runToLastAsync();
+  fireEvent.click(screen.getByRole('button', { name: 'Confirm' }));
+  await jest.runOnlyPendingTimersAsync();
 
-    expect(onCloseSpy.callCount).to.eq(1);
-    expect(setDefaultTabSpy.callCount).to.eq(2);
-    expect(store.userConfig.build.defaultTab).to.eq('timeline');
-  });
+  expect(onCloseSpy.mock.calls.length).toStrictEqual(1);
+  expect(setDefaultTabSpy.mock.calls.length).toStrictEqual(2);
+  expect(store.userConfig.build.defaultTab).toStrictEqual('timeline');
+});
 
-  it('should not update global config when dismissed', async () => {
-    store.userConfig.build.setDefaultTab('test-results');
-    const onCloseSpy = sinon.spy();
+it('should not update global config when dismissed', async () => {
+  store.userConfig.build.setDefaultTab('test-results');
+  const onCloseSpy = jest.fn();
 
-    render(
-      <StoreProvider value={store}>
-        <ChangeConfigDialog open onClose={onCloseSpy} />
-      </StoreProvider>
-    );
+  render(
+    <StoreProvider value={store}>
+      <ChangeConfigDialog open onClose={onCloseSpy} />
+    </StoreProvider>
+  );
 
-    expect(screen.queryByRole('button', { name: 'Test Results' })).to.not.be.null;
-    expect(screen.queryByRole('button', { name: 'Timeline' })).to.be.null;
+  expect(screen.queryByRole('button', { name: 'Test Results' })).not.toBeNull();
+  expect(screen.queryByRole('button', { name: 'Timeline' })).toBeNull();
 
-    fireEvent.mouseDown(screen.getByRole('button', { name: 'Test Results' }));
-    await timer.runToLastAsync();
-    fireEvent.click(screen.getByText('Timeline'));
-    await timer.runToLastAsync();
+  fireEvent.mouseDown(screen.getByRole('button', { name: 'Test Results' }));
+  await jest.runOnlyPendingTimersAsync();
+  fireEvent.click(screen.getByText('Timeline'));
+  await jest.runOnlyPendingTimersAsync();
 
-    expect(screen.queryByRole('button', { name: 'Test Results' })).to.be.null;
-    expect(screen.queryByRole('button', { name: 'Timeline' })).to.not.be.null;
+  expect(screen.queryByRole('button', { name: 'Test Results' })).toBeNull();
+  expect(screen.queryByRole('button', { name: 'Timeline' })).not.toBeNull();
 
-    expect(onCloseSpy.callCount).to.eq(0);
-    expect(setDefaultTabSpy.callCount).to.eq(1);
+  expect(onCloseSpy.mock.calls.length).toStrictEqual(0);
+  expect(setDefaultTabSpy.mock.calls.length).toStrictEqual(1);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
-    await timer.runToLastAsync();
+  fireEvent.click(screen.getByRole('button', { name: 'Dismiss' }));
+  await jest.runOnlyPendingTimersAsync();
 
-    expect(onCloseSpy.callCount).to.eq(1);
-    expect(setDefaultTabSpy.callCount).to.eq(1);
-    expect(store.userConfig.build.defaultTab).to.eq('test-results');
-  });
+  expect(onCloseSpy.mock.calls.length).toStrictEqual(1);
+  expect(setDefaultTabSpy.mock.calls.length).toStrictEqual(1);
+  expect(store.userConfig.build.defaultTab).toStrictEqual('test-results');
 });
