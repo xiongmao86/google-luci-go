@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2428cfe_9fa2deca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-23T21:24:08Z",
+      "side": 1,
+      "message": "Please define BUGANIZER_TEST_MODE in at least https://chrome-internal.googlesource.com/infradata/gae/+/refs/heads/main/apps/weetbix/dev/app.star (but also in https://chrome-internal.googlesource.com/infradata/gae/+/refs/heads/main/apps/luci-analysis/).\n\nchops-weetbix-dev deployments are failing now https://ci.chromium.org/ui/p/infradata-gae/builders/ci/gae-deploy/b8780272935340985649/overview\n\n(Is chops-weetbix-dev still necessary at all?..)",
+      "revId": "9a552f114a6a783ab3cd082defb1a96674115633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
