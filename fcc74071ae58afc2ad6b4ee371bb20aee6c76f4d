@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21d3e909_196822ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-23T00:13:57Z",
+      "side": 1,
+      "message": "Fixed. Thanks Patrick!",
+      "revId": "fcc74071ae58afc2ad6b4ee371bb20aee6c76f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b38608e_4db11959",
@@ -14,6 +31,24 @@
       "writtenOn": "2023-05-22T23:46:31Z",
       "side": 1,
       "message": "This is not needed, there is an existing `func ByID(id ID) (Definition, error) {` above.\n\nAside: methods starting with Get...() are not idiomatic unless the underlying concept relates to \"get\", e.g. HTTP GET, see go/go-style/decisions#getters",
+      "revId": "fcc74071ae58afc2ad6b4ee371bb20aee6c76f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a812afa_7c4cf0ae",
+        "filename": "analysis/internal/analysis/metrics/metrics.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-23T00:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b38608e_4db11959",
       "revId": "fcc74071ae58afc2ad6b4ee371bb20aee6c76f4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -35,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd0c3a63_f54beac1",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-23T00:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "267f7ef0_1cd1e179",
+      "revId": "fcc74071ae58afc2ad6b4ee371bb20aee6c76f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "559a5416_5b821dd8",
@@ -48,6 +101,30 @@
       "writtenOn": "2023-05-22T23:46:31Z",
       "side": 1,
       "message": "optional: I think using the (integer) index into the list would be more standard given it is not a map[string]MetricThreshold. Although if you implement the uniqueness validation suggested above am okay to leave it like this.",
+      "range": {
+        "startLine": 416,
+        "startChar": 22,
+        "endLine": 416,
+        "endChar": 30
+      },
+      "revId": "fcc74071ae58afc2ad6b4ee371bb20aee6c76f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a1eb25_040c5163",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-23T00:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "559a5416_5b821dd8",
       "range": {
         "startLine": 416,
         "startChar": 22,
@@ -81,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5651cb86_738af872",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-23T00:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63b81dc9_b26a782a",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 11
+      },
+      "revId": "fcc74071ae58afc2ad6b4ee371bb20aee6c76f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e2beec4_36551061",
@@ -94,6 +195,24 @@
       "writtenOn": "2023-05-22T23:46:31Z",
       "side": 1,
       "message": "Please add something like:\n// The threshold is considered satisfied if any of the individual metric\n// thresholds is met or exceeded (i.e. if multiple thresholds are set, they\n// are combined using an OR-semantic).\n\nDitto the case below.",
+      "revId": "fcc74071ae58afc2ad6b4ee371bb20aee6c76f4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87ecee6c_2e826f7f",
+        "filename": "analysis/proto/config/project_config.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-23T00:13:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e2beec4_36551061",
       "revId": "fcc74071ae58afc2ad6b4ee371bb20aee6c76f4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
