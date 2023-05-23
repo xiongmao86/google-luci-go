@@ -12,10 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { expect } from 'chai';
+import { afterEach, beforeEach, expect, jest } from '@jest/globals';
 import { destroy, getSnapshot, Instance, types } from 'mobx-state-tree';
 import { fromPromise, FULFILLED, PENDING } from 'mobx-utils';
-import * as sinon from 'sinon';
 
 import { aliveFlow } from './milo_mobx_utils';
 import { deferred } from './utils';
@@ -32,68 +31,67 @@ const TestStore = types
     }),
   }));
 
-describe('aliveFlow', () => {
-  let timer: sinon.SinonFakeTimers;
-  let store: Instance<typeof TestStore>;
-  beforeEach(() => {
-    timer = sinon.useFakeTimers();
-    store = TestStore.create({});
-  });
+let store: Instance<typeof TestStore>;
+beforeEach(() => {
+  jest.useFakeTimers();
+  store = TestStore.create({});
+});
 
-  afterEach(() => {
-    timer.restore();
-    destroy(store);
-  });
+afterEach(() => {
+  jest.useRealTimers();
+  destroy(store);
+});
 
-  it('when the store is not destroyed', async () => {
-    const [promise1, resolve1] = deferred<number>();
-    const [promise2, resolve2] = deferred<number>();
-    const [promise3, resolve3] = deferred<number>();
+it('when the store is not destroyed', async () => {
+  const [promise1, resolve1] = deferred<number>();
+  const [promise2, resolve2] = deferred<number>();
+  const [promise3, resolve3] = deferred<number>();
 
-    const actionPromise = fromPromise(store.aliveAction([promise1, promise2, promise3]));
+  const actionPromise = fromPromise(store.aliveAction([promise1, promise2, promise3]));
 
-    expect(store.prop).to.eq(0);
+  expect(store.prop).toStrictEqual(0);
 
-    resolve1(1);
-    await timer.runAllAsync();
-    expect(store.prop).to.eq(1);
+  resolve1(1);
+  await jest.runAllTimersAsync();
+  expect(store.prop).toStrictEqual(1);
 
-    resolve2(2);
-    await timer.runAllAsync();
-    expect(store.prop).to.eq(2);
+  resolve2(2);
+  await jest.runAllTimersAsync();
+  expect(store.prop).toStrictEqual(2);
 
-    resolve3(3);
-    await timer.runAllAsync();
-    expect(store.prop).to.eq(3);
+  resolve3(3);
+  await jest.runAllTimersAsync();
+  expect(store.prop).toStrictEqual(3);
 
-    expect(actionPromise.state).to.eq(FULFILLED);
-  });
+  await jest.advanceTimersByTimeAsync(100);
+  expect(actionPromise.state).toStrictEqual(FULFILLED);
+});
 
-  it('when the store is destroyed while running the action', async () => {
-    const [promise1, resolve1] = deferred<number>();
-    const [promise2, resolve2] = deferred<number>();
-    const [promise3, resolve3] = deferred<number>();
+it('when the store is destroyed while running the action', async () => {
+  const [promise1, resolve1] = deferred<number>();
+  const [promise2, resolve2] = deferred<number>();
+  const [promise3, resolve3] = deferred<number>();
 
-    const actionPromise = fromPromise(store.aliveAction([promise1, promise2, promise3]));
+  const actionPromise = fromPromise(store.aliveAction([promise1, promise2, promise3]));
 
-    expect(store.prop).to.eq(0);
+  expect(store.prop).toStrictEqual(0);
 
-    resolve1(1);
-    await timer.runAllAsync();
-    expect(store.prop).to.eq(1);
+  resolve1(1);
+  await jest.runAllTimersAsync();
+  expect(store.prop).toStrictEqual(1);
 
-    destroy(store);
+  destroy(store);
 
-    resolve2(2);
-    await timer.runAllAsync();
-    // Use getSnapshot to avoid triggering "reading from dead tree" warning.
-    expect(getSnapshot(store).prop).to.eq(1);
+  resolve2(2);
+  await jest.runAllTimersAsync();
+  // Use getSnapshot to avoid triggering "reading from dead tree" warning.
+  expect(getSnapshot(store).prop).toStrictEqual(1);
 
-    resolve3(3);
-    await timer.runAllAsync();
-    // Use getSnapshot to avoid triggering "reading from dead tree" warning.
-    expect(getSnapshot(store).prop).to.eq(1);
+  resolve3(3);
+  await jest.runAllTimersAsync();
+  // Use getSnapshot to avoid triggering "reading from dead tree" warning.
+  expect(getSnapshot(store).prop).toStrictEqual(1);
 
-    expect(actionPromise.state).to.eq(PENDING);
-  });
+  await jest.advanceTimersByTimeAsync(100);
+  expect(actionPromise.state).toStrictEqual(PENDING);
 });

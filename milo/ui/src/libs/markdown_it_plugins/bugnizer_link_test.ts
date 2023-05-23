@@ -12,8 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { expect } from '@jest/globals';
 import { fixture } from '@open-wc/testing-helpers';
-import { assert } from 'chai';
 import MarkdownIt from 'markdown-it';
 
 import { bugnizerLink } from './bugnizer_link';
@@ -25,19 +25,17 @@ crbug/567
 
 const md = MarkdownIt('zero', { linkify: true }).enable('linkify').use(bugnizerLink);
 
-describe('bugnizer_link', () => {
-  it('can render links correctly', async () => {
-    const ele = await fixture(md.render(bugnizerLinks));
+it('can render links correctly', async () => {
+  const ele = await fixture(md.render(bugnizerLinks));
 
-    const anchors = ele.querySelectorAll('a');
-    assert.equal(anchors.length, 2);
+  const anchors = ele.querySelectorAll('a');
+  expect(anchors.length).toStrictEqual(2);
 
-    const anchor1 = anchors.item(0);
-    assert.equal(anchor1.href, 'http://b/123');
-    assert.equal(anchor1.text, 'b:123');
+  const anchor1 = anchors.item(0);
+  expect(anchor1.href).toStrictEqual('http://b/123');
+  expect(anchor1.text).toStrictEqual('b:123');
 
-    const anchor2 = anchors.item(1);
-    assert.equal(anchor2.href, 'http://b/234');
-    assert.equal(anchor2.text, 'b/234');
-  });
+  const anchor2 = anchors.item(1);
+  expect(anchor2.href).toStrictEqual('http://b/234');
+  expect(anchor2.text).toStrictEqual('b/234');
 });
