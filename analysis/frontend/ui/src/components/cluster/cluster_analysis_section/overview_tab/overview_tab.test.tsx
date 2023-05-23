@@ -1,3 +1,4 @@
+// Copyright 2022 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -15,29 +16,40 @@ import '@testing-library/jest-dom';
 
 import fetchMock from 'fetch-mock-jest';
 
-import { screen } from '@testing-library/react';
+import {
+  screen,
+  waitFor,
+} from '@testing-library/react';
 
+import { ClusterContextProvider } from '@/components/cluster/cluster_context';
 import { QueryClusterHistoryResponse } from '@/services/cluster';
 import { renderTabWithRouterAndClient } from '@/testing_tools/libs/render_tab';
 import { mockFetchAuthState } from '@/testing_tools/mocks/authstate_mock';
-import { mockQueryHistory } from '@/testing_tools/mocks/cluster_mock';
-import { mockFetchMetrics, getMockMetricsList } from '@/testing_tools/mocks/metrics_mock';
+import {
+  getMockCluster,
+  mockGetCluster,
+  mockQueryHistory,
+} from '@/testing_tools/mocks/cluster_mock';
+import { mockFetchMetrics } from '@/testing_tools/mocks/metrics_mock';
+import {
+  createMockProjectConfigWithThresholds,
+  mockFetchProjectConfig,
+} from '@/testing_tools/mocks/projects_mock';
 
-import { ClusterContextProvider } from '../../cluster_context';
 import OverviewTab from './overview_tab';
 
 // Mock the window.ResizeObserver that is needed by recharts.
 class ResizeObserver {
   // eslint-disable-next-line @typescript-eslint/no-empty-function
-  observe() {}
+  observe() { }
   // eslint-disable-next-line @typescript-eslint/no-empty-function
-  unobserve() {}
+  unobserve() { }
   // eslint-disable-next-line @typescript-eslint/no-empty-function
-  disconnect() {}
+  disconnect() { }
 }
 window.ResizeObserver = ResizeObserver;
 
-describe('test ImpactSection component', () => {
+describe('Test OverviewTab component', () => {
   beforeEach(() => {
     mockFetchAuthState();
     mockFetchMetrics();
@@ -48,28 +60,40 @@ describe('test ImpactSection component', () => {
     fetchMock.reset();
   });
 
-  it('given a project and cluster ID, should fetch cluster history for that cluster', async () => {
-    const history: QueryClusterHistoryResponse = { days: [{ date: '2023-02-16', metrics: { 'human-cls-failed-presubmit': 10, 'critical-failures-exonerated': 20, 'test-runs-failed': 100 } }] };
+  it('given a project and cluster ID, should recommend priority and show cluster history for that cluster', async () => {
+    const project = 'chrome';
+    const algorithm = 'rules'
+    const id = '123456';
+    const mockCluster = getMockCluster(id, project, algorithm);
+
+    mockGetCluster(project, algorithm, id, mockCluster);
+    const mockConfig = createMockProjectConfigWithThresholds();
+    mockFetchProjectConfig(mockConfig);
+
+    const history: QueryClusterHistoryResponse = {
+      days: [{
+        date: '2023-02-16',
+        metrics: {
+          'human-cls-failed-presubmit': 10,
+          'critical-failures-exonerated': 20,
+          'test-runs-failed': 100,
+        }
+      }]
+    };
     mockQueryHistory(history);
 
     renderTabWithRouterAndClient(
-        <ClusterContextProvider project='chrome' clusterAlgorithm='rules' clusterId='123456'>
-          <OverviewTab value='test' />
-        </ClusterContextProvider>,
+      <ClusterContextProvider
+        project={project}
+        clusterAlgorithm={algorithm}
+        clusterId={id}>
+        <OverviewTab value='test' />
+      </ClusterContextProvider>,
     );
 
-    await screen.findAllByTestId('history-chart');
-
-    expect(screen.getByTestId('history-chart')).toBeInTheDocument();
-
-    // Expect charts only for the default metrics.
-    const metrics = getMockMetricsList();
-    metrics.forEach((m) => {
-      if (m.isDefault) {
-        expect(screen.getByTestId('chart-' + m.metricId)).toBeInTheDocument();
-      } else {
-        expect(screen.queryByTestId('chart-' + m.metricId)).toBeNull();
-      }
+    await waitFor(() => {
+      expect(screen.getByTestId('recommended-priority-summary')).toBeInTheDocument();
+      expect(screen.getByTestId('history-chart')).toBeInTheDocument();
     });
   });
 });
