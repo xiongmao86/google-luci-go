@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de963697_055a5be0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-23T07:55:52Z",
+      "side": 1,
+      "message": "beining@ FYI - to make sure you and Anne are on the same page about changes to config schema.",
+      "revId": "af7bff3f1c880cf7bcf351aef266738512af8328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8f7e63_f5b4bc17",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-23T07:55:52Z",
+      "side": 1,
+      "message": "*chance to re-review",
+      "parentUuid": "feafefb6_1cee5c18",
+      "revId": "af7bff3f1c880cf7bcf351aef266738512af8328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc3b87a1_ce3ee5a1",
