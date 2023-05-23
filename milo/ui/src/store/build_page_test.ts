@@ -12,106 +12,101 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { expect } from 'chai';
+import { afterEach, beforeEach, expect, jest } from '@jest/globals';
 import { autorun } from 'mobx';
 import { addDisposer, destroy } from 'mobx-state-tree';
-import sinon from 'sinon';
 
 import { ANONYMOUS_IDENTITY } from '../libs/auth_state';
 import { CacheOption } from '../libs/cached_fn';
 import { Build, GetBuildRequest } from '../services/buildbucket';
 import { Store, StoreInstance } from '.';
 
-describe('BuildPageStore', () => {
-  describe('cache', () => {
-    let timer: sinon.SinonFakeTimers;
-    let store: StoreInstance;
-    let getBuildStub: sinon.SinonStub<[req: GetBuildRequest, cacheOpt?: CacheOption], Promise<Build>>;
+describe('cache', () => {
+  let store: StoreInstance;
+  let getBuildStub: jest.SpiedFunction<(req: GetBuildRequest, cacheOpt?: CacheOption) => Promise<Build>>;
 
-    beforeEach(() => {
-      const builderId = { project: 'proj', bucket: 'bucket', builder: 'builder' };
-      timer = sinon.useFakeTimers();
-      store = Store.create({
-        authState: { value: { identity: ANONYMOUS_IDENTITY } },
-        refreshTime: { value: timer.now },
-      });
-      store.buildPage.setParams(builderId, '1');
-
-      getBuildStub = sinon.stub(store.services.builds!, 'getBuild');
-      getBuildStub.onCall(0).resolves({ number: 1, id: '2', builder: builderId } as Build);
-      getBuildStub.onCall(1).resolves({ number: 1, id: '2', builder: builderId } as Build);
+  beforeEach(() => {
+    const builderId = { project: 'proj', bucket: 'bucket', builder: 'builder' };
+    jest.useFakeTimers();
+    store = Store.create({
+      authState: { value: { identity: ANONYMOUS_IDENTITY } },
+      refreshTime: { value: jest.now() },
     });
+    store.buildPage.setParams(builderId, '1');
 
-    afterEach(() => {
-      destroy(store);
-      timer.restore();
-    });
+    getBuildStub = jest.spyOn(store.services.builds!, 'getBuild');
+    getBuildStub.mockResolvedValueOnce({ number: 1, id: '2', builder: builderId } as Build);
+    getBuildStub.mockResolvedValueOnce({ number: 1, id: '2', builder: builderId } as Build);
+  });
 
-    it('should accept cache when first querying build', async () => {
-      store.buildPage.build;
-      await timer.runAllAsync();
-      expect(getBuildStub.getCall(0).args[1]?.acceptCache).to.not.be.false;
-    });
+  afterEach(() => {
+    destroy(store);
+    jest.useRealTimers();
+  });
 
-    it('should not accept cache after calling refresh', async () => {
-      store.buildPage.build;
-      await timer.runAllAsync();
+  it('should accept cache when first querying build', async () => {
+    store.buildPage.build;
+    await jest.runAllTimersAsync();
+    expect(getBuildStub.mock.calls[0][1]?.acceptCache).not.toBeFalsy();
+  });
 
-      await timer.tickAsync(10);
-      store.refreshTime.refresh();
-      store.buildPage.build;
-      await timer.runAllAsync();
+  it('should not accept cache after calling refresh', async () => {
+    store.buildPage.build;
+    await jest.runAllTimersAsync();
 
-      expect(getBuildStub.getCall(0).args[1]?.acceptCache).to.not.be.false;
-      expect(getBuildStub.getCall(1).args[1]?.acceptCache).to.be.false;
+    await jest.advanceTimersByTimeAsync(10);
+    store.refreshTime.refresh();
+    store.buildPage.build;
+    await jest.runAllTimersAsync();
+
+    expect(getBuildStub.mock.calls[0][1]?.acceptCache).not.toBeFalsy();
+    expect(getBuildStub.mock.calls[1][1]?.acceptCache).toBeFalsy();
+  });
+});
+
+describe('params', () => {
+  let store: StoreInstance;
+  beforeEach(() => {
+    jest.useFakeTimers();
+    store = Store.create({
+      authState: { value: { identity: ANONYMOUS_IDENTITY } },
+      refreshTime: { value: jest.now() },
     });
   });
 
-  describe('params', () => {
-    let timer: sinon.SinonFakeTimers;
+  afterEach(() => {
+    destroy(store);
+    jest.useRealTimers();
+  });
 
-    beforeEach(() => {
-      timer = sinon.useFakeTimers();
-    });
+  it('ignore builderIdParam when buildNumOrIdParam is a buildId', async () => {
+    store.buildPage.setParams({ project: 'wrong_proj', bucket: 'wrong_bucket', builder: 'wrong_builder' }, 'b123');
 
-    afterEach(() => {
-      timer.restore();
-    });
+    const getBuildStub = jest.spyOn(store.services.builds!, 'getBuild');
+    const getBuilderStub = jest.spyOn(store.services.builders!, 'getBuilder');
+    const getProjectCfgStub = jest.spyOn(store.services.milo!, 'getProjectCfg');
+    const batchCheckPermissionsStub = jest.spyOn(store.services.milo!, 'batchCheckPermissions');
 
-    it('ignore builderIdParam when buildNumOrIdParam is a buildId', async () => {
-      const store = Store.create({
-        authState: { value: { identity: ANONYMOUS_IDENTITY } },
-        refreshTime: { value: timer.now },
-      });
-      after(() => destroy(store));
-      store.buildPage.setParams({ project: 'wrong_proj', bucket: 'wrong_bucket', builder: 'wrong_builder' }, 'b123');
+    const builderId = { project: 'proj', bucket: 'bucket', builder: 'builder' };
+    getBuildStub.mockResolvedValueOnce({ number: 1, id: '123', builder: builderId } as Build);
+    getBuilderStub.mockResolvedValueOnce({ id: builderId, config: {} });
+    getProjectCfgStub.mockResolvedValueOnce({});
+    batchCheckPermissionsStub.mockResolvedValueOnce({ results: {} });
 
-      const getBuildStub = sinon.stub(store.services.builds!, 'getBuild');
-      const getBuilderStub = sinon.stub(store.services.builders!, 'getBuilder');
-      const getProjectCfgStub = sinon.stub(store.services.milo!, 'getProjectCfg');
-      const batchCheckPermissionsStub = sinon.stub(store.services.milo!, 'batchCheckPermissions');
+    addDisposer(
+      store,
+      autorun(() => {
+        store.buildPage.build;
+        store.buildPage.builder;
+        store.buildPage.customBugLink;
+        store.buildPage.canRetry;
+      })
+    );
+    await jest.runAllTimersAsync();
 
-      const builderId = { project: 'proj', bucket: 'bucket', builder: 'builder' };
-      getBuildStub.onCall(0).resolves({ number: 1, id: '123', builder: builderId } as Build);
-      getBuilderStub.onCall(0).resolves({ id: builderId, config: {} });
-      getProjectCfgStub.onCall(0).resolves({});
-      batchCheckPermissionsStub.onCall(0).resolves({ results: {} });
-
-      addDisposer(
-        store,
-        autorun(() => {
-          store.buildPage.build;
-          store.buildPage.builder;
-          store.buildPage.customBugLink;
-          store.buildPage.canRetry;
-        })
-      );
-      await timer.runAllAsync();
-
-      expect(getBuildStub.getCall(0).args[0].builder).to.be.undefined;
-      expect(getBuilderStub.getCall(0).args[0].id).to.deep.equal(builderId);
-      expect(getProjectCfgStub.getCall(0).args[0].project).to.equal(builderId.project);
-      expect(batchCheckPermissionsStub.getCall(0).args[0].realm).to.equal(`${builderId.project}:${builderId.bucket}`);
-    });
+    expect(getBuildStub.mock.calls[0][0].builder).toBeUndefined();
+    expect(getBuilderStub.mock.calls[0][0].id).toEqual(builderId);
+    expect(getProjectCfgStub.mock.calls[0][0].project).toStrictEqual(builderId.project);
+    expect(batchCheckPermissionsStub.mock.calls[0][0].realm).toStrictEqual(`${builderId.project}:${builderId.bucket}`);
   });
 });

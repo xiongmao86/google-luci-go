@@ -12,38 +12,38 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import { afterEach, beforeEach, expect, jest } from '@jest/globals';
 import { render } from '@testing-library/react';
-import { expect } from 'chai';
 import { destroy } from 'mobx-state-tree';
-import * as sinon from 'sinon';
 
 import { ANONYMOUS_IDENTITY } from '../../libs/auth_state';
-import { Store, StoreProvider } from '../../store';
+import { Store, StoreInstance, StoreProvider } from '../../store';
 import { SearchTarget } from '../../store/search_page';
 import { TestList } from './test_list';
 
-describe('TestList', () => {
-  let timer: sinon.SinonFakeTimers;
-  beforeEach(() => {
-    timer = sinon.useFakeTimers();
-  });
-  afterEach(() => timer.restore());
+let store: StoreInstance;
 
-  it('should load the first page of test', () => {
-    const store = Store.create({ authState: { value: { identity: ANONYMOUS_IDENTITY } } });
-    store.searchPage.setSearchQuery('test-id');
-    store.searchPage.setSearchTarget(SearchTarget.Tests);
-    after(() => destroy(store));
-    const loadFirstPagesStub = sinon.stub(store.searchPage.testLoader!, 'loadFirstPage');
+beforeEach(() => {
+  jest.useFakeTimers();
+  store = Store.create({ authState: { value: { identity: ANONYMOUS_IDENTITY } } });
+});
+afterEach(() => {
+  destroy(store);
+  jest.useRealTimers();
+});
 
-    render(
-      <StoreProvider value={store}>
-        <TestList />
-      </StoreProvider>
-    );
+it('should load the first page of test', () => {
+  store.searchPage.setSearchQuery('test-id');
+  store.searchPage.setSearchTarget(SearchTarget.Tests);
+  const loadFirstPagesStub = jest.spyOn(store.searchPage.testLoader!, 'loadFirstPage');
 
-    timer.runAll();
+  render(
+    <StoreProvider value={store}>
+      <TestList />
+    </StoreProvider>
+  );
 
-    expect(loadFirstPagesStub.callCount).to.eq(1);
-  });
+  jest.runOnlyPendingTimers();
+
+  expect(loadFirstPagesStub.mock.calls.length).toStrictEqual(1);
 });

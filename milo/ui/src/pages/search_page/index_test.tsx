@@ -12,126 +12,119 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import { fireEvent, render, screen } from '@testing-library/react';
-import { expect } from 'chai';
+import { expect, jest } from '@jest/globals';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { destroy, protect, unprotect } from 'mobx-state-tree';
-import * as sinon from 'sinon';
 
 import { URLExt } from '../../libs/utils';
-import { Store, StoreProvider } from '../../store';
+import { Store, StoreInstance, StoreProvider } from '../../store';
 import { SearchTarget } from '../../store/search_page';
 import { SearchPage } from '.';
 
-describe('SearchPage', () => {
-  let timer: sinon.SinonFakeTimers;
-  beforeEach(() => {
-    timer = sinon.useFakeTimers();
-  });
-  afterEach(() => {
-    timer.restore();
-    const url = `${window.location.protocol}//${window.location.host}${window.location.pathname}`;
-    window.history.replaceState(null, '', url);
-  });
+let store: StoreInstance;
+beforeEach(() => {
+  jest.useFakeTimers();
+  store = Store.create({});
+  const url = `${window.location.protocol}//${window.location.host}${window.location.pathname}`;
+  window.history.replaceState(null, '', url);
+});
+afterEach(() => {
+  destroy(store);
+  jest.useRealTimers();
+});
 
-  it('should throttle search query updates', () => {
-    const store = Store.create({});
-    after(() => destroy(store));
-    unprotect(store);
-    const setSearchQuerySpy = sinon.spy(store.searchPage, 'setSearchQuery');
-    protect(store);
+it('should throttle search query updates', () => {
+  unprotect(store);
+  const setSearchQuerySpy = jest.spyOn(store.searchPage, 'setSearchQuery');
+  protect(store);
 
-    render(
-      <StoreProvider value={store}>
-        <SearchPage />
-      </StoreProvider>
-    );
+  render(
+    <StoreProvider value={store}>
+      <SearchPage />
+    </StoreProvider>
+  );
 
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'builder' } });
-    timer.tick(10);
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'builder-id' } });
-    timer.tick(10);
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'builder-id-with-suffix' } });
-    timer.tick(300);
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'another-builder' } });
-    timer.tick(10);
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'another-builder-id' } });
-    timer.runAll();
+  fireEvent.change(screen.getByTestId('filter-input'), { target: { value: 'builder' } });
 
-    expect(setSearchQuerySpy.callCount).to.eq(2);
-    expect(setSearchQuerySpy.getCall(0).args).to.deep.eq(['builder-id-with-suffix']);
-    expect(setSearchQuerySpy.getCall(1).args).to.deep.eq(['another-builder-id']);
-  });
+  act(() => jest.advanceTimersByTime(10));
+  fireEvent.change(screen.getByTestId('filter-input'), { target: { value: 'builder-id' } });
+  act(() => jest.advanceTimersByTime(10));
+  fireEvent.change(screen.getByTestId('filter-input'), { target: { value: 'builder-id-with-suffix' } });
+  act(() => jest.advanceTimersByTime(300));
+  fireEvent.change(screen.getByTestId('filter-input'), { target: { value: 'another-builder' } });
+  act(() => jest.advanceTimersByTime(10));
+  fireEvent.change(screen.getByTestId('filter-input'), { target: { value: 'another-builder-id' } });
+  act(() => jest.runAllTimers());
 
-  it('should cancel search query updates when switching search targets', () => {
-    const store = Store.create({});
-    after(() => destroy(store));
-    unprotect(store);
-    const setSearchQuerySpy = sinon.spy(store.searchPage, 'setSearchQuery');
-    protect(store);
+  expect(setSearchQuerySpy.mock.calls.length).toStrictEqual(2);
+  expect(setSearchQuerySpy.mock.calls[0]).toEqual(['builder-id-with-suffix']);
+  expect(setSearchQuerySpy.mock.calls[1]).toEqual(['another-builder-id']);
+});
 
-    render(
-      <StoreProvider value={store}>
-        <SearchPage />
-      </StoreProvider>
-    );
+it('should cancel search query updates when switching search targets', async () => {
+  unprotect(store);
+  const setSearchQuerySpy = jest.spyOn(store.searchPage, 'setSearchQuery');
+  protect(store);
 
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'builder' } });
-    timer.tick(10);
-    store.searchPage.setSearchTarget(SearchTarget.Tests);
-    timer.tick(10);
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'test-id' } });
-    timer.runAll();
+  render(
+    <StoreProvider value={store}>
+      <SearchPage />
+    </StoreProvider>
+  );
 
-    expect(setSearchQuerySpy.callCount).to.eq(1);
-    expect(setSearchQuerySpy.getCall(0).args).to.deep.eq(['test-id']);
-  });
+  fireEvent.change(screen.getByTestId('filter-input'), { target: { value: 'builder' } });
+  act(() => jest.advanceTimersByTime(10));
+  act(() => store.searchPage.setSearchTarget(SearchTarget.Tests));
+  act(() => jest.advanceTimersByTime(10));
+  fireEvent.change(screen.getByTestId('filter-input'), { target: { value: 'test-id' } });
+  act(() => jest.runAllTimers());
 
-  it('should read params from URL', async () => {
-    const url = new URLExt(window.location.href)
-      .setSearchParam('t', SearchTarget.Tests)
-      .setSearchParam('tp', 'project')
-      .setSearchParam('q', 'query');
-    window.history.replaceState(null, '', url);
+  expect(setSearchQuerySpy.mock.calls.length).toStrictEqual(1);
+  expect(setSearchQuerySpy.mock.calls[0]).toEqual(['test-id']);
+});
 
-    const store = Store.create({});
-    after(() => destroy(store));
+it('should read params from URL', async () => {
+  const url = new URLExt(window.location.href)
+    .setSearchParam('t', SearchTarget.Tests)
+    .setSearchParam('tp', 'project')
+    .setSearchParam('q', 'query');
+  window.history.replaceState(null, '', url);
 
-    render(
-      <StoreProvider value={store}>
-        <SearchPage />
-      </StoreProvider>
-    );
+  render(
+    <StoreProvider value={store}>
+      <SearchPage />
+    </StoreProvider>
+  );
 
-    expect(store.searchPage.searchTarget).to.eq(SearchTarget.Tests);
-    expect(store.searchPage.testProject).to.eq('project');
-    expect(store.searchPage.searchQuery).to.eq('query');
+  expect(store.searchPage.searchTarget).toStrictEqual(SearchTarget.Tests);
+  expect(store.searchPage.testProject).toStrictEqual('project');
+  expect(store.searchPage.searchQuery).toStrictEqual('query');
 
-    // Ensure that the filters are not overwritten after all event hooks are
-    // executed.
-    await timer.runAllAsync();
+  // Ensure that the filters are not overwritten after all event hooks are
+  // executed.
+  await act(async () => await jest.runAllTimersAsync());
 
-    expect(store.searchPage.searchTarget).to.eq(SearchTarget.Tests);
-    expect(store.searchPage.testProject).to.eq('project');
-    expect(store.searchPage.searchQuery).to.eq('query');
-  });
+  expect(store.searchPage.searchTarget).toStrictEqual(SearchTarget.Tests);
+  expect(store.searchPage.testProject).toStrictEqual('project');
+  expect(store.searchPage.searchQuery).toStrictEqual('query');
+});
 
-  it('should sync params with URL', async () => {
-    const store = Store.create({});
-    after(() => destroy(store));
+it('should sync params with URL', async () => {
+  render(
+    <StoreProvider value={store}>
+      <SearchPage />
+    </StoreProvider>
+  );
 
-    render(
-      <StoreProvider value={store}>
-        <SearchPage />
-      </StoreProvider>
-    );
+  expect(window.location.search).toStrictEqual('');
+  fireEvent.change(screen.getByTestId('filter-input'), { target: { value: 'query' } });
 
-    expect(window.location.search).to.eq('');
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'query' } });
+  act(() => {
     store.searchPage.setSearchTarget(SearchTarget.Tests);
     store.searchPage.setTestProject('project');
-
-    await timer.runAllAsync();
-
-    expect(window.location.search).to.eq('?t=TESTS&tp=project&q=query');
   });
+
+  await act(async () => await jest.runAllTimersAsync());
+
+  expect(window.location.search).toStrictEqual('?t=TESTS&tp=project&q=query');
 });
