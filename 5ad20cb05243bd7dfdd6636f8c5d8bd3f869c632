@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6959ed04_0fdb9662",
+        "filename": "analysis/internal/changepoints/bqexporter/bqexporter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-23T01:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2372f1e_d1509402",
+      "range": {
+        "startLine": 63,
+        "startChar": 44,
+        "endLine": 63,
+        "endChar": 50
+      },
+      "revId": "5ad20cb05243bd7dfdd6636f8c5d8bd3f869c632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f734472_e213308e",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fe46920_96b9450a",
+        "filename": "analysis/internal/changepoints/bqexporter/bqexporter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-23T01:20:32Z",
+      "side": 1,
+      "message": "Yup, it sounds better.",
+      "parentUuid": "6f734472_e213308e",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 12
+      },
+      "revId": "5ad20cb05243bd7dfdd6636f8c5d8bd3f869c632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ef623a5_7d1ba034",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-22T02:12:47Z",
       "side": 1,
       "message": "tiny nit: should we be using a consistent \u0027now\u0027 time for all comparisons?\n(Being the Spanner commit time or the hour of the most recent verdict?)\n \n(neither probably matters that much, but may help with testability and predictability)",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 22
+      },
+      "revId": "5ad20cb05243bd7dfdd6636f8c5d8bd3f869c632",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e9bbd7e_92076e22",
+        "filename": "analysis/internal/changepoints/bqexporter/bqexporter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-23T01:20:32Z",
+      "side": 1,
+      "message": "Yes, I was thinking about this too. The spanner commit time makes sense to me, will do it in a follow-up CL.\n\nOne thing I think we should note here is that if the test variant branch does not have any test results for a long time, the `hasRecentUnexpectedResult` field may be obsolete, as we only update the row when a new test results come. I think it will be rare and probably not matter much though, but just something to keep in mind.",
+      "parentUuid": "9ef623a5_7d1ba034",
       "range": {
         "startLine": 250,
         "startChar": 1,
