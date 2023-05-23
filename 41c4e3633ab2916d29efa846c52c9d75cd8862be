@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d41cd68_d67dc977",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-23T00:27:47Z",
+      "side": 1,
+      "message": "the component ids we get from result db are production only, so this will not work in Buganizer QA",
+      "parentUuid": "d448d933_460bc062",
+      "revId": "41c4e3633ab2916d29efa846c52c9d75cd8862be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f0a01b6_3b74a47f",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-22T23:56:43Z",
       "side": 1,
       "message": "nit: Maybe sort and group with the other BUGANIZER_ configs? 😊",
+      "revId": "41c4e3633ab2916d29efa846c52c9d75cd8862be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4af3204_3cd14c03",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-23T00:27:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f0a01b6_3b74a47f",
       "revId": "41c4e3633ab2916d29efa846c52c9d75cd8862be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9359463e_afcb89be",
+        "filename": "analysis/frontend/app.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-23T00:27:47Z",
+      "side": 1,
+      "message": "I can remove this in another CL when I remove the test RPC",
+      "parentUuid": "08ad6dc1_ceed369b",
+      "range": {
+        "startLine": 94,
+        "startChar": 33,
+        "endLine": 94,
+        "endChar": 60
+      },
+      "revId": "41c4e3633ab2916d29efa846c52c9d75cd8862be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30885fb5_99f53f57",
@@ -71,6 +131,24 @@
       "writtenOn": "2023-05-22T23:56:43Z",
       "side": 1,
       "message": "This comment suggests we are only skipping the component access check, but actually we will also fall back to the default component. Can you fix this up?",
+      "revId": "41c4e3633ab2916d29efa846c52c9d75cd8862be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57f3a4dd_a985594d",
+        "filename": "analysis/internal/bugs/buganizer/manager.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-23T00:27:47Z",
+      "side": 1,
+      "message": "I can update the comment.",
+      "parentUuid": "30885fb5_99f53f57",
       "revId": "41c4e3633ab2916d29efa846c52c9d75cd8862be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
