@@ -1,5 +1,6 @@
 /node_modules
 /out
-/dev-configs/*
-!/dev-configs/*.json.sample
-/stats.json
+/*.local
+
+# The default temp folder for service worker in development mode.
+/dev-dist
