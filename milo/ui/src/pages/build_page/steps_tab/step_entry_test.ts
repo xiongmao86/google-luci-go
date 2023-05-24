@@ -42,24 +42,22 @@ class NotifierProviderElement extends LitElement {
   `;
 }
 
-describe('bp_step_entry', () => {
-  it('can render a step without start time', async () => {
-    const step = new StepExt({
-      step: {
-        name: 'stepname',
-        status: BuildStatus.Scheduled,
-        startTime: undefined,
-      },
-      listNumber: '1.',
-      selfName: 'stepname',
-      depth: 0,
-      index: 0,
-    });
-    await fixture<NotifierProviderElement>(html`
-      <milo-bp-step-entry-test-notifier-provider>
-        <milo-bp-step-entry .store=${Store.create()} .step=${step}></milo-bp-step-entry>
-      </milo-bp-step-entry-test-notifier-provider>
-    `);
-    await aTimeout(10);
+it('can render a step without start time', async () => {
+  const step = new StepExt({
+    step: {
+      name: 'stepname',
+      status: BuildStatus.Scheduled,
+      startTime: undefined,
+    },
+    listNumber: '1.',
+    selfName: 'stepname',
+    depth: 0,
+    index: 0,
   });
+  await fixture<NotifierProviderElement>(html`
+    <milo-bp-step-entry-test-notifier-provider>
+      <milo-bp-step-entry .store=${Store.create()} .step=${step}></milo-bp-step-entry>
+    </milo-bp-step-entry-test-notifier-provider>
+  `);
+  await aTimeout(10);
 });
