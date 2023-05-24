@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5142f91_118d19c6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-05-24T00:12:40Z",
+      "side": 1,
+      "message": "It\u0027s enforced in the TQ level. Do you want to change it to 8mins?\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/start.go;l\u003d44",
+      "parentUuid": "d14a4e4d_ea41469b",
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a556be7c_aa7f44ed",
         "filename": "cv/internal/run/impl/longops/poststartmessage.go",
         "patchSetId": 2
@@ -31,6 +49,30 @@
       "writtenOn": "2023-05-23T23:51:09Z",
       "side": 1,
       "message": "I think we should make some refactoring here to \n\n1. stop distinguish between transient and permanent error and just include all the errors in the result message\n2. always return nil error so that the task won\u0027t get retired.",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 2
+      },
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd08378_05296fba",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-05-24T00:12:40Z",
+      "side": 1,
+      "message": "(1) is a different change. It should be made in a separate CL, and shouldn\u0027t be a blocker for rolling this CL, as they are independent topics.\n\nWhy would you want CV to retry on permanent errors?",
+      "parentUuid": "a556be7c_aa7f44ed",
       "range": {
         "startLine": 113,
         "startChar": 0,
@@ -83,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2402bb81_ff4e7914",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-05-24T00:12:40Z",
+      "side": 1,
+      "message": "The HTTP level response should be logged somewhere else. Also, this function will return the last error, which should be logged somewhere else and be informative enough.\n\nFor example, if there are 10 consecutive failures due to transient errors, then logging the last error is sufficient for debugging.",
+      "parentUuid": "06c4491e_93d7fbfa",
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7fbdff8_7d95762b",
         "filename": "cv/internal/run/impl/longops/poststartmessage.go",
         "patchSetId": 2
@@ -94,6 +154,30 @@
       "writtenOn": "2023-05-23T23:51:09Z",
       "side": 1,
       "message": "Nit: to be defensive, you may want to wrap the error before comparison.",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 196,
+        "endChar": 9
+      },
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfbd7759_5f10baab",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-05-24T00:12:40Z",
+      "side": 1,
+      "message": "did you mean errors.Unwrap()?",
+      "parentUuid": "d7fbdff8_7d95762b",
       "range": {
         "startLine": 196,
         "startChar": 5,
