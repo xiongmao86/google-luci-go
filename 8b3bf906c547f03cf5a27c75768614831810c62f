@@ -43,6 +43,57 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "613fd6fe_58c44001",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_tab/exoneration_explanation_section/flaky_criteria_section/flaky_criteria_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-24T03:59:14Z",
+      "side": 1,
+      "message": "nit: organize imports",
+      "revId": "8b3bf906c547f03cf5a27c75768614831810c62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae1877fe_b394ede7",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_tab/exoneration_explanation_section/flaky_criteria_section/flaky_criteria_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-24T03:59:14Z",
+      "side": 1,
+      "message": "Are these mostly static? as in they are generated once and then not updated?",
+      "revId": "8b3bf906c547f03cf5a27c75768614831810c62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb69cd7_6a9bf8e6",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_tab/exonerations_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-24T03:59:14Z",
+      "side": 1,
+      "message": "nit: you can just do [criteria]",
+      "revId": "8b3bf906c547f03cf5a27c75768614831810c62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f341059_84314b1e",
         "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_tab/exonerations_table_row/exonerations_table_row.tsx",
         "patchSetId": 2
