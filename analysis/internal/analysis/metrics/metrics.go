@@ -110,6 +110,16 @@ func ByID(id ID) (Definition, error) {
 	return Definition{}, errors.Reason("no metric with ID %q", id.String()).Err()
 }
 
+// MustByID returns the metric with the given ID and panic if no metric with the id exists.
+func MustByID(id ID) Definition {
+	for _, metric := range ComputedMetrics {
+		if metric.ID == id {
+			return metric
+		}
+	}
+	panic(fmt.Sprintf("no metric with ID %q", id.String()))
+}
+
 // metricBuilder provides a way of building a new metric definition.
 type metricBuilder struct {
 	// ID is the identifier of the metric. It must be a valid AIP-122
