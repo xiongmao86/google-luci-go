@@ -110,6 +110,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2da21a1a_035710e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-24T19:28:09Z",
+      "side": 1,
+      "message": "\u003e \u003e\u003e This is task level timeout. If we consume it all, the long op wouldn\u0027t be able to report the status of the long op to run manager and Run manager won\u0027t emit a run log telling user that start message posting has failed.\n\u003e \n\u003e Note that this is the LUCI-TQ-level timeout, and I don\u0027t believe that we configured cloud-task level timeouts. I think that\u0027s why\n\u003e - doLongOperations() calls NotifyLongOpCompleted() in any cases. [1] [2]\n\u003e - all the long-op completion handlers handle EXPIRED tasks, e.g., [3]\n\u003e \n\u003e In short, long-op should be able to report the status to run manager. If not, it is a bug.\n\u003e \n\u003e [1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/longop.go;l\u003d82\n\u003e [2]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/longop.go;l\u003d115-121\n\u003e [3]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/start.go;l\u003d190\n\u003e \n\nYou are right on we don\u0027t configure cloud-task level timeout. I failed to explicitly callout that the task timeout is bounded by app engine request timeout which is also 10 minutes. Therefore, if CV consumes the full 10 minute, the long op still won\u0027t be able to report the status to run manager. \n\n-------\n\n\u003e I still prefer to mark a TQ task as expired, if it continuously failed to run a long op due to transient errors. I believe that our intent was just to prevent the TQ retry-alert from being fired. In terms of statics, it\u0027s still worth marking expired tasks as expired.\n\u003e \n\u003e For example, even if we don\u0027t want to get alerted by retry-failures on post-start, we would still want to see the error counts and timelines on the graph and logs. If long-op returns nil even if a long-op continuously fails transiently, then our TQ graphs would look quite confusing and not so useful.\n\u003e \n\u003e In short, I believe that this should still return EXPIRED. Or, it\u0027s also ok to return FAILED instead of EXPIRED, if the long op ever tried at least once.\n\nNote that expired is not a TQ concept, but it\u0027s [part of the long op protocol](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/eventpb/longop.proto;l\u003d46-47;drc\u003d514fc6784b6c9972281be5b31350365234d44903) between run manager and long op. To a tq task, it only cares about the error returned by the handler and LUCI CV will categorize the error to different TQ category (See [code](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/common/errors.go;l\u003d165-168;drc\u003d895bf598005876bef4b9b69f71f4330a111de30c).\n\nSince all long op metrics are mixed together, I don\u0027t think the long op metric would be useful. I think we should just publish the post-start-message specific message and alert on that if needed. That way we can give a much larger threshold since our tolerance to post start message failure is higher than other failures.",
+      "parentUuid": "29305876_a5d199c2",
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a556be7c_aa7f44ed",
         "filename": "cv/internal/run/impl/longops/poststartmessage.go",
         "patchSetId": 2
