@@ -1,0 +1,374 @@
+[
+  {
+    "id": "0ee9bb418b11ffe7fc0b8a18fb8ee34b495718b0",
+    "path": "PRESUBMIT.py",
+    "mode": 33188,
+    "type": 2
+  },
+  {
+    "id": "5c451579359d5e21bb7de6433bd6babdd95d76ca",
+    "path": "arquebus-staging",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "7fb39d8bedd58f67ca402e9004e9386600508f96",
+    "path": "arquebus",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "5fdfe1babf7c65d700875f5cc1d1b2aa1ab81a2e",
+    "path": "bot-scaling",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "e9a8129f7057b5a76b2dd6bfb1eed4ef875b8c26",
+    "path": "cast-swarming",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "3365049f63ec8742c4bff14f8e5feeff1430f879",
+    "path": "cert-factory-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "7b33254842b16c0e131aa4349dcc7f8d8a3ec9ae",
+    "path": "cert-factory",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "ddd30009106572e0422f8649f3c188a261a4575a",
+    "path": "chops-snoopy-policy-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "980304669e5592dc807eb2d47f4757737d899a01",
+    "path": "chops-spike-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "9c633feed60e5740152e41581c1dbac7f62c3a85",
+    "path": "chops-spike",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "906a9ad36fa17fc1aa825df9f72d0ae8a4c5352d",
+    "path": "chops-weetbix-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "2fafec79fcd4ff745e2f1692cc635a7bc7c1f306",
+    "path": "chrome-infra-auth-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "ecb9770623a61fba879c72a7b804740e40372cd6",
+    "path": "chrome-infra-auth",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "12f2591f0b133673886b2e46ede956225a09e582",
+    "path": "chrome-infra-packages",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "fd70bc607eb8175f04639dfd83107c3d558ad1c0",
+    "path": "chrome-mdm",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "0534bcdf891cefe85f4a51e4a037e2614bef6158",
+    "path": "chrome-swarming",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "85f872cefc17182840fa584c9f9b48aac6138197",
+    "path": "chromeos-skylab-bot-fleet",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "d5dcbbb94a94206e956fdfe2ca02fbf186277b2b",
+    "path": "chromeos-swarming",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "7015a8bd8a93db5a440d8c790f4796c15adb5201",
+    "path": "chromium-swarm-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "009f248d3ed82707778487b7b86d9230b0a59211",
+    "path": "chromium-swarm",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "327b3c83363f43ed3707d9db7edc8af5c4e4824c",
+    "path": "cr-audit-commits-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "7617083ebc2605d5b859b4da87309e60b8d991e9",
+    "path": "cr-audit-commits",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "6c0de90174bd0f5732d3871fe2cbce75e99396fd",
+    "path": "cr-buildbucket-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "1b653348f5fd820524c36e9fd85d2a9b51ccb0fa",
+    "path": "cr-buildbucket",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "da0c9d5807ef5e523184cd1eb64183429222b89f",
+    "path": "cr-rev-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "9b88d247a75a08344a9ac4d2d040cf8fa3d89d40",
+    "path": "cr-rev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "e7651568405eff636fdec0203331647f6dddcefc",
+    "path": "cros-lab-inventory-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "571aea9a90b3aa8ff77534cf0edbafa6f2c476d7",
+    "path": "cros-lab-inventory",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "444d3eff9827e2f4d667e97affe7eaa45e29033f",
+    "path": "cros-test-analytics-staging",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "5e95da0c118f1acbb796f1f0340259edde6a3041",
+    "path": "cros-test-analytics",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "bca20d36e417cab88ef236a1f205aaf37eb91f7d",
+    "path": "drone-queen-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "7b78a025e98d3b711bcd34b1661e68b599b26129",
+    "path": "drone-queen-prod",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "37d87ce407fb7963004cce5be52619e3dd40c313",
+    "path": "gce-provider",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "b3469e1ebb60d00fce3be30776376f6ddf420dfd",
+    "path": "gcep-autoscaler-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "b3469e1ebb60d00fce3be30776376f6ddf420dfd",
+    "path": "gcep-autoscaler-prod",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "46b68574c9329e75126ef694bd93c6c4e58db827",
+    "path": "luci-analysis-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "b0791564aa62d4e8370221c5f627b2505af21228",
+    "path": "luci-analysis",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "f6f92c0cf3059c789b52543a4ad67e3313b378e3",
+    "path": "luci-bisection-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "aacbbb694044375b3b495a595d8ca207bc9800d7",
+    "path": "luci-bisection",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "8a4dbe16124e802c41f5dfed2d79e11b6015f2b0",
+    "path": "luci-change-verifier-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "2ba65f080b47286ea3a6656184b7cf5f485972b8",
+    "path": "luci-change-verifier",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "d30c0fcaa86a1d364b9c21d9ca382e234a8da9c9",
+    "path": "luci-config",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "8dfd6656ee0838360e052e394f521c1ac4e3a050",
+    "path": "luci-logdog-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "56d97d0383b3710b8b3e1ee327b9ce0c34e6d50d",
+    "path": "luci-logdog",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "83ff502d82cc4cffbbb7365741a5934be2ae0c35",
+    "path": "luci-milo-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "a2b634d7e64319138f99a9ff1218706e7b8ed0d2",
+    "path": "luci-milo",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "4a3ec8264da4ef13f91318238c3533f3a998552c",
+    "path": "luci-notify-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "612f20e529edae2d9a3bf6af72a2a3ab8f651848",
+    "path": "luci-notify",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "36a130ae1aef5d4c8b775edb0cab33f31790bd8f",
+    "path": "luci-resultdb-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "d50811ade88004e4d4c94f90ff3eafc6c2e352e4",
+    "path": "luci-resultdb",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "29285abae69cda1a4598633f40f510177daa0dfa",
+    "path": "luci-token-server-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "d8dae9da00aad6f4e5c83a9944ed3b3a9a8a6c55",
+    "path": "luci-token-server",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "c858948f09824d02ff0f96e81beb51d295c3986c",
+    "path": "monorail-prod",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "649fc3b63155876a4467c827a41401a34c23c5a9",
+    "path": "omnibot-swarming-server",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "66c02ac56ca56e8c058c567c92ac489f3d25c11b",
+    "path": "rubber-stamper-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "31f4536a15d4026bf1a0e63329c23bf02eec8bf2",
+    "path": "rubber-stamper",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "1f63889fd269a56ca69929ce14301554f5d0622a",
+    "path": "skylab-staging-bot-fleet",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "71016031cc6e0a97dab6081e20091a98bb02a2ca",
+    "path": "tricium-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "8611fbd41a89137be36b2d31b3150ebfec6fc41d",
+    "path": "tricium-prod",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "56b50a77ac45a591aa5cba84a2c4834ef483e8d1",
+    "path": "unified-fleet-system-dev",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "37e6723f202e42c882990c1da4d8f4f54a04c908",
+    "path": "unified-fleet-system",
+    "mode": 16384,
+    "type": 1
+  },
+  {
+    "id": "ecc69b149a67638581e67ec5cadb826c45344043",
+    "path": "win10-image",
+    "mode": 16384,
+    "type": 1
+  }
+]
