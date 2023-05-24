@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f178dbe4_0d993288",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-24T00:42:29Z",
+      "side": 1,
+      "message": "This is task level timeout. If we consume it all, the long op wouldn\u0027t be able to report the status of the long op to run manager and Run manager won\u0027t emit a run log telling user that start message posting has failed.",
+      "parentUuid": "b5142f91_118d19c6",
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a556be7c_aa7f44ed",
         "filename": "cv/internal/run/impl/longops/poststartmessage.go",
         "patchSetId": 2
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "(1) is a different change. It should be made in a separate CL, and shouldn\u0027t be a blocker for rolling this CL, as they are independent topics.\n\nWhy would you want CV to retry on permanent errors?",
       "parentUuid": "a556be7c_aa7f44ed",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 2
+      },
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b895a293_6ad84fe1",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-24T00:42:29Z",
+      "side": 1,
+      "message": "\u003e Why would you want CV to retry on permanent errors?\n\nI don\u0027t want that.\n\nMy end goal is for all errors from CL mutation, the TQ task should\n\n  1. include all the errors in the eventpb.LongOpCompleted message and set the status to FAILED.\n  2. return `nil` error so the TQ task itself will be considered as succeeded \u003d\u003d no TQ level retry for CL mutation error.\n  \nCurrently, distinguishing transient and permanent error is used for deciding what to return. if the function always return `nil` error, then there\u0027s no point to differentiate different errors. I think 2 is something must be included in this CL. You can do 1 in a follow up CL but it\u0027s in scope of the change.",
+      "parentUuid": "dfd08378_05296fba",
       "range": {
         "startLine": 113,
         "startChar": 0,
@@ -143,6 +185,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1952925e_36c65efe",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-24T00:42:29Z",
+      "side": 1,
+      "message": "In [this comment thread](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4553919/comment/a556be7c_aa7f44ed/), I\u0027m proposing nil error should always be returned since we are now doing in-task retry. Therefore, TQ won\u0027t log the error. We get just log the last error here if you don\u0027t want to log every single error.",
+      "parentUuid": "2402bb81_ff4e7914",
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7fbdff8_7d95762b",
         "filename": "cv/internal/run/impl/longops/poststartmessage.go",
         "patchSetId": 2
@@ -178,6 +238,30 @@
       "side": 1,
       "message": "did you mean errors.Unwrap()?",
       "parentUuid": "d7fbdff8_7d95762b",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 196,
+        "endChar": 9
+      },
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dfa8ed3_e7b0c097",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-24T00:42:29Z",
+      "side": 1,
+      "message": "yes",
+      "parentUuid": "dfbd7759_5f10baab",
       "range": {
         "startLine": 196,
         "startChar": 5,
