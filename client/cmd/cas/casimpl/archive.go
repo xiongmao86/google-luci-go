@@ -21,6 +21,7 @@ import (
 	"os"
 	"time"
 
+	"github.com/bazelbuild/remote-apis-sdks/go/pkg/chunker"
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/command"
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/digest"
 	"github.com/bazelbuild/remote-apis-sdks/go/pkg/filemetadata"
@@ -160,15 +161,30 @@ func (c *archiveRun) doArchive(ctx context.Context) error {
 	}
 	logging.Infof(ctx, "ComputeMerkleTree took %s", time.Since(start))
 
-	start = time.Now()
-	uploadedDigests, moved, err := client.UploadIfMissing(ctx, entries...)
-	if err != nil {
+	// start = time.Now()
+	blobs := make(map[digest.Digest][]byte)
+	for _, entry := range entries {
+		if entry.Digest.IsEmpty() {
+			continue
+		}
+		ch, err := chunker.New(entry, false, int(client.ChunkMaxSize))
+		if err != nil {
+			return err
+		}
+
+		data, err := ch.FullData()
+		if err != nil {
+			return err
+		}
+		blobs[entry.Digest] = data
+	}
+	if err := client.BatchWriteBlobs(ctx, blobs); err != nil {
 		if err := writeExitResult(c.dumpJSON, RPCError, ""); err != nil {
 			return errors.Annotate(err, "failed to write json file").Err()
 		}
-		return errors.Annotate(err, "failed to call UploadIfMissing").Err()
+		return errors.Annotate(err, "failed to call BatchWriteBlobs").Err()
 	}
-	logging.Infof(ctx, "UploadIfMissing took %s, moved %d bytes", time.Since(start), moved)
+	// logging.Infof(ctx, "UploadIfMissing took %s, moved %d bytes", time.Since(start), moved)
 
 	if dd := c.dumpDigest; dd != "" {
 		if err := os.WriteFile(dd, []byte(rootDg.String()), 0600); err != nil {
@@ -181,25 +197,25 @@ func (c *archiveRun) doArchive(ctx context.Context) error {
 		fmt.Printf("uploaded digest is %s\n", rootDg.String())
 	}
 
-	if dsj := c.dumpJSON; dsj != "" {
-		uploaded := make([]int64, len(uploadedDigests))
-		uploadedSet := make(map[digest.Digest]struct{})
-		for i, d := range uploadedDigests {
-			uploaded[i] = d.Size
-			uploadedSet[d] = struct{}{}
-		}
+	// if dsj := c.dumpJSON; dsj != "" {
+	// 	uploaded := make([]int64, len(uploadedDigests))
+	// 	uploadedSet := make(map[digest.Digest]struct{})
+	// 	for i, d := range uploadedDigests {
+	// 		uploaded[i] = d.Size
+	// 		uploadedSet[d] = struct{}{}
+	// 	}
 
-		notUploaded := make([]int64, 0, len(entries)-len(uploadedDigests))
-		for _, e := range entries {
-			if _, ok := uploadedSet[e.Digest]; !ok {
-				notUploaded = append(notUploaded, e.Digest.Size)
-			}
-		}
+	// 	notUploaded := make([]int64, 0, len(entries)-len(uploadedDigests))
+	// 	for _, e := range entries {
+	// 		if _, ok := uploadedSet[e.Digest]; !ok {
+	// 			notUploaded = append(notUploaded, e.Digest.Size)
+	// 		}
+	// 	}
 
-		if err := writeStats(dsj, notUploaded, uploaded); err != nil {
-			return errors.Annotate(err, "failed to write json file").Err()
-		}
-	}
+	// 	if err := writeStats(dsj, notUploaded, uploaded); err != nil {
+	// 		return errors.Annotate(err, "failed to write json file").Err()
+	// 	}
+	// }
 
 	return nil
 }
