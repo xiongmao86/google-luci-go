@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dcfd74b_b8a85458",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-24T07:01:04Z",
+      "side": 1,
+      "message": "Looks great.",
+      "revId": "9a74cef59402f9b108acead63c3aba6eb2982fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a262c9a7_a1f5ae3c",
+        "filename": "analysis/internal/changepoints/bqexporter/merge_table.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-24T07:01:04Z",
+      "side": 1,
+      "message": "nit: use underscores not hyphens?",
+      "range": {
+        "startLine": 28,
+        "startChar": 47,
+        "endLine": 29,
+        "endChar": 40
+      },
+      "revId": "9a74cef59402f9b108acead63c3aba6eb2982fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8ac1c8d_881a98ae",
+        "filename": "analysis/internal/changepoints/bqexporter/merge_table.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-24T07:01:04Z",
+      "side": 1,
+      "message": "nit: simplify: Delete this line, substitute dataset.DatasetID with bqutil.InternalDatasetID below?",
+      "range": {
+        "startLine": 66,
+        "startChar": 1,
+        "endLine": 66,
+        "endChar": 52
+      },
+      "revId": "9a74cef59402f9b108acead63c3aba6eb2982fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "963844d0_90ad6349",
+        "filename": "analysis/internal/changepoints/bqexporter/schema.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-24T07:01:04Z",
+      "side": 1,
+      "message": "nit/readability: naming these `updatesTableName` and `stableTableName` may make it easier to see the difference in these two variables. Currently they are long, so your eye does not catch the salient difference. The context is already test variant analysis, so that detail does not need to be repeated.",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 40
+      },
+      "revId": "9a74cef59402f9b108acead63c3aba6eb2982fa6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
