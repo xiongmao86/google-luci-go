@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ed2e593_98fc01fd",
+        "filename": "analysis/internal/changepoints/bqexporter/merge_table.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-24T23:08:24Z",
+      "side": 1,
+      "message": "@meiring: FYI I just log here instead of throwing error to avoid creating noises in prod.",
+      "revId": "9f993270750f25062dd02fdced804dba85d9d821",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
