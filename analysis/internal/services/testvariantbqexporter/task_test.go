@@ -111,10 +111,8 @@ func createProjectsConfig() map[string]*configpb.ProjectConfig {
 			},
 		},
 		"project_no_realms": {
-			BugFilingThreshold: &configpb.ImpactThreshold{
-				TestResultsFailed: &configpb.MetricThreshold{
-					OneDay: proto.Int64(1000),
-				},
+			BugFilingThresholds: []*configpb.ImpactMetricThreshold{
+				{MetricId: "failures", Threshold: &configpb.MetricThreshold{OneDay: proto.Int64(1000)}},
 			},
 		},
 		"project_no_bq": {
