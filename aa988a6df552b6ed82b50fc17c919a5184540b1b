@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29305876_a5d199c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-05-24T18:15:47Z",
+      "side": 1,
+      "message": "\u003e\u003e This is task level timeout. If we consume it all, the long op wouldn\u0027t be able to report the status of the long op to run manager and Run manager won\u0027t emit a run log telling user that start message posting has failed.\n\nNote that this is the LUCI-TQ-level timeout, and I don\u0027t believe that we configured cloud-task level timeouts. I think that\u0027s why\n- doLongOperations() calls NotifyLongOpCompleted() in any cases. [1] [2]\n- all the long-op completion handlers handle EXPIRED tasks, e.g., [3]\n\nIn short, long-op should be able to report the status to run manager. If not, it is a bug.\n\n[1]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/longop.go;l\u003d82\n[2]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/longop.go;l\u003d115-121\n[3]: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/handler/start.go;l\u003d190\n\n-----------\nI still prefer to mark a TQ task as expired, if it continuously failed to run a long op due to transient errors. I believe that our intent was just to prevent the TQ retry-alert from being fired. In terms of statics, it\u0027s still worth marking expired tasks as expired.\n\nFor example, even if we don\u0027t want to get alerted by retry-failures on post-start, we would still want to see the error counts and timelines on the graph and logs. If long-op returns nil even if a long-op continuously fails transiently, then our TQ graphs would look quite confusing and not so useful.\n\nIn short, I believe that this should still return EXPIRED. Or, it\u0027s also ok to return FAILED instead of EXPIRED, if the long op ever tried at least once.",
+      "parentUuid": "ca0d46cb_ee38c2cc",
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a556be7c_aa7f44ed",
         "filename": "cv/internal/run/impl/longops/poststartmessage.go",
         "patchSetId": 2
