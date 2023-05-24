@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74d727bc_95a8174e",
+        "filename": "milo/ui/index.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-24T07:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59ed140c_3ff9f3c4",
+      "revId": "c2a167417abc915ebc2fb69cacf68dd30946b637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed3898cc_1611c870",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-05-24T07:19:18Z",
       "side": 1,
       "message": "Are these needed because we use babel? Also why did we remove the use of `describe`",
+      "revId": "c2a167417abc915ebc2fb69cacf68dd30946b637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fab60ef_ddfd0713",
+        "filename": "milo/ui/src/components/app_menu_test.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-24T07:29:28Z",
+      "side": 1,
+      "message": "Added the top-level describe back.",
+      "parentUuid": "ed3898cc_1611c870",
       "revId": "c2a167417abc915ebc2fb69cacf68dd30946b637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
