@@ -50,6 +50,24 @@
       "message": "nit: The message names in this proto, the fields and the overall structure is different from the config definition added by Beining:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/proto/config/project_config.proto;l\u003d442?q\u003d%22message%20Buganizer%22\n\nCan we align them better?\n\ne.g. unnest Monorail message and rename to MonorailProject, put in top-level scope.\ne.g. unnest Buganizer message and rename to BuganizerProject, put in top-level scope.\n\nThe properties field of BuganizerProject should be of type BuganizerProject.PriorityMapping, etc.\n\nWe should be looking at a copy of the project_config.proto with some fields removed.\n\nI would also be OK to share some of the messages between the two proto definitions (i.e. everything except the top-level messsage), but that might be a bigger refactoring.",
       "revId": "a2dd9a9340f069fc7d59bf1d3f2e2217864ef5cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23fdfb71_e1367a1d",
+        "filename": "analysis/proto/v1/projects.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-24T10:17:53Z",
+      "side": 1,
+      "message": "I\u0027ve updated the protos in `luci/analysis/proto/v1/projects.proto` to align them with those in `luci/analysis/proto/config/project_config.proto`. It is now the same structure and field names, but not the same field numbers.\n\nI decided against sharing the messages (i.e. defining some in `proto/v1` and importing it in `proto/config`) as that was going to be a much bigger change, e.g. project config validation code would need to be updated.",
+      "parentUuid": "9aa56ae8_ebff61c4",
+      "revId": "a2dd9a9340f069fc7d59bf1d3f2e2217864ef5cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

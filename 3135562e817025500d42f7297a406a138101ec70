@@ -140,6 +140,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8ac4837_15801797",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/priority_explanation_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-24T10:17:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b145c204_f94c6eaa",
+      "revId": "3135562e817025500d42f7297a406a138101ec70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14e3ca9f_6fe638fb",
