@@ -16,6 +16,24 @@
       "message": "Why the current code doesn\u0027t do the same for  opts.Thresholds.TestRunsFailed?",
       "revId": "9a552f114a6a783ab3cd082defb1a96674115633",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1736ba6f_10dc1d0d",
+        "filename": "analysis/internal/analysis/clusters.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-24T23:48:14Z",
+      "side": 0,
+      "message": "Looks like a bug! 😊",
+      "parentUuid": "683d3822_7e1ef5d4",
+      "revId": "9a552f114a6a783ab3cd082defb1a96674115633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
