@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dca07f8_fa7c3eb2",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-24T06:10:30Z",
+      "side": 1,
+      "message": "Done, I\u0027ve updated it to conditionally render the list items, so we always get the spacing from `\u003cul\u003e\u003c/ul\u003e`.",
+      "parentUuid": "bc3b87a1_ce3ee5a1",
+      "revId": "af7bff3f1c880cf7bcf351aef266738512af8328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9df7bf3_21ff94ee",
@@ -87,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eda31865_f7a8fe21",
+        "filename": "analysis/proto/v1/projects.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-24T06:10:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9df7bf3_21ff94ee",
+      "revId": "af7bff3f1c880cf7bcf351aef266738512af8328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8102b9cc_4a1cc233",
@@ -100,6 +136,24 @@
       "writtenOn": "2023-05-23T07:54:54Z",
       "side": 1,
       "message": "Delete left-over logging statement?",
+      "revId": "af7bff3f1c880cf7bcf351aef266738512af8328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3fbbe53_e2555538",
+        "filename": "analysis/rpc/projects.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-24T06:10:30Z",
+      "side": 1,
+      "message": "Thanks, good catch. Done",
+      "parentUuid": "8102b9cc_4a1cc233",
       "revId": "af7bff3f1c880cf7bcf351aef266738512af8328",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
