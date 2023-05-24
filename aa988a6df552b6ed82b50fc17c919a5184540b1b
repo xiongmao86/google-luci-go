@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ca0d46cb_ee38c2cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-24T01:42:50Z",
+      "side": 1,
+      "message": "I would instead do `min(now+8min, deadline-1min)` then since the code shouldn\u0027t assume there will always be a deadline imposed at the outer layer even though in practice there is.",
+      "parentUuid": "20674c3b_d76870a0",
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a556be7c_aa7f44ed",
         "filename": "cv/internal/run/impl/longops/poststartmessage.go",
         "patchSetId": 2
