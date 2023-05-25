@@ -16,6 +16,29 @@
       "message": "Test is added in the next CL",
       "revId": "de5ddf5529222d120e848e0f037b4648e9815933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3c33fe_244801af",
+        "filename": "config/server/cfgmodule/handler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-25T02:15:26Z",
+      "side": 1,
+      "message": "note: we are trying to get rid of \"administrators\" to be super-roots and I specifically didn\u0027t do this check in authorizeConfigService(...). But it is not a big deal. I guess this simplifies local testing.",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 2
+      },
+      "revId": "de5ddf5529222d120e848e0f037b4648e9815933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
