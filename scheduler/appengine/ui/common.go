@@ -47,8 +47,8 @@ func InstallHandlers(r *router.Router, base router.MiddlewareChain, cfg Config) 
 	tmpl := prepareTemplates(cfg.TemplatesPath)
 
 	m := base.Extend(func(c *router.Context, next router.Handler) {
-		c.Context = context.WithValue(c.Context, configContextKey(0), &cfg)
-		c.Context = context.WithValue(c.Context, startTimeContextKey(0), clock.Now(c.Context))
+		ctx := context.WithValue(c.Request.Context(), configContextKey(0), &cfg)
+		c.Request = c.Request.WithContext(context.WithValue(ctx, startTimeContextKey(0), clock.Now(ctx)))
 		next(c)
 	})
 	m = m.Extend(

@@ -238,7 +238,7 @@ func TestMiddleware(t *testing.T) {
 	t.Parallel()
 
 	handler := func(c *router.Context) {
-		fmt.Fprintf(c.Writer, "%s", CurrentIdentity(c.Context))
+		fmt.Fprintf(c.Writer, "%s", CurrentIdentity(c.Request.Context()))
 	}
 
 	call := func(a *Authenticator) *httptest.ResponseRecorder {
@@ -246,11 +246,10 @@ func TestMiddleware(t *testing.T) {
 		So(err, ShouldBeNil)
 		w := httptest.NewRecorder()
 		router.RunMiddleware(&router.Context{
-			Context: injectTestDB(context.Background(), &fakeDB{
+			Writer: w,
+			Request: req.WithContext(injectTestDB(context.Background(), &fakeDB{
 				allowedClientID: "some_client_id",
-			}),
-			Writer:  w,
-			Request: req,
+			})),
 		}, router.NewMiddlewareChain(a.GetMiddleware()), handler)
 		return w
 	}
