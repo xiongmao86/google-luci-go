@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1171ec99_0875f74e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-05-25T23:23:38Z",
+      "side": 1,
+      "message": "CC justinsuen@ for comments from vm-leaser perspective",
+      "revId": "7fe28770d7f6dfb942295d5a16d3d5f8b32eee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
