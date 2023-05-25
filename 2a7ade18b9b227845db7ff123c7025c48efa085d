@@ -16,6 +16,24 @@
       "message": "drop get prefix?\ngo/go-style/decisions#getters",
       "revId": "2a7ade18b9b227845db7ff123c7025c48efa085d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f981ac32_6cdd0dcf",
+        "filename": "grpc/svcmux/svcmux.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-05-25T07:47:47Z",
+      "side": 1,
+      "message": "Let me fix that in next CL.",
+      "parentUuid": "db4c9965_9b6a039c",
+      "revId": "2a7ade18b9b227845db7ff123c7025c48efa085d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
