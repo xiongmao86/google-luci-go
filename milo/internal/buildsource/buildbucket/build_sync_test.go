@@ -166,9 +166,8 @@ func TestPubSub(t *testing.T) {
 			h := httptest.NewRecorder()
 			r := &http.Request{Body: makeReq(buildExp)}
 			PubSubHandler(&router.Context{
-				Context: c,
 				Writer:  h,
-				Request: r,
+				Request: r.WithContext(c),
 			})
 			So(h.Code, ShouldEqual, 200)
 			datastore.GetTestable(c).CatchupIndexes()
@@ -231,9 +230,8 @@ func TestPubSub(t *testing.T) {
 			h := httptest.NewRecorder()
 			r := &http.Request{Body: makeReq(buildExp)}
 			PubSubHandler(&router.Context{
-				Context: c,
 				Writer:  h,
-				Request: r,
+				Request: r.WithContext(c),
 			})
 			So(h.Code, ShouldEqual, 200)
 
@@ -277,9 +275,8 @@ func TestPubSub(t *testing.T) {
 				h := httptest.NewRecorder()
 				r := &http.Request{Body: makeReq(eBuild)}
 				PubSubHandler(&router.Context{
-					Context: c,
 					Writer:  h,
-					Request: r,
+					Request: r.WithContext(c),
 				})
 				So(h.Code, ShouldEqual, 200)
 

@@ -110,8 +110,7 @@ func TestServeContent(t *testing.T) {
 			So(err, ShouldBeNil)
 			rec := httptest.NewRecorder()
 			s.handleGET(&router.Context{
-				Context: ctx,
-				Request: req,
+				Request: req.WithContext(ctx),
 				Writer:  rec,
 			})
 			res = rec.Result()
