@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf76716_91fbae92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-25T23:53:30Z",
+      "side": 1,
+      "message": "I noticed there was an uncaught `TypeError` if you are on the main clusters page and try to unselect all metrics.\n\nThis change includes:\n* modifying the hooks code to successfully process an empty array; and\n* modifying the handler for user selection so that at least one metric has to be selected.",
+      "revId": "aae1cd0b858e5bbcfa630085a2eaf3afe4861eba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
