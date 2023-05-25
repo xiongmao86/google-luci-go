@@ -309,6 +309,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "180e647f_e49b323f",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-25T20:32:13Z",
+      "side": 1,
+      "message": "\u003e using the exiting `GitilesLocation` proto\n\nas I mentioned in my last reply, it\u0027s not extensible. It will make hard to support configs from other sources (e.g github, where the format is like https://github.com/TriggerMail/luci-go/tree/master/milo). The advantage of using pure string is that we can easily expand to other kinds of repos without changing Data models.",
+      "parentUuid": "21f797ad_8ea0af5f",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 32
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5efadc5c_b64ee9ac",
         "filename": "config_service/internal/model/model.go",
         "patchSetId": 2
@@ -486,6 +510,30 @@
       "side": 1,
       "message": "\u003e parent id is part of Datastore Key (https://screenshot.googleplex.com/4YsMgDvXkDqdA6u). it\u0027s immutable.\n\noh I think with my proposal, there is no need to make Revision the parent entity. You can just make configset the parent entity with the assumption that only the lastest revision will be present. Anyway, this is minor optimization, I don\u0027t insist on this one.",
       "parentUuid": "b5f9547b_455ccca3",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 9
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0015fbbb_afb72dc5",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-25T20:32:13Z",
+      "side": 1,
+      "message": "Maybe my first reply doesn\u0027t clear. The `Revision` parent key can make sure return the correct revision in this use case: \n\n1. req to get only config hashes and metadata for cfgs.\n2. one of cfgs changes\n3. user send `get_config_by_content_hash` req .\n\n(we have a bunch of customers using it this way)",
+      "parentUuid": "5a513086_e02d76c0",
       "range": {
         "startLine": 77,
         "startChar": 1,
