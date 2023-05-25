@@ -16,6 +16,29 @@
       "message": "PTAL, thanks",
       "revId": "d3609560a8fe0134abfd6606fa90cfcdc0d19440",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b29d3f0a_a7f0577a",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-25T16:21:58Z",
+      "side": 1,
+      "message": "nit: should we actually name this field \"path\"? The reason are\n\n1. it\u0027s not clear without reading the comment that what file.ID is but I think it\u0027s pretty clear what file.Path is\n2. For nested configs, a File may be under some sub-folders rather than the root folder. Therefore, the field value here should be \"a/b/c/xyz.cfg\", which is not just the filename part (i.e. xyz.cfg) but also include the basedir.",
+      "range": {
+        "startLine": 64,
+        "startChar": 1,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "d3609560a8fe0134abfd6606fa90cfcdc0d19440",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
