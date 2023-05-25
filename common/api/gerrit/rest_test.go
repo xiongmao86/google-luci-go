@@ -36,6 +36,13 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
+func TestURL(t *testing.T) {
+	Convey("buildURL works correctly", t, func() {
+		u, err := url.Parse("https://chromium.googlesource.com/angle/angle/+/refs/heads/main/infra/config/generated")
+		So(err, ShouldBeNil)
+		So(u, ShouldResemble, url.URL{Host: "a"})
+	})
+}
 func TestBuildURL(t *testing.T) {
 	t.Parallel()
 
