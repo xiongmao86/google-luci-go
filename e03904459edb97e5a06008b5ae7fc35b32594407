@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc18692c_7645fbf9",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-25T01:02:02Z",
+      "side": 1,
+      "message": "ok, delete it since we may choose a different way to force refresh all configsets even when the revision doesn\u0027t change.",
+      "parentUuid": "3bf7e1bd_ca86a26e",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 28
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d835fe09_c50c1122",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "781f31a5_ba049f87",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-25T01:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d835fe09_c50c1122",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 50,
+        "endChar": 10
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd5dddd1_eaa10d62",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-05-19T20:21:15Z",
       "side": 1,
       "message": "nit: I think normally (in the luci-go codebase) and from some doc I read before (but I couldn\u0027t find it any more), we start the comment with the name of field or variable name. So the comment here should be `LatestRevision contains the latest revision info for this configset`. The same comment applies to all fields in this CL.",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f884c84_6dd77a0a",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-25T01:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd5dddd1_eaa10d62",
       "range": {
         "startLine": 52,
         "startChar": 4,
@@ -165,6 +237,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b92523b1_64d71f74",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-25T01:02:02Z",
+      "side": 1,
+      "message": "For example: `location` is like this `https://chromium.googlesource.com/angle/angle/+/refs/heads/main/infra/config/generated\n`\nwhile revision url is like this `https://chromium.googlesource.com/angle/angle/+/f609d294f91c707f5e5c74b7fe48b2d1dc542b5a/infra/config/generated`\n\nThe relative path (`/infra/config/generated`) is the same, but the refs (e.g, main, master, actual revision number) are be different. So we need to store at `ConfigSet` level and `RevisionInfo` level. All these infos will be used in our RPCs\n\n\nPotentially, we can break up the string into a struct which consists of `host`, `project`, `ref`, `path` elements. But that is only gitlies format and not extensible, if one day we want to support another type of repo (e.g github, etc).",
+      "parentUuid": "4433bc63_5440eaf1",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 32
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca335b31_f2655936",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-25T01:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55e10a9d_38e27f1a",
+      "range": {
+        "startLine": 55,
+        "startChar": 32,
+        "endLine": 55,
+        "endChar": 33
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5efadc5c_b64ee9ac",
         "filename": "config_service/internal/model/model.go",
         "patchSetId": 2
@@ -176,6 +296,30 @@
       "writtenOn": "2023-05-19T20:21:15Z",
       "side": 1,
       "message": "Should this be exported?",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 8
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e95b0063_a743e7fc",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-25T01:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5efadc5c_b64ee9ac",
       "range": {
         "startLine": 57,
         "startChar": 1,
@@ -199,6 +343,30 @@
       "writtenOn": "2023-05-19T20:21:15Z",
       "side": 1,
       "message": "Do we need this entity at all since it doesn\u0027t contain any information. I think the File entity would still be able to specify Revision as the parent in the absence of Revision entity.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 1
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b6baedd_6061f2c7",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-25T01:02:02Z",
+      "side": 1,
+      "message": "right, this may not needed",
+      "parentUuid": "c9dbb0fd_44eaec0f",
       "range": {
         "startLine": 60,
         "startChar": 0,
@@ -258,6 +426,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5f9547b_455ccca3",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-25T01:02:02Z",
+      "side": 1,
+      "message": "parent id is part of Datastore Key (https://screenshot.googleplex.com/4YsMgDvXkDqdA6u). it\u0027s immutable.\n\nI think it\u0027s fine to write new enities. It won\u0027t increase the number of Datastore operations. The cost on storage is pretty low ($0.15/GiB/month) and it regularly clean stale entites.",
+      "parentUuid": "daced4dd_be969c70",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 9
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "946d2ce7_15705d58",
         "filename": "config_service/internal/model/model.go",
         "patchSetId": 2
@@ -269,6 +461,30 @@
       "writtenOn": "2023-05-19T20:21:15Z",
       "side": 1,
       "message": "attempt",
+      "range": {
+        "startLine": 104,
+        "startChar": 17,
+        "endLine": 104,
+        "endChar": 23
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f87b87df_d1bd5cdc",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-25T01:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "946d2ce7_15705d58",
       "range": {
         "startLine": 104,
         "startChar": 17,
@@ -302,6 +518,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44dcf634_d3afb20e",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-25T01:02:02Z",
+      "side": 1,
+      "message": "It would be only the error message. The `GetConfigSet` will return this. In the email notification part, it will also give user this info. Anyway, it\u0027s necessary to store it so that we know what exactly was wrong on last attempt.",
+      "parentUuid": "dbb260db_07e9c8de",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 92
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "379b6b64_4cb1feb3",
@@ -315,6 +555,30 @@
       "writtenOn": "2023-05-19T20:21:15Z",
       "side": 1,
       "message": "nit: I\u0027d change to CommitTime to be more specific.",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 5
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58eeec01_cf2e9b2f",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-25T01:02:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "379b6b64_4cb1feb3",
       "range": {
         "startLine": 121,
         "startChar": 1,
