@@ -333,6 +333,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4625950a_e95e4ee1",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-25T20:41:51Z",
+      "side": 1,
+      "message": "Presumably at that time, we will have a new proto message like GithubLocation which we can use it here? I mean we can also create a wrapper message like so there won\u0027t be any data model change at that time.\n```\nmessage Location {\n  one_of location {\n    GitlesLocation gob \u003d 1;\n    GithubLocation github \u003d 2; // in the future\n  }\n}\n```\n\nI think one thing I want to avoid in the LUCI Config code is that users define the location in a structured way and we store it as a string, if LUCI Config happen to need say just the ref portion, we will then need to parse the string which breaks the argument of extensible. If the only use is to return it in the rpc, I think I\u0027m okay with a pure string here.",
+      "parentUuid": "180e647f_e49b323f",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 32
+      },
+      "revId": "e03904459edb97e5a06008b5ae7fc35b32594407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5efadc5c_b64ee9ac",
         "filename": "config_service/internal/model/model.go",
         "patchSetId": 2
