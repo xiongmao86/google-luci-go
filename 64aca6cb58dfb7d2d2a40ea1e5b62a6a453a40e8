@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42576adc_def6d441",
+        "filename": "common/testing/prpctest/server.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2023-05-25T05:08:42Z",
+      "side": 1,
+      "message": "it is not good to put ctx in struct.\ngo/go-style/decisions#contexts\n\u003e Do not add a context member to a struct type.",
+      "revId": "64aca6cb58dfb7d2d2a40ea1e5b62a6a453a40e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
