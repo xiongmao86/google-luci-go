@@ -39,6 +39,30 @@
       },
       "revId": "de5ddf5529222d120e848e0f037b4648e9815933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ba6b03_3ddfe9b9",
+        "filename": "config/server/cfgmodule/handler.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-25T15:48:36Z",
+      "side": 1,
+      "message": "Yes, this is mainly for testing and debugging purpose. Maybe we can switch it to a dedicated group like \"application-config-service-access\"?",
+      "parentUuid": "1c3c33fe_244801af",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 2
+      },
+      "revId": "de5ddf5529222d120e848e0f037b4648e9815933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
