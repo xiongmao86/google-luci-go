@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8ed45c_6251c7c2",
+        "filename": "analysis/internal/bugs/interface.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-25T05:16:11Z",
+      "side": 1,
+      "message": "nit: a brief comment would be good.",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "revId": "260d9f09ed53e61d339b67dc24f1740e93a02f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d9062e0_da1ceb4d",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-25T05:16:11Z",
+      "side": 1,
+      "message": "nit: readability/naming: Bug or BugDetails may be a better name, Duplicate is repetitious as it is already clear from the context that this concerns a duplicate bug",
+      "range": {
+        "startLine": 614,
+        "startChar": 3,
+        "endLine": 614,
+        "endChar": 22
+      },
+      "revId": "260d9f09ed53e61d339b67dc24f1740e93a02f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
