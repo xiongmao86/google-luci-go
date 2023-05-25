@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4300c137_4e5a16e5",
+        "filename": "analysis/internal/changepoints/testutil.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-25T23:34:24Z",
+      "side": 1,
+      "message": "nit: This is now in non-test code which gets built into the shipped binary.\nMaybe cleaner to remove the dependency on goconvey from here and simply return the error (if any), then asset the error is nil in the calling test code using So(err, ShouldBeNil).",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "db91e78d5bf3bd41dcc5f5dbb83e2ee9bd0ba236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de258570_127c5871",
+        "filename": "analysis/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-25T23:34:24Z",
+      "side": 1,
+      "message": "clar: Why is there only one test variant branch inserted? Is this is the only one with source position data?",
+      "revId": "db91e78d5bf3bd41dcc5f5dbb83e2ee9bd0ba236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
