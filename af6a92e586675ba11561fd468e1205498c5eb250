@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae374083_dceb84aa",
+        "filename": "analysis/internal/bugs/buganizer/test_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-25T00:03:34Z",
+      "side": 1,
+      "message": "rather than hardcoding the name, it may be cleaner to refer to it by accessing the constant, i.e.: `metrics.Failures.ID`\nDitto other usages in this CL.",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "af6a92e586675ba11561fd468e1205498c5eb250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d771434_7859a1d7",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-25T00:03:34Z",
+      "side": 1,
+      "message": "nit: threshold",
+      "range": {
+        "startLine": 404,
+        "startChar": 52,
+        "endLine": 404,
+        "endChar": 62
+      },
+      "revId": "af6a92e586675ba11561fd468e1205498c5eb250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
