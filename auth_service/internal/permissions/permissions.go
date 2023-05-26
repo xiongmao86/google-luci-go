@@ -62,7 +62,7 @@ type Role struct {
 }
 
 // NewPermissionsDB constructs a new instance of PermissionsDB from a given permissions.cfg.
-func NewPermissionsDB(permissionscfg *configspb.PermissionsConfig, meta config.Meta) (*PermissionsDB, error) {
+func NewPermissionsDB(permissionscfg *configspb.PermissionsConfig, meta *config.Meta) (*PermissionsDB, error) {
 	permissionsDB := &PermissionsDB{
 		Permissions: make(map[string]*protocol.Permission),
 		Roles:       make(map[string]*Role),
