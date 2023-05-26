@@ -86,6 +86,24 @@
       "message": "Nit: Wondering how collecting the host names from Datastore first and using a list operation with filter (only those host names) in a single gcloud call would compare to this approach in terms of performance.",
       "revId": "7fe28770d7f6dfb942295d5a16d3d5f8b32eee63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c472ebe_5984acc0",
+        "filename": "gce/appengine/backend/instances.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-05-26T15:12:32Z",
+      "side": 1,
+      "message": "Interesting thought. This would also mean stress testing the compute API as the filter would be really long. Example chromium-swarm has ~2800 instances",
+      "parentUuid": "2375b793_95b74655",
+      "revId": "7fe28770d7f6dfb942295d5a16d3d5f8b32eee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
