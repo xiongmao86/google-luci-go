@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9e0969_f81ee26b",
+        "filename": "analysis/internal/changepoints/testutil.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-26T00:26:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4300c137_4e5a16e5",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 21
+      },
+      "revId": "db91e78d5bf3bd41dcc5f5dbb83e2ee9bd0ba236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de258570_127c5871",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-05-25T23:34:24Z",
       "side": 1,
       "message": "clar: Why is there only one test variant branch inserted? Is this is the only one with source position data?",
+      "revId": "db91e78d5bf3bd41dcc5f5dbb83e2ee9bd0ba236",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d043196_6ac30143",
+        "filename": "analysis/internal/services/resultingester/ingest_test_results_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-26T00:26:43Z",
+      "side": 1,
+      "message": "Yes, exactly",
+      "parentUuid": "de258570_127c5871",
       "revId": "db91e78d5bf3bd41dcc5f5dbb83e2ee9bd0ba236",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
