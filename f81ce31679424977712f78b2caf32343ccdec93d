@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa12b00e_0c22e099",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-26T18:45:48Z",
+      "side": 1,
+      "message": "Could you add the reason(s) for the refactor in CL description?\n\nI think the intention is to share some functions in common outside of rpc/ ? can we add another package, and only move the necessary ones there?",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "f81ce31679424977712f78b2caf32343ccdec93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "faf2577a_5037f96d",
@@ -14,6 +37,29 @@
       "writtenOn": "2023-05-26T17:23:11Z",
       "side": 1,
       "message": "PTAL.",
+      "revId": "f81ce31679424977712f78b2caf32343ccdec93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38dd2049_833aa6c9",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-26T18:45:48Z",
+      "side": 1,
+      "message": "Is this intentional? Should you delete it?",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 67
+      },
       "revId": "f81ce31679424977712f78b2caf32343ccdec93d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
