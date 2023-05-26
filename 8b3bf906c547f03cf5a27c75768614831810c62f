@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "148b3ee1_cec42b34",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_tab/exoneration_explanation_section/explanation_chip/explanation_chip.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-05-26T02:33:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56a21bd6_ca5b181a",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "8b3bf906c547f03cf5a27c75768614831810c62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "613fd6fe_58c44001",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-05-24T03:59:14Z",
       "side": 1,
       "message": "nit: organize imports",
+      "revId": "8b3bf906c547f03cf5a27c75768614831810c62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "640fc8a9_91a5d555",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_tab/exoneration_explanation_section/flaky_criteria_section/flaky_criteria_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-05-26T02:33:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "613fd6fe_58c44001",
       "revId": "8b3bf906c547f03cf5a27c75768614831810c62f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf72bc0a_361ee966",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_tab/exoneration_explanation_section/flaky_criteria_section/flaky_criteria_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-05-26T02:33:27Z",
+      "side": 1,
+      "message": "yes, I don\u0027t think the render function is going to be called more than once.",
+      "parentUuid": "ae1877fe_b394ede7",
+      "revId": "8b3bf906c547f03cf5a27c75768614831810c62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbb69cd7_6a9bf8e6",
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58f5cd6e_7b54bbe5",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_tab/exonerations_tab.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-05-26T02:33:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbb69cd7_6a9bf8e6",
+      "revId": "8b3bf906c547f03cf5a27c75768614831810c62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f341059_84314b1e",
@@ -105,6 +183,30 @@
       "writtenOn": "2023-05-23T07:47:58Z",
       "side": 1,
       "message": "Any chance we could get this updated to a button consistent with Anne\u0027s change? 😊",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 60
+      },
+      "revId": "8b3bf906c547f03cf5a27c75768614831810c62f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "335521f1_6e37dc39",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/exonerations_tab/exonerations_table_row/exonerations_table_row.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-05-26T02:33:27Z",
+      "side": 1,
+      "message": "I tried it out, but the style overwhelms the table, I prefer the existing why link.",
+      "parentUuid": "1f341059_84314b1e",
       "range": {
         "startLine": 101,
         "startChar": 8,
