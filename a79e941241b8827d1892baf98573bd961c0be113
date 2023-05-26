@@ -16,6 +16,24 @@
       "message": "nit: The comment on GetTestVariantBranchRequest.name should also be updated to mention the TEST_ID is URL encoded.\n\nSee comment on similar ResultDB proto: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/test_result.proto;l\u003d44?q\u003dTestResult%20message%20lang:proto",
       "revId": "a79e941241b8827d1892baf98573bd961c0be113",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f6c9991_00ad9db2",
+        "filename": "analysis/rpc/names.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-26T11:58:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17f5e2bf_b6346aad",
+      "revId": "a79e941241b8827d1892baf98573bd961c0be113",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
