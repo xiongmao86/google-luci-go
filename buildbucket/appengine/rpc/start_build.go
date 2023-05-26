@@ -29,6 +29,7 @@ import (
 	"go.chromium.org/luci/grpc/appstatus"
 
 	"go.chromium.org/luci/buildbucket"
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
@@ -246,7 +247,7 @@ func (*Builds) StartBuild(ctx context.Context, req *pb.StartBuildRequest) (*pb.S
 	var err error
 
 	// a token is required
-	rawToken, err := getBuildbucketToken(ctx, false)
+	rawToken, err := common.GetBuildbucketToken(ctx, false)
 	if err != nil {
 		return nil, err
 	}

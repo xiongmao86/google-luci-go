@@ -36,6 +36,7 @@ import (
 	"go.chromium.org/luci/server/bqlog"
 	"go.chromium.org/luci/server/tq"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	"go.chromium.org/luci/buildbucket/bbperms"
@@ -66,7 +67,7 @@ func TestBatch(t *testing.T) {
 			CloudProject: "project",
 			Dataset:      "dataset",
 		}
-		ctx = withBundler(ctx, b)
+		ctx = common.WithBundler(ctx, b)
 		b.RegisterSink(bqlog.Sink{
 			Prototype: &pb.PRPCRequestLog{},
 			Table:     "table",

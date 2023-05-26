@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package rpc
+package common
 
 import (
 	"context"
@@ -28,8 +28,6 @@ import (
 	"go.chromium.org/luci/gae/service/datastore"
 
 	"go.chromium.org/luci/server/bqlog"
-	"go.chromium.org/luci/server/secrets"
-	"go.chromium.org/luci/server/secrets/testsecrets"
 
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/model"
@@ -41,16 +39,6 @@ import (
 	. "go.chromium.org/luci/common/testing/assertions"
 )
 
-func installTestSecret(ctx context.Context) context.Context {
-	store := &testsecrets.Store{
-		Secrets: map[string]secrets.Secret{
-			"key": {Active: []byte("stuff")},
-		},
-	}
-	ctx = secrets.Use(ctx, store)
-	return secrets.GeneratePrimaryTinkAEADForTest(ctx)
-}
-
 func TestLogToBQ(t *testing.T) {
 	t.Parallel()
 
@@ -59,7 +47,7 @@ func TestLogToBQ(t *testing.T) {
 			CloudProject: "project",
 			Dataset:      "dataset",
 		}
-		ctx := withBundler(context.Background(), b)
+		ctx := WithBundler(context.Background(), b)
 		b.RegisterSink(bqlog.Sink{
 			Prototype: &pb.PRPCRequestLog{},
 			Table:     "table",
@@ -74,7 +62,7 @@ func TestLogToBQ(t *testing.T) {
 		})
 		defer b.Shutdown(ctx)
 
-		logToBQ(ctx, "id", "parent", "method")
+		LogToBQ(ctx, "id", "parent", "method")
 	})
 }
 
@@ -85,83 +73,83 @@ func TestValidateTags(t *testing.T) {
 		Convey("valid", func() {
 			// test gitiles format
 			gitiles := fmt.Sprintf("commit/gitiles/chromium.googlesource.com/chromium/src/+/%s", strings.Repeat("a", 40))
-			So(validateBuildSet(gitiles), ShouldBeNil)
+			So(ValidateBuildSet(gitiles), ShouldBeNil)
 			// test gerrit format
-			So(validateBuildSet("patch/gerrit/chromium-review.googlesource.com/123/456"), ShouldBeNil)
+			So(ValidateBuildSet("patch/gerrit/chromium-review.googlesource.com/123/456"), ShouldBeNil)
 			// test user format
-			So(validateBuildSet("myformat/x"), ShouldBeNil)
+			So(ValidateBuildSet("myformat/x"), ShouldBeNil)
 		})
 		Convey("invalid", func() {
 			gitiles := fmt.Sprintf("commit/gitiles/chromium.googlesource.com/a/chromium/src/+/%s", strings.Repeat("a", 40))
-			So(validateBuildSet(gitiles), ShouldErrLike, `gitiles project must not start with "a/"`)
+			So(ValidateBuildSet(gitiles), ShouldErrLike, `gitiles project must not start with "a/"`)
 			gitiles = fmt.Sprintf("commit/gitiles/chromium.googlesource.com/chromium/src.git/+/%s", strings.Repeat("a", 40))
-			So(validateBuildSet(gitiles), ShouldErrLike, `gitiles project must not end with ".git"`)
+			So(ValidateBuildSet(gitiles), ShouldErrLike, `gitiles project must not end with ".git"`)
 
-			So(validateBuildSet("patch/gerrit/chromium-review.googlesource.com/aa/bb"), ShouldErrLike, `does not match regex "^patch/gerrit/([^/]+)/(\d+)/(\d+)$"`)
-			So(validateBuildSet(strings.Repeat("a", 2000)), ShouldErrLike, "buildset tag is too long")
+			So(ValidateBuildSet("patch/gerrit/chromium-review.googlesource.com/aa/bb"), ShouldErrLike, `does not match regex "^patch/gerrit/([^/]+)/(\d+)/(\d+)$"`)
+			So(ValidateBuildSet(strings.Repeat("a", 2000)), ShouldErrLike, "buildset tag is too long")
 		})
 	})
 
 	Convey("validate tags", t, func() {
 		Convey("invalid", func() {
 			// in general
-			So(validateTags([]*pb.StringPair{{Key: "k:1", Value: "v"}}, TagNew), ShouldErrLike, "cannot have a colon")
+			So(ValidateTags([]*pb.StringPair{{Key: "k:1", Value: "v"}}, TagNew), ShouldErrLike, "cannot have a colon")
 
 			// build address
-			So(validateTags([]*pb.StringPair{{Key: "build_address", Value: "v"}}, TagNew), ShouldErrLike, `tag "build_address" is reserved`)
-			So(validateTags([]*pb.StringPair{{Key: "build_address", Value: "v"}}, TagAppend), ShouldErrLike, `cannot be added to an existing build`)
+			So(ValidateTags([]*pb.StringPair{{Key: "build_address", Value: "v"}}, TagNew), ShouldErrLike, `tag "build_address" is reserved`)
+			So(ValidateTags([]*pb.StringPair{{Key: "build_address", Value: "v"}}, TagAppend), ShouldErrLike, `cannot be added to an existing build`)
 
 			// buildset
-			So(validateTags([]*pb.StringPair{{Key: "buildset", Value: "patch/gerrit/foo"}}, TagNew), ShouldErrLike, `does not match regex "^patch/gerrit/([^/]+)/(\d+)/(\d+)$"`)
+			So(ValidateTags([]*pb.StringPair{{Key: "buildset", Value: "patch/gerrit/foo"}}, TagNew), ShouldErrLike, `does not match regex "^patch/gerrit/([^/]+)/(\d+)/(\d+)$"`)
 
 			gitiles1 := fmt.Sprintf("commit/gitiles/chromium.googlesource.com/chromium/src/+/%s", strings.Repeat("a", 40))
 			gitiles2 := fmt.Sprintf("commit/gitiles/chromium.googlesource.com/chromium/src/+/%s", strings.Repeat("b", 40))
-			So(validateTags([]*pb.StringPair{
+			So(ValidateTags([]*pb.StringPair{
 				{Key: "buildset", Value: gitiles1},
 				{Key: "buildset", Value: gitiles2},
 			}, TagNew),
 				ShouldBeNil)
-			So(validateTags([]*pb.StringPair{
+			So(ValidateTags([]*pb.StringPair{
 				{Key: "buildset", Value: gitiles1},
 				{Key: "buildset", Value: gitiles1},
 			}, TagNew),
 				ShouldBeNil)
 
 			// builder
-			So(validateTags([]*pb.StringPair{
+			So(ValidateTags([]*pb.StringPair{
 				{Key: "builder", Value: "1"},
 				{Key: "builder", Value: "2"},
 			}, TagNew),
 				ShouldErrLike,
 				`tag "builder:2" conflicts with tag "builder:1"`)
-			So(validateTags([]*pb.StringPair{
+			So(ValidateTags([]*pb.StringPair{
 				{Key: "builder", Value: "1"},
 				{Key: "builder", Value: "1"},
 			}, TagNew),
 				ShouldBeNil)
-			So(validateTags([]*pb.StringPair{{Key: "builder", Value: "v"}}, TagAppend), ShouldErrLike, "cannot be added to an existing build")
+			So(ValidateTags([]*pb.StringPair{{Key: "builder", Value: "v"}}, TagAppend), ShouldErrLike, "cannot be added to an existing build")
 		})
 	})
 
 	Convey("validate summary_markdown", t, func() {
 		Convey("valid", func() {
-			So(validateSummaryMarkdown("[this](http://example.org) is a link"), ShouldBeNil)
+			So(ValidateSummaryMarkdown("[this](http://example.org) is a link"), ShouldBeNil)
 		})
 
 		Convey("too big", func() {
-			So(validateSummaryMarkdown(strings.Repeat("☕", summaryMarkdownMaxLength)), ShouldErrLike, "too big to accept")
+			So(ValidateSummaryMarkdown(strings.Repeat("☕", SummaryMarkdownMaxLength)), ShouldErrLike, "too big to accept")
 		})
 	})
 
-	Convey("validateCommit", t, func() {
+	Convey("ValidateCommit", t, func() {
 		Convey("nil", func() {
-			err := validateCommit(nil)
+			err := ValidateCommit(nil)
 			So(err, ShouldErrLike, "host is required")
 		})
 
 		Convey("empty", func() {
 			cm := &pb.GitilesCommit{}
-			err := validateCommit(cm)
+			err := ValidateCommit(cm)
 			So(err, ShouldErrLike, "host is required")
 		})
 
@@ -169,7 +157,7 @@ func TestValidateTags(t *testing.T) {
 			cm := &pb.GitilesCommit{
 				Host: "host",
 			}
-			err := validateCommit(cm)
+			err := ValidateCommit(cm)
 			So(err, ShouldErrLike, "project is required")
 		})
 
@@ -180,7 +168,7 @@ func TestValidateTags(t *testing.T) {
 					Project: "project",
 					Id:      "id",
 				}
-				err := validateCommit(cm)
+				err := ValidateCommit(cm)
 				// sha1
 				So(err, ShouldErrLike, "id must match")
 			})
@@ -192,7 +180,7 @@ func TestValidateTags(t *testing.T) {
 					Id:       "id",
 					Position: 1,
 				}
-				err := validateCommit(cm)
+				err := ValidateCommit(cm)
 				So(err, ShouldErrLike, "position requires ref")
 			})
 		})
@@ -204,7 +192,7 @@ func TestValidateTags(t *testing.T) {
 					Project: "project",
 					Ref:     "ref",
 				}
-				err := validateCommit(cm)
+				err := ValidateCommit(cm)
 				So(err, ShouldErrLike, "ref must match")
 			})
 
@@ -215,7 +203,7 @@ func TestValidateTags(t *testing.T) {
 					Ref:     "refs/r1",
 					Id:      "id",
 				}
-				err := validateCommit(cm)
+				err := ValidateCommit(cm)
 				So(err, ShouldErrLike, "id must match")
 			})
 		})
@@ -225,7 +213,7 @@ func TestValidateTags(t *testing.T) {
 				Host:    "host",
 				Project: "project",
 			}
-			err := validateCommit(cm)
+			err := ValidateCommit(cm)
 			So(err, ShouldErrLike, "one of")
 		})
 
@@ -236,7 +224,7 @@ func TestValidateTags(t *testing.T) {
 					Project: "project",
 					Id:      "1234567890123456789012345678901234567890",
 				}
-				err := validateCommit(cm)
+				err := ValidateCommit(cm)
 				So(err, ShouldBeNil)
 			})
 
@@ -247,19 +235,19 @@ func TestValidateTags(t *testing.T) {
 					Ref:      "refs/ref",
 					Position: 1,
 				}
-				err := validateCommit(cm)
+				err := ValidateCommit(cm)
 				So(err, ShouldBeNil)
 			})
 		})
 	})
 
-	Convey("validateCommitWithRef", t, func() {
+	Convey("ValidateCommitWithRef", t, func() {
 		Convey("nil", func() {
-			So(validateCommitWithRef(nil), ShouldErrLike, "ref is required")
+			So(ValidateCommitWithRef(nil), ShouldErrLike, "ref is required")
 		})
 
 		Convey("empty", func() {
-			So(validateCommitWithRef(&pb.GitilesCommit{}), ShouldErrLike, "ref is required")
+			So(ValidateCommitWithRef(&pb.GitilesCommit{}), ShouldErrLike, "ref is required")
 		})
 
 		Convey("with id", func() {
@@ -268,7 +256,7 @@ func TestValidateTags(t *testing.T) {
 				Project: "project",
 				Id:      "id",
 			}
-			So(validateCommitWithRef(cm), ShouldErrLike, "ref is required")
+			So(ValidateCommitWithRef(cm), ShouldErrLike, "ref is required")
 		})
 
 		Convey("with ref", func() {
@@ -278,7 +266,7 @@ func TestValidateTags(t *testing.T) {
 				Ref:      "refs/",
 				Position: 1,
 			}
-			So(validateCommitWithRef(cm), ShouldBeNil)
+			So(ValidateCommitWithRef(cm), ShouldBeNil)
 		})
 	})
 }
@@ -289,7 +277,7 @@ func TestValidateBuildToken(t *testing.T) {
 	Convey("validateBuildToken", t, func() {
 		ctx := memory.Use(context.Background())
 		ctx, _ = testclock.UseTime(ctx, time.Unix(1444945245, 0))
-		ctx = installTestSecret(ctx)
+		ctx = InstallTestSecret(ctx)
 
 		tk1, _ := buildtoken.GenerateToken(ctx, 1, pb.TokenBody_BUILD)
 		tk2, _ := buildtoken.GenerateToken(ctx, 2, pb.TokenBody_BUILD)
@@ -310,18 +298,18 @@ func TestValidateBuildToken(t *testing.T) {
 
 		Convey("Works", func() {
 			ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, tk1))
-			_, err := validateToken(ctx, 1, pb.TokenBody_BUILD)
+			_, err := ValidateToken(ctx, 1, pb.TokenBody_BUILD)
 			So(err, ShouldBeNil)
 		})
 
 		Convey("Fails", func() {
 			Convey("if unmatched", func() {
 				ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, tk2))
-				_, err := validateToken(ctx, 1, pb.TokenBody_BUILD)
+				_, err := ValidateToken(ctx, 1, pb.TokenBody_BUILD)
 				So(err, ShouldNotBeNil)
 			})
 			Convey("if missing", func() {
-				_, err := validateToken(ctx, 1, pb.TokenBody_BUILD)
+				_, err := ValidateToken(ctx, 1, pb.TokenBody_BUILD)
 				So(err, ShouldNotBeNil)
 			})
 		})
@@ -334,7 +322,7 @@ func TestValidateBuildTaskToken(t *testing.T) {
 	Convey("validateBuildTaskToken", t, func() {
 		ctx := memory.Use(context.Background())
 		ctx, _ = testclock.UseTime(ctx, time.Unix(1444945245, 0))
-		ctx = installTestSecret(ctx)
+		ctx = InstallTestSecret(ctx)
 
 		tk1, err := buildtoken.GenerateToken(ctx, 1, pb.TokenBody_TASK)
 		So(err, ShouldBeNil)
@@ -357,22 +345,22 @@ func TestValidateBuildTaskToken(t *testing.T) {
 
 		Convey("Works", func() {
 			ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, tk1))
-			_, err := validateToken(ctx, 1, pb.TokenBody_TASK)
+			_, err := ValidateToken(ctx, 1, pb.TokenBody_TASK)
 			So(err, ShouldBeNil)
 		})
 
 		Convey("Fails", func() {
 			Convey("if unmatched", func() {
 				ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, tk2))
-				_, err := validateToken(ctx, 1, pb.TokenBody_TASK)
+				_, err := ValidateToken(ctx, 1, pb.TokenBody_TASK)
 				So(err, ShouldNotBeNil)
 			})
 			Convey("if missing", func() {
-				_, err := validateToken(ctx, 1, pb.TokenBody_TASK)
+				_, err := ValidateToken(ctx, 1, pb.TokenBody_TASK)
 				So(err, ShouldNotBeNil)
 			})
 			Convey("if wrong purpose", func() {
-				_, err := validateToken(ctx, 1, pb.TokenBody_BUILD)
+				_, err := ValidateToken(ctx, 1, pb.TokenBody_BUILD)
 				So(err, ShouldNotBeNil)
 			})
 		})

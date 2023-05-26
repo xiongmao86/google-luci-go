@@ -42,6 +42,7 @@ import (
 	"google.golang.org/protobuf/types/known/timestamppb"
 
 	bb "go.chromium.org/luci/buildbucket"
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildid"
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
@@ -205,11 +206,11 @@ func validateAgentPurposes(purposes map[string]pb.BuildInfra_Buildbucket_Agent_P
 func validateAgent(agent *pb.BuildInfra_Buildbucket_Agent) error {
 	var err error
 	switch {
-	case teeErr(validateAgentInput(agent.GetInput()), &err) != nil:
+	case common.TeeErr(validateAgentInput(agent.GetInput()), &err) != nil:
 		return errors.Annotate(err, "input").Err()
-	case teeErr(validateAgentSource(agent.GetSource()), &err) != nil:
+	case common.TeeErr(validateAgentSource(agent.GetSource()), &err) != nil:
 		return errors.Annotate(err, "source").Err()
-	case teeErr(validateAgentPurposes(agent.GetPurposes(), agent.GetInput()), &err) != nil:
+	case common.TeeErr(validateAgentPurposes(agent.GetPurposes(), agent.GetInput()), &err) != nil:
 		return errors.Annotate(err, "purposes").Err()
 	default:
 		return nil
@@ -220,15 +221,15 @@ func validateInfraBuildbucket(ctx context.Context, ib *pb.BuildInfra_Buildbucket
 	var err error
 	bbHost := fmt.Sprintf("%s.appspot.com", info.AppID(ctx))
 	switch {
-	case teeErr(validateHostName(ib.GetHostname()), &err) != nil:
+	case common.TeeErr(validateHostName(ib.GetHostname()), &err) != nil:
 		return errors.Annotate(err, "hostname").Err()
 	case ib.GetHostname() != "" && ib.Hostname != bbHost:
 		return errors.Reason("incorrect hostname, want: %s, got: %s", bbHost, ib.Hostname).Err()
-	case teeErr(validateAgent(ib.GetAgent()), &err) != nil:
+	case common.TeeErr(validateAgent(ib.GetAgent()), &err) != nil:
 		return errors.Annotate(err, "agent").Err()
-	case teeErr(validateRequestedDimensions(ib.RequestedDimensions), &err) != nil:
+	case common.TeeErr(validateRequestedDimensions(ib.RequestedDimensions), &err) != nil:
 		return errors.Annotate(err, "requested_dimensions").Err()
-	case teeErr(validateProperties(ib.RequestedProperties), &err) != nil:
+	case common.TeeErr(validateProperties(ib.RequestedProperties), &err) != nil:
 		return errors.Annotate(err, "requested_properties").Err()
 	}
 	for _, host := range ib.GetKnownPublicGerritHosts() {
@@ -267,7 +268,7 @@ func validateCaches(caches []*pb.BuildInfra_Swarming_CacheEntry) error {
 func validateDimension(dim *pb.RequestedDimension) error {
 	var err error
 	switch {
-	case teeErr(validateExpirationDuration(dim.GetExpiration()), &err) != nil:
+	case common.TeeErr(validateExpirationDuration(dim.GetExpiration()), &err) != nil:
 		return errors.Annotate(err, "expiration").Err()
 	case dim.GetKey() == "":
 		return errors.Reason("key must be specified").Err()
@@ -306,13 +307,13 @@ func validateInfraSwarming(is *pb.BuildInfra_Swarming) error {
 		return nil
 	}
 	switch {
-	case teeErr(validateHostName(is.GetHostname()), &err) != nil:
+	case common.TeeErr(validateHostName(is.GetHostname()), &err) != nil:
 		return errors.Annotate(err, "hostname").Err()
 	case is.GetPriority() < 0 || is.GetPriority() > 255:
 		return errors.Reason("priority must be in [0, 255]").Err()
-	case teeErr(validateDimensions(is.GetTaskDimensions()), &err) != nil:
+	case common.TeeErr(validateDimensions(is.GetTaskDimensions()), &err) != nil:
 		return errors.Annotate(err, "task_dimensions").Err()
-	case teeErr(validateCaches(is.GetCaches()), &err) != nil:
+	case common.TeeErr(validateCaches(is.GetCaches()), &err) != nil:
 		return errors.Annotate(err, "caches").Err()
 	default:
 		return nil
@@ -322,7 +323,7 @@ func validateInfraSwarming(is *pb.BuildInfra_Swarming) error {
 func validateInfraLogDog(il *pb.BuildInfra_LogDog) error {
 	var err error
 	switch {
-	case teeErr(validateHostName(il.GetHostname()), &err) != nil:
+	case common.TeeErr(validateHostName(il.GetHostname()), &err) != nil:
 		return errors.Annotate(err, "hostname").Err()
 	default:
 		return nil
@@ -334,7 +335,7 @@ func validateInfraResultDB(irdb *pb.BuildInfra_ResultDB) error {
 	switch {
 	case irdb == nil:
 		return nil
-	case teeErr(validateHostName(irdb.GetHostname()), &err) != nil:
+	case common.TeeErr(validateHostName(irdb.GetHostname()), &err) != nil:
 		return errors.Annotate(err, "hostname").Err()
 	default:
 		return nil
@@ -348,15 +349,15 @@ func validateInfra(ctx context.Context, infra *pb.BuildInfra) error {
 		return errors.Reason("backend or swarming is needed in build infra").Err()
 	case infra.GetBackend() != nil && infra.GetSwarming() != nil:
 		return errors.Reason("can only have one of backend or swarming in build infra. both were provided").Err()
-	case teeErr(validateInfraBackend(ctx, infra.GetBackend()), &err) != nil:
+	case common.TeeErr(validateInfraBackend(ctx, infra.GetBackend()), &err) != nil:
 		return errors.Annotate(err, "backend").Err()
-	case teeErr(validateInfraSwarming(infra.GetSwarming()), &err) != nil:
+	case common.TeeErr(validateInfraSwarming(infra.GetSwarming()), &err) != nil:
 		return errors.Annotate(err, "swarming").Err()
-	case teeErr(validateInfraBuildbucket(ctx, infra.GetBuildbucket()), &err) != nil:
+	case common.TeeErr(validateInfraBuildbucket(ctx, infra.GetBuildbucket()), &err) != nil:
 		return errors.Annotate(err, "buildbucket").Err()
-	case teeErr(validateInfraLogDog(infra.GetLogdog()), &err) != nil:
+	case common.TeeErr(validateInfraLogDog(infra.GetLogdog()), &err) != nil:
 		return errors.Annotate(err, "logdog").Err()
-	case teeErr(validateInfraResultDB(infra.GetResultdb()), &err) != nil:
+	case common.TeeErr(validateInfraResultDB(infra.GetResultdb()), &err) != nil:
 		return errors.Annotate(err, "resultdb").Err()
 	default:
 		return nil
@@ -366,11 +367,11 @@ func validateInfra(ctx context.Context, infra *pb.BuildInfra) error {
 func validateInput(wellKnownExperiments stringset.Set, in *pb.Build_Input) error {
 	var err error
 	switch {
-	case teeErr(validateGerritChanges(in.GerritChanges), &err) != nil:
+	case common.TeeErr(validateGerritChanges(in.GerritChanges), &err) != nil:
 		return errors.Annotate(err, "gerrit_changes").Err()
-	case in.GetGitilesCommit() != nil && teeErr(validateCommitWithRef(in.GitilesCommit), &err) != nil:
+	case in.GetGitilesCommit() != nil && common.TeeErr(common.ValidateCommitWithRef(in.GitilesCommit), &err) != nil:
 		return errors.Annotate(err, "gitiles_commit").Err()
-	case in.Properties != nil && teeErr(validateProperties(in.Properties), &err) != nil:
+	case in.Properties != nil && common.TeeErr(validateProperties(in.Properties), &err) != nil:
 		return errors.Annotate(err, "properties").Err()
 	}
 	for _, expName := range in.Experiments {
@@ -386,9 +387,9 @@ func validateExe(exe *pb.Executable, agent *pb.BuildInfra_Buildbucket_Agent) err
 	switch {
 	case exe.GetCipdPackage() == "":
 		return nil
-	case teeErr(validateCipdPackage(exe.CipdPackage, false), &err) != nil:
+	case common.TeeErr(validateCipdPackage(exe.CipdPackage, false), &err) != nil:
 		return errors.Annotate(err, "cipd_package").Err()
-	case exe.GetCipdVersion() != "" && teeErr(cipdCommon.ValidateInstanceVersion(exe.CipdVersion), &err) != nil:
+	case exe.GetCipdVersion() != "" && common.TeeErr(cipdCommon.ValidateInstanceVersion(exe.CipdVersion), &err) != nil:
 		return errors.Annotate(err, "cipd_version").Err()
 	}
 
@@ -431,17 +432,17 @@ func validateExe(exe *pb.Executable, agent *pb.BuildInfra_Buildbucket_Agent) err
 func validateBuild(ctx context.Context, wellKnownExperiments stringset.Set, b *pb.Build) error {
 	var err error
 	switch {
-	case teeErr(protoutil.ValidateRequiredBuilderID(b.Builder), &err) != nil:
+	case common.TeeErr(protoutil.ValidateRequiredBuilderID(b.Builder), &err) != nil:
 		return errors.Annotate(err, "builder").Err()
-	case teeErr(validateExe(b.Exe, b.GetInfra().GetBuildbucket().GetAgent()), &err) != nil:
+	case common.TeeErr(validateExe(b.Exe, b.GetInfra().GetBuildbucket().GetAgent()), &err) != nil:
 		return errors.Annotate(err, "exe").Err()
-	case teeErr(validateInput(wellKnownExperiments, b.Input), &err) != nil:
+	case common.TeeErr(validateInput(wellKnownExperiments, b.Input), &err) != nil:
 		return errors.Annotate(err, "input").Err()
-	case teeErr(validateInfra(ctx, b.Infra), &err) != nil:
+	case common.TeeErr(validateInfra(ctx, b.Infra), &err) != nil:
 		return errors.Annotate(err, "infra").Err()
-	case teeErr(validateBucketConstraints(ctx, b), &err) != nil:
+	case common.TeeErr(validateBucketConstraints(ctx, b), &err) != nil:
 		return err
-	case teeErr(validateTags(b.Tags, TagNew), &err) != nil:
+	case common.TeeErr(common.ValidateTags(b.Tags, common.TagNew), &err) != nil:
 		return errors.Annotate(err, "tags").Err()
 	default:
 		return nil

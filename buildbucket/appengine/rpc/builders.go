@@ -15,6 +15,7 @@
 package rpc
 
 import (
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	pb "go.chromium.org/luci/buildbucket/proto"
 )
 
@@ -27,8 +28,8 @@ var _ pb.BuildersServer = &Builders{}
 // NewBuilders returns a new pb.BuildersServer.
 func NewBuilders() pb.BuildersServer {
 	return &pb.DecoratedBuilders{
-		Prelude:  commonPrelude,
+		Prelude:  common.CommonPrelude,
 		Service:  &Builders{},
-		Postlude: commonPostlude,
+		Postlude: common.CommonPostlude,
 	}
 }

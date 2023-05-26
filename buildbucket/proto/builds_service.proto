@@ -147,7 +147,7 @@ service Builds {
   // Buildbucket will validate this against the build ID supplied in
   // the UpdateBuildTaskRequest and verify task ID in the request matches the
   // task ID associated with the build.
-  rpc UpdateBuildTask(UpdateBuildTaskRequest) returns (Task) {};
+  // rpc UpdateBuildTask(UpdateBuildTaskRequest) returns (Task) {};
 }
 
 // A request message for GetBuild RPC.

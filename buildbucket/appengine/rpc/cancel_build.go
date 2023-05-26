@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/appstatus"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	"go.chromium.org/luci/buildbucket/appengine/tasks"
@@ -38,7 +39,7 @@ func validateCancel(req *pb.CancelBuildRequest) error {
 		return errors.Reason("id is required").Err()
 	case req.SummaryMarkdown == "":
 		return errors.Reason("summary_markdown is required").Err()
-	case teeErr(validateSummaryMarkdown(req.SummaryMarkdown), &err) != nil:
+	case common.TeeErr(common.ValidateSummaryMarkdown(req.SummaryMarkdown), &err) != nil:
 		return errors.Annotate(err, "summary_markdown").Err()
 	}
 	return nil
@@ -54,7 +55,7 @@ func (*Builds) CancelBuild(ctx context.Context, req *pb.CancelBuildRequest) (*pb
 		return nil, appstatus.Errorf(codes.InvalidArgument, "invalid mask")
 	}
 
-	bld, err := getBuild(ctx, req.Id)
+	bld, err := common.GetBuild(ctx, req.Id)
 	if err != nil {
 		return nil, err
 	}

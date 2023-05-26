@@ -146,10 +146,10 @@ func SyncBuild(ctx context.Context, buildID int64, generation int64) error {
 
 // SubNotify handles swarming-go PubSub push messages produced by Swarming.
 // For a retryable error, it will be tagged with transient.Tag.
-func SubNotify(ctx context.Context, body io.Reader) error {
+func SubNotify(ctx context.Context, body io.Reader) (proto.Message, error) {
 	nt, err := unpackMsg(ctx, body)
 	if err != nil {
-		return err
+		return nil, err
 	}
 	// TODO(crbug/1328646): delete the log once the new Go flow becomes stable.
 	logging.Infof(ctx, "Received message - messageID:%s, taskID:%s, userdata:%+v", nt.messageID, nt.taskID, nt.userdata)
@@ -157,16 +157,16 @@ func SubNotify(ctx context.Context, body io.Reader) error {
 	// Try not to process same message more than once.
 	cache := caching.GlobalCache(ctx, "swarming-pubsub-msg-id")
 	if cache == nil {
-		return errors.Reason("global cache is not found").Tag(transient.Tag).Err()
+		return nil, errors.Reason("global cache is not found").Tag(transient.Tag).Err()
 	}
 	msgCached, err := cache.Get(ctx, nt.messageID)
 	switch {
 	case err == caching.ErrCacheMiss: // no-op, continue
 	case err != nil:
-		return errors.Annotate(err, "failed to read %s from the global cache", nt.messageID).Tag(transient.Tag).Err()
+		return nil, errors.Annotate(err, "failed to read %s from the global cache", nt.messageID).Tag(transient.Tag).Err()
 	case msgCached != nil:
 		logging.Infof(ctx, "seen this message %s before, ignoring", nt.messageID)
-		return nil
+		return nil, nil
 	}
 
 	taskURL := func(hostname, taskID string) string {
@@ -179,40 +179,40 @@ func SubNotify(ctx context.Context, body io.Reader) error {
 	switch err := datastore.Get(ctx, bld, infra); {
 	case errors.Contains(err, datastore.ErrNoSuchEntity):
 		if clock.Now(ctx).Sub(time.Unix(0, nt.CreatedTS*int64(time.Microsecond)).UTC()) < time.Minute {
-			return errors.Annotate(err, "Build %d or BuildInfra for task %s not found yet", nt.BuildID, taskURL(nt.SwarmingHostname, nt.taskID)).Tag(transient.Tag).Err()
+			return nil, errors.Annotate(err, "Build %d or BuildInfra for task %s not found yet", nt.BuildID, taskURL(nt.SwarmingHostname, nt.taskID)).Tag(transient.Tag).Err()
 		}
-		return errors.Annotate(err, "Build %d or BuildInfra for task %s not found", nt.BuildID, taskURL(nt.SwarmingHostname, nt.taskID)).Err()
+		return nil, errors.Annotate(err, "Build %d or BuildInfra for task %s not found", nt.BuildID, taskURL(nt.SwarmingHostname, nt.taskID)).Err()
 	case err != nil:
-		return errors.Annotate(err, "failed to fetch build %d or buildInfra", nt.BuildID).Tag(transient.Tag).Err()
+		return nil, errors.Annotate(err, "failed to fetch build %d or buildInfra", nt.BuildID).Tag(transient.Tag).Err()
 	}
 	if protoutil.IsEnded(bld.Status) {
 		logging.Infof(ctx, "build(%d) is completed and immutable.", nt.BuildID)
-		return nil
+		return nil, nil
 	}
 
 	// ensure the loaded build is associated with the task.
 	bld.Proto.Infra = infra.Proto
 	sw := bld.Proto.GetInfra().GetSwarming()
 	if nt.SwarmingHostname != sw.GetHostname() {
-		return errors.Reason("swarming_hostname %s of build %d does not match %s", sw.Hostname, nt.BuildID, nt.SwarmingHostname).Err()
+		return nil, errors.Reason("swarming_hostname %s of build %d does not match %s", sw.Hostname, nt.BuildID, nt.SwarmingHostname).Err()
 	}
 	if strings.TrimSpace(sw.GetTaskId()) == "" {
-		return errors.Reason("build %d is not associated with a task", nt.BuildID).Tag(transient.Tag).Err()
+		return nil, errors.Reason("build %d is not associated with a task", nt.BuildID).Tag(transient.Tag).Err()
 	}
 	if nt.taskID != sw.GetTaskId() {
-		return errors.Reason("swarming_task_id %s of build %d does not match %s", sw.TaskId, nt.BuildID, nt.taskID).Err()
+		return nil, errors.Reason("swarming_task_id %s of build %d does not match %s", sw.TaskId, nt.BuildID, nt.taskID).Err()
 	}
 
 	// update build.
 	swarm, err := clients.NewSwarmingClient(ctx, sw.Hostname, bld.Project)
 	if err != nil {
-		return errors.Annotate(err, "failed to create a swarming client for build %d (%s), in %s", nt.BuildID, bld.Project, sw.Hostname).Err()
+		return nil, errors.Annotate(err, "failed to create a swarming client for build %d (%s), in %s", nt.BuildID, bld.Project, sw.Hostname).Err()
 	}
 	if err := syncBuildWithTaskResult(ctx, nt.BuildID, sw.TaskId, swarm); err != nil {
-		return err
+		return nil, err
 	}
 
-	return cache.Set(ctx, nt.messageID, []byte{1}, 10*time.Minute)
+	return nil, cache.Set(ctx, nt.messageID, []byte{1}, 10*time.Minute)
 }
 
 func HandleCancelSwarmingTask(ctx context.Context, hostname string, taskID string, realm string) error {

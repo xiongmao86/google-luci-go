@@ -38,6 +38,7 @@ import (
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/server/auth"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	"go.chromium.org/luci/buildbucket/appengine/tasks"
@@ -108,11 +109,11 @@ func validateUpdate(ctx context.Context, req *pb.UpdateBuildRequest, bs *model.B
 			if err != nil {
 				return errors.Reason("failed to marshal build.output.properties to byte: %s", err).Err()
 			}
-			if len(propBytes) > buildOutputPropertiesMaxBytes {
-				return errors.Reason("build.output.properties: too large to accept. It has %d bytes while the maximum allowed is %d bytes.", len(propBytes), buildOutputPropertiesMaxBytes).Err()
+			if len(propBytes) > common.BuildOutputPropertiesMaxBytes {
+				return errors.Reason("build.output.properties: too large to accept. It has %d bytes while the maximum allowed is %d bytes.", len(propBytes), common.BuildOutputPropertiesMaxBytes).Err()
 			}
 		case "build.output.gitiles_commit":
-			if err := validateCommitWithRef(req.Build.Output.GetGitilesCommit()); err != nil {
+			if err := common.ValidateCommitWithRef(req.Build.Output.GetGitilesCommit()); err != nil {
 				return errors.Annotate(err, "build.output.gitiles_commit").Err()
 			}
 		case "build.status":
@@ -124,11 +125,11 @@ func validateUpdate(ctx context.Context, req *pb.UpdateBuildRequest, bs *model.B
 		case "build.steps":
 			hasStepsMask = true
 		case "build.summary_markdown":
-			if err := validateSummaryMarkdown(req.Build.SummaryMarkdown); err != nil {
+			if err := common.ValidateSummaryMarkdown(req.Build.SummaryMarkdown); err != nil {
 				return errors.Annotate(err, "build.summary_markdown").Err()
 			}
 		case "build.tags":
-			if err := validateTags(req.Build.Tags, TagAppend); err != nil {
+			if err := common.ValidateTags(req.Build.Tags, common.TagAppend); err != nil {
 				return errors.Annotate(err, "build.tags").Err()
 			}
 		case "build.infra.buildbucket.agent.output":
@@ -144,7 +145,7 @@ func validateUpdate(ctx context.Context, req *pb.UpdateBuildRequest, bs *model.B
 				return errors.Reason("build.cancel_time cannot be in the future").Err()
 			}
 		case "build.cancellation_markdown":
-			if err := validateSummaryMarkdown(req.Build.CancellationMarkdown); err != nil {
+			if err := common.ValidateSummaryMarkdown(req.Build.CancellationMarkdown); err != nil {
 				return errors.Annotate(err, "build.cancellation_markdown").Err()
 			}
 		default:
@@ -391,7 +392,7 @@ func updateEntities(ctx context.Context, req *pb.UpdateBuildRequest, parentID in
 	txErr := datastore.RunInTransaction(ctx, func(ctx context.Context) error {
 		shouldCancelChildren = false
 		var err error
-		b, err = getBuild(ctx, req.Build.Id)
+		b, err = common.GetBuild(ctx, req.Build.Id)
 		if err != nil {
 			if _, isAppStatusErr := appstatus.Get(err); isAppStatusErr {
 				return err
@@ -590,7 +591,7 @@ func updateEntities(ctx context.Context, req *pb.UpdateBuildRequest, parentID in
 
 // UpdateBuild handles a request to update a build. Implements pb.UpdateBuild.
 func (*Builds) UpdateBuild(ctx context.Context, req *pb.UpdateBuildRequest) (*pb.Build, error) {
-	_, err := validateToken(ctx, req.Build.Id, pb.TokenBody_BUILD)
+	_, err := common.ValidateToken(ctx, req.Build.Id, pb.TokenBody_BUILD)
 	if err != nil {
 		return nil, err
 	}
@@ -611,7 +612,7 @@ func (*Builds) UpdateBuild(ctx context.Context, req *pb.UpdateBuildRequest) (*pb
 		return nil, appstatus.BadRequest(errors.Annotate(err, "invalid mask").Err())
 	}
 
-	build, err := getBuild(ctx, req.Build.Id)
+	build, err := common.GetBuild(ctx, req.Build.Id)
 	if err != nil {
 		return nil, err
 	}

@@ -993,7 +993,7 @@ func TestSubNotify(t *testing.T) {
 				CreatedTS:        1448841600000,
 				SwarmingHostname: "swarm",
 			}, "", "msg1")
-			err := SubNotify(ctx, body)
+			_, err := SubNotify(ctx, body)
 			So(err, ShouldErrLike, "task_id not found in message data")
 			So(transient.Tag.In(err), ShouldBeFalse)
 
@@ -1001,14 +1001,14 @@ func TestSubNotify(t *testing.T) {
 				CreatedTS:        1448841600000,
 				SwarmingHostname: "swarm",
 			}, "task123", "msg1")
-			err = SubNotify(ctx, body)
+			_, err = SubNotify(ctx, body)
 			So(err, ShouldErrLike, "invalid build_id 0")
 
 			body = makeSwarmingPubsubMsg(&userdata{
 				BuildID:          999,
 				SwarmingHostname: "swarm",
 			}, "task123", "msg1")
-			err = SubNotify(ctx, body)
+			_, err = SubNotify(ctx, body)
 			So(err, ShouldErrLike, "invalid created_ts 0")
 
 			body = makeSwarmingPubsubMsg(&userdata{
@@ -1016,7 +1016,7 @@ func TestSubNotify(t *testing.T) {
 				CreatedTS:        1448841600000,
 				SwarmingHostname: " ",
 			}, "task123", "msg1")
-			err = SubNotify(ctx, body)
+			_, err = SubNotify(ctx, body)
 			So(err, ShouldErrLike, "swarming hostname not found in userdata")
 
 			body = makeSwarmingPubsubMsg(&userdata{
@@ -1024,7 +1024,7 @@ func TestSubNotify(t *testing.T) {
 				CreatedTS:        1448841600000,
 				SwarmingHostname: "https://swarm.com",
 			}, "task123", "msg1")
-			err = SubNotify(ctx, body)
+			_, err = SubNotify(ctx, body)
 			So(err, ShouldErrLike, "swarming hostname https://swarm.com must not contain '://'")
 		})
 
@@ -1035,7 +1035,7 @@ func TestSubNotify(t *testing.T) {
 				CreatedTS:        old,
 				SwarmingHostname: "swarm",
 			}, "task123", "msg1")
-			err := SubNotify(ctx, body)
+			_, err := SubNotify(ctx, body)
 			So(err, ShouldErrLike, "Build 999 or BuildInfra for task https://swarm/task?id=task123 not found")
 			So(transient.Tag.In(err), ShouldBeFalse)
 
@@ -1045,7 +1045,7 @@ func TestSubNotify(t *testing.T) {
 				CreatedTS:        recent,
 				SwarmingHostname: "swarm",
 			}, "task123", "msg1")
-			err = SubNotify(ctx, body)
+			_, err = SubNotify(ctx, body)
 			So(err, ShouldErrLike, "Build 999 or BuildInfra for task https://swarm/task?id=task123 not found yet")
 			So(transient.Tag.In(err), ShouldBeTrue)
 		})
@@ -1057,7 +1057,7 @@ func TestSubNotify(t *testing.T) {
 				CreatedTS:        1517260502000000,
 				SwarmingHostname: "swarm2",
 			}, "task123", "msg1")
-			err := SubNotify(ctx, body)
+			_, err := SubNotify(ctx, body)
 			So(err, ShouldErrLike, "swarming_hostname swarm of build 123 does not match swarm2")
 			So(transient.Tag.In(err), ShouldBeFalse)
 		})
@@ -1068,7 +1068,7 @@ func TestSubNotify(t *testing.T) {
 				CreatedTS:        1517260502000000,
 				SwarmingHostname: "swarm",
 			}, "task345", "msg1")
-			err := SubNotify(ctx, body)
+			_, err := SubNotify(ctx, body)
 			So(err, ShouldErrLike, "swarming_task_id task123 of build 123 does not match task345")
 			So(transient.Tag.In(err), ShouldBeFalse)
 		})
@@ -1080,7 +1080,7 @@ func TestSubNotify(t *testing.T) {
 				SwarmingHostname: "swarm",
 			}, "task123", "msg1")
 			mockSwarm.EXPECT().GetTaskResult(ctx, "task123").Return(nil, &googleapi.Error{Code: 500, Message: "swarming internal error"})
-			err := SubNotify(ctx, body)
+			_, err := SubNotify(ctx, body)
 			So(err, ShouldErrLike, "googleapi: Error 500: swarming internal error")
 			So(transient.Tag.In(err), ShouldBeTrue)
 
@@ -1098,7 +1098,7 @@ func TestSubNotify(t *testing.T) {
 				CreatedTS:        1517260502000000,
 				SwarmingHostname: "swarm",
 			}, "task123", "msg1")
-			err := SubNotify(ctx, body)
+			_, err := SubNotify(ctx, body)
 			So(err, ShouldBeNil)
 			mockSwarm.EXPECT().CreateTask(gomock.Any(), gomock.Any()).Times(0)
 
@@ -1122,7 +1122,7 @@ func TestSubNotify(t *testing.T) {
 					},
 				},
 			}, nil)
-			err := SubNotify(ctx, body)
+			_, err := SubNotify(ctx, body)
 			So(err, ShouldBeNil)
 			syncedBuild := &model.Build{ID: 123}
 			So(datastore.Get(ctx, syncedBuild), ShouldBeNil)
@@ -1170,7 +1170,7 @@ func TestSubNotify(t *testing.T) {
 					},
 				},
 			}, nil)
-			err := SubNotify(ctx, body)
+			_, err := SubNotify(ctx, body)
 			So(err, ShouldBeNil)
 			syncedBuild := &model.Build{ID: 123}
 			So(datastore.Get(ctx, syncedBuild), ShouldBeNil)
@@ -1207,7 +1207,7 @@ func TestSubNotify(t *testing.T) {
 					},
 				},
 			}, nil)
-			err := SubNotify(ctx, body)
+			_, err := SubNotify(ctx, body)
 			So(err, ShouldBeNil)
 			syncedBuild := &model.Build{ID: 123}
 			So(datastore.Get(ctx, syncedBuild), ShouldBeNil)
@@ -1235,7 +1235,7 @@ func TestSubNotify(t *testing.T) {
 				SwarmingHostname: "swarm",
 			}, "task123", "msg123")
 			mockSwarm.EXPECT().GetTaskResult(ctx, gomock.Any()).Times(0)
-			err = SubNotify(ctx, body)
+			_, err = SubNotify(ctx, body)
 			So(err, ShouldBeNil)
 		})
 	})
