@@ -1,0 +1,125 @@
+// Copyright 2023 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import {
+  useContext,
+  useEffect,
+} from 'react';
+import { Link as RouterLink } from 'react-router-dom';
+
+import CircularProgress from '@mui/material/CircularProgress';
+import Grid from '@mui/material/Grid';
+import Link from '@mui/material/Link';
+import Typography from '@mui/material/Typography';
+
+import { ClusterContext } from '@/components/cluster/cluster_context';
+import LoadErrorAlert from '@/components/load_error_alert/load_error_alert';
+import useQueryClusterHistory from '@/hooks/use_query_cluster_history';
+import { getMetricColor } from '@/tools/metric_colors';
+
+import { OverviewTabContextData } from '../overview_tab_context';
+import {
+  HISTORY_TIME_RANGE_OPTIONS,
+  HistoryChartsForm,
+} from './history_charts_form/history_charts_form';
+import {
+  useAnnotatedParam,
+  useHistoryTimeRangeParam,
+  useSelectedMetricsParam,
+} from './hooks';
+import { SingleMetricChart } from './single_metric_chart';
+
+export const HistoryChartsSection = () => {
+  const clusterId = useContext(ClusterContext);
+  const metrics = useContext(OverviewTabContextData).metrics;
+
+  const [isAnnotated, updateAnnotatedParam] = useAnnotatedParam();
+  const [selectedHistoryTimeRange, updateHistoryTimeRangeParam] = useHistoryTimeRangeParam(HISTORY_TIME_RANGE_OPTIONS);
+  const [selectedMetrics, updateSelectedMetricsParam] = useSelectedMetricsParam(metrics);
+
+  // Set annotations off by default.
+  useEffect(() => {
+    if (isAnnotated === undefined) {
+      updateAnnotatedParam(false);
+    }
+  }, [isAnnotated, updateAnnotatedParam]);
+
+  // Set the default day range if there isn't one in the URL already.
+  useEffect(() => {
+    if (!selectedHistoryTimeRange) {
+      updateHistoryTimeRangeParam(HISTORY_TIME_RANGE_OPTIONS[0]);
+    }
+  }, [selectedHistoryTimeRange, updateHistoryTimeRangeParam]);
+
+  // Set the default selected metrics if there are none in the URL already.
+  useEffect(() => {
+    if (!selectedMetrics.length && metrics) {
+      const defaultMetrics = metrics?.filter((m) => m.isDefault);
+      updateSelectedMetricsParam(defaultMetrics, true);
+    }
+  }, [metrics, selectedMetrics, updateSelectedMetricsParam]);
+
+  const days = selectedHistoryTimeRange?.value || 0;
+
+  // Note that querying the history of a single cluster is faster and cheaper.
+  const {
+    isLoading,
+    isSuccess,
+    data,
+    error,
+  } = useQueryClusterHistory(
+    clusterId.project,
+    `cluster_algorithm="${clusterId.algorithm}" cluster_id="${clusterId.id}"`,
+    days,
+    selectedMetrics.map((m) => m.metricId),
+  );
+
+  return (
+    <div>
+      <HistoryChartsForm />
+      {error && (
+        <LoadErrorAlert entityName="cluster history" error={error} />
+      )}
+      {!error && isLoading && (
+        <Grid container alignItems="center" justifyContent="center">
+          <CircularProgress />
+        </Grid>
+      )}
+      {isSuccess && data && metrics && (
+        <Grid container columns={90} data-testid="history-charts-container" >
+          {selectedMetrics.length > 0 ?
+            selectedMetrics.map((m) =>
+              <SingleMetricChart
+                key={m.metricId}
+                chartsCount={selectedMetrics.length}
+                daysCount={days}
+                color={getMetricColor(metrics.indexOf(m))}
+                isAnnotated={isAnnotated || false}
+                metric={m}
+                data={data.days}
+              />
+            ) :
+            <Typography color="GrayText">Select some metrics to see its history.</Typography>
+          }
+        </Grid>
+      )}
+      <div style={{ paddingTop: "2rem" }}>
+        {selectedMetrics.length > 0 && (
+          <Typography>This chart shows the history of metrics for this cluster for each day in the selected time period.</Typography>
+        )}
+        <Typography>To see examples of failures in this cluster, view <Link component={RouterLink} to='#recent-failures'>Recent Failures</Link>.</Typography>
+      </div>
+    </div>
+  );
+};
