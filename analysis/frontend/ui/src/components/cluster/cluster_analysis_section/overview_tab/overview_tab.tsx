@@ -13,10 +13,16 @@
 // limitations under the License.
 
 import TabPanel from '@mui/lab/TabPanel';
+import CircularProgress from '@mui/material/CircularProgress';
 import Divider from '@mui/material/Divider';
+import Grid from '@mui/material/Grid';
 import Stack from '@mui/material/Stack';
 
-import { HistoryCharts } from './history_charts/history_charts';
+import LoadErrorAlert from '@/components/load_error_alert/load_error_alert';
+import useFetchMetrics from '@/hooks/use_fetch_metrics';
+
+import { HistoryChartsSection } from './history_charts/history_charts_section';
+import { OverviewTabContextProvider } from './overview_tab_context';
 import { RecommendedPrioritySection } from './recommended_priority/recommended_priority_section';
 
 interface Props {
@@ -25,14 +31,42 @@ interface Props {
 }
 
 const OverviewTab = ({ value }: Props) => {
+  const {
+    isLoading,
+    isSuccess,
+    data: metrics,
+    error,
+  } = useFetchMetrics();
+
   return (
-    <TabPanel value={value}>
-      <Stack direction="column" spacing={4}>
-        <RecommendedPrioritySection />
-        <Divider />
-        <HistoryCharts />
-      </Stack>
-    </TabPanel>
+    <OverviewTabContextProvider metrics={metrics} >
+      <TabPanel value={value}>
+        {
+          error && (
+            <LoadErrorAlert
+              entityName="metrics"
+              error={error}
+            />
+          )
+        }
+        {
+          isLoading && (
+            <Grid container item alignItems="center" justifyContent="center">
+              <CircularProgress />
+            </Grid>
+          )
+        }
+        {
+          isSuccess && metrics !== undefined && (
+            <Stack direction="column" spacing={4}>
+              <RecommendedPrioritySection />
+              <Divider />
+              <HistoryChartsSection />
+            </Stack>
+          )
+        }
+      </TabPanel>
+    </OverviewTabContextProvider>
   );
 };
 
