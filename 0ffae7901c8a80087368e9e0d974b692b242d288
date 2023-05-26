@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0139eba6_38d03e03",
+        "filename": "analysis/internal/changepoints/analyze_changepoints.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-26T05:08:06Z",
+      "side": 1,
+      "message": "N.B. this metric may be overreported a bit as it is before the checkpoint (and thus can be retried). Probably not worth doing something about, but FYI.\n\nWe could move this check further along if we wanted to fix this.",
+      "range": {
+        "startLine": 81,
+        "startChar": 67,
+        "endLine": 81,
+        "endChar": 89
+      },
+      "revId": "0ffae7901c8a80087368e9e0d974b692b242d288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
