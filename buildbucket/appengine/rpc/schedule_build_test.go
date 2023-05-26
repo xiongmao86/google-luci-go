@@ -51,6 +51,7 @@ import (
 	"go.chromium.org/luci/server/tq"
 
 	bb "go.chromium.org/luci/buildbucket"
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
@@ -371,7 +372,7 @@ func TestScheduleBuild(t *testing.T) {
 		datastore.GetTestable(ctx).AutoIndex(true)
 		datastore.GetTestable(ctx).Consistent(true)
 		ctx, _ = tsmon.WithDummyInMemory(ctx)
-		ctx = installTestSecret(ctx)
+		ctx = common.InstallTestSecret(ctx)
 
 		store := tsmon.Store(ctx)
 		globalCfg := &pb.SettingsCfg{
@@ -6191,7 +6192,7 @@ func TestScheduleBuild(t *testing.T) {
 
 	Convey("validateSchedule", t, func() {
 		ctx := memory.Use(context.Background())
-		ctx = installTestSecret(ctx)
+		ctx = common.InstallTestSecret(ctx)
 
 		Convey("nil", func() {
 			err := validateSchedule(ctx, nil, nil, nil)

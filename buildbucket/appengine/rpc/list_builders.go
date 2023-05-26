@@ -25,6 +25,7 @@ import (
 	"go.chromium.org/luci/common/pagination/dscursor"
 	"go.chromium.org/luci/grpc/appstatus"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	"go.chromium.org/luci/buildbucket/bbperms"
@@ -47,7 +48,7 @@ func validateListBuildersReq(ctx context.Context, req *pb.ListBuildersRequest) e
 		}
 	}
 
-	return validatePageSize(req.PageSize)
+	return common.ValidatePageSize(req.PageSize)
 }
 
 // ListBuilders handles a request to retrieve builders. Implements pb.BuildersServer.

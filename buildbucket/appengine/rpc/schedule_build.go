@@ -30,7 +30,7 @@ import (
 	"google.golang.org/protobuf/types/known/durationpb"
 	"google.golang.org/protobuf/types/known/structpb"
 
-	"go.chromium.org/luci/cipd/common"
+	cipdcommon "go.chromium.org/luci/cipd/common"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/data/sortby"
 	"go.chromium.org/luci/common/data/stringset"
@@ -44,6 +44,7 @@ import (
 	"go.chromium.org/luci/server/caching"
 
 	bb "go.chromium.org/luci/buildbucket"
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/internal/clients"
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
@@ -84,7 +85,7 @@ func validateExpirationDuration(d *durationpb.Duration) error {
 func validateRequestedDimension(dim *pb.RequestedDimension) error {
 	var err error
 	switch {
-	case teeErr(validateDimension(dim), &err) != nil:
+	case common.TeeErr(validateDimension(dim), &err) != nil:
 		return err
 	case dim.Key == "caches":
 		return errors.Annotate(errors.Reason("caches may only be specified in builder configs (cr-buildbucket.cfg)").Err(), "key").Err()
@@ -127,7 +128,7 @@ func validateExecutable(exe *pb.Executable) error {
 	switch {
 	case exe.GetCipdPackage() != "":
 		return errors.Reason("cipd_package must not be specified").Err()
-	case exe.GetCipdVersion() != "" && teeErr(common.ValidateInstanceVersion(exe.CipdVersion), &err) != nil:
+	case exe.GetCipdVersion() != "" && common.TeeErr(cipdcommon.ValidateInstanceVersion(exe.CipdVersion), &err) != nil:
 		return errors.Annotate(err, "cipd_version").Err()
 	default:
 		return nil
@@ -258,8 +259,8 @@ func validateProperties(p *structpb.Struct) error {
 // Incorrect tokens, broken tokens, non-BUILD tokens, missing builds, etc.
 // all return errors.
 func validateParent(ctx context.Context) (*model.Build, error) {
-	buildTok, err := getBuildbucketToken(ctx, false)
-	if err == errBadTokenAuth {
+	buildTok, err := common.GetBuildbucketToken(ctx, false)
+	if err == common.ErrBadTokenAuth {
 		return nil, nil
 	}
 
@@ -273,7 +274,7 @@ func validateParent(ctx context.Context) (*model.Build, error) {
 		return nil, errors.New("invalid parent buildbucket token", grpcutil.InvalidArgumentTag)
 	}
 
-	pBld, err := getBuild(ctx, tok.BuildId)
+	pBld, err := common.GetBuild(ctx, tok.BuildId)
 	if err != nil {
 		return nil, err
 	}
@@ -293,25 +294,25 @@ func validateSchedule(ctx context.Context, req *pb.ScheduleBuildRequest, wellKno
 		return errors.Reason("request_id cannot contain '/'").Err()
 	case req.GetBuilder() == nil && req.GetTemplateBuildId() == 0:
 		return errors.Reason("builder or template_build_id is required").Err()
-	case req.Builder != nil && teeErr(protoutil.ValidateRequiredBuilderID(req.Builder), &err) != nil:
+	case req.Builder != nil && common.TeeErr(protoutil.ValidateRequiredBuilderID(req.Builder), &err) != nil:
 		return errors.Annotate(err, "builder").Err()
-	case teeErr(validateRequestedDimensions(req.Dimensions), &err) != nil:
+	case common.TeeErr(validateRequestedDimensions(req.Dimensions), &err) != nil:
 		return errors.Annotate(err, "dimensions").Err()
-	case teeErr(validateExecutable(req.Exe), &err) != nil:
+	case common.TeeErr(validateExecutable(req.Exe), &err) != nil:
 		return errors.Annotate(err, "exe").Err()
-	case teeErr(validateGerritChanges(req.GerritChanges), &err) != nil:
+	case common.TeeErr(validateGerritChanges(req.GerritChanges), &err) != nil:
 		return errors.Annotate(err, "gerrit_changes").Err()
-	case req.GitilesCommit != nil && teeErr(validateCommitWithRef(req.GitilesCommit), &err) != nil:
+	case req.GitilesCommit != nil && common.TeeErr(common.ValidateCommitWithRef(req.GitilesCommit), &err) != nil:
 		return errors.Annotate(err, "gitiles_commit").Err()
-	case req.Notify != nil && teeErr(validateNotificationConfig(ctx, req.Notify), &err) != nil:
+	case req.Notify != nil && common.TeeErr(validateNotificationConfig(ctx, req.Notify), &err) != nil:
 		return errors.Annotate(err, "notify").Err()
 	case req.Priority < 0 || req.Priority > 255:
 		return errors.Reason("priority must be in [0, 255]").Err()
-	case req.Properties != nil && teeErr(validateProperties(req.Properties), &err) != nil:
+	case req.Properties != nil && common.TeeErr(validateProperties(req.Properties), &err) != nil:
 		return errors.Annotate(err, "properties").Err()
 	case parent == nil && req.CanOutliveParent != pb.Trinary_UNSET:
 		return errors.Reason("can_outlive_parent is specified without parent build token").Err()
-	case teeErr(validateTags(req.Tags, TagNew), &err) != nil:
+	case common.TeeErr(common.ValidateTags(req.Tags, common.TagNew), &err) != nil:
 		return errors.Annotate(err, "tags").Err()
 	}
 
@@ -341,7 +342,7 @@ var templateBuildMask = model.HardcodedBuildMask(
 )
 
 func scheduleRequestFromBuildID(ctx context.Context, bID int64, isRetry bool) (*pb.ScheduleBuildRequest, error) {
-	bld, err := getBuild(ctx, bID)
+	bld, err := common.GetBuild(ctx, bID)
 	if err != nil {
 		return nil, err
 	}
@@ -1218,7 +1219,7 @@ func addInfraAgentInputData(build *pb.Build, builderID, cipdServer, basePath str
 				},
 				OnPath: []string{path, fmt.Sprintf("%s/%s", path, "bin")},
 			}
-			if basePath == BbagentUtilPkgDir {
+			if basePath == common.BbagentUtilPkgDir {
 				purposes[path] = pb.BuildInfra_Buildbucket_Agent_PURPOSE_BBAGENT_UTILITY
 			}
 		}
@@ -1242,10 +1243,10 @@ func setInfraAgentInputData(build *pb.Build, globalCfg *pb.SettingsCfg, experime
 	cipdServer := globalCfg.GetCipd().GetServer()
 
 	// add user packages.
-	addInfraAgentInputData(build, builderID, cipdServer, UserPackageDir, experiments, globalCfg.GetSwarming().GetUserPackages())
+	addInfraAgentInputData(build, builderID, cipdServer, common.UserPackageDir, experiments, globalCfg.GetSwarming().GetUserPackages())
 
 	// add bbagent utility packages.
-	addInfraAgentInputData(build, builderID, cipdServer, BbagentUtilPkgDir, experiments, globalCfg.GetSwarming().GetBbagentUtilityPackages())
+	addInfraAgentInputData(build, builderID, cipdServer, common.BbagentUtilPkgDir, experiments, globalCfg.GetSwarming().GetBbagentUtilityPackages())
 
 	if build.Exe.GetCipdPackage() != "" || build.Exe.GetCipdVersion() != "" {
 		inputData["kitchen-checkout"] = &pb.InputDataRef{

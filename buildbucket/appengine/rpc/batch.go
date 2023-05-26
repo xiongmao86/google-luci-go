@@ -27,6 +27,7 @@ import (
 	"go.chromium.org/luci/common/trace"
 	"go.chromium.org/luci/grpc/appstatus"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/config"
 	pb "go.chromium.org/luci/buildbucket/proto"
 )
@@ -97,7 +98,7 @@ func (b *Builds) Batch(ctx context.Context, req *pb.BatchRequest) (*pb.BatchResp
 					res.Responses[schIndices[i]] = &pb.BatchResponse_Response{
 						Response: toBatchResponseError(ctx, e),
 					}
-					logToBQ(ctx, fmt.Sprintf("%s;%d", trace.SpanContext(ctx), schIndices[i]), parent, "ScheduleBuild")
+					common.LogToBQ(ctx, fmt.Sprintf("%s;%d", trace.SpanContext(ctx), schIndices[i]), parent, "ScheduleBuild")
 				}
 			}
 			for i, r := range ret {
@@ -107,7 +108,7 @@ func (b *Builds) Batch(ctx context.Context, req *pb.BatchRequest) (*pb.BatchResp
 							ScheduleBuild: r,
 						},
 					}
-					logToBQ(ctx, fmt.Sprintf("%s;%d", trace.SpanContext(ctx), schIndices[i]), parent, "ScheduleBuild")
+					common.LogToBQ(ctx, fmt.Sprintf("%s;%d", trace.SpanContext(ctx), schIndices[i]), parent, "ScheduleBuild")
 				}
 			}
 			return nil
@@ -151,7 +152,7 @@ func (b *Builds) Batch(ctx context.Context, req *pb.BatchRequest) (*pb.BatchResp
 				default:
 					panic(fmt.Sprintf("attempted to handle unexpected request type %T", r.Request))
 				}
-				logToBQ(ctx, trace.SpanContext(ctx), parent, method)
+				common.LogToBQ(ctx, trace.SpanContext(ctx), parent, method)
 				if err != nil {
 					response.Response = toBatchResponseError(ctx, err)
 				}

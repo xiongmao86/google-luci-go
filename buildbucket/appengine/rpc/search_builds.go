@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/buildbucket/appengine/model"
 
 	bb "go.chromium.org/luci/buildbucket"
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	pb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/buildbucket/protoutil"
 )
@@ -81,7 +82,7 @@ func validatePredicate(pr *pb.BuildPredicate) error {
 		}
 	}
 	if c := pr.GetOutputGitilesCommit(); c != nil {
-		if err := validateCommit(c); err != nil {
+		if err := common.ValidateCommit(c); err != nil {
 			return errors.Annotate(err, "output_gitiles_commit").Err()
 		}
 	}
@@ -119,7 +120,7 @@ func validatePageToken(token string) error {
 
 // validateSearch validates the given request.
 func validateSearch(req *pb.SearchBuildsRequest) error {
-	if err := validatePageSize(req.GetPageSize()); err != nil {
+	if err := common.ValidatePageSize(req.GetPageSize()); err != nil {
 		return err
 	}
 
