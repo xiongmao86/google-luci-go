@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db9bee6b_812d878b",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-26T04:23:30Z",
+      "side": 0,
+      "message": "We also have:\n \nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/tools/result_adapter/go_test.go;l\u003d229?q\u003d%22%5E%5B%5B:print:%5D%5D%7B1,512%7D$%22\n\nand\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/config/constants.go?q\u003dtestIDRe%20lang:go\u0026start\u003d11",
+      "revId": "1820b6f23a23a7c040661b74ef338eeb346152b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
