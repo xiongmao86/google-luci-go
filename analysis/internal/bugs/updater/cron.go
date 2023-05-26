@@ -16,6 +16,7 @@ package updater
 
 import (
 	"context"
+	"regexp"
 	"runtime/debug"
 	"sync"
 	"time"
@@ -70,6 +71,10 @@ var (
 		field.String("project"),
 	)
 )
+
+// chromiumMilestoneProjectPrefix is the LUCI project prefix
+// of chromium milestone projects, e.g. chromium-m100.
+var chromiumMilestoneProjectRE = regexp.MustCompile(`^(chrome|chromium)-m[0-9]+$`)
 
 // workerCount is the number of workers to use to update
 // analysis and bugs for different LUCI Projects concurrently.
@@ -285,6 +290,10 @@ func updateBugsForProject(ctx context.Context, opts updateOptions) (retErr error
 		}
 	}()
 
+	// Bug filing currently don't support chromium milestone projects.
+	if chromiumMilestoneProjectRE.MatchString(opts.project) {
+		return nil
+	}
 	projectCfg, err := compiledcfg.Project(ctx, opts.project, opts.reclusteringProgress.Next.ConfigVersion)
 	if err != nil {
 		return errors.Annotate(err, "read project config").Err()
