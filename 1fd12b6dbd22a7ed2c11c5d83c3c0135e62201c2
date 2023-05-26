@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2975f727_1a991158",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-26T18:49:06Z",
+      "side": 1,
+      "message": "How would the end state look like? E.g. give an example of a HTTP GET handler.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "1fd12b6dbd22a7ed2c11c5d83c3c0135e62201c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b332ae_8676c785",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-26T18:49:06Z",
+      "side": 1,
+      "message": "lgtm, but you will also need to change infra.git and then infra_internal.git. It may be better to prepare all CLs in advance to avoid blocking autorollers for too long.",
+      "revId": "1fd12b6dbd22a7ed2c11c5d83c3c0135e62201c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
