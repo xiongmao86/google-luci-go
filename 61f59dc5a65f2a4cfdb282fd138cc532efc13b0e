@@ -33,6 +33,24 @@
       "message": "To double confirm: the current `led` flows can work with taskbackend right? \nNo need big changes.",
       "revId": "61f59dc5a65f2a4cfdb282fd138cc532efc13b0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4ff849_2601cc4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-27T00:24:58Z",
+      "side": 1,
+      "message": "After this change, led build on backend can be launched: https://luci-milo-dev.appspot.com/ui/p/infra/builders/ci.shadow/linux-rel-buildbucket-child/3/overview is an example (the infra failure is because of another issue that Randy is fixing).\n\nI need to make some other small changes for editting swarming/backend info though.",
+      "parentUuid": "5b4a3055_4a666fb6",
+      "revId": "61f59dc5a65f2a4cfdb282fd138cc532efc13b0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
