@@ -285,6 +285,10 @@ func updateBugsForProject(ctx context.Context, opts updateOptions) (retErr error
 		}
 	}()
 
+	// Bug filing currently don't support chromium milestone projects.
+	if config.ChromiumMilestoneProjectRe.MatchString(opts.project) {
+		return nil
+	}
 	projectCfg, err := compiledcfg.Project(ctx, opts.project, opts.reclusteringProgress.Next.ConfigVersion)
 	if err != nil {
 		return errors.Annotate(err, "read project config").Err()
