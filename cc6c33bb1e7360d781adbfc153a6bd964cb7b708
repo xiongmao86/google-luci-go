@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5075d0d_55b70f15",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/history_charts/history_charts_form/history_charts_form.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-29T05:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55405fd0_ca9894ea",
+      "revId": "cc6c33bb1e7360d781adbfc153a6bd964cb7b708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bf14a8c_88d25d50",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-05-29T05:15:09Z",
       "side": 1,
       "message": "```suggestion\n  const { metrics } \u003d useContext(OverviewTabContextData);\n```",
+      "revId": "cc6c33bb1e7360d781adbfc153a6bd964cb7b708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0249ea9_e8e5b9e2",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/history_charts/history_charts_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-29T05:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bf14a8c_88d25d50",
       "revId": "cc6c33bb1e7360d781adbfc153a6bd964cb7b708",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d5797d_28185164",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-29T05:57:13Z",
+      "side": 1,
+      "message": "Thanks - using the existing component `CentralizedProgress` - also updated elsewhere in the codebase that could use the component.",
+      "parentUuid": "3549dc3a_0f90fe80",
+      "revId": "cc6c33bb1e7360d781adbfc153a6bd964cb7b708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25e146e0_f85fdff1",
@@ -65,6 +119,24 @@
       "writtenOn": "2023-05-29T05:15:09Z",
       "side": 1,
       "message": "```suggestion\n  const { metrics } \u003d useContext(OverviewTabContextData);\n```",
+      "revId": "cc6c33bb1e7360d781adbfc153a6bd964cb7b708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88828a6c_9b948705",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-29T05:57:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25e146e0_f85fdff1",
       "revId": "cc6c33bb1e7360d781adbfc153a6bd964cb7b708",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
