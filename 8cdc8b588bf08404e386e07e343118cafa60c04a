@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d232361_d1cdb764",
+        "filename": "lucicfg/starlark/stdlib/internal/luci/rules/buildbucket_notification_topic.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-05-29T20:52:54Z",
+      "side": 1,
+      "message": "I eventually got lazy and added generic text. It\u0027s okay if you want me to push through with better descriptions.",
+      "revId": "8cdc8b588bf08404e386e07e343118cafa60c04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
