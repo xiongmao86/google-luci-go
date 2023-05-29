@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ad6e658_06e851ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-29T02:00:17Z",
+      "side": 1,
+      "message": "Quick fix for the UI error causing cluster details page not to load, e.g. https://luci-analysis.appspot.com/p/infra/clusters/testname-v4/2042912ff6ef57dada3fe6b4063de0a1\n\nThis happens when there is no monorail details in the project config. I will follow up with another CL to update the frontend interface for `ProjectConfig` so that the `monorail` field is optional, and add tests.",
+      "revId": "8c62a96bb80ba4b3fd794af69c96b1352939c092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
