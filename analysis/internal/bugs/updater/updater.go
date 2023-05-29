@@ -375,6 +375,10 @@ func (b *BugUpdater) verifyClusterImpactValid(ctx context.Context, progress *run
 // suppress bug-filing for suggested clusters that have recently had a
 // bug filed for them and re-clustering is not yet complete.
 func (b *BugUpdater) fileNewBugs(ctx context.Context, clusters []*analysis.Cluster, blockedClusterIDs map[string]struct{}) error {
+	if len(b.projectCfg.Config.BugFilingThresholds) == 0 {
+		// Skip filing new bugs when no bug filling threshold is set.
+		return nil
+	}
 	sortByBugFilingPreference(clusters)
 
 	var toCreateBugsFor []*analysis.Cluster
