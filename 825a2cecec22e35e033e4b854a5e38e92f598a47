@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4afaa5f4_614b6402",
+        "filename": "analysis/internal/changepoints/server/test_variant_branches_server.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-29T23:52:47Z",
+      "side": 0,
+      "message": "Should we remove this file, as its content is empty?",
+      "revId": "825a2cecec22e35e033e4b854a5e38e92f598a47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
