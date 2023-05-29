@@ -365,8 +365,8 @@ func validatePrioritySatisfiedByBugFilingThreshold(ctx *validation.Context, prio
 	ctx.Enter("threshold")
 	defer ctx.Exit()
 	if len(priorityThreshold) == 0 || len(bugFilingThres) == 0 {
-		// Priority without threshold and no bug filing threshold specified
-		// are already reported as errors elsewhere.
+		// Priority without threshold is already reported as errors elsewhere,
+		// and no bug filing threshold specified is allowed.
 		return
 	}
 	// Check if all condition in the bug filing threshold satisfy the priority threshold.
