@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ddb92358_5fa04655",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-29T18:58:23Z",
+      "side": 1,
+      "message": "The TODO to remove Context was meant to remove router.Context completely, not router.Context.Context. We can put `Params` and `HandlerPath` into the request context, i.e. Handler will become a regular http.HandlerFunc (or maybe even http.Handler):\n\n```\nrouter.GET(\"/some/:Param\", nil, func(r *http.Request, rw http.ResponseWriter) {\n  val :\u003d router.ParamByName(r, \"Param\") // uses r.Context() internally\n  ...\n})\n```\n\nThis is similar to how e.g. github.com/gorilla/mux and many other routers work now.\n\nrouter.Context is redundant when there\u0027s already a mechanism to attach data to a request. router.Context predates request.Context() and it was necessary at the time.",
+      "parentUuid": "fb3b3f5a_0f747e4b",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "1fd12b6dbd22a7ed2c11c5d83c3c0135e62201c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a8b332ae_8676c785",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
