@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55405fd0_ca9894ea",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/history_charts/history_charts_form/history_charts_form.test.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-29T05:15:09Z",
+      "side": 1,
+      "message": "nit: `metrics` should an optional param with default `[]`",
+      "revId": "cc6c33bb1e7360d781adbfc153a6bd964cb7b708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bf14a8c_88d25d50",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/history_charts/history_charts_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-29T05:15:09Z",
+      "side": 1,
+      "message": "```suggestion\n  const { metrics } \u003d useContext(OverviewTabContextData);\n```",
+      "revId": "cc6c33bb1e7360d781adbfc153a6bd964cb7b708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3549dc3a_0f90fe80",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/overview_tab.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-29T05:15:09Z",
+      "side": 1,
+      "message": "nit: move this to a component as it is repeated a couple of times.",
+      "revId": "cc6c33bb1e7360d781adbfc153a6bd964cb7b708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e146e0_f85fdff1",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-29T05:15:09Z",
+      "side": 1,
+      "message": "```suggestion\n  const { metrics } \u003d useContext(OverviewTabContextData);\n```",
+      "revId": "cc6c33bb1e7360d781adbfc153a6bd964cb7b708",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
