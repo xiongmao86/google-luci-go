@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d442681_34a9e18e",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-29T03:35:10Z",
+      "side": 1,
+      "message": "nit: Do we need this condition? If the bug-filing thresholds is empty, we should never hit this code path anyway as no clusters will meet it.\n\nIf you really want to add this condition, it may be better to error or panic in this case, as it indicates a logic error.",
+      "revId": "1d1e09c0d7e39db7b49c07e79651b034ade56e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88cfa090_1c7279a5",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-29T03:35:10Z",
+      "side": 1,
+      "message": "optional: This case can probably be deleted, the loop below will iterate over zero elements.",
+      "range": {
+        "startLine": 367,
+        "startChar": 32,
+        "endLine": 367,
+        "endChar": 61
+      },
+      "revId": "1d1e09c0d7e39db7b49c07e79651b034ade56e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
