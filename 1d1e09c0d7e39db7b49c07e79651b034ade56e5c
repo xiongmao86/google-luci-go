@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0e3e12_e6cfc4ed",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-29T03:46:57Z",
+      "side": 1,
+      "message": "Done. I think this code will still hit if no threshold is specified. But the following loop will not find any bugs to file. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/bugs/updater/updater.go;l\u003d381?q\u003dfileNewBug",
+      "parentUuid": "2d442681_34a9e18e",
+      "revId": "1d1e09c0d7e39db7b49c07e79651b034ade56e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88cfa090_1c7279a5",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-05-29T03:35:10Z",
       "side": 1,
       "message": "optional: This case can probably be deleted, the loop below will iterate over zero elements.",
+      "range": {
+        "startLine": 367,
+        "startChar": 32,
+        "endLine": 367,
+        "endChar": 61
+      },
+      "revId": "1d1e09c0d7e39db7b49c07e79651b034ade56e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c541da5e_3cb24851",
+        "filename": "analysis/internal/config/validate.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-05-29T03:46:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88cfa090_1c7279a5",
       "range": {
         "startLine": 367,
         "startChar": 32,
