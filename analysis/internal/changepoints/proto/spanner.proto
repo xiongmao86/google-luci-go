@@ -116,3 +116,47 @@ message Counts {
   // The total number of verdicts.
   int64 total_verdicts = 9;
 }
+
+// Statistics is used to store statistics about verdicts evicted from the
+// input buffer in Spanner.
+// Statistics about verdicts not yet evicted from the input buffer are not
+// stored because they can be computed directly from the input buffer.
+// This allows updates to the stored proto to occur only upon eviction
+// operations (approximately every 1/100 verdict ingestions), rather than
+// on every verdict ingestion, reducing writes to Spanner.
+message Statistics {
+  // Statistics by partition time hour. Stored in ascending order (oldest
+  // hour first).
+  //
+  // Retained for 10 days (as 1 + 3 + 7 days):
+  // - 1 day to meet functional requirements to track flakiness in the
+  //   24 hours prior to any ingested build.
+  // - 3 days to account for the fact that some builds may be long-running
+  //   and could take up to 3 days to complete, so we need flakiness as at
+  //   a partition time of 3 days ago.
+  // - 7 days to allow time to respond to operational incidents that affect
+  //   and may delay ingestion, without losing data.
+  repeated HourBucket hourly_buckets = 1;
+
+  message HourBucket {
+    // The hour of the verdict's partition time.
+    // This is the partition time, as the number of seconds since January 1, 1970 UTC
+    // (i.e. as a unix timestamp), divided by 3600.
+    int64 hour = 1;
+
+    // The following verdict statistics exclude the effect of exonerations,
+    // and skipped test results. Verdicts with only skipped results are not counted
+    // at all.
+    // Excluding effect of exonerations means that if a flaky verdict is
+    // exonerated, it is counted as flaky, and if an unexpected verdict
+    // is exonerated, it is counted as unexpected.
+
+    // The number of verdicts with only expected test results (excluding skips.)
+    int64 unexpected_verdicts = 2;
+    // The number of verdicts with a mix of expected and unexpected test results
+    // (excluding skips.)
+    int64 flaky_verdicts = 3;
+    // The number of verdicts with only unexpected test results (excluding skips.)
+    int64 total_verdicts = 4;
+  }
+}
