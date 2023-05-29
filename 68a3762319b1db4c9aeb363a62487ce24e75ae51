@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac57b29_b651b66a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-29T05:06:07Z",
+      "side": 1,
+      "message": "Follow-up for my quick-fix CL https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4573024\n\nThis updates the TypeScript interface for `ProjectConfig` so that the `monorail` field is optional. Also added tests for components that use `ProjectConfig` to check they can handle the `monorail` field being undefined.",
+      "revId": "68a3762319b1db4c9aeb363a62487ce24e75ae51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
