@@ -16,6 +16,24 @@
       "message": "nit: Maybe update this line as well:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/frontend/ui/src/services/project.ts;l\u003d146?q\u003dProjectConfig%20lang:ts",
       "revId": "b74dd006f4d5ca75950bf6d10f134a0736db0927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8b609c_19250285",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/overview_tab/recommended_priority/recommended_priority_section.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-29T05:06:37Z",
+      "side": 1,
+      "message": "Updated in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4573029",
+      "parentUuid": "b39d6169_99d33366",
+      "revId": "b74dd006f4d5ca75950bf6d10f134a0736db0927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
