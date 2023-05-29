@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0e6fe39_191eaa3a",
+        "filename": "analysis/internal/bugs/updater/cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-29T00:10:08Z",
+      "side": 1,
+      "message": "nit: Please update this comment to explain why, so if we want to remove this limitation we know what to do.",
+      "revId": "df4442c2e0a9b5ca001a095dff8cd7300fc060e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
