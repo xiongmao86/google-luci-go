@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29e9a6be_da579a7c",
+        "filename": "analysis/internal/bugs/updater/updater.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-29T03:50:24Z",
+      "side": 1,
+      "message": "You are right, thanks: we will hit this code path, but will file nothing.\n\nAside (for another CL): We should probably update this:\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/bugs/updater/updater.go;l\u003d740?q\u003dsortByBugFilingPreference\u0026type\u003dcs\nto correctly rank clusters when other metrics are used for bug-filing.",
+      "parentUuid": "8d0e3e12_e6cfc4ed",
+      "revId": "1d1e09c0d7e39db7b49c07e79651b034ade56e5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88cfa090_1c7279a5",
