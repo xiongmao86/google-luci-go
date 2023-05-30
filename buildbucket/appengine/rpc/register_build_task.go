@@ -31,6 +31,7 @@ import (
 	"go.chromium.org/luci/grpc/appstatus"
 
 	"go.chromium.org/luci/buildbucket"
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -115,7 +116,7 @@ func (*Builds) RegisterBuildTask(ctx context.Context, req *pb.RegisterBuildTaskR
 		return nil, appstatus.BadRequest(err)
 	}
 
-	_, err := validateToken(ctx, req.BuildId, pb.TokenBody_REGISTER_TASK)
+	_, err := common.ValidateToken(ctx, req.BuildId, pb.TokenBody_REGISTER_TASK)
 	if err != nil {
 		return nil, appstatus.BadRequest(errors.Annotate(err, "invalid register build task token").Err())
 	}

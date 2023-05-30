@@ -21,7 +21,6 @@ import (
 	"time"
 
 	"github.com/golang/protobuf/proto"
-	"google.golang.org/grpc/metadata"
 
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/common/clock"
@@ -31,12 +30,10 @@ import (
 	"go.chromium.org/luci/common/trace"
 	"go.chromium.org/luci/gae/service/datastore"
 	"go.chromium.org/luci/grpc/appstatus"
-	"go.chromium.org/luci/grpc/grpcutil"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/bqlog"
 
 	"go.chromium.org/luci/buildbucket"
-	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/internal/perm"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -155,20 +152,6 @@ func validatePageSize(pageSize int32) error {
 		return errors.Reason("page_size cannot be negative").Err()
 	}
 	return nil
-}
-
-// getBuild returns the build with the given ID or NotFound appstatus if it is
-// not found.
-func getBuild(ctx context.Context, id int64) (*model.Build, error) {
-	bld := &model.Build{ID: id}
-	switch err := datastore.Get(ctx, bld); {
-	case err == datastore.ErrNoSuchEntity:
-		return nil, perm.NotFoundErr(ctx)
-	case err != nil:
-		return nil, errors.Annotate(err, "error fetching build with ID %d", id).Err()
-	default:
-		return bld, nil
-	}
 }
 
 // getBuildAndInfra returns the build and its infra entity with the given ID
@@ -291,54 +274,4 @@ func validateCommit(cm *pb.GitilesCommit) error {
 		return errors.Reason("one of id or ref is required").Err()
 	}
 	return nil
-}
-
-// Returned from validateToken if no token is found; Some uses of validateToken
-// allow a missing token (such as establishing parent->child relationship during
-// ScheduleBuild).
-var errBadTokenAuth = errors.New("expected buildID and exactly one buildbucket token", grpcutil.UnauthenticatedTag)
-
-// getBuildbucketToken extracts a singlar encoded build token from the current
-// gRPC Metadata in `ctx`.
-//
-// Does not parse or validate the token in anyway (see validateToken for typical
-// usage, or buildtoken.ParseToTokenBody for more specialized usage).
-//
-// `kitchenFallback` should only be supplied in cases where we need to fall back
-// to kitchen's deprecated BuildTokenHeader.
-//
-// Returns errBadTokenAuth if the token is missing, or there is more than one.
-func getBuildbucketToken(ctx context.Context, kitchenFallback bool) (string, error) {
-	md, _ := metadata.FromIncomingContext(ctx)
-	tokens := md.Get(buildbucket.BuildbucketTokenHeader)
-	if len(tokens) == 0 && kitchenFallback {
-		// TODO: Remove this when kitchen is removed.
-		tokens = md.Get(buildbucket.BuildTokenHeader)
-	}
-	if len(tokens) == 1 {
-		return tokens[0], nil
-	}
-
-	return "", errBadTokenAuth
-}
-
-// validateToken validates the build token from the header.
-//
-// The `purpose` and `bID` must match the purpose and build ID listed in the token.
-//
-// All errors that this would return are errBadTokenAuth.
-// Details about token parsing are logged.
-func validateToken(ctx context.Context, bID int64, purpose pb.TokenBody_Purpose) (*pb.TokenBody, error) {
-	if bID <= 0 {
-		return nil, errBadTokenAuth
-	}
-	buildTok, err := getBuildbucketToken(ctx, purpose == pb.TokenBody_BUILD)
-	if err != nil {
-		return nil, err
-	}
-	tok, err := buildtoken.ParseToTokenBody(ctx, buildTok, bID, purpose)
-	if err != nil {
-		return nil, errBadTokenAuth
-	}
-	return tok, nil
 }
