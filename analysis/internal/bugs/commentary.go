@@ -59,19 +59,32 @@ func MergeCommentary(cs ...Commentary) string {
 
 // GenerateInitialIssueDescription generates the description that should
 // be used when the issue is first created.
+// It includes the given threshold comments, which can justify:
+// * why the bug was automatically filed; and/or
+// * why the bug has its initial priority.
 // It adds information about actioning the bug and what to do
 // if the component is not correct.
-func GenerateInitialIssueDescription(description *clustering.ClusterDescription, appID string) string {
-	commentary := Commentary{
+func GenerateInitialIssueDescription(description *clustering.ClusterDescription, appID string, thresholdComments ...string) string {
+	descriptionCommentary := []Commentary{}
+
+	initialCommentary := Commentary{
 		Body: fmt.Sprintf(DescriptionTemplate, description.Description),
 		Footer: fmt.Sprintf("How to action this bug: https://%s.appspot.com/help#new-bug-filed\n"+
 			"Provide feedback: https://%s.appspot.com/help#feedback", appID, appID),
 	}
+	descriptionCommentary = append(descriptionCommentary, initialCommentary)
 
-	componentSelectionCommentary := Commentary{
-		Footer: fmt.Sprintf("Was this bug filed in the wrong component? See:"+
-			"https://%s.appspot.com/help#component-selection", appID),
+	for _, comment := range thresholdComments {
+		descriptionCommentary = append(descriptionCommentary, Commentary{
+			Body: comment,
+		})
 	}
 
-	return MergeCommentary(commentary, componentSelectionCommentary)
+	componentSelectionCommentary := Commentary{
+		Footer: fmt.Sprintf("Was this bug filed in the wrong component? See: "+
+			"https://%s.appspot.com/help#component-selection", appID),
+	}
+	descriptionCommentary = append(descriptionCommentary, componentSelectionCommentary)
+
+	return MergeCommentary(descriptionCommentary...)
 }
