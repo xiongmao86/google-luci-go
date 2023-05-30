@@ -52,6 +52,24 @@
       "parentUuid": "9465c4d5_9bb73bea",
       "revId": "1820b6f23a23a7c040661b74ef338eeb346152b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f9a11a_a8f28bc7",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-05-30T03:59:00Z",
+      "side": 0,
+      "message": "The copy in result adapter is the test for the workaround to this issue, it can be deleted after this one is merged.\n\nI think everything should be covered now, let me know if you think of anything else.",
+      "parentUuid": "d023fb30_935b4130",
+      "revId": "1820b6f23a23a7c040661b74ef338eeb346152b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
