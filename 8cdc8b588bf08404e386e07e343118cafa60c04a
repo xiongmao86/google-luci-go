@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9fcf7218_e8d153a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-30T19:46:08Z",
+      "side": 1,
+      "message": "I actually didn\u0027t do it intentionally:\n1. Didn\u0027t want to confuse end-users of lucicfg with mentions of nodes and keysets. They don\u0027t care. Nodes and keysets are lucicfg internals.\n2. It\u0027s the same for all declarations anyway: all functions that \"declare\" something are returning these things.\n3. I didn\u0027t want to encourage stuff like below by bringing attention to the fact that there are return values:\n\n```\npoller \u003d luci.gitiles_poller(...)\nluci.builder(\n   triggered_by \u003d [poller],\n)\n```\n\nThis is not a good pattern for declarative code.\n\nBut I don\u0027t mind much.",
+      "revId": "8cdc8b588bf08404e386e07e343118cafa60c04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3d232361_d1cdb764",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/buildbucket_notification_topic.star",
         "patchSetId": 1
