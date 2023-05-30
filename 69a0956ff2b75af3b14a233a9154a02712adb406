@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02966dd_05908a94",
+        "filename": "cipd/client/cipd/internal/instancecache.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1378662
+      },
+      "writtenOn": "2023-05-30T04:48:43Z",
+      "side": 1,
+      "message": "nit: IIUC go code usually is fine with exceeding 80/120 chars line limit.\nhttps://google.github.io/styleguide/go/guide#line-length\n\n\u003e There is no fixed line length for Go source code. If a line feels too long, it should be refactored instead of broken. If it is already as short as it is practical for it to be, the line should be allowed to remain long.",
+      "revId": "69a0956ff2b75af3b14a233a9154a02712adb406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
