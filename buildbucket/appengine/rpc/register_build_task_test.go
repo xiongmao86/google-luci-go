@@ -26,6 +26,7 @@ import (
 	"go.chromium.org/luci/server/secrets/testsecrets"
 
 	"go.chromium.org/luci/buildbucket"
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/model"
 	pb "go.chromium.org/luci/buildbucket/proto"
@@ -102,21 +103,21 @@ func TestRegisterBuildTask(t *testing.T) {
 	Convey("validate token", t, func() {
 		Convey("token missing", func() {
 			_, err := srv.RegisterBuildTask(ctx, req)
-			So(err, ShouldErrLike, errBadTokenAuth)
+			So(err, ShouldErrLike, common.ErrBadTokenAuth)
 		})
 
 		Convey("wrong purpose", func() {
 			tk, _ := buildtoken.GenerateToken(ctx, 87654321, pb.TokenBody_TASK)
 			ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, tk))
 			_, err := srv.RegisterBuildTask(ctx, req)
-			So(err, ShouldErrLike, errBadTokenAuth)
+			So(err, ShouldErrLike, common.ErrBadTokenAuth)
 		})
 
 		Convey("wrong build id", func() {
 			tk, _ := buildtoken.GenerateToken(ctx, 1, pb.TokenBody_REGISTER_TASK)
 			ctx = metadata.NewIncomingContext(ctx, metadata.Pairs(buildbucket.BuildbucketTokenHeader, tk))
 			_, err := srv.RegisterBuildTask(ctx, req)
-			So(err, ShouldErrLike, errBadTokenAuth)
+			So(err, ShouldErrLike, common.ErrBadTokenAuth)
 		})
 	})
 
@@ -173,7 +174,7 @@ func TestRegisterBuildTask(t *testing.T) {
 				res, err := srv.RegisterBuildTask(ctx, req)
 				So(err, ShouldBeNil)
 
-				build, err = getBuild(ctx, 87654321)
+				build, err = common.GetBuild(ctx, 87654321)
 				So(err, ShouldBeNil)
 				So(build.BackendTaskToken, ShouldEqual, res.UpdateBuildTaskToken)
 				So(build.RegisterTaskRequestID, ShouldEqual, req.RequestId)
@@ -212,7 +213,7 @@ func TestRegisterBuildTask(t *testing.T) {
 					res, err := srv.RegisterBuildTask(ctx, req)
 					So(err, ShouldBeNil)
 
-					build, err = getBuild(ctx, 87654321)
+					build, err = common.GetBuild(ctx, 87654321)
 					So(err, ShouldBeNil)
 					So(res.UpdateBuildTaskToken, ShouldEqual, build.BackendTaskToken)
 					So(build.RegisterTaskRequestID, ShouldEqual, req.RequestId)

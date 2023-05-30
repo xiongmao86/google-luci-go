@@ -1,4 +1,4 @@
-// Copyright 2022 The LUCI Authors.
+// Copyright 2023 The LUCI Authors.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package rpc
+package tasks
 
 import (
 	"context"
@@ -29,6 +29,7 @@ import (
 	"go.chromium.org/luci/gae/impl/memory"
 	"go.chromium.org/luci/gae/service/datastore"
 
+	"go.chromium.org/luci/buildbucket/appengine/common"
 	"go.chromium.org/luci/buildbucket/appengine/internal/buildtoken"
 	"go.chromium.org/luci/buildbucket/appengine/internal/metrics"
 	"go.chromium.org/luci/buildbucket/appengine/model"
@@ -44,7 +45,7 @@ func TestValidateBuildTask(t *testing.T) {
 
 	Convey("ValidateBuildTask", t, func() {
 		ctx := memory.Use(context.Background())
-		ctx = installTestSecret(ctx)
+		ctx = common.InstallTestSecret(ctx)
 
 		tk, err := buildtoken.GenerateToken(ctx, 1, pb.TokenBody_TASK)
 		So(err, ShouldBeNil)
@@ -359,10 +360,9 @@ func TestUpdateBuildTask(t *testing.T) {
 	}
 
 	Convey("UpdateBuildTask", t, func() {
-		srv := &Builds{}
 		ctx := memory.Use(context.Background())
 		ctx = metrics.WithServiceInfo(ctx, "svc", "job", "ins")
-		ctx = installTestSecret(ctx)
+		ctx = common.InstallTestSecret(ctx)
 
 		tk, ctx := updateContextForNewBuildToken(ctx, 1)
 		datastore.GetTestable(ctx).AutoIndex(true)
@@ -374,7 +374,7 @@ func TestUpdateBuildTask(t *testing.T) {
 
 		// Helper function to call UpdateBuild.
 		updateBuildTask := func(ctx context.Context, req *pb.UpdateBuildTaskRequest) error {
-			_, err := srv.UpdateBuildTask(ctx, req)
+			_, err := UpdateBuildTask(ctx, req)
 			return err
 		}
 
@@ -444,7 +444,7 @@ func TestUpdateTaskEntity(t *testing.T) {
 	t.Parallel()
 	Convey("UpdateTaskEntity", t, func() {
 		ctx := memory.Use(context.Background())
-		ctx = installTestSecret(ctx)
+		ctx = common.InstallTestSecret(ctx)
 
 		tk, _ := buildtoken.GenerateToken(ctx, 1, pb.TokenBody_TASK)
 		t0 := testclock.TestRecentTimeUTC
