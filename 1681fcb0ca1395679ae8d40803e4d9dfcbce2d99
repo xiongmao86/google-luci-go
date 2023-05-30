@@ -16,6 +16,24 @@
       "message": "Should we have both the bug-filing threshold and priority threshold justification in the description every time?\n\nAnother option would be to justify the priority only, and fallback to the bug-filing threshold if the priority is unknown.",
       "revId": "1681fcb0ca1395679ae8d40803e4d9dfcbce2d99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66cc766_bcabc549",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-30T08:13:39Z",
+      "side": 1,
+      "message": "I have updated this to only justify the priority, as satisfying the bug-filing threshold should imply at least the lowest of the priority thresholds.",
+      "parentUuid": "d7218200_8e87ab55",
+      "revId": "1681fcb0ca1395679ae8d40803e4d9dfcbce2d99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
