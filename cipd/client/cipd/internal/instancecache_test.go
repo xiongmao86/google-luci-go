@@ -92,7 +92,7 @@ func TestInstanceCache(t *testing.T) {
 			before := fetchCalls
 			fetchM.Unlock()
 
-			cache.RequestInstances([]*InstanceRequest{
+			cache.RequestInstances(ctx, []*InstanceRequest{
 				{Context: ctx, Pin: pin},
 			})
 			res := cache.WaitInstance()
@@ -168,7 +168,7 @@ func TestInstanceCache(t *testing.T) {
 
 			So(countTempFiles(), ShouldEqual, 0)
 
-			cache.RequestInstances([]*InstanceRequest{
+			cache.RequestInstances(ctx, []*InstanceRequest{
 				{Context: ctx, Pin: pin(0)},
 			})
 			res := cache.WaitInstance()
@@ -183,7 +183,7 @@ func TestInstanceCache(t *testing.T) {
 			So(countTempFiles(), ShouldEqual, 0)
 
 			// Download the first time.
-			cache.RequestInstances([]*InstanceRequest{
+			cache.RequestInstances(ctx, []*InstanceRequest{
 				{Context: ctx, Pin: pin(0)},
 			})
 			res := cache.WaitInstance()
@@ -195,7 +195,7 @@ func TestInstanceCache(t *testing.T) {
 			So(countTempFiles(), ShouldEqual, 2)
 
 			// The second call grabs it from the cache.
-			cache.RequestInstances([]*InstanceRequest{
+			cache.RequestInstances(ctx, []*InstanceRequest{
 				{Context: ctx, Pin: pin(0)},
 			})
 			res = cache.WaitInstance()
@@ -209,7 +209,7 @@ func TestInstanceCache(t *testing.T) {
 			So(countTempFiles(), ShouldEqual, 1)
 
 			// Download the second time.
-			cache.RequestInstances([]*InstanceRequest{
+			cache.RequestInstances(ctx, []*InstanceRequest{
 				{Context: ctx, Pin: pin(0)},
 			})
 			res = cache.WaitInstance()
@@ -238,7 +238,7 @@ func TestInstanceCache(t *testing.T) {
 				cache.ParallelDownloads = 1
 				cache.Launch(ctx)
 
-				cache.RequestInstances(reqs)
+				cache.RequestInstances(ctx, reqs)
 				for i := 0; i < len(reqs); i++ {
 					res := cache.WaitInstance()
 					So(res.Err, ShouldBeNil)
@@ -254,7 +254,7 @@ func TestInstanceCache(t *testing.T) {
 
 				seen := map[int]struct{}{}
 
-				cache.RequestInstances(reqs)
+				cache.RequestInstances(ctx, reqs)
 				for i := 0; i < len(reqs); i++ {
 					res := cache.WaitInstance()
 					So(res.Err, ShouldBeNil)
@@ -271,7 +271,7 @@ func TestInstanceCache(t *testing.T) {
 				cache.ParallelDownloads = 4
 				cache.Launch(ctx)
 
-				cache.RequestInstances(reqs)
+				cache.RequestInstances(ctx, reqs)
 
 				// Make errCount fetches fail and rest succeed.
 				const errCount = 10
