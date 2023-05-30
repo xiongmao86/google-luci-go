@@ -74,6 +74,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e9c56b37_34cb620a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-05-30T01:02:47Z",
+      "side": 1,
+      "message": "I see, but my main motivation for now is to follow\nhttps://google.github.io/styleguide/go/decisions#:~:text\u003dDo%20not%20add%20a%20context%20member%20to%20a%20struct%20type.\n\nCan we remove router.Context.Context first?",
+      "parentUuid": "ddb92358_5fa04655",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 49
+      },
+      "revId": "1fd12b6dbd22a7ed2c11c5d83c3c0135e62201c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a8b332ae_8676c785",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 6
