@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d3ac22e_6cdd731c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-30T22:12:27Z",
+      "side": 1,
+      "message": "(Looks like this is not deployed on RBE side yet, but landing this CL is still OK as long as we don\u0027t yet use MAINTENANCE from Swarming bot code).",
+      "revId": "0410ce71550cfc3f74309a08d23c9005c9214ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
