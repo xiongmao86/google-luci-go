@@ -271,6 +271,12 @@ func ValidateFailureReason(fr *pb.FailureReason) error {
 	if len(fr.PrimaryErrorMessage) > maxLenPrimaryErrorMessage {
 		return errors.Reason("primary_error_message exceeds the maximum size of %d bytes", maxLenPrimaryErrorMessage).Err()
 	}
+
+	for i, errorMessage := range fr.ErrorMessages {
+		if len(errorMessage) > maxLenPrimaryErrorMessage {
+			return errors.Reason("error_messages[%d]: \"%s\" exceeds the maximum size of %d bytes", i, errorMessage, maxLenPrimaryErrorMessage).Err()
+		}
+	}
 	return nil
 }
 

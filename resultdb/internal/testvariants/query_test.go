@@ -178,6 +178,10 @@ func TestQueryTestVariants(t *testing.T) {
 
 		failureReason := &pb.FailureReason{
 			PrimaryErrorMessage: "primary error msg",
+			ErrorMessages: []string{
+				"primary error msg",
+				"primary error msg2",
+			},
 		}
 		failureReasonBytes, _ := proto.Marshal(failureReason)
 		properties := &structpb.Struct{
@@ -255,6 +259,10 @@ func TestQueryTestVariants(t *testing.T) {
 						SummaryHtml: "SummaryHtml",
 						FailureReason: &pb.FailureReason{
 							PrimaryErrorMessage: "primary error msg",
+							ErrorMessages: []string{
+								"primary error msg",
+								"primary error msg2",
+							},
 						},
 						Properties: &structpb.Struct{
 							Fields: map[string]*structpb.Value{
@@ -691,6 +699,10 @@ func TestQueryTestVariants(t *testing.T) {
 							Duration:  duration,
 							FailureReason: &pb.FailureReason{
 								PrimaryErrorMessage: "primary error msg",
+								ErrorMessages: []string{
+									"primary error msg",
+									"primary error msg2",
+								},
 							},
 							IsMasked: true,
 						},
@@ -762,6 +774,10 @@ func TestQueryTestVariants(t *testing.T) {
 							SummaryHtml: "SummaryHtml",
 							FailureReason: &pb.FailureReason{
 								PrimaryErrorMessage: "primary error msg",
+								ErrorMessages: []string{
+									"primary error msg",
+									"primary error msg2",
+								},
 							},
 							Properties: &structpb.Struct{
 								Fields: map[string]*structpb.Value{

@@ -86,6 +86,10 @@ func validCreateTestResultRequest(now time.Time, invName, testID string) *pb.Cre
 			},
 			FailureReason: &pb.FailureReason{
 				PrimaryErrorMessage: "got 1, want 0",
+				ErrorMessages: []string{
+					"got 1, want 0",
+					"got 2, want 1",
+				},
 			},
 			Properties: properties,
 		},

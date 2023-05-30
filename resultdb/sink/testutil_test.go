@@ -129,6 +129,10 @@ func validTestResult() (*sinkpb.TestResult, func()) {
 		},
 		FailureReason: &pb.FailureReason{
 			PrimaryErrorMessage: "This is a failure message.",
+			ErrorMessages: []string{
+				"This is a failure message.",
+				"This is a failure message2.",
+			},
 		},
 	}, cleanup
 }
