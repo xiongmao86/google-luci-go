@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8dbd8b3f_f20212a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2023-05-30T19:54:24Z",
+      "side": 1,
+      "message": "If you don\u0027t want to encourage this, it\u0027s fine to not document then.",
+      "parentUuid": "9fcf7218_e8d153a3",
+      "revId": "8cdc8b588bf08404e386e07e343118cafa60c04a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3d232361_d1cdb764",
         "filename": "lucicfg/starlark/stdlib/internal/luci/rules/buildbucket_notification_topic.star",
         "patchSetId": 1
