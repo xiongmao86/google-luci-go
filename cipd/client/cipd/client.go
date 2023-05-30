@@ -1764,7 +1764,7 @@ func (c *clientImpl) FetchInstance(ctx context.Context, pin common.Pin) (src pkg
 	}
 	defer cache.Close(ctx)
 
-	cache.RequestInstances([]*internal.InstanceRequest{
+	cache.RequestInstances(ctx, []*internal.InstanceRequest{
 		{Context: ctx, Pin: pin},
 	})
 	res := cache.WaitInstance()
@@ -1999,7 +1999,7 @@ func (c *clientImpl) EnsurePackages(ctx context.Context, allPins common.PinSlice
 			},
 		}
 	}
-	cache.RequestInstances(reqs)
+	cache.RequestInstances(ctx, reqs)
 
 	// While packages are being fetched, do maintenance operations that do not
 	// require package data (removals and restoration of broken symlinks).
@@ -2104,7 +2104,7 @@ func (c *clientImpl) EnsurePackages(ctx context.Context, allPins common.PinSlice
 			// admission check, it passed, and we don't need an activity for it
 			// anymore.
 
-			cache.RequestInstances([]*internal.InstanceRequest{
+			cache.RequestInstances(ctx, []*internal.InstanceRequest{
 				{
 					Context: refetchCtx,
 					Done:    refetchDone,
