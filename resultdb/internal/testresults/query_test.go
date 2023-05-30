@@ -370,6 +370,10 @@ func TestQueryTestResults(t *testing.T) {
 			expected := insert.MakeTestResults("inv1", "DoFailureReason", nil, pb.TestStatus_PASS)
 			expected[0].FailureReason = &pb.FailureReason{
 				PrimaryErrorMessage: "want true, got false",
+				ErrorMessages: []string{
+					"want true, got false",
+					"want false, got true",
+				},
 			}
 			testutil.MustApply(ctx, insert.Invocation("inv", pb.Invocation_ACTIVE, nil))
 			testutil.MustApply(ctx, insert.TestResultMessages(expected)...)
@@ -619,6 +623,10 @@ func TestToLimitedData(t *testing.T) {
 				},
 				FailureReason: &pb.FailureReason{
 					PrimaryErrorMessage: "an error message",
+					ErrorMessages: []string{
+						"an error message",
+						"an error message2",
+					},
 				},
 				Properties: &structpb.Struct{
 					Fields: map[string]*structpb.Value{
@@ -639,6 +647,10 @@ func TestToLimitedData(t *testing.T) {
 				VariantHash: variantHash,
 				FailureReason: &pb.FailureReason{
 					PrimaryErrorMessage: "an error message",
+					ErrorMessages: []string{
+						"an error message",
+						"an error message2",
+					},
 				},
 				IsMasked: true,
 			}
@@ -680,6 +692,10 @@ func TestToLimitedData(t *testing.T) {
 				},
 				FailureReason: &pb.FailureReason{
 					PrimaryErrorMessage: strings.Repeat("a very long error message", 10),
+					ErrorMessages: []string{
+						strings.Repeat("a very long error message", 10),
+						strings.Repeat("a very long error message2", 10),
+					},
 				},
 				Properties: &structpb.Struct{
 					Fields: map[string]*structpb.Value{
@@ -700,6 +716,10 @@ func TestToLimitedData(t *testing.T) {
 				VariantHash: variantHash,
 				FailureReason: &pb.FailureReason{
 					PrimaryErrorMessage: strings.Repeat("a very long error message", 10)[:limitedReasonLength] + "...",
+					ErrorMessages: []string{
+						strings.Repeat("a very long error message", 10)[:limitedReasonLength] + "...",
+						strings.Repeat("a very long error message2", 10)[:limitedReasonLength] + "...",
+					},
 				},
 				IsMasked: true,
 			}
