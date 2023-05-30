@@ -16,6 +16,24 @@
       "message": "To avoid Unicode gremlins down the track...\n\nRunning the following in Spanner:\nSELECT \u0027\\u00c5\u0027 as a, \u0027\\u0041\\u030a\u0027 as b, \u0027\\u00c5\u0027 \u003d \u0027\\u0041\\u030a\u0027 as c\n\nOutput:\nÅ, Å, false\n\nI see that string equality in Spanner is not defined on normalised strings, but on the sequence of unicode code points. This suggests two canonically equivalent Test IDs (which will look identical on the UI!) are not equivalent in Spanner. I am not sure what treatment of Unicode we are aiming for here, but that seems like an obvious possible source of user confusion (imagine having two test variants with the same name, modulo normalisation).\n\nThe general recommendation (I believe) is to store all Unicode in Normalisation Form C [1]. Similarly, any ResultDB validation regarding duplicate test IDs in requests (if any) might need to use normalisation form C. I suppose the easiest way to do this would be to reject any input that is not in Normalisation Form C (it seems AIP-210 [2] also recommends this).\n\nI am not a Unicode expert so it might be worth reading a bit wider if there are other common pitfalls.\n\nI note [3] has a discussion of Unicode handling in go.\n\n[1] https://unicode.org/reports/tr15/\n[2] https://google.aip.dev/210#unique-identifiers\n[3] https://go.dev/blog/normalization",
       "revId": "53a061fde4b80bda522bebdab3b216a357fc11de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f919d7_280093d7",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-05-30T03:13:25Z",
+      "side": 1,
+      "message": "Agreed, sorry I forgot to add the actual verification at first.\n\nAlso, I checked this with Robbie, the standard going forward for LUCI will be all strings should be NFC, but it will only be enforced on an as-implemented basis.",
+      "parentUuid": "64203bbb_977ca28e",
+      "revId": "53a061fde4b80bda522bebdab3b216a357fc11de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
