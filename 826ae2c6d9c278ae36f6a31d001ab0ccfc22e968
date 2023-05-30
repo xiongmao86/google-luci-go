@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "602fd7d3_05cae5ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-30T04:05:15Z",
+      "side": 1,
+      "message": "Tsmon metrics: https://screenshot.googleplex.com/BSgivqhESK3t8Xy",
+      "revId": "826ae2c6d9c278ae36f6a31d001ab0ccfc22e968",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
