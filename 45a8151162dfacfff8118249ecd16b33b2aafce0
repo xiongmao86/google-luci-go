@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cee8614_e7d0f143",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-30T17:19:55Z",
+      "side": 1,
+      "message": "PTAL. Enabling the UpdateBuildTask as pubsub handler will come in next CL. This CL is just the refactor and moving UpdateBuildTask from rpc to task.",
+      "revId": "45a8151162dfacfff8118249ecd16b33b2aafce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

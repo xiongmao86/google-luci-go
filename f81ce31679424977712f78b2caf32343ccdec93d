@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c0d81501_b48cf664",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-30T17:19:55Z",
+      "side": 1,
+      "message": "I reworded the commit message and redid the CL to only move functions we needed to move.",
+      "parentUuid": "aa12b00e_0c22e099",
+      "range": {
+        "startLine": 7,
+        "startChar": 14,
+        "endLine": 7,
+        "endChar": 37
+      },
+      "revId": "f81ce31679424977712f78b2caf32343ccdec93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "faf2577a_5037f96d",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -54,6 +78,30 @@
       "writtenOn": "2023-05-26T18:45:48Z",
       "side": 1,
       "message": "Is this intentional? Should you delete it?",
+      "range": {
+        "startLine": 150,
+        "startChar": 2,
+        "endLine": 150,
+        "endChar": 67
+      },
+      "revId": "f81ce31679424977712f78b2caf32343ccdec93d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db02274e_048b8ff1",
+        "filename": "buildbucket/proto/builds_service.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1551397
+      },
+      "writtenOn": "2023-05-30T17:19:55Z",
+      "side": 1,
+      "message": "forgot about this! removed.",
+      "parentUuid": "38dd2049_833aa6c9",
       "range": {
         "startLine": 150,
         "startChar": 2,
