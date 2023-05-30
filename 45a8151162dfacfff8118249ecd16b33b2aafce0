@@ -16,6 +16,29 @@
       "message": "PTAL. Enabling the UpdateBuildTask as pubsub handler will come in next CL. This CL is just the refactor and moving UpdateBuildTask from rpc to task.",
       "revId": "45a8151162dfacfff8118249ecd16b33b2aafce0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f7b9602_cab3ffc1",
+        "filename": "buildbucket/appengine/tasks/update_build_task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2023-05-30T18:37:35Z",
+      "side": 1,
+      "message": "Are you sure about this? I don\u0027t think the build task token can be attached with Pub/Sub messages...",
+      "range": {
+        "startLine": 128,
+        "startChar": 17,
+        "endLine": 128,
+        "endChar": 30
+      },
+      "revId": "45a8151162dfacfff8118249ecd16b33b2aafce0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
