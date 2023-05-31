@@ -136,10 +136,10 @@ export class MiloInternal {
 
   constructor(client: PrpcClientExt) {
     this.cachedCallFn = cached(
-      (method: string, message: object) => client.call(MiloInternal.SERVICE, method, message),
-      {
-        key: (method, message) => `${method}-${stableStringify(message)}`,
-      }
+        (method: string, message: object) => client.call(MiloInternal.SERVICE, method, message),
+        {
+          key: (method, message) => `${method}-${stableStringify(message)}`,
+        },
     );
   }
 

@@ -75,7 +75,7 @@ const V_GRID_LINE_MAX_GAP = 80;
 export class TimelineTabElement extends MiloBaseElement {
   @observable.ref
   @consumeStore()
-  store!: StoreInstance;
+    store!: StoreInstance;
 
   @observable.ref private totalWidth!: number;
   @observable.ref private bodyWidth!: number;
@@ -141,15 +141,15 @@ export class TimelineTabElement extends MiloBaseElement {
 
     // Calc attributes shared among components.
     this.scaleTime = scaleTime()
-      // Add a bit of padding to ensure everything renders in the viewport.
-      .domain([startTime - padding, endTime + padding])
-      // Ensure the right border is rendered within the viewport, while the left
-      // border overlaps with the right border of the side-panel.
-      .range([-HALF_BORDER_SIZE, this.bodyWidth - HALF_BORDER_SIZE]);
+    // Add a bit of padding to ensure everything renders in the viewport.
+        .domain([startTime - padding, endTime + padding])
+    // Ensure the right border is rendered within the viewport, while the left
+    // border overlaps with the right border of the side-panel.
+        .range([-HALF_BORDER_SIZE, this.bodyWidth - HALF_BORDER_SIZE]);
     this.scaleStep = scaleLinear()
-      .domain([0, build.steps.length])
-      // Ensure the top and bottom borders are not rendered.
-      .range([-HALF_BORDER_SIZE, this.bodyHeight + HALF_BORDER_SIZE]);
+        .domain([0, build.steps.length])
+    // Ensure the top and bottom borders are not rendered.
+        .range([-HALF_BORDER_SIZE, this.bodyHeight + HALF_BORDER_SIZE]);
 
     const maxInterval = (endTime - startTime + 2 * padding) / (this.bodyWidth / V_GRID_LINE_MAX_GAP);
 
@@ -167,30 +167,30 @@ export class TimelineTabElement extends MiloBaseElement {
 
     this.headerEle = document.createElement('div');
     const svg = d3Select(this.headerEle)
-      .attr('id', 'header')
-      .append('svg')
-      .attr('viewport', `0 0 ${this.totalWidth} ${TOP_AXIS_HEIGHT}`);
+        .attr('id', 'header')
+        .append('svg')
+        .attr('viewport', `0 0 ${this.totalWidth} ${TOP_AXIS_HEIGHT}`);
 
     svg
-      .append('text')
-      .attr('x', TEXT_MARGIN)
-      .attr('y', TOP_AXIS_HEIGHT - TEXT_MARGIN / 2)
-      .attr('font-weight', '500')
-      .text('Build Start Time: ' + build.startTime!.toFormat(NUMERIC_TIME_FORMAT));
+        .append('text')
+        .attr('x', TEXT_MARGIN)
+        .attr('y', TOP_AXIS_HEIGHT - TEXT_MARGIN / 2)
+        .attr('font-weight', '500')
+        .text('Build Start Time: ' + build.startTime!.toFormat(NUMERIC_TIME_FORMAT));
 
     const headerRootGroup = svg
-      .append('g')
-      .attr('transform', `translate(${SIDE_PANEL_WIDTH}, ${TOP_AXIS_HEIGHT - HALF_BORDER_SIZE})`);
+        .append('g')
+        .attr('transform', `translate(${SIDE_PANEL_WIDTH}, ${TOP_AXIS_HEIGHT - HALF_BORDER_SIZE})`);
     const topAxis = axisTop(this.scaleTime).ticks(this.timeInterval);
     headerRootGroup.call(topAxis);
 
     this.relativeTimeText = headerRootGroup
-      .append('text')
-      .style('opacity', 0)
-      .attr('id', 'relative-time')
-      .attr('fill', 'red')
-      .attr('y', -TEXT_HEIGHT - TEXT_MARGIN)
-      .attr('text-anchor', 'end');
+        .append('text')
+        .style('opacity', 0)
+        .attr('id', 'relative-time')
+        .attr('fill', 'red')
+        .attr('y', -TEXT_HEIGHT - TEXT_MARGIN)
+        .attr('text-anchor', 'end');
 
     // Top border for the side panel.
     headerRootGroup.append('line').attr('x1', -SIDE_PANEL_WIDTH).attr('stroke', 'var(--default-text-color)');
@@ -201,17 +201,17 @@ export class TimelineTabElement extends MiloBaseElement {
 
     this.footerEle = document.createElement('div');
     const svg = d3Select(this.footerEle)
-      .attr('id', 'footer')
-      .append('svg')
-      .attr('viewport', `0 0 ${this.totalWidth} ${BOTTOM_AXIS_HEIGHT}`);
+        .attr('id', 'footer')
+        .append('svg')
+        .attr('viewport', `0 0 ${this.totalWidth} ${BOTTOM_AXIS_HEIGHT}`);
 
     if (build.endTime) {
       svg
-        .append('text')
-        .attr('x', TEXT_MARGIN)
-        .attr('y', TEXT_HEIGHT + TEXT_MARGIN / 2)
-        .attr('font-weight', '500')
-        .text('Build End Time: ' + build.endTime.toFormat(NUMERIC_TIME_FORMAT));
+          .append('text')
+          .attr('x', TEXT_MARGIN)
+          .attr('y', TEXT_HEIGHT + TEXT_MARGIN / 2)
+          .attr('font-weight', '500')
+          .text('Build End Time: ' + build.endTime.toFormat(NUMERIC_TIME_FORMAT));
     }
 
     const footerRootGroup = svg.append('g').attr('transform', `translate(${SIDE_PANEL_WIDTH}, ${HALF_BORDER_SIZE})`);
@@ -227,41 +227,41 @@ export class TimelineTabElement extends MiloBaseElement {
 
     this.sidePanelEle = document.createElement('div');
     const svg = d3Select(this.sidePanelEle)
-      .style('width', SIDE_PANEL_WIDTH + 'px')
-      .style('height', this.bodyHeight + 'px')
-      .attr('id', 'side-panel')
-      .append('svg')
-      .attr('viewport', `0 0 ${SIDE_PANEL_WIDTH} ${this.bodyHeight}`);
+        .style('width', SIDE_PANEL_WIDTH + 'px')
+        .style('height', this.bodyHeight + 'px')
+        .attr('id', 'side-panel')
+        .append('svg')
+        .attr('viewport', `0 0 ${SIDE_PANEL_WIDTH} ${this.bodyHeight}`);
 
     // Grid lines
     const horizontalGridLines = axisLeft(this.scaleStep)
-      .ticks(build.steps.length)
-      .tickFormat(() => '')
-      .tickSize(-SIDE_PANEL_WIDTH)
-      .tickFormat(() => '');
+        .ticks(build.steps.length)
+        .tickFormat(() => '')
+        .tickSize(-SIDE_PANEL_WIDTH)
+        .tickFormat(() => '');
     svg.append('g').attr('class', 'grid').call(horizontalGridLines);
 
     for (const [i, step] of enumerate(build.steps)) {
       const stepGroup = svg
-        .append('g')
-        .attr('class', BUILD_STATUS_CLASS_MAP[step.status])
-        .attr('transform', `translate(0, ${i * ROW_HEIGHT})`);
+          .append('g')
+          .attr('class', BUILD_STATUS_CLASS_MAP[step.status])
+          .attr('transform', `translate(0, ${i * ROW_HEIGHT})`);
 
       const rect = stepGroup
-        .append('rect')
-        .attr('x', STEP_MARGIN + BORDER_SIZE)
-        .attr('y', STEP_MARGIN)
-        .attr('width', SIDE_PANEL_RECT_WIDTH)
-        .attr('height', STEP_HEIGHT);
+          .append('rect')
+          .attr('x', STEP_MARGIN + BORDER_SIZE)
+          .attr('y', STEP_MARGIN)
+          .attr('width', SIDE_PANEL_RECT_WIDTH)
+          .attr('height', STEP_HEIGHT);
       this.installStepInteractionHandlers(rect, step);
 
       const listItem = stepGroup
-        .append('foreignObject')
-        .attr('class', 'not-intractable')
-        .attr('x', LIST_ITEM_X_OFFSET + step.depth * STEP_IDENT)
-        .attr('y', LIST_ITEM_Y_OFFSET)
-        .attr('height', STEP_HEIGHT - LIST_ITEM_Y_OFFSET)
-        .attr('width', LIST_ITEM_WIDTH);
+          .append('foreignObject')
+          .attr('class', 'not-intractable')
+          .attr('x', LIST_ITEM_X_OFFSET + step.depth * STEP_IDENT)
+          .attr('y', LIST_ITEM_Y_OFFSET)
+          .attr('height', STEP_HEIGHT - LIST_ITEM_Y_OFFSET)
+          .attr('width', LIST_ITEM_WIDTH);
       listItem.append('xhtml:span').text(step.listNumber + ' ');
       const stepText = listItem.append('xhtml:span').text(step.selfName);
 
@@ -272,18 +272,18 @@ export class TimelineTabElement extends MiloBaseElement {
 
     // Left border.
     svg
-      .append('line')
-      .attr('x1', HALF_BORDER_SIZE)
-      .attr('x2', HALF_BORDER_SIZE)
-      .attr('y2', this.bodyHeight)
-      .attr('stroke', 'var(--default-text-color)');
+        .append('line')
+        .attr('x1', HALF_BORDER_SIZE)
+        .attr('x2', HALF_BORDER_SIZE)
+        .attr('y2', this.bodyHeight)
+        .attr('stroke', 'var(--default-text-color)');
     // Right border.
     svg
-      .append('line')
-      .attr('x1', SIDE_PANEL_WIDTH - HALF_BORDER_SIZE)
-      .attr('x2', SIDE_PANEL_WIDTH - HALF_BORDER_SIZE)
-      .attr('y2', this.bodyHeight)
-      .attr('stroke', 'var(--default-text-color)');
+        .append('line')
+        .attr('x1', SIDE_PANEL_WIDTH - HALF_BORDER_SIZE)
+        .attr('x2', SIDE_PANEL_WIDTH - HALF_BORDER_SIZE)
+        .attr('y2', this.bodyHeight)
+        .attr('stroke', 'var(--default-text-color)');
   }
 
   private renderBody() {
@@ -291,23 +291,23 @@ export class TimelineTabElement extends MiloBaseElement {
 
     this.bodyEle = document.createElement('div');
     const svg = d3Select(this.bodyEle)
-      .attr('id', 'body')
-      .style('width', this.bodyWidth + 'px')
-      .style('height', this.bodyHeight + 'px')
-      .append('svg')
-      .attr('viewport', `0 0 ${this.bodyWidth} ${this.bodyHeight}`);
+        .attr('id', 'body')
+        .style('width', this.bodyWidth + 'px')
+        .style('height', this.bodyHeight + 'px')
+        .append('svg')
+        .attr('viewport', `0 0 ${this.bodyWidth} ${this.bodyHeight}`);
 
     // Grid lines
     const verticalGridLines = axisTop(this.scaleTime)
-      .ticks(this.timeInterval)
-      .tickSize(-this.bodyHeight)
-      .tickFormat(() => '');
+        .ticks(this.timeInterval)
+        .tickSize(-this.bodyHeight)
+        .tickFormat(() => '');
     svg.append('g').attr('class', 'grid').call(verticalGridLines);
     const horizontalGridLines = axisLeft(this.scaleStep)
-      .ticks(build.steps.length)
-      .tickFormat(() => '')
-      .tickSize(-this.bodyWidth)
-      .tickFormat(() => '');
+        .ticks(build.steps.length)
+        .tickFormat(() => '')
+        .tickSize(-this.bodyWidth)
+        .tickFormat(() => '');
     svg.append('g').attr('class', 'grid').call(horizontalGridLines);
 
     for (const [i, step] of enumerate(build.steps)) {
@@ -315,29 +315,29 @@ export class TimelineTabElement extends MiloBaseElement {
       const end = this.scaleTime(step.endTime?.toMillis() || this.nowTimestamp);
 
       const stepGroup = svg
-        .append('g')
-        .attr('class', BUILD_STATUS_CLASS_MAP[step.status])
-        .attr('transform', `translate(${start}, ${i * ROW_HEIGHT})`);
+          .append('g')
+          .attr('class', BUILD_STATUS_CLASS_MAP[step.status])
+          .attr('transform', `translate(${start}, ${i * ROW_HEIGHT})`);
 
       // Add extra width so tiny steps are visible.
       const width = end - start + STEP_EXTRA_WIDTH;
 
       stepGroup
-        .append('rect')
-        .attr('x', -STEP_EXTRA_WIDTH / 2)
-        .attr('y', STEP_MARGIN)
-        .attr('width', width)
-        .attr('height', STEP_HEIGHT);
+          .append('rect')
+          .attr('x', -STEP_EXTRA_WIDTH / 2)
+          .attr('y', STEP_MARGIN)
+          .attr('width', width)
+          .attr('height', STEP_HEIGHT);
 
       const isWide = width > this.bodyWidth * 0.33;
       const nearEnd = end > this.bodyWidth * 0.66;
 
       const stepText = stepGroup
-        .append('text')
-        .attr('text-anchor', isWide || !nearEnd ? 'start' : 'end')
-        .attr('x', isWide ? TEXT_MARGIN : nearEnd ? -TEXT_MARGIN : width + TEXT_MARGIN)
-        .attr('y', STEP_TEXT_OFFSET)
-        .text(step.listNumber + ' ' + step.selfName);
+          .append('text')
+          .attr('text-anchor', isWide || !nearEnd ? 'start' : 'end')
+          .attr('x', isWide ? TEXT_MARGIN : nearEnd ? -TEXT_MARGIN : width + TEXT_MARGIN)
+          .attr('y', STEP_TEXT_OFFSET)
+          .text(step.listNumber + ' ' + step.selfName);
 
       // Wail until the next event cycle so stepText is rendered when we call
       // this.getBBox();
@@ -345,19 +345,21 @@ export class TimelineTabElement extends MiloBaseElement {
         // Rebind this so we can access it in the function below.
         const timelineTab = this; // eslint-disable-line @typescript-eslint/no-this-alias
 
-        stepText.each(function () {
+        stepText.each(function() {
+          // This is the standard d3 API.
+          // eslint-disable-next-line no-invalid-this
           const textBBox = this.getBBox();
           const x1 = Math.min(textBBox.x, -STEP_EXTRA_WIDTH / 2);
           const x2 = Math.max(textBBox.x + textBBox.width, STEP_MARGIN + width);
 
           // This makes the step text easier to interact with.
           const eventTargetRect = stepGroup
-            .append('rect')
-            .attr('x', x1)
-            .attr('y', STEP_MARGIN)
-            .attr('width', x2 - x1)
-            .attr('height', STEP_HEIGHT)
-            .attr('class', 'invisible');
+              .append('rect')
+              .attr('x', x1)
+              .attr('y', STEP_MARGIN)
+              .attr('width', x2 - x1)
+              .attr('height', STEP_HEIGHT)
+              .attr('class', 'invisible');
 
           timelineTab.installStepInteractionHandlers(eventTargetRect, step);
         });
@@ -365,12 +367,12 @@ export class TimelineTabElement extends MiloBaseElement {
     }
 
     const yRuler = svg
-      .append('line')
-      .style('opacity', 0)
-      .attr('stroke', 'red')
-      .attr('pointer-events', 'none')
-      .attr('y1', 0)
-      .attr('y2', this.bodyHeight);
+        .append('line')
+        .style('opacity', 0)
+        .attr('stroke', 'red')
+        .attr('pointer-events', 'none')
+        .attr('y1', 0)
+        .attr('y2', this.bodyHeight);
 
     let svgBox: DOMRect | null = null;
     svg.on('mouseover', () => {
@@ -398,19 +400,19 @@ export class TimelineTabElement extends MiloBaseElement {
 
     // Right border.
     svg
-      .append('line')
-      .attr('x1', this.bodyWidth - HALF_BORDER_SIZE)
-      .attr('x2', this.bodyWidth - HALF_BORDER_SIZE)
-      .attr('y2', this.bodyHeight)
-      .attr('stroke', 'var(--default-text-color)');
+        .append('line')
+        .attr('x1', this.bodyWidth - HALF_BORDER_SIZE)
+        .attr('x2', this.bodyWidth - HALF_BORDER_SIZE)
+        .attr('y2', this.bodyHeight)
+        .attr('stroke', 'var(--default-text-color)');
   }
 
   /**
    * Installs handlers for interacting with a step object.
    */
   private installStepInteractionHandlers<T extends BaseType>(
-    ele: Selection<T, unknown, null, undefined>,
-    step: StepExt
+      ele: Selection<T, unknown, null, undefined>,
+      step: StepExt,
   ) {
     const logUrl = step.logs[0]?.viewUrl;
     if (logUrl) {
@@ -421,10 +423,10 @@ export class TimelineTabElement extends MiloBaseElement {
     }
 
     ele
-      .on('mouseover', (e: MouseEvent) => {
-        const tooltip = document.createElement('div');
-        render(
-          html`
+        .on('mouseover', (e: MouseEvent) => {
+          const tooltip = document.createElement('div');
+          render(
+              html`
             <table>
               <tr>
                 <td colspan="2">${logUrl ? 'Click to open associated log.' : html`<b>No associated log.</b>`}</td>
@@ -439,11 +441,11 @@ export class TimelineTabElement extends MiloBaseElement {
               <tr>
                 <td>Ended:</td>
                 <td>${
-                  step.endTime
-                    ? step.endTime.toFormat(NUMERIC_TIME_FORMAT) +
-                      ` (after ${displayDuration(step.endTime.diff(this.store.buildPage.build!.startTime!))})`
-                    : 'N/A'
-                }</td>
+                  step.endTime ?
+                    step.endTime.toFormat(NUMERIC_TIME_FORMAT) +
+                      ` (after ${displayDuration(step.endTime.diff(this.store.buildPage.build!.startTime!))})` :
+                    'N/A'
+}</td>
               </tr>
               <tr>
                 <td>Duration:</td>
@@ -451,22 +453,22 @@ export class TimelineTabElement extends MiloBaseElement {
               </tr>
             </div>
           `,
-          tooltip
-        );
-
-        window.dispatchEvent(
-          new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
-            detail: {
               tooltip,
-              targetRect: (e.target as HTMLElement).getBoundingClientRect(),
-              gapSize: 5,
-            },
-          })
-        );
-      })
-      .on('mouseout', () => {
-        window.dispatchEvent(new CustomEvent<HideTooltipEventDetail>('hide-tooltip', { detail: { delay: 0 } }));
-      });
+          );
+
+          window.dispatchEvent(
+              new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
+                detail: {
+                  tooltip,
+                  targetRect: (e.target as HTMLElement).getBoundingClientRect(),
+                  gapSize: 5,
+                },
+              }),
+          );
+        })
+        .on('mouseout', () => {
+          window.dispatchEvent(new CustomEvent<HideTooltipEventDetail>('hide-tooltip', { detail: { delay: 0 } }));
+        });
   }
 
   static styles = [
@@ -585,7 +587,7 @@ declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace JSX {
     interface IntrinsicElements {
-      'milo-timeline-tab': {};
+      'milo-timeline-tab': Record<string, never>;
     }
   }
 }

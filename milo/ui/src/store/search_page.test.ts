@@ -87,6 +87,9 @@ describe('SearchPage', () => {
       (req: ListBuildersRequest, cacheOpt?: CacheOption) => Promise<ListBuildersResponse>
     >;
 
+    // The finish is signaled via a callback. It's easier to use `done` instead
+    // of returning a promise.
+    // eslint-disable-next-line jest/no-done-callback
     beforeEach((done) => {
       testStore = TestStore.create();
       listBuildersStub = jest.spyOn(testStore.services.milo!, 'listBuilders');

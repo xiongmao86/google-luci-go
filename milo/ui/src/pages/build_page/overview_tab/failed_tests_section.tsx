@@ -68,8 +68,8 @@ export const FailedTestSection = observer(() => {
   const displayedTVCount = Math.min(testLoader.unfilteredUnexpectedVariantsCount, MAX_DISPLAYED_UNEXPECTED_TESTS);
 
   const groupDefs = invState.groupers
-    .filter(([key]) => key !== 'status')
-    .map(([key, getter]) => [getPropKeyLabel(key), getter] as [string, typeof getter]);
+      .filter(([key]) => key !== 'status')
+      .map(([key, getter]) => [getPropKeyLabel(key), getter] as [string, typeof getter]);
 
   const lists: JSX.Element[] = [];
 
@@ -78,30 +78,31 @@ export const FailedTestSection = observer(() => {
   renderTestList: for (const group of testLoader.groupedUnfilteredUnexpectedVariants) {
     if (groupDefs.length !== 0) {
       lists.push(
-        <h4>
-          {groupDefs.map(([label, getter]) => (
-            <>
-              {label}: {getter(group[0])}
-            </>
-          ))}
-        </h4>
+          <h4>
+            {groupDefs.map(([label, getter]) => (
+              <>
+                {label}: {getter(group[0])}
+              </>
+            ))}
+          </h4>,
       );
     }
 
     for (const testVariant of group) {
-      const q = Object.entries(testVariant.variant?.def || {}).map(([dimension, value]) =>
-          `V:${encodeURIComponent(dimension)}=${encodeURIComponent(value)}`).join(' ');
+      const q = Object.entries(testVariant.variant?.def || {})
+          .map(([dimension, value]) => `V:${encodeURIComponent(dimension)}=${encodeURIComponent(value)}`)
+          .join(' ');
       lists.push(
-        <TestVariantEntry
-          key={testVariant.testId + '|' + testVariant.variantHash}
-          variant={testVariant}
-          columnGetters={invState.columnGetters}
-          historyUrl={urlSetSearchQueryParam(
-            getTestHistoryURLPath(store.buildPage.build!.data.builder.project, testVariant.testId),
-            'q',
-            q
-          )}
-        />
+          <TestVariantEntry
+            key={testVariant.testId + '|' + testVariant.variantHash}
+            variant={testVariant}
+            columnGetters={invState.columnGetters}
+            historyUrl={urlSetSearchQueryParam(
+                getTestHistoryURLPath(store.buildPage.build!.data.builder.project, testVariant.testId),
+                'q',
+                q,
+            )}
+          />,
       );
       remainingEntry--;
       if (remainingEntry === 0) {

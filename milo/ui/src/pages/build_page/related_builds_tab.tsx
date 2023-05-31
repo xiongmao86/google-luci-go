@@ -55,7 +55,7 @@ const RelatedBuildsTableRow = observer(({ index, build }: RelatedBuildsTableRowP
     <>
       <TableRow
         sx={{
-          backgroundColor: index % 2 === 0 ? 'var(--block-background-color)' : '',
+          'backgroundColor': index % 2 === 0 ? 'var(--block-background-color)' : '',
           '& > td': { borderBottom: 'unset' },
         }}
       >
@@ -88,9 +88,9 @@ const RelatedBuildsTableRow = observer(({ index, build }: RelatedBuildsTableRowP
             <Box
               className={`${BUILD_STATUS_CLASS_MAP[build.data.status]}-bg`}
               sx={{
-                padding: '0 10px',
-                clear: 'both',
-                overflowWrap: 'break-word',
+                'padding': '0 10px',
+                'clear': 'both',
+                'overflowWrap': 'break-word',
                 '& pre': {
                   whiteSpace: 'pre-wrap',
                   overflowWrap: 'break-word',

@@ -26,9 +26,9 @@ export const CRITICAL_HEADERS = Object.freeze(['accept', 'content-type', 'author
  * function consumes the request body.
  */
 export async function genCacheKeyForPrpcRequest(
-  prefix: string,
-  req: Request,
-  additionalCriticalHeaderKeys: readonly string[] = []
+    prefix: string,
+    req: Request,
+    additionalCriticalHeaderKeys: readonly string[] = [],
 ) {
   // We don't clone the req here so the caller can avoid cloning if they
   // don't need to reuse the request body.
@@ -64,13 +64,13 @@ export function removeDefaultProps(obj: unknown): unknown {
   // Also check `&& obj` because `typeof null === 'object'`.
   if (typeof obj === 'object' && obj) {
     return Object.fromEntries(
-      Object.entries(obj).flatMap(([key, item]) => {
-        if (!item || (Array.isArray(item) && item.length === 0)) {
-          return [] as Array<[string, unknown]>;
-        } else {
-          return [[key, removeDefaultProps(item)]] as Array<[string, unknown]>;
-        }
-      })
+        Object.entries(obj).flatMap(([key, item]) => {
+          if (!item || (Array.isArray(item) && item.length === 0)) {
+            return [] as Array<[string, unknown]>;
+          } else {
+            return [[key, removeDefaultProps(item)]] as Array<[string, unknown]>;
+          }
+        }),
     );
   }
   return obj;

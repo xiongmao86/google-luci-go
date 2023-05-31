@@ -41,16 +41,16 @@ export class AssociatedBugsTooltipElement extends MobxLitElement {
             <td colspan="2">This failure is associated with the following bug(s):</td>
           </tr>
           ${bugClusters.map(
-            (c) =>
-              html`
+      (c) =>
+        html`
                 <tr class="row">
                   <td><a href=${c.bug!.url}>${c.bug!.linkText}</a></td>
                   <td>
                     <a href=${makeRuleLink(this.project, c.clusterId.id)} target="_blank">Failures</a>
                   </td>
                 </tr>
-              `
-          )}
+              `,
+  )}
         </tbody>
       </table>
     `;

@@ -44,7 +44,7 @@ export class TestHistoryDurationGraphElement extends MiloBaseElement {
     return html`
       <svg id="graph" height=${CELL_SIZE * variants.length}>
         ${variants.map(
-          ([vHash], i) => svg`
+      ([vHash], i) => svg`
             <g transform="translate(1, ${i * CELL_SIZE})">
               <rect
                 x="-1"
@@ -54,8 +54,8 @@ export class TestHistoryDurationGraphElement extends MiloBaseElement {
               />
               ${this.renderRow(vHash)}
             </g>
-          `
-        )}
+          `,
+  )}
       </svg>
     `;
   }
@@ -102,8 +102,8 @@ export class TestHistoryDurationGraphElement extends MiloBaseElement {
         @click=${() => this.pageState.setSelectedGroup(group)}
       >
         <title>Average Duration: ${displayDuration(
-          Duration.fromMillis(averageDurationMs)
-        )}\nClick to view test run details.</title>
+      Duration.fromMillis(averageDurationMs),
+  )}\nClick to view test run details.</title>
       </rect>
     `;
   }

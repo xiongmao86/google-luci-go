@@ -26,9 +26,9 @@ describe('Tooltip', () => {
     const tooltip2 = document.createElement('div');
 
     window.dispatchEvent(
-      new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
-        detail: { tooltip: tooltip1, targetRect: tooltipContainer.getBoundingClientRect(), gapSize: 5 },
-      })
+        new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
+          detail: { tooltip: tooltip1, targetRect: tooltipContainer.getBoundingClientRect(), gapSize: 5 },
+        }),
     );
 
     await aTimeout(0);
@@ -36,9 +36,9 @@ describe('Tooltip', () => {
     expect(tooltip2.isConnected).toBeFalsy();
 
     window.dispatchEvent(
-      new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
-        detail: { tooltip: tooltip2, targetRect: tooltipContainer.getBoundingClientRect(), gapSize: 5 },
-      })
+        new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
+          detail: { tooltip: tooltip2, targetRect: tooltipContainer.getBoundingClientRect(), gapSize: 5 },
+        }),
     );
 
     await aTimeout(0);
@@ -52,18 +52,18 @@ describe('Tooltip', () => {
     const tooltip = document.createElement('div');
 
     window.dispatchEvent(
-      new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
-        detail: { tooltip, targetRect: tooltipContainer.getBoundingClientRect(), gapSize: 5 },
-      })
+        new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
+          detail: { tooltip, targetRect: tooltipContainer.getBoundingClientRect(), gapSize: 5 },
+        }),
     );
 
     await aTimeout(0);
     expect(tooltip.isConnected).toBeTruthy();
 
     window.dispatchEvent(
-      new CustomEvent<HideTooltipEventDetail>('hide-tooltip', {
-        detail: { delay: 10 },
-      })
+        new CustomEvent<HideTooltipEventDetail>('hide-tooltip', {
+          detail: { delay: 10 },
+        }),
     );
 
     await aTimeout(5);
@@ -80,18 +80,18 @@ describe('Tooltip', () => {
     const tooltip2 = document.createElement('div');
 
     window.dispatchEvent(
-      new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
-        detail: { tooltip: tooltip1, targetRect: tooltipContainer.getBoundingClientRect(), gapSize: 5 },
-      })
+        new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
+          detail: { tooltip: tooltip1, targetRect: tooltipContainer.getBoundingClientRect(), gapSize: 5 },
+        }),
     );
 
     await aTimeout(0);
     expect(tooltip1.isConnected).toBeTruthy();
 
     window.dispatchEvent(
-      new CustomEvent<HideTooltipEventDetail>('hide-tooltip', {
-        detail: { delay: 10 },
-      })
+        new CustomEvent<HideTooltipEventDetail>('hide-tooltip', {
+          detail: { delay: 10 },
+        }),
     );
 
     await aTimeout(0);
@@ -99,9 +99,9 @@ describe('Tooltip', () => {
 
     // Show another tooltip before the first one is dismissed.
     window.dispatchEvent(
-      new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
-        detail: { tooltip: tooltip2, targetRect: tooltipContainer.getBoundingClientRect(), gapSize: 5 },
-      })
+        new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
+          detail: { tooltip: tooltip2, targetRect: tooltipContainer.getBoundingClientRect(), gapSize: 5 },
+        }),
     );
 
     await aTimeout(10);

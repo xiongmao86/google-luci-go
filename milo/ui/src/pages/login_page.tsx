@@ -40,7 +40,7 @@ export function LoginPage() {
     }
     const redirect = new URLSearchParams(window.location.search).get('redirect');
     navigate(redirect || '/');
-  }, [isLoggedIn]);
+  }, [isLoggedIn, navigate]);
 
   return (
     <div css={{ margin: '8px 16px' }}>

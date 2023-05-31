@@ -170,7 +170,7 @@ describe('parseTestResultSearchQuery', () => {
   });
 
   describe('ID query', () => {
-    it("should filter out variants whose test ID doesn't match the search text", () => {
+    it('should filter out variants whose test ID doesn\'t match the search text', () => {
       const filter = parseTestResultSearchQuery('ID:test-suite-a');
       const filtered = variants.filter(filter);
       expect(filtered).toEqual([variant1, variant2]);
@@ -236,7 +236,7 @@ describe('parseTestResultSearchQuery', () => {
       expect(filtered).toEqual([variant1]);
     });
 
-    it("should support variant value with '=' in it", () => {
+    it('should support variant value with \'=\' in it', () => {
       const filter = parseTestResultSearchQuery('v:key2=val3%3Dval');
       const filtered = variants.filter(filter);
       expect(filtered).toEqual([variant7]);
@@ -276,7 +276,7 @@ describe('parseTestResultSearchQuery', () => {
       expect(filtered).toEqual([variant1]);
     });
 
-    it("should support tag value with '=' in it", () => {
+    it('should support tag value with \'=\' in it', () => {
       const filter = parseTestResultSearchQuery('tag:tag-key-1=tag-val-1=1');
       const filtered = variants.filter(filter);
       expect(filtered).toEqual([variant1]);
@@ -302,7 +302,7 @@ describe('parseTestResultSearchQuery', () => {
   });
 
   describe('Name query', () => {
-    it("should filter out variants whose test name doesn't match the search text", () => {
+    it('should filter out variants whose test name doesn\'t match the search text', () => {
       const filter = parseTestResultSearchQuery('Name:test-name');
       const filtered = variants.filter(filter);
       expect(filtered).toEqual([variant1, variant2]);

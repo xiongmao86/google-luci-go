@@ -75,17 +75,17 @@ describe('BuildStepsConfig', () => {
 
 describe('UserConfig', () => {
   const RootStore = types
-    .model({
-      userConfig: types.optional(UserConfig, {}),
-    })
-    .actions((self) => ({
-      modifyDefaultBuildTabNameFromParent(tab: string) {
-        self.userConfig.build.setDefaultTab(tab);
-      },
-      afterCreate() {
-        self.userConfig.enableCaching();
-      },
-    }));
+      .model({
+        userConfig: types.optional(UserConfig, {}),
+      })
+      .actions((self) => ({
+        modifyDefaultBuildTabNameFromParent(tab: string) {
+          self.userConfig.build.setDefaultTab(tab);
+        },
+        afterCreate() {
+          self.userConfig.enableCaching();
+        },
+      }));
 
   let store1: UserConfigInstance | null = null;
   let store2: UserConfigInstance | null = null;
@@ -110,33 +110,33 @@ describe('UserConfig', () => {
   it('should recover from config v1 cache', () => {
     const storage = new FakeStorage();
     storage.setItem(
-      V1_CACHE_KEY,
-      JSON.stringify({
-        steps: {
-          showSucceededSteps: true,
-          showDebugLogs: false,
-          expandByDefault: true,
-          stepPinTime: {
-            parent: Date.now(),
-            'parent|child': Date.now() - Duration.fromObject({ hour: 2 }).toMillis(),
+        V1_CACHE_KEY,
+        JSON.stringify({
+          steps: {
+            showSucceededSteps: true,
+            showDebugLogs: false,
+            expandByDefault: true,
+            stepPinTime: {
+              'parent': Date.now(),
+              'parent|child': Date.now() - Duration.fromObject({ hour: 2 }).toMillis(),
+            },
           },
-        },
-        testResults: {
-          columnWidths: {
-            'v.column1': 300,
-            'v.column2': 400,
+          testResults: {
+            columnWidths: {
+              'v.column1': 300,
+              'v.column2': 400,
+            },
           },
-        },
-        inputPropLineFoldTime: {
-          inputKey1: Date.now(),
-          inputKey2: Date.now() - Duration.fromObject({ hour: 2 }).toMillis(),
-        },
-        outputPropLineFoldTime: {
-          outputKey1: Date.now(),
-          outputKey2: Date.now() - Duration.fromObject({ hour: 2 }).toMillis(),
-        },
-        defaultBuildPageTabName: 'build-test-results',
-      })
+          inputPropLineFoldTime: {
+            inputKey1: Date.now(),
+            inputKey2: Date.now() - Duration.fromObject({ hour: 2 }).toMillis(),
+          },
+          outputPropLineFoldTime: {
+            outputKey1: Date.now(),
+            outputKey2: Date.now() - Duration.fromObject({ hour: 2 }).toMillis(),
+          },
+          defaultBuildPageTabName: 'build-test-results',
+        }),
     );
     const transientKeysTTL = Duration.fromObject({ hour: 1 }).toMillis();
     store1 = UserConfig.create({}, { storage, transientKeysTTL });

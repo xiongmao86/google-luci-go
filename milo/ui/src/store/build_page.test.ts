@@ -95,13 +95,13 @@ describe('BuildPage', () => {
       batchCheckPermissionsStub.mockResolvedValueOnce({ results: {} });
 
       addDisposer(
-        store,
-        autorun(() => {
-          store.buildPage.build;
-          store.buildPage.builder;
-          store.buildPage.customBugLink;
-          store.buildPage.canRetry;
-        })
+          store,
+          autorun(() => {
+            store.buildPage.build;
+            store.buildPage.builder;
+            store.buildPage.customBugLink;
+            store.buildPage.canRetry;
+          }),
       );
       await jest.runAllTimersAsync();
 
@@ -109,7 +109,7 @@ describe('BuildPage', () => {
       expect(getBuilderStub.mock.calls[0][0].id).toEqual(builderId);
       expect(getProjectCfgStub.mock.calls[0][0].project).toStrictEqual(builderId.project);
       expect(batchCheckPermissionsStub.mock.calls[0][0].realm).toStrictEqual(
-        `${builderId.project}:${builderId.bucket}`
+          `${builderId.project}:${builderId.bucket}`,
       );
     });
   });

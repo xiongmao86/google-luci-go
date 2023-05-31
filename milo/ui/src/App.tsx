@@ -95,25 +95,25 @@ export function App({ isDevEnv, enableUiSW }: AppProps) {
 
     if (navigator.serviceWorker && enableUiSW) {
       const swUrl = createStaticTrustedURL(
-        'sw-js-static',
+          'sw-js-static',
         // vite-plugin-pwa hosts the service worker in a different route in dev
         // mode.
         // See https://vite-pwa-org.netlify.app/guide/development.html#injectmanifest-strategy
-        isDevEnv ? '/ui/dev-sw.js?dev-sw' : '/ui/ui_sw.js'
+        isDevEnv ? '/ui/dev-sw.js?dev-sw' : '/ui/ui_sw.js',
       );
       store.workbox.init(swUrl);
     }
     if (navigator.serviceWorker && !document.cookie.includes('showNewBuildPage=false')) {
       navigator.serviceWorker
-        .register(
+          .register(
           // cast to string because TypeScript doesn't allow us to use
           // TrustedScriptURL here
           createStaticTrustedURL('root-sw-js-static', '/root_sw.js') as string,
-          { type: isDevEnv ? 'module' : 'classic' }
-        )
-        .then((registration) => {
-          store.setRedirectSw(registration);
-        });
+          { type: isDevEnv ? 'module' : 'classic' },
+          )
+          .then((registration) => {
+            store.setRedirectSw(registration);
+          });
     } else {
       store.setRedirectSw(null);
     }

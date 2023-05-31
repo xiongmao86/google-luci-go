@@ -23,7 +23,7 @@ describe('parseKeyValue', () => {
     expect(value).toStrictEqual('value');
   });
 
-  it("should work when there's no value", () => {
+  it('should work when there\'s no value', () => {
     const [key, value] = parseKeyValue('key');
     expect(key).toStrictEqual('key');
     expect(value).toStrictEqual(null);

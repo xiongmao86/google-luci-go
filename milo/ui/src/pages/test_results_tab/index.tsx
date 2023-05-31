@@ -26,7 +26,7 @@ import { MiloBaseElement } from '../../components/milo_base';
 import { GA_ACTIONS, GA_CATEGORIES, trackEvent } from '../../libs/analytics_utils';
 import { consumer } from '../../libs/context';
 import { errorHandler, forwardWithoutMsg, reportRenderError } from '../../libs/error_handler';
-import { URLExt } from '../../libs/utils';
+import { URLExt, assertNonNullable } from '../../libs/utils';
 import { consumeStore, StoreInstance } from '../../store';
 import { consumeInvocationState, InvocationStateInstance } from '../../store/invocation_state';
 import { commonStyles } from '../../styles/stylesheets';
@@ -41,16 +41,17 @@ import { TestVariantsTableElement } from './test_variants_table';
 export class TestResultsTabElement extends MiloBaseElement {
   @observable.ref
   @consumeStore()
-  store!: StoreInstance;
+    store!: StoreInstance;
 
   @observable.ref
   @consumeInvocationState()
-  invState!: InvocationStateInstance;
+    invState!: InvocationStateInstance;
 
   private allVariantsWereExpanded = false;
   private toggleAllVariants(expand: boolean) {
     this.allVariantsWereExpanded = expand;
-    this.shadowRoot!.querySelector<TestVariantsTableElement>('milo-test-variants-table')!.toggleAllVariants(expand);
+    assertNonNullable(this.shadowRoot?.querySelector<TestVariantsTableElement>('milo-test-variants-table'))
+        .toggleAllVariants(expand);
   }
   private readonly toggleAllVariantsByHotkey = () => this.toggleAllVariants(!this.allVariantsWereExpanded);
 
@@ -66,45 +67,47 @@ export class TestResultsTabElement extends MiloBaseElement {
 
     // Update filters to match the querystring without saving them.
     const searchParams = new URLSearchParams(window.location.search);
-    if (searchParams.has('q')) {
-      this.invState.setSearchText(searchParams.get('q')!);
+    const q = searchParams.get('q');
+    if (q !== null) {
+      this.invState.setSearchText(q);
     }
-    if (searchParams.has('cols')) {
-      const cols = searchParams.get('cols')!;
+    const cols = searchParams.get('cols');
+    if (cols !== null) {
       this.invState.setColumnKeys(cols.split(',').filter((col) => col !== ''));
     }
-    if (searchParams.has('sortby')) {
-      const sortingKeys = searchParams.get('sortby')!;
-      this.invState.setSortingKeys(sortingKeys.split(',').filter((col) => col !== ''));
+    const sortBy = searchParams.get('sortby');
+    if (sortBy !== null) {
+      this.invState.setSortingKeys(sortBy.split(',').filter((col) => col !== ''));
     }
-    if (searchParams.has('groupby')) {
-      const groupingKeys = searchParams.get('groupby')!;
-      this.invState.setGroupingKeys(groupingKeys.split(',').filter((key) => key !== ''));
+    const groupBy = searchParams.get('groupby');
+    if (groupBy !== null) {
+      // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+      this.invState.setGroupingKeys(groupBy.split(',').filter((key) => key !== ''));
     }
 
     // Update the querystring when filters are updated.
     this.addDisposer(
-      reaction(
-        () => {
-          const newUrl = new URLExt(window.location.href)
-            .setSearchParam('q', this.invState.searchText)
-            .setSearchParam('cols', this.invState.columnKeys.join(','))
-            .setSearchParam('sortby', this.invState.sortingKeys.join(','))
-            .setSearchParam('groupby', this.invState.groupingKeys.join(','))
-            // Make the URL shorter.
-            .removeMatchedParams({
-              q: '',
-              cols: this.invState.defaultColumnKeys.join(','),
-              sortby: this.invState.defaultSortingKeys.join(','),
-              groupby: this.invState.defaultGroupingKeys.join(','),
-            });
-          return newUrl.toString();
-        },
-        (newUrl) => {
-          window.history.replaceState(null, '', newUrl);
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => {
+              const newUrl = new URLExt(window.location.href)
+                  .setSearchParam('q', this.invState.searchText)
+                  .setSearchParam('cols', this.invState.columnKeys.join(','))
+                  .setSearchParam('sortby', this.invState.sortingKeys.join(','))
+                  .setSearchParam('groupby', this.invState.groupingKeys.join(','))
+              // Make the URL shorter.
+                  .removeMatchedParams({
+                    q: '',
+                    cols: this.invState.defaultColumnKeys.join(','),
+                    sortby: this.invState.defaultSortingKeys.join(','),
+                    groupby: this.invState.defaultGroupingKeys.join(','),
+                  });
+              return newUrl.toString();
+            },
+            (newUrl) => {
+              window.history.replaceState(null, '', newUrl);
+            },
+            { fireImmediately: true },
+        ),
     );
   }
 
@@ -203,7 +206,7 @@ declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace JSX {
     interface IntrinsicElements {
-      'milo-test-results-tab': {};
+      'milo-test-results-tab': Record<string, never>;
     }
   }
 }

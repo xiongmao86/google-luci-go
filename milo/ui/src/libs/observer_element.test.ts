@@ -35,7 +35,7 @@ import {
 class EnterViewObserverNotifierProviderElement extends MiloBaseElement {
   @observable.ref
   @provideNotifier()
-  notifier = new IntersectionNotifier({ root: this });
+    notifier = new IntersectionNotifier({ root: this });
 
   constructor() {
     super();
@@ -45,14 +45,14 @@ class EnterViewObserverNotifierProviderElement extends MiloBaseElement {
   connectedCallback() {
     super.connectedCallback();
     this.addDisposer(
-      reaction(
-        () => this.notifier,
-        (notifier) => {
-          // Emulate @property() update.
-          this.updated(new Map([['notifier', notifier]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.notifier,
+            (notifier) => {
+              // Emulate @property() update.
+              this.updated(new Map([['notifier', notifier]]));
+            },
+            { fireImmediately: true },
+        ),
     );
   }
 
@@ -105,8 +105,8 @@ describe.skip('enterViewObserver', () => {
     listView = await fixture<EnterViewObserverNotifierProviderElement>(html`
       <milo-enter-view-observer-notifier-provider-test>
         ${new Array(100)
-          .fill(0)
-          .map(() => html`<milo-enter-view-observer-test-entry></milo-enter-view-observer-test-entry>`)}
+      .fill(0)
+      .map(() => html`<milo-enter-view-observer-test-entry></milo-enter-view-observer-test-entry>`)}
       </milo-enter-view-observer-notifier-provider-test>
     `);
     entries = listView.querySelectorAll<EnterViewObserverTestEntryElement>('milo-enter-view-observer-test-entry');
@@ -314,8 +314,8 @@ describe.skip('progressiveNotifier', () => {
     listView = await fixture<ProgressiveNotifierProviderElement>(html`
       <milo-progressive-rendering-notifier-provider-test>
         ${new Array(100)
-          .fill(0)
-          .map(() => html`<milo-progressive-rendering-test-entry></milo-progressive-rendering-test-entry>`)}
+      .fill(0)
+      .map(() => html`<milo-progressive-rendering-test-entry></milo-progressive-rendering-test-entry>`)}
       </milo-progressive-rendering-notifier-provider-test>
     `);
     entries = listView.querySelectorAll<ProgressiveRenderingElement>('milo-progressive-rendering-test-entry');

@@ -38,9 +38,9 @@ describe('BuilderList', () => {
     loadRemainingPagesStub.mockImplementation(() => Promise.resolve());
 
     render(
-      <StoreProvider value={store}>
-        <BuilderList />
-      </StoreProvider>
+        <StoreProvider value={store}>
+          <BuilderList />
+        </StoreProvider>,
     );
 
     jest.runOnlyPendingTimers();

@@ -42,7 +42,7 @@ export const RetryBuildDialog = observer(({ open, onClose, container }: RetryBui
     <Dialog onClose={onClose} open={open} fullWidth maxWidth="sm" container={container}>
       <DialogTitle>Retry Build</DialogTitle>
       <DialogContent>
-        <DialogContentText>Note: this doesn't trigger anything else (e.g. CQ).</DialogContentText>
+        <DialogContentText>Note: this doesnt trigger anything else (e.g. CQ).</DialogContentText>
       </DialogContent>
       <DialogActions>
         <Button onClick={onClose} variant="text">

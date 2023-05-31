@@ -32,12 +32,12 @@ function useBuilder(req: GetBuilderRequest) {
     queryKey: [identity, BuildersService.SERVICE, 'GetBuilder', req],
     queryFn: async () => {
       const buildersService = new BuildersService(
-        new PrpcClientExt({ host: CONFIGS.BUILDBUCKET.HOST }, getAccessToken)
+          new PrpcClientExt({ host: CONFIGS.BUILDBUCKET.HOST }, getAccessToken),
       );
       const res = await buildersService.getBuilder(
-        req,
-        // Let react-query manage caching.
-        { acceptCache: false, skipUpdate: true }
+          req,
+          // Let react-query manage caching.
+          { acceptCache: false, skipUpdate: true },
       );
       return {
         swarmingHost: res.config.swarmingHost,

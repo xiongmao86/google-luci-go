@@ -32,6 +32,7 @@ const TEST_PROPERTIES = {
 const TEST_PROPERTIES_LINES = JSON.stringify(TEST_PROPERTIES, undefined, 2).split('\n');
 
 // jsdom doesn't allow us to unit test a codemirror editor.
+// eslint-disable-next-line jest/no-disabled-tests
 describe.skip('PropertyViewer', () => {
   let store: PropertyViewerConfigInstance;
 
@@ -58,13 +59,13 @@ describe.skip('PropertyViewer', () => {
 
     let editor: CodeMirror.Editor;
     render(
-      <PropertyViewer
-        properties={TEST_PROPERTIES}
-        config={store}
-        onInit={(e) => {
-          editor = e;
-        }}
-      />
+        <PropertyViewer
+          properties={TEST_PROPERTIES}
+          config={store}
+          onInit={(e) => {
+            editor = e;
+          }}
+        />,
     );
     await jest.runAllTimersAsync();
 

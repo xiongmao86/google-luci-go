@@ -40,11 +40,11 @@ function stripInvocationPrefix(invocationName: string): string {
 export class InvocationDetailsTabElement extends MiloBaseElement {
   @observable.ref
   @consumeStore()
-  store!: StoreInstance;
+    store!: StoreInstance;
 
   @observable.ref
   @consumeInvocationState()
-  invState!: InvocationStateInstance;
+    invState!: InvocationStateInstance;
 
   @computed
   private get hasTags() {
@@ -63,44 +63,44 @@ export class InvocationDetailsTabElement extends MiloBaseElement {
     super();
     makeObservable(this);
     this.addDisposer(
-      autorun(() => {
-        try {
-          if (!this.invState || !this.invState.invocation || !this.invState.invocation.includedInvocations) {
-            return;
-          }
-          let invs = this.invState.invocation.includedInvocations || [];
-          // No more than 512 requests in flight at a time to prevent browsers cancelling them
-          // TODO: implement a BatchGetInvocation call in ResultDB and remove this compensation.
-          const delayedInvs = invs.slice(512);
-          invs = invs.slice(0, 512);
-          const invocationReceivedCallback = (invocation: Invocation) => {
-            this.includedInvocations.push(invocation);
-            // this.numRequestsCompleted += 1;
-            this.batchRequestComplete();
-            if (delayedInvs.length) {
-              this.store.services.resultDb
-                ?.getInvocation({ name: delayedInvs.pop()! }, { skipUpdate: true })
-                .then(invocationReceivedCallback)
-                .catch((e) => {
-                  // TODO(mwarton): display the error to the user.
-                  console.error(e);
-                });
+        autorun(() => {
+          try {
+            if (!this.invState || !this.invState.invocation || !this.invState.invocation.includedInvocations) {
+              return;
             }
-          };
-          for (const invocationName of invs) {
-            this.store.services.resultDb
-              ?.getInvocation({ name: invocationName }, { skipUpdate: true })
-              .then(invocationReceivedCallback)
-              .catch((e) => {
-                // TODO(mwarton): display the error to the user.
-                console.error(e);
-              });
-          }
-        } catch (e) {
+            let invs = this.invState.invocation.includedInvocations || [];
+            // No more than 512 requests in flight at a time to prevent browsers cancelling them
+            // TODO: implement a BatchGetInvocation call in ResultDB and remove this compensation.
+            const delayedInvs = invs.slice(512);
+            invs = invs.slice(0, 512);
+            const invocationReceivedCallback = (invocation: Invocation) => {
+              this.includedInvocations.push(invocation);
+              // this.numRequestsCompleted += 1;
+              this.batchRequestComplete();
+              if (delayedInvs.length) {
+                this.store.services.resultDb
+                    ?.getInvocation({ name: delayedInvs.pop()! }, { skipUpdate: true })
+                    .then(invocationReceivedCallback)
+                    .catch((e) => {
+                      // TODO(mwarton): display the error to the user.
+                      console.error(e);
+                    });
+              }
+            };
+            for (const invocationName of invs) {
+              this.store.services.resultDb
+                  ?.getInvocation({ name: invocationName }, { skipUpdate: true })
+                  .then(invocationReceivedCallback)
+                  .catch((e) => {
+                    // TODO(mwarton): display the error to the user.
+                    console.error(e);
+                  });
+            }
+          } catch (e) {
           // TODO(mwarton): display the error to the user.
-          console.error(e);
-        }
-      })
+            console.error(e);
+          }
+        }),
     );
   }
 
@@ -163,18 +163,18 @@ export class InvocationDetailsTabElement extends MiloBaseElement {
         Tags:
         <table id="tag-table" border="0">
           ${invocation.tags?.map(
-            (tag) => html`
+      (tag) => html`
               <tr>
                 <td>${tag.key}:</td>
                 <td>${tag.value}</td>
               </tr>
-            `
-          )}
+            `,
+  )}
         </table>
       </div>
       <div id="included-invocations">
-        ${invocation.includedInvocations?.length
-          ? html`Included Invocations: (loaded ${this.numRequestsCompleted} of
+        ${invocation.includedInvocations?.length ?
+          html`Included Invocations: (loaded ${this.numRequestsCompleted} of
               ${invocation.includedInvocations?.length})
               <milo-timeline
                 .width=${this.graphWidth}
@@ -182,8 +182,8 @@ export class InvocationDetailsTabElement extends MiloBaseElement {
                 .endTime=${invocation.finalizeTime ? DateTime.fromISO(invocation.finalizeTime) : this.now}
                 .blocks=${blocks}
               >
-              </milo-timeline>`
-          : 'Included Invocations: None'}
+              </milo-timeline>` :
+          'Included Invocations: None'}
       </div>
     `;
   }
@@ -214,7 +214,7 @@ declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace JSX {
     interface IntrinsicElements {
-      'milo-invocation-details-tab': {};
+      'milo-invocation-details-tab': Record<string, never>;
     }
   }
 }

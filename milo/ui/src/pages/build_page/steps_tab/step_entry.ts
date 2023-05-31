@@ -44,7 +44,7 @@ import { BuildPageStepClusterElement } from './step_cluster';
 export class BuildPageStepEntryElement extends MiloBaseElement implements RenderPlaceHolder {
   @observable.ref
   @consumeStore()
-  store!: StoreInstance;
+    store!: StoreInstance;
 
   @observable.ref step!: StepExt;
 
@@ -65,7 +65,7 @@ export class BuildPageStepEntryElement extends MiloBaseElement implements Render
   toggleAllSteps(expand: boolean) {
     this.expanded = expand;
     this.shadowRoot!.querySelectorAll<BuildPageStepClusterElement>('milo-bp-step-cluster').forEach((e) =>
-      e.toggleAllSteps(expand)
+      e.toggleAllSteps(expand),
     );
   }
 
@@ -88,13 +88,13 @@ export class BuildPageStepEntryElement extends MiloBaseElement implements Render
       </div>
       <ul id="log-links" style=${styleMap({ display: this.step.filteredLogs.length ? '' : 'none' })}>
         ${this.step.filteredLogs.map(
-          (log) => html`<li><milo-buildbucket-log-link .log=${log}></milo-buildbucket-log-link></li>`
-        )}
+      (log) => html`<li><milo-buildbucket-log-link .log=${log}></milo-buildbucket-log-link></li>`,
+  )}
       </ul>
       ${this.step.tags.length ? html`<milo-tags-entry .tags=${this.step.tags}></milo-tags-entry>` : ''}
       ${this.step.clusteredChildren.map(
-        (cluster) => html`<milo-bp-step-cluster .steps=${cluster}></milo-bp-step-cluster>`
-      ) || ''}
+      (cluster) => html`<milo-bp-step-cluster .steps=${cluster}></milo-bp-step-cluster>`,
+  ) || ''}
     `;
   }
 
@@ -109,22 +109,22 @@ export class BuildPageStepEntryElement extends MiloBaseElement implements Render
       <div
         class="duration ${compactDurationUnits}"
         @mouseover=${(e: MouseEvent) => {
-          const tooltip = document.createElement('div');
-          render(this.renderDurationTooltip(), tooltip);
+    const tooltip = document.createElement('div');
+    render(this.renderDurationTooltip(), tooltip);
 
-          window.dispatchEvent(
-            new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
-              detail: {
-                tooltip,
-                targetRect: (e.target as HTMLElement).getBoundingClientRect(),
-                gapSize: 5,
-              },
-            })
-          );
-        }}
+    window.dispatchEvent(
+        new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
+          detail: {
+            tooltip,
+            targetRect: (e.target as HTMLElement).getBoundingClientRect(),
+            gapSize: 5,
+          },
+        }),
+    );
+  }}
         @mouseout=${() => {
-          window.dispatchEvent(new CustomEvent<HideTooltipEventDetail>('hide-tooltip', { detail: { delay: 50 } }));
-        }}
+    window.dispatchEvent(new CustomEvent<HideTooltipEventDetail>('hide-tooltip', { detail: { delay: 50 } }));
+  }}
       >
         ${compactDuration}
       </div>
@@ -156,26 +156,26 @@ export class BuildPageStepEntryElement extends MiloBaseElement implements Render
   connectedCallback() {
     super.connectedCallback();
     this.addDisposer(
-      reaction(
-        () => this.store.userConfig.build.steps.expandByDefault,
-        (opt) => {
-          switch (opt) {
-            case ExpandStepOption.All:
-              this.expanded = true;
-              break;
-            case ExpandStepOption.None:
-              this.expanded = false;
-              break;
-            case ExpandStepOption.NonSuccessful:
-              this.expanded = this.step.status !== BuildStatus.Success;
-              break;
-            case ExpandStepOption.WithNonSuccessful:
-              this.expanded = !this.step.succeededRecursively;
-              break;
-          }
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.store.userConfig.build.steps.expandByDefault,
+            (opt) => {
+              switch (opt) {
+                case ExpandStepOption.All:
+                  this.expanded = true;
+                  break;
+                case ExpandStepOption.None:
+                  this.expanded = false;
+                  break;
+                case ExpandStepOption.NonSuccessful:
+                  this.expanded = this.step.status !== BuildStatus.Success;
+                  break;
+                case ExpandStepOption.WithNonSuccessful:
+                  this.expanded = !this.step.succeededRecursively;
+                  break;
+              }
+            },
+            { fireImmediately: true },
+        ),
     );
   }
 
@@ -207,9 +207,9 @@ export class BuildPageStepEntryElement extends MiloBaseElement implements Render
           <div
             id="header-text"
             class=${classMap({
-              [`${BUILD_STATUS_CLASS_MAP[this.step.status]}-bg`]:
+    [`${BUILD_STATUS_CLASS_MAP[this.step.status]}-bg`]:
                 this.step.status !== BuildStatus.Success && !(this.expanded && this.step.summary),
-            })}
+  })}
           >
             <b>${this.step.index + 1}. ${this.step.selfName}</b>
             <milo-pin-toggle
@@ -218,9 +218,9 @@ export class BuildPageStepEntryElement extends MiloBaseElement implements Render
               class="hidden-icon"
               style=${styleMap({ visibility: this.step.isPinned ? 'visible' : '' })}
               @click=${(e: Event) => {
-                this.step.setIsPinned(!this.step.isPinned);
-                e.stopPropagation();
-              }}
+    this.step.setIsPinned(!this.step.isPinned);
+    e.stopPropagation();
+  }}
             >
             </milo-pin-toggle>
             <milo-copy-to-clipboard
@@ -230,14 +230,14 @@ export class BuildPageStepEntryElement extends MiloBaseElement implements Render
               @click=${(e: Event) => e.stopPropagation()}
             ></milo-copy-to-clipboard>
             <span id="header-markdown">${this.step.header}</span>
-            ${this.step.header !== null && this.step.header.title !== ''
-              ? html` <milo-copy-to-clipboard
+            ${this.step.header !== null && this.step.header.title !== '' ?
+              html` <milo-copy-to-clipboard
                   .textToCopy=${this.step.header.title}
                   title="Copy the step header."
                   class="hidden-icon"
                   @click=${(e: Event) => e.stopPropagation()}
-                ></milo-copy-to-clipboard>`
-              : html``}
+                ></milo-copy-to-clipboard>` :
+              html``}
           </div>
         </span>
         <div id="content" slot="content">${this.renderContent()}</div>

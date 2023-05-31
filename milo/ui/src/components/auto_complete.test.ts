@@ -106,9 +106,9 @@ describe('AuthComplete', () => {
     }
     simulateKeyStroke(inputEle, 'Enter');
     const lastSelectableSuggestion = suggestions
-      .slice()
-      .reverse()
-      .find((s) => !s.isHeader);
+        .slice()
+        .reverse()
+        .find((s) => !s.isHeader);
     expect(suggestionSpy.mock.lastCall?.[0]).toStrictEqual(lastSelectableSuggestion);
 
     const firstSelectableSuggestion = suggestions.find((s) => !s.isHeader);

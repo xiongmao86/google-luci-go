@@ -42,280 +42,280 @@ export const enum XAxisType {
   COMMIT = 'COMMIT',
 }
 
-// Use SCALE_COLOR to discard colors avoid using white color when the input is
+// Use `scaleColor` to discard colors avoid using white color when the input is
 // close to 0.
-const SCALE_COLOR = scaleLinear().range([0.1, 1]).domain([0, 1]);
+const scaleColor = scaleLinear().range([0.1, 1]).domain([0, 1]);
 
 export const TestHistoryPage = types
-  .model('TestHistoryPage', {
-    refreshTime: types.safeReference(Timestamp),
-    services: types.safeReference(ServicesStore),
+    .model('TestHistoryPage', {
+      refreshTime: types.safeReference(Timestamp),
+      services: types.safeReference(ServicesStore),
 
-    project: types.maybe(types.string),
-    subRealm: types.maybe(types.string),
-    testId: types.maybe(types.string),
+      project: types.maybe(types.string),
+      subRealm: types.maybe(types.string),
+      testId: types.maybe(types.string),
 
-    days: 14,
-    filterText: '',
+      days: 14,
+      filterText: '',
 
-    selectedGroup: types.frozen<QueryTestHistoryStatsResponseGroup | null>(null),
+      selectedGroup: types.frozen<QueryTestHistoryStatsResponseGroup | null>(null),
 
-    graphType: types.frozen<GraphType>(GraphType.STATUS),
-    xAxisType: types.frozen<XAxisType>(XAxisType.DATE),
+      graphType: types.frozen<GraphType>(GraphType.STATUS),
+      xAxisType: types.frozen<XAxisType>(XAxisType.DATE),
 
-    countUnexpected: true,
-    countUnexpectedlySkipped: true,
-    countFlaky: true,
-    countExonerated: true,
+      countUnexpected: true,
+      countUnexpectedlySkipped: true,
+      countFlaky: true,
+      countExonerated: true,
 
-    durationInitialized: false,
-    minDurationMs: 0,
-    maxDurationMs: 100,
+      durationInitialized: false,
+      minDurationMs: 0,
+      maxDurationMs: 100,
 
-    defaultSortingKeys: types.frozen<readonly string[]>([]),
-    customColumnKeys: types.frozen<readonly string[]>([]),
-    customColumnWidths: types.frozen<{ readonly [key: string]: number }>({}),
-    customSortingKeys: types.frozen<readonly string[]>([]),
-  })
-  .volatile(() => ({
-    variantFilter: ((_v: Variant, _hash: string) => true) as VariantFilter,
-    variantPredicate: { contains: { def: {} } } as VariantPredicate,
-  }))
-  .views((self) => ({
-    get latestDate() {
-      return (self.refreshTime?.dateTime || DateTime.now()).toUTC().startOf('day');
-    },
-    get scaleDurationColor() {
-      return scaleSequential((x) => interpolateOranges(SCALE_COLOR(x))).domain([
-        self.minDurationMs,
-        self.maxDurationMs,
-      ]);
-    },
-  }))
-  .views((self) => {
-    const variantsLoader = keepAliveComputed(self, () => {
-      if (!self.project || !self.testId || !self.services?.testHistory) {
-        return null;
-      }
+      defaultSortingKeys: types.frozen<readonly string[]>([]),
+      customColumnKeys: types.frozen<readonly string[]>([]),
+      customColumnWidths: types.frozen<{ readonly [key: string]: number }>({}),
+      customSortingKeys: types.frozen<readonly string[]>([]),
+    })
+    .volatile(() => ({
+      variantFilter: ((_v: Variant, _hash: string) => true) as VariantFilter,
+      variantPredicate: { contains: { def: {} } } as VariantPredicate,
+    }))
+    .views((self) => ({
+      get latestDate() {
+        return (self.refreshTime?.dateTime || DateTime.now()).toUTC().startOf('day');
+      },
+      get scaleDurationColor() {
+        return scaleSequential((x) => interpolateOranges(scaleColor(x))).domain([
+          self.minDurationMs,
+          self.maxDurationMs,
+        ]);
+      },
+    }))
+    .views((self) => {
+      const variantsLoader = keepAliveComputed(self, () => {
+        if (!self.project || !self.testId || !self.services?.testHistory) {
+          return null;
+        }
 
-      // Establish dependencies so the loader will get re-computed correctly.
-      const project = self.project;
-      const subRealm = self.subRealm;
-      const testId = self.testId;
-      const variantPredicate = self.variantPredicate;
-      const testHistoryService = self.services.testHistory;
+        // Establish dependencies so the loader will get re-computed correctly.
+        const project = self.project;
+        const subRealm = self.subRealm;
+        const testId = self.testId;
+        const variantPredicate = self.variantPredicate;
+        const testHistoryService = self.services.testHistory;
 
-      return new PageLoader(async (pageToken) => {
-        const res = await testHistoryService.queryVariants({
-          project,
-          subRealm,
-          testId,
-          variantPredicate,
-          pageToken,
+        return new PageLoader(async (pageToken) => {
+          const res = await testHistoryService.queryVariants({
+            project,
+            subRealm,
+            testId,
+            variantPredicate,
+            pageToken,
+          });
+          return [
+            res.variants?.map((v) => [v.variantHash, v.variant || { def: {} }] as [string, Variant]) || [],
+            res.nextPageToken,
+          ];
         });
-        return [
-          res.variants?.map((v) => [v.variantHash, v.variant || { def: {} }] as [string, Variant]) || [],
-          res.nextPageToken,
-        ];
       });
-    });
 
-    const statsLoader = keepAliveComputed(self, () => {
-      if (!self.project || !self.testId || !self.services?.testHistory) {
-        return null;
-      }
-      return new TestHistoryStatsLoader(
-        self.project,
-        self.subRealm || '',
-        self.testId,
-        self.latestDate,
-        self.variantPredicate,
-        self.services.testHistory
-      );
-    });
+      const statsLoader = keepAliveComputed(self, () => {
+        if (!self.project || !self.testId || !self.services?.testHistory) {
+          return null;
+        }
+        return new TestHistoryStatsLoader(
+            self.project,
+            self.subRealm || '',
+            self.testId,
+            self.latestDate,
+            self.variantPredicate,
+            self.services.testHistory,
+        );
+      });
 
-    const entriesLoader = keepAliveComputed(self, () => {
-      if (
-        !self.project ||
+      const entriesLoader = keepAliveComputed(self, () => {
+        if (
+          !self.project ||
         !self.testId ||
         !self.selectedGroup?.variantHash ||
         !self.selectedGroup?.partitionTime ||
         !self.services?.testHistory
-      ) {
-        return null;
-      }
-      const varLoader = variantsLoader.get();
-      if (!varLoader) {
-        return null;
-      }
-
-      // Establish dependencies so the loader will get re-computed correctly.
-      const project = self.project;
-      const subRealm = self.subRealm;
-      const testId = self.testId;
-      const variantHash = self.selectedGroup?.variantHash;
-      const earliest = self.selectedGroup?.partitionTime;
-      const testHistoryService = self.services.testHistory;
-      const variant = varLoader.items.find(([vHash]) => vHash === variantHash)![1];
-      const latest = DateTime.fromISO(earliest).minus({ days: -1 }).toISO();
-
-      return new PageLoader(async (pageToken) => {
-        const res = await testHistoryService.query({
-          project,
-          testId,
-          predicate: {
-            subRealm,
-            variantPredicate: {
-              equals: variant,
-            },
-            partitionTimeRange: {
-              earliest,
-              latest,
-            },
-          },
-          pageSize: 100,
-          pageToken,
-        });
-        return [res.verdicts?.map((verdict) => ({ verdict, variant: variant })) || [], res.nextPageToken];
-      });
-    });
-
-    return {
-      get variantsLoader() {
-        return variantsLoader.get();
-      },
-      get statsLoader() {
-        return statsLoader.get();
-      },
-      get entriesLoader() {
-        return entriesLoader.get();
-      },
-    };
-  })
-  .views((self) => {
-    const criticalVariantKeys = computed(
-      () => getCriticalVariantKeys(self.variantsLoader?.items.map(([_, v]) => v) || []),
-      { equals: comparer.shallow }
-    );
-
-    return {
-      get filteredVariants() {
-        return self.variantsLoader?.items.filter(([hash, v]) => self.variantFilter(v, hash)) || [];
-      },
-      get criticalVariantKeys(): readonly string[] {
-        return criticalVariantKeys.get();
-      },
-      get defaultColumnKeys(): readonly string[] {
-        return this.criticalVariantKeys.map((k) => 'v.' + k);
-      },
-      get columnKeys(): readonly string[] {
-        return self.customColumnKeys || this.defaultColumnKeys;
-      },
-      get columnWidths(): readonly number[] {
-        return this.columnKeys.map((col) => self.customColumnWidths[col] ?? 100);
-      },
-      get sortingKeys(): readonly string[] {
-        return self.customSortingKeys || self.defaultSortingKeys;
-      },
-      get verdictBundles() {
-        if (!self.entriesLoader?.items.length) {
-          return [];
+        ) {
+          return null;
+        }
+        const varLoader = variantsLoader.get();
+        if (!varLoader) {
+          return null;
         }
 
-        const cmpFn = createTVCmpFn(this.sortingKeys);
-        return [...(self.entriesLoader?.items || [])].sort(cmpFn);
-      },
-      get selectedTestVerdictCount() {
-        return (
-          (self.selectedGroup?.unexpectedCount || 0) +
+        // Establish dependencies so the loader will get re-computed correctly.
+        const project = self.project;
+        const subRealm = self.subRealm;
+        const testId = self.testId;
+        const variantHash = self.selectedGroup?.variantHash;
+        const earliest = self.selectedGroup?.partitionTime;
+        const testHistoryService = self.services.testHistory;
+        const variant = varLoader.items.find(([vHash]) => vHash === variantHash)![1];
+        const latest = DateTime.fromISO(earliest).minus({ days: -1 }).toISO();
+
+        return new PageLoader(async (pageToken) => {
+          const res = await testHistoryService.query({
+            project,
+            testId,
+            predicate: {
+              subRealm,
+              variantPredicate: {
+                equals: variant,
+              },
+              partitionTimeRange: {
+                earliest,
+                latest,
+              },
+            },
+            pageSize: 100,
+            pageToken,
+          });
+          return [res.verdicts?.map((verdict) => ({ verdict, variant: variant })) || [], res.nextPageToken];
+        });
+      });
+
+      return {
+        get variantsLoader() {
+          return variantsLoader.get();
+        },
+        get statsLoader() {
+          return statsLoader.get();
+        },
+        get entriesLoader() {
+          return entriesLoader.get();
+        },
+      };
+    })
+    .views((self) => {
+      const criticalVariantKeys = computed(
+          () => getCriticalVariantKeys(self.variantsLoader?.items.map(([_, v]) => v) || []),
+          { equals: comparer.shallow },
+      );
+
+      return {
+        get filteredVariants() {
+          return self.variantsLoader?.items.filter(([hash, v]) => self.variantFilter(v, hash)) || [];
+        },
+        get criticalVariantKeys(): readonly string[] {
+          return criticalVariantKeys.get();
+        },
+        get defaultColumnKeys(): readonly string[] {
+          return this.criticalVariantKeys.map((k) => 'v.' + k);
+        },
+        get columnKeys(): readonly string[] {
+          return self.customColumnKeys || this.defaultColumnKeys;
+        },
+        get columnWidths(): readonly number[] {
+          return this.columnKeys.map((col) => self.customColumnWidths[col] ?? 100);
+        },
+        get sortingKeys(): readonly string[] {
+          return self.customSortingKeys || self.defaultSortingKeys;
+        },
+        get verdictBundles() {
+          if (!self.entriesLoader?.items.length) {
+            return [];
+          }
+
+          const cmpFn = createTVCmpFn(this.sortingKeys);
+          return [...(self.entriesLoader?.items || [])].sort(cmpFn);
+        },
+        get selectedTestVerdictCount() {
+          return (
+            (self.selectedGroup?.unexpectedCount || 0) +
           (self.selectedGroup?.unexpectedlySkippedCount || 0) +
           (self.selectedGroup?.flakyCount || 0) +
           (self.selectedGroup?.exoneratedCount || 0) +
           (self.selectedGroup?.expectedCount || 0)
+          );
+        },
+      };
+    })
+    .actions((self) => ({
+      setDependencies(deps: Pick<typeof self, 'refreshTime' | 'services'>) {
+        Object.assign(self, deps);
+      },
+      setParams(projectOrRealm: string, testId: string) {
+        [self.project, self.subRealm] = projectOrRealm.split(':', 2);
+        self.testId = testId;
+      },
+      setFilterText(filterText: string) {
+        self.filterText = filterText;
+      },
+      setSelectedGroup(group: QueryTestHistoryStatsResponseGroup | null) {
+        self.selectedGroup = group;
+      },
+      setDays(days: number) {
+        self.days = days;
+      },
+      setGraphType(type: GraphType) {
+        self.graphType = type;
+      },
+      setXAxisType(type: XAxisType) {
+        self.xAxisType = type;
+      },
+      setCountUnexpected(count: boolean) {
+        self.countUnexpected = count;
+      },
+      setCountUnexpectedlySkipped(count: boolean) {
+        self.countUnexpectedlySkipped = count;
+      },
+      setCountFlaky(count: boolean) {
+        self.countFlaky = count;
+      },
+      setCountExonerated(count: boolean) {
+        self.countExonerated = count;
+      },
+      setDuration(durationMs: number) {
+        if (self.durationInitialized) {
+          self.minDurationMs = durationMs;
+          self.maxDurationMs = durationMs;
+          return;
+        }
+        self.minDurationMs = Math.min(self.minDurationMs, durationMs);
+        self.maxDurationMs = Math.max(self.maxDurationMs, durationMs);
+      },
+      resetDurations() {
+        self.durationInitialized = false;
+        self.minDurationMs = 0;
+        self.maxDurationMs = 100;
+      },
+      setColumnKeys(v: readonly string[]) {
+        self.customColumnKeys = v;
+      },
+      setColumnWidths(v: { readonly [key: string]: number }) {
+        self.customColumnWidths = v;
+      },
+      setSortingKeys(v: readonly string[]): void {
+        self.customSortingKeys = v;
+      },
+      _updateFilters(filter: VariantFilter, predicate: VariantPredicate) {
+        self.variantFilter = filter;
+        self.variantPredicate = predicate;
+      },
+      afterCreate() {
+        addDisposer(
+            self,
+            autorun(() => {
+              try {
+                const newVariantFilter = parseVariantFilter(self.filterText);
+                const newVariantPredicate = parseVariantPredicate(self.filterText);
+
+                // Only update the filters after the query is successfully parsed.
+                this._updateFilters(newVariantFilter, newVariantPredicate);
+              } catch (e) {
+                // TODO(weiweilin): display the error to the user.
+                console.error(e);
+              }
+            }),
         );
       },
-    };
-  })
-  .actions((self) => ({
-    setDependencies(deps: Pick<typeof self, 'refreshTime' | 'services'>) {
-      Object.assign(self, deps);
-    },
-    setParams(projectOrRealm: string, testId: string) {
-      [self.project, self.subRealm] = projectOrRealm.split(':', 2);
-      self.testId = testId;
-    },
-    setFilterText(filterText: string) {
-      self.filterText = filterText;
-    },
-    setSelectedGroup(group: QueryTestHistoryStatsResponseGroup | null) {
-      self.selectedGroup = group;
-    },
-    setDays(days: number) {
-      self.days = days;
-    },
-    setGraphType(type: GraphType) {
-      self.graphType = type;
-    },
-    setXAxisType(type: XAxisType) {
-      self.xAxisType = type;
-    },
-    setCountUnexpected(count: boolean) {
-      self.countUnexpected = count;
-    },
-    setCountUnexpectedlySkipped(count: boolean) {
-      self.countUnexpectedlySkipped = count;
-    },
-    setCountFlaky(count: boolean) {
-      self.countFlaky = count;
-    },
-    setCountExonerated(count: boolean) {
-      self.countExonerated = count;
-    },
-    setDuration(durationMs: number) {
-      if (self.durationInitialized) {
-        self.minDurationMs = durationMs;
-        self.maxDurationMs = durationMs;
-        return;
-      }
-      self.minDurationMs = Math.min(self.minDurationMs, durationMs);
-      self.maxDurationMs = Math.max(self.maxDurationMs, durationMs);
-    },
-    resetDurations() {
-      self.durationInitialized = false;
-      self.minDurationMs = 0;
-      self.maxDurationMs = 100;
-    },
-    setColumnKeys(v: readonly string[]) {
-      self.customColumnKeys = v;
-    },
-    setColumnWidths(v: { readonly [key: string]: number }) {
-      self.customColumnWidths = v;
-    },
-    setSortingKeys(v: readonly string[]): void {
-      self.customSortingKeys = v;
-    },
-    _updateFilters(filter: VariantFilter, predicate: VariantPredicate) {
-      self.variantFilter = filter;
-      self.variantPredicate = predicate;
-    },
-    afterCreate() {
-      addDisposer(
-        self,
-        autorun(() => {
-          try {
-            const newVariantFilter = parseVariantFilter(self.filterText);
-            const newVariantPredicate = parseVariantPredicate(self.filterText);
-
-            // Only update the filters after the query is successfully parsed.
-            this._updateFilters(newVariantFilter, newVariantPredicate);
-          } catch (e) {
-            //TODO(weiweilin): display the error to the user.
-            console.error(e);
-          }
-        })
-      );
-    },
-  }));
+    }));
 
 // Note: once we have more than 9 statuses, we need to add '0' prefix so '10'
 // won't appear before '2' after sorting.
@@ -335,7 +335,7 @@ export const TEST_VERDICT_STATUS_CMP_STRING = {
  * 2. '-{property_key}': sort by property_key in descending order.
  */
 export function createTVCmpFn(
-  sortingKeys: readonly string[]
+    sortingKeys: readonly string[],
 ): (v1: TestVerdictBundle, v2: TestVerdictBundle) => number {
   const sorters: Array<[number, (v: TestVerdictBundle) => { toString(): string }]> = sortingKeys.map((key) => {
     const [mul, propKey] = key.startsWith('-') ? [-1, key.slice(1)] : [1, key];

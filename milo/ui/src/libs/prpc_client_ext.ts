@@ -25,9 +25,9 @@ export class PrpcClientExt {
   private client: PrpcClient;
 
   constructor(
-    opts: PrpcClientOptions,
+      opts: PrpcClientOptions,
     private readonly getAccessToken: () => string,
-    private readonly onError = DEFAULT_ON_ERROR_FN
+    private readonly onError = DEFAULT_ON_ERROR_FN,
   ) {
     this.client = new PrpcClient({
       ...opts,

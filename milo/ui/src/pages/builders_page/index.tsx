@@ -50,10 +50,10 @@ export class BuildersPageElement extends MiloBaseElement {
 
   @observable.ref
   @consumeStore()
-  store!: StoreInstance;
+    store!: StoreInstance;
 
   @provideNotifier()
-  notifier = new IntersectionNotifier({ rootMargin: '1000px' });
+    notifier = new IntersectionNotifier({ rootMargin: '1000px' });
 
   @observable.ref _project!: string;
   @computed get project() {
@@ -109,14 +109,14 @@ export class BuildersPageElement extends MiloBaseElement {
     super.connectedCallback();
 
     this.addDisposer(
-      reaction(
-        () => this.listBuildersResIter,
-        () => {
-          this.builders = [];
-          this.loadAllPages();
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.listBuildersResIter,
+            () => {
+              this.builders = [];
+              this.loadAllPages();
+            },
+            { fireImmediately: true },
+        ),
     );
   }
 
@@ -133,15 +133,15 @@ export class BuildersPageElement extends MiloBaseElement {
       <div id="builders-group-id">
         <a href=${getProjectURLPath(this.project)}>${this.project}</a>
         ${
-          this.group
-            ? html`
+          this.group ?
+            html`
                 <span>&nbsp;/&nbsp;</span>
                 <span>group</span>
                 <span>&nbsp;/&nbsp;</span>
                 <span>${this.group}</span>
-              `
-            : ''
-        }
+              ` :
+            ''
+}
         <span>&nbsp;/&nbsp;</span><span>builders</span>
       </div>
       <milo-status-bar
@@ -152,11 +152,11 @@ export class BuildersPageElement extends MiloBaseElement {
         <table>
           <tbody>
             ${repeat(
-              this.builders,
-              (b) => b.project + '/' + b.bucket + '/' + b.builder,
-              (b) =>
-                html`<milo-builders-page-row .builder=${b} .numOfBuilds=${this.numOfBuilds}></milo-builders-page-row>`
-            )}
+      this.builders,
+      (b) => b.project + '/' + b.bucket + '/' + b.builder,
+      (b) =>
+        html`<milo-builders-page-row .builder=${b} .numOfBuilds=${this.numOfBuilds}></milo-builders-page-row>`,
+  )}
           </tbody>
         </table>
 
@@ -176,8 +176,8 @@ export class BuildersPageElement extends MiloBaseElement {
               max="100"
               value=${this.numOfBuilds}
               @change=${(e: InputEvent) => {
-                this.numOfBuilds = Number((e.target as HTMLInputElement).value);
-              }}
+    this.numOfBuilds = Number((e.target as HTMLInputElement).value);
+  }}
             />
           </span>
         </div>

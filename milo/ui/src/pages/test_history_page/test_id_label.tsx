@@ -60,7 +60,7 @@ export function TestIdLabel({ projectOrRealm, testId }: TestIdLabelProps) {
         width: '100%',
         backgroundColor: 'var(--block-background-color)',
         padding: '6px 16px',
-        fontFamily: "'Google Sans', 'Helvetica Neue', sans-serif",
+        fontFamily: '\'Google Sans\', \'Helvetica Neue\', sans-serif',
         fontSize: '14px',
       }}
     >

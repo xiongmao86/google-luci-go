@@ -41,11 +41,11 @@ import { consumeArtifactIdent } from './artifact_page_layout';
 export class TextDiffArtifactPageElement extends MobxLitElement {
   @observable.ref
   @consumeStore()
-  store!: StoreInstance;
+    store!: StoreInstance;
 
   @observable.ref
   @consumeArtifactIdent()
-  artifactIdent!: ArtifactIdentifier;
+    artifactIdent!: ArtifactIdentifier;
 
   @computed
   private get artifact$() {
@@ -64,8 +64,8 @@ export class TextDiffArtifactPageElement extends MobxLitElement {
       return fromPromise(Promise.race([]));
     }
     return fromPromise(
-      // TODO(crbug/1206109): use permanent raw artifact URL.
-      fetch(urlSetSearchQueryParam(this.artifact.fetchUrl, 'n', ARTIFACT_LENGTH_LIMIT)).then((res) => res.text())
+        // TODO(crbug/1206109): use permanent raw artifact URL.
+        fetch(urlSetSearchQueryParam(this.artifact.fetchUrl, 'n', ARTIFACT_LENGTH_LIMIT)).then((res) => res.text()),
     );
   }
   @computed private get content() {
@@ -122,7 +122,7 @@ declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace JSX {
     interface IntrinsicElements {
-      'milo-text-diff-artifact-page': {};
+      'milo-text-diff-artifact-page': Record<string, never>;
     }
   }
 }

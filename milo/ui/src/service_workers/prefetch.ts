@@ -59,15 +59,15 @@ export class Prefetcher {
   ];
 
   private cachedFetch = cached(
-    // _cacheKey and _expiresIn are not used here but are used in the expire
-    // and key functions below.
-    // they are listed here to help TSC generate the correct type definition.
-    (info: Parameters<typeof fetch>[0], init: Parameters<typeof fetch>[1], _cacheKey: unknown, _expiresIn: number) =>
-      this.fetchImpl(info, init),
-    {
-      key: (_info, _init, cacheKey) => cacheKey,
-      expire: ([, , , expiresIn]) => timeout(expiresIn),
-    }
+      // _cacheKey and _expiresIn are not used here but are used in the expire
+      // and key functions below.
+      // they are listed here to help TSC generate the correct type definition.
+      (info: Parameters<typeof fetch>[0], init: Parameters<typeof fetch>[1], _cacheKey: unknown, _expiresIn: number) =>
+        this.fetchImpl(info, init),
+      {
+        key: (_info, _init, cacheKey) => cacheKey,
+        expire: ([, , , expiresIn]) => timeout(expiresIn),
+      },
   );
 
   private prefetchBuildsService = new BuildsService(this.makePrpcClient(this.configs.BUILDBUCKET.HOST));
@@ -77,24 +77,24 @@ export class Prefetcher {
 
   private makePrpcClient(host: string) {
     return new PrpcClientExt(
-      {
-        host,
-        fetchImpl: async (info, init?) => {
-          const req = new Request(info, init);
-          await this.cachedFetch(
-            {},
-            req,
-            undefined,
-            await genCacheKeyForPrpcRequest(PRPC_CACHE_KEY_PREFIX, req.clone()),
-            CACHE_DURATION // See the documentation for CACHE_DURATION.
-          );
+        {
+          host,
+          fetchImpl: async (info, init?) => {
+            const req = new Request(info, init);
+            await this.cachedFetch(
+                {},
+                req,
+                undefined,
+                await genCacheKeyForPrpcRequest(PRPC_CACHE_KEY_PREFIX, req.clone()),
+                CACHE_DURATION, // See the documentation for CACHE_DURATION.
+            );
 
-          // Abort the function to prevent the response from being consumed.
-          throw 0;
+            // Abort the function to prevent the response from being consumed.
+            throw new Error();
+          },
         },
-      },
 
-      () => getAuthStateCacheSync()?.accessToken || ''
+        () => getAuthStateCacheSync()?.accessToken || '',
     );
   }
 
@@ -116,7 +116,7 @@ export class Prefetcher {
     const authState = await getAuthStateCache();
 
     const queryAuthStatePromise = queryAuthState((info, init) =>
-      this.cachedFetch({}, info, init, AUTH_STATE_CACHE_KEY, CACHE_DURATION).then((res) => res.clone())
+      this.cachedFetch({}, info, init, AUTH_STATE_CACHE_KEY, CACHE_DURATION).then((res) => res.clone()),
     ).then(setAuthStateCache);
     if (!authState) {
       await queryAuthStatePromise;
@@ -164,20 +164,23 @@ export class Prefetcher {
 
     if (getBuildRequest) {
       this.prefetchBuildsService
-        .getBuild(getBuildRequest, CACHE_OPTION)
-        // Ignore any error, let the consumer of the cache deal with it.
-        .catch((_e) => {});
+          .getBuild(getBuildRequest, CACHE_OPTION)
+          .catch((_e) => {
+            // Ignore any error, let the consumer of the cache deal with it.
+          });
     }
 
     if (invName) {
       this.prefetchResultDBService
-        .getInvocation({ name: invName }, CACHE_OPTION)
-        // Ignore any error, let the consumer of the cache deal with it.
-        .catch((_e) => {});
+          .getInvocation({ name: invName }, CACHE_OPTION)
+          .catch((_e) => {
+            // Ignore any error, let the consumer of the cache deal with it.
+          });
       this.prefetchResultDBService
-        .queryTestVariants({ invocations: [invName], resultLimit: RESULT_LIMIT }, CACHE_OPTION)
-        // Ignore any error, let the consumer of the cache deal with it.
-        .catch((_e) => {});
+          .queryTestVariants({ invocations: [invName], resultLimit: RESULT_LIMIT }, CACHE_OPTION)
+          .catch((_e) => {
+            // Ignore any error, let the consumer of the cache deal with it.
+          });
     }
   }
 
@@ -188,22 +191,32 @@ export class Prefetcher {
   private async prefetchArtifactPageResources(reqUrl: URL) {
     // TODO(crbug/1108198): remove the /ui prefix.
     const match = reqUrl.pathname.match(
-      /^\/ui\/artifact\/(?:[^/]+)\/invocations\/([^/]+)(?:\/tests\/([^/]+)\/results\/([^/]+))?\/artifacts\/([^/]+)\/?/i
+        /^\/ui\/artifact\/(?:[^/]+)\/invocations\/([^/]+)(?:\/tests\/([^/]+)\/results\/([^/]+))?\/artifacts\/([^/]+)\/?/i,
     );
     if (!match) {
       return;
     }
     const [invocationId, testId, resultId, artifactId] = match
-      .slice(1, 5)
-      .map((v) => (v === undefined ? undefined : decodeURIComponent(v)));
+        .slice(1, 5)
+        .map((v) => (v === undefined ? undefined : decodeURIComponent(v)));
 
     this.prefetchResultDBService
-      .getArtifact(
-        { name: constructArtifactName({ invocationId: invocationId!, testId, resultId, artifactId: artifactId! }) },
-        CACHE_OPTION
-      )
-      // Ignore any error, let the consumer of the cache deal with it.
-      .catch((_e) => {});
+        .getArtifact(
+            { name: constructArtifactName({
+              // Invocation is a compulsory capture group.
+              // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+              invocationId: invocationId!,
+              testId,
+              resultId,
+              // artifactId is a compulsory capture group.
+              // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+              artifactId: artifactId!,
+            }) },
+            CACHE_OPTION,
+        )
+        .catch((_e) => {
+          // Ignore any error, let the consumer of the cache deal with it.
+        });
   }
 
   /**
@@ -218,22 +231,22 @@ export class Prefetcher {
     }
 
     e.respondWith(
-      (async () => {
-        const cacheKey =
-          e.request.url === this.authStateUrl
-            ? AUTH_STATE_CACHE_KEY
-            : await genCacheKeyForPrpcRequest(PRPC_CACHE_KEY_PREFIX, e.request.clone());
+        (async () => {
+          const cacheKey =
+          e.request.url === this.authStateUrl ?
+            AUTH_STATE_CACHE_KEY :
+            await genCacheKeyForPrpcRequest(PRPC_CACHE_KEY_PREFIX, e.request.clone());
 
-        const res = await this.cachedFetch(
+          const res = await this.cachedFetch(
           // The response can't be reused, don't keep it in cache.
-          { skipUpdate: true, invalidateCache: true },
-          e.request,
-          undefined,
-          cacheKey,
-          0
-        );
-        return res;
-      })()
+              { skipUpdate: true, invalidateCache: true },
+              e.request,
+              undefined,
+              cacheKey,
+              0,
+          );
+          return res;
+        })(),
     );
 
     return true;

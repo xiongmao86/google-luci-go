@@ -49,14 +49,14 @@ export class LinkArtifactElement extends MobxLitElement {
   @computed
   private get content$(): IPromiseBasedObservable<string> {
     return fromPromise(
-      // TODO(crbug/1206109): use permanent raw artifact URL.
-      fetch(urlSetSearchQueryParam(this.artifact.fetchUrl, 'n', ARTIFACT_LENGTH_LIMIT)).then((res) => {
-        if (!res.ok) {
-          this.loadError = true;
-          return '';
-        }
-        return res.text();
-      })
+        // TODO(crbug/1206109): use permanent raw artifact URL.
+        fetch(urlSetSearchQueryParam(this.artifact.fetchUrl, 'n', ARTIFACT_LENGTH_LIMIT)).then((res) => {
+          if (!res.ok) {
+            this.loadError = true;
+            return '';
+          }
+          return res.text();
+        }),
     );
   }
 
@@ -69,8 +69,8 @@ export class LinkArtifactElement extends MobxLitElement {
       const allowedHost = LINK_ARTIFACT_HOST_ALLOWLIST.includes(url.host);
       if (!allowedProtocol || !allowedHost) {
         console.warn(
-          `Invalid target URL for link artifact ${this.artifact.name} - ` +
-            'returning the original fetch URL for the artifact instead'
+            `Invalid target URL for link artifact ${this.artifact.name} - ` +
+            'returning the original fetch URL for the artifact instead',
         );
         return this.artifact.fetchUrl;
       }

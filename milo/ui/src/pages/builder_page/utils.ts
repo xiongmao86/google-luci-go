@@ -26,9 +26,9 @@ export function useBuilds(req: SearchBuildsRequest, opts = { keepPreviousData: f
     queryFn: async () => {
       const buildersService = new BuildsService(new PrpcClientExt({ host: CONFIGS.BUILDBUCKET.HOST }, getAccessToken));
       return buildersService.searchBuilds(
-        req,
-        // Let react-query manage caching.
-        { acceptCache: false, skipUpdate: true }
+          req,
+          // Let react-query manage caching.
+          { acceptCache: false, skipUpdate: true },
       );
     },
     keepPreviousData: opts.keepPreviousData,

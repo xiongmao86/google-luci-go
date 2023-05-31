@@ -19,35 +19,35 @@ import { Instance, types } from 'mobx-state-tree';
  * the specified time.
  */
 export const TransientKeySet = types
-  .model('TransientKeySet', {
+    .model('TransientKeySet', {
     /**
      * SHOULD NOT BE ACCESSED DIRECTLY. Use the methods instead.
      */
-    // Map<StepName, UpdatedAt>
-    _values: types.map(types.Date),
-  })
-  .actions((self) => ({
-    add(key: string) {
-      self._values.set(key, Date.now());
-    },
-    delete(key: string) {
-      self._values.delete(key);
-    },
-    deleteStaleKeys(before: Date) {
-      for (const [key, updatedAt] of self._values.entries()) {
-        if (updatedAt < before) {
-          self._values.delete(key);
+      // Map<StepName, UpdatedAt>
+      _values: types.map(types.Date),
+    })
+    .actions((self) => ({
+      add(key: string) {
+        self._values.set(key, Date.now());
+      },
+      delete(key: string) {
+        self._values.delete(key);
+      },
+      deleteStaleKeys(before: Date) {
+        for (const [key, updatedAt] of self._values.entries()) {
+          if (updatedAt < before) {
+            self._values.delete(key);
+          }
         }
-      }
-    },
-  }))
-  .views((self) => ({
-    has(key: string) {
-      return self._values.has(key);
-    },
-    keys() {
-      return self._values.keys();
-    },
-  }));
+      },
+    }))
+    .views((self) => ({
+      has(key: string) {
+        return self._values.has(key);
+      },
+      keys() {
+        return self._values.keys();
+      },
+    }));
 
 export type TransientKeySetInstance = Instance<typeof TransientKeySet>;

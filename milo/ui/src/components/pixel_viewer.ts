@@ -91,20 +91,20 @@ export class PixelViewerElement extends MiloBaseElement {
 
     // Load the new image.
     this.addDisposer(
-      reaction(
-        () => this.imgUrl,
-        () => {
-          if (this.img) {
-            this.img.removeEventListener('load', drawImg);
-            this.ctx.clearRect(0, 0, this.img.width, this.img.height);
-          }
+        reaction(
+            () => this.imgUrl,
+            () => {
+              if (this.img) {
+                this.img.removeEventListener('load', drawImg);
+                this.ctx.clearRect(0, 0, this.img.width, this.img.height);
+              }
 
-          this.img = new Image();
-          this.img.src = this.imgUrl;
-          this.img.addEventListener('load', drawImg, { once: true });
-        },
-        { fireImmediately: true }
-      )
+              this.img = new Image();
+              this.img.src = this.imgUrl;
+              this.img.addEventListener('load', drawImg, { once: true });
+            },
+            { fireImmediately: true },
+        ),
     );
   }
 
@@ -128,25 +128,25 @@ export class PixelViewerElement extends MiloBaseElement {
 
     // Draw zoomed-in image.
     this.addDisposer(
-      autorun(() => {
-        const xScale = scaleLinear().range([0, this.rWidth]).domain([0, this.dWidth]);
-        const yScale = scaleLinear().range([0, this.rHeight]).domain([0, this.dHeight]);
+        autorun(() => {
+          const xScale = scaleLinear().range([0, this.rWidth]).domain([0, this.dWidth]);
+          const yScale = scaleLinear().range([0, this.rHeight]).domain([0, this.dHeight]);
 
-        // Draw grid.
-        const svg = d3Select(svgEle);
-        const gridGroup = svg.select('#grid');
-        gridGroup.selectChildren().remove();
-        const vGridLines = axisTop(xScale)
-          .ticks(this.dWidth)
-          .tickSize(-this.rHeight)
-          .tickFormat(() => '');
-        gridGroup.append('g').call(vGridLines);
-        const hGridLines = axisLeft(yScale)
-          .ticks(this.dHeight)
-          .tickSize(-this.rWidth)
-          .tickFormat(() => '');
-        gridGroup.append('g').call(hGridLines);
-      })
+          // Draw grid.
+          const svg = d3Select(svgEle);
+          const gridGroup = svg.select('#grid');
+          gridGroup.selectChildren().remove();
+          const vGridLines = axisTop(xScale)
+              .ticks(this.dWidth)
+              .tickSize(-this.rHeight)
+              .tickFormat(() => '');
+          gridGroup.append('g').call(vGridLines);
+          const hGridLines = axisLeft(yScale)
+              .ticks(this.dHeight)
+              .tickSize(-this.rWidth)
+              .tickFormat(() => '');
+          gridGroup.append('g').call(hGridLines);
+        }),
     );
   }
 

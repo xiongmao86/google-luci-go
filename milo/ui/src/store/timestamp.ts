@@ -16,20 +16,20 @@ import { DateTime } from 'luxon';
 import { Instance, SnapshotIn, SnapshotOut, types } from 'mobx-state-tree';
 
 export const Timestamp = types
-  .model('Timestamp', {
-    id: types.optional(types.identifierNumber, () => Math.random()),
-    value: types.optional(types.number, () => Date.now()),
-  })
-  .views((self) => ({
-    get dateTime() {
-      return DateTime.fromMillis(self.value);
-    },
-  }))
-  .actions((self) => ({
-    refresh() {
-      self.value = Date.now();
-    },
-  }));
+    .model('Timestamp', {
+      id: types.optional(types.identifierNumber, () => Math.random()),
+      value: types.optional(types.number, () => Date.now()),
+    })
+    .views((self) => ({
+      get dateTime() {
+        return DateTime.fromMillis(self.value);
+      },
+    }))
+    .actions((self) => ({
+      refresh() {
+        self.value = Date.now();
+      },
+    }));
 
 export type TimestampInstance = Instance<typeof Timestamp>;
 export type TimestampSnapshotIn = SnapshotIn<typeof Timestamp>;

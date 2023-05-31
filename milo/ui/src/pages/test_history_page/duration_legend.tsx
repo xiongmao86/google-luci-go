@@ -49,8 +49,8 @@ export class TestHistoryDurationLegendElement extends MiloBaseElement {
 
   @computed private get scaleDurationY() {
     return scaleTime()
-      .range([0, this.scaleHeight])
-      .domain([this.pageState.maxDurationMs, this.pageState.minDurationMs]);
+        .range([0, this.scaleHeight])
+        .domain([this.pageState.maxDurationMs, this.pageState.minDurationMs]);
   }
 
   @computed private get scaleHeight() {
@@ -92,7 +92,7 @@ export class TestHistoryDurationLegendElement extends MiloBaseElement {
 
   @computed private get durationAxisEle() {
     return d3Select(document.createElementNS('http://www.w3.org/2000/svg', 'g')).call(
-      axisRight(this.scaleDurationY).ticks(this.tickInterval).tickFormat(this.tickFormat)
+        axisRight(this.scaleDurationY).ticks(this.tickInterval).tickFormat(this.tickFormat),
     );
   }
 
@@ -111,8 +111,8 @@ export class TestHistoryDurationLegendElement extends MiloBaseElement {
             <stop
               offset="50%"
               stop-color=${this.pageState.scaleDurationColor(
-                (this.pageState.maxDurationMs + this.pageState.minDurationMs) / 2
-              )}
+      (this.pageState.maxDurationMs + this.pageState.minDurationMs) / 2,
+  )}
             ></stop>
             <stop offset="100%" stop-color=${this.pageState.scaleDurationColor(this.pageState.minDurationMs)}></stop>
           </linearGradient>
