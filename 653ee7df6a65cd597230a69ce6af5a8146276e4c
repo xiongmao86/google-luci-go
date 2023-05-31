@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23db6ec2_b2107c72",
+        "filename": "milo/ui/.eslintrc.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-31T00:37:54Z",
+      "side": 1,
+      "message": "@mdraz@google.com\n\ncomparing to luci-analysis\u0027s rules,\n1. removing the rules that are provided by the \"extends\" section anyway.\n(quotes, semi, no-trailing-spaces, eol-last)\n2. added/modified some extra rules. the justifications are provided as comments.",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 8
+      },
+      "revId": "653ee7df6a65cd597230a69ce6af5a8146276e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8a4c380_d36c2816",
+        "filename": "milo/ui/.eslintrc.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-31T00:37:54Z",
+      "side": 1,
+      "message": "out of curiosity, why is remapping depdendencies to `@/**` better than just using the relative imports?",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "653ee7df6a65cd597230a69ce6af5a8146276e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7784b65c_c188c92a",
+        "filename": "milo/ui/.eslintrc.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-31T00:37:54Z",
+      "side": 1,
+      "message": "this is take from luci-analysis\n\nwhy do we want this instead of just using the default recommended setting?",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 78
+      },
+      "revId": "653ee7df6a65cd597230a69ce6af5a8146276e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
