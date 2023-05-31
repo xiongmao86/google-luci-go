@@ -3,6 +3,281 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "83f9deff_98787fc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 1,
+      "message": "haven\u0027t reviewed the test yet. Will do it soon",
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ed66fd_b8d4e982",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 1,
+      "message": "nit-nit: maybe name the package `import` for brevity?",
+      "range": {
+        "startLine": 16,
+        "startChar": 8,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "595b3b8d_22bdcc5b",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 1,
+      "message": "move to next block",
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d888485c_9d78ae84",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 1,
+      "message": "nit: do we have use case where this needs to be exported?",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 21
+      },
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a971307_5abf37f2",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 1,
+      "message": "should we have a less generic name for this queue?",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1751b671_62fe8380",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 1,
+      "message": "This is not true. it triggers a bunch of tasks to do that but the function itself doesn\u0027t write to datastore except for cleaning up stale config set.",
+      "range": {
+        "startLine": 60,
+        "startChar": 20,
+        "endLine": 61,
+        "endChar": 17
+      },
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2580682a_1480841d",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 1,
+      "message": "I wouldn\u0027t put the logic there, I think this should be the responsibility of getAllProjCfgSets. i.e it should recognize the missing File entity and return empty sets in that case.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 40
+      },
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1fd9e22_8058e3cd",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 1,
+      "message": "Nit: should the return be []config.Set?",
+      "range": {
+        "startLine": 116,
+        "startChar": 45,
+        "endLine": 116,
+        "endChar": 53
+      },
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0adb807_b2ebad7e",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 1,
+      "message": "hmmm.. I traced through the code path. It looks like cloud project is actually populated (which later on will be passed all the way as info.AppID)? Did your test show empty app id?\n\nSee: https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/server/server.go;l\u003d685;drc\u003d6801928639b40f57cea076647bacd4ff4d9d09f9",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 109
+      },
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5454053_b947895f",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 1,
+      "message": "ditto. I think the return should be []config.Set",
+      "range": {
+        "startLine": 140,
+        "startChar": 85,
+        "endLine": 140,
+        "endChar": 93
+      },
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e8767a6_4e0c703c",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 1,
+      "message": "can we return nil, nil instead? do we have special meaning for empty slice?",
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b35327d8_a7c6fc3a",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 1,
+      "message": "What does this comment mean?",
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "236083db_5cb49946",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 1,
+      "message": "Instead of making the explicit check here, I think it will be more beneficial if we can impose the check in the config package. For example, we can have following two functions.\n\n```\n// ServiceSet returns the name of a config set for the specified service.\nfunc ServiceSet(service string) (Set, error) { \n  if serviceIDRe.MatchString(service) {\n    return \"\", fmt.Errorf(\"bad service string, must match %q\", serviceIDRe)\n  }\n  return Set(\"services/\" + service)\n}\n\n\n// MustServiceSet is like ServiceSet but panics on invalid service name.\nfunc MustServiceSet(service string) (Set) { \n  ret, err :\u003d ServiceSet(service)\n  if err !\u003d nil {\n    panic(err)\n  }\n  return ret\n}\n```\n\nWDYT? I\u0027m happy to make that change.",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 3
+      },
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0b187925_9746b60b",
         "filename": "config_service/internal/cfgimporter/cfgimporter.go",
         "patchSetId": 2
@@ -14,6 +289,70 @@
       "writtenOn": "2023-05-31T01:02:37Z",
       "side": 1,
       "message": "Old luci-config expose [admin APIs](https://screenshot.googleplex.com/6nHF8PLGJyM4Ybe) on `GlobalConfig` and `GlobalConfigRoot` read/write.\n\nNot sure if we want to implement the same mechanism and reuse the same Datastore enities.\n\nSo Leave this func logic unimplemented for now.",
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08e994aa_80a71a72",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 1,
+      "message": "Mimicing the old APIs would certainly work. However, I\u0027m wondering passing the GlobalConfigLocation as an env variable would be a cheaper alternative as this anyway won\u0027t change that often. That way, we have one fewer place to configure the configurations for LUCI Config.\n\nAlso, I\u0027d suggest loading the existing GlobalConfig entity as the temporary solution if we need that.",
+      "parentUuid": "0b187925_9746b60b",
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0519ac8e_aa820f60",
+        "filename": "config_service/internal/clients/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 1,
+      "message": "fwiw, we will need auth.AsProject for loading Project Configurations.",
+      "range": {
+        "startLine": 35,
+        "startChar": 37,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba9829a6_7915e2c4",
+        "filename": "config_service/internal/taskpb/tasks.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 1,
+      "message": "Please add some documentation.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 1
+      },
       "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

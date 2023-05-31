@@ -22,6 +22,30 @@
       },
       "revId": "1387d9071d2c43b8e82a0de58b48a8813d1c59e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4190b34_8d881344",
+        "filename": "config_service/internal/model/model.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T20:32:08Z",
+      "side": 0,
+      "message": "Ack. I thought it will be a no-op.",
+      "parentUuid": "33429413_b1980f51",
+      "range": {
+        "startLine": 53,
+        "startChar": 47,
+        "endLine": 53,
+        "endChar": 54
+      },
+      "revId": "1387d9071d2c43b8e82a0de58b48a8813d1c59e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
