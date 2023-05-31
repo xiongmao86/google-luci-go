@@ -34,6 +34,24 @@
       "parentUuid": "afa03fdb_64d2e0d1",
       "revId": "e70c1fba21e26a17606fbd962ee6e2727ea9080a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2271358_71abcf1d",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-31T06:30:07Z",
+      "side": 1,
+      "message": "oh ok I got confused here",
+      "parentUuid": "4eee4599_22dfb36b",
+      "revId": "e70c1fba21e26a17606fbd962ee6e2727ea9080a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
