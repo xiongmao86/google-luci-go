@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9aaf1797_5b20c91e",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-31T01:50:32Z",
+      "side": 1,
+      "message": "Sorry, that query should read:\n```\nSELECT * FROM test_variant_segments_unexpected_realtime WHERE project \u003d \u0027blah\u0027\n```",
+      "parentUuid": "07e8f45e_62478e5b",
+      "revId": "091154a7b94f5c5600c1e9c9d25265cac0a28761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30f92d9a_ec4468d1",
         "filename": "analysis/internal/views/ensure_views_cron.go",
         "patchSetId": 5
