@@ -38,9 +38,9 @@ describe('AppMenu', () => {
     protect(store);
 
     render(
-      <StoreProvider value={store}>
-        <AppMenu />
-      </StoreProvider>
+        <StoreProvider value={store}>
+          <AppMenu />
+        </StoreProvider>,
     );
 
     const menuButton = screen.getByTestId('menu-button');
@@ -59,9 +59,9 @@ describe('AppMenu', () => {
     expect(store.workbox.hasPendingUpdate).toStrictEqual(false);
 
     render(
-      <StoreProvider value={store}>
-        <AppMenu />
-      </StoreProvider>
+        <StoreProvider value={store}>
+          <AppMenu />
+        </StoreProvider>,
     );
 
     const menuButton = screen.getByTestId('menu-button');

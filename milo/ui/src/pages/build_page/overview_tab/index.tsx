@@ -36,7 +36,7 @@ import { TagsSection } from './tags_section';
 import { TimingSection } from './timing_section';
 
 const ContainerDiv = styled.div({
-  margin: '10px 16px',
+  'margin': '10px 16px',
   '@media screen and (min-width: 1300px)': {
     display: 'grid',
     gridTemplateColumns: '1fr 20px 40vw',

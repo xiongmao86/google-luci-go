@@ -169,7 +169,7 @@ describe('getCriticalVariantKeys', () => {
     expect(keys).toEqual(['builder', 'test_suite']);
   });
 
-  it("when there are additional variant keys that don't matter", () => {
+  it('when there are additional variant keys that don\'t matter', () => {
     const keys = getCriticalVariantKeys([
       { def: { test_suite: 'test-suite-1', builder: 'linux-builder', os: 'linux', a_param1: 'val1' } },
       { def: { test_suite: 'test-suite-1', builder: 'macos-builder', os: 'macos', a_param2: 'val2' } },

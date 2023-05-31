@@ -53,22 +53,22 @@ export class TestHistoryDateAxisElement extends MiloBaseElement {
 
   @computed private get scaleTime() {
     return scaleTime()
-      .domain([this.pageState.latestDate, this.pageState.latestDate.minus({ days: this.pageState.days })])
-      .range([0, this.pageState.days * CELL_SIZE]) as AxisScale<Date>;
+        .domain([this.pageState.latestDate, this.pageState.latestDate.minus({ days: this.pageState.days })])
+        .range([0, this.pageState.days * CELL_SIZE]) as AxisScale<Date>;
   }
 
   @computed private get axisTime() {
     const ret = d3Select(document.createElementNS('http://www.w3.org/2000/svg', 'g'))
-      .attr('transform', `translate(1, ${X_AXIS_HEIGHT - 1})`)
-      .call(axisTop(this.scaleTime).tickFormat(timeFormat('%Y-%m-%d')).ticks(timeDay.every(1)));
+        .attr('transform', `translate(1, ${X_AXIS_HEIGHT - 1})`)
+        .call(axisTop(this.scaleTime).tickFormat(timeFormat('%Y-%m-%d')).ticks(timeDay.every(1)));
 
     ret
-      .selectAll('text')
-      .attr('y', 0)
-      .attr('x', 9)
-      .attr('dy', '.35em')
-      .attr('transform', 'rotate(-90)')
-      .style('text-anchor', 'start');
+        .selectAll('text')
+        .attr('y', 0)
+        .attr('x', 9)
+        .attr('dy', '.35em')
+        .attr('transform', 'rotate(-90)')
+        .style('text-anchor', 'start');
 
     return ret;
   }

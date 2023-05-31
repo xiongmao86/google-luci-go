@@ -18,7 +18,7 @@ import { css, html } from 'lit';
 import { customElement } from 'lit/decorators.js';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { DateTime } from 'luxon';
-import MarkdownIt from 'markdown-it';
+import markdownIt from 'markdown-it';
 import { computed, makeObservable, observable } from 'mobx';
 
 import './expandable_entry';
@@ -31,13 +31,13 @@ import { NUMERIC_TIME_FORMAT } from '../libs/time_utils';
 import { GitCommit } from '../services/milo_internal';
 import { commonStyles } from '../styles/stylesheets';
 
-const md = MarkdownIt('zero', { breaks: true, linkify: true })
-  .enable(['linkify', 'newline'])
-  .use(bugLine)
-  .use(reviewerLine)
-  .use(crbugLink)
-  .use(bugnizerLink)
-  .use(defaultTarget, '_blank');
+const md = markdownIt('zero', { breaks: true, linkify: true })
+    .enable(['linkify', 'newline'])
+    .use(bugLine)
+    .use(reviewerLine)
+    .use(crbugLink)
+    .use(bugnizerLink)
+    .use(defaultTarget, '_blank');
 
 /**
  * Renders an expandable entry of the given commit.
@@ -47,7 +47,7 @@ export class CommitEntryElement extends MobxLitElement {
   @observable.ref number = 0;
   @observable.ref repoUrl = '';
   @observable.ref commit!: GitCommit;
-  onToggle = (_isExpanded: boolean) => {};
+  onToggle = (_isExpanded: boolean) => {/* do nothing by default */};
 
   @observable.ref private _expanded = false;
   get expanded() {

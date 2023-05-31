@@ -63,9 +63,11 @@ export class TestVariantsTableElement extends MiloBaseElement {
   }
 
   toggleAllVariants(expand: boolean) {
-    this.shadowRoot!.querySelectorAll<TestVariantEntryElement>('milo-test-variant-entry').forEach(
-      (e) => (e.expanded = expand)
-    );
+    // `shadowRoot` is always defined with an open shadow root.
+    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+    this.shadowRoot!
+        .querySelectorAll<TestVariantEntryElement>('milo-test-variant-entry')
+        .forEach((e) => (e.expanded = expand));
   }
 
   connectedCallback() {
@@ -73,25 +75,25 @@ export class TestVariantsTableElement extends MiloBaseElement {
 
     // When a new test loader is received, load the first page.
     this.addDisposer(
-      reaction(
-        () => this.invState.loadedFirstPage,
-        () => {
-          if (this.invState.loadedFirstPage) {
-            return;
-          }
-          reportErrorAsync(this, () => this.invState.loadFirstPage())();
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.invState.loadedFirstPage,
+            () => {
+              if (this.invState.loadedFirstPage) {
+                return;
+              }
+              reportErrorAsync(this, () => this.invState.loadFirstPage())();
+            },
+            { fireImmediately: true },
+        ),
     );
 
     // Sync column width from the user config.
     this.addDisposer(
-      reaction(
-        () => this.store.userConfig.tests.columnWidths,
-        (columnWidths) => this.invState.setColumnWidths(columnWidths),
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.store.userConfig.tests.columnWidths,
+            (columnWidths) => this.invState.setColumnWidths(columnWidths),
+            { fireImmediately: true },
+        ),
     );
   }
 
@@ -101,12 +103,12 @@ export class TestVariantsTableElement extends MiloBaseElement {
     return html`
       ${this.invState.variantGroups.map((group) => this.renderVariantGroup(group))}
       <div id="variant-list-tail">
-        ${this.invState.testVariantCount === this.invState.unfilteredTestVariantCount
-          ? html`
+        ${this.invState.testVariantCount === this.invState.unfilteredTestVariantCount ?
+          html`
               Showing ${this.invState.testVariantCount} /
               ${this.invState.unfilteredTestVariantCount}${this.invState.loadedAllTestVariants ? '' : '+'} tests.
-            `
-          : html`
+            ` :
+          html`
               Showing
               <i>${this.invState.testVariantCount}</i>
               test${this.invState.testVariantCount === 1 ? '' : 's'} that
@@ -117,8 +119,8 @@ export class TestVariantsTableElement extends MiloBaseElement {
         <span
           class="active-text"
           style=${styleMap({
-            display: !this.invState.loadedAllTestVariants && this.invState.readyToLoad ? '' : 'none',
-          })}
+    display: !this.invState.loadedAllTestVariants && this.invState.readyToLoad ? '' : 'none',
+  })}
           >${this.renderLoadMore()}</span
         >
       </div>
@@ -132,28 +134,28 @@ export class TestVariantsTableElement extends MiloBaseElement {
     return html`
       <div
         class=${classMap({
-          expanded,
-          empty: group.variants.length === 0,
-          'group-header': true,
-        })}
+    expanded,
+    'empty': group.variants.length === 0,
+    'group-header': true,
+  })}
         @click=${() => {
-          if (expanded) {
-            this.collapsedVariantGroups.add(groupId);
-          } else {
-            this.collapsedVariantGroups.delete(groupId);
-          }
-        }}
+    if (expanded) {
+      this.collapsedVariantGroups.add(groupId);
+    } else {
+      this.collapsedVariantGroups.delete(groupId);
+    }
+  }}
       >
         <mwc-icon class="group-icon">${expanded ? 'expand_more' : 'chevron_right'}</mwc-icon>
         <div>
           <b>${group.variants.length} test variant${group.variants.length === 1 ? '' : 's'}:</b>
           ${group.def.map(
-            ([k, v]) =>
-              html`<span class="group-kv"
+      ([k, v]) =>
+        html`<span class="group-kv"
                 ><span>${getPropKeyLabel(k)}=</span
                 ><span class=${k === 'status' ? VARIANT_STATUS_CLASS_MAP[v as TestVariantStatus] : ''}>${v}</span></span
-              >`
-          )}
+              >`,
+  )}
           ${group.note || ''}
         </div>
       </div>
@@ -162,18 +164,19 @@ export class TestVariantsTableElement extends MiloBaseElement {
         (v) => `${v.testId} ${v.variantHash}`,
         (v: TestVariant) => {
           const q = Object.entries(v.variant?.def || {}).map(([dimension, value]) =>
-              `V:${encodeURIComponent(dimension)}=${encodeURIComponent(value)}`).join(' ');
+            `V:${encodeURIComponent(dimension)}=${encodeURIComponent(value)}`).join(' ');
           return html`
           <milo-test-variant-entry
             .variant=${v}
             .columnGetters=${this.invState.columnGetters}
             .expanded=${this.invState.testVariantCount === 1}
-            .historyUrl=${this.project
-              ? urlSetSearchQueryParam(getTestHistoryURLPath(this.project, v.testId), 'q', q)
-              : ''}
+            .historyUrl=${this.project ?
+              urlSetSearchQueryParam(getTestHistoryURLPath(this.project, v.testId), 'q', q) :
+              ''}
           ></milo-test-variant-entry>
-        `;}
-      )}
+        `;
+        },
+  )}
     `;
   }
 
@@ -185,9 +188,9 @@ export class TestVariantsTableElement extends MiloBaseElement {
       </span>
       <span
         style=${styleMap({
-          display: state.isLoading ?? true ? '' : 'none',
-          cursor: 'initial',
-        })}
+    display: state.isLoading ?? true ? '' : 'none',
+    cursor: 'initial',
+  })}
       >
         loading <milo-dot-spinner></milo-dot-spinner>
       </span>
@@ -196,7 +199,7 @@ export class TestVariantsTableElement extends MiloBaseElement {
 
   private tableHeaderEle?: HTMLElement;
   protected updated() {
-    this.tableHeaderEle = this.shadowRoot!.getElementById('table-header')!;
+    this.tableHeaderEle = this.shadowRoot?.getElementById('table-header') ?? undefined;
   }
 
   /**
@@ -235,32 +238,32 @@ export class TestVariantsTableElement extends MiloBaseElement {
             .groupByColumn=${this.groupByColumnFn('status')}
           ></milo-column-header>
           ${this.invState.columnKeys.map(
-            (col, i) => html`<milo-column-header
+      (col, i) => html`<milo-column-header
               .label=${getPropKeyLabel(col)}
               .tooltip=${col}
               .resizeColumn=${(delta: number, finalized: boolean) => {
-                if (!finalized) {
-                  const newColWidths = this.invState.columnWidths.slice();
-                  newColWidths[i] += delta;
-                  // Update the style directly so lit-element doesn't need to
-                  // re-render the component frequently.
-                  // Live updating the width of the entire column can cause a bit
-                  // of lag when there are many rows. Live updating just the
-                  // column header is good enough.
-                  this.tableHeaderEle?.style.setProperty('--tvt-columns', this.getTvtColumns(newColWidths));
-                  return;
-                }
+    if (!finalized) {
+      const newColWidths = this.invState.columnWidths.slice();
+      newColWidths[i] += delta;
+      // Update the style directly so lit-element doesn't need to
+      // re-render the component frequently.
+      // Live updating the width of the entire column can cause a bit
+      // of lag when there are many rows. Live updating just the
+      // column header is good enough.
+      this.tableHeaderEle?.style.setProperty('--tvt-columns', this.getTvtColumns(newColWidths));
+      return;
+    }
 
-                this.tableHeaderEle?.style.removeProperty('--tvt-columns');
-                this.store.userConfig.tests.setColumWidth(col, this.invState.columnWidths[i] + delta);
-              }}
+    this.tableHeaderEle?.style.removeProperty('--tvt-columns');
+    this.store.userConfig.tests.setColumWidth(col, this.invState.columnWidths[i] + delta);
+  }}
               .sortByColumn=${this.sortByColumnFn(col)}
               .groupByColumn=${this.groupByColumnFn(col)}
               .hideColumn=${() => {
-                this.invState.setColumnKeys(this.invState.columnKeys.filter((key) => key !== col));
-              }}
-            ></milo-column-header>`
-          )}
+    this.invState.setColumnKeys(this.invState.columnKeys.filter((key) => key !== col));
+  }}
+            ></milo-column-header>`,
+  )}
           <milo-column-header
             .label=${'Name'}
             .tooltip=${'name'}

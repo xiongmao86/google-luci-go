@@ -43,7 +43,7 @@ export function BuildPackagesInfo({ build }: BuildPackagesInfoProps) {
           dangerouslySetInnerHTML={{ __html: agent.output.summaryHtml }}
         />
       )}
-      {/*Use table instead of MUI or CSS grid to be consistent with other
+      {/* Use table instead of MUI or CSS grid to be consistent with other
        * sessions in the overview tab.
        */}
       <table>
@@ -67,7 +67,7 @@ export function BuildPackagesInfo({ build }: BuildPackagesInfoProps) {
           <tr>
             <td>$ServiceURL:</td>
             <td>
-              <a href="https://chrome-infra-packages.appspot.com" target="_blank">
+              <a href="https://chrome-infra-packages.appspot.com" target="_blank" rel="noreferrer">
                 https://chrome-infra-packages.appspot.com
               </a>
             </td>

@@ -51,11 +51,11 @@ export class ImageDiffArtifactPageElement extends MobxLitElement {
 
   @observable.ref
   @consumeStore()
-  store!: StoreInstance;
+    store!: StoreInstance;
 
   @observable.ref
   @consumeArtifactIdent()
-  artifactIdent!: ArtifactIdentifier;
+    artifactIdent!: ArtifactIdentifier;
 
   @observable.ref _expectedArtifactId!: string;
   @computed get expectedArtifactId() {

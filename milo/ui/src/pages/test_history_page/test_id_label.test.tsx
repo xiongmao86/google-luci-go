@@ -71,15 +71,15 @@ describe('TestIdLabel', () => {
     testMetadataStub.mockResolvedValueOnce(tm);
 
     render(
-      <QueryClientProvider client={client}>
-        <StoreProvider value={store}>
-          <AuthStateProvider
-            initialValue={{ identity: 'identity-1', idToken: 'id-token-1', accessToken: 'access-token-1' }}
-          >
-            <TestIdLabel projectOrRealm="testrealm" testId="testid" />
-          </AuthStateProvider>
-        </StoreProvider>
-      </QueryClientProvider>
+        <QueryClientProvider client={client}>
+          <StoreProvider value={store}>
+            <AuthStateProvider
+              initialValue={{ identity: 'identity-1', idToken: 'id-token-1', accessToken: 'access-token-1' }}
+            >
+              <TestIdLabel projectOrRealm="testrealm" testId="testid" />
+            </AuthStateProvider>
+          </StoreProvider>
+        </QueryClientProvider>,
     );
     expect(screen.queryByText('testrealm')).not.toBeNull();
     expect(screen.queryByText('testid')).not.toBeNull();

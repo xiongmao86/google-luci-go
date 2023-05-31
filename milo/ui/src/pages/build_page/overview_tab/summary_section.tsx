@@ -30,10 +30,10 @@ export const SummarySection = observer(() => {
   const scheduledCancelTime =
     build.gracePeriod &&
     build.cancelTime
-      ?.plus(build.gracePeriod)
-      // Add min_update_interval (currently always 30s).
-      // TODO(crbug/1299302): read min_update_interval from buildbucket.
-      .plus({ seconds: 30 });
+        ?.plus(build.gracePeriod)
+    // Add min_update_interval (currently always 30s).
+    // TODO(crbug/1299302): read min_update_interval from buildbucket.
+        .plus({ seconds: 30 });
 
   return (
     <>
@@ -57,9 +57,9 @@ export const SummarySection = observer(() => {
       )}
       <div
         css={{
-          padding: '0 10px',
-          clear: 'both',
-          overflowWrap: 'break-word',
+          'padding': '0 10px',
+          'clear': 'both',
+          'overflowWrap': 'break-word',
           '& pre': {
             whiteSpace: 'pre-wrap',
             overflowWrap: 'break-word',

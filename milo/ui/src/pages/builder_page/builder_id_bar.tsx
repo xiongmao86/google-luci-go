@@ -25,15 +25,15 @@ export function BuilderIdBar({ builderId }: BuilderIdBarProps) {
       css={{
         backgroundColor: 'var(--block-background-color)',
         padding: '6px 16px',
-        fontFamily: "'Google Sans', 'Helvetica Neue', sans-serif",
+        fontFamily: '\'Google Sans\', \'Helvetica Neue\', sans-serif',
         fontSize: '14px',
         display: 'flex',
       }}
     >
       <div
         css={{
-          flex: '0 auto',
-          fontSize: '0px',
+          'flex': '0 auto',
+          'fontSize': '0px',
           '& > *': {
             fontSize: '14px',
           },

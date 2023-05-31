@@ -44,7 +44,7 @@ export class PageLoader<T> {
   private firstLoadPromise?: Promise<readonly T[]>;
 
   constructor(
-    private readonly getNextPage: (pageToken?: string) => Promise<[items: readonly T[], nextPageToken?: string]>
+    private readonly getNextPage: (pageToken?: string) => Promise<[items: readonly T[], nextPageToken?: string]>,
   ) {
     makeObservable(this);
   }
@@ -60,12 +60,12 @@ export class PageLoader<T> {
 
     action(() => this.loadingReqCount++)();
     this.loadPromise = this.loadPromise
-      .then(() => this.loadNextPageInternal())
-      .finally(
-        action(() => {
-          this.loadingReqCount--;
-        })
-      );
+        .then(() => this.loadNextPageInternal())
+        .finally(
+            action(() => {
+              this.loadingReqCount--;
+            }),
+        );
     if (!this.firstLoadPromise) {
       // Cast `readonly T[] | null` to `readonly T[]` because the first page
       // can't be null.

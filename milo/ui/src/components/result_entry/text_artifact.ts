@@ -50,11 +50,11 @@ export class TextArtifactElement extends MobxLitElement {
 
   @observable.ref
   @consumeArtifacts()
-  artifacts!: Map<string, Artifact>;
+    artifacts!: Map<string, Artifact>;
 
   @observable.ref
   @consumeArtifactsFinalized()
-  finalized = false;
+    finalized = false;
 
   @observable.ref _artifactId!: string;
   @computed get artifactId() {
@@ -85,7 +85,7 @@ export class TextArtifactElement extends MobxLitElement {
       return fromPromise(Promise.race([]));
     }
     return fromPromise(
-      fetch(urlSetSearchQueryParam(this.fetchUrl, 'n', ARTIFACT_LENGTH_LIMIT)).then((res) => res.text())
+        fetch(urlSetSearchQueryParam(this.fetchUrl, 'n', ARTIFACT_LENGTH_LIMIT)).then((res) => res.text()),
     );
   }
 

@@ -40,9 +40,9 @@ describe('TestList', () => {
     const loadFirstPagesStub = jest.spyOn(store.searchPage.testLoader!, 'loadFirstPage');
 
     render(
-      <StoreProvider value={store}>
-        <TestList />
-      </StoreProvider>
+        <StoreProvider value={store}>
+          <TestList />
+        </StoreProvider>,
     );
 
     jest.runOnlyPendingTimers();

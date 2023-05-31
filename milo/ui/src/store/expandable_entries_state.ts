@@ -15,40 +15,40 @@
 import { Instance, types } from 'mobx-state-tree';
 
 export const ExpandableEntriesState = types
-  .model('ExpandableEntriesState', {
-    defaultExpanded: false,
-    _entryExpanded: types.optional(
-      types.map(
-        types.model({
-          id: types.identifier,
-          expanded: types.boolean,
-        })
+    .model('ExpandableEntriesState', {
+      defaultExpanded: false,
+      _entryExpanded: types.optional(
+          types.map(
+              types.model({
+                id: types.identifier,
+                expanded: types.boolean,
+              }),
+          ),
+          {},
       ),
-      {}
-    ),
-  })
-  .views((self) => ({
+    })
+    .views((self) => ({
     /**
      * Whether the entry is expanded.
      */
-    isExpanded(id: string) {
-      return self._entryExpanded.get(id)?.expanded ?? self.defaultExpanded;
-    },
-  }))
-  .actions((self) => ({
+      isExpanded(id: string) {
+        return self._entryExpanded.get(id)?.expanded ?? self.defaultExpanded;
+      },
+    }))
+    .actions((self) => ({
     /**
      * Toggle all entries.
      */
-    toggleAll(expand: boolean) {
-      self.defaultExpanded = expand;
-      self._entryExpanded.clear();
-    },
-    /**
+      toggleAll(expand: boolean) {
+        self.defaultExpanded = expand;
+        self._entryExpanded.clear();
+      },
+      /**
      * Toggle a single entry.
      */
-    toggle(id: string, expand: boolean) {
-      self._entryExpanded.put({ id, expanded: expand });
-    },
-  }));
+      toggle(id: string, expand: boolean) {
+        self._entryExpanded.put({ id, expanded: expand });
+      },
+    }));
 
 export type ExpandableEntriesStateInstance = Instance<typeof ExpandableEntriesState>;

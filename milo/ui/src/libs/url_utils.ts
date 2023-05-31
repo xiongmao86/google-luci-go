@@ -64,9 +64,9 @@ export function getRawArtifactURLPath(artifactName: string): string {
 }
 
 export function getImageDiffArtifactURLPath(
-  diffArtifactName: string,
-  expectedArtifactId: string,
-  actualArtifactId: string
+    diffArtifactName: string,
+    expectedArtifactId: string,
+    actualArtifactId: string,
 ) {
   const search = new URLSearchParams();
   search.set('actual_artifact_id', actualArtifactId);

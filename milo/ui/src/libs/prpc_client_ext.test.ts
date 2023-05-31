@@ -21,7 +21,7 @@ describe('PrpcClientExt', () => {
   it('should grab access token from getAccessToken', async () => {
     let accessToken = '1';
     const fetchStub = jest.fn((_url: URL | RequestInfo, _req: RequestInit | undefined) => {
-      return Promise.resolve(new Response(")]}'\n{}", { headers: { 'X-Prpc-Grpc-Code': RpcCode.OK.toString() } }));
+      return Promise.resolve(new Response(')]}\'\n{}', { headers: { 'X-Prpc-Grpc-Code': RpcCode.OK.toString() } }));
     });
 
     const client = new PrpcClientExt({ fetchImpl: fetchStub }, () => accessToken);
@@ -38,7 +38,7 @@ describe('PrpcClientExt', () => {
   it('should not override additional header', async () => {
     const accessToken = '1';
     const fetchStub = jest.fn((_url: URL | RequestInfo, _req: RequestInit | undefined) => {
-      return Promise.resolve(new Response(")]}'\n{}", { headers: { 'X-Prpc-Grpc-Code': RpcCode.OK.toString() } }));
+      return Promise.resolve(new Response(')]}\'\n{}', { headers: { 'X-Prpc-Grpc-Code': RpcCode.OK.toString() } }));
     });
 
     const client = new PrpcClientExt({ fetchImpl: fetchStub }, () => accessToken);

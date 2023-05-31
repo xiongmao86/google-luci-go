@@ -202,10 +202,10 @@ export class TestHistoryService {
 
   constructor(client: PrpcClientExt) {
     this.cachedCallFn = cached(
-      (method: string, message: object) => client.call(TestHistoryService.SERVICE, method, message),
-      {
-        key: (method, message) => `${method}-${stableStringify(message)}`,
-      }
+        (method: string, message: object) => client.call(TestHistoryService.SERVICE, method, message),
+        {
+          key: (method, message) => `${method}-${stableStringify(message)}`,
+        },
     );
   }
 
@@ -214,8 +214,8 @@ export class TestHistoryService {
   }
 
   async queryStats(
-    req: QueryTestHistoryStatsRequest,
-    cacheOpt: CacheOption = {}
+      req: QueryTestHistoryStatsRequest,
+      cacheOpt: CacheOption = {},
   ): Promise<QueryTestHistoryStatsResponse> {
     return (await this.cachedCallFn(cacheOpt, 'QueryStats', req)) as QueryTestHistoryStatsResponse;
   }

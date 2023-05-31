@@ -32,7 +32,7 @@ import { BuildPageStepClusterElement } from './step_cluster';
 export class BuildPageStepListElement extends MiloBaseElement {
   @observable.ref
   @consumeStore()
-  store!: StoreInstance;
+    store!: StoreInstance;
 
   constructor() {
     super();
@@ -43,7 +43,7 @@ export class BuildPageStepListElement extends MiloBaseElement {
   toggleAllSteps(expand: boolean) {
     this.expandSubSteps = expand;
     this.shadowRoot!.querySelectorAll<BuildPageStepClusterElement>('milo-bp-step-cluster').forEach((e) =>
-      e.toggleAllSteps(expand)
+      e.toggleAllSteps(expand),
     );
   }
 
@@ -59,9 +59,9 @@ export class BuildPageStepListElement extends MiloBaseElement {
 
     return html`
       ${build.clusteredRootSteps.map(
-        (cluster) =>
-          html`<milo-bp-step-cluster .steps=${cluster} .expanded=${this.expandSubSteps}></milo-bp-step-cluster>`
-      )}
+      (cluster) =>
+        html`<milo-bp-step-cluster .steps=${cluster} .expanded=${this.expandSubSteps}></milo-bp-step-cluster>`,
+  )}
     `;
   });
 
@@ -87,7 +87,7 @@ declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace JSX {
     interface IntrinsicElements {
-      'milo-bp-step-list': {};
+      'milo-bp-step-list': Record<string, never>;
     }
   }
 }

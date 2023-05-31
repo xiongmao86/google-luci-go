@@ -61,9 +61,9 @@ import { toError } from './utils';
  *     fallbackFn is specified.
  */
 export function reportError<T extends unknown[], V>(
-  ele: Element,
-  fn: (...params: T) => V,
-  fallbackFn?: (err: unknown, ...params: T) => V
+    ele: Element,
+    fn: (...params: T) => V,
+    fallbackFn?: (err: unknown, ...params: T) => V,
 ): (...params: T) => V {
   return (...params: T) => {
     try {
@@ -71,13 +71,13 @@ export function reportError<T extends unknown[], V>(
     } catch (e) {
       const err = toError(e);
       ele.dispatchEvent(
-        new ErrorEvent('error', {
-          error: err,
-          message: err.message,
-          composed: true,
-          bubbles: true,
-          cancelable: true,
-        })
+          new ErrorEvent('error', {
+            error: err,
+            message: err.message,
+            composed: true,
+            bubbles: true,
+            cancelable: true,
+          }),
       );
       if (fallbackFn) {
         return fallbackFn(e, ...params);
@@ -94,9 +94,9 @@ export function reportError<T extends unknown[], V>(
  * By default, fallback to render the error message in a <pre>.
  */
 export function reportRenderError(
-  ele: Element,
-  fn: () => unknown,
-  fallbackFn = (_err: unknown): unknown => ''
+    ele: Element,
+    fn: () => unknown,
+    fallbackFn = (_err: unknown): unknown => '',
 ): () => unknown {
   return reportError(ele, fn, fallbackFn);
 }
@@ -107,9 +107,9 @@ export function reportRenderError(
  * See the documentation of reportError for details.
  */
 export function reportErrorAsync<T extends unknown[], V>(
-  ele: Element,
-  fn: (...params: T) => Promise<V>,
-  fallbackFn?: (err: unknown, ...params: T) => Promise<V>
+    ele: Element,
+    fn: (...params: T) => Promise<V>,
+    fallbackFn?: (err: unknown, ...params: T) => Promise<V>,
 ): (...params: T) => Promise<V> {
   return async (...params: T) => {
     try {
@@ -118,13 +118,13 @@ export function reportErrorAsync<T extends unknown[], V>(
     } catch (e) {
       const err = toError(e);
       ele.dispatchEvent(
-        new ErrorEvent('error', {
-          error: err,
-          message: err.message,
-          composed: true,
-          bubbles: true,
-          cancelable: true,
-        })
+          new ErrorEvent('error', {
+            error: err,
+            message: err.message,
+            composed: true,
+            bubbles: true,
+            cancelable: true,
+          }),
       );
       if (fallbackFn) {
         return fallbackFn(e, ...params);
@@ -210,8 +210,8 @@ ${err.message}</pre
  * Renders the error message when there's an error event.
  */
 export function errorHandler<T extends LitElement>(
-  onError: OnError<T> = handleLocally,
-  renderError: RenderErrorFn<T> = renderErrorInPre
+    onError: OnError<T> = handleLocally,
+    renderError: RenderErrorFn<T> = renderErrorInPre,
 ) {
   return function consumerMixin<C extends Constructor<T>>(cls: C) {
     const errorSymbol = Symbol('error');
@@ -221,7 +221,7 @@ export function errorHandler<T extends LitElement>(
     // position. Cast to Constructor<LitElement> to stop tsc complaining.
     class ErrorHandler extends (cls as Constructor<LitElement>) {
       [errorSymbol]: ErrorEvent | null = null;
-      [errorListenerSymbol] = (_e: ErrorEvent) => {};
+      [errorListenerSymbol] = (_e: ErrorEvent) => {/* implementation will be provided in `connectedCallback` */};
 
       constructor() {
         super();
@@ -236,10 +236,10 @@ export function errorHandler<T extends LitElement>(
         //
         // protected render = reportRenderError(this, () => {...});
         const superRender = this.render;
-        this.render = function () {
-          return this[errorSymbol] === null
-            ? superRender.bind(this)()
-            : renderError(this[errorSymbol]!, this as LitElement as T);
+        this.render = function() {
+          return this[errorSymbol] === null ?
+            superRender.bind(this)() :
+            renderError(this[errorSymbol]!, this as LitElement as T);
         };
       }
 

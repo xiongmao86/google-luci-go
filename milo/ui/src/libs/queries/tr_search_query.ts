@@ -65,9 +65,9 @@ export function parseTestResultSearchQuery(searchQuery: string): TestVariantFilt
         const [vKey, vValue] = parseKeyValue(value);
 
         // Otherwise, the value must match the specified value (case sensitive).
-        return vValue === null
-          ? (v: TestVariant) => negate !== (v.variant?.def?.[vKey] !== undefined)
-          : (v: TestVariant) => negate !== (v.variant?.def?.[vKey] === vValue);
+        return vValue === null ?
+          (v: TestVariant) => negate !== (v.variant?.def?.[vKey] !== undefined) :
+          (v: TestVariant) => negate !== (v.variant?.def?.[vKey] === vValue);
       }
       // Whether the test variant has the specified variant hash.
       case 'VHASH': {
@@ -195,7 +195,7 @@ export function suggestTestResultSearchQuery(query: string): readonly Suggestion
       },
       {
         value: '-Status:EXPECTED',
-        explanation: "Use '-' prefix to negate the filter",
+        explanation: 'Use \'-\' prefix to negate the filter',
       },
       {
         value: 'Status:UNEXPECTED -RStatus:Skipped',
@@ -284,17 +284,17 @@ export function suggestTestResultSearchQuery(query: string): readonly Suggestion
     const [, subQueryType, subQueryValue] = match as [string, string, string];
     const typeUpper = subQueryType.toUpperCase();
     suggestions.push(
-      ...QUERY_TYPE_SUGGESTIONS.flatMap(({ type, explanation }) => {
-        if (type.toUpperCase().includes(typeUpper)) {
-          return [{ value: type + subQueryValue, explanation }];
-        }
+        ...QUERY_TYPE_SUGGESTIONS.flatMap(({ type, explanation }) => {
+          if (type.toUpperCase().includes(typeUpper)) {
+            return [{ value: type + subQueryValue, explanation }];
+          }
 
-        if (subQueryValue === '') {
-          return [{ value: type + subQueryType, explanation }];
-        }
+          if (subQueryValue === '') {
+            return [{ value: type + subQueryType, explanation }];
+          }
 
-        return [];
-      })
+          return [];
+        }),
     );
   }
 

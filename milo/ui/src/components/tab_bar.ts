@@ -36,7 +36,7 @@ export class TabBarElement extends MobxLitElement {
   @observable.ref tabs: TabDef[] = [];
   @observable.ref selectedTabId = '';
 
-  onTabClicked: (clickedTabId: string) => void = () => {};
+  onTabClicked: (clickedTabId: string) => void = () => {/* do nothing by default */};
 
   constructor() {
     super();
@@ -46,20 +46,20 @@ export class TabBarElement extends MobxLitElement {
   protected render() {
     return html`
       ${this.tabs.map(
-        (tab) => html`
+      (tab) => html`
           <a
             class=${classMap({ tab: true, selected: this.selectedTabId === tab.id })}
             @click=${() => {
-              if (this.selectedTabId === tab.id) {
-                return;
-              }
-              this.onTabClicked(this.selectedTabId);
-            }}
+    if (this.selectedTabId === tab.id) {
+      return;
+    }
+    this.onTabClicked(this.selectedTabId);
+  }}
             href=${tab.href}
             >${tab.label}${tab.slotName ? html` <slot name=${tab.slotName}></slot>` : ''}</a
           >
-        `
-      )}
+        `,
+  )}
     `;
   }
 
