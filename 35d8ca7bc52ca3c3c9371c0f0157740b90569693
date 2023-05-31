@@ -33,6 +33,24 @@
       "message": "High-level comments:\n- Should this become secondary error messages?\n(Otherwise we may be storing the same data multiple times, once in primary_error_message, once here?)\n- Secondly, there is now no constraint on the total size of this message, because an arbitrary number of messages (1024 bytes each) can be included. We need to impose an overall limit. How about limiting this to 2 or 3 additional messages for now?",
       "revId": "35d8ca7bc52ca3c3c9371c0f0157740b90569693",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d2108ed_4f9dba76",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-31T01:07:54Z",
+      "side": 1,
+      "message": "Further thought:\nWe have long wanted to be able to capture stack traces for failures or the source file in which the error was raised. With a repeated field like this, it become hard to augment the secondary errors with that data in future.\n\nPerhaps we should define a message:\n\n```\nmessage Failure {\n   string error_message \u003d 1;\n}\n```\n\nAnd at the top-level have:\n```\nrepeated Failure failures \u003d 2;\n```\n\nThis will allow Failure to be extended with extra data in future.\n\nRegarding whether the field has all errors or just secondary errors, I am not too fussed about the stored size aspect, but more the inconsistency it could create (if the message in error_messages does not match the primary_error_message). This concern could also be addressed by validation.\n\nFor example: if failures set, primary_error_message should match the first failure? OR deprecate primary_error_message, add validation that means we can only set either primary_error_message or failures.",
+      "parentUuid": "4671bda9_70eef0d7",
+      "revId": "35d8ca7bc52ca3c3c9371c0f0157740b90569693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
