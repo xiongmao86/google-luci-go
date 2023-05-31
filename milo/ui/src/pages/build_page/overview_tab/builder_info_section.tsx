@@ -22,18 +22,18 @@ export const BuilderInfoSection = observer(() => {
   const pageState = store.buildPage;
 
   const builderDescriptionHtml = unwrapOrElse(
-    () => {
-      if (!pageState.canReadFullBuild) {
-        return '';
-      }
-      return pageState.builder?.config.descriptionHtml || '';
-    },
-    (err) => {
+      () => {
+        if (!pageState.canReadFullBuild) {
+          return '';
+        }
+        return pageState.builder?.config.descriptionHtml || '';
+      },
+      (err) => {
       // The builder config might've been deleted from buildbucket or the
       // builder is a dynamic builder.
-      console.warn('failed to get builder description', err);
-      return '';
-    }
+        console.warn('failed to get builder description', err);
+        return '';
+      },
   );
   if (!builderDescriptionHtml) {
     return <></>;

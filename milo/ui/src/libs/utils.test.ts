@@ -47,11 +47,11 @@ describe('roundUp/Down', () => {
       expect(roundUp(4, list)).toStrictEqual(5);
     });
 
-    it("should return the number itself if it's in the list", () => {
+    it('should return the number itself if it\'s in the list', () => {
       expect(roundUp(3, list)).toStrictEqual(3);
     });
 
-    it("should return the number itself if it's larger than any number in the list", () => {
+    it('should return the number itself if it\'s larger than any number in the list', () => {
       expect(roundUp(9, list)).toStrictEqual(9);
     });
   });
@@ -61,11 +61,11 @@ describe('roundUp/Down', () => {
       expect(roundDown(4, list)).toStrictEqual(3);
     });
 
-    it("should return the number itself if it's in the list", () => {
+    it('should return the number itself if it\'s in the list', () => {
       expect(roundDown(3, list)).toStrictEqual(3);
     });
 
-    it("should return the number itself if it's smaller than any number in the list", () => {
+    it('should return the number itself if it\'s smaller than any number in the list', () => {
       expect(roundDown(-1, list)).toStrictEqual(-1);
     });
   });

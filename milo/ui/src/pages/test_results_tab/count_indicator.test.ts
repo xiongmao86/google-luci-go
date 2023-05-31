@@ -65,7 +65,7 @@ const variant5 = {
 @provider
 class ContextProvider extends LitElement {
   @provideInvocationState()
-  invocationState!: InvocationStateInstance;
+    invocationState!: InvocationStateInstance;
 }
 
 describe('CountIndicator', () => {

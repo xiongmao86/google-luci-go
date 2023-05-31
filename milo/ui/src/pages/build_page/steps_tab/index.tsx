@@ -34,7 +34,7 @@ import { BuildPageStepListElement } from './step_list';
 export class StepsTabElement extends MiloBaseElement {
   @observable.ref
   @consumeStore()
-  store!: StoreInstance;
+    store!: StoreInstance;
 
   connectedCallback() {
     super.connectedCallback();
@@ -104,7 +104,7 @@ declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace JSX {
     interface IntrinsicElements {
-      'milo-steps-tab': {};
+      'milo-steps-tab': Record<string, never>;
     }
   }
 }

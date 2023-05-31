@@ -317,7 +317,7 @@ export interface ScheduleBuildRequest {
   templateBuildId?: string;
   builder?: BuilderID;
   experiments?: { [key: string]: boolean };
-  properties?: {};
+  properties?: object;
   gitilesCommit?: GitilesCommit;
   gerritChanges?: GerritChange[];
   tags?: StringPair[];
@@ -338,10 +338,10 @@ export class BuildsService {
 
   constructor(client: PrpcClientExt) {
     this.cachedCallFn = cached(
-      (method: string, message: object) => client.call(BuildsService.SERVICE, method, message),
-      {
-        key: (method, message) => `${method}-${stableStringify(message)}`,
-      }
+        (method: string, message: object) => client.call(BuildsService.SERVICE, method, message),
+        {
+          key: (method, message) => `${method}-${stableStringify(message)}`,
+        },
     );
   }
 
@@ -396,8 +396,8 @@ export class BuildersService {
 
   constructor(client: PrpcClientExt) {
     this.cachedCallFn = cached(
-      (method: string, message: object) => client.call(BuildersService.SERVICE, method, message),
-      { key: (method, message) => `${method}-${stableStringify(message)}` }
+        (method: string, message: object) => client.call(BuildersService.SERVICE, method, message),
+        { key: (method, message) => `${method}-${stableStringify(message)}` },
     );
   }
 

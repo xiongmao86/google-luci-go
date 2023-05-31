@@ -19,39 +19,39 @@ import { InvocationState } from './invocation_state';
 import { ServicesStore } from './services';
 
 export const InvocationPage = types
-  .model('InvocationPage', {
-    services: types.safeReference(ServicesStore),
+    .model('InvocationPage', {
+      services: types.safeReference(ServicesStore),
 
-    invocationId: types.maybe(types.string),
+      invocationId: types.maybe(types.string),
 
-    invocation: types.optional(InvocationState, {}),
-  })
-  .actions((self) => ({
-    setDependencies(deps: Partial<Pick<typeof self, 'services'>>) {
-      Object.assign<typeof self, Partial<typeof self>>(self, deps);
-    },
-    setInvocationId(invId: string) {
-      self.invocationId = invId;
-    },
-    afterCreate() {
-      addDisposer(
-        self,
-        reaction(
-          () => self.services,
-          (services) => {
-            self.invocation.setDependencies({
-              services,
-            });
-          },
-          { fireImmediately: true }
-        )
-      );
+      invocation: types.optional(InvocationState, {}),
+    })
+    .actions((self) => ({
+      setDependencies(deps: Partial<Pick<typeof self, 'services'>>) {
+        Object.assign<typeof self, Partial<typeof self>>(self, deps);
+      },
+      setInvocationId(invId: string) {
+        self.invocationId = invId;
+      },
+      afterCreate() {
+        addDisposer(
+            self,
+            reaction(
+                () => self.services,
+                (services) => {
+                  self.invocation.setDependencies({
+                    services,
+                  });
+                },
+                { fireImmediately: true },
+            ),
+        );
 
-      self.invocation.setDependencies({
-        invocationIdGetter: () => self.invocationId || null,
-      });
-    },
-  }));
+        self.invocation.setDependencies({
+          invocationIdGetter: () => self.invocationId || null,
+        });
+      },
+    }));
 
 export type InvocationPageInstance = Instance<typeof InvocationPage>;
 export type InvocationPageSnapshotIn = SnapshotIn<typeof InvocationPage>;

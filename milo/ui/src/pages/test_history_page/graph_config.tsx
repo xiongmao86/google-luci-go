@@ -47,8 +47,8 @@ export class TestHistoryGraphConfigElement extends MiloBaseElement {
         <label>Show:</label>
         <select
           @input=${(e: InputEvent) => {
-            this.pageState.setGraphType((e.target as HTMLOptionElement).value as GraphType);
-          }}
+    this.pageState.setGraphType((e.target as HTMLOptionElement).value as GraphType);
+  }}
         >
           <option ?selected=${this.pageState.graphType === GraphType.STATUS} value=${GraphType.STATUS}>Status</option>
           <option ?selected=${this.pageState.graphType === GraphType.DURATION} value=${GraphType.DURATION}>
@@ -73,8 +73,8 @@ export class TestHistoryGraphConfigElement extends MiloBaseElement {
         <select
           disabled
           @input=${(e: InputEvent) => {
-            this.pageState.setXAxisType((e.target as HTMLOptionElement).value as XAxisType);
-          }}
+    this.pageState.setXAxisType((e.target as HTMLOptionElement).value as XAxisType);
+  }}
         >
           <option ?selected=${this.pageState.xAxisType === XAxisType.COMMIT} value=${XAxisType.COMMIT}>Commit</option>
           <option ?selected=${this.pageState.xAxisType === XAxisType.DATE} value=${XAxisType.DATE}>Date</option>
@@ -178,7 +178,7 @@ declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace JSX {
     interface IntrinsicElements {
-      'milo-th-graph-config': {};
+      'milo-th-graph-config': Record<string, never>;
     }
   }
 }

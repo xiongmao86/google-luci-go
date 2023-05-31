@@ -120,209 +120,209 @@ function configV1ToV2(v1: UserConfigsV1): UserConfigSnapshotIn {
 }
 
 export const BuildStepsConfig = types
-  .model('BuildStepsConfig', {
-    elideSucceededSteps: true,
-    showDebugLogs: false,
-    expandByDefault: ExpandStepOption.WithNonSuccessful,
-    /**
+    .model('BuildStepsConfig', {
+      elideSucceededSteps: true,
+      showDebugLogs: false,
+      expandByDefault: ExpandStepOption.WithNonSuccessful,
+      /**
      * SHOULD NOT BE ACCESSED DIRECTLY. Use the methods instead.
      */
-    // Map<StepName, LastUpdated>
-    _pinnedSteps: types.optional(TransientKeySet, {}),
-  })
-  .views((self) => ({
-    stepIsPinned(step: string) {
-      return self._pinnedSteps.has(step);
-    },
-  }))
-  .actions((self) => ({
-    setElideSucceededSteps(elide: boolean) {
-      self.elideSucceededSteps = elide;
-    },
-    setShowDebugLogs(show: boolean) {
-      self.showDebugLogs = show;
-    },
-    setExpandByDefault(opt: ExpandStepOption) {
-      self.expandByDefault = opt;
-    },
+      // Map<StepName, LastUpdated>
+      _pinnedSteps: types.optional(TransientKeySet, {}),
+    })
+    .views((self) => ({
+      stepIsPinned(step: string) {
+        return self._pinnedSteps.has(step);
+      },
+    }))
+    .actions((self) => ({
+      setElideSucceededSteps(elide: boolean) {
+        self.elideSucceededSteps = elide;
+      },
+      setShowDebugLogs(show: boolean) {
+        self.showDebugLogs = show;
+      },
+      setExpandByDefault(opt: ExpandStepOption) {
+        self.expandByDefault = opt;
+      },
 
-    /**
+      /**
      * Pin/unpin a step.
      * The configuration is shared across all builds.
      *
      * When pinning a step, pin all its ancestors as well.
      * When unpinning a step, unpin all its descendants as well.
      */
-    setStepPin(targetStepName: string, pinned: boolean) {
-      if (pinned) {
-        let stepName = '';
-        for (const subStepName of targetStepName.split('|')) {
-          if (stepName) {
-            stepName += '|';
+      setStepPin(targetStepName: string, pinned: boolean) {
+        if (pinned) {
+          let stepName = '';
+          for (const subStepName of targetStepName.split('|')) {
+            if (stepName) {
+              stepName += '|';
+            }
+            stepName += subStepName;
+            self._pinnedSteps.add(stepName);
           }
-          stepName += subStepName;
-          self._pinnedSteps.add(stepName);
-        }
-      } else {
-        self._pinnedSteps.delete(targetStepName);
-        const prefix = targetStepName + '|';
-        for (const stepName of self._pinnedSteps.keys()) {
-          if (stepName.startsWith(prefix)) {
-            self._pinnedSteps.delete(stepName);
+        } else {
+          self._pinnedSteps.delete(targetStepName);
+          const prefix = targetStepName + '|';
+          for (const stepName of self._pinnedSteps.keys()) {
+            if (stepName.startsWith(prefix)) {
+              self._pinnedSteps.delete(stepName);
+            }
           }
         }
-      }
-    },
-    deleteStaleKeys(before: Date) {
-      self._pinnedSteps.deleteStaleKeys(before);
-    },
-  }));
+      },
+      deleteStaleKeys(before: Date) {
+        self._pinnedSteps.deleteStaleKeys(before);
+      },
+    }));
 
 export type BuildStepsConfigInstance = Instance<typeof BuildStepsConfig>;
 
 export const PropertyViewerConfig = types
-  .model('PropertyViewerConfig', {
+    .model('PropertyViewerConfig', {
     /**
      * SHOULD NOT BE ACCESSED DIRECTLY. Use the methods instead.
      */
-    // Map<FoldedRootKey, LastUpdated>
-    _foldedRootKeys: types.optional(TransientKeySet, {}),
-  })
-  .views((self) => ({
-    isFolded(key: string) {
-      return self._foldedRootKeys.has(key);
-    },
-  }))
-  .actions((self) => ({
-    setFolded(key: string, folded: boolean) {
-      if (folded) {
-        self._foldedRootKeys.add(key);
-      } else {
-        self._foldedRootKeys.delete(key);
-      }
-    },
-    deleteStaleKeys(before: Date) {
-      self._foldedRootKeys.deleteStaleKeys(before);
-    },
-  }));
+      // Map<FoldedRootKey, LastUpdated>
+      _foldedRootKeys: types.optional(TransientKeySet, {}),
+    })
+    .views((self) => ({
+      isFolded(key: string) {
+        return self._foldedRootKeys.has(key);
+      },
+    }))
+    .actions((self) => ({
+      setFolded(key: string, folded: boolean) {
+        if (folded) {
+          self._foldedRootKeys.add(key);
+        } else {
+          self._foldedRootKeys.delete(key);
+        }
+      },
+      deleteStaleKeys(before: Date) {
+        self._foldedRootKeys.deleteStaleKeys(before);
+      },
+    }));
 
 export type PropertyViewerConfigInstance = Instance<typeof PropertyViewerConfig>;
 export type PropertyViewerConfigSnapshotIn = SnapshotIn<typeof PropertyViewerConfig>;
 export type PropertyViewerConfigSnapshotOut = SnapshotOut<typeof PropertyViewerConfig>;
 
 export const BuildConfig = types
-  .model('BuildConfig', {
-    steps: types.optional(BuildStepsConfig, {}),
-    inputProperties: types.optional(PropertyViewerConfig, {}),
-    outputProperties: types.optional(PropertyViewerConfig, {}),
-    defaultTab: 'overview',
-  })
-  .actions((self) => ({
-    setDefaultTab(tab: string) {
-      self.defaultTab = tab;
-    },
-    deleteStaleKeys(before: Date) {
-      self.steps.deleteStaleKeys(before);
-      self.inputProperties.deleteStaleKeys(before);
-      self.outputProperties.deleteStaleKeys(before);
-    },
-  }));
+    .model('BuildConfig', {
+      steps: types.optional(BuildStepsConfig, {}),
+      inputProperties: types.optional(PropertyViewerConfig, {}),
+      outputProperties: types.optional(PropertyViewerConfig, {}),
+      defaultTab: 'overview',
+    })
+    .actions((self) => ({
+      setDefaultTab(tab: string) {
+        self.defaultTab = tab;
+      },
+      deleteStaleKeys(before: Date) {
+        self.steps.deleteStaleKeys(before);
+        self.inputProperties.deleteStaleKeys(before);
+        self.outputProperties.deleteStaleKeys(before);
+      },
+    }));
 
 export const TestsConfig = types
-  .model('TestsConfig', {
+    .model('TestsConfig', {
     /**
      * SHOULD NOT BE ACCESSED DIRECTLY. Use the methods instead.
      */
-    // Map<ColumnKey, ColumnWidthInPx>
-    _columnWidths: types.optional(types.map(types.number), { 'v.test_suite': 350 }),
-  })
-  .views((self) => ({
-    get columnWidths() {
-      return Object.fromEntries(self._columnWidths.entries());
-    },
-  }))
-  .actions((self) => ({
-    setColumWidth(key: string, width: number) {
-      self._columnWidths.set(key, width);
-    },
-  }));
+      // Map<ColumnKey, ColumnWidthInPx>
+      _columnWidths: types.optional(types.map(types.number), { 'v.test_suite': 350 }),
+    })
+    .views((self) => ({
+      get columnWidths() {
+        return Object.fromEntries(self._columnWidths.entries());
+      },
+    }))
+    .actions((self) => ({
+      setColumWidth(key: string, width: number) {
+        self._columnWidths.set(key, width);
+      },
+    }));
 
 export const UserConfig = types
-  .model('UserConfig', {
-    id: types.optional(types.identifierNumber, () => Math.random()),
-    build: types.optional(BuildConfig, {}),
-    tests: types.optional(TestsConfig, {}),
-  })
-  .actions((self) => ({
-    deleteStaleKeys(before: Date) {
-      self.build.deleteStaleKeys(before);
-    },
-    restoreFromConfigV1(storage: Storage) {
-      try {
-        const configV1Str = storage.getItem(V1_CACHE_KEY);
-        if (configV1Str === null) {
-          return;
+    .model('UserConfig', {
+      id: types.optional(types.identifierNumber, () => Math.random()),
+      build: types.optional(BuildConfig, {}),
+      tests: types.optional(TestsConfig, {}),
+    })
+    .actions((self) => ({
+      deleteStaleKeys(before: Date) {
+        self.build.deleteStaleKeys(before);
+      },
+      restoreFromConfigV1(storage: Storage) {
+        try {
+          const configV1Str = storage.getItem(V1_CACHE_KEY);
+          if (configV1Str === null) {
+            return;
+          }
+          const configV1 = merge({}, DEFAULT_USER_CONFIGS_V1, JSON.parse(configV1Str)) as UserConfigsV1;
+          const configV2 = configV1ToV2(configV1);
+          applySnapshot(self, { ...configV2, id: self.id });
+        } catch (e) {
+          console.error(e);
+          console.warn('encountered an error when restoring user configs from the v1, ignoring it');
         }
-        const configV1 = merge({}, DEFAULT_USER_CONFIGS_V1, JSON.parse(configV1Str)) as UserConfigsV1;
-        const configV2 = configV1ToV2(configV1);
-        applySnapshot(self, { ...configV2, id: self.id });
-      } catch (e) {
-        console.error(e);
-        console.warn('encountered an error when restoring user configs from the v1, ignoring it');
-      }
-      storage.removeItem(V1_CACHE_KEY);
-      storage.setItem(V2_CACHE_KEY, JSON.stringify(getSnapshot(self)));
-    },
-    restoreConfig(storage: Storage) {
-      try {
-        const snapshotStr = storage.getItem(V2_CACHE_KEY);
-        if (snapshotStr === null) {
-          return;
+        storage.removeItem(V1_CACHE_KEY);
+        storage.setItem(V2_CACHE_KEY, JSON.stringify(getSnapshot(self)));
+      },
+      restoreConfig(storage: Storage) {
+        try {
+          const snapshotStr = storage.getItem(V2_CACHE_KEY);
+          if (snapshotStr === null) {
+            return;
+          }
+          applySnapshot(self, { ...JSON.parse(snapshotStr), id: self.id });
+        } catch (e) {
+          console.error(e);
+          console.warn('encountered an error when restoring user configs from the cache, deleting it');
+          storage.removeItem(V2_CACHE_KEY);
         }
-        applySnapshot(self, { ...JSON.parse(snapshotStr), id: self.id });
-      } catch (e) {
-        console.error(e);
-        console.warn('encountered an error when restoring user configs from the cache, deleting it');
-        storage.removeItem(V2_CACHE_KEY);
-      }
-    },
-    enableCaching() {
-      const env: UserConfigEnv = getEnv(self) || {};
-      const storage = env.storage || window.localStorage;
-      const ttl = env.transientKeysTTL || DEFAULT_TRANSIENT_KEY_TTL;
+      },
+      enableCaching() {
+        const env: UserConfigEnv = getEnv(self) || {};
+        const storage = env.storage || window.localStorage;
+        const ttl = env.transientKeysTTL || DEFAULT_TRANSIENT_KEY_TTL;
 
-      this.restoreFromConfigV1(storage);
-      this.restoreConfig(storage);
-      this.deleteStaleKeys(new Date(Date.now() - ttl));
+        this.restoreFromConfigV1(storage);
+        this.restoreConfig(storage);
+        this.deleteStaleKeys(new Date(Date.now() - ttl));
 
-      const persistConfig = debounce(
-        () => storage.setItem(V2_CACHE_KEY, JSON.stringify(getSnapshot(self))),
-        // Add a tiny delay so updates happened in the same event cycle will
-        // only trigger one save event.
-        1
-      );
+        const persistConfig = debounce(
+            () => storage.setItem(V2_CACHE_KEY, JSON.stringify(getSnapshot(self))),
+            // Add a tiny delay so updates happened in the same event cycle will
+            // only trigger one save event.
+            1,
+        );
 
-      addDisposer(
-        self,
-        // We cannot use `onAction` because it will not intercept actions
-        // initiated on the ancestor nodes, even if those actions calls the
-        // actions on this node.
-        // Use `addMiddleware` allows use to intercept any action acted on this
-        // node (and its descendent). However, if the parent decided to modify
-        // the child node without calling its action, we still can't intercept
-        // it. Currently, there's no way around this.
-        //
-        // See https://github.com/mobxjs/mobx-state-tree/issues/1948
-        addMiddleware(self, (call, next) => {
-          next(call, (value) => {
-            // persistConfig AFTER the action is applied.
-            persistConfig();
-            return value;
-          });
-        })
-      );
-    },
-  }));
+        addDisposer(
+            self,
+            // We cannot use `onAction` because it will not intercept actions
+            // initiated on the ancestor nodes, even if those actions calls the
+            // actions on this node.
+            // Use `addMiddleware` allows use to intercept any action acted on this
+            // node (and its descendent). However, if the parent decided to modify
+            // the child node without calling its action, we still can't intercept
+            // it. Currently, there's no way around this.
+            //
+            // See https://github.com/mobxjs/mobx-state-tree/issues/1948
+            addMiddleware(self, (call, next) => {
+              next(call, (value) => {
+                // persistConfig AFTER the action is applied.
+                persistConfig();
+                return value;
+              });
+            }),
+        );
+      },
+    }));
 
 export type UserConfigInstance = Instance<typeof UserConfig>;
 export type UserConfigSnapshotIn = SnapshotIn<typeof UserConfig>;

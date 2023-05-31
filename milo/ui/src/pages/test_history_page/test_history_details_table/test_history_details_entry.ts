@@ -70,17 +70,21 @@ export class TestHistoryDetailsEntryElement extends MobxLitElement implements Re
     }
     const verdict = this.verdictBundle.verdict;
     const testVariant = this.store.services.resultDb
-      .batchGetTestVariants({
-        invocation: 'invocations/' + verdict.invocationId,
-        testVariants: [
-          {
-            testId: verdict.testId,
-            variantHash: verdict.variantHash,
-          },
-        ],
-        resultLimit: RESULT_LIMIT,
-      })
-      .then((res) => res.testVariants![0]);
+        .batchGetTestVariants({
+          invocation: 'invocations/' + verdict.invocationId,
+          testVariants: [
+            {
+              testId: verdict.testId,
+              variantHash: verdict.variantHash,
+            },
+          ],
+          resultLimit: RESULT_LIMIT,
+        })
+        .then((res) => {
+          // There must be a matching variant from ResultDB.
+          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+          return res.testVariants![0];
+        });
     return fromPromise(testVariant);
   }
 
@@ -143,10 +147,11 @@ export class TestHistoryDetailsEntryElement extends MobxLitElement implements Re
   @computed private get invocationUrl() {
     const invId = this.verdictBundle.verdict.invocationId;
     const match = invId.match(/^build-(?<id>\d+)/);
-    if (!match) {
+    const buildId = match?.groups?.['id'];
+    if (!buildId) {
       return `${getInvURLPath(invId)}/test-results`;
     }
-    return `${getBuildURLPathFromBuildId(match.groups!['id'])}/test-results`;
+    return `${getBuildURLPathFromBuildId(buildId)}/test-results`;
   }
 
   constructor() {
@@ -169,41 +174,41 @@ export class TestHistoryDetailsEntryElement extends MobxLitElement implements Re
         ${this.variantDef.length !== 0 ? '|' : ''}
         <span class="greyed-out">
           ${this.variantDef.map(
-            ([k, v]) => html`
+      ([k, v]) => html`
               <span class="kv">
                 <span class="kv-key">${k}</span>
                 <span class="kv-value">${v}</span>
               </span>
-            `
-          )}
+            `,
+  )}
         </span>
       </div>
       ${repeat(
-        this.testVariant.exonerations || [],
-        (e) => e.exonerationId,
-        (e) => html`
+      this.testVariant.exonerations || [],
+      (e) => e.exonerationId,
+      (e) => html`
           <div class="explanation-html">
             ${unsafeHTML(
-              e.explanationHtml || 'This test variant had unexpected results, but was exonerated (reason not provided).'
-            )}
+      e.explanationHtml || 'This test variant had unexpected results, but was exonerated (reason not provided).',
+  )}
           </div>
-        `
-      )}
-      ${this.testVariant.results?.length === RESULT_LIMIT
-        ? html`<div id="result-limit-warning">Only the first ${RESULT_LIMIT} results are displayed.</div>`
-        : ''}
+        `,
+  )}
+      ${this.testVariant.results?.length === RESULT_LIMIT ?
+        html`<div id="result-limit-warning">Only the first ${RESULT_LIMIT} results are displayed.</div>` :
+        ''}
       ${repeat(
-        this.testVariant.results || [],
-        (r) => r.result.resultId,
-        (r, i) => html`
+      this.testVariant.results || [],
+      (r) => r.result.resultId,
+      (r, i) => html`
           <milo-result-entry
             .id=${i + 1}
             .testResult=${r.result}
             .project=${this.store.testHistoryPage.project || ''}
             .expanded=${i === this.expandedResultIndex}
           ></milo-result-entry>
-        `
-      )}
+        `,
+  )}
     `;
   }
 

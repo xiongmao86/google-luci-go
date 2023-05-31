@@ -47,7 +47,7 @@ function redirectToLogin(err: ErrorEvent, ele: LitEnvProviderElement) {
 export class LitEnvProviderElement extends MiloBaseElement {
   @observable.ref
   @provideStore({ global: true })
-  store!: StoreInstance;
+    store!: StoreInstance;
 
   @provideNotifier({ global: true }) readonly notifier = new ProgressiveNotifier({
     // Ensures that everything above the current scroll view is rendered.
@@ -64,14 +64,14 @@ export class LitEnvProviderElement extends MiloBaseElement {
     super.connectedCallback();
 
     this.addDisposer(
-      reaction(
-        () => this.store,
-        (store) => {
-          // Emulate @property() update.
-          this.updated(new Map([['store', store]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.store,
+            (store) => {
+              // Emulate @property() update.
+              this.updated(new Map([['store', store]]));
+            },
+            { fireImmediately: true },
+        ),
     );
   }
 

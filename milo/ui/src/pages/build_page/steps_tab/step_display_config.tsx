@@ -107,7 +107,7 @@ export const StepDisplayConfig = observer(() => {
             onChange={(e) => stepsConfig.setExpandByDefault(e.target.value as ExpandStepOption)}
             MenuProps={{ disablePortal: true }}
             sx={{
-              fontSize: '14px',
+              'fontSize': '14px',
               '& .MuiSelect-select': {
                 padding: '0.27rem 0.5rem',
               },
@@ -149,11 +149,11 @@ export class BuildPageStepDisplayConfigElement extends MobxLitElement {
 
   protected render() {
     this.root.render(
-      <CacheProvider value={this.cache}>
-        <StoreProvider value={this.store}>
-          <StepDisplayConfig />
-        </StoreProvider>
-      </CacheProvider>
+        <CacheProvider value={this.cache}>
+          <StoreProvider value={this.store}>
+            <StepDisplayConfig />
+          </StoreProvider>
+        </CacheProvider>,
     );
     return this.parent;
   }

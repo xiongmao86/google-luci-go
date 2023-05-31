@@ -45,7 +45,11 @@ export const TestList = observer(() => {
       <ul>
         {testLoader.items.map((testId) => (
           <li key={testId}>
-            <a href={`/ui/test/${encodeURIComponent(testProject)}/${encodeURIComponent(testId)}`} target="_blank">
+            <a
+              href={`/ui/test/${encodeURIComponent(testProject)}/${encodeURIComponent(testId)}`}
+              target="_blank"
+              rel="noreferrer"
+            >
               {testId}
             </a>
           </li>

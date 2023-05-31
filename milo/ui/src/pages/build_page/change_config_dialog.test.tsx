@@ -39,9 +39,9 @@ describe('ChangeConfigDialog', () => {
   it('should sync local state when opening the dialog', async () => {
     store.userConfig.build.setDefaultTab('test-results');
     const { rerender } = render(
-      <StoreProvider value={store}>
-        <ChangeConfigDialog open />
-      </StoreProvider>
+        <StoreProvider value={store}>
+          <ChangeConfigDialog open />
+        </StoreProvider>,
     );
 
     expect(screen.queryByRole('button', { name: 'Test Results' })).not.toBeNull();
@@ -57,14 +57,14 @@ describe('ChangeConfigDialog', () => {
     expect(screen.queryByRole('button', { name: 'Timeline' })).toBeNull();
 
     rerender(
-      <StoreProvider value={store}>
-        <ChangeConfigDialog open={false} />
-      </StoreProvider>
+        <StoreProvider value={store}>
+          <ChangeConfigDialog open={false} />
+        </StoreProvider>,
     );
     rerender(
-      <StoreProvider value={store}>
-        <ChangeConfigDialog open />
-      </StoreProvider>
+        <StoreProvider value={store}>
+          <ChangeConfigDialog open />
+        </StoreProvider>,
     );
 
     expect(screen.queryByRole('button', { name: 'Test Results' })).toBeNull();
@@ -76,9 +76,9 @@ describe('ChangeConfigDialog', () => {
     const onCloseSpy = jest.fn();
 
     render(
-      <StoreProvider value={store}>
-        <ChangeConfigDialog open onClose={onCloseSpy} />
-      </StoreProvider>
+        <StoreProvider value={store}>
+          <ChangeConfigDialog open onClose={onCloseSpy} />
+        </StoreProvider>,
     );
 
     expect(screen.queryByRole('button', { name: 'Test Results' })).not.toBeNull();
@@ -114,9 +114,9 @@ describe('ChangeConfigDialog', () => {
     const onCloseSpy = jest.fn();
 
     render(
-      <StoreProvider value={store}>
-        <ChangeConfigDialog open onClose={onCloseSpy} />
-      </StoreProvider>
+        <StoreProvider value={store}>
+          <ChangeConfigDialog open onClose={onCloseSpy} />
+        </StoreProvider>,
     );
 
     expect(screen.queryByRole('button', { name: 'Test Results' })).not.toBeNull();

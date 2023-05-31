@@ -84,9 +84,9 @@ export class TestHistoryFilterBoxElement extends MobxLitElement {
       <milo-hotkey
         .key=${'/'}
         .handler=${() => {
-          // Set a tiny timeout to ensure '/' isn't recorded by the input box.
-          setTimeout(() => this.shadowRoot?.getElementById('input-box')!.focus());
-        }}
+    // Set a tiny timeout to ensure '/' isn't recorded by the input box.
+    setTimeout(() => this.shadowRoot?.getElementById('input-box')!.focus());
+  }}
       >
         <milo-auto-complete
           id="input-box"
@@ -96,9 +96,9 @@ export class TestHistoryFilterBoxElement extends MobxLitElement {
           .suggestions=${this.suggestions}
           .onValueUpdate=${(newVal: string) => (this.uncommittedFilterText = newVal)}
           .onSuggestionSelected=${(suggestion: SuggestionEntry) => {
-            this.uncommittedFilterText = this.queryPrefix + suggestion.value! + ' ';
-            this.commitFilter();
-          }}
+    this.uncommittedFilterText = this.queryPrefix + suggestion.value! + ' ';
+    this.commitFilter();
+  }}
           .onComplete=${() => this.commitFilter()}
         >
           <mwc-icon
@@ -107,22 +107,22 @@ export class TestHistoryFilterBoxElement extends MobxLitElement {
           >
             filter_alt
           </mwc-icon>
-          ${this.pageState.filterText === this.uncommittedFilterText
-            ? html`
+          ${this.pageState.filterText === this.uncommittedFilterText ?
+            html`
                 <mwc-icon
                   id="clear-filter"
                   slot="post-icon"
                   title="Clear"
                   style=${styleMap({ display: this.uncommittedFilterText === '' ? 'none' : '' })}
                   @click=${() => {
-                    this.uncommittedFilterText = '';
-                    this.commitFilter();
-                  }}
+              this.uncommittedFilterText = '';
+              this.commitFilter();
+            }}
                 >
                   close
                 </mwc-icon>
-              `
-            : html`
+              ` :
+            html`
                 <div
                   id="commit-filter"
                   slot="post-icon"

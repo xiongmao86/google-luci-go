@@ -27,10 +27,10 @@ export interface Component {
 @customElement('milo-status-bar')
 export class StatusBarElement extends MobxLitElement {
   @observable.ref
-  components: Component[] = [];
+    components: Component[] = [];
 
   @observable.ref
-  loading = false;
+    loading = false;
 
   constructor() {
     super();
@@ -42,9 +42,9 @@ export class StatusBarElement extends MobxLitElement {
       <span
         class=${classMap({ loading: this.loading })}
         style=${styleMap({
-          'flex-grow': component.weight.toString(),
-          'background-color': component.color,
-        })}
+    'flex-grow': component.weight.toString(),
+    'background-color': component.color,
+  })}
       >
       </span>
     `;

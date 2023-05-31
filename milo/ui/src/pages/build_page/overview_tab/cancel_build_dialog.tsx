@@ -36,7 +36,7 @@ export const CancelBuildDialog = observer(({ open, onClose, container }: CancelB
     }
     pageState.cancelBuild(reason);
     onClose?.();
-  }, [reason, pageState]);
+  }, [reason, pageState, onClose]);
 
   const handleUpdate = (newReason: string) => {
     setReason(newReason);
@@ -53,7 +53,6 @@ export const CancelBuildDialog = observer(({ open, onClose, container }: CancelB
           error={showError}
           helperText={showError ? 'Reason is required' : ''}
           onChange={(e) => handleUpdate(e.target.value)}
-          autoFocus
           required
           margin="dense"
           fullWidth

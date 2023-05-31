@@ -59,14 +59,14 @@ export class ArtifactPageLayoutElement extends MiloBaseElement {
     super.connectedCallback();
 
     this.addDisposer(
-      reaction(
-        () => this.artifactIdent,
-        (artifactIdent) => {
-          // Emulate @property() update.
-          this.updated(new Map([['artifactIdent', artifactIdent]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.artifactIdent,
+            (artifactIdent) => {
+              // Emulate @property() update.
+              this.updated(new Map([['artifactIdent', artifactIdent]]));
+            },
+            { fireImmediately: true },
+        ),
     );
   }
 
@@ -133,16 +133,24 @@ export function ArtifactPageLayout() {
   const container = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
+    // This never happens, but useful for type narrowing.
     if (!container.current) {
-      return;
+      throw new Error('unreachable');
     }
+
     render(
-      html`<milo-artifact-page-layout .invId=${invId} .testId=${testId} .resultId=${resultId} .artifactId=${artifactId}>
-        ${container.current.children}
-      </milo-artifact-page-layout>`,
-      container.current
+        html`
+          <milo-artifact-page-layout
+            .invId=${invId}
+            .testId=${testId}
+            .resultId=${resultId}
+            .artifactId=${artifactId}
+          >
+            ${container.current.children}
+          </milo-artifact-page-layout>`,
+        container.current,
     );
-  }, [container.current]);
+  }, [invId, testId, resultId, artifactId]);
 
   return (
     <div ref={container}>

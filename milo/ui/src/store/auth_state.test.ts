@@ -43,7 +43,7 @@ describe('AuthStateStore', () => {
   });
 
   describe('scheduleUpdate', () => {
-    it("when forceUpdate is false and there's no existing value", async () => {
+    it('when forceUpdate is false and there\'s no existing value', async () => {
       const authState = {
         identity: 'user:user@google.com',
         email: 'user@google.com',
@@ -63,7 +63,7 @@ describe('AuthStateStore', () => {
       expect(setAuthStateCacheStub.mock.calls[0]).toEqual([authState]);
     });
 
-    it("when forceUpdate is false and there's an existing value", async () => {
+    it('when forceUpdate is false and there\'s an existing value', async () => {
       const authState = {
         identity: 'user:user@google.com',
         email: 'user@google.com',
@@ -96,7 +96,7 @@ describe('AuthStateStore', () => {
       expect(setAuthStateCacheStub.mock.calls[0]).toEqual([refreshedAuthState]);
     });
 
-    it("when forceUpdate is true and there's no existing value", async () => {
+    it('when forceUpdate is true and there\'s no existing value', async () => {
       const authState = {
         identity: 'user:user@google.com',
         email: 'user@google.com',
@@ -116,7 +116,7 @@ describe('AuthStateStore', () => {
       expect(setAuthStateCacheStub.mock.calls[0]).toEqual([authState]);
     });
 
-    it("when forceUpdate is true and there's an existing value", async () => {
+    it('when forceUpdate is true and there\'s an existing value', async () => {
       const authState = {
         identity: 'user:user@google.com',
         email: 'user@google.com',

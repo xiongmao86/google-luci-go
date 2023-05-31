@@ -94,14 +94,14 @@ export class IntersectionNotifier implements Notifier {
   constructor(private readonly options?: IntersectionObserverInit) {}
 
   private readonly observer = new IntersectionObserver(
-    (entries) =>
-      entries
-        .filter((entry) => entry.isIntersecting)
-        .forEach((entry) => {
-          (entry.target as ObserverElement).notify();
-          this.unsubscribe(entry.target as ObserverElement);
-        }),
-    this.options
+      (entries) =>
+        entries
+            .filter((entry) => entry.isIntersecting)
+            .forEach((entry) => {
+              (entry.target as ObserverElement).notify();
+              this.unsubscribe(entry.target as ObserverElement);
+            }),
+      this.options,
   );
 
   subscribe(ele: ObserverElement) {
@@ -139,11 +139,11 @@ export class ProgressiveNotifier implements Notifier {
     this.options = merge(options || {}, { batchInterval: 100, batchSize: 10 });
     this.observer = new IntersectionObserver((entries) => {
       entries
-        .filter((entry) => entry.isIntersecting)
-        .forEach((entry) => {
-          (entry.target as ObserverElement).notify();
-          this.unsubscribe(entry.target as ObserverElement);
-        });
+          .filter((entry) => entry.isIntersecting)
+          .forEach((entry) => {
+            (entry.target as ObserverElement).notify();
+            this.unsubscribe(entry.target as ObserverElement);
+          });
       this.resetNotificationSchedule();
     }, this.options);
   }
@@ -242,7 +242,7 @@ export function observer<T extends ObserverElement, C extends Constructor<T>>(cl
   consumeNotifier()(EnterViewObserverElement.prototype, notifierSymbol);
   return consumer(
     // Recover the type information that lost in the down-casting above.
-    EnterViewObserverElement as Constructor<MobxLitElement> as C
+    EnterViewObserverElement as Constructor<MobxLitElement> as C,
   );
 }
 
@@ -289,7 +289,7 @@ export function lazyRendering<T extends RenderPlaceHolder, C extends Constructor
   // Apply the decorators manually instead.
   observable.ref(LazilyRenderedElement.prototype, prerenderSymbol);
   return observer(
-    LazilyRenderedElement
-    // Recover the type information that lost in the down-casting above.
+      LazilyRenderedElement,
+      // Recover the type information that lost in the down-casting above.
   ) as Constructor<MobxLitElement> as C;
 }

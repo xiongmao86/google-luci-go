@@ -65,7 +65,7 @@ export class TestHistoryStatsLoader {
     readonly testId: string,
     latestDate: DateTime,
     readonly variantPredicate: VariantPredicate,
-    readonly testHistoryService: TestHistoryService
+    readonly testHistoryService: TestHistoryService,
   ) {
     makeObservable(this);
 
@@ -73,7 +73,7 @@ export class TestHistoryStatsLoader {
     this.worker = this.workerGen();
   }
 
-  private async *workerGen() {
+  private async* workerGen() {
     const req: QueryTestHistoryStatsRequest = {
       project: this.project,
       predicate: {

@@ -33,15 +33,15 @@ export const AuthStateProvider = observer(({ initialValue, children }: AuthState
   useState(() => store.authState.init(initialValue));
 
   const getAuthState = useCallback(
-    // Use `untracked` to prevent token refresh triggering updates.
-    () =>
-      untracked(() => {
+      // Use `untracked` to prevent token refresh triggering updates.
+      () =>
+        untracked(() => {
         // Safe to cast here because the auth state has been initialized above.
-        return store.authState.value!;
-      }),
-    // Establish a dependency on user identity so the provided getter is
-    // refreshed whenever the identity changed.
-    [store.authState.identity]
+          return store.authState.value!;
+        }),
+      // Establish a dependency on user identity so the provided getter is
+      // refreshed whenever the identity changed.
+      [store.authState.identity],
   );
 
   return <AuthStateContext.Provider value={getAuthState}>{children}</AuthStateContext.Provider>;

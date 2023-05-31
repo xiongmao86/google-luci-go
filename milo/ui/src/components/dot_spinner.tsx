@@ -91,9 +91,9 @@ export class DotSpinnerElement extends LitElement {
 
   protected render() {
     this.root.render(
-      <CacheProvider value={this.cache}>
-        <DotSpinner />
-      </CacheProvider>
+        <CacheProvider value={this.cache}>
+          <DotSpinner />
+        </CacheProvider>,
     );
     return this.parent;
   }

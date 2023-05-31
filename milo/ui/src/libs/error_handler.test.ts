@@ -56,6 +56,7 @@ describe('errorHandler', () => {
   // The second dispatch doesn't seem to trigger the event handler in JSDOM.
   // TODO(weiweilin): investigate why the second dispatch doesn't trigger the
   // event handler.
+  // eslint-disable-next-line jest/no-disabled-tests
   it.skip('should update error message when received a new error event', async () => {
     const errorHandlerEle = await fixture<ErrorHandlerTestDefaultElement>(html`
       <milo-error-handler-test-default>
@@ -92,9 +93,9 @@ describe('reportError', () => {
     const err = new SpecialErrorClass('err msg');
 
     expect(
-      reportError(div, () => {
-        throw err;
-      })
+        reportError(div, () => {
+          throw err;
+        }),
     ).toThrow(err);
     expect(dispatchEventStub.mock.calls.length).toStrictEqual(1);
     const event = dispatchEventStub.mock.lastCall?.[0];
@@ -112,11 +113,11 @@ describe('reportError', () => {
     const err = new SpecialErrorClass('err msg');
 
     reportError(
-      div,
-      () => {
-        throw err;
-      },
-      () => {}
+        div,
+        () => {
+          throw err;
+        },
+        () => {},
     )();
     expect(dispatchEventStub.mock.calls.length).toStrictEqual(1);
     const event = dispatchEventStub.mock.lastCall?.[0];
@@ -136,15 +137,15 @@ describe('reportError', () => {
     const fallbackErr = new FallbackErrorClass('fallback err msg');
 
     expect(
-      reportError(
-        div,
-        () => {
-          throw err;
-        },
-        () => {
-          throw fallbackErr;
-        }
-      )
+        reportError(
+            div,
+            () => {
+              throw err;
+            },
+            () => {
+              throw fallbackErr;
+            },
+        ),
     ).toThrow(fallbackErr);
     expect(dispatchEventStub.mock.calls.length).toStrictEqual(1);
     const event = dispatchEventStub.mock.lastCall?.[0];
@@ -160,20 +161,10 @@ describe('reportErrorAsync', () => {
   it('should dispatch an error event when the fn throws', async () => {
     const div = document.createElement('div');
     const dispatchEventStub = jest.spyOn(div, 'dispatchEvent');
-    class SpecialErrorClass extends Error {}
-    const err = new SpecialErrorClass('err msg');
-    try {
-      await reportErrorAsync(div, async () => {
-        throw err;
-      })();
-      throw new Error("should've thrown an error");
-    } catch (e) {
-      if (e instanceof SpecialErrorClass) {
-        expect(e).toStrictEqual(err);
-      } else {
-        throw e;
-      }
-    }
+    const err = new Error('err msg');
+    await expect(reportErrorAsync(div, async () => {
+      throw err;
+    })).rejects.toThrow(err);
     expect(dispatchEventStub.mock.calls.length).toStrictEqual(1);
     const event = dispatchEventStub.mock.lastCall?.[0];
     expect(event).toBeInstanceOf(ErrorEvent);
@@ -186,20 +177,10 @@ describe('reportErrorAsync', () => {
   it('should dispatch an error event when the fn throws immediately', async () => {
     const div = document.createElement('div');
     const dispatchEventStub = jest.spyOn(div, 'dispatchEvent');
-    class SpecialErrorClass extends Error {}
-    const err = new SpecialErrorClass('err msg');
-    try {
-      await reportErrorAsync(div, () => {
-        throw err;
-      })();
-      throw new Error("should've thrown an error");
-    } catch (e) {
-      if (e instanceof SpecialErrorClass) {
-        expect(e).toStrictEqual(err);
-      } else {
-        throw e;
-      }
-    }
+    const err = new Error('err msg');
+    await expect(reportErrorAsync(div, () => {
+      throw err;
+    })).rejects.toThrow(err);
     expect(dispatchEventStub.mock.calls.length).toStrictEqual(1);
     const event = dispatchEventStub.mock.lastCall?.[0];
     expect(event).toBeInstanceOf(ErrorEvent);
@@ -216,11 +197,11 @@ describe('reportErrorAsync', () => {
     const err = new SpecialErrorClass('err msg');
 
     await reportErrorAsync(
-      div,
-      () => {
-        throw err;
-      },
-      async () => {}
+        div,
+        () => {
+          throw err;
+        },
+        async () => {},
     )();
     expect(dispatchEventStub.mock.calls.length).toStrictEqual(1);
     const event = dispatchEventStub.mock.lastCall?.[0];
@@ -234,29 +215,18 @@ describe('reportErrorAsync', () => {
   it('should still dispatch the original error event when fallbackFn throws', async () => {
     const div = document.createElement('div');
     const dispatchEventStub = jest.spyOn(div, 'dispatchEvent');
-    class SpecialErrorClass extends Error {}
-    class FallbackErrorClass extends Error {}
-    const err = new SpecialErrorClass('err msg');
-    const fallbackErr = new FallbackErrorClass('fallback err msg');
+    const err = new Error('err msg');
+    const fallbackErr = new Error('fallback err msg');
 
-    try {
-      await reportErrorAsync(
+    await expect(reportErrorAsync(
         div,
         async () => {
           throw err;
         },
         async () => {
           throw fallbackErr;
-        }
-      )();
-      throw new Error("should've thrown an error");
-    } catch (e) {
-      if (e instanceof FallbackErrorClass) {
-        expect(e).toStrictEqual(fallbackErr);
-      } else {
-        throw e;
-      }
-    }
+        },
+    )).rejects.toThrow(fallbackErr);
     expect(dispatchEventStub.mock.calls.length).toStrictEqual(1);
     const event = dispatchEventStub.mock.lastCall?.[0];
     expect(event).toBeInstanceOf(ErrorEvent);
@@ -274,24 +244,15 @@ describe('reportErrorAsync', () => {
     const err = new SpecialErrorClass('err msg');
     const fallbackErr = new FallbackErrorClass('fallback err msg');
 
-    try {
-      await reportErrorAsync(
+    await expect(reportErrorAsync(
         div,
         async () => {
           throw err;
         },
         () => {
           throw fallbackErr;
-        }
-      )();
-      throw new Error("should've thrown an error");
-    } catch (e) {
-      if (e instanceof FallbackErrorClass) {
-        expect(e).toStrictEqual(fallbackErr);
-      } else {
-        throw e;
-      }
-    }
+        },
+    )).rejects.toThrow(fallbackErr);
     expect(dispatchEventStub.mock.calls.length).toStrictEqual(1);
     const event = dispatchEventStub.mock.lastCall?.[0];
     expect(event).toBeInstanceOf(ErrorEvent);
@@ -333,7 +294,7 @@ describe('forwardWithoutMsg', () => {
     `);
     const parentDispatchEventStub = jest.spyOn(parentEle, 'dispatchEvent').mockImplementation(() => true);
     const errorHandlerEle = parentEle.querySelector<ErrorHandlerTestForwardWithoutMsgElement>(
-      'milo-error-handler-test-forward-without-msg'
+        'milo-error-handler-test-forward-without-msg',
     )!;
     const err = new Error('error msg');
     const childEle = errorHandlerEle.querySelector('div')!;
@@ -358,12 +319,12 @@ describe('forwardWithoutMsg', () => {
       </milo-error-handler-test-recover>
     `);
     const errorHandlerEle = parentEle.querySelector<ErrorHandlerTestForwardWithoutMsgElement>(
-      'milo-error-handler-test-forward-without-msg'
+        'milo-error-handler-test-forward-without-msg',
     )!;
     const err = new Error('error msg');
     const childEle = errorHandlerEle.querySelector('div')!;
     childEle.dispatchEvent(
-      new ErrorEvent('error', { error: err, message: 'error msg', bubbles: true, cancelable: true })
+        new ErrorEvent('error', { error: err, message: 'error msg', bubbles: true, cancelable: true }),
     );
     await aTimeout(0);
     expect(errorHandlerEle.shadowRoot?.querySelector('pre')).toBeNull();
@@ -386,7 +347,7 @@ describe('forwardWithoutMsg', () => {
     const err = new Error('error msg');
     const childEle = innerErrorHandlerEle.querySelector('#child')!;
     childEle.dispatchEvent(
-      new ErrorEvent('error', { error: err, message: 'error msg', bubbles: true, cancelable: true })
+        new ErrorEvent('error', { error: err, message: 'error msg', bubbles: true, cancelable: true }),
     );
     await aTimeout(0);
     expect(outerErrorHandlerEle.shadowRoot?.querySelector('pre')).toBeNull();

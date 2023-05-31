@@ -35,7 +35,7 @@ function useMachinePool(swarmingHost: string, req: BotsRequest) {
     queryKey: [identity, swarmingHost, BotsService.SERVICE, 'ListBots', req],
     queryFn: async () => {
       const botsService = new BotsService(new PrpcClientExt({ host: swarmingHost }, getAccessToken));
-      const res = await botsService.ListBots(req);
+      const res = await botsService.listBots(req);
       const bots = res.items?.filter((b) => !b.deleted) || [];
 
       // TODO(weiweilin): We do not iterate over all pages because that could
@@ -99,7 +99,7 @@ export function MachinePoolSection({ swarmingHost, dimensions }: MachinePoolSect
       {isLoading && <CircularProgress />}
       {isPermissionError && (
         <Alert severity="warning">
-          <AlertTitle>You've no permission to view the machine pool</AlertTitle>
+          <AlertTitle>You&apos;ve no permission to view the machine pool</AlertTitle>
           <ErrorDisplay>{`Original Error:\n${error.message}`}</ErrorDisplay>
         </Alert>
       )}

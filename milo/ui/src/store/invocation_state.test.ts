@@ -87,7 +87,7 @@ describe('InvocationState', () => {
       expect(store.invocationPage.invocation.testLoader!.expectedTestVariants).toEqual([variant5]);
     });
 
-    it("should filter out variants whose test ID doesn't match the search text", () => {
+    it('should filter out variants whose test ID doesn\'t match the search text', () => {
       store.invocationPage.invocation.setSearchText('test-suite-a');
       expect(store.invocationPage.invocation.testLoader!.unexpectedTestVariants).toEqual([variant1, variant2]);
       expect(store.invocationPage.invocation.testLoader!.expectedTestVariants).toEqual([]);

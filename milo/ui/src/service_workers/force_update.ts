@@ -38,11 +38,11 @@ const FORCE_UPDATE_TOKEN_VALUE = 'v11';
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    kvGet(FORCE_UPDATE_TOKEN_KEY).then((token) => {
-      if (token !== FORCE_UPDATE_TOKEN_VALUE) {
-        self.skipWaiting();
-      }
-    })
+      kvGet(FORCE_UPDATE_TOKEN_KEY).then((token) => {
+        if (token !== FORCE_UPDATE_TOKEN_VALUE) {
+          self.skipWaiting();
+        }
+      }),
   );
 });
 

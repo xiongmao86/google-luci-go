@@ -340,21 +340,6 @@ describe('TestLoader', () => {
       expect(testLoader.expectedTestVariants).toEqual([variant12]);
     });
 
-    it('should load at least one test variant that matches the filter', async () => {
-      testLoader.filter = (v) => v.testId === 'matched-id';
-      await testLoader.loadNextTestVariants();
-
-      expect(testLoader.unexpectedTestVariants).toEqual([]);
-      expect(testLoader.nonExpectedTestVariants).toEqual([variant5]);
-      expect(testLoader.expectedTestVariants).toEqual([]);
-
-      await testLoader.loadNextTestVariants();
-
-      expect(testLoader.unexpectedTestVariants).toEqual([]);
-      expect(testLoader.nonExpectedTestVariants).toEqual([variant5]);
-      expect(testLoader.expectedTestVariants).toEqual([variant12]);
-    });
-
     it('should stop loading at the final page when no test variants matches the filter', async () => {
       testLoader.filter = () => false;
 

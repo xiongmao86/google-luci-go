@@ -53,9 +53,9 @@ export class AutoCompleteElement extends MiloBaseElement {
    */
   @observable.ref highlight = false;
 
-  onValueUpdate = (_newVal: string) => {};
-  onSuggestionSelected = (_suggestion: SuggestionEntry) => {};
-  onComplete = () => {};
+  onValueUpdate = (_newVal: string) => {/* do nothing by default */};
+  onSuggestionSelected = (_suggestion: SuggestionEntry) => {/* do nothing by default */};
+  onComplete = () => {/* do nothing by default */};
 
   focus() {
     this.inputBox.focus();
@@ -103,15 +103,15 @@ export class AutoCompleteElement extends MiloBaseElement {
 
     // Reset suggestion state when suggestions are updated.
     this.addDisposer(
-      reaction(
-        () => this.suggestions,
-        () => {
-          this.selectedIndex = -1;
-          if (this.value !== '') {
-            action(() => (this.showSuggestions = true))();
-          }
-        }
-      )
+        reaction(
+            () => this.suggestions,
+            () => {
+              this.selectedIndex = -1;
+              if (this.value !== '') {
+                action(() => (this.showSuggestions = true))();
+              }
+            },
+        ),
     );
 
     document.addEventListener('click', this.externalClickHandler);
@@ -144,12 +144,12 @@ export class AutoCompleteElement extends MiloBaseElement {
     }
     return html`
       <tr
-        class=${classMap({ 'dropdown-item': true, selected: suggestionIndex === this.selectedIndex })}
+        class=${classMap({ 'dropdown-item': true, 'selected': suggestionIndex === this.selectedIndex })}
         @mouseover=${() => (this.selectedIndex = suggestionIndex)}
         @click=${() => {
-          this.onSuggestionSelected(this.suggestions[this.selectedIndex] as SuggestionEntry);
-          this.focus();
-        }}
+    this.onSuggestionSelected(this.suggestions[this.selectedIndex] as SuggestionEntry);
+    this.focus();
+  }}
       >
         <td>${suggestion.display ?? suggestion.value}</td>
         <td>${suggestion.explanation}</td>
@@ -169,48 +169,48 @@ export class AutoCompleteElement extends MiloBaseElement {
           @focus=${() => (this.focused = true)}
           @blur=${() => (this.focused = false)}
           @keydown=${(e: KeyboardEvent) => {
-            switch (e.code) {
-              case 'ArrowDown':
-                if (!this.showSuggestions) {
-                  this.showSuggestions = true;
-                }
-                // Select the next suggestion entry.
-                for (let nextIndex = this.selectedIndex + 1; nextIndex < this.suggestions.length; ++nextIndex) {
-                  if (!this.suggestions[nextIndex].isHeader) {
-                    action(() => (this.selectedIndex = nextIndex))();
-                    break;
-                  }
-                }
-                break;
-              case 'ArrowUp':
-                // Select the previous suggestion entry.
-                for (let nextIndex = this.selectedIndex - 1; nextIndex >= 0; --nextIndex) {
-                  if (!this.suggestions[nextIndex].isHeader) {
-                    action(() => (this.selectedIndex = nextIndex))();
-                    break;
-                  }
-                }
-                break;
-              case 'Escape':
-                this.clearSuggestion();
-                break;
-              case 'Enter':
-                if (this.selectedIndex !== -1) {
-                  this.onSuggestionSelected(this.suggestions[this.selectedIndex] as SuggestionEntry);
-                } else {
-                  if (this.value !== '' && !this.value.endsWith(' ')) {
-                    // Complete the current sub-query if it's not already completed.
-                    this.onValueUpdate(this.value + ' ');
-                  }
-                  this.onComplete();
-                }
-                this.clearSuggestion();
-                break;
-              default:
-                return;
-            }
-            e.preventDefault();
-          }}
+    switch (e.code) {
+      case 'ArrowDown':
+        if (!this.showSuggestions) {
+          this.showSuggestions = true;
+        }
+        // Select the next suggestion entry.
+        for (let nextIndex = this.selectedIndex + 1; nextIndex < this.suggestions.length; ++nextIndex) {
+          if (!this.suggestions[nextIndex].isHeader) {
+            action(() => (this.selectedIndex = nextIndex))();
+            break;
+          }
+        }
+        break;
+      case 'ArrowUp':
+        // Select the previous suggestion entry.
+        for (let nextIndex = this.selectedIndex - 1; nextIndex >= 0; --nextIndex) {
+          if (!this.suggestions[nextIndex].isHeader) {
+            action(() => (this.selectedIndex = nextIndex))();
+            break;
+          }
+        }
+        break;
+      case 'Escape':
+        this.clearSuggestion();
+        break;
+      case 'Enter':
+        if (this.selectedIndex !== -1) {
+          this.onSuggestionSelected(this.suggestions[this.selectedIndex] as SuggestionEntry);
+        } else {
+          if (this.value !== '' && !this.value.endsWith(' ')) {
+            // Complete the current sub-query if it's not already completed.
+            this.onValueUpdate(this.value + ' ');
+          }
+          this.onComplete();
+        }
+        this.clearSuggestion();
+        break;
+      default:
+        return;
+    }
+    e.preventDefault();
+  }}
         />
         <slot name="post-icon"><span></span></slot>
         <div

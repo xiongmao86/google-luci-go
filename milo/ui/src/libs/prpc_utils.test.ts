@@ -131,28 +131,28 @@ describe('genCacheKeyForPrpcRequest', () => {
     });
     const client = new PrpcClient({ fetchImpl: fetchStub });
     client.call(
-      'service',
-      'method',
-      { prop: 1 },
-      { accept: 'accept', 'content-type': 'content-type', authorization: 'token' }
+        'service',
+        'method',
+        { prop: 1 },
+        { 'accept': 'accept', 'content-type': 'content-type', 'authorization': 'token' },
     );
     client.call(
-      'service',
-      'method',
-      { prop: 1 },
-      { accept: 'accept1', 'content-type': 'content-type', authorization: 'token' }
+        'service',
+        'method',
+        { prop: 1 },
+        { 'accept': 'accept1', 'content-type': 'content-type', 'authorization': 'token' },
     );
     client.call(
-      'service',
-      'method',
-      { prop: 1 },
-      { accept: 'accept', 'content-type': 'content-type1', authorization: 'token' }
+        'service',
+        'method',
+        { prop: 1 },
+        { 'accept': 'accept', 'content-type': 'content-type1', 'authorization': 'token' },
     );
     client.call(
-      'service',
-      'method',
-      { prop: 1 },
-      { accept: 'accept', 'content-type': 'content-type', authorization: 'token1' }
+        'service',
+        'method',
+        { prop: 1 },
+        { 'accept': 'accept', 'content-type': 'content-type', 'authorization': 'token1' },
     );
 
     const key1 = await genCacheKeyForPrpcRequest('prefix', new Request(...fetchStub.mock.calls[0]));

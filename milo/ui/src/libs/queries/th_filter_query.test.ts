@@ -59,19 +59,19 @@ describe('parseVariantFilter', () => {
     const filter = parseVariantFilter('v:key1=val1');
 
     const filtered = variants
-      .map((v) => [v.variant || { def: {} }, v.variantHash] as [Variant, string])
-      .filter(([v, hash]) => filter(v, hash))
-      .map(([v]) => v);
+        .map((v) => [v.variant || { def: {} }, v.variantHash] as [Variant, string])
+        .filter(([v, hash]) => filter(v, hash))
+        .map(([v]) => v);
     expect(filtered).toEqual([entry1.variant]);
   });
 
-  it("should support variant value with '=' in it", () => {
+  it('should support variant value with \'=\' in it', () => {
     const filter = parseVariantFilter('v:key2=val3%3Dval');
 
     const filtered = variants
-      .map((v) => [v.variant || { def: {} }, v.variantHash] as [Variant, string])
-      .filter(([v, hash]) => filter(v, hash))
-      .map(([v]) => v);
+        .map((v) => [v.variant || { def: {} }, v.variantHash] as [Variant, string])
+        .filter(([v, hash]) => filter(v, hash))
+        .map(([v]) => v);
     expect(filtered).toEqual([entry7.variant]);
   });
 
@@ -79,9 +79,9 @@ describe('parseVariantFilter', () => {
     const filter = parseVariantFilter('V:key2');
 
     const filtered = variants
-      .map((v) => [v.variant || { def: {} }, v.variantHash] as [Variant, string])
-      .filter(([v, hash]) => filter(v, hash))
-      .map(([v]) => v);
+        .map((v) => [v.variant || { def: {} }, v.variantHash] as [Variant, string])
+        .filter(([v, hash]) => filter(v, hash))
+        .map(([v]) => v);
     expect(filtered).toEqual([entry5.variant, entry6.variant, entry7.variant]);
   });
 
@@ -89,9 +89,9 @@ describe('parseVariantFilter', () => {
     const filter = parseVariantFilter('-v:key1=val1');
 
     const filtered = variants
-      .map((v) => [v.variant || { def: {} }, v.variantHash] as [Variant, string])
-      .filter(([v, hash]) => filter(v, hash))
-      .map(([v]) => v);
+        .map((v) => [v.variant || { def: {} }, v.variantHash] as [Variant, string])
+        .filter(([v, hash]) => filter(v, hash))
+        .map(([v]) => v);
     expect(filtered).toEqual([
       entry2.variant,
       entry3.variant,
@@ -106,9 +106,9 @@ describe('parseVariantFilter', () => {
     const filter = parseVariantFilter('-v:key1=val1 STATUS:Unexpected v:key1=val2');
 
     const filtered = variants
-      .map((v) => [v.variant || { def: {} }, v.variantHash] as [Variant, string])
-      .filter(([v, hash]) => filter(v, hash))
-      .map(([v]) => v);
+        .map((v) => [v.variant || { def: {} }, v.variantHash] as [Variant, string])
+        .filter(([v, hash]) => filter(v, hash))
+        .map(([v]) => v);
     expect(filtered).toEqual([entry2.variant, entry4.variant, entry5.variant, entry6.variant, entry7.variant]);
   });
 
@@ -116,9 +116,9 @@ describe('parseVariantFilter', () => {
     const filter = parseVariantFilter('vhash:key1:val2');
 
     const filtered = variants
-      .map((v) => [v.variant || { def: {} }, v.variantHash] as [Variant, string])
-      .filter(([v, hash]) => filter(v, hash))
-      .map(([v]) => v);
+        .map((v) => [v.variant || { def: {} }, v.variantHash] as [Variant, string])
+        .filter(([v, hash]) => filter(v, hash))
+        .map(([v]) => v);
     expect(filtered).toEqual([entry2.variant, entry4.variant]);
   });
 
@@ -126,9 +126,9 @@ describe('parseVariantFilter', () => {
     const filter = parseVariantFilter('-vhash:key1:val2');
 
     const filtered = variants
-      .map((v) => [v.variant || { def: {} }, v.variantHash] as [Variant, string])
-      .filter(([v, hash]) => filter(v, hash))
-      .map(([v]) => v);
+        .map((v) => [v.variant || { def: {} }, v.variantHash] as [Variant, string])
+        .filter(([v, hash]) => filter(v, hash))
+        .map(([v]) => v);
     expect(filtered).toEqual([entry1.variant, entry3.variant, entry5.variant, entry6.variant, entry7.variant]);
   });
 });

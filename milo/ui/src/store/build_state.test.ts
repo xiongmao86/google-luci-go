@@ -25,11 +25,11 @@ import { BuildState, BuildStateInstance, clusterBuildSteps, StepExt } from './bu
 
 describe('StepExt', () => {
   function createStep(
-    index: number,
-    name: string,
-    status = BuildStatus.Success,
-    summaryMarkdown = '',
-    children: StepExt[] = []
+      index: number,
+      name: string,
+      status = BuildStatus.Success,
+      summaryMarkdown = '',
+      children: StepExt[] = [],
   ) {
     const nameSegs = name.split('|');
     const step = new StepExt({
@@ -177,13 +177,13 @@ describe('StepExt', () => {
 
     it('for header and content separated by <br/>, header has some inline elements', async () => {
       const step = createStep(
-        0,
-        'step',
-        BuildStatus.Success,
-        '<span>span</span><i>i</i><b>b</b><strong>strong</strong><br/>content'
+          0,
+          'step',
+          BuildStatus.Success,
+          '<span>span</span><i>i</i><b>b</b><strong>strong</strong><br/>content',
       );
       expect(step.header?.innerHTML).toStrictEqual(
-        getExpectedHeaderHTML('<span>span</span><i>i</i><b>b</b><strong>strong</strong>')
+          getExpectedHeaderHTML('<span>span</span><i>i</i><b>b</b><strong>strong</strong>'),
       );
       expect(step.summary?.innerHTML).toStrictEqual(getExpectedBodyHTML('content'));
     });
@@ -210,7 +210,7 @@ describe('StepExt', () => {
       const step = createStep(0, 'step', BuildStatus.Success, '<div><div>header<br/>other</div></div>content');
       expect(step.header).toBeNull();
       expect(step.summary?.innerHTML).toStrictEqual(
-        getExpectedBodyHTML('<div><div>header<br/>other</div></div>content')
+          getExpectedBodyHTML('<div><div>header<br/>other</div></div>content'),
       );
     });
   });
@@ -248,12 +248,12 @@ describe('clusterBuildSteps', () => {
     ]);
   });
 
-  it("should cluster build steps correctly when there're no steps", () => {
+  it('should cluster build steps correctly when there\'re no steps', () => {
     const clusteredSteps = clusterBuildSteps([]);
     expect(clusteredSteps).toEqual([]);
   });
 
-  it("should cluster build steps correctly when there's a single step", () => {
+  it('should cluster build steps correctly when there\'s a single step', () => {
     const clusteredSteps = clusterBuildSteps([createStep(1, false)]);
     expect(clusteredSteps).toEqual([[createStep(1, false)]]);
   });
@@ -398,7 +398,7 @@ describe('BuildState', () => {
       jest.useRealTimers();
     });
 
-    it("when the build hasn't started", () => {
+    it('when the build hasn\'t started', () => {
       jest.setSystemTime(DateTime.fromISO('2020-01-01T00:00:20Z').toMillis());
       build = BuildState.create({
         data: {
@@ -525,7 +525,7 @@ describe('BuildState', () => {
       expect(build.exceededExecutionTimeout).toBeTruthy();
     });
 
-    it("when the build wasn't started or canceled after the scheduling timeout", () => {
+    it('when the build wasn\'t started or canceled after the scheduling timeout', () => {
       jest.setSystemTime(DateTime.fromISO('2020-01-01T00:00:50Z').toMillis());
       build = BuildState.create({
         data: {

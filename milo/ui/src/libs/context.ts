@@ -161,7 +161,7 @@ export function provider<Cls extends Constructor<MobxLitElement>>(cls: Cls) {
 
   class Provider extends (cls as Constructor<MobxLitElement>) {
     [onCtxUpdatesSymbol] = new Map<string, Set<(newCtx: unknown) => void>>(
-      eventTypes.map((eventType) => [eventType, new Set()])
+        eventTypes.map((eventType) => [eventType, new Set()]),
     );
     [disconnectedCBsSymbol]: Array<() => void> = [];
     [isFirstUpdatedSymbol] = true;
@@ -356,9 +356,9 @@ export function createContextLink<Ctx>() {
 
   function consumeContext() {
     return function <K extends string | number | symbol, V, T extends MobxLitElement & Partial<Record<K, V>>>(
-      // T[K] must be assignable to Ctx.
-      target: Ctx extends T[K] ? T : never,
-      propKey: K
+        // T[K] must be assignable to Ctx.
+        target: Ctx extends T[K] ? T : never,
+        propKey: K,
     ) {
       if (!Reflect.hasMetadata(consumerMetaSymbol, target)) {
         Reflect.defineMetadata(consumerMetaSymbol, [], target);

@@ -113,15 +113,15 @@ export class Timeline extends MobxLitElement {
 
     // Calc attributes shared among components.
     this.scaleTime = scaleTime()
-      // Add a bit of padding to ensure everything renders in the viewport.
-      .domain([startTime - padding, endTime + padding])
-      // Ensure the right border is rendered within the viewport, while the left
-      // border overlaps with the right border of the side-panel.
-      .range([-HALF_BORDER_SIZE, bodyWidth - HALF_BORDER_SIZE]);
+    // Add a bit of padding to ensure everything renders in the viewport.
+        .domain([startTime - padding, endTime + padding])
+    // Ensure the right border is rendered within the viewport, while the left
+    // border overlaps with the right border of the side-panel.
+        .range([-HALF_BORDER_SIZE, bodyWidth - HALF_BORDER_SIZE]);
     this.scaleStep = scaleLinear()
-      .domain([0, this.blocks.length])
-      // Ensure the top and bottom borders are not rendered.
-      .range([-HALF_BORDER_SIZE, this.bodyHeight + HALF_BORDER_SIZE]);
+        .domain([0, this.blocks.length])
+    // Ensure the top and bottom borders are not rendered.
+        .range([-HALF_BORDER_SIZE, this.bodyHeight + HALF_BORDER_SIZE]);
 
     const maxInterval = (endTime - startTime + 2 * padding) / (bodyWidth / V_GRID_LINE_MAX_GAP);
 
@@ -139,32 +139,32 @@ export class Timeline extends MobxLitElement {
   private renderHeader() {
     this.headerEle = document.createElement('div');
     const svg = d3Select(this.headerEle)
-      .attr('id', 'header')
-      .append('svg')
-      .attr('viewport', `0 0 ${this.width} ${TOP_AXIS_HEIGHT}`);
+        .attr('id', 'header')
+        .append('svg')
+        .attr('viewport', `0 0 ${this.width} ${TOP_AXIS_HEIGHT}`);
 
     if (this.startTimeLabel) {
       svg
-        .append('text')
-        .attr('x', TEXT_MARGIN)
-        .attr('y', TOP_AXIS_HEIGHT - TEXT_MARGIN / 2)
-        .attr('font-weight', '500')
-        .text(`${this.startTimeLabel}: ${this.startTime.toFormat(NUMERIC_TIME_FORMAT)}`);
+          .append('text')
+          .attr('x', TEXT_MARGIN)
+          .attr('y', TOP_AXIS_HEIGHT - TEXT_MARGIN / 2)
+          .attr('font-weight', '500')
+          .text(`${this.startTimeLabel}: ${this.startTime.toFormat(NUMERIC_TIME_FORMAT)}`);
     }
 
     const headerRootGroup = svg
-      .append('g')
-      .attr('transform', `translate(${SIDE_PANEL_WIDTH}, ${TOP_AXIS_HEIGHT - HALF_BORDER_SIZE})`);
+        .append('g')
+        .attr('transform', `translate(${SIDE_PANEL_WIDTH}, ${TOP_AXIS_HEIGHT - HALF_BORDER_SIZE})`);
     const topAxis = axisTop(this.scaleTime).ticks(this.timeInterval);
     headerRootGroup.call(topAxis);
 
     this.relativeTimeText = headerRootGroup
-      .append('text')
-      .style('opacity', 0)
-      .attr('id', 'relative-time')
-      .attr('fill', 'red')
-      .attr('y', -TEXT_HEIGHT - TEXT_MARGIN)
-      .attr('text-anchor', 'end');
+        .append('text')
+        .style('opacity', 0)
+        .attr('id', 'relative-time')
+        .attr('fill', 'red')
+        .attr('y', -TEXT_HEIGHT - TEXT_MARGIN)
+        .attr('text-anchor', 'end');
 
     // Top border for the side panel.
     headerRootGroup.append('line').attr('x1', -SIDE_PANEL_WIDTH).attr('stroke', 'var(--default-text-color)');
@@ -173,17 +173,17 @@ export class Timeline extends MobxLitElement {
   private renderFooter() {
     this.footerEle = document.createElement('div');
     const svg = d3Select(this.footerEle)
-      .attr('id', 'footer')
-      .append('svg')
-      .attr('viewport', `0 0 ${this.width} ${BOTTOM_AXIS_HEIGHT}`);
+        .attr('id', 'footer')
+        .append('svg')
+        .attr('viewport', `0 0 ${this.width} ${BOTTOM_AXIS_HEIGHT}`);
 
     if (this.endTime) {
       svg
-        .append('text')
-        .attr('x', TEXT_MARGIN)
-        .attr('y', TEXT_HEIGHT + TEXT_MARGIN / 2)
-        .attr('font-weight', '500')
-        .text(`${this.endTimeLabel}: ${this.endTime.toFormat(NUMERIC_TIME_FORMAT)}`);
+          .append('text')
+          .attr('x', TEXT_MARGIN)
+          .attr('y', TEXT_HEIGHT + TEXT_MARGIN / 2)
+          .attr('font-weight', '500')
+          .text(`${this.endTimeLabel}: ${this.endTime.toFormat(NUMERIC_TIME_FORMAT)}`);
     }
 
     const footerRootGroup = svg.append('g').attr('transform', `translate(${SIDE_PANEL_WIDTH}, ${HALF_BORDER_SIZE})`);
@@ -197,41 +197,41 @@ export class Timeline extends MobxLitElement {
   private renderSidePanel() {
     this.sidePanelEle = document.createElement('div');
     const svg = d3Select(this.sidePanelEle)
-      .style('width', SIDE_PANEL_WIDTH + 'px')
-      .style('height', this.bodyHeight + 'px')
-      .attr('id', 'side-panel')
-      .append('svg')
-      .attr('viewport', `0 0 ${SIDE_PANEL_WIDTH} ${this.bodyHeight}`);
+        .style('width', SIDE_PANEL_WIDTH + 'px')
+        .style('height', this.bodyHeight + 'px')
+        .attr('id', 'side-panel')
+        .append('svg')
+        .attr('viewport', `0 0 ${SIDE_PANEL_WIDTH} ${this.bodyHeight}`);
 
     // Grid lines
     const horizontalGridLines = axisLeft(this.scaleStep)
-      .ticks(this.blocks.length)
-      .tickFormat(() => '')
-      .tickSize(-SIDE_PANEL_WIDTH)
-      .tickFormat(() => '');
+        .ticks(this.blocks.length)
+        .tickFormat(() => '')
+        .tickSize(-SIDE_PANEL_WIDTH)
+        .tickFormat(() => '');
     svg.append('g').attr('class', 'grid').call(horizontalGridLines);
 
     for (const [i, block] of enumerate(this.blocks)) {
       const blockGroup = svg
-        .append('g')
-        .attr('class', block.end ? 'started' : 'success')
-        .attr('transform', `translate(0, ${i * ROW_HEIGHT})`);
+          .append('g')
+          .attr('class', block.end ? 'started' : 'success')
+          .attr('transform', `translate(0, ${i * ROW_HEIGHT})`);
 
       const rect = blockGroup
-        .append('rect')
-        .attr('x', BLOCK_MARGIN + BORDER_SIZE)
-        .attr('y', BLOCK_MARGIN)
-        .attr('width', SIDE_PANEL_RECT_WIDTH)
-        .attr('height', BLOCK_HEIGHT);
+          .append('rect')
+          .attr('x', BLOCK_MARGIN + BORDER_SIZE)
+          .attr('y', BLOCK_MARGIN)
+          .attr('width', SIDE_PANEL_RECT_WIDTH)
+          .attr('height', BLOCK_HEIGHT);
       this.installBlockInteractionHandlers(rect, block);
 
       const listItem = blockGroup
-        .append('foreignObject')
-        .attr('class', 'not-intractable')
-        .attr('x', LIST_ITEM_X_OFFSET)
-        .attr('y', LIST_ITEM_Y_OFFSET)
-        .attr('height', BLOCK_HEIGHT - LIST_ITEM_Y_OFFSET)
-        .attr('width', LIST_ITEM_WIDTH);
+          .append('foreignObject')
+          .attr('class', 'not-intractable')
+          .attr('x', LIST_ITEM_X_OFFSET)
+          .attr('y', LIST_ITEM_Y_OFFSET)
+          .attr('height', BLOCK_HEIGHT - LIST_ITEM_Y_OFFSET)
+          .attr('width', LIST_ITEM_WIDTH);
       const blockText = listItem.append('xhtml:span').text(block.text);
 
       blockText.attr('class', (block.href ? 'hyperlink' : '') + ' nowrap');
@@ -239,41 +239,41 @@ export class Timeline extends MobxLitElement {
 
     // Left border.
     svg
-      .append('line')
-      .attr('x1', HALF_BORDER_SIZE)
-      .attr('x2', HALF_BORDER_SIZE)
-      .attr('y2', this.bodyHeight)
-      .attr('stroke', 'var(--default-text-color)');
+        .append('line')
+        .attr('x1', HALF_BORDER_SIZE)
+        .attr('x2', HALF_BORDER_SIZE)
+        .attr('y2', this.bodyHeight)
+        .attr('stroke', 'var(--default-text-color)');
     // Right border.
     svg
-      .append('line')
-      .attr('x1', SIDE_PANEL_WIDTH - HALF_BORDER_SIZE)
-      .attr('x2', SIDE_PANEL_WIDTH - HALF_BORDER_SIZE)
-      .attr('y2', this.bodyHeight)
-      .attr('stroke', 'var(--default-text-color)');
+        .append('line')
+        .attr('x1', SIDE_PANEL_WIDTH - HALF_BORDER_SIZE)
+        .attr('x2', SIDE_PANEL_WIDTH - HALF_BORDER_SIZE)
+        .attr('y2', this.bodyHeight)
+        .attr('stroke', 'var(--default-text-color)');
   }
 
   private renderBody() {
     const bodyWidth = this.width - SIDE_PANEL_WIDTH;
     this.bodyEle = document.createElement('div');
     const svg = d3Select(this.bodyEle)
-      .attr('id', 'body')
-      .style('width', bodyWidth + 'px')
-      .style('height', this.bodyHeight + 'px')
-      .append('svg')
-      .attr('viewport', `0 0 ${bodyWidth} ${this.bodyHeight}`);
+        .attr('id', 'body')
+        .style('width', bodyWidth + 'px')
+        .style('height', this.bodyHeight + 'px')
+        .append('svg')
+        .attr('viewport', `0 0 ${bodyWidth} ${this.bodyHeight}`);
 
     // Grid lines
     const verticalGridLines = axisTop(this.scaleTime)
-      .ticks(this.timeInterval)
-      .tickSize(-this.bodyHeight)
-      .tickFormat(() => '');
+        .ticks(this.timeInterval)
+        .tickSize(-this.bodyHeight)
+        .tickFormat(() => '');
     svg.append('g').attr('class', 'grid').call(verticalGridLines);
     const horizontalGridLines = axisLeft(this.scaleStep)
-      .ticks(this.blocks.length)
-      .tickFormat(() => '')
-      .tickSize(-bodyWidth)
-      .tickFormat(() => '');
+        .ticks(this.blocks.length)
+        .tickFormat(() => '')
+        .tickSize(-bodyWidth)
+        .tickFormat(() => '');
     svg.append('g').attr('class', 'grid').call(horizontalGridLines);
 
     for (const [i, block] of enumerate(this.blocks)) {
@@ -281,26 +281,26 @@ export class Timeline extends MobxLitElement {
       const end = this.scaleTime(block.end?.toMillis() || this.endTime.toMillis());
 
       const blockGroup = svg
-        .append('g')
-        .attr('class', block.end ? 'started' : 'success')
-        .attr('transform', `translate(${start}, ${i * ROW_HEIGHT})`);
+          .append('g')
+          .attr('class', block.end ? 'started' : 'success')
+          .attr('transform', `translate(${start}, ${i * ROW_HEIGHT})`);
 
       // Add extra width so tiny blocks are visible.
       const width = end - start + BLOCK_EXTRA_WIDTH;
 
       blockGroup
-        .append('rect')
-        .attr('x', -BLOCK_EXTRA_WIDTH / 2)
-        .attr('y', BLOCK_MARGIN)
-        .attr('width', width)
-        .attr('height', BLOCK_HEIGHT);
+          .append('rect')
+          .attr('x', -BLOCK_EXTRA_WIDTH / 2)
+          .attr('y', BLOCK_MARGIN)
+          .attr('width', width)
+          .attr('height', BLOCK_HEIGHT);
 
       const blockText = blockGroup
-        .append('text')
-        .attr('text-anchor', 'start')
-        .attr('x', TEXT_MARGIN)
-        .attr('y', INV_TEXT_OFFSET)
-        .text(block.text);
+          .append('text')
+          .attr('text-anchor', 'start')
+          .attr('x', TEXT_MARGIN)
+          .attr('y', INV_TEXT_OFFSET)
+          .text(block.text);
 
       // Wail until the next event cycle so blockText is rendered when we call
       // this.getBBox();
@@ -313,19 +313,21 @@ export class Timeline extends MobxLitElement {
         this.prevTimeout = null;
         // eslint-disable-next-line @typescript-eslint/no-this-alias
         const self = this;
-        blockText.each(function () {
+        blockText.each(function() {
+          // This is the standard d3 API.
+          // eslint-disable-next-line no-invalid-this
           const textBBox = this.getBBox();
           const x1 = Math.min(textBBox.x, -BLOCK_EXTRA_WIDTH / 2);
           const x2 = Math.max(textBBox.x + textBBox.width, BLOCK_MARGIN + width);
 
           // This makes the inv text easier to interact with.
           const eventTargetRect = blockGroup
-            .append('rect')
-            .attr('x', x1)
-            .attr('y', BLOCK_MARGIN)
-            .attr('width', x2 - x1)
-            .attr('height', BLOCK_HEIGHT)
-            .attr('class', 'invisible');
+              .append('rect')
+              .attr('x', x1)
+              .attr('y', BLOCK_MARGIN)
+              .attr('width', x2 - x1)
+              .attr('height', BLOCK_HEIGHT)
+              .attr('class', 'invisible');
 
           self.installBlockInteractionHandlers(eventTargetRect, block);
         });
@@ -333,12 +335,12 @@ export class Timeline extends MobxLitElement {
     }
 
     const yRuler = svg
-      .append('line')
-      .style('opacity', 0)
-      .attr('stroke', 'red')
-      .attr('pointer-events', 'none')
-      .attr('y1', 0)
-      .attr('y2', this.bodyHeight);
+        .append('line')
+        .style('opacity', 0)
+        .attr('stroke', 'red')
+        .attr('pointer-events', 'none')
+        .attr('y1', 0)
+        .attr('y2', this.bodyHeight);
 
     let svgBox: DOMRect | null = null;
     svg.on('mouseover', () => {
@@ -366,19 +368,19 @@ export class Timeline extends MobxLitElement {
 
     // Right border.
     svg
-      .append('line')
-      .attr('x1', bodyWidth - HALF_BORDER_SIZE)
-      .attr('x2', bodyWidth - HALF_BORDER_SIZE)
-      .attr('y2', this.bodyHeight)
-      .attr('stroke', 'var(--default-text-color)');
+        .append('line')
+        .attr('x1', bodyWidth - HALF_BORDER_SIZE)
+        .attr('x2', bodyWidth - HALF_BORDER_SIZE)
+        .attr('y2', this.bodyHeight)
+        .attr('stroke', 'var(--default-text-color)');
   }
 
   /**
    * Installs handlers for interacting with a inv object.
    */
   private installBlockInteractionHandlers<T extends BaseType>(
-    ele: Selection<T, unknown, null, undefined>,
-    block: TimelineBlock
+      ele: Selection<T, unknown, null, undefined>,
+      block: TimelineBlock,
   ) {
     if (block.href) {
       ele.attr('class', ele.attr('class') + ' clickable').on('click', (e: MouseEvent) => {
@@ -388,10 +390,10 @@ export class Timeline extends MobxLitElement {
     }
 
     ele
-      .on('mouseover', (e: MouseEvent) => {
-        const tooltip = document.createElement('div');
-        render(
-          html`
+        .on('mouseover', (e: MouseEvent) => {
+          const tooltip = document.createElement('div');
+          render(
+              html`
                 <table>
                   <tr>
                     <td colspan="2">Click to open invocation.</td>
@@ -406,11 +408,11 @@ export class Timeline extends MobxLitElement {
                   <tr>
                     <td>Ended:</td>
                     <td>${
-                      block.end
-                        ? block.end.toFormat(NUMERIC_TIME_FORMAT) +
-                          ` (after ${displayDuration(block.end.diff(this.startTime))})`
-                        : 'N/A'
-                    }</td>
+                      block.end ?
+                        block.end.toFormat(NUMERIC_TIME_FORMAT) +
+                          ` (after ${displayDuration(block.end.diff(this.startTime))})` :
+                        'N/A'
+}</td>
                   </tr>
                   <tr>
                     <td>Duration:</td>
@@ -418,22 +420,22 @@ export class Timeline extends MobxLitElement {
                   </tr>
                 </div>
               `,
-          tooltip
-        );
-
-        window.dispatchEvent(
-          new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
-            detail: {
               tooltip,
-              targetRect: (e.target as HTMLElement).getBoundingClientRect(),
-              gapSize: 5,
-            },
-          })
-        );
-      })
-      .on('mouseout', () => {
-        window.dispatchEvent(new CustomEvent<HideTooltipEventDetail>('hide-tooltip', { detail: { delay: 0 } }));
-      });
+          );
+
+          window.dispatchEvent(
+              new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
+                detail: {
+                  tooltip,
+                  targetRect: (e.target as HTMLElement).getBoundingClientRect(),
+                  gapSize: 5,
+                },
+              }),
+          );
+        })
+        .on('mouseout', () => {
+          window.dispatchEvent(new CustomEvent<HideTooltipEventDetail>('hide-tooltip', { detail: { delay: 0 } }));
+        });
   }
   static styles = [
     commonStyles,
