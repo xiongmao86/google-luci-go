@@ -33,6 +33,24 @@
       "message": "LGTM! So they\u0027ve updated the protos but if you send maintenance it won\u0027t work?",
       "revId": "0410ce71550cfc3f74309a08d23c9005c9214ed2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d763e8a_8e4fd822",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2023-05-31T15:25:06Z",
+      "side": 1,
+      "message": "Yes. They haven\u0027t deployed this change yet.",
+      "parentUuid": "56a5c9f9_abd15eb3",
+      "revId": "0410ce71550cfc3f74309a08d23c9005c9214ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
