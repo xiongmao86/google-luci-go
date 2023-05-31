@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b187925_9746b60b",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-05-31T01:02:37Z",
+      "side": 1,
+      "message": "Old luci-config expose [admin APIs](https://screenshot.googleplex.com/6nHF8PLGJyM4Ybe) on `GlobalConfig` and `GlobalConfigRoot` read/write.\n\nNot sure if we want to implement the same mechanism and reuse the same Datastore enities.\n\nSo Leave this func logic unimplemented for now.",
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
