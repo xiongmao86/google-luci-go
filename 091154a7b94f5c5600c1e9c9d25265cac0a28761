@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9113daab_1977e36c",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-31T04:37:24Z",
+      "side": 1,
+      "message": "Done.\n\nI think it is unlikely that a client needs to filter by project, given that this view is per project (e.g. luci-analysis.chromium. test_variant_segments_unexpected_realtime), but I tested it for test_id with this query https://paste.googleplex.com/4890661101764608, and it is indeed faster",
+      "parentUuid": "9aaf1797_5b20c91e",
+      "revId": "091154a7b94f5c5600c1e9c9d25265cac0a28761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30f92d9a_ec4468d1",
@@ -49,6 +67,30 @@
       "writtenOn": "2023-05-31T01:39:13Z",
       "side": 1,
       "message": "nit: If the intent is to hide rows which are no longer recently unexpected (N.B. this is probably a rather small number, it takes 30 or 90 days to fall out of this category IIRC?), this should be in a HAVING clause after grouping.\n\nIf the intent on the other hand is to filter to the has_recent_unexpected_results partition for both test_variant_segments_updates and test_variant_segments, it may be worth pushing this filter down to the test_variant_segment_updates query above.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "091154a7b94f5c5600c1e9c9d25265cac0a28761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c6ed26b_1506553d",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-05-31T04:37:24Z",
+      "side": 1,
+      "message": "Moving has_recent_unexpected_results from WHERE to HAVING seems to make the query slower.\n\nLike elapse time \u003d 11 secs using WHERE: https://screenshot.googleplex.com/7yEqEaEE9sKQzXc\n\nTo 21 secs using HAVING: https://screenshot.googleplex.com/3t5hJtsAivp6ZrH\n\nI think it has to do with the pre-filtering (using WHERE) results in less work for grouping than post-filtering (using HAVING).\n\nUsing HAVING, however, will ensure that the results are always correct. Using WHERE, in occasional case, may result in some rows which are no longer unexpected being returned, although this will be fixed in the next DML merging/deletion, which may be 10 mins delay.\n\nI did a quick check, both WHERE and HAVING returns the same number of rows at the moment, around 521k rows.\n\nGiven that it takes 90 days for a verdict to fall out of has_recent_unexpected_results, I don\u0027t think a delay of 10 mins is gonna make a difference, so I\u0027m leaning toward using WHERE instead of HAVING, WDTY?",
+      "parentUuid": "30f92d9a_ec4468d1",
       "range": {
         "startLine": 58,
         "startChar": 2,
