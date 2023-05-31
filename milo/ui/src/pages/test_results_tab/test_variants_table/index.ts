@@ -161,18 +161,20 @@ export class TestVariantsTableElement extends MiloBaseElement {
         expanded ? group.variants : [],
         (v) => `${v.testId} ${v.variantHash}`,
         (v: TestVariant) => {
-          const q = Object.entries(v.variant?.def || {}).map(([dimension, value]) =>
-              `V:${encodeURIComponent(dimension)}=${encodeURIComponent(value)}`).join(' ');
+          const q = Object.entries(v.variant?.def || {})
+            .map(([dimension, value]) => `V:${encodeURIComponent(dimension)}=${encodeURIComponent(value)}`)
+            .join(' ');
           return html`
-          <milo-test-variant-entry
-            .variant=${v}
-            .columnGetters=${this.invState.columnGetters}
-            .expanded=${this.invState.testVariantCount === 1}
-            .historyUrl=${this.project
-              ? urlSetSearchQueryParam(getTestHistoryURLPath(this.project, v.testId), 'q', q)
-              : ''}
-          ></milo-test-variant-entry>
-        `;}
+            <milo-test-variant-entry
+              .variant=${v}
+              .columnGetters=${this.invState.columnGetters}
+              .expanded=${this.invState.testVariantCount === 1}
+              .historyUrl=${this.project
+                ? urlSetSearchQueryParam(getTestHistoryURLPath(this.project, v.testId), 'q', q)
+                : ''}
+            ></milo-test-variant-entry>
+          `;
+        }
       )}
     `;
   }
