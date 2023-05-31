@@ -16,6 +16,24 @@
       "message": "this is not necessarily true, Buganizer doesn\u0027t need to have mappings for all the priorities as long as they are in order. For example, you can have P0, P2, P3 without P1 and that is valid.",
       "revId": "e70c1fba21e26a17606fbd962ee6e2727ea9080a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eee4599_22dfb36b",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-31T06:28:12Z",
+      "side": 1,
+      "message": "I am not sure what you mean? `RequestGenerator.indexOfPriority` returns the index of the priority in the project\u0027s Buganizer config, I thought? https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/analysis/internal/bugs/buganizer/request_generation.go;l\u003d613\n\nSo if you have only configured P0, P2 and P3, the assigned issue priority should be one of those, then we can make the justification based on the priority\u0027s impact metric thresholds.",
+      "parentUuid": "afa03fdb_64d2e0d1",
+      "revId": "e70c1fba21e26a17606fbd962ee6e2727ea9080a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
