@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4671bda9_70eef0d7",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-31T00:30:24Z",
+      "side": 1,
+      "message": "High-level comments:\n- Should this become secondary error messages?\n(Otherwise we may be storing the same data multiple times, once in primary_error_message, once here?)\n- Secondly, there is now no constraint on the total size of this message, because an arbitrary number of messages (1024 bytes each) can be included. We need to impose an overall limit. How about limiting this to 2 or 3 additional messages for now?",
+      "revId": "35d8ca7bc52ca3c3c9371c0f0157740b90569693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
