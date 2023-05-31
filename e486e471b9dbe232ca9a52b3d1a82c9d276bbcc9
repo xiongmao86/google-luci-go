@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8bbc89c9_a08aba38",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T17:48:56Z",
+      "side": 1,
+      "message": "I stop adding those because it\u0027s taking too many characters away from the commit message (80-14\u003d66 left). Also, at least this commit message indicates it\u0027s under the context of LUCI Config. I can upload the CL with `--hash-tag\u003dluci-config` flag in the future. I manually tag this stack of CLs.",
+      "parentUuid": "49a3c8b1_c9d7796d",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "e486e471b9dbe232ca9a52b3d1a82c9d276bbcc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ec019cfe_1e45cf56",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
