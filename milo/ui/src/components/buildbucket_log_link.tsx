@@ -76,9 +76,9 @@ export class SearchPageElement extends MobxLitElement {
 
   protected render() {
     this.root.render(
-      <CacheProvider value={this.cache}>
-        <BuildbucketLogLink log={this.log} />
-      </CacheProvider>
+        <CacheProvider value={this.cache}>
+          <BuildbucketLogLink log={this.log} />
+        </CacheProvider>,
     );
     return this.parent;
   }

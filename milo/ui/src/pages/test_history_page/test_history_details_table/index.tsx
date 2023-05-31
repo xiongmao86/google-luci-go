@@ -31,6 +31,7 @@ import { reportErrorAsync } from '../../../libs/error_handler';
 import { createTVPropGetter, getPropKeyLabel } from '../../../services/resultdb';
 import { consumeStore, StoreInstance } from '../../../store';
 import { colorClasses, commonStyles } from '../../../styles/stylesheets';
+import { assertNonNullable } from '../../../libs/utils';
 import { TestHistoryDetailsEntryElement } from './test_history_details_entry';
 
 /**
@@ -70,7 +71,7 @@ export class TestHistoryDetailsTableElement extends MiloBaseElement {
   toggleAllVariants(expand?: boolean) {
     this.allVariantsWereExpanded = expand ?? !this.allVariantsWereExpanded;
     this.shadowRoot!.querySelectorAll<TestHistoryDetailsEntryElement>('milo-test-history-details-entry').forEach(
-      (e) => (e.expanded = this.allVariantsWereExpanded)
+        (e) => (e.expanded = this.allVariantsWereExpanded),
     );
   }
 
@@ -79,20 +80,20 @@ export class TestHistoryDetailsTableElement extends MiloBaseElement {
 
     // When a new test loader is received, load the first page.
     this.addDisposer(
-      reaction(
-        () => this.pageState.entriesLoader,
-        (entriesLoader) => reportErrorAsync(this, async () => await entriesLoader?.loadFirstPage())(),
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.pageState.entriesLoader,
+            (entriesLoader) => reportErrorAsync(this, async () => await entriesLoader?.loadFirstPage())(),
+            { fireImmediately: true },
+        ),
     );
 
     // Sync column width from the user config.
     this.addDisposer(
-      reaction(
-        () => this.store.userConfig.tests.columnWidths,
-        (columnWidths) => this.pageState.setColumnWidths(columnWidths),
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.store.userConfig.tests.columnWidths,
+            (columnWidths) => this.pageState.setColumnWidths(columnWidths),
+            { fireImmediately: true },
+        ),
     );
   }
 
@@ -102,24 +103,24 @@ export class TestHistoryDetailsTableElement extends MiloBaseElement {
     const entryLoaders = this.pageState.entriesLoader;
     return html`
       ${repeat(
-        this.pageState.verdictBundles,
-        ({ verdict }) => `${verdict.testId} ${verdict.variantHash} ${verdict.invocationId}`,
-        (v) => html`
+      this.pageState.verdictBundles,
+      ({ verdict }) => `${verdict.testId} ${verdict.variantHash} ${verdict.invocationId}`,
+      (v) => html`
           <milo-test-history-details-entry
             .verdictBundle=${v}
             .columnGetters=${this.columnGetters}
             .expanded=${entryLoaders?.items.length === 1}
           ></milo-test-history-details-entry>
-        `
-      )}
+        `,
+  )}
       <div id="variant-list-tail">
         Showing ${entryLoaders?.items.length || 0} /
         ${this.pageState.selectedTestVerdictCount}${entryLoaders?.loadedAll ? '' : '+'} tests.
         <span
           class="active-text"
           style=${styleMap({
-            display: !(entryLoaders?.loadedAll ?? true) ? '' : 'none',
-          })}
+    display: !(entryLoaders?.loadedAll ?? true) ? '' : 'none',
+  })}
           >${this.renderLoadMore()}</span
         >
       </div>
@@ -136,9 +137,9 @@ export class TestHistoryDetailsTableElement extends MiloBaseElement {
       </span>
       <span
         style=${styleMap({
-          display: entriesLoader?.isLoading ?? true ? '' : 'none',
-          cursor: 'initial',
-        })}
+    display: entriesLoader?.isLoading ?? true ? '' : 'none',
+    cursor: 'initial',
+  })}
       >
         loading <milo-dot-spinner></milo-dot-spinner>
       </span>
@@ -147,7 +148,7 @@ export class TestHistoryDetailsTableElement extends MiloBaseElement {
 
   private tableHeaderEle?: HTMLElement;
   protected updated() {
-    this.tableHeaderEle = this.shadowRoot!.getElementById('table-header')!;
+    this.tableHeaderEle = assertNonNullable(this.shadowRoot?.getElementById('table-header'));
   }
 
   /**
@@ -176,33 +177,33 @@ export class TestHistoryDetailsTableElement extends MiloBaseElement {
           <milo-column-header .label=${'Invocation'} .tooltip=${'invocationId'}></milo-column-header>
           <milo-column-header .label=${'Changelists'} .tooltip=${'changelists'}></milo-column-header>
           ${this.pageState.columnKeys.map(
-            (col, i) => html`<milo-column-header
+      (col, i) => html`<milo-column-header
               .label=${getPropKeyLabel(col)}
               .tooltip=${col}
               .resizeColumn=${
                 // Don't make the last column resizable.
-                this.pageState.columnKeys.length - 1 === i
-                  ? undefined
-                  : (delta: number, finalized: boolean) => {
-                      if (!finalized) {
-                        const newColWidths = this.columnWidths.slice();
-                        newColWidths[i] += delta;
-                        // Update the style directly so lit-element doesn't need to
-                        // re-render the component frequently.
-                        // Live updating the width of the entire column can cause a bit
-                        // of lag when there are many rows. Live updating just the
-                        // column header is good enough.
-                        this.tableHeaderEle?.style.setProperty('--thdt-columns', this.getThdtColumns(newColWidths));
-                        return;
-                      }
-
-                      this.tableHeaderEle?.style.removeProperty('--thdt-columns');
-                      this.store.userConfig.tests.setColumWidth(col, this.columnWidths[i] + delta);
+                this.pageState.columnKeys.length - 1 === i ?
+                  undefined :
+                  (delta: number, finalized: boolean) => {
+                    if (!finalized) {
+                      const newColWidths = this.columnWidths.slice();
+                      newColWidths[i] += delta;
+                      // Update the style directly so lit-element doesn't need to
+                      // re-render the component frequently.
+                      // Live updating the width of the entire column can cause a bit
+                      // of lag when there are many rows. Live updating just the
+                      // column header is good enough.
+                      this.tableHeaderEle?.style.setProperty('--thdt-columns', this.getThdtColumns(newColWidths));
+                      return;
                     }
-              }
+
+                    this.tableHeaderEle?.style.removeProperty('--thdt-columns');
+                    this.store.userConfig.tests.setColumWidth(col, this.columnWidths[i] + delta);
+                  }
+}
               .sortByColumn=${this.sortByColumnFn(col)}
-            ></milo-column-header>`
-          )}
+            ></milo-column-header>`,
+  )}
         </div>
         <div id="test-variant-list" tabindex="0">${this.renderAllVariants()}</div>
       </div>
@@ -272,7 +273,8 @@ export interface DetailsTableProps {
 }
 
 export const DetailsTable = forwardRef(
-  (props: DetailsTableProps, ref: ForwardedRef<TestHistoryDetailsTableElement>) => {
-    return <milo-th-details-table {...props} ref={ref} class={props.className} />;
-  }
+    (props: DetailsTableProps, ref: ForwardedRef<TestHistoryDetailsTableElement>) => {
+      return <milo-th-details-table {...props} ref={ref} class={props.className} />;
+    },
 );
+DetailsTable.displayName = 'DetailsTable';

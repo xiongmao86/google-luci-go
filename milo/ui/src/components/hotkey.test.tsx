@@ -23,23 +23,23 @@ import { Hotkey } from './hotkey';
 
 function simulateKeyStroke(target: EventTarget, key: string) {
   target.dispatchEvent(
-    new KeyboardEvent('keydown', {
-      bubbles: true,
-      composed: true,
-      keyCode: key.toUpperCase().charCodeAt(0),
-    } as KeyboardEventInit)
+      new KeyboardEvent('keydown', {
+        bubbles: true,
+        composed: true,
+        keyCode: key.toUpperCase().charCodeAt(0),
+      } as KeyboardEventInit),
   );
   target.dispatchEvent(
-    new KeyboardEvent('keyup', {
-      bubbles: true,
-      composed: true,
-      keyCode: key.toUpperCase().charCodeAt(0),
-    } as KeyboardEventInit)
+      new KeyboardEvent('keyup', {
+        bubbles: true,
+        composed: true,
+        keyCode: key.toUpperCase().charCodeAt(0),
+      } as KeyboardEventInit),
   );
 }
 
 @customElement('milo-hotkey-test-wrapper')
-export class WrapperElement extends LitElement {
+class WrapperElement extends LitElement {
   protected render() {
     return html`
       <input id="input">
@@ -48,6 +48,7 @@ export class WrapperElement extends LitElement {
     `;
   }
 }
+WrapperElement; // 'Use' the class to silence eslint/tsc warnings.
 
 declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
@@ -59,8 +60,8 @@ declare global {
 }
 
 describe('Hotkey', () => {
-  let handlerSpy: jest.Mock<(_keyboardEvent: KeyboardEvent, _hotkeysEvent: HotkeysEvent) => void>;
-  let handlerSpy2: jest.Mock<(_keyboardEvent: KeyboardEvent, _hotkeysEvent: HotkeysEvent) => void>;
+  let handlerSpy: jest.Mock<(keyboardEvent: KeyboardEvent, hotkeysEvent: HotkeysEvent) => void>;
+  let handlerSpy2: jest.Mock<(keyboardEvent: KeyboardEvent, hotkeysEvent: HotkeysEvent) => void>;
   let ele: ReturnType<typeof render>;
   let childEle: Element;
   let inputEle: HTMLInputElement;
@@ -76,13 +77,13 @@ describe('Hotkey', () => {
     handlerSpy2 = jest.fn((_keyboardEvent: KeyboardEvent, _hotkeysEvent: HotkeysEvent) => {});
 
     ele = render(
-      <Hotkey hotkey="a" handler={handlerSpy}>
-        <div data-testid="child"></div>
-        <input data-testid="input" />
-        <select data-testid="select"></select>
-        <textarea data-testid="textarea"></textarea>
-        <milo-hotkey-test-wrapper data-testid="wrapped"></milo-hotkey-test-wrapper>
-      </Hotkey>
+        <Hotkey hotkey="a" handler={handlerSpy}>
+          <div data-testid="child"></div>
+          <input data-testid="input" />
+          <select data-testid="select"></select>
+          <textarea data-testid="textarea"></textarea>
+          <milo-hotkey-test-wrapper data-testid="wrapped"></milo-hotkey-test-wrapper>
+        </Hotkey>,
     );
     await jest.runAllTimersAsync();
 
@@ -113,13 +114,13 @@ describe('Hotkey', () => {
 
   it('should react to the new key press event when the key is updated', async () => {
     ele.rerender(
-      <Hotkey hotkey="b" handler={handlerSpy}>
-        <div data-testid="child"></div>
-        <input data-testid="input" />
-        <select data-testid="select"></select>
-        <textarea data-testid="textarea"></textarea>
-        <milo-hotkey-test-wrapper data-testid="wrapped"></milo-hotkey-test-wrapper>
-      </Hotkey>
+        <Hotkey hotkey="b" handler={handlerSpy}>
+          <div data-testid="child"></div>
+          <input data-testid="input" />
+          <select data-testid="select"></select>
+          <textarea data-testid="textarea"></textarea>
+          <milo-hotkey-test-wrapper data-testid="wrapped"></milo-hotkey-test-wrapper>
+        </Hotkey>,
     );
     await jest.runAllTimersAsync();
 
@@ -132,13 +133,13 @@ describe('Hotkey', () => {
 
   it('should trigger the new handler when the handler is updated', async () => {
     ele.rerender(
-      <Hotkey hotkey="b" handler={handlerSpy2}>
-        <div data-testid="child"></div>
-        <input data-testid="input" />
-        <select data-testid="select"></select>
-        <textarea data-testid="textarea"></textarea>
-        <milo-hotkey-test-wrapper data-testid="wrapped"></milo-hotkey-test-wrapper>
-      </Hotkey>
+        <Hotkey hotkey="b" handler={handlerSpy2}>
+          <div data-testid="child"></div>
+          <input data-testid="input" />
+          <select data-testid="select"></select>
+          <textarea data-testid="textarea"></textarea>
+          <milo-hotkey-test-wrapper data-testid="wrapped"></milo-hotkey-test-wrapper>
+        </Hotkey>,
     );
     await jest.runAllTimersAsync();
 

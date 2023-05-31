@@ -59,8 +59,8 @@ export interface CacheOption {
  * parameters.
  */
 export function cached<T extends unknown[], V>(
-  fn: (...params: T) => V,
-  config: CacheConfig<T, V>
+    fn: (...params: T) => V,
+    config: CacheConfig<T, V>,
 ): (opt: CacheOption, ...params: T) => V {
   const cache = new Map<unknown, [V]>();
 
@@ -68,9 +68,10 @@ export function cached<T extends unknown[], V>(
     const key = config.key(...params);
     let value: V;
     let updatedCache = false;
+    const cachedValue = (opt.acceptCache ?? true) && cache.get(key);
 
-    if ((opt.acceptCache ?? true) && cache.has(key)) {
-      value = cache.get(key)![0];
+    if (cachedValue) {
+      value = cachedValue[0];
     } else {
       value = fn(...params);
       if (!opt.skipUpdate) {
@@ -82,12 +83,11 @@ export function cached<T extends unknown[], V>(
             cache.delete(key);
           }
         };
-        // Also invalidates the cache when the promise is rejected to prevent
-        // unexpected cache build up.
         config
-          .expire?.(params, value)
-          .catch((_e) => {})
-          .finally(deleteCache);
+            .expire?.(params, value)
+            // Also invalidates the cache when the promise is rejected to
+            // prevent unexpected cache build up.
+            .finally(deleteCache);
 
         // Set the cache after config.expire call so there's no memory leak when
         // config.expire throws.

@@ -57,13 +57,13 @@ export function ChangelistsBadge({ changelists }: ChangelistBadgeProps) {
         const tooltip = document.createElement('div');
         render(html`<milo-changelists-tooltip .changelists=${changelists}></milo-changelists-tooltip>`, tooltip);
         window.dispatchEvent(
-          new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
-            detail: {
-              tooltip,
-              targetRect: badgeRef.current!.getBoundingClientRect(),
-              gapSize: 2,
-            },
-          })
+            new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
+              detail: {
+                tooltip,
+                targetRect: badgeRef.current!.getBoundingClientRect(),
+                gapSize: 2,
+              },
+            }),
         );
       }}
       onMouseOut={() => {
@@ -100,9 +100,9 @@ export class ChangelistsBadgeElement extends MobxLitElement {
 
   protected render() {
     this.root.render(
-      <CacheProvider value={this.cache}>
-        <ChangelistsBadge changelists={this.changelists} />
-      </CacheProvider>
+        <CacheProvider value={this.cache}>
+          <ChangelistsBadge changelists={this.changelists} />
+        </CacheProvider>,
     );
     return this.parent;
   }

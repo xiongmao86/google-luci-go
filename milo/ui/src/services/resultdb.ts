@@ -351,7 +351,11 @@ export interface TestResultIdentifier {
  * Parses the test result name and get the individual components.
  */
 export function parseTestResultName(name: string) {
-  const match = name.match(/^invocations\/(.*?)\/tests\/(.*?)\/results\/(.*?)$/)!;
+  const match = name.match(/^invocations\/(.*?)\/tests\/(.*?)\/results\/(.*?)$/);
+  if (!match) {
+    throw new Error(`invalid test result name: ${name}`);
+  }
+
   const [, invocationId, testId, resultId] = match as string[];
   return {
     invocationId,
@@ -364,7 +368,10 @@ export function parseTestResultName(name: string) {
  * Parses the artifact name and get the individual components.
  */
 export function parseArtifactName(artifactName: string): ArtifactIdentifier {
-  const match = artifactName.match(/^invocations\/(.*?)\/(?:tests\/(.*?)\/results\/(.*?)\/)?artifacts\/(.*)$/)!;
+  const match = artifactName.match(/^invocations\/(.*?)\/(?:tests\/(.*?)\/results\/(.*?)\/)?artifacts\/(.*)$/);
+  if (!match) {
+    throw new Error(`invalid artifact name: ${artifactName}`);
+  }
 
   const [, invocationId, testId, resultId, artifactId] = match as string[];
 
@@ -481,7 +488,8 @@ export function createTVCmpFn(sortingKeys: readonly string[]): (v1: TestVariant,
  */
 export function getPropKeyLabel(key: string) {
   // If the key has the format of '{type}.{value}', hide the '{type}.' prefix.
-  // Don't use String.split here because value may contain '.'.
+  // It's safe to cast here because the 2nd capture group must match something.
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   return key.match(/^([^.]*\.)?(.*)$/)![2];
 }
 

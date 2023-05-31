@@ -217,5 +217,5 @@ export const PREDEFINED_TIME_INTERVALS = Object.freeze([
   86400000, // 24hr
 ]);
 
-export const NEVER_PROMISE = new Promise<never>(() => {});
+export const NEVER_PROMISE = new Promise<never>(() => {/* Never resolves. */});
 export const NEVER_OBSERVABLE = fromPromise(NEVER_PROMISE);

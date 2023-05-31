@@ -15,7 +15,7 @@
 const KV_RE = /([^=]*)(?:=(.*))?$/;
 
 export const KV_SYNTAX_EXPLANATION =
-  "case sensitive, both key & value should be URL query encoded if they contain '%', ' ', '+'";
+  'case sensitive, both key & value should be URL query encoded if they contain \'%\', \' \', \'+\'';
 
 /**
  * Parses a string like `${encodedKey}=${encodedValue}` and return the key and

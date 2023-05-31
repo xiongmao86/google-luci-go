@@ -34,7 +34,7 @@ import { commonStyles } from '../../styles/stylesheets';
 export class BuildersPageRowElement extends MiloBaseElement {
   @observable.ref
   @consumeStore()
-  store!: StoreInstance;
+    store!: StoreInstance;
 
   @observable.ref builder!: BuilderID;
   @observable.ref numOfBuilds = 25;
@@ -49,12 +49,12 @@ export class BuildersPageRowElement extends MiloBaseElement {
     }
 
     return fromPromise(
-      this.store.services.milo
-        .queryRecentBuilds({
-          builder: this.builder,
-          pageSize: this.numOfBuilds,
-        })
-        .then((res) => res.builds || [])
+        this.store.services.milo
+            .queryRecentBuilds({
+              builder: this.builder,
+              pageSize: this.numOfBuilds,
+            })
+            .then((res) => res.builds || []),
     );
   }
 
@@ -68,9 +68,9 @@ export class BuildersPageRowElement extends MiloBaseElement {
     }
 
     return fromPromise(
-      this.store.services.milo.queryBuilderStats({
-        builder: this.builder,
-      })
+        this.store.services.milo.queryBuilderStats({
+          builder: this.builder,
+        }),
     );
   }
 
@@ -128,20 +128,20 @@ export class BuildersPageRowElement extends MiloBaseElement {
     return html`
       <div id="builds">
         ${Array(this.numOfBuilds)
-          .fill(0)
-          .map((_, i) => {
-            const build = this.recentBuilds?.[i];
-            if (!build) {
-              return html`<a class="cell"></a>`;
-            }
-            return html`
+      .fill(0)
+      .map((_, i) => {
+        const build = this.recentBuilds?.[i];
+        if (!build) {
+          return html`<a class="cell"></a>`;
+        }
+        return html`
               <a
                 class="cell build ${BUILD_STATUS_CLASS_MAP[build.status]}-cell"
                 href=${getBuildURLPathFromBuildData(build)}
                 target="_blank"
               ></a>
             `;
-          })}
+      })}
       </div>
     `;
   }

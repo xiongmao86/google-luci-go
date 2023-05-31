@@ -46,10 +46,10 @@ describe('Prefetcher', () => {
     fetchInterceptor = jest.fn(fetch);
     fetchInterceptor.mockResolvedValue(new Response(''));
     buildsService = new BuildsService(
-      new PrpcClientExt({ host: CONFIGS.BUILDBUCKET.HOST, fetchImpl: fetchInterceptor }, () => 'access-token')
+        new PrpcClientExt({ host: CONFIGS.BUILDBUCKET.HOST, fetchImpl: fetchInterceptor }, () => 'access-token'),
     );
     resultdb = new ResultDb(
-      new PrpcClientExt({ host: CONFIGS.RESULT_DB.HOST, fetchImpl: fetchInterceptor }, () => 'access-token')
+        new PrpcClientExt({ host: CONFIGS.RESULT_DB.HOST, fetchImpl: fetchInterceptor }, () => 'access-token'),
     );
   });
 
@@ -67,16 +67,16 @@ describe('Prefetcher', () => {
     const invName =
       'invocations/' +
       (await getInvIdFromBuildNum(
-        {
-          project: 'chromium',
-          bucket: 'ci',
-          builder: 'Win7 Tests (1)',
-        },
-        116372
+          {
+            project: 'chromium',
+            bucket: 'ci',
+            builder: 'Win7 Tests (1)',
+          },
+          116372,
       ));
 
     await prefetcher.prefetchResources(
-      new URL('https://luci-milo-dev.appspot.com/ui/p/chromium/builders/ci/Win7%20Tests%20(1)/116372')
+        new URL('https://luci-milo-dev.appspot.com/ui/p/chromium/builders/ci/Win7%20Tests%20(1)/116372'),
     );
 
     await aTimeout(100);
@@ -84,12 +84,12 @@ describe('Prefetcher', () => {
     const requestedUrls = fetchStub.mock.calls.map((c) => new Request(...c).url);
     expect(requestedUrls.length).toStrictEqual(4);
     expect(requestedUrls).toEqual(
-      expect.arrayContaining([
-        '/auth/openid/state',
-        `https://${CONFIGS.BUILDBUCKET.HOST}/prpc/buildbucket.v2.Builds/GetBuild`,
-        `https://${CONFIGS.RESULT_DB.HOST}/prpc/luci.resultdb.v1.ResultDB/GetInvocation`,
-        `https://${CONFIGS.RESULT_DB.HOST}/prpc/luci.resultdb.v1.ResultDB/QueryTestVariants`,
-      ])
+        expect.arrayContaining([
+          '/auth/openid/state',
+          `https://${CONFIGS.BUILDBUCKET.HOST}/prpc/buildbucket.v2.Builds/GetBuild`,
+          `https://${CONFIGS.RESULT_DB.HOST}/prpc/luci.resultdb.v1.ResultDB/GetInvocation`,
+          `https://${CONFIGS.RESULT_DB.HOST}/prpc/luci.resultdb.v1.ResultDB/QueryTestVariants`,
+        ]),
     );
 
     // Generate a fetch request.
@@ -107,16 +107,16 @@ describe('Prefetcher', () => {
 
     // Generate a fetch request.
     buildsService
-      .getBuild({
-        builder: {
-          project: 'chromium',
-          bucket: 'ci',
-          builder: 'Win7 Tests (1)',
-        },
-        buildNumber: 116372,
-        fields: BUILD_FIELD_MASK,
-      })
-      .catch((_e) => {});
+        .getBuild({
+          builder: {
+            project: 'chromium',
+            bucket: 'ci',
+            builder: 'Win7 Tests (1)',
+          },
+          buildNumber: 116372,
+          fields: BUILD_FIELD_MASK,
+        })
+        .catch((_e) => {});
     // Check whether the build was prefetched.
     cacheHit = prefetcher.respondWithPrefetched({
       request: new Request(...fetchInterceptor.mock.calls[1]),
@@ -175,12 +175,12 @@ describe('Prefetcher', () => {
     const requestedUrls = fetchStub.mock.calls.map((c) => new Request(...c).url);
     expect(requestedUrls.length).toStrictEqual(4);
     expect(requestedUrls).toEqual(
-      expect.arrayContaining([
-        '/auth/openid/state',
-        `https://${CONFIGS.BUILDBUCKET.HOST}/prpc/buildbucket.v2.Builds/GetBuild`,
-        `https://${CONFIGS.RESULT_DB.HOST}/prpc/luci.resultdb.v1.ResultDB/GetInvocation`,
-        `https://${CONFIGS.RESULT_DB.HOST}/prpc/luci.resultdb.v1.ResultDB/QueryTestVariants`,
-      ])
+        expect.arrayContaining([
+          '/auth/openid/state',
+          `https://${CONFIGS.BUILDBUCKET.HOST}/prpc/buildbucket.v2.Builds/GetBuild`,
+          `https://${CONFIGS.RESULT_DB.HOST}/prpc/luci.resultdb.v1.ResultDB/GetInvocation`,
+          `https://${CONFIGS.RESULT_DB.HOST}/prpc/luci.resultdb.v1.ResultDB/QueryTestVariants`,
+        ]),
     );
 
     // Generate a fetch request.
@@ -198,11 +198,11 @@ describe('Prefetcher', () => {
 
     // Generate a fetch request.
     buildsService
-      .getBuild({
-        id: '123456789',
-        fields: BUILD_FIELD_MASK,
-      })
-      .catch((_e) => {});
+        .getBuild({
+          id: '123456789',
+          fields: BUILD_FIELD_MASK,
+        })
+        .catch((_e) => {});
     // Check whether the build was prefetched.
     cacheHit = prefetcher.respondWithPrefetched({
       request: new Request(...fetchInterceptor.mock.calls[1]),
@@ -244,20 +244,20 @@ describe('Prefetcher', () => {
   it('prefetches artifact page resources', async () => {
     const authResponse = new Response(JSON.stringify({ accessToken: 'access-token', identity: 'user:user-id' }));
     const artifactResponse = new Response(
-      JSON.stringify({
-        name: 'invocations/inv-id/tests/test-id/results/result-id/artifacts/artifact-id',
-        artifactId: 'artifact-id',
-      })
+        JSON.stringify({
+          name: 'invocations/inv-id/tests/test-id/results/result-id/artifacts/artifact-id',
+          artifactId: 'artifact-id',
+        }),
     );
 
     fetchStub.mockResolvedValueOnce(authResponse);
     fetchStub.mockResolvedValueOnce(artifactResponse);
 
     await prefetcher.prefetchResources(
-      new URL(
+        new URL(
         // eslint-disable-next-line max-len
-        'https://luci-milo-dev.appspot.com/ui/artifact/raw/invocations/inv-id/tests/test-id/results/result-id/artifacts/artifact-id'
-      )
+            'https://luci-milo-dev.appspot.com/ui/artifact/raw/invocations/inv-id/tests/test-id/results/result-id/artifacts/artifact-id',
+        ),
     );
 
     await aTimeout(100);
@@ -265,10 +265,10 @@ describe('Prefetcher', () => {
     const requestedUrls = fetchStub.mock.calls.map((c) => new Request(...c).url);
     expect(requestedUrls.length).toStrictEqual(2);
     expect(requestedUrls).toEqual(
-      expect.arrayContaining([
-        '/auth/openid/state',
-        `https://${CONFIGS.RESULT_DB.HOST}/prpc/luci.resultdb.v1.ResultDB/GetArtifact`,
-      ])
+        expect.arrayContaining([
+          '/auth/openid/state',
+          `https://${CONFIGS.RESULT_DB.HOST}/prpc/luci.resultdb.v1.ResultDB/GetArtifact`,
+        ]),
     );
 
     // Generate a fetch request.
@@ -286,10 +286,10 @@ describe('Prefetcher', () => {
 
     // Generate a fetch request.
     resultdb
-      .getArtifact({
-        name: 'invocations/inv-id/tests/test-id/results/result-id/artifacts/artifact-id',
-      })
-      .catch((_e) => {});
+        .getArtifact({
+          name: 'invocations/inv-id/tests/test-id/results/result-id/artifacts/artifact-id',
+        })
+        .catch((_e) => {});
     // Check whether the artifact was prefetched.
     cacheHit = prefetcher.respondWithPrefetched({
       request: new Request(...fetchInterceptor.mock.calls[1]),

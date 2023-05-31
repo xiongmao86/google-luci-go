@@ -41,9 +41,9 @@ describe('SearchPage', () => {
     protect(store);
 
     render(
-      <StoreProvider value={store}>
-        <SearchPage />
-      </StoreProvider>
+        <StoreProvider value={store}>
+          <SearchPage />
+        </StoreProvider>,
     );
 
     fireEvent.change(screen.getByTestId('filter-input'), { target: { value: 'builder' } });
@@ -69,9 +69,9 @@ describe('SearchPage', () => {
     protect(store);
 
     render(
-      <StoreProvider value={store}>
-        <SearchPage />
-      </StoreProvider>
+        <StoreProvider value={store}>
+          <SearchPage />
+        </StoreProvider>,
     );
 
     fireEvent.change(screen.getByTestId('filter-input'), { target: { value: 'builder' } });
@@ -87,15 +87,15 @@ describe('SearchPage', () => {
 
   it('should read params from URL', async () => {
     const url = new URLExt(window.location.href)
-      .setSearchParam('t', SearchTarget.Tests)
-      .setSearchParam('tp', 'project')
-      .setSearchParam('q', 'query');
+        .setSearchParam('t', SearchTarget.Tests)
+        .setSearchParam('tp', 'project')
+        .setSearchParam('q', 'query');
     window.history.replaceState(null, '', url);
 
     render(
-      <StoreProvider value={store}>
-        <SearchPage />
-      </StoreProvider>
+        <StoreProvider value={store}>
+          <SearchPage />
+        </StoreProvider>,
     );
 
     expect(store.searchPage.searchTarget).toStrictEqual(SearchTarget.Tests);
@@ -113,9 +113,9 @@ describe('SearchPage', () => {
 
   it('should sync params with URL', async () => {
     render(
-      <StoreProvider value={store}>
-        <SearchPage />
-      </StoreProvider>
+        <StoreProvider value={store}>
+          <SearchPage />
+        </StoreProvider>,
     );
 
     expect(window.location.search).toStrictEqual('');

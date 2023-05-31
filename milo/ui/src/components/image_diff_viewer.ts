@@ -90,14 +90,14 @@ export class ImageDiffViewerElement extends MiloBaseElement {
     window.addEventListener('click', hidePixelViewers);
     this.addDisposer(() => window.removeEventListener('click', hidePixelViewers));
     this.addDisposer(
-      reaction(
-        () => this.coord,
-        (coord) => {
-          // Emulate @property() update.
-          this.updated(new Map([['coord', coord]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.coord,
+            (coord) => {
+              // Emulate @property() update.
+              this.updated(new Map([['coord', coord]]));
+            },
+            { fireImmediately: true },
+        ),
     );
   }
 
@@ -176,10 +176,10 @@ export class ImageDiffViewerElement extends MiloBaseElement {
           src=${url}
           @mousemove=${this.updateCoord}
           @click=${(e: MouseEvent) => {
-            e.stopPropagation();
-            this.showPixelViewers = !this.showPixelViewers;
-            this.updateCoord(e);
-          }}
+    e.stopPropagation();
+    this.showPixelViewers = !this.showPixelViewers;
+    this.updateCoord(e);
+  }}
         />
       </div>
     `;

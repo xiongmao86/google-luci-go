@@ -50,7 +50,7 @@ import { colorClasses, commonStyles } from '../../styles/stylesheets';
 export class ResultEntryElement extends MobxLitElement {
   @observable.ref
   @consumeStore()
-  store!: StoreInstance;
+    store!: StoreInstance;
 
   @observable.ref id = '';
   @observable.ref testResult!: TestResult;
@@ -98,14 +98,14 @@ export class ResultEntryElement extends MobxLitElement {
 
   @computed private get resultArtifacts() {
     return unwrapOrElse(
-      () => unwrapObservable(this.resultArtifacts$, {}).artifacts || [],
-      // Optional resource, users may not have access to the artifacts.
-      (e) => {
-        if (!(e instanceof GrpcError && e.code === RpcCode.PERMISSION_DENIED)) {
-          console.error(e);
-        }
-        return [];
-      }
+        () => unwrapObservable(this.resultArtifacts$, {}).artifacts || [],
+        // Optional resource, users may not have access to the artifacts.
+        (e) => {
+          if (!(e instanceof GrpcError && e.code === RpcCode.PERMISSION_DENIED)) {
+            console.error(e);
+          }
+          return [];
+        },
     );
   }
 
@@ -121,14 +121,14 @@ export class ResultEntryElement extends MobxLitElement {
 
   @computed private get invArtifacts() {
     return unwrapOrElse(
-      () => unwrapObservable(this.invArtifacts$, {}).artifacts || [],
-      // Optional resource, users may not have access to the artifacts.
-      (e) => {
-        if (!(e instanceof GrpcError && e.code === RpcCode.PERMISSION_DENIED)) {
-          console.error(e);
-        }
-        return [];
-      }
+        () => unwrapObservable(this.invArtifacts$, {}).artifacts || [],
+        // Optional resource, users may not have access to the artifacts.
+        (e) => {
+          if (!(e instanceof GrpcError && e.code === RpcCode.PERMISSION_DENIED)) {
+            console.error(e);
+          }
+          return [];
+        },
     );
   }
 
@@ -195,11 +195,11 @@ export class ResultEntryElement extends MobxLitElement {
       <milo-expandable-entry .contentRuler="none" .expanded=${true}>
         <span slot="header"
           >Failure
-          Reason${this.clusterLink
-            ? html` (<a href=${this.clusterLink} target="_blank" @click=${(e: Event) => e.stopImmediatePropagation()}
+          Reason${this.clusterLink ?
+            html` (<a href=${this.clusterLink} target="_blank" @click=${(e: Event) => e.stopImmediatePropagation()}
                   >similar failures</a
-                >)`
-            : ''}:
+                >)` :
+            ''}:
         </span>
         <pre id="failure-reason" class="info-block" slot="content">${errMsg}</pre>
       </milo-expandable-entry>
@@ -336,12 +336,12 @@ export class ResultEntryElement extends MobxLitElement {
             ${TEST_STATUS_DISPLAY_MAP[this.testResult.status]}
           </span>
           ${this.renderParentLink()}
-          ${this.clusters.length && this.project
-            ? html`<milo-associated-bugs-badge
+          ${this.clusters.length && this.project ?
+            html`<milo-associated-bugs-badge
                 .project=${this.project}
                 .clusters=${this.clusters}
-              ></milo-associated-bugs-badge>`
-            : ''}
+              ></milo-associated-bugs-badge>` :
+            ''}
         </span>
         <div slot="content">${this.renderContent()}</div>
       </milo-expandable-entry>

@@ -58,7 +58,7 @@ export function BotStatusTable({ stats, totalBots }: BotStatusTableProps) {
         '& tr:nth-of-type(odd)': {
           backgroundColor: 'var(--block-background-color)',
         },
-        width: '100%',
+        'width': '100%',
       }}
     >
       <tbody>

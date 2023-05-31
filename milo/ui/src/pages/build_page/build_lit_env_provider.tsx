@@ -94,7 +94,7 @@ function renderError(err: ErrorEvent, ele: BuildLitEnvProviderElement) {
 export class BuildLitEnvProviderElement extends MiloBaseElement {
   @observable.ref
   @consumeStore()
-  store!: StoreInstance;
+    store!: StoreInstance;
 
   @provideInvocationState({ global: true })
   @computed
@@ -128,36 +128,36 @@ export class BuildLitEnvProviderElement extends MiloBaseElement {
     super.connectedCallback();
 
     this.addDisposer(
-      reaction(
-        () => this.invState,
-        (invState) => {
-          // Emulate @property() update.
-          this.updated(new Map([['invState', invState]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.invState,
+            (invState) => {
+              // Emulate @property() update.
+              this.updated(new Map([['invState', invState]]));
+            },
+            { fireImmediately: true },
+        ),
     );
 
     this.addDisposer(
-      reaction(
-        () => this.project,
-        (project) => {
-          // Emulate @property() update.
-          this.updated(new Map([['project', project]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.project,
+            (project) => {
+              // Emulate @property() update.
+              this.updated(new Map([['project', project]]));
+            },
+            { fireImmediately: true },
+        ),
     );
 
     this.addDisposer(
-      reaction(
-        () => this.testTabUrl,
-        (testTabUrl) => {
-          // Emulate @property() update.
-          this.updated(new Map([['testTabUrl', testTabUrl]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.testTabUrl,
+            (testTabUrl) => {
+              // Emulate @property() update.
+              this.updated(new Map([['testTabUrl', testTabUrl]]));
+            },
+            { fireImmediately: true },
+        ),
     );
   }
 

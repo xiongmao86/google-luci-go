@@ -93,7 +93,7 @@ export class BuildPageStepClusterElement extends MiloBaseElement {
     this.expandSteps = expand;
     this.setExpanded(expand);
     this.shadowRoot!.querySelectorAll<BuildPageStepEntryElement>('milo-bp-step-entry').forEach((e) =>
-      e.toggleAllSteps(expand)
+      e.toggleAllSteps(expand),
     );
   }
 
@@ -101,10 +101,10 @@ export class BuildPageStepClusterElement extends MiloBaseElement {
     super.connectedCallback();
 
     this.addDisposer(
-      reaction(
-        () => this.store.userConfig.build.steps.elideSucceededSteps,
-        (elideSucceededSteps) => this.setExpanded(!elideSucceededSteps)
-      )
+        reaction(
+            () => this.store.userConfig.build.steps.elideSucceededSteps,
+            (elideSucceededSteps) => this.setExpanded(!elideSucceededSteps),
+        ),
     );
   }
 
@@ -139,22 +139,22 @@ export class BuildPageStepClusterElement extends MiloBaseElement {
       <div
         class="duration ${compactDurationUnits}"
         @mouseover=${(e: MouseEvent) => {
-          const tooltip = document.createElement('div');
-          render(this.renderDurationTooltip(), tooltip);
+    const tooltip = document.createElement('div');
+    render(this.renderDurationTooltip(), tooltip);
 
-          window.dispatchEvent(
-            new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
-              detail: {
-                tooltip,
-                targetRect: (e.target as HTMLElement).getBoundingClientRect(),
-                gapSize: 5,
-              },
-            })
-          );
-        }}
+    window.dispatchEvent(
+        new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
+          detail: {
+            tooltip,
+            targetRect: (e.target as HTMLElement).getBoundingClientRect(),
+            gapSize: 5,
+          },
+        }),
+    );
+  }}
         @mouseout=${() => {
-          window.dispatchEvent(new CustomEvent<HideTooltipEventDetail>('hide-tooltip', { detail: { delay: 50 } }));
-        }}
+    window.dispatchEvent(new CustomEvent<HideTooltipEventDetail>('hide-tooltip', { detail: { delay: 50 } }));
+  }}
       >
         ${compactDuration}
       </div>
@@ -192,8 +192,8 @@ export class BuildPageStepClusterElement extends MiloBaseElement {
     return html`
       <div style=${styleMap({ display: this.shouldElide ? 'none' : 'block' })}>
         ${this.steps.map(
-          (step) => html`<milo-bp-step-entry .step=${step} .expanded=${this.expandSteps}></milo-bp-step-entry>`
-        )}
+      (step) => html`<milo-bp-step-entry .step=${step} .expanded=${this.expandSteps}></milo-bp-step-entry>`,
+  )}
       </div>
     `;
   }

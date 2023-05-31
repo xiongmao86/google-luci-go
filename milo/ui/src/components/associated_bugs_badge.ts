@@ -55,11 +55,11 @@ export class AssociatedBugsBadgeElement extends MiloBaseElement {
   connectedCallback() {
     super.connectedCallback();
     this.addDisposer(
-      reaction(
-        () => this.uniqueBugs.length > 0,
-        (shouldDisplay) => this.style.setProperty('display', shouldDisplay ? 'inline-block' : 'none'),
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.uniqueBugs.length > 0,
+            (shouldDisplay) => this.style.setProperty('display', shouldDisplay ? 'inline-block' : 'none'),
+            { fireImmediately: true },
+        ),
     );
   }
 
@@ -74,22 +74,22 @@ export class AssociatedBugsBadgeElement extends MiloBaseElement {
       <div
         class="badge"
         @mouseover=${() => {
-          const tooltip = document.createElement('div');
-          render(this.renderTooltip(), tooltip);
+    const tooltip = document.createElement('div');
+    render(this.renderTooltip(), tooltip);
 
-          window.dispatchEvent(
-            new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
-              detail: {
-                tooltip,
-                targetRect: this.getBoundingClientRect(),
-                gapSize: 2,
-              },
-            })
-          );
-        }}
+    window.dispatchEvent(
+        new CustomEvent<ShowTooltipEventDetail>('show-tooltip', {
+          detail: {
+            tooltip,
+            targetRect: this.getBoundingClientRect(),
+            gapSize: 2,
+          },
+        }),
+    );
+  }}
         @mouseout=${() => {
-          window.dispatchEvent(new CustomEvent<HideTooltipEventDetail>('hide-tooltip', { detail: { delay: 50 } }));
-        }}
+    window.dispatchEvent(new CustomEvent<HideTooltipEventDetail>('hide-tooltip', { detail: { delay: 50 } }));
+  }}
       >
         ${this.uniqueBugs.map((b) => b.linkText).join(', ')}
       </div>

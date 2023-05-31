@@ -20,14 +20,14 @@ import { ExpandableEntry, ExpandableEntryBody, ExpandableEntryHeader } from './e
 describe('ExpandableEntry', () => {
   it('collapsed', () => {
     render(
-      <ExpandableEntry expanded={false}>
-        <ExpandableEntryHeader onToggle={() => {}}>
-          <span>Header</span>
-        </ExpandableEntryHeader>
-        <ExpandableEntryBody>
-          <span>Content</span>
-        </ExpandableEntryBody>
-      </ExpandableEntry>
+        <ExpandableEntry expanded={false}>
+          <ExpandableEntryHeader onToggle={() => {}}>
+            <span>Header</span>
+          </ExpandableEntryHeader>
+          <ExpandableEntryBody>
+            <span>Content</span>
+          </ExpandableEntryBody>
+        </ExpandableEntry>,
     );
 
     expect(screen.findByTestId('ChevronRightIcon')).not.toBeNull();
@@ -37,14 +37,14 @@ describe('ExpandableEntry', () => {
 
   it('expanded', () => {
     render(
-      <ExpandableEntry expanded={true}>
-        <ExpandableEntryHeader onToggle={() => {}}>
-          <span>Header</span>
-        </ExpandableEntryHeader>
-        <ExpandableEntryBody>
-          <span>Content</span>
-        </ExpandableEntryBody>
-      </ExpandableEntry>
+        <ExpandableEntry expanded={true}>
+          <ExpandableEntryHeader onToggle={() => {}}>
+            <span>Header</span>
+          </ExpandableEntryHeader>
+          <ExpandableEntryBody>
+            <span>Content</span>
+          </ExpandableEntryBody>
+        </ExpandableEntry>,
     );
 
     expect(screen.getByTestId('ExpandMoreIcon')).not.toBeNull();
@@ -55,14 +55,14 @@ describe('ExpandableEntry', () => {
   it('onToggle should be fired when the header is clicked', () => {
     const onToggleStub = jest.fn();
     const { rerender } = render(
-      <ExpandableEntry expanded={false}>
-        <ExpandableEntryHeader onToggle={onToggleStub}>
-          <span>Header</span>
-        </ExpandableEntryHeader>
-        <ExpandableEntryBody>
-          <span>Content</span>
-        </ExpandableEntryBody>
-      </ExpandableEntry>
+        <ExpandableEntry expanded={false}>
+          <ExpandableEntryHeader onToggle={onToggleStub}>
+            <span>Header</span>
+          </ExpandableEntryHeader>
+          <ExpandableEntryBody>
+            <span>Content</span>
+          </ExpandableEntryBody>
+        </ExpandableEntry>,
     );
 
     let headerIconEle = screen.getByTestId('ChevronRightIcon');
@@ -85,14 +85,14 @@ describe('ExpandableEntry', () => {
     expect(onToggleStub.mock.lastCall).toEqual([true]);
 
     rerender(
-      <ExpandableEntry expanded={true}>
-        <ExpandableEntryHeader onToggle={onToggleStub}>
-          <span>Header</span>
-        </ExpandableEntryHeader>
-        <ExpandableEntryBody>
-          <span>Content</span>
-        </ExpandableEntryBody>
-      </ExpandableEntry>
+        <ExpandableEntry expanded={true}>
+          <ExpandableEntryHeader onToggle={onToggleStub}>
+            <span>Header</span>
+          </ExpandableEntryHeader>
+          <ExpandableEntryBody>
+            <span>Content</span>
+          </ExpandableEntryBody>
+        </ExpandableEntry>,
     );
 
     headerIconEle = screen.getByTestId('ExpandMoreIcon');

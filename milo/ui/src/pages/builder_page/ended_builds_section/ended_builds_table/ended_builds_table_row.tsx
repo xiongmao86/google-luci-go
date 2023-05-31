@@ -27,9 +27,9 @@ import { Build, getAssociatedGitilesCommit } from '../../../../services/buildbuc
 import { ExpandableEntriesStateInstance } from '../../../../store/expandable_entries_state';
 
 const MarkdownContainer = styled(Box)({
-  padding: '0 10px',
-  clear: 'both',
-  overflowWrap: 'break-word',
+  'padding': '0 10px',
+  'clear': 'both',
+  'overflowWrap': 'break-word',
   '& pre': {
     whiteSpace: 'pre-wrap',
     overflowWrap: 'break-word',

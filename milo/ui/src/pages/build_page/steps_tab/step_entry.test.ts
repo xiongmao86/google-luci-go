@@ -27,7 +27,7 @@ import { StepExt } from '../../../store/build_state';
 @provider
 class NotifierProviderElement extends LitElement {
   @provideNotifier()
-  notifier = new IntersectionNotifier({ root: this });
+    notifier = new IntersectionNotifier({ root: this });
 
   protected render() {
     return html`<slot></slot>`;

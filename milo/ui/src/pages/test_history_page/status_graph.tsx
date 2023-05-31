@@ -59,7 +59,7 @@ export class TestHistoryStatusGraphElement extends MiloBaseElement {
     return html`
       <svg id="graph" height=${CELL_SIZE * variants.length}>
         ${variants.map(
-          ([vHash], i) => svg`
+      ([vHash], i) => svg`
             <g transform="translate(1, ${i * CELL_SIZE})">
               <rect
                 x="-1"
@@ -69,8 +69,8 @@ export class TestHistoryStatusGraphElement extends MiloBaseElement {
               />
               ${this.renderRow(vHash)}
             </g>
-          `
-        )}
+          `,
+  )}
       </svg>
     `;
   }
@@ -149,12 +149,12 @@ Click to view test details.</title>`;
 
     return svg`
       ${STATUS_ORDER.map((status) => {
-        if (!counts[status]) {
-          return;
-        }
-        // Ensures each non-empty section is at least 1px tall.
-        const height = ((INNER_CELL_SIZE - nonEmptyStatusCount) * counts[status]) / totalCount + 1;
-        const ele = svg`
+    if (!counts[status]) {
+      return;
+    }
+    // Ensures each non-empty section is at least 1px tall.
+    const height = ((INNER_CELL_SIZE - nonEmptyStatusCount) * counts[status]) / totalCount + 1;
+    const ele = svg`
           <rect
             class="${VARIANT_STATUS_CLASS_MAP[VERDICT_VARIANT_STATUS_MAP[status]]}"
             y=${previousHeight}
@@ -162,9 +162,9 @@ Click to view test details.</title>`;
             height=${height}
           />
         `;
-        previousHeight += height;
-        return ele;
-      })}
+    previousHeight += height;
+    return ele;
+  })}
       <text
         class="count-label"
         x=${CELL_SIZE / 2 + CELL_PADDING}

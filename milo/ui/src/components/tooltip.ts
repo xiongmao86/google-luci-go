@@ -207,7 +207,7 @@ declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace JSX {
     interface IntrinsicElements {
-      'milo-tooltip': {};
+      'milo-tooltip': Record<string, never>;
     }
   }
 }

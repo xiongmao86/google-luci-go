@@ -101,7 +101,7 @@ export class TestVariantEntryElement extends MobxLitElement implements RenderPla
     // We don't care about expected result nor unexpectedly passed/skipped
     // results. Filter them out.
     const results = this.variant.results?.filter(
-      (r) => !r.result.expected && ![TestStatus.Pass, TestStatus.Skip].includes(r.result.status)
+        (r) => !r.result.expected && ![TestStatus.Pass, TestStatus.Skip].includes(r.result.status),
     );
 
     if (!results?.length) {
@@ -109,26 +109,26 @@ export class TestVariantEntryElement extends MobxLitElement implements RenderPla
     }
 
     return fromPromise(
-      this.store.services.clusters
-        .cluster(
-          {
-            project: this.project,
-            testResults: results.map((r) => ({
-              testId: this.variant.testId,
-              failureReason: r.result.failureReason,
-            })),
-          },
-          { maxPendingMs: 1000 }
-        )
-        .catch((err) => {
-          attachTags(err, OPTIONAL_RESOURCE);
-          throw err;
-        })
-        .then((res) => {
-          return res.clusteredTestResults.map(
-            (ctr, i) => [results[i].result.resultId, ctr.clusters] as readonly [string, readonly Cluster[]]
-          );
-        })
+        this.store.services.clusters
+            .cluster(
+                {
+                  project: this.project,
+                  testResults: results.map((r) => ({
+                    testId: this.variant.testId,
+                    failureReason: r.result.failureReason,
+                  })),
+                },
+                { maxPendingMs: 1000 },
+            )
+            .catch((err) => {
+              attachTags(err, OPTIONAL_RESOURCE);
+              throw err;
+            })
+            .then((res) => {
+              return res.clusteredTestResults.map(
+                  (ctr, i) => [results[i].result.resultId, ctr.clusters] as readonly [string, readonly Cluster[]],
+              );
+            }),
     );
   }
 
@@ -173,9 +173,9 @@ export class TestVariantEntryElement extends MobxLitElement implements RenderPla
     }
 
     return urlSetSearchQueryParam(
-      this.testTabUrl,
-      'q',
-      `ExactID:${this.variant.testId} VHash:${this.variant.variantHash}`
+        this.testTabUrl,
+        'q',
+        `ExactID:${this.variant.testId} VHash:${this.variant.variantHash}`,
     );
   }
 
@@ -192,7 +192,7 @@ export class TestVariantEntryElement extends MobxLitElement implements RenderPla
 
   @computed
   private get variantDef() {
-    const def = this.variant!.variant?.def || {};
+    const def = this.variant.variant?.def || {};
     const res: Array<[string, string]> = [];
     const seen = new Set();
     for (const key of ORDERED_VARIANT_DEF_KEYS) {
@@ -247,33 +247,33 @@ export class TestVariantEntryElement extends MobxLitElement implements RenderPla
         ${this.variantDef.length !== 0 ? '|' : ''}
         <span class="greyed-out">
           ${this.variantDef.map(
-            ([k, v]) => html`
+      ([k, v]) => html`
               <span class="kv">
                 <span class="kv-key">${k}</span>
                 <span class="kv-value">${v}</span>
               </span>
-            `
-          )}
+            `,
+  )}
         </span>
       </div>
-      ${this.variant.results?.length === RESULT_LIMIT
-        ? html`<div id="result-limit-warning">Only the first ${RESULT_LIMIT} results are displayed.</div>`
-        : ''}
+      ${this.variant.results?.length === RESULT_LIMIT ?
+        html`<div id="result-limit-warning">Only the first ${RESULT_LIMIT} results are displayed.</div>` :
+        ''}
       ${repeat(
-        this.variant.exonerations || [],
-        (e) => e.exonerationId,
-        (e) => html`
+      this.variant.exonerations || [],
+      (e) => e.exonerationId,
+      (e) => html`
           <div class="explanation-html">
             ${unsafeHTML(
-              e.explanationHtml || 'This test variant had unexpected results, but was exonerated (reason not provided).'
-            )}
+      e.explanationHtml || 'This test variant had unexpected results, but was exonerated (reason not provided).',
+  )}
           </div>
-        `
-      )}
+        `,
+  )}
       ${repeat(
-        this.variant.results || [],
-        (r) => r.result.resultId,
-        (r, i) => html`
+      this.variant.results || [],
+      (r) => r.result.resultId,
+      (r, i) => html`
           <milo-result-entry
             .id=${i + 1}
             .testResult=${r.result}
@@ -281,8 +281,8 @@ export class TestVariantEntryElement extends MobxLitElement implements RenderPla
             .project=${this.project}
             .expanded=${i === this.expandedResultIndex}
           ></milo-result-entry>
-        `
-      )}
+        `,
+  )}
     `;
   }
 
@@ -304,28 +304,28 @@ export class TestVariantEntryElement extends MobxLitElement implements RenderPla
           ${this.columnValues.map((v) => html`<div title=${v}>${v}</div>`)}
           <div id="test-name">
             <span title=${this.longName}>${this.shortName}</span>
-            ${this.uniqueClusters.length && !this.expanded
-              ? html`<milo-associated-bugs-badge
+            ${this.uniqueClusters.length && !this.expanded ?
+              html`<milo-associated-bugs-badge
                   .project=${this.project}
                   .clusters=${this.uniqueClusters}
                   @click=${(e: Event) => e.stopPropagation()}
-                ></milo-associated-bugs-badge>`
-              : ''}
+                ></milo-associated-bugs-badge>` :
+              ''}
             <milo-copy-to-clipboard
               .textToCopy=${this.longName}
               @click=${(e: Event) => e.stopPropagation()}
               title="copy test name to clipboard"
             ></milo-copy-to-clipboard>
-            ${this.selfLink
-              ? html` <milo-copy-to-clipboard
+            ${this.selfLink ?
+              html` <milo-copy-to-clipboard
                   id="link-copy-button"
                   .textToCopy=${this.selfLink}
                   @click=${(e: Event) => e.stopPropagation()}
                   title="copy link to the test"
                 >
                   <mwc-icon slot="copy-icon">link</mwc-icon>
-                </milo-copy-to-clipboard>`
-              : ''}
+                </milo-copy-to-clipboard>` :
+              ''}
           </div>
         </div>
         <div id="body" slot="content">${this.renderBody()}</div>
@@ -452,12 +452,12 @@ export function TestVariantEntry({ variant, columnGetters, historyUrl }: TestVar
       return;
     }
     render(
-      html`<milo-test-variant-entry
+        html`<milo-test-variant-entry
         .variant=${variant}
         .columnGetters=${columnGetters}
         .historyUrl=${historyUrl}
       ></milo-test-variant-entry>`,
-      container.current
+        container.current,
     );
   }, [variant, columnGetters, historyUrl]);
 
