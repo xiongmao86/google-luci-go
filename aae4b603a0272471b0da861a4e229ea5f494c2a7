@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4008ba7_b1fcde2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T22:33:59Z",
+      "side": 1,
+      "message": "I don\u0027t think I fully understand this question here. Can you expand a bit more on why tryResumeSubmissions() may not be necessary if enqueue-ing long-ops are transactional. Apart from enqueueing long op for resetting trigger, tryResumeSubmissions would also need to add a callback.",
+      "parentUuid": "8602183c_c09e97a4",
+      "revId": "aae4b603a0272471b0da861a4e229ea5f494c2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47f724d0_d5fd9744",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-05-31T21:42:36Z",
       "side": 1,
       "message": "Can this check if the OngoingLongOps has areset triggers op, and skip impl.endRun(), if so? onCompletedResetTriggers() calls impl.endRun() on exit.",
+      "range": {
+        "startLine": 303,
+        "startChar": 3,
+        "endLine": 310,
+        "endChar": 14
+      },
+      "revId": "aae4b603a0272471b0da861a4e229ea5f494c2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67fc529e_5c2d321b",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-05-31T22:33:59Z",
+      "side": 1,
+      "message": "I think it is unexpected that there is a reset trigger long op because all CLs appears to be submitted. Note that we don\u0027t reset trigger on submitted CL. I can add a check on whether there is a reset trigger long op and log an error for that (maybe also skipping impl.endRun). WDYT?",
+      "parentUuid": "47f724d0_d5fd9744",
       "range": {
         "startLine": 303,
         "startChar": 3,
