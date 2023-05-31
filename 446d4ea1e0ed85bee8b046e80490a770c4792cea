@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0085bdf_f761b911",
+        "filename": "milo/internal/projectconfig/config.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-31T06:46:24Z",
+      "side": 1,
+      "message": "why does this need to be a byte array?\ncan we use the proto message directly?",
+      "range": {
+        "startLine": 69,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 22
+      },
+      "revId": "446d4ea1e0ed85bee8b046e80490a770c4792cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fb63465_46200a33",
+        "filename": "milo/proto/projectconfig/project.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-05-31T06:46:24Z",
+      "side": 1,
+      "message": "any example of this?\nhow will this field be used?",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 20
+      },
+      "revId": "446d4ea1e0ed85bee8b046e80490a770c4792cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
