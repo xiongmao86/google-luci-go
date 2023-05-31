@@ -36,6 +36,7 @@ import (
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/gerrit/trigger"
+	"go.chromium.org/luci/cv/internal/metrics"
 	"go.chromium.org/luci/cv/internal/run"
 	"go.chromium.org/luci/cv/internal/run/eventpb"
 )
@@ -276,6 +277,7 @@ func (op *ResetTriggersOp) makeDispatcherChannel(ctx context.Context) dispatcher
 		}
 		result := &op.results[ci.index]
 		result.err = trigger.Reset(ctx, ci.input)
+		metrics.Internal.RunResetTriggerAttempted.Add(ctx, 1, op.Run.ID.LUCIProject(), op.Run.ConfigGroupID.Name(), string(op.Run.Mode), result.err == nil)
 		if result.err == nil {
 			result.resetAt = clock.Now(ctx)
 		}
