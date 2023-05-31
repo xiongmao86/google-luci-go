@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f4c0146_c29914bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-05-31T06:00:37Z",
+      "side": 1,
+      "message": "Deleting the old GoFindit services as they are no longer used.\n\nLUCI Bisection and Sheriff-o-Matic have been updated to use the new `luci.bisection.v1.Analyses` service, and the rerun recipe has been updated to use the new `luci.bisection.v1.BotUpdates` service.\n\nLog search for the use of `/prpc/gofindit.` has the last request on the afternoon of May 25: https://screenshot.googleplex.com/3RSfcJGvWCnNP6e",
+      "revId": "7db8d7a2115c271b93ba57939f5db97d74921b07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
