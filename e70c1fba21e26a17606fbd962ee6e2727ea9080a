@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa03fdb_64d2e0d1",
+        "filename": "analysis/internal/bugs/buganizer/request_generation.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-05-31T05:33:40Z",
+      "side": 1,
+      "message": "this is not necessarily true, Buganizer doesn\u0027t need to have mappings for all the priorities as long as they are in order. For example, you can have P0, P2, P3 without P1 and that is valid.",
+      "revId": "e70c1fba21e26a17606fbd962ee6e2727ea9080a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
