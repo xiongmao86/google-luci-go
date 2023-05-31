@@ -259,187 +259,191 @@ export function clusterBuildSteps(steps: readonly StepExt[]): readonly (readonly
 }
 
 export const BuildState = types
-  .model('BuildState', {
-    id: types.optional(types.identifierNumber, () => Math.random()),
-    data: types.frozen<Build>(),
-    currentTime: types.safeReference(Timestamp),
-    userConfig: types.safeReference(UserConfig),
-  })
-  .volatile(() => ({
-    steps: [] as readonly StepExt[],
-    rootSteps: [] as readonly StepExt[],
-  }))
-  .views((self) => ({
-    get createTime() {
-      return DateTime.fromISO(self.data.createTime);
-    },
-    get startTime() {
-      return self.data.startTime ? DateTime.fromISO(self.data.startTime) : null;
-    },
-    get endTime() {
-      return self.data.endTime ? DateTime.fromISO(self.data.endTime) : null;
-    },
-    get cancelTime() {
-      return self.data.cancelTime ? DateTime.fromISO(self.data.cancelTime) : null;
-    },
-    get schedulingTimeout() {
-      return self.data.schedulingTimeout ? Duration.fromMillis(parseProtoDuration(self.data.schedulingTimeout)) : null;
-    },
-    get executionTimeout() {
-      return self.data.executionTimeout ? Duration.fromMillis(parseProtoDuration(self.data.executionTimeout)) : null;
-    },
-    get gracePeriod() {
-      return self.data.gracePeriod ? Duration.fromMillis(parseProtoDuration(self.data.gracePeriod)) : null;
-    },
-    get buildOrStepInfraFailed() {
-      return (
-        self.data.status === BuildStatus.InfraFailure || self.steps.some((s) => s.status === BuildStatus.InfraFailure)
-      );
-    },
-    get buildNumOrId() {
-      return self.data.number?.toString() || 'b' + self.data.id;
-    },
-    get isCanary() {
-      return Boolean(self.data.input?.experiments?.includes('luci.buildbucket.canary_software'));
-    },
-    get buildSets(): readonly string[] {
-      return self.data.tags?.filter((tag) => tag.key === 'buildset').map((tag) => tag.value || '') || [];
-    },
-    get associatedGitilesCommit() {
-      return getAssociatedGitilesCommit(self.data);
-    },
-    get blamelistPins(): readonly GitilesCommit[] {
-      const blamelistPins = self.data.output?.properties?.[BLAMELIST_PIN_KEY] || [];
-      if (blamelistPins.length === 0 && this.associatedGitilesCommit) {
-        blamelistPins.push(this.associatedGitilesCommit);
-      }
-      return blamelistPins;
-    },
-    get recipeLink() {
-      let csHost = 'source.chromium.org';
-      if (self.data.exe?.cipdPackage?.includes('internal')) {
-        csHost = 'source.corp.google.com';
-      }
-      // TODO(crbug.com/1149540): remove this conditional once the long-term
-      // solution for recipe links has been implemented.
-      if (self.data.builder.project === 'flutter') {
-        csHost = 'cs.opensource.google';
-      }
-      const recipeName = self.data.input?.properties?.['recipe'];
-      if (!recipeName) {
-        return null;
-      }
-
-      return {
-        label: recipeName as string,
-        url: `https://${csHost}/search/?${new URLSearchParams([['q', `file:recipes/${recipeName}.py`]]).toString()}`,
-        ariaLabel: `recipe ${recipeName}`,
-      };
-    },
-    get _currentTime() {
-      return self.currentTime?.dateTime || DateTime.now();
-    },
-    get pendingDuration() {
-      return (this.startTime || this.endTime || this._currentTime).diff(this.createTime);
-    },
-    get isPending() {
-      return !this.startTime && !this.endTime;
-    },
-    /**
-     * A build exceeded it's scheduling timeout when
-     * * the build is canceled, AND
-     * * the build did not enter the execution phase, AND
-     * * the scheduling timeout is specified, AND
-     * * the pending duration is no less than the scheduling timeout.
-     */
-    get exceededSchedulingTimeout() {
-      return (
-        !this.startTime &&
-        !this.isPending &&
-        this.schedulingTimeout !== null &&
-        this.pendingDuration >= this.schedulingTimeout
-      );
-    },
-    get executionDuration() {
-      return this.startTime ? (this.endTime || this._currentTime).diff(this.startTime) : null;
-    },
-    get isExecuting() {
-      return this.startTime !== null && !this.endTime;
-    },
-    /**
-     * A build exceeded it's execution timeout when
-     * * the build is canceled, AND
-     * * the build had entered the execution phase, AND
-     * * the execution timeout is specified, AND
-     * * the execution duration is no less than the execution timeout.
-     */
-    get exceededExecutionTimeout(): boolean {
-      return (
-        self.data.status === BuildStatus.Canceled &&
-        this.executionDuration !== null &&
-        this.executionTimeout !== null &&
-        this.executionDuration >= this.executionTimeout
-      );
-    },
-    get timeSinceCreated(): Duration {
-      return this._currentTime.diff(this.createTime);
-    },
-    get timeSinceStarted(): Duration | null {
-      return this.startTime ? this._currentTime.diff(this.startTime) : null;
-    },
-    get timeSinceEnded(): Duration | null {
-      return this.endTime ? this._currentTime.diff(this.endTime) : null;
-    },
-  }))
-  .views((self) => {
-    const clusteredRootSteps = keepAliveComputed(self, () => clusterBuildSteps(self.rootSteps));
-    return {
-      get clusteredRootSteps() {
-        return clusteredRootSteps.get();
+    .model('BuildState', {
+      id: types.optional(types.identifierNumber, () => Math.random()),
+      data: types.frozen<Build>(),
+      currentTime: types.safeReference(Timestamp),
+      userConfig: types.safeReference(UserConfig),
+    })
+    .volatile(() => ({
+      steps: [] as readonly StepExt[],
+      rootSteps: [] as readonly StepExt[],
+    }))
+    .views((self) => ({
+      get createTime() {
+        return DateTime.fromISO(self.data.createTime);
       },
-    };
-  })
-  .actions((self) => ({
-    afterCreate() {
-      const steps: StepExt[] = [];
-      const rootSteps: StepExt[] = [];
-
-      // Map step name -> StepExt.
-      const stepMap = new Map<string, StepExt>();
-
-      // Build the step-tree.
-      for (const step of self.data.steps || []) {
-        const splitName = step.name.split('|');
-        const selfName = splitName.pop()!;
-        const depth = splitName.length;
-        const parentName = splitName.join('|');
-        const parent = stepMap.get(parentName);
-
-        const index = (parent?.children || rootSteps).length;
-        const listNumber = `${parent?.listNumber || ''}${index + 1}.`;
-        const stepState = new StepExt({
-          step,
-          listNumber,
-          depth,
-          index,
-          selfName,
-          currentTime: self.currentTime,
-          userConfig: self.userConfig,
-        });
-
-        steps.push(stepState);
-        stepMap.set(step.name, stepState);
-        if (!parent) {
-          rootSteps.push(stepState);
-        } else {
-          parent.children!.push(stepState);
+      get startTime() {
+        return self.data.startTime ? DateTime.fromISO(self.data.startTime) : null;
+      },
+      get endTime() {
+        return self.data.endTime ? DateTime.fromISO(self.data.endTime) : null;
+      },
+      get cancelTime() {
+        return self.data.cancelTime ? DateTime.fromISO(self.data.cancelTime) : null;
+      },
+      get schedulingTimeout() {
+        return self.data.schedulingTimeout ?
+          Duration.fromMillis(parseProtoDuration(self.data.schedulingTimeout)) :
+          null;
+      },
+      get executionTimeout() {
+        return self.data.executionTimeout ? Duration.fromMillis(parseProtoDuration(self.data.executionTimeout)) : null;
+      },
+      get gracePeriod() {
+        return self.data.gracePeriod ? Duration.fromMillis(parseProtoDuration(self.data.gracePeriod)) : null;
+      },
+      get buildOrStepInfraFailed() {
+        return (
+          self.data.status === BuildStatus.InfraFailure || self.steps.some((s) => s.status === BuildStatus.InfraFailure)
+        );
+      },
+      get buildNumOrId() {
+        return self.data.number?.toString() || 'b' + self.data.id;
+      },
+      get isCanary() {
+        return Boolean(self.data.input?.experiments?.includes('luci.buildbucket.canary_software'));
+      },
+      get buildSets(): readonly string[] {
+        return self.data.tags?.filter((tag) => tag.key === 'buildset').map((tag) => tag.value || '') || [];
+      },
+      get associatedGitilesCommit() {
+        return getAssociatedGitilesCommit(self.data);
+      },
+      get blamelistPins(): readonly GitilesCommit[] {
+        const blamelistPins = self.data.output?.properties?.[BLAMELIST_PIN_KEY] || [];
+        if (blamelistPins.length === 0 && this.associatedGitilesCommit) {
+          blamelistPins.push(this.associatedGitilesCommit);
         }
-      }
+        return blamelistPins;
+      },
+      get recipeLink() {
+        let csHost = 'source.chromium.org';
+        if (self.data.exe?.cipdPackage?.includes('internal')) {
+          csHost = 'source.corp.google.com';
+        }
+        // TODO(crbug.com/1149540): remove this conditional once the long-term
+        // solution for recipe links has been implemented.
+        if (self.data.builder.project === 'flutter') {
+          csHost = 'cs.opensource.google';
+        }
+        const recipeName = self.data.input?.properties?.['recipe'];
+        if (!recipeName) {
+          return null;
+        }
 
-      self.steps = steps;
-      self.rootSteps = rootSteps;
-    },
-  }));
+        return {
+          label: recipeName as string,
+          url: `https://${csHost}/search/?${new URLSearchParams([['q', `file:recipes/${recipeName}.py`]]).toString()}`,
+          ariaLabel: `recipe ${recipeName}`,
+        };
+      },
+      get _currentTime() {
+        return self.currentTime?.dateTime || DateTime.now();
+      },
+      get pendingDuration() {
+        return (this.startTime || this.endTime || this._currentTime).diff(this.createTime);
+      },
+      get isPending() {
+        return !this.startTime && !this.endTime;
+      },
+      /**
+       * A build exceeded it's scheduling timeout when
+       * - the build is canceled, AND
+       * - the build did not enter the execution phase, AND
+       * - the scheduling timeout is specified, AND
+       * - the pending duration is no less than the scheduling timeout.
+     */
+      get exceededSchedulingTimeout() {
+        return (
+          !this.startTime &&
+            !this.isPending &&
+            this.schedulingTimeout !== null &&
+            this.pendingDuration >= this.schedulingTimeout
+        );
+      },
+      get executionDuration() {
+        return this.startTime ? (this.endTime || this._currentTime).diff(this.startTime) : null;
+      },
+      get isExecuting() {
+        return this.startTime !== null && !this.endTime;
+      },
+      /**
+       * A build exceeded it's execution timeout when
+       * - the build is canceled, AND
+       * - the build had entered the execution phase, AND
+       * - the execution timeout is specified, AND
+       * - the execution duration is no less than the execution timeout.
+       */
+      get exceededExecutionTimeout(): boolean {
+        return (
+          self.data.status === BuildStatus.Canceled &&
+            this.executionDuration !== null &&
+            this.executionTimeout !== null &&
+            this.executionDuration >= this.executionTimeout
+        );
+      },
+      get timeSinceCreated(): Duration {
+        return this._currentTime.diff(this.createTime);
+      },
+      get timeSinceStarted(): Duration | null {
+        return this.startTime ? this._currentTime.diff(this.startTime) : null;
+      },
+      get timeSinceEnded(): Duration | null {
+        return this.endTime ? this._currentTime.diff(this.endTime) : null;
+      },
+    }))
+    .views((self) => {
+      const clusteredRootSteps = keepAliveComputed(self, () => clusterBuildSteps(self.rootSteps));
+      return {
+        get clusteredRootSteps() {
+          return clusteredRootSteps.get();
+        },
+      };
+    })
+    .actions((self) => ({
+      afterCreate() {
+        const steps: StepExt[] = [];
+        const rootSteps: StepExt[] = [];
+
+        // Map step name -> StepExt.
+        const stepMap = new Map<string, StepExt>();
+
+        // Build the step-tree.
+        for (const step of self.data.steps || []) {
+          const splitName = step.name.split('|');
+          // There must be at least one element in a split string array.
+          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
+          const selfName = splitName.pop()!;
+          const depth = splitName.length;
+          const parentName = splitName.join('|');
+          const parent = stepMap.get(parentName);
+
+          const index = (parent?.children || rootSteps).length;
+          const listNumber = `${parent?.listNumber || ''}${index + 1}.`;
+          const stepState = new StepExt({
+            step,
+            listNumber,
+            depth,
+            index,
+            selfName,
+            currentTime: self.currentTime,
+            userConfig: self.userConfig,
+          });
+
+          steps.push(stepState);
+          stepMap.set(step.name, stepState);
+          if (!parent) {
+            rootSteps.push(stepState);
+          } else {
+            parent.children.push(stepState);
+          }
+        }
+
+        self.steps = steps;
+        self.rootSteps = rootSteps;
+      },
+    }));
 
 export type BuildStateInstance = Instance<typeof BuildState>;
 export type BuildStateSnapshotIn = SnapshotIn<typeof BuildState>;

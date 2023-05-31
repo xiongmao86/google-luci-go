@@ -50,11 +50,11 @@ export class TestResultsTabCountIndicatorElement extends MiloBaseElement {
 
     // When a new test loader is received, load the first page.
     this.addDisposer(
-      reaction(
-        () => this.invState.testLoader,
-        (testLoader) => reportErrorAsync(this, async () => testLoader?.loadFirstPageOfTestVariants())(),
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.invState.testLoader,
+            (testLoader) => reportErrorAsync(this, async () => testLoader?.loadFirstPageOfTestVariants())(),
+            { fireImmediately: true },
+        ),
     );
   }
 
@@ -78,14 +78,14 @@ export class TestResultsTabCountIndicatorElement extends MiloBaseElement {
       return html`<div
         id="unexpectedly-skipped"
         title=${formatNum(
-          testLoader.unfilteredUnexpectedlySkippedVariantsCount,
-          !testLoader.loadedAllUnexpectedVariants
-        ) + ' unexpectedly skipped tests'}
+      testLoader.unfilteredUnexpectedlySkippedVariantsCount,
+      !testLoader.loadedAllUnexpectedVariants,
+  ) + ' unexpectedly skipped tests'}
       >
         ${formatNum(
-          testLoader.unfilteredUnexpectedlySkippedVariantsCount,
-          testLoader.stage < LoadingStage.LoadingUnexpectedlySkipped
-        )}
+      testLoader.unfilteredUnexpectedlySkippedVariantsCount,
+      testLoader.stage < LoadingStage.LoadingUnexpectedlySkipped,
+  )}
       </div>`;
     }
 

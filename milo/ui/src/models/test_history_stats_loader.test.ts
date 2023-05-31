@@ -48,14 +48,14 @@ describe('TestHistoryStatsLoader', () => {
     stub.mockResolvedValueOnce({ groups: [group3, group4], nextPageToken: 'page3' });
     stub.mockResolvedValueOnce({ groups: [group5] });
     const statsLoader = new TestHistoryStatsLoader(
-      'project',
-      'realm',
-      'test-id',
-      DateTime.fromISO('2021-11-05T11:00:00Z'),
-      { contains: { def: {} } },
+        'project',
+        'realm',
+        'test-id',
+        DateTime.fromISO('2021-11-05T11:00:00Z'),
+        { contains: { def: {} } },
       {
         queryStats: stub,
-      } as Partial<TestHistoryService> as TestHistoryService
+      } as Partial<TestHistoryService> as TestHistoryService,
     );
 
     // Before loading.

@@ -50,12 +50,12 @@ export class DragTrackerElement extends LitElement {
       document.addEventListener('mousemove', onMouseMove);
 
       document.addEventListener(
-        'mouseup',
-        (endEvent: MouseEvent) => {
-          dispatchEvent(endEvent, 'dragend');
-          document.removeEventListener('mousemove', onMouseMove);
-        },
-        { once: true }
+          'mouseup',
+          (endEvent: MouseEvent) => {
+            dispatchEvent(endEvent, 'dragend');
+            document.removeEventListener('mousemove', onMouseMove);
+          },
+          { once: true },
       );
 
       dispatchEvent(startEvent, 'dragstart');

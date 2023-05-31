@@ -23,15 +23,15 @@ export function AncestorBuildsRow({ ancestorBuildIds }: AncestorBuildsRowProps) 
     <tr>
       <td>Ancestor Builds:</td>
       <td>
-        {!ancestorBuildIds?.length
-          ? 'no ancestor builds'
-          : ancestorBuildIds.map((id) => (
-              <>
-                <a href={getBuildURLPathFromBuildId(id)} target="_blank">
-                  {id}
-                </a>{' '}
-              </>
-            ))}
+        {!ancestorBuildIds?.length ?
+          'no ancestor builds' :
+          ancestorBuildIds.map((id) => (
+            <>
+              <a href={getBuildURLPathFromBuildId(id)} target="_blank" rel="noreferrer">
+                {id}
+              </a>{' '}
+            </>
+          ))}
       </td>
     </tr>
   );

@@ -57,7 +57,7 @@ export function TagsEntry({ tags }: TagsEntryProps) {
                 <td>{tag.key}:</td>
                 <td>
                   {tag.value?.match(/^https?:\/\//i) ? (
-                    <a href={tag.value} target="_blank">
+                    <a href={tag.value} target="_blank" rel="noreferrer">
                       {tag.value}
                     </a>
                   ) : (
@@ -96,9 +96,9 @@ export class DotSpinnerElement extends MobxLitElement {
 
   protected render() {
     this.root.render(
-      <CacheProvider value={this.cache}>
-        <TagsEntry tags={this.tags} />
-      </CacheProvider>
+        <CacheProvider value={this.cache}>
+          <TagsEntry tags={this.tags} />
+        </CacheProvider>,
     );
     return this.parent;
   }

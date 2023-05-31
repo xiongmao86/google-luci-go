@@ -42,7 +42,7 @@ export const InvocationPage = observer(() => {
   useEffect(() => {
     store.invocationPage.setInvocationId(invId);
     document.title = `inv: ${invId}`;
-  }, [invId]);
+  }, [invId, store]);
 
   const inv = store.invocationPage.invocation.invocation;
   const buildId = invId.match(/^build-(?<id>\d+)/)?.groups?.['id'];
@@ -55,7 +55,7 @@ export const InvocationPage = observer(() => {
         css={{
           backgroundColor: 'var(--block-background-color)',
           padding: '6px 16px',
-          fontFamily: "'Google Sans', 'Helvetica Neue', sans-serif",
+          fontFamily: '\'Google Sans\', \'Helvetica Neue\', sans-serif',
           fontSize: '14px',
           display: 'flex',
         }}
@@ -67,14 +67,14 @@ export const InvocationPage = observer(() => {
             <>
               {' '}
               (
-              <a href={getBuildURLPathFromBuildId(buildId)} target="_blank">
+              <a href={getBuildURLPathFromBuildId(buildId)} target="_blank" rel="noreferrer">
                 build page
               </a>
               )
             </>
           )}
           {ALLOWED_SWARMING_HOSTS.includes(swarmingHost) && taskId && (
-            <a href={getSwarmingTaskURL(swarmingHost, taskId)} target="_blank">
+            <a href={getSwarmingTaskURL(swarmingHost, taskId)} target="_blank" rel="noreferrer">
               task page
             </a>
           )}

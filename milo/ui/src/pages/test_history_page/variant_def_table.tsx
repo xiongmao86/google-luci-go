@@ -43,12 +43,12 @@ export class TestHistoryVariantDefTableElement extends MiloBaseElement {
         </thead>
         <tbody>
           ${this.pageState.filteredVariants.map(
-            ([_, v]) => html`
+      ([_, v]) => html`
               <tr>
                 ${this.pageState.criticalVariantKeys.map((k) => html`<td>${v.def[k] || ''}</td>`)}
               </tr>
-            `
-          )}
+            `,
+  )}
         </tbody>
       </table>
     `;

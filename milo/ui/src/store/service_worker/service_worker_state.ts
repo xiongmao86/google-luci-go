@@ -18,28 +18,28 @@ import { addDisposer, Instance, types } from 'mobx-state-tree';
  * A utility type that makes some ServiceWorker properties observable.
  */
 export const ServiceWorkerState = types
-  .model('ServiceWorkerState', {
-    id: types.optional(types.identifierNumber, () => Math.random()),
-    state: types.maybe(types.frozen<ServiceWorkerState>()),
-  })
-  .volatile(() => ({
-    serviceWorker: null as ServiceWorker | null,
-  }))
-  .actions((self) => ({
-    _setState(value: ServiceWorkerState) {
-      self.state = value;
-    },
-    init(serviceWorker: ServiceWorker) {
-      if (self.serviceWorker) {
-        throw new Error('already initialized');
-      }
-      self.serviceWorker = serviceWorker;
-      this._setState(serviceWorker.state);
+    .model('ServiceWorkerState', {
+      id: types.optional(types.identifierNumber, () => Math.random()),
+      state: types.maybe(types.frozen<ServiceWorkerState>()),
+    })
+    .volatile(() => ({
+      serviceWorker: null as ServiceWorker | null,
+    }))
+    .actions((self) => ({
+      _setState(value: ServiceWorkerState) {
+        self.state = value;
+      },
+      init(serviceWorker: ServiceWorker) {
+        if (self.serviceWorker) {
+          throw new Error('already initialized');
+        }
+        self.serviceWorker = serviceWorker;
+        this._setState(serviceWorker.state);
 
-      const onStateChange = () => this._setState(serviceWorker.state);
-      addDisposer(self, () => serviceWorker.removeEventListener('statechange', onStateChange));
-      serviceWorker.addEventListener('statechange', onStateChange);
-    },
-  }));
+        const onStateChange = () => this._setState(serviceWorker.state);
+        addDisposer(self, () => serviceWorker.removeEventListener('statechange', onStateChange));
+        serviceWorker.addEventListener('statechange', onStateChange);
+      },
+    }));
 
 export type ServiceWorkerStateInstance = Instance<typeof ServiceWorkerState>;

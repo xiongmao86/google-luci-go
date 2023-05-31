@@ -64,22 +64,22 @@ export const SearchPage = observer(() => {
 
   useEffect(() => {
     const url = new URLExt(window.location.href)
-      .setSearchParam('t', pageState.searchTarget)
-      .setSearchParam('tp', pageState.testProject)
-      .setSearchParam('q', pageState.searchQuery)
-      // Make the URL shorter.
-      .removeMatchedParams({ t: DEFAULT_SEARCH_TARGET, tp: DEFAULT_TEST_PROJECT, q: '' });
+        .setSearchParam('t', pageState.searchTarget)
+        .setSearchParam('tp', pageState.testProject)
+        .setSearchParam('q', pageState.searchQuery)
+    // Make the URL shorter.
+        .removeMatchedParams({ t: DEFAULT_SEARCH_TARGET, tp: DEFAULT_TEST_PROJECT, q: '' });
     window.history.replaceState(null, '', url);
   }, [pageState.searchTarget, pageState.testProject, pageState.searchQuery]);
 
-  // Update the search query in the pageStore after a slight delay to avoid
-  // updating the list or triggering network requests too frequently.
   const executeSearch = useCallback(
-    debounce(
-      (newSearchQuery: string) => pageState.setSearchQuery(newSearchQuery),
-      SEARCH_DELAY[pageState.searchTarget]
-    ),
-    [pageState, pageState.searchTarget]
+      // Update the search query in the pageStore after a slight delay to avoid
+      // updating the list or triggering network requests too frequently.
+      debounce(
+          (newSearchQuery: string) => pageState.setSearchQuery(newSearchQuery),
+          SEARCH_DELAY[pageState.searchTarget],
+      ),
+      [pageState, pageState.searchTarget],
   );
 
   useEffect(() => {
@@ -90,7 +90,7 @@ export const SearchPage = observer(() => {
     // is scheduled. However, when the search target is changed, executeSearch
     // itself is updated. Therefore we need to cancel the search explicitly.
     return () => executeSearch.cancel();
-  }, [executeSearch, searchQuery]);
+  }, [executeSearch, searchQuery, pageState]);
 
   const searchTarget = pageState.searchTarget;
 
@@ -128,8 +128,8 @@ export const SearchPage = observer(() => {
             variant="outlined"
             size="small"
             sx={{
-              width: '120px',
-              marginLeft: '-1px',
+              'width': '120px',
+              'marginLeft': '-1px',
               '& .MuiOutlinedInput-notchedOutline': {
                 borderRightColor: 'transparent',
                 borderRadius: 0,
@@ -144,7 +144,6 @@ export const SearchPage = observer(() => {
             value={searchQuery}
             placeholder={SEARCH_HINT[searchTarget]}
             onChange={(e) => setSearchQuery(e.target.value)}
-            autoFocus
             variant="outlined"
             size="small"
             InputProps={{
@@ -160,7 +159,7 @@ export const SearchPage = observer(() => {
               ),
             }}
             sx={{
-              marginLeft: '-1px',
+              'marginLeft': '-1px',
               '& .MuiOutlinedInput-notchedOutline': {
                 borderTopLeftRadius: 0,
                 borderBottomLeftRadius: 0,

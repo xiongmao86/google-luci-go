@@ -23,37 +23,37 @@ import { ServiceWorkerRegistrationState } from './service_worker_registration_st
  * A utility type that makes some Workbox properties observable.
  */
 export const WorkboxState = types
-  .model('WorkboxState', {
-    id: types.optional(types.identifierNumber, () => Math.random()),
-    registration: types.maybe(ServiceWorkerRegistrationState),
-  })
-  .views((self) => ({
-    get hasPendingUpdate() {
-      return Boolean(self.registration?.waiting);
-    },
-  }))
-  .volatile(() => ({
-    workbox: null as Workbox | null,
-  }))
-  .actions((self) => {
-    return {
+    .model('WorkboxState', {
+      id: types.optional(types.identifierNumber, () => Math.random()),
+      registration: types.maybe(ServiceWorkerRegistrationState),
+    })
+    .views((self) => ({
+      get hasPendingUpdate() {
+        return Boolean(self.registration?.waiting);
+      },
+    }))
+    .volatile(() => ({
+      workbox: null as Workbox | null,
+    }))
+    .actions((self) => {
+      return {
       /**
        * Initialize a Workbox instance and register it.
        */
-      init: aliveFlow(self, function* (url: TrustedScriptURL | string) {
-        if (self.workbox) {
-          throw new Error('already initialized');
-        }
-        self.workbox = new Workbox(url, { type: getEnv(self).isDevEnv ? 'module' : 'classic' });
-        const call = self.workbox.register();
+        init: aliveFlow(self, function* (url: TrustedScriptURL | string) {
+          if (self.workbox) {
+            throw new Error('already initialized');
+          }
+          self.workbox = new Workbox(url, { type: getEnv(self).isDevEnv ? 'module' : 'classic' });
+          const call = self.workbox.register();
 
-        // .register() always resolves a ServiceWorkerRegistration on the first
-        // call.
-        const registration: NonNullable<Awaited<typeof call>> = yield call;
+          // .register() always resolves a ServiceWorkerRegistration on the first
+          // call.
+          const registration: NonNullable<Awaited<typeof call>> = yield call;
 
-        const registrationState = ServiceWorkerRegistrationState.create();
-        registrationState.init(registration);
-        self.registration = registrationState;
-      }),
-    };
-  });
+          const registrationState = ServiceWorkerRegistrationState.create();
+          registrationState.init(registration);
+          self.registration = registrationState;
+        }),
+      };
+    });

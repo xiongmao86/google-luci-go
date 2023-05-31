@@ -55,12 +55,12 @@ export class TestHistoryDetailsTableConfigWidgetElement extends MobxLitElement {
             .value=${keys.join(', ')}
             placeholder="A list of comma-separated property keys (e.g. v.test_suite,v.gpu)."
             @input=${(e: InputEvent) => {
-              const newKeys = (e.target as HTMLInputElement).value
-                .split(',')
-                .map((k) => k.trim())
-                .filter((k) => k !== '');
-              updateKeys(newKeys);
-            }}
+    const newKeys = (e.target as HTMLInputElement).value
+        .split(',')
+        .map((k) => k.trim())
+        .filter((k) => k !== '');
+    updateKeys(newKeys);
+  }}
           />
         </td>
       </tr>
@@ -73,10 +73,10 @@ export class TestHistoryDetailsTableConfigWidgetElement extends MobxLitElement {
         id="configure-table"
         class="filters-container"
         @click=${() => {
-          this.uncommittedColumnKeys = this.pageState.columnKeys;
-          this.uncommittedSortingKeys = this.pageState.sortingKeys;
-          this.showTableConfigDialog = true;
-        }}
+    this.uncommittedColumnKeys = this.pageState.columnKeys;
+    this.uncommittedSortingKeys = this.pageState.sortingKeys;
+    this.showTableConfigDialog = true;
+  }}
       >
         <mwc-icon class="inline-icon">table_chart</mwc-icon>
         <span>Configure Table</span>
@@ -86,24 +86,24 @@ export class TestHistoryDetailsTableConfigWidgetElement extends MobxLitElement {
         heading="Table Configuration"
         ?open=${this.showTableConfigDialog}
         @closed=${(event: CustomEvent<{ action: string }>) => {
-          if (event.detail.action === 'apply') {
-            this.pageState.setColumnKeys(this.uncommittedColumnKeys);
-            this.pageState.setSortingKeys(this.uncommittedSortingKeys);
-          }
-          this.showTableConfigDialog = false;
-        }}
+    if (event.detail.action === 'apply') {
+      this.pageState.setColumnKeys(this.uncommittedColumnKeys);
+      this.pageState.setSortingKeys(this.uncommittedSortingKeys);
+    }
+    this.showTableConfigDialog = false;
+  }}
       >
         <table>
           ${this.renderPropKeysConfigRow(
-            'Additional columns',
-            this.uncommittedColumnKeys,
-            (newKeys) => (this.uncommittedColumnKeys = newKeys)
-          )}
+      'Additional columns',
+      this.uncommittedColumnKeys,
+      (newKeys) => (this.uncommittedColumnKeys = newKeys),
+  )}
           ${this.renderPropKeysConfigRow(
-            'Sort by',
-            this.uncommittedSortingKeys,
-            (newKeys) => (this.uncommittedSortingKeys = newKeys)
-          )}
+      'Sort by',
+      this.uncommittedSortingKeys,
+      (newKeys) => (this.uncommittedSortingKeys = newKeys),
+  )}
           </tr>
         </table>
         <mwc-button
@@ -111,13 +111,13 @@ export class TestHistoryDetailsTableConfigWidgetElement extends MobxLitElement {
           dense
           unelevated
           @click=${() => {
-            this.uncommittedColumnKeys = this.pageState.defaultColumnKeys;
-            this.uncommittedSortingKeys = this.pageState.defaultSortingKeys;
+    this.uncommittedColumnKeys = this.pageState.defaultColumnKeys;
+    this.uncommittedSortingKeys = this.pageState.defaultSortingKeys;
 
-            // this.uncommittedXXXKeys are not observables.
-            // Manually trigger an updated.
-            this.update(new Map());
-          }}
+    // this.uncommittedXXXKeys are not observables.
+    // Manually trigger an updated.
+    this.update(new Map());
+  }}
         >
           Reset to default
         </mwc-button>

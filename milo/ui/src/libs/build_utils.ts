@@ -109,9 +109,9 @@ const RE_BUG_URL = /https:\/\/(bugs\.chromium\.org|b\.corp\.google\.com)(\/*.)?/
  * for details.
  */
 export function renderBugUrlTemplate(
-  urlTemplate: string,
-  build: Pick<Build, 'id' | 'builder'>,
-  miloOrigin = window.location.origin
+    urlTemplate: string,
+    build: Pick<Build, 'id' | 'builder'>,
+    miloOrigin = window.location.origin,
 ) {
   let bugUrl = '';
   try {
@@ -128,7 +128,7 @@ export function renderBugUrlTemplate(
     });
   } catch (_e) {
     console.warn(
-      'failed to render the bug URL template. Please ensure the bug URL template is a valid mustache template.'
+        'failed to render the bug URL template. Please ensure the bug URL template is a valid mustache template.',
     );
     // Do nothing.
   }

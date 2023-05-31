@@ -37,7 +37,7 @@ import { commonStyles } from '../../styles/stylesheets';
 export class BlamelistTabElement extends MiloBaseElement {
   @observable.ref
   @consumeStore()
-  store!: StoreInstance;
+    store!: StoreInstance;
 
   @observable.ref private commits: GitCommit[] = [];
   @observable.ref private endOfPage = false;
@@ -75,9 +75,9 @@ export class BlamelistTabElement extends MiloBaseElement {
       return '';
     }
 
-    return this.precedingCommit
-      ? `${this.precedingCommit.id.substring(0, 12)}..${blamelistPin.id?.substring(0, 12) || blamelistPin.ref}`
-      : blamelistPin.id?.substring(0, 12) || blamelistPin.ref;
+    return this.precedingCommit ?
+      `${this.precedingCommit.id.substring(0, 12)}..${blamelistPin.id?.substring(0, 12) || blamelistPin.ref}` :
+      blamelistPin.id?.substring(0, 12) || blamelistPin.ref;
   }
 
   @computed
@@ -111,14 +111,14 @@ export class BlamelistTabElement extends MiloBaseElement {
     this.store.setSelectedTabId('blamelist');
     trackEvent(GA_CATEGORIES.BLAMELIST_TAB, GA_ACTIONS.TAB_VISITED, window.location.href);
     this.addDisposer(
-      reaction(
-        () => this.queryBlamelistResIter,
-        () => {
-          this.commits = [];
-          this.loadNextPage();
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.queryBlamelistResIter,
+            () => {
+              this.commits = [];
+              this.loadNextPage();
+            },
+            { fireImmediately: true },
+        ),
     );
   }
 
@@ -159,15 +159,15 @@ export class BlamelistTabElement extends MiloBaseElement {
           <select
             id="repo-select"
             @input=${(e: InputEvent) =>
-              this.store.buildPage.setSelectedBlamelist(Number((e.target as HTMLOptionElement).value))}
+    this.store.buildPage.setSelectedBlamelist(Number((e.target as HTMLOptionElement).value))}
           >
             ${this.store.buildPage.build?.blamelistPins.map(
-              (pin, i) => html`
+      (pin, i) => html`
                 <option value=${i} ?selected=${this.store.buildPage.selectedBlamelistPinIndex === i}>
                   ${getGitilesRepoURL(pin)}
                 </option>
-              `
-            )}
+              `,
+  )}
           </select>
         </div>
         <milo-hotkey
@@ -208,15 +208,15 @@ export class BlamelistTabElement extends MiloBaseElement {
         </div>
         <hr class="divider" style=${styleMap({ display: this.blamelistSummary ? '' : 'none' })} />
         ${this.commits.map(
-          (commit, i) => html`
+      (commit, i) => html`
             <milo-commit-entry
               .number=${i + 1}
               .repoUrl=${this.selectedRepoURL}
               .commit=${commit}
               .expanded=${this.commits.length === 1}
             ></milo-commit-entry>
-          `
-        )}
+          `,
+  )}
         <div
           class="list-entry"
           style=${styleMap({ display: this.endOfPage && this.commits.length === 0 ? '' : 'none' })}
@@ -318,7 +318,7 @@ declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace JSX {
     interface IntrinsicElements {
-      'milo-blamelist-tab': {};
+      'milo-blamelist-tab': Record<string, never>;
     }
   }
 }

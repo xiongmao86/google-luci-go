@@ -46,43 +46,43 @@ const [provideSelfProvidedKey, consumeSelfProvidedKey] = createContextLink<strin
 @provider
 class OuterContextProvider extends MiloBaseElement {
   @provideOuterProviderInactiveKey()
-  outerProviderInactiveKey = 'outer_provider-outer_provider_inactive-val0';
+    outerProviderInactiveKey = 'outer_provider-outer_provider_inactive-val0';
 
   @observable.ref
   @provideOuterProviderKey()
-  outerProviderKey = 'outer_provider-outer_provider-val0';
+    outerProviderKey = 'outer_provider-outer_provider-val0';
 
   // The same context is provided by multiple properties, the last one is used.
   @observable.ref
   @provideProviderKey()
-  ignoredProviderKey = 'ignored_outer_provider-provider-val0';
+    ignoredProviderKey = 'ignored_outer_provider-provider-val0';
 
   @observable.ref
   @provideProviderKey()
-  providerKey = 'outer_provider-provider-val0';
+    providerKey = 'outer_provider-provider-val0';
 
   @observable.ref
   @provideOuterUnobservedKey()
-  outerUnobservedKey = 'outer_provider-outer_unobserved-val0';
+    outerUnobservedKey = 'outer_provider-outer_unobserved-val0';
 
   @observable.ref
-  unprovidedKey = 'outer_provider-unprovided-val0';
+    unprovidedKey = 'outer_provider-unprovided-val0';
 
   @observable.ref
   @provideConsumerOptionalPropKey()
-  consumerOptionalPropKey = 'outer_provider-consumer_optional_pro-val0';
+    consumerOptionalPropKey = 'outer_provider-consumer_optional_pro-val0';
 
   // // This should not compile because Parent is not assignable to Child.
   // @provideSubtypeKey
   // parent = new Parent();
 
   @provideSubtypeKey()
-  child = new GrandChild();
+    child = new GrandChild();
 
   // This should compile without warning because GrandChild can be assigned to
   // parent.
   @provideSubtypeKey()
-  grandChild = new GrandChild();
+    grandChild = new GrandChild();
 
   constructor() {
     super();
@@ -93,64 +93,64 @@ class OuterContextProvider extends MiloBaseElement {
     super.connectedCallback();
 
     this.addDisposer(
-      reaction(
-        () => this.outerProviderKey,
-        (outerProviderKey) => {
-          // Emulate @property() update.
-          this.updated(new Map([['outerProviderKey', outerProviderKey]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.outerProviderKey,
+            (outerProviderKey) => {
+              // Emulate @property() update.
+              this.updated(new Map([['outerProviderKey', outerProviderKey]]));
+            },
+            { fireImmediately: true },
+        ),
     );
     this.addDisposer(
-      reaction(
-        () => this.ignoredProviderKey,
-        (ignoredProviderKey) => {
-          // Emulate @property() update.
-          this.updated(new Map([['ignoredProviderKey', ignoredProviderKey]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.ignoredProviderKey,
+            (ignoredProviderKey) => {
+              // Emulate @property() update.
+              this.updated(new Map([['ignoredProviderKey', ignoredProviderKey]]));
+            },
+            { fireImmediately: true },
+        ),
     );
     this.addDisposer(
-      reaction(
-        () => this.providerKey,
-        (providerKey) => {
-          // Emulate @property() update.
-          this.updated(new Map([['providerKey', providerKey]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.providerKey,
+            (providerKey) => {
+              // Emulate @property() update.
+              this.updated(new Map([['providerKey', providerKey]]));
+            },
+            { fireImmediately: true },
+        ),
     );
     this.addDisposer(
-      reaction(
-        () => this.outerUnobservedKey,
-        (outerUnobservedKey) => {
-          // Emulate @property() update.
-          this.updated(new Map([['outerUnobservedKey', outerUnobservedKey]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.outerUnobservedKey,
+            (outerUnobservedKey) => {
+              // Emulate @property() update.
+              this.updated(new Map([['outerUnobservedKey', outerUnobservedKey]]));
+            },
+            { fireImmediately: true },
+        ),
     );
     this.addDisposer(
-      reaction(
-        () => this.unprovidedKey,
-        (unprovidedKey) => {
-          // Emulate @property() update.
-          this.updated(new Map([['unprovidedKey', unprovidedKey]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.unprovidedKey,
+            (unprovidedKey) => {
+              // Emulate @property() update.
+              this.updated(new Map([['unprovidedKey', unprovidedKey]]));
+            },
+            { fireImmediately: true },
+        ),
     );
     this.addDisposer(
-      reaction(
-        () => this.consumerOptionalPropKey,
-        (consumerOptionalPropKey) => {
-          // Emulate @property() update.
-          this.updated(new Map([['consumerOptionalPropKey', consumerOptionalPropKey]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.consumerOptionalPropKey,
+            (consumerOptionalPropKey) => {
+              // Emulate @property() update.
+              this.updated(new Map([['consumerOptionalPropKey', consumerOptionalPropKey]]));
+            },
+            { fireImmediately: true },
+        ),
     );
   }
 }
@@ -160,7 +160,7 @@ class OuterContextProvider extends MiloBaseElement {
 class InnerContextProvider extends MiloBaseElement {
   @observable.ref
   @provideProviderKey()
-  providerKey = 'inner_provider-provider-val0';
+    providerKey = 'inner_provider-provider-val0';
 
   constructor() {
     super();
@@ -171,14 +171,14 @@ class InnerContextProvider extends MiloBaseElement {
     super.connectedCallback();
 
     this.addDisposer(
-      reaction(
-        () => this.providerKey,
-        (providerKey) => {
-          // Emulate @property() update.
-          this.updated(new Map([['providerKey', providerKey]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.providerKey,
+            (providerKey) => {
+              // Emulate @property() update.
+              this.updated(new Map([['providerKey', providerKey]]));
+            },
+            { fireImmediately: true },
+        ),
     );
   }
 }
@@ -188,7 +188,7 @@ class InnerContextProvider extends MiloBaseElement {
 class GlobalContextProvider extends MiloBaseElement {
   @observable.ref
   @provideProviderKey({ global: true })
-  providerKey = 'global_provider-provider-val0';
+    providerKey = 'global_provider-provider-val0';
 
   constructor() {
     super();
@@ -199,14 +199,14 @@ class GlobalContextProvider extends MiloBaseElement {
     super.connectedCallback();
 
     this.addDisposer(
-      reaction(
-        () => this.providerKey,
-        (providerKey) => {
-          // Emulate @property() update.
-          this.updated(new Map([['providerKey', providerKey]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.providerKey,
+            (providerKey) => {
+              // Emulate @property() update.
+              this.updated(new Map([['providerKey', providerKey]]));
+            },
+            { fireImmediately: true },
+        ),
     );
   }
 }
@@ -216,49 +216,49 @@ class GlobalContextProvider extends MiloBaseElement {
 @consumer
 class ContextConsumer extends MiloBaseElement {
   @consumeOuterProviderInactiveKey()
-  outerProviderInactiveKey = 'local-outer_provider_inactive';
+    outerProviderInactiveKey = 'local-outer_provider_inactive';
 
   @observable.ref
   @consumeOuterProviderKey()
-  outerProviderKey = 'local-output_provider';
+    outerProviderKey = 'local-output_provider';
 
   @consumeProviderKey()
-  providerKey = 'local-provider';
+    providerKey = 'local-provider';
 
   // Multiple props can map to the same context.
   @consumeProviderKey()
-  providerKeyWithAnotherName = 'local-provider';
+    providerKeyWithAnotherName = 'local-provider';
 
   @observable.ref
   @consumeUnprovidedKey()
-  unprovidedKey = 'local-unprovided';
+    unprovidedKey = 'local-unprovided';
 
   @observable.ref
-  outerUnobservedKey = 'local-unobserved';
+    outerUnobservedKey = 'local-unobserved';
 
   // This should compile without warnings.
   @observable.ref
   @consumeConsumerOptionalPropKey()
-  consumerOptionalPropKey?: string;
+    consumerOptionalPropKey?: string;
 
   // This should compile without warning because Child is assignable to Parent.
   @consumeSubtypeKey()
-  parent = new Parent();
+    parent = new Parent();
 
   // // This should not compile because Child is not assignable to GrandChild.
   // @consumeSubtypeKey
   // grandChild = new GrandChild();
 
   @consumeSubtypeKey()
-  child = new Child();
+    child = new Child();
 
   @observable.ref
   @provideSelfProvidedKey()
-  selfProvided = 'local-self_provided';
+    selfProvided = 'local-self_provided';
 
   @observable.ref
   @consumeSelfProvidedKey()
-  selfProvided2 = '';
+    selfProvided2 = '';
 
   // Help testing that the property is not set too many times, particularly
   // when the element is first rendered.
@@ -277,34 +277,35 @@ class ContextConsumer extends MiloBaseElement {
     super.connectedCallback();
 
     this.addDisposer(
-      reaction(
-        () => this.selfProvided,
-        (selfProvided) => {
-          // Emulate @property() update.
-          this.updated(new Map([['selfProvided', selfProvided]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.selfProvided,
+            (selfProvided) => {
+              // Emulate @property() update.
+              this.updated(new Map([['selfProvided', selfProvided]]));
+            },
+            { fireImmediately: true },
+        ),
     );
     this.addDisposer(
-      reaction(
-        () => this.selfProvided2,
-        (selfProvided2) => {
-          // Emulate @property() update.
-          this.updated(new Map([['selfProvided2', selfProvided2]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.selfProvided2,
+            (selfProvided2) => {
+              // Emulate @property() update.
+              this.updated(new Map([['selfProvided2', selfProvided2]]));
+            },
+            { fireImmediately: true },
+        ),
     );
   }
 }
 
 @customElement('milo-context-consumer-wrapper-test')
-export class ContextConsumerWrapper extends LitElement {
+class ContextConsumerWrapper extends LitElement {
   protected render() {
     return html` <milo-context-consumer-test></milo-context-consumer-test> `;
   }
 }
+ContextConsumerWrapper;
 
 // TODO(weiweilin): test what happens when ContextProvider is disconnected from
 // DOM then reconnected to DOM.
@@ -322,7 +323,7 @@ describe('context', () => {
     `);
 
     const innerProvider = outerProvider.querySelector('milo-inner-context-provider-test')!.shadowRoot!
-      .host as InnerContextProvider;
+        .host as InnerContextProvider;
     const outerConsumer = outerProvider.querySelector('#outer-consumer')!.shadowRoot!.host as ContextConsumer;
     const innerConsumer = outerProvider.querySelector('#inner-consumer')!.shadowRoot!.host as ContextConsumer;
 
@@ -401,10 +402,10 @@ describe('context', () => {
       </div>
     `);
     const globalProvider = rootEle.querySelector('milo-global-context-provider-test')!.shadowRoot!
-      .host as GlobalContextProvider;
+        .host as GlobalContextProvider;
     const consumer = rootEle
-      .querySelector('milo-context-consumer-wrapper-test')!
-      .shadowRoot!.querySelector('milo-context-consumer-test')!.shadowRoot!.host as ContextConsumer;
+        .querySelector('milo-context-consumer-wrapper-test')!
+        .shadowRoot!.querySelector('milo-context-consumer-test')!.shadowRoot!.host as ContextConsumer;
 
     expect(consumer.providerKey).toStrictEqual('global_provider-provider-val0');
 
@@ -426,10 +427,10 @@ describe('context', () => {
       </div>
     `);
     const globalProvider = rootEle.querySelector('milo-global-context-provider-test')!.shadowRoot!
-      .host as GlobalContextProvider;
+        .host as GlobalContextProvider;
     const consumer = rootEle
-      .querySelector('milo-context-consumer-wrapper-test')!
-      .shadowRoot!.querySelector('milo-context-consumer-test')!.shadowRoot!.host as ContextConsumer;
+        .querySelector('milo-context-consumer-wrapper-test')!
+        .shadowRoot!.querySelector('milo-context-consumer-test')!.shadowRoot!.host as ContextConsumer;
 
     expect(consumer.providerKey).toStrictEqual('outer_provider-provider-val0');
 

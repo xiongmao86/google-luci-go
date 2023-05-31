@@ -62,10 +62,10 @@ interface BatchState<T extends unknown[], V> {
  * Check the test file for example.
  */
 export function batched<T extends unknown[], V>(
-  config: BatchConfig<T, V>,
-  setTimeout = self.setTimeout,
-  clearTimeout = self.clearTimeout,
-  getTimestampMs = Date.now
+    config: BatchConfig<T, V>,
+    setTimeout = self.setTimeout,
+    clearTimeout = self.clearTimeout,
+    getTimestampMs = Date.now,
 ): (opt: BatchOption, ...params: T) => Promise<V> {
   let currentBatch: BatchState<T, V> | null = null;
 

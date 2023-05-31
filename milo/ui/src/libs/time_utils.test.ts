@@ -49,7 +49,7 @@ describe('displayDuration', () => {
 });
 
 describe('displayCompactDuration', () => {
-  it("should display correct duration when it's null", async () => {
+  it('should display correct duration when it\'s null', async () => {
     expect(displayCompactDuration(null)).toEqual(['N/A', '']);
   });
   it('should display correct duration in days', async () => {
@@ -72,11 +72,11 @@ describe('displayCompactDuration', () => {
     const duration = Duration.fromMillis(999);
     expect(displayCompactDuration(duration)).toEqual(['999ms', 'ms']);
   });
-  it("should not display the duration in ms if it's no less than 999.5ms", async () => {
+  it('should not display the duration in ms if it\'s no less than 999.5ms', async () => {
     const duration = Duration.fromMillis(999.5);
     expect(displayCompactDuration(duration)).toEqual(['1.0s', 's']);
   });
-  it("should display the duration in ms if it's less than 999.5ms", async () => {
+  it('should display the duration in ms if it\'s less than 999.5ms', async () => {
     const duration = Duration.fromMillis(999.4999);
     expect(displayCompactDuration(duration)).toEqual(['999ms', 'ms']);
   });

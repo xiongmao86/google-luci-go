@@ -31,11 +31,11 @@ export const [provideArtifactsFinalized, consumeArtifactsFinalized] = createCont
 export class ArtifactProvider extends MiloBaseElement {
   @observable.ref
   @provideArtifacts()
-  artifacts!: Map<string, Artifact>;
+    artifacts!: Map<string, Artifact>;
 
   @observable.ref
   @provideArtifactsFinalized()
-  finalized = false;
+    finalized = false;
 
   constructor() {
     super();
@@ -46,24 +46,24 @@ export class ArtifactProvider extends MiloBaseElement {
     super.connectedCallback();
 
     this.addDisposer(
-      reaction(
-        () => this.artifacts,
-        (artifacts) => {
-          // Emulate @property() update.
-          this.updated(new Map([['artifacts', artifacts]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.artifacts,
+            (artifacts) => {
+              // Emulate @property() update.
+              this.updated(new Map([['artifacts', artifacts]]));
+            },
+            { fireImmediately: true },
+        ),
     );
     this.addDisposer(
-      reaction(
-        () => this.finalized,
-        (finalized) => {
-          // Emulate @property() update.
-          this.updated(new Map([['finalized', finalized]]));
-        },
-        { fireImmediately: true }
-      )
+        reaction(
+            () => this.finalized,
+            (finalized) => {
+              // Emulate @property() update.
+              this.updated(new Map([['finalized', finalized]]));
+            },
+            { fireImmediately: true },
+        ),
     );
   }
 

@@ -42,9 +42,9 @@ describe('CancelBuildDialog', () => {
     const onCloseSpy = jest.fn();
 
     render(
-      <StoreProvider value={store}>
-        <CancelBuildDialog open onClose={onCloseSpy} />
-      </StoreProvider>
+        <StoreProvider value={store}>
+          <CancelBuildDialog open onClose={onCloseSpy} />
+        </StoreProvider>,
     );
 
     fireEvent.click(screen.getByText('Confirm'));
@@ -60,9 +60,9 @@ describe('CancelBuildDialog', () => {
     const onCloseSpy = jest.fn();
 
     render(
-      <StoreProvider value={store}>
-        <CancelBuildDialog open onClose={onCloseSpy} />
-      </StoreProvider>
+        <StoreProvider value={store}>
+          <CancelBuildDialog open onClose={onCloseSpy} />
+        </StoreProvider>,
     );
 
     fireEvent.change(screen.getByRole('textbox'), { target: { value: 'need to stop build' } });

@@ -27,78 +27,78 @@ import { Timestamp } from './timestamp';
 import { UserConfig } from './user_config';
 
 export const Store = types
-  .model('Store', {
-    currentTime: types.optional(Timestamp, {}),
-    refreshTime: types.optional(Timestamp, {}),
+    .model('Store', {
+      currentTime: types.optional(Timestamp, {}),
+      refreshTime: types.optional(Timestamp, {}),
 
-    selectedTabId: types.maybe(types.string),
-    // Use number instead of boolean because previousPage.disconnectedCallback
-    // might be called after currentPage.disconnectedCallback.
-    // Number allows us to reset the setting even when the execution is out of
-    // order.
-    /**
+      selectedTabId: types.maybe(types.string),
+      // Use number instead of boolean because previousPage.disconnectedCallback
+      // might be called after currentPage.disconnectedCallback.
+      // Number allows us to reset the setting even when the execution is out of
+      // order.
+      /**
      * When hasSettingsDialog > 0, the current page has a settings dialog.
      *
      * If the page has a setting dialog, it should increment the number on connect
      * and decrement it on disconnect.
      */
-    hasSettingsDialog: 0,
-    showSettingsDialog: false,
-    workbox: types.optional(WorkboxState, {}),
+      hasSettingsDialog: 0,
+      showSettingsDialog: false,
+      workbox: types.optional(WorkboxState, {}),
 
-    authState: types.optional(AuthStateStore, {}),
-    userConfig: types.optional(UserConfig, {}),
-    services: types.optional(ServicesStore, {}),
+      authState: types.optional(AuthStateStore, {}),
+      userConfig: types.optional(UserConfig, {}),
+      services: types.optional(ServicesStore, {}),
 
-    searchPage: types.optional(SearchPage, {}),
-    buildPage: types.optional(BuildPage, {}),
-    testHistoryPage: types.optional(TestHistoryPage, {}),
-    invocationPage: types.optional(InvocationPage, {}),
-  })
-  .volatile(() => ({
+      searchPage: types.optional(SearchPage, {}),
+      buildPage: types.optional(BuildPage, {}),
+      testHistoryPage: types.optional(TestHistoryPage, {}),
+      invocationPage: types.optional(InvocationPage, {}),
+    })
+    .volatile(() => ({
     /**
      * The service worker that performs redirection.
      *
      * undefined means it's not initialized yet.
      * null means there's no such service worker.
      */
-    redirectSw: undefined as ServiceWorkerRegistration | null | undefined,
-  }))
-  .actions((self) => ({
-    setRedirectSw(redirectSw: ServiceWorkerRegistration | null) {
-      self.redirectSw = redirectSw;
-    },
-    setSelectedTabId(tabId: string) {
-      self.selectedTabId = tabId;
-    },
-    registerSettingsDialog() {
-      self.hasSettingsDialog++;
-    },
-    unregisterSettingsDialog() {
-      self.hasSettingsDialog--;
-    },
-    setShowSettingsDialog(show: boolean) {
-      self.showSettingsDialog = show;
-    },
-    afterCreate() {
-      self.services.setDependencies({ authState: self.authState });
-      self.userConfig.enableCaching();
-      self.searchPage.setDependencies({ services: self.services });
-      self.buildPage.setDependencies({
-        currentTime: self.currentTime,
-        refreshTime: self.refreshTime,
-        services: self.services,
-        userConfig: self.userConfig,
-      });
-      self.testHistoryPage.setDependencies({
-        refreshTime: self.refreshTime,
-        services: self.services,
-      });
-      self.invocationPage.setDependencies({
-        services: self.services,
-      });
-    },
-  }));
+      redirectSw: undefined as ServiceWorkerRegistration | null | undefined,
+    }))
+    .actions((self) => ({
+      setRedirectSw(redirectSw: ServiceWorkerRegistration | null) {
+        self.redirectSw = redirectSw;
+      },
+      setSelectedTabId(tabId: string) {
+        self.selectedTabId = tabId;
+      },
+      registerSettingsDialog() {
+        self.hasSettingsDialog++;
+      },
+      unregisterSettingsDialog() {
+        self.hasSettingsDialog--;
+      },
+      setShowSettingsDialog(show: boolean) {
+        self.showSettingsDialog = show;
+      },
+      afterCreate() {
+        self.services.setDependencies({ authState: self.authState });
+        self.userConfig.enableCaching();
+        self.searchPage.setDependencies({ services: self.services });
+        self.buildPage.setDependencies({
+          currentTime: self.currentTime,
+          refreshTime: self.refreshTime,
+          services: self.services,
+          userConfig: self.userConfig,
+        });
+        self.testHistoryPage.setDependencies({
+          refreshTime: self.refreshTime,
+          services: self.services,
+        });
+        self.invocationPage.setDependencies({
+          services: self.services,
+        });
+      },
+    }));
 
 export type StoreInstance = Instance<typeof Store>;
 export type StoreSnapshotIn = SnapshotIn<typeof Store>;

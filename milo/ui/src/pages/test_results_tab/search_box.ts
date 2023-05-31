@@ -34,7 +34,7 @@ import { consumeInvocationState, InvocationStateInstance } from '../../store/inv
 export class TestResultTabSearchBoxElement extends MobxLitElement {
   @observable.ref
   @consumeInvocationState()
-  invState!: InvocationStateInstance;
+    invState!: InvocationStateInstance;
 
   @computed private get lastSubQuery() {
     return this.invState.searchText.split(' ').pop() || '';
@@ -57,9 +57,9 @@ export class TestResultTabSearchBoxElement extends MobxLitElement {
       <milo-hotkey
         .key=${'/'}
         .handler=${() => {
-          // Set a tiny timeout to ensure '/' isn't recorded by the input box.
-          setTimeout(() => this.shadowRoot?.getElementById('search-box')!.focus());
-        }}
+    // Set a tiny timeout to ensure '/' isn't recorded by the input box.
+    setTimeout(() => this.shadowRoot?.getElementById('search-box')!.focus());
+  }}
       >
         <milo-auto-complete
           id="search-box"
@@ -69,8 +69,8 @@ export class TestResultTabSearchBoxElement extends MobxLitElement {
           .suggestions=${this.suggestions}
           .onValueUpdate=${(newVal: string) => this.invState.setSearchText(newVal)}
           .onSuggestionSelected=${(suggestion: SuggestionEntry) => {
-            this.invState.setSearchText(this.queryPrefix + suggestion.value! + ' ');
-          }}
+    this.invState.setSearchText(this.queryPrefix + suggestion.value! + ' ');
+  }}
         >
           <mwc-icon
             style=${styleMap({ color: this.invState.searchText === '' ? '' : 'var(--active-color)' })}

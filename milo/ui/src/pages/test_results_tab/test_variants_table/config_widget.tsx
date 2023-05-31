@@ -30,7 +30,7 @@ import { commonStyles } from '../../../styles/stylesheets';
 export class TestVariantsTableConfigWidgetElement extends MobxLitElement {
   @observable.ref
   @consumeInvocationState()
-  invState!: InvocationStateInstance;
+    invState!: InvocationStateInstance;
 
   // These properties are frequently updated.
   // Don't set them as observables so updating them won't have big performance
@@ -55,12 +55,12 @@ export class TestVariantsTableConfigWidgetElement extends MobxLitElement {
             .value=${keys.join(', ')}
             placeholder="A list of comma-separated property keys (e.g. v.test_suite,v.gpu)."
             @input=${(e: InputEvent) => {
-              const newKeys = (e.target as HTMLInputElement).value
-                .split(',')
-                .map((k) => k.trim())
-                .filter((k) => k !== '');
-              updateKeys(newKeys);
-            }}
+    const newKeys = (e.target as HTMLInputElement).value
+        .split(',')
+        .map((k) => k.trim())
+        .filter((k) => k !== '');
+    updateKeys(newKeys);
+  }}
           />
         </td>
       </tr>
@@ -73,11 +73,11 @@ export class TestVariantsTableConfigWidgetElement extends MobxLitElement {
         id="configure-table"
         class="filters-container"
         @click=${() => {
-          this.uncommittedColumnKeys = this.invState.columnKeys;
-          this.uncommittedSortingKeys = this.invState.sortingKeys;
-          this.uncommittedGroupingKeys = this.invState.groupingKeys;
-          this.showTableConfigDialog = true;
-        }}
+    this.uncommittedColumnKeys = this.invState.columnKeys;
+    this.uncommittedSortingKeys = this.invState.sortingKeys;
+    this.uncommittedGroupingKeys = this.invState.groupingKeys;
+    this.showTableConfigDialog = true;
+  }}
       >
         <mwc-icon class="inline-icon">table_chart</mwc-icon>
         <span>Configure Table</span>
@@ -87,30 +87,30 @@ export class TestVariantsTableConfigWidgetElement extends MobxLitElement {
         heading="Table Configuration"
         ?open=${this.showTableConfigDialog}
         @closed=${(event: CustomEvent<{ action: string }>) => {
-          if (event.detail.action === 'apply') {
-            this.invState.setColumnKeys(this.uncommittedColumnKeys);
-            this.invState.setSortingKeys(this.uncommittedSortingKeys);
-            this.invState.setGroupingKeys(this.uncommittedGroupingKeys);
-          }
-          this.showTableConfigDialog = false;
-        }}
+    if (event.detail.action === 'apply') {
+      this.invState.setColumnKeys(this.uncommittedColumnKeys);
+      this.invState.setSortingKeys(this.uncommittedSortingKeys);
+      this.invState.setGroupingKeys(this.uncommittedGroupingKeys);
+    }
+    this.showTableConfigDialog = false;
+  }}
       >
         <table>
           ${this.renderPropKeysConfigRow(
-            'Additional columns',
-            this.uncommittedColumnKeys,
-            (newKeys) => (this.uncommittedColumnKeys = newKeys)
-          )}
+      'Additional columns',
+      this.uncommittedColumnKeys,
+      (newKeys) => (this.uncommittedColumnKeys = newKeys),
+  )}
           ${this.renderPropKeysConfigRow(
-            'Sort by',
-            this.uncommittedSortingKeys,
-            (newKeys) => (this.uncommittedSortingKeys = newKeys)
-          )}
+      'Sort by',
+      this.uncommittedSortingKeys,
+      (newKeys) => (this.uncommittedSortingKeys = newKeys),
+  )}
           ${this.renderPropKeysConfigRow(
-            'Group by',
-            this.uncommittedGroupingKeys,
-            (newKeys) => (this.uncommittedGroupingKeys = newKeys)
-          )}
+      'Group by',
+      this.uncommittedGroupingKeys,
+      (newKeys) => (this.uncommittedGroupingKeys = newKeys),
+  )}
           </tr>
         </table>
         <mwc-button
@@ -118,14 +118,14 @@ export class TestVariantsTableConfigWidgetElement extends MobxLitElement {
           dense
           unelevated
           @click=${() => {
-            this.uncommittedColumnKeys = this.invState.defaultColumnKeys;
-            this.uncommittedSortingKeys = this.invState.defaultSortingKeys;
-            this.uncommittedGroupingKeys = this.invState.defaultGroupingKeys;
+    this.uncommittedColumnKeys = this.invState.defaultColumnKeys;
+    this.uncommittedSortingKeys = this.invState.defaultSortingKeys;
+    this.uncommittedGroupingKeys = this.invState.defaultGroupingKeys;
 
-            // this.uncommittedXXXKeys are not observables.
-            // Manually trigger an updated.
-            this.update(new Map());
-          }}
+    // this.uncommittedXXXKeys are not observables.
+    // Manually trigger an updated.
+    this.update(new Map());
+  }}
         >
           Reset to default
         </mwc-button>

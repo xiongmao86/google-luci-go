@@ -52,6 +52,7 @@ export function SignIn({ identity, email, picture }: SignInProps) {
       {picture && (
         <img
           src={picture}
+          alt="user avatar"
           css={{ margin: '2px 3px', height: '36px', width: '36px', borderRadius: '6px', overflow: 'hidden' }}
         />
       )}

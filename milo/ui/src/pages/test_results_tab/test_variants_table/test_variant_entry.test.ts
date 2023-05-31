@@ -75,21 +75,21 @@ const cluster3: Cluster = {
 @provider
 class TestVariantEntryTestContextElement extends LitElement {
   @provideStore()
-  store!: StoreInstance;
+    store!: StoreInstance;
 
   @provideNotifier()
-  notifier: Notifier = {
-    subscribe(ele) {
-      ele.notify();
-    },
-    unsubscribe(_ele) {},
-  };
+    notifier: Notifier = {
+      subscribe(ele) {
+        ele.notify();
+      },
+      unsubscribe(_ele) {},
+    };
 
   @provideProject()
-  proj = 'proj';
+    proj = 'proj';
 
   @provideTestTabUrl()
-  testTabUrl = 'https://test.com/test-results';
+    testTabUrl = 'https://test.com/test-results';
 
   protected render() {
     return html`<slot></slot>`;

@@ -40,8 +40,8 @@ export class TextDiffArtifactElement extends MobxLitElement {
   @computed
   private get content$(): IPromiseBasedObservable<string> {
     return fromPromise(
-      // TODO(crbug/1206109): use permanent raw artifact URL.
-      fetch(urlSetSearchQueryParam(this.artifact.fetchUrl, 'n', ARTIFACT_LENGTH_LIMIT)).then((res) => res.text())
+        // TODO(crbug/1206109): use permanent raw artifact URL.
+        fetch(urlSetSearchQueryParam(this.artifact.fetchUrl, 'n', ARTIFACT_LENGTH_LIMIT)).then((res) => res.text()),
     );
   }
 

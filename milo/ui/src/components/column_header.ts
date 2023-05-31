@@ -63,9 +63,9 @@ export class ColumnHeaderElement extends MobxLitElement {
       <milo-drag-tracker
         id="resizer"
         @drag=${(e: DragEvent) => {
-          widthDiff = e.detail.dx;
+    widthDiff = e.detail.dx;
           this.resizeColumn!(widthDiff, false);
-        }}
+  }}
         @dragend=${() => this.resizeColumn!(widthDiff, true)}
       ></milo-drag-tracker>
     `;

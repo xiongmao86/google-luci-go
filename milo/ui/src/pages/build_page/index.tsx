@@ -112,13 +112,13 @@ export const BuildPage = observer(() => {
   }, [store, project, bucket, builder, buildNumOrId]);
 
   const customBugLink = unwrapOrElse(
-    () => store.buildPage.customBugLink,
-    (err) => {
-      console.error('failed to get the custom bug link', err);
-      // Failing to get the bug link is Ok. Some users (e.g. CrOS partners)
-      // may have access to the build but not the project configuration.
-      return null;
-    }
+      () => store.buildPage.customBugLink,
+      (err) => {
+        console.error('failed to get the custom bug link', err);
+        // Failing to get the bug link is Ok. Some users (e.g. CrOS partners)
+        // may have access to the build but not the project configuration.
+        return null;
+      },
   );
 
   const build = store.buildPage.build;
@@ -131,9 +131,9 @@ export const BuildPage = observer(() => {
     document.title = documentTitle;
   }, [documentTitle]);
 
-  const faviconUrl = build
-    ? `/static/common/favicon/${STATUS_FAVICON_MAP[build.data.status]}-32.png`
-    : '/static/common/favicon/milo-32.png';
+  const faviconUrl = build ?
+    `/static/common/favicon/${STATUS_FAVICON_MAP[build.data.status]}-32.png` :
+    '/static/common/favicon/milo-32.png';
   useEffect(() => {
     document.getElementById('favicon')?.setAttribute('href', faviconUrl);
   }, [faviconUrl]);
@@ -146,15 +146,15 @@ export const BuildPage = observer(() => {
           css={{
             backgroundColor: 'var(--block-background-color)',
             padding: '6px 16px',
-            fontFamily: "'Google Sans', 'Helvetica Neue', sans-serif",
+            fontFamily: '\'Google Sans\', \'Helvetica Neue\', sans-serif',
             fontSize: '14px',
             display: 'flex',
           }}
         >
           <div
             css={{
-              flex: '0 auto',
-              fontSize: '0px',
+              'flex': '0 auto',
+              'fontSize': '0px',
               '& > *': {
                 fontSize: '14px',
               },
@@ -172,7 +172,7 @@ export const BuildPage = observer(() => {
           {customBugLink && (
             <>
               <div css={delimiter}></div>
-              <a href={customBugLink} target="_blank">
+              <a href={customBugLink} target="_blank" rel="noreferrer">
                 File a bug
               </a>
             </>
@@ -184,9 +184,9 @@ export const BuildPage = observer(() => {
                 onClick={(e) => {
                   const switchVerTemporarily = e.metaKey || e.shiftKey || e.ctrlKey || e.altKey;
                   trackEvent(
-                    GA_CATEGORIES.LEGACY_BUILD_PAGE,
+                      GA_CATEGORIES.LEGACY_BUILD_PAGE,
                     switchVerTemporarily ? GA_ACTIONS.SWITCH_VERSION_TEMP : GA_ACTIONS.SWITCH_VERSION,
-                    window.location.href
+                    window.location.href,
                   );
 
                   if (switchVerTemporarily) {

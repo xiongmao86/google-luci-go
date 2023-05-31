@@ -54,9 +54,9 @@ export const ActionsSection = observer(({ openDialog }: ActionsSectionProps) => 
   let tooltip = '';
   if (!canCancel) {
     tooltip =
-      build.cancelTime === null
-        ? 'You have no permission to cancel this build.'
-        : 'The build is already scheduled to be canceled.';
+      build.cancelTime === null ?
+        'You have no permission to cancel this build.' :
+        'The build is already scheduled to be canceled.';
   }
 
   return (

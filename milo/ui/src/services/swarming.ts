@@ -63,7 +63,7 @@ export class BotsService {
     this.callFn = (method: string, message: object) => client.call(BotsService.SERVICE, method, message);
   }
 
-  async ListBots(req: BotsRequest) {
+  async listBots(req: BotsRequest) {
     return (await this.callFn('ListBots', req)) as BotInfoListResponse;
   }
 }

@@ -190,12 +190,12 @@ export class TestLoader {
 
     this.loadingReqCount++;
     this.loadPromise = this.loadPromise
-      .then(() => this.loadNextTestVariantsInternal(pageSize))
-      .then(
-        action(() => {
-          this.loadingReqCount--;
-        })
-      );
+        .then(() => this.loadNextTestVariantsInternal(pageSize))
+        .then(
+            action(() => {
+              this.loadingReqCount--;
+            }),
+        );
     if (!this.firstLoadPromise) {
       this.firstLoadPromise = this.loadPromise;
     }

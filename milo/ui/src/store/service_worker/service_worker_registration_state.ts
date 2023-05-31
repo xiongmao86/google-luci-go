@@ -22,76 +22,76 @@ import { ServiceWorkerState } from './service_worker_state';
  * observable.
  */
 export const ServiceWorkerRegistrationState = types
-  .model('ServiceWorkerRegistrationState', {
-    id: types.optional(types.identifierNumber, () => Math.random()),
-    installing: types.maybe(ServiceWorkerState),
-    waiting: types.maybe(ServiceWorkerState),
-  })
-  .volatile(() => ({
-    registration: null as ServiceWorkerRegistration | null,
-  }))
-  .actions((self) => ({
-    _set(key: 'installing' | 'waiting', serviceWorker: ServiceWorker | null) {
-      if (!serviceWorker) {
-        self[key] = undefined;
-        return;
-      }
+    .model('ServiceWorkerRegistrationState', {
+      id: types.optional(types.identifierNumber, () => Math.random()),
+      installing: types.maybe(ServiceWorkerState),
+      waiting: types.maybe(ServiceWorkerState),
+    })
+    .volatile(() => ({
+      registration: null as ServiceWorkerRegistration | null,
+    }))
+    .actions((self) => ({
+      _set(key: 'installing' | 'waiting', serviceWorker: ServiceWorker | null) {
+        if (!serviceWorker) {
+          self[key] = undefined;
+          return;
+        }
 
-      const state = ServiceWorkerState.create();
-      self[key] = state;
-      state.init(serviceWorker);
-    },
-    init(registration: ServiceWorkerRegistration) {
-      if (self.registration) {
-        throw new Error('already initialized');
-      }
-      self.registration = registration;
-      this._set('installing', registration.installing);
-      this._set('waiting', registration.waiting);
-
-      const onUpdateFound = () => {
+        const state = ServiceWorkerState.create();
+        self[key] = state;
+        state.init(serviceWorker);
+      },
+      init(registration: ServiceWorkerRegistration) {
+        if (self.registration) {
+          throw new Error('already initialized');
+        }
+        self.registration = registration;
         this._set('installing', registration.installing);
-      };
-      registration.addEventListener('updatefound', onUpdateFound);
-    },
-    afterCreate() {
-      addDisposer(
-        self,
-        // Keep track of the installing service worker state.
-        reaction(
-          () => [self.installing?.serviceWorker, self.installing?.state] as const,
-          ([sw]) => {
-            if (!sw) {
-              return;
-            }
-            if (sw.state !== 'installing') {
-              this._set('installing', null);
-            }
-            if (sw.state === 'installed') {
-              this._set('waiting', sw);
-            }
-          },
-          { fireImmediately: true }
-        )
-      );
+        this._set('waiting', registration.waiting);
 
-      addDisposer(
-        self,
-        // Keep track of the waiting service worker state.
-        reaction(
-          () => [self.waiting?.serviceWorker, self.waiting?.state] as const,
-          ([sw]) => {
-            if (!sw) {
-              return;
-            }
-            if (sw.state !== 'installed') {
-              this._set('waiting', null);
-            }
-          },
-          { fireImmediately: true }
-        )
-      );
-    },
-  }));
+        const onUpdateFound = () => {
+          this._set('installing', registration.installing);
+        };
+        registration.addEventListener('updatefound', onUpdateFound);
+      },
+      afterCreate() {
+        addDisposer(
+            self,
+            // Keep track of the installing service worker state.
+            reaction(
+                () => [self.installing?.serviceWorker, self.installing?.state] as const,
+                ([sw]) => {
+                  if (!sw) {
+                    return;
+                  }
+                  if (sw.state !== 'installing') {
+                    this._set('installing', null);
+                  }
+                  if (sw.state === 'installed') {
+                    this._set('waiting', sw);
+                  }
+                },
+                { fireImmediately: true },
+            ),
+        );
+
+        addDisposer(
+            self,
+            // Keep track of the waiting service worker state.
+            reaction(
+                () => [self.waiting?.serviceWorker, self.waiting?.state] as const,
+                ([sw]) => {
+                  if (!sw) {
+                    return;
+                  }
+                  if (sw.state !== 'installed') {
+                    this._set('waiting', null);
+                  }
+                },
+                { fireImmediately: true },
+            ),
+        );
+      },
+    }));
 
 export type ServiceWorkerRegistrationStateInstance = Instance<typeof ServiceWorkerRegistrationState>;

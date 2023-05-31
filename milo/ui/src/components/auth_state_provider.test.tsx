@@ -60,19 +60,19 @@ describe('AuthStateProvider', () => {
 
   it('e2e', async () => {
     const tokenConsumerCBSpy = jest.fn(
-      (_getIdToken: ReturnType<typeof useGetIdToken>, _getAccessToken: ReturnType<typeof useGetAccessToken>) => {}
+        (_getIdToken: ReturnType<typeof useGetIdToken>, _getAccessToken: ReturnType<typeof useGetAccessToken>) => {},
     );
     const identityConsumerCBSpy = jest.fn((_identity: string) => {});
 
     render(
-      <StoreProvider value={store}>
-        <AuthStateProvider
-          initialValue={{ identity: 'identity-1', idToken: 'id-token-1', accessToken: 'access-token-1' }}
-        >
-          <IdentityConsumer renderCallback={identityConsumerCBSpy} />
-          <TokenConsumer renderCallback={tokenConsumerCBSpy} />
-        </AuthStateProvider>
-      </StoreProvider>
+        <StoreProvider value={store}>
+          <AuthStateProvider
+            initialValue={{ identity: 'identity-1', idToken: 'id-token-1', accessToken: 'access-token-1' }}
+          >
+            <IdentityConsumer renderCallback={identityConsumerCBSpy} />
+            <TokenConsumer renderCallback={tokenConsumerCBSpy} />
+          </AuthStateProvider>
+        </StoreProvider>,
     );
 
     await jest.runAllTimersAsync();

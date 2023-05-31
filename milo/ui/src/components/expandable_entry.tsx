@@ -132,7 +132,7 @@ export class ExpandableEntryElement extends MobxLitElement {
    */
   @observable.ref contentRuler: 'visible' | 'invisible' | 'none' = 'visible';
 
-  onToggle = (_isExpanded: boolean) => {};
+  onToggle = (_isExpanded: boolean) => {/* do nothing by default */};
 
   @observable.ref private _expanded = false;
   get expanded() {
@@ -160,15 +160,15 @@ export class ExpandableEntryElement extends MobxLitElement {
       <div
         id="body"
         style=${styleMap({
-          'grid-template-columns': this.contentRuler === 'none' ? '1fr' : '24px 1fr',
-        })}
+    'grid-template-columns': this.contentRuler === 'none' ? '1fr' : '24px 1fr',
+  })}
       >
         <div
           id="content-ruler"
           style=${styleMap({
-            display: this.contentRuler === 'none' ? 'none' : '',
-            visibility: this.contentRuler === 'invisible' ? 'hidden' : '',
-          })}
+    display: this.contentRuler === 'none' ? 'none' : '',
+    visibility: this.contentRuler === 'invisible' ? 'hidden' : '',
+  })}
         ></div>
         <slot name="content" style=${styleMap({ display: this.expanded ? '' : 'none' })}></slot>
       </div>

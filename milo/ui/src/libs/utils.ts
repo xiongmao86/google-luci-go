@@ -52,6 +52,17 @@ export function unwrapOrElse<T>(fn: () => T, onErr: (err: unknown) => T): T {
   }
 }
 
+/**
+ * A utility function that replaces non-null assertion (e.g. `value!`) with a
+ * runtime check.
+ */
+export function assertNonNullable<T>(value: T): NonNullable<T> {
+  if (value === null || value === undefined) {
+    throw new Error('value is not NonNullable');
+  }
+  return value;
+}
+
 // Generates URL for collecting feedback.
 export function genFeedbackUrl() {
   const feedbackComment =
@@ -156,13 +167,14 @@ export function deferred<T = void>(): [
   promise: Promise<T>,
   resolve: (value: T | PromiseLike<T>) => void,
   reject: (reason?: unknown) => void
-] {
+  ] {
   let resolvePromise: (value: T | PromiseLike<T>) => void;
   let rejectPromise: (reason?: unknown) => void;
   const promise = new Promise<T>((resolve, reject) => {
     resolvePromise = resolve;
     rejectPromise = reject;
   });
+  // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
   return [promise, resolvePromise!, rejectPromise!];
 }
 
@@ -176,10 +188,10 @@ export function deferred<T = void>(): [
  *  otherwise.
  */
 export function createStaticTrustedURL<T extends string>(
-  policy: string,
-  // Force the URL to be a static string so the function can't be misused to
-  // trust URLs from user input.
-  staticUrl: string extends T ? never : T
+    policy: string,
+    // Force the URL to be a static string so the function can't be misused to
+    // trust URLs from user input.
+    staticUrl: string extends T ? never : T,
 ) {
   return (
     self.trustedTypes?.createPolicy(policy, { createScriptURL: (_) => staticUrl }).createScriptURL('') || staticUrl
@@ -192,6 +204,6 @@ export function createStaticTrustedURL<T extends string>(
  * @param projectOrRealm a LUCI project name or a realm
  * @returns a LUCI project name
  */
-export function extractProject(projectOrRealm:string): string {
-  return projectOrRealm.split(":",2)[0]
+export function extractProject(projectOrRealm: string): string {
+  return projectOrRealm.split(':', 2)[0];
 }
