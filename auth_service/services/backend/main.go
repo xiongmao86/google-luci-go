@@ -22,6 +22,8 @@ import (
 	// NOTE: this must go before anything that depends on validation globals,
 	// e.g. cfgcache.Register in srvcfg files in allowlistcfg/ or oauthcfg/.
 	"go.chromium.org/luci/auth_service/internal/configs/validation"
+	"go.chromium.org/luci/auth_service/internal/realmsinternals"
+	"go.chromium.org/luci/config"
 
 	"context"
 
@@ -30,6 +32,7 @@ import (
 	"go.chromium.org/luci/server/module"
 
 	"go.chromium.org/luci/auth_service/impl"
+	"go.chromium.org/luci/auth_service/impl/info"
 	"go.chromium.org/luci/auth_service/impl/model"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/allowlistcfg"
 	"go.chromium.org/luci/auth_service/internal/configs/srvcfg/oauthcfg"
@@ -43,6 +46,9 @@ func main() {
 	}
 
 	impl.Main(modules, func(srv *server.Server) error {
+		// Inject app version into the root context so request handlers can use it.
+		srv.Context = info.SetImageVersion(srv.Context, srv.Options.ImageVersion())
+
 		cron.RegisterHandler("update-config", func(ctx context.Context) error {
 			// ip_allowlist.cfg handling.
 			if err := allowlistcfg.Update(ctx); err != nil {
@@ -89,11 +95,15 @@ func main() {
 			if err := permissionscfg.Update(ctx); err != nil {
 				return err
 			}
-			permscfg, err := permissionscfg.Get(ctx)
+			cfgMeta := &config.Meta{}
+			permscfg, err := permissionscfg.GetConfigWithMeta(ctx, cfgMeta)
 			if err != nil {
 				return err
 			}
 			if err := model.UpdateAuthRealmsGlobals(ctx, permscfg, true); err != nil {
+				return err
+			}
+			if err := realmsinternals.RefetchConfig(ctx, permscfg, cfgMeta, true); err != nil {
 				return err
 			}
 			return nil

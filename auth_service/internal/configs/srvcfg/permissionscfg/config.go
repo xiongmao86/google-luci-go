@@ -33,6 +33,11 @@ func Get(ctx context.Context) (*configspb.PermissionsConfig, error) {
 	return cfg.(*configspb.PermissionsConfig), err
 }
 
+func GetConfigWithMeta(ctx context.Context, meta *config.Meta) (*configspb.PermissionsConfig, error) {
+	cfg, err := cachedPermissionsCfg.Get(ctx, meta)
+	return cfg.(*configspb.PermissionsConfig), err
+}
+
 // SetConfig installs the cfg into the context ctx.
 func SetConfig(ctx context.Context, cfg *configspb.PermissionsConfig) error {
 	return cachedPermissionsCfg.Set(ctx, cfg, &config.Meta{})
@@ -42,6 +47,6 @@ func SetConfig(ctx context.Context, cfg *configspb.PermissionsConfig) error {
 //
 // It is then used by all requests that go through Middleware.
 func Update(ctx context.Context) error {
-	_, err := cachedPermissionsCfg.Update(ctx, nil)
+	_, err := cachedPermissionsCfg.Update(ctx, &config.Meta{})
 	return err
 }

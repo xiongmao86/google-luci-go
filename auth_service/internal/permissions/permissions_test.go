@@ -105,7 +105,7 @@ func TestPermissionsDBGeneration(t *testing.T) {
 				}
 			},
 		}
-		db, err := NewPermissionsDB(cfg, config.Meta{
+		db, err := NewPermissionsDB(cfg, &config.Meta{
 			Revision: "123",
 		})
 		So(err, ShouldBeNil)

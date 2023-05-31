@@ -247,7 +247,7 @@ type AuthProjectRealms struct {
 	// to include modification details related to this entity.
 	AuthVersionedEntityMixin
 
-	Kind string `gae:"$kind,AuthProjectRealms"`
+	Kind string `gae:"$kind,AuthProjectRealmsV2"`
 	ID   string `gae:"$id"`
 
 	Parent *datastore.Key `gae:"$parent"`
@@ -272,7 +272,7 @@ type AuthProjectRealms struct {
 //
 // ID is always meta, the parent entity is the corresponding AuthProjectRealms.
 type AuthProjectRealmsMeta struct {
-	Kind string `gae:"$kind,AuthProjectRealmsMeta"`
+	Kind string `gae:"$kind,AuthProjectRealmsV2Meta"`
 	ID   string `gae:"$id,meta"`
 
 	Parent *datastore.Key `gae:"$parent"`
@@ -495,7 +495,7 @@ func makeAuthRealmsGlobals(ctx context.Context) *AuthRealmsGlobals {
 // makeAuthProjectRealms is a convenience function for creating an AuthProjectRealms for a given project.
 func makeAuthProjectRealms(ctx context.Context, project string) *AuthProjectRealms {
 	return &AuthProjectRealms{
-		Kind:   "AuthProjectRealms",
+		Kind:   "AuthProjectRealmsV2",
 		ID:     project,
 		Parent: RootKey(ctx),
 	}
@@ -503,23 +503,23 @@ func makeAuthProjectRealms(ctx context.Context, project string) *AuthProjectReal
 
 // projectRealmsKey is a convenience function for getting a key for an AuthProjectRealms.
 func projectRealmsKey(ctx context.Context, project string) *datastore.Key {
-	return datastore.NewKey(ctx, "AuthProjectRealms", project, 0, RootKey(ctx))
+	return datastore.NewKey(ctx, "AuthProjectRealmsV2", project, 0, RootKey(ctx))
 }
 
 // makeAuthProjectRealmsMeta is a convenience function for creating an AuthProjectRealms meta for a given
 // project.
 func makeAuthProjectRealmsMeta(ctx context.Context, project string) *AuthProjectRealmsMeta {
 	return &AuthProjectRealmsMeta{
-		Kind:   "AuthProjectRealmsMeta",
+		Kind:   "AuthProjectRealmsV2Meta",
 		ID:     "meta",
 		Parent: projectRealmsKey(ctx, project),
 	}
 }
 
 // projectID is for checking the project that an AuthProjectRealmsMeta is connected to.
-func (aprm *AuthProjectRealmsMeta) projectID() (string, error) {
-	if aprm.Parent.Kind() != "AuthProjectRealms" {
-		return "", fmt.Errorf("incorrect key pattern for AuthProjectRealmsMeta %s", aprm.ID)
+func (aprm *AuthProjectRealmsMeta) ProjectID() (string, error) {
+	if aprm.Parent.Kind() != "AuthProjectRealmsV2" {
+		return "", fmt.Errorf("incorrect key pattern for AuthProjectRealmsV2Meta %s", aprm.ID)
 	}
 	return aprm.Parent.StringID(), nil
 }
@@ -1445,13 +1445,18 @@ func GetAuthProjectRealms(ctx context.Context, project string) (*AuthProjectReal
 //
 // Returns error if Get from datastore failed
 // Returns error if transaction delete failed
-func DeleteAuthProjectRealms(ctx context.Context, project string) error {
+func DeleteAuthProjectRealms(ctx context.Context, project string, dryRun bool) error {
 	return runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
 		authProjectRealms, err := GetAuthProjectRealms(ctx, project)
 		if err != nil {
 			return err
 		}
-		return commitEntity(authProjectRealms, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), true)
+		if dryRun {
+			logging.Infof(ctx, "dryRun deleting:\n%+v", authProjectRealms)
+			return nil
+		} else {
+			return commitEntity(authProjectRealms, clock.Now(ctx).UTC(), auth.CurrentIdentity(ctx), true)
+		}
 	})
 }
 
@@ -1488,7 +1493,7 @@ type ExpandedRealms struct {
 //		Failed to create new AuthProjectRealm entity
 //		Failed to update AuthProjectRealm entity
 //		Failed to put AuthProjectRealmsMeta entity
-func UpdateAuthProjectRealms(ctx context.Context, eRealms []*ExpandedRealms, permsRev string) error {
+func UpdateAuthProjectRealms(ctx context.Context, eRealms []*ExpandedRealms, permsRev string, dryRun bool) error {
 	return runAuthDBChange(ctx, func(ctx context.Context, commitEntity commitAuthEntity) error {
 		metas := []*AuthProjectRealmsMeta{}
 		existing := []*AuthProjectRealms{}
@@ -1499,7 +1504,7 @@ func UpdateAuthProjectRealms(ctx context.Context, eRealms []*ExpandedRealms, per
 			}
 			existing = append(existing, currentProjectRealms)
 		}
-
+		logging.Infof(ctx, "got erealms done")
 		now := clock.Now(ctx).UTC()
 		for idx, r := range eRealms {
 			realms, err := proto.Marshal(r.Realms)
@@ -1512,16 +1517,30 @@ func UpdateAuthProjectRealms(ctx context.Context, eRealms []*ExpandedRealms, per
 				newRealm.Realms = realms
 				newRealm.ConfigRev = r.CfgRev.ConfigRev
 				newRealm.PermsRev = permsRev
-				if err := commitEntity(newRealm, now, auth.CurrentIdentity(ctx), false); err != nil {
-					return errors.Annotate(err, "failed to create new AuthProjectRealm %s", r.CfgRev.ProjectID).Err()
+				if dryRun {
+					logging.Infof(ctx, "creating:\n%+v", newRealm)
+				} else {
+					if err := commitEntity(newRealm, now, auth.CurrentIdentity(ctx), false); err != nil {
+						return errors.Annotate(err, "failed to create new AuthProjectRealmV2 %s", r.CfgRev.ProjectID).Err()
+					}
 				}
 			} else if !bytes.Equal(existing[idx].Realms, realms) {
+				expR := &protocol.Realms{}
+				if err := proto.Unmarshal(existing[idx].Realms, expR); err != nil {
+					return err
+				}
+				logging.Infof(ctx, "existing[idx].Realms %v\n", expR)
 				// update
 				existing[idx].Realms = realms
 				existing[idx].ConfigRev = r.CfgRev.ConfigRev
 				existing[idx].PermsRev = permsRev
-				if err := commitEntity(existing[idx], now, auth.CurrentIdentity(ctx), false); err != nil {
-					return errors.Annotate(err, "failed to update AuthProjectRealm %s", r.CfgRev.ProjectID).Err()
+				if dryRun {
+					logging.Infof(ctx, "updating:\n%+v\n", existing[idx])
+					logging.Infof(ctx, "expandedRealms: %v\n", r.Realms)
+				} else {
+					if err := commitEntity(existing[idx], now, auth.CurrentIdentity(ctx), false); err != nil {
+						return errors.Annotate(err, "failed to update AuthProjectRealm %s", r.CfgRev.ProjectID).Err()
+					}
 				}
 			} else {
 				logging.Infof(ctx, "configs are fresh!")
@@ -1534,8 +1553,14 @@ func UpdateAuthProjectRealms(ctx context.Context, eRealms []*ExpandedRealms, per
 			currentMeta.ModifiedTS = now
 			metas = append(metas, currentMeta)
 		}
-		if err := datastore.Put(ctx, metas); err != nil {
-			return errors.Annotate(err, "failed trying to put AuthProjectRealmsMeta").Err()
+		if dryRun {
+			for _, meta := range metas {
+				logging.Infof(ctx, "putting meta:\n%+v", meta)
+			}
+		} else {
+			if err := datastore.Put(ctx, metas); err != nil {
+				return errors.Annotate(err, "failed trying to put AuthProjectRealmsV2Meta").Err()
+			}
 		}
 		return nil
 	})
@@ -1561,11 +1586,11 @@ func GetAuthProjectRealmsMeta(ctx context.Context, project string) (*AuthProject
 //
 // Returns an annotated error.
 func GetAllAuthProjectRealmsMeta(ctx context.Context) ([]*AuthProjectRealmsMeta, error) {
-	query := datastore.NewQuery("AuthProjectRealmsMeta").Ancestor(RootKey(ctx))
+	query := datastore.NewQuery("AuthProjectRealmsV2Meta").Ancestor(RootKey(ctx))
 	var authProjectRealmsMeta []*AuthProjectRealmsMeta
 	err := datastore.GetAll(ctx, query, &authProjectRealmsMeta)
 	if err != nil {
-		return nil, errors.Annotate(err, "error getting all AuthProjectRealmsMeta entities").Err()
+		return nil, errors.Annotate(err, "error getting all AuthProjectRealmsV2Meta entities").Err()
 	}
 	return authProjectRealmsMeta, nil
 }
