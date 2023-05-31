@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30f92d9a_ec4468d1",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-31T01:39:13Z",
+      "side": 1,
+      "message": "nit: If the intent is to hide rows which are no longer recently unexpected (N.B. this is probably a rather small number, it takes 30 or 90 days to fall out of this category IIRC?), this should be in a HAVING clause after grouping.\n\nIf the intent on the other hand is to filter to the has_recent_unexpected_results partition for both test_variant_segments_updates and test_variant_segments, it may be worth pushing this filter down to the test_variant_segment_updates query above.",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "091154a7b94f5c5600c1e9c9d25265cac0a28761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
