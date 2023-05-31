@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "07e8f45e_62478e5b",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-05-31T01:44:09Z",
+      "side": 1,
+      "message": "I would suggest selecting the project and test_id fields separately here, and using those in the SELECT in line 62/63 instead of `row.project`, `row.test_id`. This will make it far more likely BigQuery is able to push down project and test_id predicates applied by the consumer of the view down to the test_variant_segment_updates and test_variant_segments tables and thereby take advantage of clustering.\n\nE.g. if the client does\n```\nSELECT * FROM test_variant_segments WHERE project \u003d \u0027blah\u0027\n```\nthis will hopefully mean clustering is used to only query data from that project. It would be good to verify this experimentally.",
+      "revId": "091154a7b94f5c5600c1e9c9d25265cac0a28761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30f92d9a_ec4468d1",
         "filename": "analysis/internal/views/ensure_views_cron.go",
         "patchSetId": 5
