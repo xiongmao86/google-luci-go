@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e74b35bc_d48a1a85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-05-31T22:53:17Z",
+      "side": 1,
+      "message": "ah, nvm. I was confused between Submission and ResetTrigger. This CL is to replace the reset-trigger logic with a long op. This doesn\u0027t replace the submit operation with a long op.",
+      "parentUuid": "c4008ba7_b1fcde2f",
+      "revId": "aae4b603a0272471b0da861a4e229ea5f494c2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47f724d0_d5fd9744",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "I think it is unexpected that there is a reset trigger long op because all CLs appears to be submitted. Note that we don\u0027t reset trigger on submitted CL. I can add a check on whether there is a reset trigger long op and log an error for that (maybe also skipping impl.endRun). WDYT?",
       "parentUuid": "47f724d0_d5fd9744",
+      "range": {
+        "startLine": 303,
+        "startChar": 3,
+        "endLine": 310,
+        "endChar": 14
+      },
+      "revId": "aae4b603a0272471b0da861a4e229ea5f494c2a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba0e677_a4325723",
+        "filename": "cv/internal/run/impl/handler/submit.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-05-31T22:53:17Z",
+      "side": 1,
+      "message": "Here, too. I was confused between Submission and reset_trigger. You are right that we don\u0027t reset triggers on submitted CLs. There is no reason to check for the long op.",
+      "parentUuid": "67fc529e_5c2d321b",
       "range": {
         "startLine": 303,
         "startChar": 3,
