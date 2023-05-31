@@ -17,6 +17,7 @@ package rpc
 import (
 	"context"
 
+	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/grpc/appstatus"
 	"go.chromium.org/luci/milo/internal/projectconfig"
@@ -48,8 +49,13 @@ func (s *MiloInternalService) GetProjectCfg(ctx context.Context, req *milopb.Get
 	if err != nil {
 		return nil, err
 	}
+	metadataConfig := &projectconfigpb.MetadataConfig{}
+	if err := proto.Unmarshal(project.MetadataConfig, metadataConfig); err != nil {
+		return nil, err
+	}
 	return &projectconfigpb.Project{
 		LogoUrl:        project.LogoURL,
 		BugUrlTemplate: project.BugURLTemplate,
+		MetadataConfig: metadataConfig,
 	}, nil
 }
