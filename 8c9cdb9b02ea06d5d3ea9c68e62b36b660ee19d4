@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fda858db_5fa8ef5b",
+        "filename": "analysis/internal/changepoints/proto/spanner.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-01T23:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3ad5056_320205da",
+      "revId": "8c9cdb9b02ea06d5d3ea9c68e62b36b660ee19d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf71e54d_35b511f5",
@@ -41,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff4e76f_63172a57",
+        "filename": "analysis/internal/changepoints/proto/spanner.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-01T23:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf71e54d_35b511f5",
+      "range": {
+        "startLine": 125,
+        "startChar": 3,
+        "endLine": 125,
+        "endChar": 22
+      },
+      "revId": "8c9cdb9b02ea06d5d3ea9c68e62b36b660ee19d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06ffd32e_7e811ed2",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-05-31T02:17:37Z",
       "side": 1,
       "message": "Actually 1 + 3 + 7 \u003d 11 :P",
+      "range": {
+        "startLine": 132,
+        "startChar": 18,
+        "endLine": 132,
+        "endChar": 25
+      },
+      "revId": "8c9cdb9b02ea06d5d3ea9c68e62b36b660ee19d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d800db07_85ceadca",
+        "filename": "analysis/internal/changepoints/proto/spanner.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-01T23:52:40Z",
+      "side": 1,
+      "message": "Thank you!",
+      "parentUuid": "06ffd32e_7e811ed2",
       "range": {
         "startLine": 132,
         "startChar": 18,
@@ -110,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a425216e_69361b35",
+        "filename": "analysis/internal/changepoints/proto/spanner.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-01T23:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "741b3980_92ef46c9",
+      "range": {
+        "startLine": 149,
+        "startChar": 52,
+        "endLine": 149,
+        "endChar": 67
+      },
+      "revId": "8c9cdb9b02ea06d5d3ea9c68e62b36b660ee19d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b62843e4_8edc7c0a",
@@ -123,6 +213,24 @@
       "writtenOn": "2023-05-31T02:17:37Z",
       "side": 1,
       "message": "I think the comments here is about expected, not unexpected?",
+      "revId": "8c9cdb9b02ea06d5d3ea9c68e62b36b660ee19d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8225ff7_bba5038d",
+        "filename": "analysis/internal/changepoints/proto/spanner.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-01T23:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b62843e4_8edc7c0a",
       "revId": "8c9cdb9b02ea06d5d3ea9c68e62b36b660ee19d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -157,6 +265,48 @@
       "writtenOn": "2023-05-31T02:17:37Z",
       "side": 1,
       "message": "Super nits: I think the full stop should be outside the bracket, not inside.",
+      "range": {
+        "startLine": 160,
+        "startChar": 80,
+        "endLine": 160,
+        "endChar": 81
+      },
+      "revId": "8c9cdb9b02ea06d5d3ea9c68e62b36b660ee19d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adca8427_205209be",
+        "filename": "analysis/internal/changepoints/proto/spanner.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-01T23:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f406d098_c2d3abc0",
+      "revId": "8c9cdb9b02ea06d5d3ea9c68e62b36b660ee19d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de56523b_af5fda91",
+        "filename": "analysis/internal/changepoints/proto/spanner.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-01T23:52:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14bd2269_b686c1c4",
       "range": {
         "startLine": 160,
         "startChar": 80,
