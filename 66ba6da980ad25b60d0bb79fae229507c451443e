@@ -70,6 +70,24 @@
       "parentUuid": "bac7a0b0_7462898c",
       "revId": "66ba6da980ad25b60d0bb79fae229507c451443e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27d68f71_960ad978",
+        "filename": "luci_notify/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-01T01:53:27Z",
+      "side": 0,
+      "message": "I see. LGTM then.",
+      "parentUuid": "303cf126_e1644054",
+      "revId": "66ba6da980ad25b60d0bb79fae229507c451443e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
