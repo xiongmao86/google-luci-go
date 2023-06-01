@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f41e0004_ca359a58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-01T06:27:59Z",
+      "side": 1,
+      "message": "Sounds like we\u0027re abandoning this one in favour of the fix.",
+      "revId": "ed2a70d41abed4678db7e42a01c98ac3f6d24916",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
