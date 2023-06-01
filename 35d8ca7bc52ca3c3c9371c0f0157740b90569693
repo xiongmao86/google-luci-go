@@ -105,6 +105,24 @@
       "parentUuid": "537572b1_6b93b809",
       "revId": "35d8ca7bc52ca3c3c9371c0f0157740b90569693",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "581b9b02_bc27263d",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-01T07:11:08Z",
+      "side": 1,
+      "message": "Discussed with Patrick offline, we came to an agreement with having a repeated errors field to store all the errors. In addition, add an additional numeric field to indicate how many errors are truncated due to the limit of 3 errors.\n\nAlso add additional validation for the new fields and corresponding unit tests.",
+      "parentUuid": "3b4bde86_310599fa",
+      "revId": "35d8ca7bc52ca3c3c9371c0f0157740b90569693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
