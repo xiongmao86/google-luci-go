@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e397a8_77d567a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-06-01T03:21:50Z",
+      "side": 1,
+      "message": "Thanks for implementing this! I posted a few minor comments from a read-through in case they\u0027re helpful.",
+      "revId": "12d189462f4b1893ffe389f5c9df2a03d6ecdf96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -16,6 +16,46 @@
       "message": "Hi Takuto, can you approve the go.mod change?",
       "revId": "7825fe8af06d05c0b3bf72b5e0fe8037bc57fbd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48cbd3a6_e3cd09a7",
+        "filename": "analysis/rpc/names.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-06-01T03:21:50Z",
+      "side": 1,
+      "message": "Just checking, is it intentional this is checking \u0027matches[2]\u0027 and not its path-unescaped version \u0027testID\u0027 that is ultimately returned on line 179?",
+      "range": {
+        "startLine": 176,
+        "startChar": 26,
+        "endLine": 176,
+        "endChar": 36
+      },
+      "revId": "7825fe8af06d05c0b3bf72b5e0fe8037bc57fbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "212f6c59_535cd07c",
+        "filename": "analysis/rpc/names.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-06-01T03:21:50Z",
+      "side": 1,
+      "message": "It\u0027s probably fine to use fmt.Errorf here and errors.Reason above? (Asking because I\u0027m not familiar with the motivation/effect of using errors.Reason instead of fmt.Errorf.)\n\nSimilarly in resultdb/pbutil/test_result.go.",
+      "revId": "7825fe8af06d05c0b3bf72b5e0fe8037bc57fbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [

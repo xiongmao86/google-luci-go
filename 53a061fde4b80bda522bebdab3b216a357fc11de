@@ -34,6 +34,24 @@
       "parentUuid": "64203bbb_977ca28e",
       "revId": "53a061fde4b80bda522bebdab3b216a357fc11de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "389ff408_2b5ba86b",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1568167
+      },
+      "writtenOn": "2023-06-01T03:21:50Z",
+      "side": 1,
+      "message": "Thanks for considering Unicode normalization. It\u0027s something Go import paths hasn\u0027t yet dealt with (https://pkg.go.dev/golang.org/x/mod/module#hdr-Unicode_Restrictions) but may get to in the future too (https://go.dev/issue/45549).",
+      "parentUuid": "85f919d7_280093d7",
+      "revId": "53a061fde4b80bda522bebdab3b216a357fc11de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
