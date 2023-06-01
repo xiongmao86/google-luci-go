@@ -99,6 +99,30 @@
       },
       "revId": "091154a7b94f5c5600c1e9c9d25265cac0a28761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc97c5bf_3cdb621e",
+        "filename": "analysis/internal/views/ensure_views_cron.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-01T05:02:01Z",
+      "side": 1,
+      "message": "Yes, I was thinking about this when writing the design doc and deciding to put the has_recent_unexpected_results partitioning on the _updates table.\n\nI think waiting 10 minutes for the 90 day retention to apply is totally fine. The 90 day retention in has_recent_unexpected_results is loose right now anyway, as it only gets applied when a new test verdict is exported.\n\nThe slot time reduction seems to be \u003e10x which is also great.",
+      "parentUuid": "8c6ed26b_1506553d",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "091154a7b94f5c5600c1e9c9d25265cac0a28761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
