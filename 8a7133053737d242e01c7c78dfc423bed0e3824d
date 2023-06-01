@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86dfda6d_66559870",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-01T07:06:27Z",
+      "side": 1,
+      "message": "Demo at https://mwarton-dot-luci-analysis-dev.uc.r.appspot.com/p/chromium/rules/71b796d6622f1f0a0e646ca30e46471a?selectedMetrics\u003dhuman-cls-failed-presubmit%2Ccritical-failures-exonerated%2Cfailures\u0026historyTimeRange\u003d7d\u0026annotated\u003dfalse\u0026tab\u003drecent-failures\u0026groupby\u003dbuilder",
+      "revId": "8a7133053737d242e01c7c78dfc423bed0e3824d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
