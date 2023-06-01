@@ -87,6 +87,24 @@
       "parentUuid": "6d2108ed_4f9dba76",
       "revId": "35d8ca7bc52ca3c3c9371c0f0157740b90569693",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b4bde86_310599fa",
+        "filename": "resultdb/proto/v1/failure_reason.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-01T04:22:37Z",
+      "side": 1,
+      "message": "1. See comment on b/284410265, I would like to see a stable ordering of errors. That said, I think it is orthogonal to the primary / secondary errors discussion.\nSee suggestion below as to how we can proceed.\n2. The systems we export to (BigQuery, LUCI Analysis) all have various limits to comply with, including maximum size of request/response and maximum row size. Currently, the most contraining limit I am aware of is 10 MB per BigQuery row exported. We have a BigQuery export in which rows are verdicts. As each verdict may contain up to 100 test results, this implies a budget of \u003c100 KB per test result.\nHaving inputs without clear and validated limits does not remove these hard limits and exposes us to increased risk of operational incidents, so I would like to see  limits imposed here.\n3. Capturing the stack traces is out of scope, but I would like to see the schema evolve in a way that will facilitate our long-term objectives, i.e. using a repeated message instead of a repeated string.\n\nSuggested approach\n\n```\nmessage FailureReason {\n   string primary_error_message \u003d 1;\n   \n   // Error represents a problem that caused a test to fail, such as a crash\n   // or expectation failure.\n   message Error {\n       // The error message. This should only be the error message and\n       // should not include any stack traces. An example would be the\n       // message from an Exception in a Java test.\n       //\n       // This message may be used to cluster related failures together.\n       //\n       // The size of the message must be equal to or smaller than 1024 bytes in\n       // UTF-8.\n       string message \u003d 1;\n   }\n\n   // The error(s) that caused the test to fail.\n   //\n   // If there is more than one error (e.g. due to multiple expectation failures),\n   // a stable sorting should be used. A recommended form of stable sorting is:\n   // - Fatal errors (errors that cause the test to terminate immediately first,\n   //   then\n   // - Within fatal/non-fatal errors, sort by chronological order\n   //   (earliest error first).\n   //\n   // Where this field is populated, errors[0].message shall match\n   // primary_error_message.\n   //\n   // At most 3 errors may be reported.\n   repeated Error errors \u003d 2; \n   \n   // Set if not all errors could be populated due to the limit of 3 errors.\n   bool is_errors_truncated \u003d 3;\n}\n```",
+      "parentUuid": "537572b1_6b93b809",
+      "revId": "35d8ca7bc52ca3c3c9371c0f0157740b90569693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
