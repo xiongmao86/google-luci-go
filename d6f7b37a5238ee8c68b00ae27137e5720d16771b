@@ -196,6 +196,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a966ccc_b55eef00",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-01T22:07:51Z",
+      "side": 1,
+      "message": "oh, I was meaning a dedicated queue just for import configs. like `import-configs`. Are you thinking out putting all different type of task in the same queue? In LUCI CV, we created dedicated queue for different functionality and we can configure the rate and retry parameter for different queues.",
+      "parentUuid": "6990a8bc_061300ad",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1751b671_62fe8380",
         "filename": "config_service/internal/cfgimporter/cfgimporter.go",
         "patchSetId": 2
@@ -325,6 +349,30 @@
       "side": 1,
       "message": "It\u0027s convenient to be []string. Otherwise in the later cleaning-up-stale-configset stage, it has to be iterated again to convert into string, which is unnecessary to increase time complexity and code length.  After all, it\u0027s an internal func where the internal purpose(i.e.[]string) supersede the generality purpose(i.e.[]config.Set). And the configsets are already ensured to be valid.",
       "parentUuid": "d1fd9e22_8058e3cd",
+      "range": {
+        "startLine": 116,
+        "startChar": 45,
+        "endLine": 116,
+        "endChar": 53
+      },
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89dd492a_7592e967",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-01T22:07:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4eea108f_540cd22e",
       "range": {
         "startLine": 116,
         "startChar": 45,
@@ -660,6 +708,30 @@
       "side": 1,
       "message": "I think it should still on behalf of luci-config service. But extract it to a param anyway, in case there is another usage.",
       "parentUuid": "0519ac8e_aa820f60",
+      "range": {
+        "startLine": 35,
+        "startChar": 37,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d09d6c6_e242637c",
+        "filename": "config_service/internal/clients/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-01T22:07:51Z",
+      "side": 1,
+      "message": "\u003e I think it should still on behalf of luci-config service.\n\nNot really. The project configs are distributed across all repos and the repos may grant access only to project scoped service account (pssa). If you use LUCI Config service account, you may get permission denied. Also, conceptually, the project config is considered as resource to the project so it\u0027s reasonable only the pssa is allowed to access it and LUCI Config must impersonate the pssa in order to get the Project config.\n\nAlso, can you revert this change for now, I didn\u0027t mean to ask you to extract this parameter out today. The scenario is a bit more complicated because not everyone is on pssa. Therefore, we need to implement a fallback logic when accessing Project config (something like [this](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/gerrit/prod.go;l\u003d60-106;drc\u003d18828e265006b0a31815ccb86c4ca8b699bcb146)). I\u0027d imagine there will be a new func like `NewProjectScopedGitilesClient` that encapsulate the fallback logic and eventually use auth.AsProject when everyone is on pssa.",
+      "parentUuid": "cc22eebb_57a74ac0",
       "range": {
         "startLine": 35,
         "startChar": 37,
