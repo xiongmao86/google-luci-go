@@ -26,9 +26,11 @@ const ProjectRePattern = `[a-z0-9\-]{1,40}`
 // ProjectRe matches validly formed LUCI Project names.
 var ProjectRe = regexp.MustCompile(`^` + ProjectRePattern + `$`)
 
-// TestIDRePattern is the regular expression pattern that matches
-// validly formed TestID.
-const TestIDRePattern = `[[:print:]]{1,512}`
+// TestIDRePattern is the regular expression pattern that matches a TestID.
+// However, this does not mean that the test ID is valid, it must be separately
+// checked with ValidateTestID as there are valid test IDs that cannot be checked
+// by regex.
+const TestIDRePattern = `[^/]{1,512}`
 
 // VariantHashRePattern is the regular expression pattern that matches
 // validly formed Variant Hash.
