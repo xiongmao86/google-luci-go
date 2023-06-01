@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "532b701d_19f9c449",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-01T02:48:22Z",
+      "side": 1,
+      "message": "Hi Takuto, can you approve the go.mod change?",
+      "revId": "7825fe8af06d05c0b3bf72b5e0fe8037bc57fbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
