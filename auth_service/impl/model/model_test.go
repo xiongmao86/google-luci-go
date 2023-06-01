@@ -574,10 +574,8 @@ func TestCreateAuthGroup(t *testing.T) {
 				_, err := CreateAuthGroup(ctx, group, false)
 				So(err, ShouldBeNil)
 
-				entities, err := getAllDatastoreEntities(ctx, "AuthGroupHistory", HistoricalRevisionKey(ctx, 1))
+				historicalEntity, err := GetHistoricalEntity(ctx, group)
 				So(err, ShouldBeNil)
-				So(entities, ShouldHaveLength, 1)
-				historicalEntity := entities[0]
 				So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthGroupHistory,\"foo\"")
 				So(getStringProp(historicalEntity, "description"), ShouldEqual, group.Description)
 				So(getStringProp(historicalEntity, "owners"), ShouldEqual, group.Owners)
