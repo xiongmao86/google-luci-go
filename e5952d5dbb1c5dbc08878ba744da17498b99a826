@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a272076_ac6bb6c8",
+        "filename": "milo/ui/.eslintrc.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-01T01:46:40Z",
+      "side": 1,
+      "message": "@mdraz@google.com\n\nIt turns out `\"extends\": [\"prettier\"]` does nothing but disabling some rules.\nUsing \"plugin:prettier/recommended\" also disable those rules but enabled the replacement rules defined by prettier.\n\nThis also helps us fixing the lit-html and typescript format issues.",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 33
+      },
+      "revId": "e5952d5dbb1c5dbc08878ba744da17498b99a826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

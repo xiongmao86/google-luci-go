@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f56a0502_19811a79",
+        "filename": "milo/ui/.eslintrc.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-01T01:46:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "23db6ec2_b2107c72",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 8
+      },
+      "revId": "653ee7df6a65cd597230a69ce6af5a8146276e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8a4c380_d36c2816",
@@ -71,6 +95,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e30e4fdf_a42bb024",
+        "filename": "milo/ui/.eslintrc.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-01T01:46:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ab482153_4e863213",
+      "range": {
+        "startLine": 76,
+        "startChar": 10,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "653ee7df6a65cd597230a69ce6af5a8146276e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7784b65c_c188c92a",
@@ -108,6 +156,30 @@
       "side": 1,
       "message": "this was added for React, the default settings did not work inside React JSX component code. You can experiment with it and see if it works without it as it might have been resolved since.",
       "parentUuid": "7784b65c_c188c92a",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 78
+      },
+      "revId": "653ee7df6a65cd597230a69ce6af5a8146276e4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c67fe76_7da4f0b2",
+        "filename": "milo/ui/.eslintrc.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-01T01:46:40Z",
+      "side": 1,
+      "message": "Turns out that\u0027s disabled by prettier.\nPrettier has a replacement rule for that.\nBut the prettier rule were not enabled.\nRemoved it in favor of using prettier directly.",
+      "parentUuid": "3a0f6aaf_91504d99",
       "range": {
         "startLine": 92,
         "startChar": 4,

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2652e7_1d7f6573",
+        "filename": "milo/ui/src/components/auto_complete.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-01T01:46:40Z",
+      "side": 1,
+      "message": "it\u0027s the eslint indent rule.\nThis is no longer an issue after we applied the prettier rule correctly (which also disabled the indent rule).",
+      "parentUuid": "09435499_98aa1f07",
+      "revId": "a7f638d52b570a6ff66babcd80f48341ba0b4dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef1f8dd4_6bacab5b",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c7bffc2_cf16a462",
+        "filename": "milo/ui/src/libs/prpc_client_ext.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-01T01:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef1f8dd4_6bacab5b",
+      "revId": "a7f638d52b570a6ff66babcd80f48341ba0b4dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a1c25bb_e9290132",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-05-31T04:40:29Z",
       "side": 1,
       "message": "yeah I remember this one, it was one of the reason why I had to turn off indentation for `.ts` files.\n\nI think the reason it is expected to be like this:\n\n```\n@consumeStore() store!: StoreInstance;\n```",
+      "revId": "a7f638d52b570a6ff66babcd80f48341ba0b4dd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "911aa2c9_1abe4c65",
+        "filename": "milo/ui/src/pages/artifact/image_diff_artifact_page.tsx",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-01T01:46:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a1c25bb_e9290132",
       "revId": "a7f638d52b570a6ff66babcd80f48341ba0b4dd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
