@@ -16,6 +16,24 @@
       "message": "I am not sure if it is safe to remove the assignment here, because it is used here as well https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/luci_notify/notify/pubsub.go;l\u003d391",
       "revId": "66ba6da980ad25b60d0bb79fae229507c451443e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e2e45d_99ed89bc",
+        "filename": "luci_notify/frontend/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-01T01:27:55Z",
+      "side": 0,
+      "message": "This CL uses Request.Context there too.",
+      "parentUuid": "91dea153_b5c3ad0b",
+      "revId": "66ba6da980ad25b60d0bb79fae229507c451443e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
