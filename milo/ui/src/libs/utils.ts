@@ -212,6 +212,6 @@ export function createStaticTrustedURL<T extends string>(
  * @param projectOrRealm a LUCI project name or a realm
  * @returns a LUCI project name
  */
-export function extractProject(projectOrRealm: string): string {
-  return projectOrRealm.split(':', 2)[0];
+export function extractProject(projectOrRealm:string): string {
+  return projectOrRealm.split(":",2)[0]
 }

@@ -53,7 +53,8 @@ export function TagsEntry({ tags }: TagsEntryProps) {
         </span>
       </ExpandableEntryHeader>
       <ExpandableEntryBody ruler="invisible">
-        <table css={{ width: 'fit-content', overflow: 'hidden' }}>
+        <table
+          css={{ width: 'fit-content', overflow: 'hidden' }}>
           <tbody>
             {tags.map((tag, i) => (
               <tr key={i}>

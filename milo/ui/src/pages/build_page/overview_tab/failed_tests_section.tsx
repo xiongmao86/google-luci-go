@@ -102,12 +102,8 @@ export const FailedTestSection = observer(() => {
     }
 
     for (const testVariant of group) {
-      const q = Object.entries(testVariant.variant?.def || {})
-        .map(
-          ([dimension, value]) =>
-            `V:${encodeURIComponent(dimension)}=${encodeURIComponent(value)}`
-        )
-        .join(' ');
+      const q = Object.entries(testVariant.variant?.def || {}).map(([dimension, value]) =>
+          `V:${encodeURIComponent(dimension)}=${encodeURIComponent(value)}`).join(' ');
       lists.push(
         <TestVariantEntry
           key={testVariant.testId + '|' + testVariant.variantHash}
