@@ -22,6 +22,30 @@
       },
       "revId": "84235e3fea1c63665dfc74e23df500fc2182c670",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55bd510c_658e03ad",
+        "filename": "buildbucket/proto/builder_service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2023-06-01T08:45:27Z",
+      "side": 1,
+      "message": "I hope so for buildbucket, but not sure.",
+      "parentUuid": "6dd3c7e7_95e3e27c",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 38
+      },
+      "revId": "84235e3fea1c63665dfc74e23df500fc2182c670",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
