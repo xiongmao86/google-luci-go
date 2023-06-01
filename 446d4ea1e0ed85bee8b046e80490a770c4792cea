@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83d789aa_165c8d10",
+        "filename": "milo/internal/projectconfig/config.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-01T04:55:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "16a95db8_d7530f9e",
+      "range": {
+        "startLine": 69,
+        "startChar": 16,
+        "endLine": 69,
+        "endChar": 22
+      },
+      "revId": "446d4ea1e0ed85bee8b046e80490a770c4792cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fb63465_46200a33",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "This is used to match this field in test_metadata. https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/resultdb/proto/v1/test_metadata.proto;l\u003d74?q\u003dproperties_schema\u0026sq\u003d\u0026ss\u003dchromium\n\nThe metadataConfig could be \n```\n{\n  testMetadataProperties: [\n    {\n      schema: \"chromiumos.test.api.TestCaseMetadata\", // matches the properties_schema in testMetadata. \n      displayItems: [{ displayName: \u0027testCaseID\u0027, path: \u0027testCase.id.value\u0027 }],\n    },\n  ]\n  testMetadataProperties: [\n    {\n      schema: \"chromium.test.TestProperties\", // I made this up. \n      displayItems: [{ displayName: \u0027testCaseID\u0027, path: \u0027properties.test.id\u0027 }],  // I made this up. \n    },\n  ]\n}\n```\n\nThe testMetadata could be \n```\n{\n  ...\n  properties_schema: \"chromiumos.test.api.TestCaseMetadata\"\n  properties: {testCase: {id: {value: \u0027tauto.tast.cuj-shard-0\u0027}}}\n \n}\n```\n\nThe testMetadata.Properties is an arbitrary JSON. The metadataConfig tells the ui how to display the JSON in a key-value pair format (key\u003ddisplayName, value\u003dextract from the path).",
       "parentUuid": "8fb63465_46200a33",
+      "range": {
+        "startLine": 305,
+        "startChar": 2,
+        "endLine": 305,
+        "endChar": 20
+      },
+      "revId": "446d4ea1e0ed85bee8b046e80490a770c4792cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b18347_438bb731",
+        "filename": "milo/proto/projectconfig/project.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-01T04:55:24Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b4bee49b_b4fc171d",
       "range": {
         "startLine": 305,
         "startChar": 2,
