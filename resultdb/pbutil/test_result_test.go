@@ -480,5 +480,72 @@ func TestValidateTestResult(t *testing.T) {
 			So(validate(msg), ShouldErrLike, "properties: exceeds the maximum size")
 		})
 
+		Convey("Validate failure reason", func() {
+			errorMessage1 := "error1"
+			errorMessage2 := "error2"
+			longErrorMessage := strings.Repeat("a very long error message", 100)
+			Convey("valid failure reason", func() {
+				msg.FailureReason = &pb.FailureReason{
+					PrimaryErrorMessage: errorMessage1,
+					Errors: []*pb.FailureReason_Error{
+						{Message: errorMessage1},
+						{Message: errorMessage2},
+					},
+					TruncatedErrorsCount: 0,
+				}
+				So(validate(msg), ShouldBeNil)
+			})
+
+			Convey("primary_error_message exceeds the maximum limit", func() {
+				msg.FailureReason = &pb.FailureReason{
+					PrimaryErrorMessage: longErrorMessage,
+				}
+				So(validate(msg), ShouldErrLike, "primary_error_message "+
+					"exceeds the maximum")
+			})
+
+			Convey("one of the error messages exceeds the maximum limit", func() {
+				msg.FailureReason = &pb.FailureReason{
+					PrimaryErrorMessage: errorMessage1,
+					Errors: []*pb.FailureReason_Error{
+						{Message: errorMessage1},
+						{Message: longErrorMessage},
+					},
+					TruncatedErrorsCount: 0,
+				}
+				So(validate(msg), ShouldErrLike, fmt.Sprintf(
+					"Error messages[1]: \"%s\" exceeds the maximum size of "+
+						"1024 bytes",
+					longErrorMessage))
+			})
+
+			Convey("The size of the errors list exceeds the limit", func() {
+				msg.FailureReason = &pb.FailureReason{
+					PrimaryErrorMessage: errorMessage1,
+					Errors: []*pb.FailureReason_Error{
+						{Message: errorMessage1},
+						{Message: errorMessage2},
+						{Message: "error3"},
+						{Message: "error4"},
+					},
+					TruncatedErrorsCount: 1,
+				}
+				So(validate(msg), ShouldErrLike, "The size of the errors: 4 "+
+					"exceeds the limit: 3")
+			})
+
+			Convey("invalid truncated error count", func() {
+				msg.FailureReason = &pb.FailureReason{
+					PrimaryErrorMessage: errorMessage1,
+					Errors: []*pb.FailureReason_Error{
+						{Message: errorMessage1},
+						{Message: errorMessage2},
+					},
+					TruncatedErrorsCount: -1,
+				}
+				So(validate(msg), ShouldErrLike, "The truncated error count: "+
+					"-1 is invalid")
+			})
+		})
 	})
 }
