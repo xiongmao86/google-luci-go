@@ -15,7 +15,16 @@
 package config
 
 import (
+	"fmt"
+	"regexp"
 	"strings"
+)
+
+const ServiceIDPattern = `[a-z0-9\-_]+`
+
+var (
+	ServiceIDRe        = regexp.MustCompile(fmt.Sprintf(`^%s$`, ServiceIDPattern))
+	ServiceConfigSetRe = regexp.MustCompile(fmt.Sprintf(`^services/%s`, ServiceIDPattern))
 )
 
 // Set is a name of a configuration set: a bunch of config files versioned and
