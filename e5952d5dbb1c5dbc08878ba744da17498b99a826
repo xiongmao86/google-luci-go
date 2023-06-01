@@ -22,6 +22,30 @@
       },
       "revId": "e5952d5dbb1c5dbc08878ba744da17498b99a826",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d275e0d_5073b27d",
+        "filename": "milo/ui/.eslintrc.json",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1529724
+      },
+      "writtenOn": "2023-06-01T03:21:59Z",
+      "side": 1,
+      "message": "SGTM, thanks for fixing this.",
+      "parentUuid": "7a272076_ac6bb6c8",
+      "range": {
+        "startLine": 39,
+        "startChar": 4,
+        "endLine": 39,
+        "endChar": 33
+      },
+      "revId": "e5952d5dbb1c5dbc08878ba744da17498b99a826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
