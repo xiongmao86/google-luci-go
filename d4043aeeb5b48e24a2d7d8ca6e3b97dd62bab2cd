@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0ac4209_5e66886b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-01T23:44:25Z",
+      "side": 1,
+      "message": "@mdraz@google.com\n\nI haven\u0027t moved the domain specific components out of pages/ to e.g. builds/ consoles/\nBecause it\u0027s not yet clear what the root-level navigation will look like.\nBut the components are already grouped by pages, it will be easy to rearrange them later.",
+      "range": {
+        "startLine": 7,
+        "startChar": 1,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "d4043aeeb5b48e24a2d7d8ca6e3b97dd62bab2cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
