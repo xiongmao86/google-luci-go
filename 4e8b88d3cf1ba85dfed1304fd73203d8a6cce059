@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "822aac3f_5de5a79d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1369089
+      },
+      "writtenOn": "2023-06-02T03:19:02Z",
+      "side": 1,
+      "message": "Landing this one, as BQ exporter is enabled in prod now.",
+      "revId": "4e8b88d3cf1ba85dfed1304fd73203d8a6cce059",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
