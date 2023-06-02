@@ -838,6 +838,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6606fd1f_8171f611",
+        "filename": "config_service/internal/clients/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-02T22:47:56Z",
+      "side": 1,
+      "message": "I see. Then we should use pssa and the fallback logic in project-importing flow.",
+      "parentUuid": "ec4d0a66_9003b878",
+      "range": {
+        "startLine": 35,
+        "startChar": 37,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba9829a6_7915e2c4",
