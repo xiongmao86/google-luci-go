@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f73ba2e_2eab5058",
+        "filename": "resultdb/internal/testresults/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-02T00:17:29Z",
+      "side": 1,
+      "message": "small nit: Extract truncation out into a separate method, so you can re-use it below.\n\ne.g. func truncate(s string, maxLength int) string",
+      "range": {
+        "startLine": 497,
+        "startChar": 2,
+        "endLine": 502,
+        "endChar": 3
+      },
+      "revId": "eefd9907e51b67dee34d8693a9d91593cdfce927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "996ccb51_cf2f482f",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-02T00:17:29Z",
+      "side": 1,
+      "message": "nit: insert \u0027:\u0027 after primary_error_message (convention is that errors are annotated with the proto field path, so the final error looks like:\n\"test_result[123]: failure_reason: primary_error_message: exceeds the maximum size of 1024 bytes\")",
+      "range": {
+        "startLine": 291,
+        "startChar": 45,
+        "endLine": 291,
+        "endChar": 46
+      },
+      "revId": "eefd9907e51b67dee34d8693a9d91593cdfce927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d8212bc_ed4418a6",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-02T00:17:29Z",
+      "side": 1,
+      "message": "nit: go/go-style/decisions#error-strings (errors should not be capitalised)\n\nFurther, in this code, the convention applies that the error is annotated with the proto field path.\n\ni.e. update to \"errors: exceeds maximum length of %d\".",
+      "range": {
+        "startLine": 296,
+        "startChar": 24,
+        "endLine": 296,
+        "endChar": 72
+      },
+      "revId": "eefd9907e51b67dee34d8693a9d91593cdfce927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f94202e0_f540657e",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-02T00:17:29Z",
+      "side": 1,
+      "message": "nit: See above. Update to \"truncated_errors_count: must be non-negative\".",
+      "range": {
+        "startLine": 301,
+        "startChar": 23,
+        "endLine": 301,
+        "endChar": 66
+      },
+      "revId": "eefd9907e51b67dee34d8693a9d91593cdfce927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb365dd_1d4a4f9e",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-02T00:17:29Z",
+      "side": 1,
+      "message": "nit: Extract validation of Error into a new method, ValidateError.\n\nError handling here should be:\n```\nif err :\u003d ValidateError(error); err !\u003d nil {\n   return errors.Annotate(err, \"errors[%d]\", i).Err()\n}\n```\n\nInside ValidateError, the error string should be:\nreturn errors.Reason(\"message: exceeds maximum size of %d bytes\", maxLenPrimaryErrorMessage)\n\nI would like to further see validation that the message is non-empty.",
+      "range": {
+        "startLine": 306,
+        "startChar": 2,
+        "endLine": 310,
+        "endChar": 3
+      },
+      "revId": "eefd9907e51b67dee34d8693a9d91593cdfce927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc98c1a_7853d8f4",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1386944
+      },
+      "writtenOn": "2023-06-02T00:17:29Z",
+      "side": 1,
+      "message": "Add validation that if len(fr.Errors) \u003e 0, fr.Errors[0].Message \u003d\u003d fr.PrimaryErrorMessage.\n\n```\nerrors.Reason(\"errors[0]: message: must match primary_error_message\").Err()\n```",
+      "revId": "eefd9907e51b67dee34d8693a9d91593cdfce927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
