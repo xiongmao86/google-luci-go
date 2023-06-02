@@ -134,6 +134,37 @@ func makeHistoricalCopy(ctx context.Context, entity versionedEntity, deleted boo
 	return pmap, nil
 }
 
+// GetHistoricalEntity returns a datastore.PropertyMap representing a history entity
+// for a given versionedEntity.
+func GetHistoricalEntity(ctx context.Context, e versionedEntity) (datastore.PropertyMap, error) {
+	pls := datastore.GetPLS(e)
+	pmap, err := pls.Save(true)
+	if err != nil {
+		return nil, err
+	}
+	kind, ok := pls.GetMeta("kind")
+	if !ok {
+		return nil, errors.New("failed to get $kind when creating historical copy")
+	}
+	pmap["$kind"] = datastore.MkPropertyNI(kind.(string) + "History")
+
+	pmap["$parent"] = datastore.MkPropertyNI(HistoricalRevisionKey(ctx, e.versionInfo().AuthDBRev))
+
+	// Remove unset fields.
+	for key, prop := range pmap {
+		if prop.IsZero() {
+			delete(pmap, key)
+			continue
+		}
+	}
+	pmap.TurnOffIdx()
+	err = datastore.Get(ctx, pmap)
+	if err != nil {
+		return nil, err
+	}
+	return pmap, nil
+}
+
 // versionedEntity is an internal interface implemented by any struct
 // embedding AuthVersionedEntityMixin. It provides a convenience method for
 // callers to update all of the version information on a versioned entity at

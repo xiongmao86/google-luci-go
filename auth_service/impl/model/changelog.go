@@ -31,6 +31,12 @@ import (
 	"go.chromium.org/luci/server/tq"
 )
 
+var KnownHistoricalEntities = map[string]string{
+	"AuthGroupHistory":         "AuthGroup",
+	"AuthIPWhitelistHistory":   "AuthIPWhitelist",
+	"AuthProjectRealmsHistory": "AuthProjectRealms",
+}
+
 // ChangeType is the enum for AuthDBChange.ChangeType.
 type ChangeType int64
 
@@ -212,6 +218,29 @@ type AuthDBChange struct {
 	PermsRevNew  string `gae:"perms_rev_new,noindex"`
 }
 
+// AuthDBGroupChange
+type AuthDBGroupChange struct {
+	*AuthDBChange
+
+	description string
+
+	oldDescription string
+
+	owners string
+
+	oldOwners string
+
+	members []string
+
+	globs []string
+
+	nested []string
+}
+
+// func diffGroups(target string, old, new datastore.PropertyMap) {
+// 	old["auth_db_deleted"] =
+// }
+
 // ChangeLogRootKey returns the root key of an entity group with change log.
 func ChangeLogRootKey(ctx context.Context) *datastore.Key {
 	return datastore.NewKey(ctx, "AuthDBLog", "v1", 0, nil)
@@ -356,6 +385,34 @@ func ensureInitialSnapshot() {
 	// TODO(cjacomet): Implement
 }
 
-func generateChanges() {
-	// TODO(cjacomet): Implement
-}
+// func generateChanges(ctx context.Context, authdbrev int64) {
+// 	// diff entities
+// 	//
+// 	// check if an AuthDBLog entity is already existant, this means that this step has already been done
+// 	//
+// 	query := datastore.NewQuery("").Ancestor(HistoricalRevisionKey(ctx, authdbrev)).KeysOnly(true)
+// 	changes := []AuthDBChange{}
+// 	err := datastore.Run(ctx, query, func(entity any) error {
+// 		pls := datastore.GetPLS(entity)
+
+// 		pmap, err := pls.Save(true)
+// 		if err != nil {
+// 			return errors.New("failed to save PropertyMap")
+// 		}
+// 		kind, ok := pls.GetMeta("kind")
+// 		if !ok {
+// 			return errors.New("failed to get $kind")
+// 		}
+
+// 		id, ok := pls.GetMeta("id")
+// 		if !ok {
+// 			return errors.New("failed to get $id")
+// 		}
+
+// 		originalKind := KnownHistoricalEntities[kind.(string)]
+
+// 		// AuthGroup$GroupName, AuthProjectRealms$ProjectName?
+// 		target := fmt.Sprintf("%s$%s", originalKind, id.(string))
+
+// 	})
+// }
