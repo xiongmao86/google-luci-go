@@ -220,6 +220,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "65d7bc68_13e844f5",
+        "filename": "config_service/internal/cfgimporter/cfgimporter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-02T21:00:38Z",
+      "side": 1,
+      "message": "In BB, we use `default-go` for all most everything, e.g notify pubsub, cancel build, export to bq. In `tq` golang lib, it has `ID` field which is designed to identify different type of tasks, in order to allow using the same Queue. \n\nWe may have tq-sweep, export-to-bq in future. These are all lightweight. I feel like we don\u0027t want to create a new queue for each new type of task.",
+      "parentUuid": "7a966ccc_b55eef00",
+      "range": {
+        "startLine": 53,
+        "startChar": 13,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1751b671_62fe8380",
         "filename": "config_service/internal/cfgimporter/cfgimporter.go",
         "patchSetId": 2
@@ -732,6 +756,30 @@
       "side": 1,
       "message": "\u003e I think it should still on behalf of luci-config service.\n\nNot really. The project configs are distributed across all repos and the repos may grant access only to project scoped service account (pssa). If you use LUCI Config service account, you may get permission denied. Also, conceptually, the project config is considered as resource to the project so it\u0027s reasonable only the pssa is allowed to access it and LUCI Config must impersonate the pssa in order to get the Project config.\n\nAlso, can you revert this change for now, I didn\u0027t mean to ask you to extract this parameter out today. The scenario is a bit more complicated because not everyone is on pssa. Therefore, we need to implement a fallback logic when accessing Project config (something like [this](https://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/gerrit/prod.go;l\u003d60-106;drc\u003d18828e265006b0a31815ccb86c4ca8b699bcb146)). I\u0027d imagine there will be a new func like `NewProjectScopedGitilesClient` that encapsulate the fallback logic and eventually use auth.AsProject when everyone is on pssa.",
       "parentUuid": "cc22eebb_57a74ac0",
+      "range": {
+        "startLine": 35,
+        "startChar": 37,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "d6f7b37a5238ee8c68b00ae27137e5720d16771b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e9669be_431cf26b",
+        "filename": "config_service/internal/clients/gitiles.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-02T21:00:38Z",
+      "side": 1,
+      "message": "can\u0027t find the Py service use pssa. So I assume it use luci-config identity. I may miss something. Let\u0027s see if it will work when using AsSelf. We can try `NewProjectScopedGitilesClient` later.",
+      "parentUuid": "7d09d6c6_e242637c",
       "range": {
         "startLine": 35,
         "startChar": 37,
