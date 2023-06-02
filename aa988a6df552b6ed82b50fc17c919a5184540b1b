@@ -128,6 +128,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "542eed5b_bc9ac4e0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-02T17:24:13Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "2da21a1a_035710e0",
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9ce80fb9_cdfc2195",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -216,6 +234,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a80064b_0327e830",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-02T17:24:13Z",
+      "side": 1,
+      "message": "I see. It makes sense, and I will update it to return a nil. As per `1. include all the error in the eventpb.LongOpCompletedMessage ...`, WDYT of just passing the error summary in string to the TQ task, along with the status, like ExecutePostActionResult{} does?\n\nFirst of all, it\u0027d be best if a long completion handler makes an action based on the status passed. I think it\u0027d be too much if a long-op completion handler manipulates error details and alternates its behaviour, based on the details.\n\nA long-op completion handler could use those error details to generate a RunLog message. However, onCompletionPostStartMessage() doesn\u0027t do it, anyways. (except for pms.GetTime(), but there are other ways to embed the post timestamp to the run log)\n\nSecondly, the long-op processor has to manipulate the error details to determine the task-level status, anyways. Hence, I think it\u0027d be better for the long-op processor to\n- iterate the error message to determine the task-level status,\n- generate a message with a summary of the result.\n\nnot passing timestamps, errors, and rcls.\n\nIn short, wdyt of deprecating all the fields in `message PostStartMessage`, and add `string result_summary`?",
+      "parentUuid": "b895a293_6ad84fe1",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 144,
+        "endChar": 2
+      },
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bb486a8f_dbaa2d16",
         "filename": "cv/internal/run/impl/longops/poststartmessage.go",
         "patchSetId": 2
@@ -227,6 +269,30 @@
       "writtenOn": "2023-05-23T23:51:09Z",
       "side": 1,
       "message": "I think these should all be part of the retry except for generating set review request. The reason is that gerrit returning err !\u003d message is not successfully posted to Gerrit Cl. In other world, Gerrit may return false negative result and IsActionTakenOnGerritCL could help us not retrying on successful message posting even though Gerrit may return transient failure.\n\nFWIW, we did the same thing for submit as we check whether the change is actually submitted before submission in each retry attempt.",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 2
+      },
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bb7f8c0_30de4ef0",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-02T17:24:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb486a8f_dbaa2d16",
       "range": {
         "startLine": 169,
         "startChar": 0,
@@ -286,6 +352,24 @@
       "side": 1,
       "message": "In [this comment thread](https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/4553919/comment/a556be7c_aa7f44ed/), I\u0027m proposing nil error should always be returned since we are now doing in-task retry. Therefore, TQ won\u0027t log the error. We get just log the last error here if you don\u0027t want to log every single error.",
       "parentUuid": "2402bb81_ff4e7914",
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58f595bf_374f9165",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-02T17:24:13Z",
+      "side": 1,
+      "message": "done. Each retry will be logged with Debugf(), whereas the final error for each CL will be logged with Errorf(). The existing code [1] is already logging the error with Errorf().\n\nhttps://source.chromium.org/chromium/infra/infra/+/main:go/src/go.chromium.org/luci/cv/internal/run/impl/longops/poststartmessage.go;l\u003d125",
+      "parentUuid": "1952925e_36c65efe",
       "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -351,6 +435,30 @@
       "side": 1,
       "message": "yes",
       "parentUuid": "dfbd7759_5f10baab",
+      "range": {
+        "startLine": 196,
+        "startChar": 5,
+        "endLine": 196,
+        "endChar": 9
+      },
+      "revId": "aa988a6df552b6ed82b50fc17c919a5184540b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "913cb6b9_56af593f",
+        "filename": "cv/internal/run/impl/longops/poststartmessage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2023-06-02T17:24:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9dfa8ed3_e7b0c097",
       "range": {
         "startLine": 196,
         "startChar": 5,
