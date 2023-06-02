@@ -355,7 +355,3 @@ func handleProcessChangeTask(ctx context.Context, task *taskspb.ProcessChangeTas
 func ensureInitialSnapshot() {
 	// TODO(cjacomet): Implement
 }
-
-func generateChanges() {
-	// TODO(cjacomet): Implement
-}
