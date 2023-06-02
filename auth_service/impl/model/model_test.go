@@ -229,13 +229,6 @@ func testAuthDBSnapshotSharded(ctx context.Context, rev int64, shardCount int) (
 	return snapshot, expectedBlob, nil
 }
 
-func getAllDatastoreEntities(ctx context.Context, entityKind string, parent *datastore.Key) ([]datastore.PropertyMap, error) {
-	query := datastore.NewQuery(entityKind).Ancestor(parent)
-	var entities []datastore.PropertyMap
-	err := datastore.GetAll(ctx, query, &entities)
-	return entities, err
-}
-
 func getProp(pm datastore.PropertyMap, key string) any {
 	pd := pm[key]
 	if pd == nil {
@@ -573,12 +566,8 @@ func TestCreateAuthGroup(t *testing.T) {
 
 				_, err := CreateAuthGroup(ctx, group, false)
 				So(err, ShouldBeNil)
-
-				entities, err := getAllDatastoreEntities(ctx, "AuthGroupHistory", HistoricalRevisionKey(ctx, 1))
+				historicalEntity, err := GetHistoricalEntity(ctx, group)
 				So(err, ShouldBeNil)
-				So(entities, ShouldHaveLength, 1)
-				historicalEntity := entities[0]
-				So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthGroupHistory,\"foo\"")
 				So(getStringProp(historicalEntity, "description"), ShouldEqual, group.Description)
 				So(getStringProp(historicalEntity, "owners"), ShouldEqual, group.Owners)
 				So(getStringSliceProp(historicalEntity, "members"), ShouldResemble, group.Members)
@@ -604,14 +593,12 @@ func TestCreateAuthGroup(t *testing.T) {
 			{
 				group := emptyAuthGroup(ctx, "foo2")
 
-				_, err := CreateAuthGroup(ctx, group, false)
+				group, err := CreateAuthGroup(ctx, group, false)
 				So(err, ShouldBeNil)
 
-				entities, err := getAllDatastoreEntities(ctx, "AuthGroupHistory", HistoricalRevisionKey(ctx, 2))
+				historicalEntity, err := GetHistoricalEntity(ctx, group)
 				So(err, ShouldBeNil)
-				So(entities, ShouldHaveLength, 1)
-				historicalEntity := entities[0]
-				So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,2/AuthGroupHistory,\"foo2\"")
+
 				So(getStringProp(historicalEntity, "description"), ShouldEqual, group.Description)
 				So(getStringProp(historicalEntity, "owners"), ShouldEqual, group.Owners)
 				So(getStringSliceProp(historicalEntity, "members"), ShouldResemble, group.Members)
@@ -859,14 +846,12 @@ func TestUpdateAuthGroup(t *testing.T) {
 			group.Globs = []string{"user:*@updated.com"}
 			group.Nested = []string{"new-nested-group"}
 
-			_, err := UpdateAuthGroup(ctx, group, nil, etag, false)
+			group, err := UpdateAuthGroup(ctx, group, nil, etag, false)
 			So(err, ShouldBeNil)
 
-			entities, err := getAllDatastoreEntities(ctx, "AuthGroupHistory", HistoricalRevisionKey(ctx, 11))
+			historicalEntity, err := GetHistoricalEntity(ctx, group)
 			So(err, ShouldBeNil)
-			So(entities, ShouldHaveLength, 1)
-			historicalEntity := entities[0]
-			So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,11/AuthGroupHistory,\"foo\"")
+
 			So(getStringProp(historicalEntity, "description"), ShouldEqual, group.Description)
 			So(getStringProp(historicalEntity, "owners"), ShouldEqual, group.Owners)
 			So(getStringSliceProp(historicalEntity, "members"), ShouldResemble, group.Members)
@@ -1073,12 +1058,11 @@ func TestDeleteAuthGroup(t *testing.T) {
 			So(datastore.Put(ctx, group), ShouldBeNil)
 			err := DeleteAuthGroup(ctx, group.ID, "", false)
 			So(err, ShouldBeNil)
+			group.AuthDBRev += 1
 
-			entities, err := getAllDatastoreEntities(ctx, "AuthGroupHistory", HistoricalRevisionKey(ctx, 1))
+			historicalEntity, err := GetHistoricalEntity(ctx, group)
 			So(err, ShouldBeNil)
-			So(entities, ShouldHaveLength, 1)
-			historicalEntity := entities[0]
-			So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthGroupHistory,\"foo\"")
+
 			So(getStringProp(historicalEntity, "description"), ShouldEqual, group.Description)
 			So(getStringProp(historicalEntity, "owners"), ShouldEqual, group.Owners)
 			So(getStringSliceProp(historicalEntity, "members"), ShouldResemble, group.Members)
@@ -1268,11 +1252,8 @@ func TestUpdateAllowlistEntities(t *testing.T) {
 			So(replicationTask.Class, ShouldEqual, "replication-task")
 			So(replicationTask.Payload, ShouldResembleProto, &taskspb.ReplicationTask{AuthDbRev: 1})
 
-			entities, err := getAllDatastoreEntities(ctx, "AuthIPWhitelistHistory", HistoricalRevisionKey(ctx, 1))
+			historicalEntity, err := GetHistoricalEntity(ctx, &allowlist0Copy)
 			So(err, ShouldBeNil)
-			So(entities, ShouldHaveLength, 3)
-			historicalEntity := entities[0]
-			So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthIPWhitelistHistory,\"test-allowlist-1\"")
 			So(getStringProp(historicalEntity, "description"), ShouldEqual, baseAllowlistSlice[0].Description)
 			So(getStringSliceProp(historicalEntity, "subnets"), ShouldResemble, allowlist0Copy.Subnets)
 			So(getStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
@@ -1282,8 +1263,8 @@ func TestUpdateAllowlistEntities(t *testing.T) {
 			So(getStringProp(historicalEntity, "auth_db_change_comment"), ShouldEqual, "Go pRPC API")
 			So(getStringProp(historicalEntity, "auth_db_app_version"), ShouldEqual, "test-version")
 
-			historicalEntity = entities[1]
-			So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthIPWhitelistHistory,\"test-allowlist-2\"")
+			historicalEntity, err = GetHistoricalEntity(ctx, baseAllowlistSlice[1])
+			So(err, ShouldBeNil)
 			So(getStringProp(historicalEntity, "description"), ShouldEqual, baseAllowlistSlice[1].Description)
 			So(getStringSliceProp(historicalEntity, "subnets"), ShouldResemble, baseAllowlistSlice[1].Subnets)
 			So(getStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
@@ -1294,8 +1275,8 @@ func TestUpdateAllowlistEntities(t *testing.T) {
 			So(getStringProp(historicalEntity, "auth_db_app_version"), ShouldEqual, "test-version")
 			So(getBoolProp(historicalEntity, "auth_db_deleted"), ShouldBeTrue)
 
-			historicalEntity = entities[2]
-			So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthIPWhitelistHistory,\"test-allowlist-3\"")
+			historicalEntity, err = GetHistoricalEntity(ctx, allowlistToCreate)
+			So(err, ShouldBeNil)
 			So(getStringProp(historicalEntity, "description"), ShouldEqual, allowlistToCreate.Description)
 			So(getStringSliceProp(historicalEntity, "subnets"), ShouldResemble, allowlistToCreate.Subnets)
 			So(getStringProp(historicalEntity, "modified_by"), ShouldEqual, "user:someone@example.com")
@@ -1381,11 +1362,9 @@ func TestAuthGlobalConfig(t *testing.T) {
 			So(replicationTask.Class, ShouldEqual, "replication-task")
 			So(replicationTask.Payload, ShouldResembleProto, &taskspb.ReplicationTask{AuthDbRev: 1})
 
-			entities, err := getAllDatastoreEntities(ctx, "AuthGlobalConfigHistory", HistoricalRevisionKey(ctx, 1))
+			historicalEntity, err := GetHistoricalEntity(ctx, updatedCfg)
 			So(err, ShouldBeNil)
-			So(entities, ShouldHaveLength, 1)
-			historicalEntity := entities[0]
-			So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthGlobalConfigHistory,\"root\"")
+
 			So(getStringProp(historicalEntity, "oauth_client_id"), ShouldEqual, "new-test-client-id")
 			So(getStringProp(historicalEntity, "oauth_client_secret"), ShouldEqual, "new-test-client-secret")
 			So(getStringProp(historicalEntity, "token_server_url"), ShouldEqual, "https://new-token-server-url.example.com")
@@ -1431,11 +1410,8 @@ func TestAuthGlobalConfig(t *testing.T) {
 			So(replicationTask.Class, ShouldEqual, "replication-task")
 			So(replicationTask.Payload, ShouldResembleProto, &taskspb.ReplicationTask{AuthDbRev: 1})
 
-			entities, err := getAllDatastoreEntities(ctx, "AuthGlobalConfigHistory", HistoricalRevisionKey(ctx, 1))
+			historicalEntity, err := GetHistoricalEntity(ctx, updatedCfg)
 			So(err, ShouldBeNil)
-			So(entities, ShouldHaveLength, 1)
-			historicalEntity := entities[0]
-			So(getDatastoreKey(historicalEntity).String(), ShouldEqual, "dev~app::/AuthGlobalConfig,\"root\"/Rev,1/AuthGlobalConfigHistory,\"root\"")
 			So(getStringProp(historicalEntity, "oauth_client_id"), ShouldEqual, "new-test-client-id")
 			So(getStringProp(historicalEntity, "oauth_client_secret"), ShouldEqual, "new-test-client-secret")
 			So(getStringProp(historicalEntity, "token_server_url"), ShouldEqual, "https://new-token-server-url.example.com")
