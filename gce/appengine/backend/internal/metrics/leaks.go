@@ -29,9 +29,20 @@ var (
 		field.String("project"),
 		field.String("region"),
 	)
+	leakedInstances = metric.NewCounter(
+		"gce/leaks/untracked_gets",
+		"Number of get queries from instances untracked by gce-provider",
+		nil,
+		field.String("hostname"),
+	)
 )
 
 // UpdateLeaks sets GCE instance leak metrics.
 func UpdateLeaks(c context.Context, leak int64, project, region string) {
 	leakCount.Set(c, leak, project, region)
+}
+
+// UpdateLeaks sets GCE instance leak metrics.
+func UpdateUntrackedGets(c context.Context, project, region, hostname string) {
+	leakedInstances.Add(c, 1, project, region, hostname)
 }
