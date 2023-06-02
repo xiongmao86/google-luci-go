@@ -86,17 +86,7 @@ func (e *AuthVersionedEntityMixin) etag() string {
 	return fmt.Sprintf(`W/"%s"`, b64)
 }
 
-// makeHistoricalCopy returns a PropertyLoadSaver that represents a historical
-// copy of the provided entity at its current revision, plus some metadata:
-//   - whether the entity was deleted at this revision
-//   - a comment describing the change that created this entity version
-//   - the app version with which the change was created
-//
-// The copy of the entity has all of the same fields as the original, except
-// the kind is modified to end in History (e.g. AuthGroup becomes AuthGroupHistory),
-// the parent key is modified to include the AuthDB revision number, and all
-// fields have indexes removed (they're not needed for this use case).
-func makeHistoricalCopy(ctx context.Context, entity versionedEntity, deleted bool, comment string) (datastore.PropertyLoadSaver, error) {
+func setHistoryBaseMeta(ctx context.Context, entity versionedEntity) (datastore.PropertyMap, error) {
 	// Fetch all properties from the entity itself.
 	pls := datastore.GetPLS(entity)
 
@@ -104,14 +94,13 @@ func makeHistoricalCopy(ctx context.Context, entity versionedEntity, deleted boo
 	if err != nil {
 		return nil, errors.New("failed to save PropertyMap")
 	}
-
 	// Alter the Parent meta property so it specifies the current AuthDB revision.
 	pmap["$parent"] = datastore.MkPropertyNI(HistoricalRevisionKey(ctx, entity.versionInfo().AuthDBRev))
 
 	// Alter the Kind meta property to append the "History" suffix.
 	kind, ok := pls.GetMeta("kind")
 	if !ok {
-		return nil, errors.New("failed to get $kind when creating historical copy")
+		return nil, errors.New("failed to get $kind for historical copy")
 	}
 	pmap["$kind"] = datastore.MkPropertyNI(kind.(string) + "History")
 
@@ -126,11 +115,51 @@ func makeHistoricalCopy(ctx context.Context, entity versionedEntity, deleted boo
 	// Remove indexing for all fields.
 	pmap.TurnOffIdx()
 
+	return pmap, nil
+}
+
+// makeHistoricalCopy returns a PropertyLoadSaver that represents a historical
+// copy of the provided entity at its current revision, plus some metadata:
+//   - whether the entity was deleted at this revision
+//   - a comment describing the change that created this entity version
+//   - the app version with which the change was created
+//
+// The copy of the entity has all of the same fields as the original, except
+// the kind is modified to end in History (e.g. AuthGroup becomes AuthGroupHistory),
+// the parent key is modified to include the AuthDB revision number, and all
+// fields have indexes removed (they're not needed for this use case).
+func makeHistoricalCopy(ctx context.Context, entity versionedEntity, deleted bool, comment string) (datastore.PropertyLoadSaver, error) {
+	pmap, err := setHistoryBaseMeta(ctx, entity)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to set History entity base meta for creation").Err()
+	}
 	// Add historical metadata.
 	pmap["auth_db_deleted"] = datastore.MkPropertyNI(deleted)
 	pmap["auth_db_change_comment"] = datastore.MkPropertyNI(comment)
 	pmap["auth_db_app_version"] = datastore.MkPropertyNI(info.ImageVersion(ctx))
 
+	return pmap, nil
+}
+
+// GetHistoricalEntity returns a datastore.PropertyMap representing a history entity
+// for a given versionedEntity.
+//
+// Returns
+//
+//	annotated errors
+//		datastore.ErrNoSuchEntity - History entity for given entity isn't present in datastore
+//		key error - key is created incorrectly
+//		annotated error for all other errors
+func GetHistoricalEntity(ctx context.Context, entity versionedEntity) (datastore.PropertyMap, error) {
+	pmap, err := setHistoryBaseMeta(ctx, entity)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to set History entity base meta for get").Err()
+	}
+
+	err = datastore.Get(ctx, pmap)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to get history entity from datastore").Err()
+	}
 	return pmap, nil
 }
 
