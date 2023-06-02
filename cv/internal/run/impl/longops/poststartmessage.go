@@ -27,10 +27,12 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	gerritpb "go.chromium.org/luci/common/proto/gerrit"
+	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
 	"go.chromium.org/luci/common/sync/parallel"
 
 	"go.chromium.org/luci/cv/internal/common"
+	"go.chromium.org/luci/cv/internal/common/lease"
 	"go.chromium.org/luci/cv/internal/configs/prjcfg"
 	"go.chromium.org/luci/cv/internal/gerrit"
 	"go.chromium.org/luci/cv/internal/gerrit/botdata"
@@ -44,6 +46,12 @@ import (
 //
 // exists for readability only.
 var notPosted time.Time
+
+// defaultPostDurationLimit is the default max duration that PostStartMessageOp
+// can spend for posting the start message.
+//
+// This is used only if the op is not set with a deadline.
+const defaultPostDurationLimit = 8 * time.Minute
 
 // PostStartMessageOp posts a start message on each of the Run CLs.
 //
@@ -76,6 +84,13 @@ func (op *PostStartMessageOp) Do(ctx context.Context) (*eventpb.LongOpCompleted,
 		return nil, err
 	}
 
+	var cancel context.CancelFunc
+	if t := op.Op.Deadline; t == nil || t.AsTime().IsZero() {
+		ctx, cancel = clock.WithTimeout(ctx, defaultPostDurationLimit)
+	} else {
+		ctx, cancel = clock.WithDeadline(ctx, t.AsTime().Add(-30*time.Second))
+	}
+	defer cancel()
 	errs := make(errors.MultiError, len(op.rcls))
 	poolError := parallel.WorkPool(min(len(op.rcls), 8), func(work chan<- func() error) {
 		for i, rcl := range op.rcls {
@@ -163,34 +178,52 @@ func (op *PostStartMessageOp) doCL(ctx context.Context, rcl *run.RunCL) (time.Ti
 	if rcl.Detail.GetGerrit() == nil {
 		panic(fmt.Errorf("CL %d is not a Gerrit CL", rcl.ID))
 	}
-
-	if op.IsCancelRequested() {
-		return notPosted, errCancelHonored
-	}
-
-	queryOpts := []gerritpb.QueryOption{gerritpb.QueryOption_MESSAGES}
-	switch postedAt, err := util.IsActionTakenOnGerritCL(ctx, op.GFactory, rcl, queryOpts, op.hasStartMessagePosted); {
-	case err != nil:
-		return notPosted, errors.Annotate(err, "failed to check if message was already posted").Err()
-	case postedAt != notPosted:
-		logging.Debugf(ctx, "CL %d %s already has the starting message at %s", rcl.ID, rcl.ExternalID, postedAt)
-		return postedAt, nil
-	}
-
-	if op.IsCancelRequested() {
-		return notPosted, errCancelHonored
-	}
-
 	req, err := op.makeSetReviewReq(rcl)
 	if err != nil {
 		return notPosted, err
 	}
-	if err := util.MutateGerritCL(ctx, op.GFactory, rcl, req, 2*time.Minute, "post-start-message"); err != nil {
+
+	var lastNonDeadlineErr error
+	var postedAt time.Time
+	queryOpts := []gerritpb.QueryOption{gerritpb.QueryOption_MESSAGES}
+	err = retry.Retry(ctx, op.makeRetryFactory(), func() (err error) {
+		if op.IsCancelRequested() {
+			return errCancelHonored
+		}
+		switch postedAt, err = util.IsActionTakenOnGerritCL(ctx, op.GFactory, rcl, queryOpts, op.hasStartMessagePosted); {
+		case err != nil:
+			return errors.Annotate(err, "failed to check if message was already posted").Err()
+		case postedAt != notPosted:
+			logging.Debugf(ctx, "CL %d %s already has the starting message at %s", rcl.ID, rcl.ExternalID, postedAt)
+			return nil
+		}
+		gErr := util.MutateGerritCL(ctx, op.GFactory, rcl, req, 2*time.Minute, "post-start-message")
+
+		switch {
+		case gErr == nil:
+			// NOTE: to avoid another round-trip to Gerrit, use the CV time here even
+			// though it isn't the same as what Gerrit recorded.
+			postedAt = clock.Now(ctx).Truncate(time.Second)
+		case errors.Unwrap(gErr) != context.DeadlineExceeded:
+			lastNonDeadlineErr = gErr
+			fallthrough
+		default:
+			logging.Debugf(ctx, "PostStartMessageOp: failed to mutate Gerrit CL: %s", gErr)
+		}
+		return gErr
+	}, nil)
+
+	switch {
+	case err == nil:
+		return postedAt, nil
+	case err == context.DeadlineExceeded && lastNonDeadlineErr != nil:
+		// if the deadline error occurred after retries, then returns the last
+		// error before the deadline error. It should be more informative than
+		// `context deadline exceeded`.
+		return notPosted, lastNonDeadlineErr
+	default:
 		return notPosted, err
 	}
-	// NOTE: to avoid another round-trip to Gerrit, use the CV time here even
-	// though it isn't the same as what Gerrit recorded.
-	return clock.Now(ctx).Truncate(time.Second), nil
 }
 
 // hasStartMessagePosted returns when the start message was posted on a CL or
@@ -237,4 +270,17 @@ func (op *PostStartMessageOp) makeSetReviewReq(rcl *run.RunCL) (*gerritpb.SetRev
 		Notify:     gerritpb.Notify_NOTIFY_NONE,
 		Message:    msg,
 	}, nil
+}
+
+func (op *PostStartMessageOp) makeRetryFactory() retry.Factory {
+	return lease.RetryIfLeased(transient.Only(func() retry.Iterator {
+		return &retry.ExponentialBackoff{
+			Limited: retry.Limited{
+				Delay:   100 * time.Millisecond,
+				Retries: -1, // unlimited
+			},
+			Multiplier: 2,
+			MaxDelay:   1 * time.Minute,
+		}
+	}))
 }
