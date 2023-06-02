@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c2021d6_d3cbfde0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1544922
+      },
+      "writtenOn": "2023-06-02T04:54:40Z",
+      "side": 1,
+      "message": "Based off `GetServiceAccountName` for Rubber Stamper: https://source.chromium.org/chromium/infra/infra/+/main:go/src/infra/appengine/rubber-stamper/internal/util/util.go;l\u003d17?q\u003d%22ServiceInfo(ctx%22\u0026ss\u003dchromium\n\nConfirmed with some logging in luci-bisection-dev: https://pantheon.corp.google.com/logs/query;query\u003dresource.type%3D%22gae_app%22%0Aresource.labels.module_id%3D%22default%22%0Aresource.labels.version_id%3D%22aredulla%22%0Atrace%3D%22projects%2Fluci-bisection-dev%2Ftraces%2F53f95e6ae84517f9ff96a5c74126727e%22;timeRange\u003dPT10M;cursorTimestamp\u003d2023-06-02T04:44:25.011177276Z?serviceId\u003ddefault\u0026project\u003dluci-bisection-dev\n\nI have kept the construction of the address in case there is an error getting the service account.",
+      "revId": "aa392050e3afb3bc9857f62e8c226902ecb0242c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
