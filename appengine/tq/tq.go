@@ -493,7 +493,7 @@ func (d *Dispatcher) processHTTPRequest(c *router.Context) {
 		return
 	}
 
-	ctx := withRequestHeaders(c.Context, headers)
+	ctx := withRequestHeaders(c.Request.Context(), headers)
 	switch err = h.cb(ctx, payload); {
 	case err == nil:
 		httpReply(c, true, 200, "OK")
