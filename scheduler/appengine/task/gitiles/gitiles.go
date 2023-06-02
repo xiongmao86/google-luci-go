@@ -145,11 +145,11 @@ func (m TaskManager) LaunchTask(c context.Context, ctl task.Controller) error {
 	cfg := ctl.Task().(*messages.GitilesTask)
 	ctl.DebugLog("Repo: %s, Refs: %s", cfg.Repo, cfg.Refs)
 
-	g, err := m.getGitilesClient(c, ctl, cfg)
+	g, err := m.getGitilesClient(c, ctl, cfg.Repo)
 	if err != nil {
 		return err
 	}
-	refs, err := m.fetchRefsState(c, ctl, cfg, g)
+	refs, err := m.fetchRefsState(c, ctl, cfg.GetRefs(), cfg.Repo, g)
 	if err != nil {
 		ctl.DebugLog("Error fetching state of the world: %s", err)
 		return err
@@ -220,12 +220,12 @@ func (m TaskManager) HandleTimer(c context.Context, ctl task.Controller, name st
 // GetDebugState is part of Manager interface.
 func (m TaskManager) GetDebugState(c context.Context, ctl task.ControllerReadOnly) (*internal.DebugManagerState, error) {
 	cfg := ctl.Task().(*messages.GitilesTask)
-	g, err := m.getGitilesClient(c, ctl, cfg)
+	g, err := m.getGitilesClient(c, ctl, cfg.Repo)
 	if err != nil {
 		return nil, err
 	}
 
-	refs, err := m.fetchRefsState(c, ctl, cfg, g)
+	refs, err := m.fetchRefsState(c, ctl, cfg.GetRefs(), cfg.Repo, g)
 	if err != nil {
 		ctl.DebugLog("Error fetching state of the world: %s", err)
 		return nil, err
@@ -252,13 +252,13 @@ func (m TaskManager) GetDebugState(c context.Context, ctl task.ControllerReadOnl
 	}, nil
 }
 
-func (m TaskManager) fetchRefsState(c context.Context, ctl task.ControllerReadOnly, cfg *messages.GitilesTask, g *gitilesClient) (*refsState, error) {
+func (m TaskManager) fetchRefsState(c context.Context, ctl task.ControllerReadOnly, refs []string, repo string, g *gitilesClient) (*refsState, error) {
 	refs := &refsState{}
-	refs.watched = gitiles.NewRefSet(cfg.GetRefs())
+	refs.watched = gitiles.NewRefSet(refs)
 	var missingRefs []string
 	err := parallel.FanOutIn(func(work chan<- func() error) {
 		work <- func() (loadErr error) {
-			refs.known, loadErr = loadState(c, ctl.JobID(), cfg.Repo)
+			refs.known, loadErr = loadState(c, ctl.JobID(), repo)
 			return
 		}
 		work <- func() (resolveErr error) {
@@ -277,7 +277,7 @@ func (m TaskManager) fetchRefsState(c context.Context, ctl task.ControllerReadOn
 		ctl.DebugLog("The following configured refs didn't match a single actual ref: %s\n"+
 			"Hint: have you granted read access to LUCI Scheduler on relevant refs in %q\n"+
 			"Resolved refs from gitiles:\n%q?\n",
-			missingRefs, cfg.Repo, refs.current)
+			missingRefs, repo, refs.current)
 		return nil, errors.Reason("%d unresolved refs", len(missingRefs)).Err()
 	}
 	return refs, nil
@@ -310,17 +310,22 @@ func (m TaskManager) emitTriggersRefAtATime(c context.Context, ctl task.Controll
 		return 0, err
 	}
 	for i, ref := range sortedRefs {
-		commits, _, err := refs.newCommits(c, ctl, g, ref, maxCommitsPerRefUpdate, pathFilter)
+		commits, new, old, _, err := refs.newCommits(c, ctl, g, ref, maxCommitsPerRefUpdate, pathFilter)
 		if err != nil {
 			// This ref counts as not yet examined.
 			return len(sortedRefs) - i, err
 		}
+		// TODO: get commit diffs
+		submoduleCommitChanges, err := subPathFiltersSet.getCommitChanges(new, old)
 		for i := range commits {
 			// commit[0] is latest, so emit triggers in reverse order of commits.
 			commit := commits[len(commits)-i-1]
 
 			if pathFilter.active() && !pathFilter.isInteresting(commit.TreeDiff) {
 				ctl.DebugLog("skipping commit %q on %q because didn't match path filters", commit.Id, ref)
+				continue
+			}
+			if subPathFiltersSet.active() && !subPathFiltersSet.isInteresting(commit.TreeDiff) {
 				continue
 			}
 
@@ -347,10 +352,10 @@ func (m TaskManager) emitTriggersRefAtATime(c context.Context, ctl task.Controll
 	return 0, nil
 }
 
-func (m TaskManager) getGitilesClient(c context.Context, ctl task.ControllerReadOnly, cfg *messages.GitilesTask) (*gitilesClient, error) {
-	host, project, err := gitiles.ParseRepoURL(cfg.Repo)
+func (m TaskManager) getGitilesClient(c context.Context, ctl task.ControllerReadOnly, repo string) (*gitilesClient, error) {
+	host, project, err := gitiles.ParseRepoURL(repo)
 	if err != nil {
-		return nil, errors.Annotate(err, "invalid repo URL %q", cfg.Repo).Err()
+		return nil, errors.Annotate(err, "invalid repo URL %q", repo).Err()
 	}
 	r := &gitilesClient{host: host, project: project}
 
@@ -414,7 +419,7 @@ func (s *refsState) sortedCurrentRefNames() []string {
 // If ref is new, returns only ref's HEAD,
 // For updated refs, at most maxCommits of gitiles.Log(new..old)
 func (s *refsState) newCommits(c context.Context, ctl task.Controller, g *gitilesClient, ref string, maxCommits int, pathFilter pathFilter) (
-	commits []*git.Commit, newRef bool, err error) {
+	commits []*git.Commit, newHead string, oldHead string, newRef bool, err error) {
 	newHead := s.current[ref]
 	oldHead, existed := s.known[ref]
 	switch {
@@ -511,6 +516,93 @@ func (s *refsState) newCommits(c context.Context, ctl task.Controller, g *gitile
 	}
 }
 
+func newSubmoduleFilterSet(cfg) (filter submodulePathFilterSet) {
+	return submodulePathFilterSet{}
+}
+
+type submodulePathFilter struct {
+	repo       string
+	pathFilter pathFilter
+	client     *gitilesClient
+}
+
+type submodulePathFilterSet struct {
+	c       context.Context
+	ctl     *task.Controller
+	client  *gitilesClient
+	filters map[string]submodulePathFilter
+}
+
+type hashDiff struct {
+	old string
+	new string
+}
+
+func (subPathSet *submodulePathFilterSet) getCommitChanges(newC string, oldC string) (subHashDiffs map[string]hashDiff) {
+	req := gitilespb.DownloadDiffRequest{
+		project:    filter.repo,
+		committish: oldC,
+		base:       newC,
+		path:       path,
+	}
+	res, err := g.DownloadDiff(subPathSet.c, req)
+	if err != nil {
+		return err
+	}
+	for key, element := range subPathSet.filters {
+		re := regexp.MustCompile(fmt.Sprintf(`b\/%s\nindex\s([a-h0-9]{7})\.\.([a-h0-9]{7})`, key))
+		m := re.FindStringSubmatch(re, res)
+		oldCommit, newCommit := m[1], m[2]
+		subHashDiffs[key] = hashDiff{old: oldCommit, new: newCommit}
+	}
+	return
+}
+
+func (subPathSet *submodulePathFilterSet) isInteresting(diff []*git.Commit_TreeDiff) (skip bool) {
+	isInterestingPath := func(path string) bool {
+		filter, any := subPathSet.filters[path]
+		// We do not care about this submodule
+		if any != nil {
+			return false
+		}
+		// We care about all changes in this submodule
+		if filter.pathFilter == nil || !filter.pathFilter.active() {
+			return true
+		}
+
+		commits, err = gitiles.PagingLog(subPathSet.c, filter.client, &gitilespb.LogRequest{
+			Project:            filter.client.project,
+			Committish:         filter.committishDiffs.new,
+			ExcludeAncestorsOf: filter.committishDiffs.old, // empty if ref is new, but then maxCommits is 1.
+			PageSize:           int32(subPathSet.maxCommits),
+			TreeDiff:           true,
+		}, subPathSet.maxCommits)
+		if err != nil {
+			// repo may have been removed
+			subPathSet.ctl.DebugLog("could not fetch commits for submodule %q", path)
+			return false
+		}
+		for i := range commits {
+			// commit[0] is latest, so emit triggers in reverse order of commits.
+			commit := commits[len(commits)-i-1]
+			if filter.pathFilter.isInteresting(commit.TreeDiff) {
+				return true
+			}
+		}
+		return false
+	}
+	for _, d := range diff {
+		if isInterestingPath(d.GetOldPath()) || isInterestingPath(d.GetNewPath()) {
+			return true
+		}
+	}
+	return false
+}
+
+func (subPathSet *submodulePathFilterSet) active() bool {
+	return subP.pathFilters != nil // TODO: is not empty?
+}
+
 // pathFilter implements path_regexps[_exclude] filtering of commits.
 type pathFilter struct {
 	pathInclude *regexp.Regexp
@@ -547,6 +639,8 @@ func (p *pathFilter) isInteresting(diff []*git.Commit_TreeDiff) (skip bool) {
 			return false
 		case p.pathExclude != nil && p.pathExclude.MatchString(path):
 			return false
+			//case path in p.submodules:
+			//return isInterestingSubpath(path,
 		default:
 			return p.pathInclude.MatchString(path)
 		}
