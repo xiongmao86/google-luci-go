@@ -15,6 +15,7 @@
 package longops
 
 import (
+	"context"
 	"fmt"
 	"testing"
 	"time"
@@ -258,7 +259,6 @@ func TestPostStartMessage(t *testing.T) {
 				gf.CI(gChange1, gf.CQ(+1)),
 				gf.CI(gChange2, gf.CQ(+1)),
 			))
-
 			Convey("PermissionDenied is fatal failure", func() {
 				ct.GFake.MutateChange(gHost, gChange1, func(c *gf.Change) {
 					c.ACLs = func(op gf.Operation, luciProject string) *status.Status {
@@ -300,6 +300,9 @@ func TestPostStartMessage(t *testing.T) {
 						return status.New(codes.Internal, "oops, temp error")
 					}
 				})
+				// TODO(ddoman): fix better
+				ctx, cancel := context.WithTimeout(ctx, time.Second)
+				defer cancel()
 				res, err := op.Do(ctx)
 				So(err, ShouldNotBeNil)
 				So(transient.Tag.In(err), ShouldBeFalse)
