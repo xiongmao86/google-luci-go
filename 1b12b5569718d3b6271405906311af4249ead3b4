@@ -16,6 +16,29 @@
       "message": "PTAL again. thank",
       "revId": "1b12b5569718d3b6271405906311af4249ead3b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5c8772_3d189f41",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-02T22:06:21Z",
+      "side": 1,
+      "message": "Del? This is already implicitly tested by L92. Same for L115.",
+      "range": {
+        "startLine": 90,
+        "startChar": 4,
+        "endLine": 90,
+        "endChar": 40
+      },
+      "revId": "1b12b5569718d3b6271405906311af4249ead3b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

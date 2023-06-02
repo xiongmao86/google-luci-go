@@ -111,6 +111,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35783f1_623fdf2b",
+        "filename": "config_service/internal/importer/importer.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-02T22:06:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7b35182a_f9877d00",
+      "revId": "1db34cce6c1c905c83912a250930a30bc8244f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bad0119f_ba407e3e",
@@ -277,6 +295,30 @@
       "side": 1,
       "message": "\u003eif both tasks are import config \"services/service1\". \n\nIf so the `Del` will return false for the second deletion. The assert statement can correctly catch it. \n\nanyway, refactored it for a slightly better readibility.",
       "parentUuid": "400fdcc5_4e295ccf",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 92
+      },
+      "revId": "1db34cce6c1c905c83912a250930a30bc8244f90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "816f1f4c_904841e5",
+        "filename": "config_service/internal/importer/importer_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-02T22:06:21Z",
+      "side": 1,
+      "message": "\u003e If so the Del will return false for the second deletion. The assert statement can correctly catch it.\n\noh yeah, you are absolutely right. I misremembered the return value. thanks for making the change.",
+      "parentUuid": "209cffba_07fd806a",
       "range": {
         "startLine": 90,
         "startChar": 0,
