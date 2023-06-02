@@ -348,6 +348,12 @@ message GitilesTask {
   //     taking potentially very long time to compute it.
   repeated string path_regexps = 3;
   repeated string path_regexps_exclude = 4;
+
+  message PathSubmodules {
+  	  string repo = 1;
+	  string submodule_name = 2;
+  }
+  repeated PathSubmodules path_submodules = 5;
 }
 
 
