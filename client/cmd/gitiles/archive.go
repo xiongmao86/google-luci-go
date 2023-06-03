@@ -37,9 +37,9 @@ import (
 func cmdArchive(authOpts auth.Options) *subcommands.Command {
 
 	return &subcommands.Command{
-		UsageLine: "archive <options> repository-url committish",
-		ShortDesc: "downloads an archive of a repo at committish",
-		LongDesc: `Downloads an archive of a repo at given committish.
+		UsageLine: "archive <options> repository-url committish path",
+		ShortDesc: "downloads an archive of the given path in a repo at committish",
+		LongDesc: `Downloads an archive of the given path in a repo at committish.
 
 This tool does not stream the archive, so the full contents are stored in
 memory before being written to disk.
@@ -67,7 +67,7 @@ func (c *archiveRun) Parse(a subcommands.Application, args []string) error {
 	if err := c.commonFlags.Parse(); err != nil {
 		return err
 	}
-	if len(args) != 2 {
+	if len(args) != 3 {
 		return errors.New("exactly 2 position arguments are expected")
 	}
 	if c.format = parseFormat(c.rawFormat); c.format == gitilespb.ArchiveRequest_Invalid {
@@ -96,10 +96,12 @@ func (c *archiveRun) main(a subcommands.Application, args []string) error {
 		return errors.Annotate(err, "invalid repo URL %q", args[0]).Err()
 	}
 	ref := args[1]
+	path := args[2]
 	req := &gitilespb.ArchiveRequest{
 		Format:  c.format,
 		Project: project,
 		Ref:     ref,
+		Path:    path,
 	}
 
 	authCl, err := c.createAuthClient()

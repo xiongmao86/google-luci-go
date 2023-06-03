@@ -218,7 +218,7 @@ func (c *client) Archive(ctx context.Context, req *gitiles.ArchiveRequest, opts 
 	resp := &gitiles.ArchiveResponse{}
 
 	ref := strings.TrimRight(req.Ref, "/")
-	path := fmt.Sprintf("/%s/+archive/%s%s", url.PathEscape(req.Project), url.PathEscape(ref), archiveExtensions[req.Format])
+	path := fmt.Sprintf("/%s/+archive/%s/%s%s", url.PathEscape(req.Project), url.PathEscape(ref), req.Path, archiveExtensions[req.Format])
 	h, b, err := c.getRaw(ctx, path, nil)
 	if err != nil {
 		return resp, err

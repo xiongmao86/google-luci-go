@@ -25,12 +25,11 @@ service Gitiles {
     rpc Log(LogRequest) returns (LogResponse) {};
     // Refs retrieves repo refs.
     rpc Refs(RefsRequest) returns (RefsResponse) {};
-    // Archive retrieves archived contents of the project.
+    // Archive retrieves archived contents under the provided path in a project.
     //
-    // An archive is a shallow bundle of the contents of a repository.
+    // An archive is the content bundle of the provided path in a repository.
     //
-    // DEPRECATED: Use DownloadFile to obtain plain text files.
-    // TODO(pprabhu): Migrate known users to DownloadFile and delete this RPC.
+    // Note: for a single file, use DownloadFile to obtain the plain text file.
     rpc Archive(ArchiveRequest) returns (ArchiveResponse) {};
     // DownloadFile retrieves a file from the project.
     rpc DownloadFile(DownloadFileRequest) returns (DownloadFileResponse) {};
@@ -154,6 +153,9 @@ message ArchiveRequest {
     }
     // Format of the returned project archive.
     Format format = 3;
+
+    // Path relative to the project root.
+    string path = 4;
 }
 
 message ArchiveResponse {
