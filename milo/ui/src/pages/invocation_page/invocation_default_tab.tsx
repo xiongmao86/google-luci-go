@@ -16,11 +16,19 @@ import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 export function InvocationDefaultTab() {
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
   const navigate = useNavigate();
 
-  const newUrl = `${pathname}/test-results`;
-  useEffect(() => navigate(newUrl, { replace: true }));
+  const newUrl = `${pathname}/test-results${search}${hash}`;
+
+  useEffect(
+    () => navigate(newUrl, { replace: true }),
+    // The react-router router implementation could trigger URL related updates
+    // (e.g. search query update) before unmounting the component and
+    // redirecting users to the new component.
+    // This may cause infinite loops if the dependency isn't specified.
+    [navigate, newUrl]
+  );
 
   return <></>;
 }
