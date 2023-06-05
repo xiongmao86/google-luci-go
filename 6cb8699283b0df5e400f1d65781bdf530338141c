@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78eed5bd_83d2fd55",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1569237
+      },
+      "writtenOn": "2023-06-05T04:04:38Z",
+      "side": 1,
+      "message": "DEMO: https://beining-dot-luci-milo-dev.appspot.com/ui/test/chromium/ninja%3A%2F%2Fbase%3Abase_unittests%2FAccessTokenTest.AccessTokenPrivilege",
+      "revId": "6cb8699283b0df5e400f1d65781bdf530338141c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
