@@ -135,11 +135,7 @@ func (m *rpcquotaModule) Initialize(ctx context.Context, host module.Host, opts 
 		logging.Warningf(ctx, "RPC quota not disabled, but not running in prod.")
 	}
 
-	ss, err := config.ServiceSet("luci-resultdb")
-	if err != nil {
-		return nil, err
-	}
-	cfgsvc := configservice.New(ctx, ss, "rpcquota.cfg")
+	cfgsvc := configservice.New(ctx, config.ServiceSet("luci-resultdb"), "rpcquota.cfg")
 	if err := cfgsvc.Refresh(ctx); err != nil {
 		return nil, err
 	}

@@ -152,11 +152,7 @@ func needsUpdate(ctx context.Context, project string) (bool, prjcfg.ProjectConfi
 	// NOTE: config metadata fetched here can't be used later to fetch actual
 	// contents (see https://crrev.com/c/3050832), so it is only used
 	// to check if fetching config contents is even necessary.
-	ps, err := config.ProjectSet(project)
-	if err != nil {
-		return false, pc, err
-	}
-	switch err := cfgclient.Get(ctx, ps, ConfigFileName, nil, &meta); {
+	switch err := cfgclient.Get(ctx, config.ProjectSet(project), ConfigFileName, nil, &meta); {
 	case err != nil:
 		return false, pc, errors.Annotate(err, "failed to fetch meta from LUCI Config").Tag(transient.Tag).Err()
 	case meta.ContentHash == "":
@@ -189,13 +185,9 @@ func needsUpdate(ctx context.Context, project string) (bool, prjcfg.ProjectConfi
 func fetchCfg(ctx context.Context, project string) (*cfgpb.Config, *config.Meta, error) {
 	meta := &config.Meta{}
 	ret := &cfgpb.Config{}
-	ps, err := config.ProjectSet(project)
-	if err != nil {
-		return nil, nil, err
-	}
-	err = cfgclient.Get(
+	err := cfgclient.Get(
 		ctx,
-		ps,
+		config.ProjectSet(project),
 		ConfigFileName,
 		cfgclient.ProtoText(ret),
 		meta,
