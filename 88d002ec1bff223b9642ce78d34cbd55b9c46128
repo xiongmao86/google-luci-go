@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2f9d1d8_171d2a1f",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-06-05T23:08:28Z",
+      "side": 1,
+      "message": "wondering if we can come up with a better name for this, like convertToHistoryEntity or something",
+      "revId": "88d002ec1bff223b9642ce78d34cbd55b9c46128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093d2db0_22a82738",
+        "filename": "auth_service/impl/model/model.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1272455
+      },
+      "writtenOn": "2023-06-05T23:08:28Z",
+      "side": 1,
+      "message": "related to my function naming comment above, this error message is pretty unintelligible to anyone not familiar with the code; maybe we don\u0027t need to wrap this error at all?",
+      "revId": "88d002ec1bff223b9642ce78d34cbd55b9c46128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
