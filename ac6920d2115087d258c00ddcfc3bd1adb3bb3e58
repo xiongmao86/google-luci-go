@@ -25,6 +25,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0278df34_ca280bd3",
+        "filename": "gce/appengine/backend/cron_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-05T23:07:44Z",
+      "side": 1,
+      "message": "I don\u0027t want to fix it here as it is a bigger change and needs to modify more files than included here. I don\u0027t know why the linter targeted unmodifed code....",
+      "parentUuid": "3fda5529_870e81b7",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "ac6920d2115087d258c00ddcfc3bd1adb3bb3e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abb8290c_4cf15e92",
@@ -42,6 +66,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a521dc3_95b197ad",
+        "filename": "gce/appengine/backend/cron_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-05T23:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abb8290c_4cf15e92",
+      "revId": "ac6920d2115087d258c00ddcfc3bd1adb3bb3e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4408ffe7_12fc8ed9",
@@ -55,6 +97,24 @@
       "writtenOn": "2023-06-05T22:51:00Z",
       "side": 1,
       "message": "do we need cases when zone is not available or case when we have 2 zones?",
+      "revId": "ac6920d2115087d258c00ddcfc3bd1adb3bb3e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "460b6eaf_2eb754f7",
+        "filename": "gce/appengine/backend/cron_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2023-06-05T23:07:44Z",
+      "side": 1,
+      "message": "Added a few more tests",
+      "parentUuid": "4408ffe7_12fc8ed9",
       "revId": "ac6920d2115087d258c00ddcfc3bd1adb3bb3e58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
