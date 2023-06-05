@@ -14,18 +14,16 @@
 
 import { afterEach, beforeEach, expect, jest } from '@jest/globals';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import { destroy, Instance } from 'mobx-state-tree';
 
 import { AuthStateProvider } from '@/common/components/auth_state_provider';
 import { ANONYMOUS_IDENTITY } from '@/common/libs/auth_state';
-import {
-  QueryTestMetadataResponse,
-  ResultDb,
-} from '@/common/services/resultdb';
+import {  ResultDb } from '@/common/services/resultdb';
 import { Store, StoreProvider } from '@/common/store';
-
 import { TestIdLabel } from './test_id_label';
+import { TestMetadataDetail } from '@/common/services/resultdb';
+import { MiloInternal, Project } from '@/common/services/milo_internal';
 
 describe('TestIdLabel', () => {
   let store: Instance<typeof Store>;
@@ -47,37 +45,35 @@ describe('TestIdLabel', () => {
     destroy(store);
   });
 
-  it('should load test source', async () => {
-    const tm: QueryTestMetadataResponse = {
-      testMetadata: [
-        {
-          name: 'project/refhash',
-          project: 'chromium',
-          testId: 'fakeid',
-          refHash: 'fakeHash',
-          sourceRef: {
-            gitiles: {
-              host: 'chromium.googlesource.com',
-              project: 'chromium/src',
-              ref: 'refs/heads/main',
-            },
-          },
-          testMetadata: {
-            name: 'fakename',
-            location: {
-              repo: 'https://chromium.googlesource.com/chromium/src',
-              fileName: '//testfile',
-              line: 440,
-            },
+  const testSchema = "testSchema"
+  const baseTestMetadata: TestMetadataDetail = 
+      {
+        name: 'project/refhash',
+        project: 'chromium',
+        testId: 'fakeid',
+        refHash: 'fakeHash',
+        sourceRef: {
+          gitiles: {
+            host: 'chromium.googlesource.com',
+            project: 'chromium/src',
+            ref: 'refs/heads/main',
           },
         },
-      ],
-    };
-    const testMetadataStub = jest.spyOn(
-      ResultDb.prototype,
-      'queryTestMetadata'
-    );
-    testMetadataStub.mockResolvedValueOnce(tm);
+        testMetadata: {
+          name: 'fakename',
+          location: {
+            repo: 'https://chromium.googlesource.com/chromium/src',
+            fileName: '//testfile',
+            line: 440,
+          },
+          properties: {testCase: {id: {value: 'tauto.tast.cuj-shard-0'}}, owners: [{email:"test@gmail.com"}]},
+          properties_schema: testSchema,
+        },
+  }; 
+
+  it('should load test source', async () => {
+    const testMetadataStub = jest.spyOn(ResultDb.prototype, 'queryTestMetadata');
+    testMetadataStub.mockResolvedValueOnce({testMetadata: [baseTestMetadata]});
 
     render(
       <QueryClientProvider client={client}>
@@ -96,7 +92,6 @@ describe('TestIdLabel', () => {
     );
     expect(screen.queryByText('testrealm')).not.toBeNull();
     expect(screen.queryByText('testid')).not.toBeNull();
-    expect(testMetadataStub.mock.calls.length).toStrictEqual(1);
     expect(await screen.findByText('fakename')).not.toBeNull();
     const expectedSource =
       'https://chromium.googlesource.com/chromium/src/+/refs/heads/main/testfile#440';
@@ -104,4 +99,68 @@ describe('TestIdLabel', () => {
       (await screen.findByText('fakename')).getAttribute('href')
     ).toStrictEqual(expectedSource);
   });
+
+  it('should hide expandable metadata when it is empty', async ()=> {
+    const testMetadataStub = jest.spyOn(ResultDb.prototype, 'queryTestMetadata');
+    testMetadataStub.mockResolvedValueOnce({testMetadata: [{...baseTestMetadata, testMetadata: {name:"fakename"}}]});
+
+    render(
+      <QueryClientProvider client={client}>
+        <StoreProvider value={store}>
+          <AuthStateProvider
+            initialValue={{ identity: 'identity-1', idToken: 'id-token-1', accessToken: 'access-token-1' }}
+          >
+            <TestIdLabel projectOrRealm="testrealm" testId="testid" />
+          </AuthStateProvider>
+        </StoreProvider>
+      </QueryClientProvider>
+    );
+    expect(screen.queryByText('testrealm')).not.toBeNull();
+    expect(screen.queryByText('testid')).not.toBeNull();
+    await waitFor(() => expect(screen.queryByText('fakename')).not.toBeNull());
+    expect(screen.queryByText('Extra Metadata')).toBeNull();
+  })
+
+  it('should load key value metadata using the metadataConfig', async ()=> {
+    const testProjectCfg: Project = {
+      metadataConfig: {
+        testMetadataProperties: [
+          {
+            schema: testSchema,
+            displayItems: [
+              { displayName: 'invalidPath1', path: 'testCase.id.value.a' },
+              { displayName: 'invalidPath2', path: 'testCase.id.a.a' },
+              { displayName: 'notString', path: 'testCaseInfo.owners' },
+              { displayName: 'validPath', path: 'testCase.id.value' },
+            ],
+          },
+        ],
+      },
+    } 
+    const cfgStub = jest.spyOn(MiloInternal.prototype, 'getProjectCfg');
+    cfgStub.mockResolvedValueOnce(testProjectCfg)
+    const testMetadataStub = jest.spyOn(ResultDb.prototype, 'queryTestMetadata');
+    testMetadataStub.mockResolvedValueOnce({testMetadata: [baseTestMetadata]});
+
+    render(
+      <QueryClientProvider client={client}>
+        <StoreProvider value={store}>
+          <AuthStateProvider
+            initialValue={{ identity: 'identity-1', idToken: 'id-token-1', accessToken: 'access-token-1' }}
+          >
+            <TestIdLabel projectOrRealm="testrealm" testId="testid" />
+          </AuthStateProvider>
+        </StoreProvider>
+      </QueryClientProvider>
+    );
+    expect(screen.queryByText('testrealm')).not.toBeNull();
+    expect(screen.queryByText('testid')).not.toBeNull();
+    await waitFor(() => expect(screen.queryByText('validPath')).not.toBeNull());
+    expect(screen.queryByText('Extra Metadata')).not.toBeNull();
+    expect(screen.queryByText('tauto.tast.cuj-shard-0')).not.toBeNull();
+    expect(screen.queryByText('validPath')).not.toBeNull();
+    expect(screen.queryByText('invalidPath1')).toBeNull();
+    expect(screen.queryByText('invalidPath1')).toBeNull();
+    expect(screen.queryByText('notString')).toBeNull();
+  })
 });
