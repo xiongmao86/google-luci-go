@@ -16,6 +16,86 @@
       "message": "tested with gitiles cmd which works. \n\ne.g\n\n```\n./gitiles archive -format gzip -output ~/test/new.tar.gz https://chrome-internal.googlesource.com/infradata/config/ refs/heads/main dev-configs\n```",
       "revId": "5dd84fe5685d4ee00be2b191d65929bd442ddfb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "970c5d3a_f503556e",
+        "filename": "client/cmd/gitiles/archive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-05T20:54:48Z",
+      "side": 1,
+      "message": "I\u0027m concerned that this will break existing users as only 2 positional args are passed to the cli right now and we need to identify them all and pass the path. imo I\u0027d change path to a flag (i.e. optional argument) and assume by default it is empty. Or maybe we don\u0027t update the tool now and update it later when someone really need to pass the path for this tool?",
+      "revId": "5dd84fe5685d4ee00be2b191d65929bd442ddfb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a55f6ad_434676ad",
+        "filename": "common/api/gitiles/rest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-05T20:54:48Z",
+      "side": 1,
+      "message": "nit: I think we should do the same thing to path in case someone passed \"foo/bar/\" and the url becomes `....foo/bar/.tar.gz`",
+      "revId": "5dd84fe5685d4ee00be2b191d65929bd442ddfb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af24ad3a_27de3f51",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-05T20:54:48Z",
+      "side": 1,
+      "message": "nit: I\u0027d also call out the behavior when path is not provided (i.e. download everything under the root)",
+      "range": {
+        "startLine": 30,
+        "startChar": 47,
+        "endLine": 30,
+        "endChar": 60
+      },
+      "revId": "5dd84fe5685d4ee00be2b191d65929bd442ddfb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "561674f6_4b06f4c2",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1381059
+      },
+      "writtenOn": "2023-06-05T20:54:48Z",
+      "side": 1,
+      "message": "nit: POSIX style path",
+      "range": {
+        "startLine": 157,
+        "startChar": 7,
+        "endLine": 157,
+        "endChar": 11
+      },
+      "revId": "5dd84fe5685d4ee00be2b191d65929bd442ddfb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
