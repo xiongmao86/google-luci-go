@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a39123_3c51bd02",
+        "filename": "client/cmd/gitiles/archive.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-05T22:36:45Z",
+      "side": 1,
+      "message": "Thanks for catching it. right, it might break the existing users. Changed path to a flag.",
+      "parentUuid": "970c5d3a_f503556e",
+      "revId": "5dd84fe5685d4ee00be2b191d65929bd442ddfb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a55f6ad_434676ad",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-06-05T20:54:48Z",
       "side": 1,
       "message": "nit: I think we should do the same thing to path in case someone passed \"foo/bar/\" and the url becomes `....foo/bar/.tar.gz`",
+      "revId": "5dd84fe5685d4ee00be2b191d65929bd442ddfb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "142d0781_66cdcb19",
+        "filename": "common/api/gitiles/rest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-05T22:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a55f6ad_434676ad",
       "revId": "5dd84fe5685d4ee00be2b191d65929bd442ddfb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +111,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1093117c_17bdbc22",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-05T22:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af24ad3a_27de3f51",
+      "range": {
+        "startLine": 30,
+        "startChar": 47,
+        "endLine": 30,
+        "endChar": 60
+      },
+      "revId": "5dd84fe5685d4ee00be2b191d65929bd442ddfb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "561674f6_4b06f4c2",
@@ -88,6 +148,30 @@
       "writtenOn": "2023-06-05T20:54:48Z",
       "side": 1,
       "message": "nit: POSIX style path",
+      "range": {
+        "startLine": 157,
+        "startChar": 7,
+        "endLine": 157,
+        "endChar": 11
+      },
+      "revId": "5dd84fe5685d4ee00be2b191d65929bd442ddfb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e93b55d_a1c1a93e",
+        "filename": "common/proto/gitiles/gitiles.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1398165
+      },
+      "writtenOn": "2023-06-05T22:36:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "561674f6_4b06f4c2",
       "range": {
         "startLine": 157,
         "startChar": 7,
