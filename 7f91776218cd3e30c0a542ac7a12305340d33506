@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "889ebdbb_4d6bfabb",
+        "filename": "milo/ui/src/common/services/resultdb/resultdb.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-05T05:08:11Z",
+      "side": 1,
+      "message": "why do we have inconsistent case patterns?",
+      "range": {
+        "startLine": 243,
+        "startChar": 11,
+        "endLine": 243,
+        "endChar": 28
+      },
+      "revId": "7f91776218cd3e30c0a542ac7a12305340d33506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e8294f_29faca84",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-05T05:08:11Z",
+      "side": 1,
+      "message": "nit: assign this into a `req` variable and use it in queryKey and the actual RPC request.\nThis way the queryKey won\u0027t accidentally go out of sync when the code is updated.",
+      "range": {
+        "startLine": 52,
+        "startChar": 64,
+        "endLine": 52,
+        "endChar": 75
+      },
+      "revId": "7f91776218cd3e30c0a542ac7a12305340d33506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a653091_5b74edd4",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-05T05:08:11Z",
+      "side": 1,
+      "message": "nit: !res.testMetadata?.length",
+      "range": {
+        "startLine": 83,
+        "startChar": 10,
+        "endLine": 83,
+        "endChar": 60
+      },
+      "revId": "7f91776218cd3e30c0a542ac7a12305340d33506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20952e00_575b71a0",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-05T05:08:11Z",
+      "side": 1,
+      "message": "this is pretty generic (maybe except the last line (L142)).\nCan we use a library instead of implementing our own?\nhttps://www.npmjs.com/package/object-path\n\nIf it\u0027s not worth bringing in a 3rd party lib,\nat least extract this into a (new or existing) file under @/common/libs\nand add some unit tests.",
+      "range": {
+        "startLine": 130,
+        "startChar": 9,
+        "endLine": 130,
+        "endChar": 24
+      },
+      "revId": "7f91776218cd3e30c0a542ac7a12305340d33506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "249fd1a9_e002a89a",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-05T05:08:11Z",
+      "side": 1,
+      "message": "Having the expandable entry showing an entire editor feels quite heavy.\nCan we move it to somewhere else? (e.g. to use below the \u003cTestIdLabel /\u003e)",
+      "range": {
+        "startLine": 220,
+        "startChar": 9,
+        "endLine": 220,
+        "endChar": 24
+      },
+      "revId": "7f91776218cd3e30c0a542ac7a12305340d33506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f2b94fc_62137b93",
+        "filename": "milo/ui/src/pages/test_history_page/test_id_label.tsx",
+        "patchSetId": 14
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1178685
+      },
+      "writtenOn": "2023-06-05T05:08:11Z",
+      "side": 1,
+      "message": "the property viewer is there to deal with the fold/unfold logic.\nYou don\u0027t need that here.\nI should\u0027ve moved the component to under @pages/build_page\nPlease use \u003cCodeMirrorEditor /\u003e directly instead (or make a new component that uses it)",
+      "range": {
+        "startLine": 227,
+        "startChar": 13,
+        "endLine": 227,
+        "endChar": 27
+      },
+      "revId": "7f91776218cd3e30c0a542ac7a12305340d33506",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
