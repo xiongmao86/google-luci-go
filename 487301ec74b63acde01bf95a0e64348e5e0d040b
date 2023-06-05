@@ -16,6 +16,23 @@
       "message": "Added tests PTAL",
       "revId": "487301ec74b63acde01bf95a0e64348e5e0d040b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14612467_5658cefd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1393275
+      },
+      "writtenOn": "2023-06-05T23:46:27Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "487301ec74b63acde01bf95a0e64348e5e0d040b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
