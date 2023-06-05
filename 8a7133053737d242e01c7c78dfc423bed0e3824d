@@ -33,6 +33,24 @@
       "message": "nit: delete",
       "revId": "8a7133053737d242e01c7c78dfc423bed0e3824d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23d74a01_eb23b1c1",
+        "filename": "analysis/frontend/ui/src/components/cluster/cluster_analysis_section/failures_tab/hooks.tsx",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1370239
+      },
+      "writtenOn": "2023-06-05T08:22:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec3607e8_63b0e187",
+      "revId": "8a7133053737d242e01c7c78dfc423bed0e3824d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
