@@ -37,6 +37,7 @@ const (
 	resultIDPattern           = `[a-z0-9\-_.]{1,32}`
 	maxLenSummaryHTML         = 4 * 1024
 	maxLenPrimaryErrorMessage = 1024
+	maxLenErrors              = 3
 	maxLenPropertiesSchema    = 256
 	// clockSkew is the maxmium amount of time that clocks could have been out of sync for.
 	clockSkew = 10 * time.Minute
@@ -287,7 +288,38 @@ func validateFileName(name string) error {
 // ValidateFailureReason returns a non-nil error if fr is invalid.
 func ValidateFailureReason(fr *pb.FailureReason) error {
 	if len(fr.PrimaryErrorMessage) > maxLenPrimaryErrorMessage {
-		return errors.Reason("primary_error_message exceeds the maximum size of %d bytes", maxLenPrimaryErrorMessage).Err()
+		return errors.Reason("primary_error_message: exceeds the maximum "+
+			"size of %d bytes", maxLenPrimaryErrorMessage).Err()
+	}
+
+	// Validates the error list.
+	if len(fr.Errors) > maxLenErrors {
+		return errors.Reason("errors: exceeds the maximum length of: %d",
+			maxLenErrors).Err()
+	}
+	for i, error := range fr.Errors {
+		if i == 0 && fr.Errors[0].Message != fr.PrimaryErrorMessage {
+			return errors.Reason(
+				"errors[0]: message: must match primary_error_message").Err()
+		}
+
+		if err := ValidateError(error); err != nil {
+			return errors.Annotate(err, "errors[%d]", i).Err()
+		}
+	}
+
+	if fr.TruncatedErrorsCount < 0 {
+		return errors.Reason(
+			"truncated_errors_count: must be non-negative").Err()
+	}
+	return nil
+}
+
+func ValidateError(error *pb.FailureReason_Error) error {
+	if len(error.GetMessage()) > maxLenPrimaryErrorMessage {
+		return errors.Reason(
+			"message: exceeds the maximum size of %d bytes",
+			maxLenPrimaryErrorMessage).Err()
 	}
 	return nil
 }
