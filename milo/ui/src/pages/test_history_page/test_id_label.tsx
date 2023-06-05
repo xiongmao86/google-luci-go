@@ -14,15 +14,29 @@
 
 import Link from '@mui/material/Link';
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 
 import {
   useAuthState,
   useGetAccessToken,
 } from '@/common/components/auth_state_provider';
+import {
+  ExpandableEntry,
+  ExpandableEntryBody,
+  ExpandableEntryHeader,
+} from '@/common/components/expandable_entry';
+import { PropertyViewer } from '@/common/components/property_viewer';
 import { PrpcClientExt } from '@/common/libs/prpc_client_ext';
 import { getCodeSourceUrl } from '@/common/libs/url_utils';
 import { extractProject } from '@/common/libs/utils';
-import { QueryTestMetadataRequest, ResultDb } from '@/common/services/resultdb';
+import { StringPair } from '@/common/services/common';
+import { MiloInternal, Project } from '@/common/services/milo_internal';
+import {
+  QueryTestMetadataRequest,
+  ResultDb,
+  TestMetadata,
+} from '@/common/services/resultdb';
+import { PropertyViewerConfig } from '@/common/store/user_config';
 
 export interface TestIdLabelProps {
   readonly projectOrRealm: string; // A project name or a realm name.
@@ -30,6 +44,27 @@ export interface TestIdLabelProps {
 }
 
 const MAIN_GIT_REF = 'refs/heads/main';
+
+function useProjectConfig(project: string) {
+  const { identity } = useAuthState();
+  const getAccessToken = useGetAccessToken();
+  return useQuery({
+    queryKey: [identity, MiloInternal.SERVICE, 'GetProjectCfg', { project }],
+    queryFn: async () => {
+      const miloInternalService = new MiloInternal(
+        new PrpcClientExt(
+          { host: '', insecure: location.protocol === 'http:' },
+          getAccessToken
+        )
+      );
+      const res = await miloInternalService.getProjectCfg(
+        { project },
+        { acceptCache: false, skipUpdate: true }
+      );
+      return res;
+    },
+  });
+}
 
 // TODO: query with pagination.
 function useTestMetadata(req: QueryTestMetadataRequest) {
@@ -64,14 +99,65 @@ function useTestMetadata(req: QueryTestMetadataRequest) {
   });
 }
 
+function propertiesToDisplay(
+  projectCfg: Project,
+  testMetadata?: TestMetadata
+): StringPair[] {
+  const propertiesCfgs = projectCfg.metadataConfig?.testMetadataProperties;
+  // Return empty if no test metadata properties or, test metadata properties schema or display config is unspecified.
+  if (
+    !testMetadata?.properties ||
+    !testMetadata?.properties_schema ||
+    !propertiesCfgs
+  ) {
+    return [];
+  }
+  // Find the right display rules to apply to the test metadata properties based on the schema name.
+  const propertiesCfg = propertiesCfgs.find(
+    (t) => t.schema === testMetadata.properties_schema
+  );
+  if (!propertiesCfg) {
+    return [];
+  }
+  const pairs: StringPair[] = [];
+  for (const item of propertiesCfg.displayItems) {
+    const value = extractProperty(testMetadata.properties, item.path);
+    value && pairs.push({ key: item.displayName, value });
+  }
+  return pairs;
+}
+
+function extractProperty(
+  properties: { [key: string]: unknown },
+  path: string
+): string | null {
+  const pathTokens = path.split('.');
+  let cur: any = properties;
+  for (const token of pathTokens) {
+    if (!cur) {
+      return null;
+    }
+    cur = cur[token];
+  }
+  return typeof cur === 'string' ? cur : null;
+}
+
 export function TestIdLabel({ projectOrRealm, testId }: TestIdLabelProps) {
+  const [extraMetadataExpanded, setExtraMetadataExpanded] = useState(false);
   const project = extractProject(projectOrRealm);
-  const { data, isSuccess, isLoading } = useTestMetadata({
-    project,
-    predicate: { testIds: [testId] },
-  });
+  const {
+    data: testMetadata,
+    isSuccess: tmIsSuccess,
+    isLoading: tmIsLoading,
+  } = useTestMetadata({ project, predicate: { testIds: [testId] } });
+
+  const {
+    data: projectCfg,
+    isSuccess: cfgIsSuccess,
+    isLoading: cfgIsLoading,
+  } = useProjectConfig(project);
   return (
-    <table
+    <div
       css={{
         width: '100%',
         backgroundColor: 'var(--block-background-color)',
@@ -80,42 +166,71 @@ export function TestIdLabel({ projectOrRealm, testId }: TestIdLabelProps) {
         fontSize: '14px',
       }}
     >
-      <tbody>
-        <tr>
-          <td
-            css={{
-              color: 'var(--light-text-color)',
-              /* Shrink the first column */
-              width: '0px',
-            }}
-          >
-            Project
-          </td>
-          <td>{project}</td>
-        </tr>
-        <tr>
-          <td css={{ color: 'var(--light-text-color)' }}>ID</td>
-          <td>{testId}</td>
-        </tr>
-        {!isLoading && isSuccess && (
-          <>
-            {data.metadata?.name && (
-              <tr>
-                <td css={{ color: 'var(--light-text-color)' }}>Test</td>
-                {data.sourceURL ? (
-                  <td>
-                    <Link href={data.sourceURL} target="_blank">
-                      {data.metadata.name}
-                    </Link>
-                  </td>
-                ) : (
-                  <td>{data.metadata.name}</td>
+      <table>
+        <tbody>
+          <tr>
+            <td
+              css={{
+                color: 'var(--light-text-color)',
+                /* Shrink the first column */
+                width: '0px',
+              }}
+            >
+              Project
+            </td>
+            <td>{project}</td>
+          </tr>
+          <tr>
+            <td css={{ color: 'var(--light-text-color)' }}>ID</td>
+            <td>{testId}</td>
+          </tr>
+          {!tmIsLoading && tmIsSuccess && (
+            <>
+              {testMetadata.metadata?.name && (
+                <tr>
+                  <td css={{ color: 'var(--light-text-color)' }}>Test</td>
+                  {testMetadata.sourceURL ? (
+                    <td>
+                      <Link href={testMetadata.sourceURL} target="_blank">
+                        {testMetadata.metadata.name}
+                      </Link>
+                    </td>
+                  ) : (
+                    <td>{testMetadata.metadata.name}</td>
+                  )}
+                </tr>
+              )}
+              {!cfgIsLoading &&
+                cfgIsSuccess &&
+                propertiesToDisplay(projectCfg, testMetadata.metadata).map(
+                  (item, idx) => (
+                    <tr key={idx}>
+                      <td css={{ color: 'var(--light-text-color)' }}>
+                        {item.key}
+                      </td>
+                      <td>{item.value}</td>
+                    </tr>
+                  )
                 )}
-              </tr>
-            )}
-          </>
-        )}
-      </tbody>
-    </table>
+            </>
+          )}
+        </tbody>
+      </table>
+      {!tmIsLoading && tmIsSuccess && testMetadata.metadata?.properties && (
+        <ExpandableEntry expanded={extraMetadataExpanded}>
+          <div css={{ color: 'var(--light-text-color)' }}>
+            <ExpandableEntryHeader onToggle={setExtraMetadataExpanded}>
+              Extra Metadata
+            </ExpandableEntryHeader>
+          </div>
+          <ExpandableEntryBody ruler="none">
+            <PropertyViewer
+              properties={testMetadata.metadata.properties}
+              config={PropertyViewerConfig.create({})}
+            />
+          </ExpandableEntryBody>
+        </ExpandableEntry>
+      )}
+    </div>
   );
 }
