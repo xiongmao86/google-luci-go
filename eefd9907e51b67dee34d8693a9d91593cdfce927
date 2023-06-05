@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a656fb09_a8fd5787",
+        "filename": "resultdb/internal/testresults/query.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-05T05:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f73ba2e_2eab5058",
+      "range": {
+        "startLine": 497,
+        "startChar": 2,
+        "endLine": 502,
+        "endChar": 3
+      },
+      "revId": "eefd9907e51b67dee34d8693a9d91593cdfce927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "996ccb51_cf2f482f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-06-02T00:17:29Z",
       "side": 1,
       "message": "nit: insert \u0027:\u0027 after primary_error_message (convention is that errors are annotated with the proto field path, so the final error looks like:\n\"test_result[123]: failure_reason: primary_error_message: exceeds the maximum size of 1024 bytes\")",
+      "range": {
+        "startLine": 291,
+        "startChar": 45,
+        "endLine": 291,
+        "endChar": 46
+      },
+      "revId": "eefd9907e51b67dee34d8693a9d91593cdfce927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "832d15c0_8420c9ba",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-05T05:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "996ccb51_cf2f482f",
       "range": {
         "startLine": 291,
         "startChar": 45,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d69985_c25c04b0",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-05T05:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d8212bc_ed4418a6",
+      "range": {
+        "startLine": 296,
+        "startChar": 24,
+        "endLine": 296,
+        "endChar": 72
+      },
+      "revId": "eefd9907e51b67dee34d8693a9d91593cdfce927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f94202e0_f540657e",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-06-02T00:17:29Z",
       "side": 1,
       "message": "nit: See above. Update to \"truncated_errors_count: must be non-negative\".",
+      "range": {
+        "startLine": 301,
+        "startChar": 23,
+        "endLine": 301,
+        "endChar": 66
+      },
+      "revId": "eefd9907e51b67dee34d8693a9d91593cdfce927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b623f4e_447e9009",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-05T05:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f94202e0_f540657e",
       "range": {
         "startLine": 301,
         "startChar": 23,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64f47c07_e0e91517",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-05T05:30:54Z",
+      "side": 1,
+      "message": "Extracted the validation into a new method.\n\nI am not sure if we really want to validate the non-empty message on server side. Technically an empty error message is not an invalid string. If the error message is not populated upstream, do we really want to error out on the server side? In this case, I think a better way is to report it and let folks fix the data issue upstream.",
+      "parentUuid": "9cb365dd_1d4a4f9e",
+      "range": {
+        "startLine": 306,
+        "startChar": 2,
+        "endLine": 310,
+        "endChar": 3
+      },
+      "revId": "eefd9907e51b67dee34d8693a9d91593cdfce927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dbc98c1a_7853d8f4",
         "filename": "resultdb/pbutil/test_result.go",
         "patchSetId": 4
@@ -129,6 +249,24 @@
       "writtenOn": "2023-06-02T00:17:29Z",
       "side": 1,
       "message": "Add validation that if len(fr.Errors) \u003e 0, fr.Errors[0].Message \u003d\u003d fr.PrimaryErrorMessage.\n\n```\nerrors.Reason(\"errors[0]: message: must match primary_error_message\").Err()\n```",
+      "revId": "eefd9907e51b67dee34d8693a9d91593cdfce927",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff335a5f_362c024b",
+        "filename": "resultdb/pbutil/test_result.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1392253
+      },
+      "writtenOn": "2023-06-05T05:30:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbc98c1a_7853d8f4",
       "revId": "eefd9907e51b67dee34d8693a9d91593cdfce927",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
